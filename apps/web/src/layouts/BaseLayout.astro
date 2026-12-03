@@ -47,6 +47,7 @@ const citySwitchPath = currentRoute?.kind === 'CITY_ADDRESS_CHECK' ? addressPage
 const supportPageSlug = catalog.routes.some(route => route.kind === 'CITY_SUPPORT') ? 'tehpodderzhka' : undefined;
 const cityComposition = city?.pages.find(page => page.type === 'HOME' && page.slug === '')?.content?.homeCompositionVersion;
 const globalFaq = catalog.routes.some(route => route.id === "FAQ");
+const globalMovix = catalog.routes.some(route => route.path === "/movix");
 const localSections = homeShell ? ['faq', 'movix', 'address-check']
   : currentRoute?.kind === 'CITY_HOME' ? ['tariffs', 'address-check', ...(cityComposition === '3.0.0' ? ['comparison', 'faq', 'movix', 'contacts'] : [])]
     : currentRoute?.kind === 'CITY_TARIFF_DETAIL' ? ['faq'] : [];
@@ -109,11 +110,11 @@ if (metrikaBootstrap) Astro.csp.insertScriptHash(scriptHash(metrikaBootstrap));
     {metrikaBootstrap && <script is:inline set:html={metrikaBootstrap}></script>}
   </head>
   <body class:list={["general-home-page", { "city-home-page": currentRoute?.kind === "CITY_HOME" && cityComposition === "3.0.0" }]}>
-    <GeneralHomeHeader {globalFaq} {site} {city} cities={catalog.cities} {localSections} {addressPageSlug} {supportPageSlug} {citySwitchPath} addressDialogId={homeShell?.addressDialogId} />
+    <GeneralHomeHeader {globalFaq} {globalMovix} {site} {city} cities={catalog.cities} {localSections} {addressPageSlug} {supportPageSlug} {citySwitchPath} addressDialogId={homeShell?.addressDialogId} />
     <main>
       <slot />
     </main>
-    <GeneralHomeFooter {globalFaq} {site} {city} cities={catalog.cities} {localSections} {addressPageSlug} {supportPageSlug} footerRoutes={catalog.routes} />
+    <GeneralHomeFooter {globalFaq} {globalMovix} {site} {city} cities={catalog.cities} {localSections} {addressPageSlug} {supportPageSlug} footerRoutes={catalog.routes} />
     <CallbackDialog {site} {city} requireConfirmedCity={!city} />
     <LegalDocuments />
     <CookieNotice notice={catalog.site.cookieNotice} pages={catalog.globalPages} scope={site.slug} />

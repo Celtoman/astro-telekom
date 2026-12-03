@@ -1,3 +1,5 @@
+import movixPageDefaults from './assets/movix-page-v1.json';
+import { MOVIX_PAGE_SLUG, MOVIX_PAGE_TITLE, MOVIX_PAGE_TYPE } from './movix-page-model';
 import routerPageDefaults from './assets/router-page-v1.json';
 import { speedTestPageDefaults } from './speed-test-page-defaults';
 import { officialSitePageDefaults } from './official-site-page-defaults';
@@ -66,6 +68,7 @@ async function main() {
       { type: 'PRIVACY', title: 'Политика обработки персональных данных', slug: 'politika-konfidencialnosti', content: { legalTemplate: 'privacy-2026-09-14' } },
       { type: 'PERSONAL_DATA_CONSENT', title: 'Согласие на обработку персональных данных', slug: 'soglasie-na-obrabotku-personalnyh-dannyh', content: { legalTemplate: 'consent-2026-09-14' } },
       { type: 'COOKIE_POLICY', title: 'Политика обработки файлов cookie', slug: 'politika-obrabotki-faylov-kuki', content: { legalTemplate: 'cookies-2026-09-14' } },
+      { type: MOVIX_PAGE_TYPE, title: MOVIX_PAGE_TITLE, slug: MOVIX_PAGE_SLUG, content: movixPageDefaults },
       { type: 'EQUIPMENT_ROUTER', title: 'Wi-Fi-роутеры Дом.ру', slug: 'wifi-router', content: routerPageDefaults },
       { type: 'SPEED_TEST', title: 'Проверка скорости интернета', slug: 'proverit-skorost-interneta', content: JSON.parse(JSON.stringify(speedTestPageDefaults())) },
       { type: 'OFFICIAL_SITE', title:'Официальный сайт Дом.ру', slug:'official-site-domru', content:JSON.parse(JSON.stringify(officialSitePageDefaults())) },
@@ -74,7 +77,7 @@ async function main() {
     for (const page of globalPages) {
       const existingPage = await prisma.page.findFirst({ where: { siteId: site.id, cityId: null, type: page.type } });
       if (!existingPage) {
-        if (['ACCOUNT','OFFICIAL_SITE','SPEED_TEST','EQUIPMENT_ROUTER'].includes(page.type) && (await prisma.city.count({ where: { siteId: site.id, slug: page.slug } })
+        if (['ACCOUNT','OFFICIAL_SITE','SPEED_TEST','EQUIPMENT_ROUTER','EQUIPMENT_TV_BOX'].includes(page.type) && (await prisma.city.count({ where: { siteId: site.id, slug: page.slug } })
           || await prisma.page.count({ where: { siteId: site.id, cityId: null, slug: page.slug } })
           || await prisma.redirect.count({ where: { siteId: site.id, sourcePath: `/${page.slug}` } }))) throw new Error('ACCOUNT canonical URL is occupied; seed preserves existing content');
         await prisma.page.create({
@@ -159,6 +162,7 @@ async function main() {
       ['PRIVACY', 'Политика конфиденциальности', 'Политика конфиденциальности сайта партнёра {PROVIDER_NAME}.'],
       ['PERSONAL_DATA_CONSENT', 'Согласие на обработку персональных данных', 'Согласие на обработку персональных данных на сайте партнёра {PROVIDER_NAME}.'],
       ['COOKIE_POLICY', 'Политика обработки файлов cookie', 'Правила использования файлов cookie на сайте партнёра {PROVIDER_NAME}.'],
+      ['EQUIPMENT_TV_BOX', 'ТВ-приставки Movix от Дом.ру — модели, цены и характеристики', 'Сравните приставки Movix, Movix Go и Movix Pro от Дом.ру. Характеристики, цены, заказ приставки и проверка подключения по адресу.'],
       ['EQUIPMENT_ROUTER', 'Wi-Fi-роутеры Дом.ру — модели, цены и характеристики', 'Сравните Wi-Fi-роутеры Дом.ру Wave, Wave Plus и Mesh-систему. Модели, характеристики, цены и помощь с выбором.'],
       ['SPEED_TEST', 'Проверить скорость интернета — спидтест онлайн', 'Проверьте входящую и исходящую скорость интернета, пинг и джиттер. Узнайте, как подготовиться к замеру и оценить результат.'],
       ['OFFICIAL_SITE','Официальный сайт Дом.ру — обзор и навигация','Обзор официального сайта Дом.ру: услуги, тарифы, оборудование и ответы на вопросы.'],

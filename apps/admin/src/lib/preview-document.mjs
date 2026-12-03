@@ -3,6 +3,7 @@ import { renderSupportIntro,renderSupportBody } from '../../../web/src/lib/suppo
 import { renderOfficialSiteIntro,renderOfficialSiteBody } from '../../../web/src/lib/official-site-render.ts'
 import { renderAccountIntro, renderAccountBody } from '../../../web/src/lib/account-page-render.ts'
 import { renderSpeedTestIntro, renderSpeedTestBody } from '../../../web/src/lib/speed-test-render.ts'
+import { renderMovixIntro, renderMovixBody } from '../../../web/src/lib/movix-page-render.ts'
 import { renderRouterIntro, renderRouterPreviewBody } from '../../../web/src/lib/router-page-render.ts'
 import { renderAddressOnlyPreview } from '../../../web/src/lib/address-only-render.ts'
 import { renderAddressIntro, renderAddressResults, renderAddressTariffs } from '../../../web/src/lib/address-page-render.ts'
@@ -74,7 +75,7 @@ function renderFullGeneralHome(catalog) {
     renderProviderAbout(data('home.provider_about'), options),
     renderBenefits(projectBenefitFacts(data('home.benefits'), catalog.site.publicDisplay, { kind: 'HOME' }), options),
     renderConnectionSteps(data('home.connection_steps'), options),
-    renderMovix(data('home.movix'), options),
+    renderMovix(data('home.movix'), { ...options, movixAvailable: list(catalog.routes).some(route => route.path === '/movix') }),
     renderMorePossibilities(data('home.more_possibilities'), options),
     renderConnectionHelp(data('home.connection_help'), options),
     renderCityDirectory(data('home.city_directory'), catalog.cities, options),
@@ -118,7 +119,7 @@ function renderCity(catalog, route) {
         case 'city.help': return wrap('generalhome', renderConnectionHelp(data, options));
         case 'city.benefits': return wrap('generalhome', renderBenefits(projectBenefitFacts(data, catalog.site.publicDisplay, { kind: 'CITY_HOME', maxSpeedMbps: publishedTariffFacts(tariffs).maxSpeed }), options));
         case 'city.connection_steps': return wrap('generalhome', renderConnectionSteps(data, options));
-        case 'city.movix': return wrap('generalhome', renderMovix(data, options));
+        case 'city.movix': return wrap('generalhome', renderMovix(data, { ...options, movixAvailable: list(catalog.routes).some(route => route.path === '/movix') }));
         case 'city.regional_cities': { const html = renderRegionalCities(data, city, catalog.cities, options); return html ? wrap('cityhome', html) : ''; }
         case 'city.faq': return data.items.length ? wrap('generalhome', renderHomeFaq(data, options)) : '';
         case 'city.contacts': return wrap('cityhome', renderCityContacts(data, catalog.site, options));
@@ -159,6 +160,10 @@ function renderGlobal(catalog, route) {
   const page = pageByType(catalog, route.pageType)
   if (!page) throw new Error('Общая страница маршрута предпросмотра не найдена')
   if (route.pageType === 'FAQ') return wrap('faq', renderFaqPage(page.content, catalog.site, { interactive: false, asset: path => asset(catalog, path) }));
+  if (route.pageType === 'EQUIPMENT_TV_BOX') {
+    const options = { interactive: false, asset: path => asset(catalog, path) };
+    return wrap('movix', '<div class="movix-page">' + renderMovixIntro(page.content, options) + renderAddressOnlyPreview(options.asset, { matchRuntime: true }) + renderMovixBody(page.content, options) + '</div>');
+  }
   if (route.pageType === 'EQUIPMENT_ROUTER') {
     const options = { interactive: false, asset: path => asset(catalog, path), phone: catalog.site.connectionPhone };
     const intro = renderRouterIntro(page.content, options);
@@ -221,7 +226,7 @@ export function buildPreviewDocument(catalog, routePath, publicStyles = '', asse
   // fallback metrics in the accepted Screens composition.
   if (route.pageType === 'OFFICIAL_SITE') publicStyles = publicStyles.replaceAll('font-display: optional;', 'font-display: swap;')
   const city = route.citySlug ? cityBySlug(catalog, route.citySlug) : null
-  const shellOptions = { globalFaq: list(catalog.routes).some(item => item.id === 'FAQ'), interactive: false, asset: path => asset(catalog, path), city: city || publishedMoscow(catalog.cities) || undefined }
+  const shellOptions = { globalFaq: list(catalog.routes).some(item => item.id === 'FAQ'), globalMovix: list(catalog.routes).some(item => item.id === 'EQUIPMENT_TV_BOX'), interactive: false, asset: path => asset(catalog, path), city: city || publishedMoscow(catalog.cities) || undefined }
   let content
   if (override) content = override.body
   else if (route.kind === 'HOME') content = renderHome(catalog)

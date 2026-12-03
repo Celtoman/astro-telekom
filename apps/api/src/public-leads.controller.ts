@@ -14,6 +14,9 @@ import { classifyLeadReason } from './lead-reasons';
 import { analyzeLeadComment } from './lead-comment-analyzer';
 import { buildLeadAttribution } from './lead-attribution';
 import { globalPageType, servingEntities, servingPublication } from './serving-publication-context';
+import { movixCatalogV1 } from './movix-catalog-v1';
+import { MOVIX_PAGE_SLUG, MOVIX_PAGE_TYPE, MOVIX_PAGE_VERSION } from './movix-page-model';
+import { readMovixCallbackInterest, type MovixCallbackInterest } from './callback-interest';
 
 @Controller('leads')
 export class PublicLeadsController {
@@ -47,6 +50,9 @@ export class PublicLeadsController {
       throw new BadRequestException('Для обратного звонка подтвердите согласие; проверка адреса оформляется отдельно');
     }
     if (callback && body.tariffSlug && !body.citySlug) throw new BadRequestException('Для выбранного тарифа укажите город');
+    if (body.movixModelKey && (!callback || body.tariffSlug || body.citySlug || !Object.hasOwn(movixCatalogV1, body.movixModelKey))) {
+      throw new BadRequestException('Модель Movix доступна для обратного звонка с общей страницы Movix');
+    }
     if (body.reasonCode !== undefined && !reason) throw new BadRequestException('Неизвестная причина обращения');
     const comment = body.comment?.trim() || undefined;
     const commentAnalysis = analyzeLeadComment(comment, reason?.code);
@@ -74,6 +80,7 @@ export class PublicLeadsController {
         pageId: true,
         tariffId: true,
         configurationSnapshot: true,
+        attributionSnapshot: true,
         reasonCode: true,
         comment: true,
         serviceType: true,
@@ -93,6 +100,7 @@ export class PublicLeadsController {
         && (existing.page?.slug ?? null) === (body.pageSlug || null)
         && (Boolean(existing.page) && globalPageType(existing.page?.slug) === existing.page?.type) === (body.pageScope === 'GLOBAL')
         && (existing.tariff?.slug ?? null) === (body.tariffSlug || null)
+        && (readMovixCallbackInterest(existing.attributionSnapshot)?.modelKey ?? null) === (body.movixModelKey ?? null)
         && existing.addressCheckId === (body.addressCheckId ?? null)
         && (!body.address?.trim() || existing.address === body.address.trim())
         && (!body.objectType || existing.objectType === body.objectType)
@@ -118,6 +126,19 @@ export class PublicLeadsController {
       where: { slug: body.siteSlug || 'domru-site', status: 'PUBLISHED' },
     });
     if (!site) throw new BadRequestException('Сайт не найден');
+
+    let movixInterest: MovixCallbackInterest | undefined;
+    if (body.movixModelKey) {
+      const currentPublication = rootPublication ?? await this.prisma.sitePublication.findFirst({
+        where: { siteId: site.id, status: 'SUCCEEDED' }, orderBy: { releaseSequence: 'desc' }, select: { catalog: true },
+      });
+      const published = currentPublication?.catalog as { globalPages?: Array<{ type: string; slug: string; content?: { version?: string } }>; routes?: Array<{ path: string }> } | null;
+      if (!published?.routes?.some(route => route.path === `/${MOVIX_PAGE_SLUG}`)
+        || !published.globalPages?.some(page => page.type === MOVIX_PAGE_TYPE && page.slug === MOVIX_PAGE_SLUG && page.content?.version === MOVIX_PAGE_VERSION)) {
+        throw new BadRequestException('Страница Movix пока недоступна для заказа');
+      }
+      movixInterest = { version: 1, modelKey: body.movixModelKey, modelName: movixCatalogV1[body.movixModelKey].name };
+    }
 
     const city = serving?.city ?? (body.citySlug ? await this.prisma.city.findFirst({
       where: { siteId: site.id, slug: body.citySlug, status: 'PUBLISHED' },
@@ -235,6 +256,7 @@ export class PublicLeadsController {
             source: body.source || 'website',
             attributionSnapshot: { ...attribution.snapshot,
               ...(callback && tariff && city ? { callbackInterest: { version: 1, tariffName: tariff.name, cityName: city.name } } : {}),
+              ...(movixInterest ? { movixInterest } : {}),
             } as Prisma.InputJsonObject,
             utm: attribution.legacy.utm as Prisma.InputJsonObject,
             referrer: attribution.legacy.referrer,

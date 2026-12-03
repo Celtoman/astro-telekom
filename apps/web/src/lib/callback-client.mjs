@@ -14,14 +14,14 @@ export function initializeCallbackDialog() {
   const successCopy = dialog.querySelector('[data-callback-success-copy]');
   const defaultIntro = intro.textContent, defaultPlaceholder = question.placeholder, defaultSuccessCopy = successCopy.textContent;
   let sending = false, key = null, opener = null, mode = 'new', done = false;
-  let selectedTariff = null, selectedRouter = '', submittedSignature = null;
+  let selectedTariff = null, selectedRouter = '', selectedMovix = null, submittedSignature = null;
   const update = () => { submit.disabled = sending || !consent.checked || !normalizeRussianPhone(phone.value); };
   const switchMode = (next) => {
     mode = next;
     for (const button of audience.querySelectorAll('button')) button.setAttribute('aria-pressed', String(button.dataset.callbackMode === next));
     form.hidden = next === 'existing'; dialog.querySelector('[data-callback-support]').hidden = next !== 'existing';
     dialog.querySelector('#callback-title').textContent = next === 'existing'
-      ? 'Техническая поддержка' : selectedRouter ? 'Консультация по роутеру' : 'Заказать звонок';
+      ? 'Техническая поддержка' : selectedMovix ? `Заказать ${selectedMovix.name}` : selectedRouter ? 'Консультация по роутеру' : 'Заказать звонок';
     const icon = dialog.querySelector('[data-callback-icon]'); icon.dataset.mode = next;
     icon.querySelector('img').src = next === 'existing' ? dialog.dataset.supportIcon : dialog.dataset.callIcon;
   };
@@ -30,12 +30,19 @@ export function initializeCallbackDialog() {
     if (!target) return;
     event.preventDefault();
     if (sending) return;
-    const menu = target.closest('dialog'); opener = menu ? document.querySelector('[data-menu-trigger]') : target;
+    const menu = target.closest('dialog');
+    const movix = target.dataset.callbackMovixKey ? {
+      key: target.dataset.callbackMovixKey, name: target.dataset.callbackMovixName, price: target.dataset.callbackMovixPrice,
+      intro: target.dataset.callbackMovixIntro, confirmation: target.dataset.callbackMovixConfirmation,
+    } : null;
+    opener = menu?.matches('[data-movix-detail]') && movix
+      ? [...document.querySelectorAll('[data-movix-details]')].find(button => button.dataset.movixDetails === movix.key) ?? target
+      : menu ? document.querySelector('[data-menu-trigger]') : target;
     menu?.close();
     const router = target.dataset.callbackRouterName || '';
-    if (done || router !== selectedRouter) {
+    if (done || router !== selectedRouter || movix?.key !== selectedMovix?.key) {
       error.hidden = true;
-      label.textContent = router ? 'Оставить заявку' : 'Заказать звонок';
+      label.textContent = movix ? 'Отправить заявку' : router ? 'Оставить заявку' : 'Заказать звонок';
     }
     if (done) {
       done = false; form.reset(); key = null; phoneError.hidden = true;
@@ -43,22 +50,33 @@ export function initializeCallbackDialog() {
       dialog.querySelector('[data-callback-success]').hidden = true;
     }
     selectedRouter = router;
-    selectedTariff = !router && target.dataset.callbackTariffSlug ? { slug: target.dataset.callbackTariffSlug, name: target.dataset.callbackTariffName || target.dataset.callbackTariffSlug, citySlug: target.dataset.callbackCitySlug || dialog.dataset.citySlug, cityName: target.dataset.callbackCityName || target.dataset.callbackCitySlug || '' } : null;
-    audience.hidden = Boolean(router);
-    intro.textContent = router ? 'Оставьте телефон. Специалист перезвонит, чтобы обсудить с вами роутер и условия покупки.' : defaultIntro;
-    question.placeholder = router ? 'Например: как получить роутер?' : defaultPlaceholder;
-    successCopy.textContent = router ? 'Специалист перезвонит и уточнит условия покупки роутера.' : defaultSuccessCopy;
+    selectedMovix = movix;
+    if (movix) dialog.dataset.movixCallback = '';
+    else delete dialog.dataset.movixCallback;
+    selectedTariff = !movix && !router && target.dataset.callbackTariffSlug ? { slug: target.dataset.callbackTariffSlug, name: target.dataset.callbackTariffName || target.dataset.callbackTariffSlug, citySlug: target.dataset.callbackCitySlug || dialog.dataset.citySlug, cityName: target.dataset.callbackCityName || target.dataset.callbackCitySlug || '' } : null;
+    audience.hidden = Boolean(movix || router);
+    intro.textContent = movix ? movix.intro : router ? 'Оставьте телефон. Специалист перезвонит, чтобы обсудить с вами роутер и условия покупки.' : defaultIntro;
+    question.placeholder = movix ? 'Например, когда можно получить приставку?' : router ? 'Например: как получить роутер?' : defaultPlaceholder;
+    successCopy.textContent = movix ? movix.confirmation : router ? 'Специалист перезвонит и уточнит условия покупки роутера.' : defaultSuccessCopy;
     if (context) {
-      context.hidden = !router && !selectedTariff;
-      context.textContent = router ? `Выбранный роутер: ${router}` :
-        selectedTariff ? `Выбранный тариф: ${selectedTariff.name}. Город: ${selectedTariff.cityName}.` : '';
+      context.hidden = !movix && !router && !selectedTariff;
+      if (movix) {
+        const name = document.createElement('strong');
+        name.textContent = movix.name;
+        const price = document.createElement('span');
+        price.textContent = movix.price;
+        context.replaceChildren(name, price);
+      } else {
+        context.textContent = router ? `Выбранный роутер: ${router}` :
+          selectedTariff ? `Выбранный тариф: ${selectedTariff.name}. Город: ${selectedTariff.cityName}.` : '';
+      }
     }
     switchMode('new');
     update();
     dialog.showModal();
     phone.focus();
   });
-  for (const button of audience.querySelectorAll('button')) button.addEventListener('click', () => { if (!sending && !selectedRouter) switchMode(button.dataset.callbackMode); });
+  for (const button of audience.querySelectorAll('button')) button.addEventListener('click', () => { if (!sending && !selectedRouter && !selectedMovix) switchMode(button.dataset.callbackMode); });
   phone.addEventListener('input', () => { phone.value = formatRussianPhone(phone.value); const invalid = hasInvalidRussianMobilePrefix(phone.value); phoneError.hidden = !invalid; phone.setAttribute('aria-invalid', String(invalid)); update(); });
   phone.addEventListener('blur', () => { if (phone.value && !normalizeRussianPhone(phone.value)) { phoneError.hidden = false; phone.setAttribute('aria-invalid', 'true'); } });
   consent.addEventListener('change', update);
@@ -69,7 +87,7 @@ export function initializeCallbackDialog() {
     sending = true; update(); phone.disabled = question.disabled = consent.disabled = true;
     for (const button of audience.querySelectorAll('button')) button.disabled = true;
     label.textContent = 'Отправляем…'; spinner.hidden = false; error.hidden = true;
-    const signature = JSON.stringify([normalized, question.value.trim(), selectedTariff?.slug, selectedTariff?.citySlug || dialog.dataset.citySlug]);
+    const signature = JSON.stringify([normalized, question.value.trim(), selectedTariff?.slug, selectedTariff?.citySlug || dialog.dataset.citySlug, selectedMovix?.key]);
     if (submittedSignature !== signature) key = null;
     submittedSignature = signature;
     key ||= createSubmissionKey();
@@ -77,7 +95,7 @@ export function initializeCallbackDialog() {
       let session;
       try { session = sessionForLead(sessionStorage, location.href, document.referrer); } catch { session = sessionForLead(null, location.href, document.referrer); }
       const { timeOnSiteSeconds, ...sessionContext } = session;
-      await sendCallbackRequest(dialog.dataset.apiUrl, { siteSlug: dialog.dataset.siteSlug, citySlug: selectedTariff?.citySlug || dialog.dataset.citySlug || undefined, tariffSlug: selectedTariff?.slug, phone: normalized, comment: question.value.trim() || undefined, submissionKey: key, consentVersion: form.dataset.consentVersion, consentAccepted: true, formName: 'callback-dialog', session: sessionContext, timeOnSiteSeconds, website: form.elements.website.value });
+      await sendCallbackRequest(dialog.dataset.apiUrl, { siteSlug: dialog.dataset.siteSlug, citySlug: selectedMovix ? undefined : selectedTariff?.citySlug || dialog.dataset.citySlug || undefined, tariffSlug: selectedTariff?.slug, movixModelKey: selectedMovix?.key, phone: normalized, comment: question.value.trim() || undefined, submissionKey: key, consentVersion: form.dataset.consentVersion, consentAccepted: true, formName: selectedMovix ? 'movix-order' : 'callback-dialog', session: sessionContext, timeOnSiteSeconds, website: form.elements.website.value });
       done = true; form.hidden = audience.hidden = true; dialog.querySelector('[data-callback-success]').hidden = false;
       dialog.querySelector('#callback-title').textContent = 'Заявка отправлена';
       const icon = dialog.querySelector('[data-callback-icon]'); icon.dataset.mode = 'success'; icon.querySelector('img').src = dialog.dataset.successIcon;

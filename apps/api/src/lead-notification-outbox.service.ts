@@ -4,7 +4,7 @@ import IORedis from 'ioredis';
 import { Prisma } from '../generated';
 import { PrismaService } from './prisma.service';
 import { LeadNotificationError, NotificationsService } from './notifications.service';
-import { readCallbackInterest } from './callback-interest';
+import { readCallbackInterest, readMovixCallbackInterest } from './callback-interest';
 
 const QUEUE_NAME = 'lead-notifications';
 const DEFAULT_MAX_ATTEMPTS = 3;
@@ -176,6 +176,7 @@ export class LeadNotificationOutboxService implements OnModuleInit, OnModuleDest
 
     try {
       const interest = readCallbackInterest(notification.lead.attributionSnapshot);
+      const movix = readMovixCallbackInterest(notification.lead.attributionSnapshot);
       const result = await this.notifications.notifyLead({
         id: notification.lead.id,
         notificationRevision: notification.revision,
@@ -184,6 +185,7 @@ export class LeadNotificationOutboxService implements OnModuleInit, OnModuleDest
         city: interest?.cityName || notification.lead.city?.name || 'Город не выбран — уточнить при звонке',
         address: notification.lead.address,
         tariff: interest?.tariffName || notification.lead.tariff?.name,
+        ...(movix ? { movixModel: movix.modelName } : {}),
       });
       const completed = await this.prisma.leadNotification.updateMany({
         where: { id, revision: notification.revision, status: 'RUNNING', attempts: attempt },

@@ -1,3 +1,4 @@
+import { movixModelKeys, type MovixModelKey } from './movix-page-model';
 import {
   ArrayMaxSize,
   Allow,
@@ -376,6 +377,10 @@ export class CreateLeadDto {
   @Matches(slug)
   @MaxLength(120)
   tariffSlug?: string;
+
+  @IsOptional()
+  @IsIn(movixModelKeys)
+  movixModelKey?: MovixModelKey;
 
   @IsOptional()
   @ValidateNested()

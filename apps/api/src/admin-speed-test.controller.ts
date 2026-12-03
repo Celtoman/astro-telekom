@@ -11,7 +11,7 @@ import { servingPublication } from './serving-publication-context';
 @UseGuards(AdminTokenGuard)
 export class AdminSpeedTestController {
   protected readonly page: {
-    type: 'SPEED_TEST' | 'EQUIPMENT_ROUTER';
+    type: 'SPEED_TEST' | 'EQUIPMENT_ROUTER' | 'EQUIPMENT_TV_BOX';
     slug: string;
     editor: string;
     validate: (raw: unknown, draft: boolean) => string[];

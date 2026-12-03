@@ -12,6 +12,7 @@ import { accountEditableField } from '../../../api/src/account-page-model.ts'
 export function previewContentIssue(caught, siteId) {
   const value = caught?.payload ?? caught
   if(value?.block==='support'&&supportEditableField(value.field))return publicationIssuePresentation({template:'CITY_SUPPORT',field:value.field},siteId)
+  if (value?.block === 'movix') return publicationIssuePresentation({ template: 'EQUIPMENT_TV_BOX', field: value.field }, siteId)
   if (value?.block === 'router' && routerEditableField(value.field)) return publicationIssuePresentation({ template: 'EQUIPMENT_ROUTER', field: value.field }, siteId)
   if (value?.block === 'speed-test' && speedTestEditableField(value.field)) return publicationIssuePresentation({ template: 'SPEED_TEST', field: value.field }, siteId)
   if (value?.block === 'official-site' && officialSiteEditableField(value.field)) return publicationIssuePresentation({template:'OFFICIAL_SITE',field:value.field},siteId)

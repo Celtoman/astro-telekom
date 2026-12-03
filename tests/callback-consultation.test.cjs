@@ -4,12 +4,27 @@ const { PublicLeadsController } = require('../apps/api/dist/public-leads.control
 const { CreateLeadDto } = require('../apps/api/dist/public.dto.js');
 const { createGlobalValidationPipe } = require('../apps/api/dist/security-options.js');
 const body = { phone: '+7 (999) 123-45-67', reasonCode: 'callback_consultation', consentAccepted: true, consentVersion: 'lead-form-v1-2026-09-22', submissionKey: '11111111-1111-4111-8111-111111111111' };
-function fixture() {
+function fixture(publication = null) {
   let saved, notifications = 0, decisions = 0, creates = 0;
   const prisma = { site: { findFirst: async () => ({ id: 'site' }) }, city: { findFirst: async ({ where }) => where.slug === 'kazan' ? { id: 'city', slug: 'kazan' } : null }, lead: { findUnique: async () => saved ? { ...saved, site: { slug: 'domru-site' }, city: saved.cityId ? { slug: 'kazan' } : null, page: null, tariff: null, addressCheckId: null, configurationSnapshot: null, comment: saved.comment || null, serviceType: null } : null, findMany: async () => [] }, $transaction: async action => action({ lead: { create: async ({data}) => { creates++; saved = { ...data, id: 'callback', status: 'NEW' }; return saved; } }, leadDecisionEvent: { create: async () => ({}) } }) };
+  prisma.sitePublication = { findFirst: async () => publication };
   const controller = new PublicLeadsController(prisma, { enqueueTracked: async () => { decisions++; } }, { create: async () => ({ id: 'outbox' }), enqueueTracked: async () => { notifications++; } });
   return { controller, saved: () => saved, counts: () => ({ notifications, decisions, creates }) };
 }
+test('Movix persists the server model from a published route and binds retries to it', async () => {
+  const publication = { catalog: { routes: [{ path: '/movix' }], globalPages: [
+    { type: 'EQUIPMENT_TV_BOX', slug: 'movix', content: { version: '1.0.0' } },
+  ] } };
+  const f = fixture(publication);
+  const input = { ...body, movixModelKey: 'movix-go' };
+  const result = await f.controller.create(input, { headers: {} });
+  assert.deepEqual(f.saved().attributionSnapshot.movixInterest, { version: 1, modelKey: 'movix-go', modelName: 'Movix Go' });
+  assert.equal(f.saved().processingStatus, 'MANUAL_CHECK');
+  assert.equal((await f.controller.create(input, { headers: {} })).id, result.id);
+  assert.deepEqual(f.counts(), { notifications: 1, decisions: 0, creates: 1 });
+  await assert.rejects(f.controller.create({ ...input, movixModelKey: 'movix-pro' }, { headers: {} }), /Ключ отправки/);
+  await assert.rejects(fixture().controller.create(input, { headers: {} }), /Страница Movix пока недоступна/);
+});
 test('callback without city persists manual consultation with consent and one operator notification', async () => {
   const f=fixture(); const result=await f.controller.create(body,{headers:{}});
   assert.equal(result.id,'callback'); assert.equal(f.saved().cityId,undefined);

@@ -1,0 +1,27 @@
+---
+import { MOVIX_PAGE_SLUG, type MovixPageContent } from '../../../../api/src/movix-page-model';
+import { publicAsset } from '../../data/public-asset';
+import type { SiteView } from '../../data/site';
+import { renderMovixBody, renderMovixIntro } from '../../lib/movix-page-render';
+import AddressOnly from '../general-home/AddressOnly.astro';
+import HomeBlockStyles from '../general-home/HomeBlockStyles.astro';
+import MovixStyles from './MovixStyles.astro';
+
+interface Props { content: MovixPageContent; site: SiteView; apiUrl: string }
+const { content, site, apiUrl } = Astro.props;
+const options = { asset: publicAsset, phoneLinks: [site.connectionPhone, site.supportPhone] };
+---
+
+<div class="movix-page">
+  <Fragment set:html={renderMovixIntro(content, options)} />
+  <AddressOnly {site} {apiUrl} pageSlug={MOVIX_PAGE_SLUG} pageScope="GLOBAL" />
+  <Fragment set:html={renderMovixBody(content, options)} />
+</div>
+<HomeBlockStyles />
+<MovixStyles />
+
+<script>
+  import { initializeMovixPage } from '../../lib/movix-page-interactions';
+  initializeMovixPage();
+  document.addEventListener('astro:page-load', initializeMovixPage);
+</script>

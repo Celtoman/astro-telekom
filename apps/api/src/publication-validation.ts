@@ -1,3 +1,4 @@
+import { validateMovixPage } from './movix-page';
 import { validateRouterPage } from './router-page';
 import { supportPageFromTemplate } from './support-page-view';
 import { validateSupportPage } from './support-page';
@@ -68,7 +69,7 @@ function routeSources(source: CatalogSource): RouteSource[] {
   const routes: RouteSource[] = [{ route: { id: 'HOME', kind: 'HOME', path: '/' } }];
   for (const expected of SUPPORTED_GLOBAL_PAGES) {
     const page = source.globalPages.find((item) => item.type === expected.type);
-    if (!page && (expected.type === 'ACCOUNT' || expected.type === 'OFFICIAL_SITE' || expected.type === 'SPEED_TEST' || expected.type === 'EQUIPMENT_ROUTER' || expected.type === 'FAQ')) continue;
+    if (!page && (expected.type === 'ACCOUNT' || expected.type === 'OFFICIAL_SITE' || expected.type === 'SPEED_TEST' || expected.type === 'EQUIPMENT_ROUTER' || expected.type === 'EQUIPMENT_TV_BOX' || expected.type === 'FAQ')) continue;
     routes.push({
       route: { id: expected.type, kind: 'GLOBAL_PAGE', path: `/${expected.slug}`, pageType: expected.type },
       page,
@@ -245,7 +246,7 @@ export function validatePublicationSource(
     if (route.kind === 'GLOBAL_PAGE') {
       if (!page) add('BLOCKING', 'GLOBAL_PAGE_MISSING', route.path, `Не опубликована обязательная страница ${route.pageType}`);
       else {
-        try { if (page.type === 'FAQ') validateFaqPage(page.content); else if (page.type === 'EQUIPMENT_ROUTER') validateRouterPage(page.content); else if (page.type === 'SPEED_TEST') validateSpeedTestPage(page.content); else if (page.type === 'OFFICIAL_SITE') validateOfficialSitePage(page.content); else if (page.type === 'ACCOUNT') validateAccountPage(page.content); else validatePublishedBlocks(page.blocks); } catch (error) { add('BLOCKING', 'PAGE_BLOCKS', route.path, message(error), undefined, { ...(['ACCOUNT','OFFICIAL_SITE','SPEED_TEST','EQUIPMENT_ROUTER','FAQ'].includes(page.type) ? { template: page.type } : {}), ...contentErrorLocation(error) }); }
+        try { if (page.type === 'FAQ') validateFaqPage(page.content); else if (page.type === 'EQUIPMENT_ROUTER') validateRouterPage(page.content); else if (page.type === 'EQUIPMENT_TV_BOX') validateMovixPage(page.content); else if (page.type === 'SPEED_TEST') validateSpeedTestPage(page.content); else if (page.type === 'OFFICIAL_SITE') validateOfficialSitePage(page.content); else if (page.type === 'ACCOUNT') validateAccountPage(page.content); else validatePublishedBlocks(page.blocks); } catch (error) { add('BLOCKING', 'PAGE_BLOCKS', route.path, message(error), undefined, { ...(['ACCOUNT','OFFICIAL_SITE','SPEED_TEST','EQUIPMENT_ROUTER','EQUIPMENT_TV_BOX','FAQ'].includes(page.type) ? { template: page.type } : {}), ...contentErrorLocation(error) }); }
       }
     }
     if (route.kind === 'CITY_HOME') {
@@ -291,6 +292,7 @@ export function validatePublicationSource(
       }, resolution.variableTemplates);
       if(route.id==='CITY_SUPPORT'&&resolved.cities[0]?.pages[0])validateSupportPage(resolved.cities[0].pages[0].content);
       if (route.id === 'EQUIPMENT_ROUTER' && resolved.globalPages[0]) validateRouterPage(resolved.globalPages[0].content);
+      if (route.id === 'EQUIPMENT_TV_BOX' && resolved.globalPages[0]) validateMovixPage(resolved.globalPages[0].content);
       if (route.id === 'SPEED_TEST' && resolved.globalPages[0]) validateSpeedTestPage(resolved.globalPages[0].content);
       if (route.id === 'OFFICIAL_SITE' && resolved.globalPages[0]) validateOfficialSitePage(resolved.globalPages[0].content);
       if (route.id === 'ACCOUNT' && resolved.globalPages[0]) validateAccountPage(resolved.globalPages[0].content);
@@ -301,7 +303,7 @@ export function validatePublicationSource(
       const detail = message(error);
       const tariffField = route.kind === 'CITY_TARIFF_DETAIL' && /\.promoText\b/.test(detail)
         ? { template: route.id, block: 'hero', field: 'promoText' } : undefined;
-      add('BLOCKING', 'VARIABLE_RESOLUTION', route.path, detail, undefined, ['ACCOUNT','OFFICIAL_SITE','SPEED_TEST','EQUIPMENT_ROUTER','CITY_SUPPORT'].includes(route.id) ? { template: route.id, ...contentErrorLocation(error) } : tariffField);
+      add('BLOCKING', 'VARIABLE_RESOLUTION', route.path, detail, undefined, ['ACCOUNT','OFFICIAL_SITE','SPEED_TEST','EQUIPMENT_ROUTER','EQUIPMENT_TV_BOX','CITY_SUPPORT'].includes(route.id) ? { template: route.id, ...contentErrorLocation(error) } : tariffField);
     }
     try {
       const seo = resolveSeoTemplates({

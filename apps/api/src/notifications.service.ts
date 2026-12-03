@@ -8,6 +8,7 @@ interface LeadNotification {
   city: string;
   address?: string | null;
   tariff?: string | null;
+  movixModel?: string;
   email?: string | null;
   addressCheck?: unknown;
 }
@@ -65,6 +66,7 @@ export class NotificationsService {
             `Город страницы: ${lead.city}`,
             `Адрес подключения: ${lead.address || 'не указан'}`,
             `Тариф: ${lead.tariff || 'не выбран'}`,
+            ...(lead.movixModel ? [`Модель приставки: ${lead.movixModel}`] : []),
             `ID заявки: ${lead.id}`,
           ].join('\n'),
         }),

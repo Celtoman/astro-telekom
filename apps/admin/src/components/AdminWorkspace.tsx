@@ -19,6 +19,7 @@ const screenLoaders = {
   "news-editor": () => import("./NewsEditorApp").then(m => ({ default: m.NewsEditorApp })),
   "official-site": () => import("./OfficialSitePageApp").then(m => ({ default: m.OfficialSitePageApp })),
   faq: () => import("./FaqPageApp").then(m => ({ default: m.FaqPageApp })),
+  movix: () => import("./SpeedTestPageApp").then(m => ({ default: (props: { apiUrl: string }) => <m.SpeedTestPageApp {...props} editor="movix" /> })),
   routers: () => import("./SpeedTestPageApp").then(m => ({ default: (props: { apiUrl: string }) => <m.SpeedTestPageApp {...props} editor="routers" /> })),
   "speed-test": () => import("./SpeedTestPageApp").then(m => ({ default: m.SpeedTestPageApp })),
   "support": () => import("./SupportPageApp").then(m => ({ default: m.SupportPageApp })),

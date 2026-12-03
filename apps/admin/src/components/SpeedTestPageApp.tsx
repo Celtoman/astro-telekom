@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { SPEED_TEST_PAGE_SLUG, speedTestEditableField, speedTestFieldLabel, type SpeedTestPageContent } from '../../../api/src/speed-test-page-model'
+import { MOVIX_PAGE_SCHEMA, MOVIX_PAGE_SLUG, MOVIX_SECTION_LABELS, movixEditableField, movixFieldLabel, type MovixPageContent } from '../../../api/src/movix-page-model'
 import { ROUTER_PAGE_SCHEMA, ROUTER_PAGE_SLUG, ROUTER_SECTION_LABELS, routerEditableField, routerFieldLabel, type RouterPageContent } from '../../../api/src/router-page-model'
 import type { GeneralHomeFieldRule } from '../../../api/src/general-home-model'
 import { speedTestEditorSections, speedTestVariableField } from '../lib/speed-test-editor.mjs'
@@ -16,13 +17,14 @@ import { Input } from './ui/input'
 import { Alert, AlertDescription } from './ui/alert'
 
 interface Site { id: string; name: string }
-type PageContent = SpeedTestPageContent | RouterPageContent
+type PageContent = SpeedTestPageContent | RouterPageContent | MovixPageContent
 interface Workspace { content: PageContent; workingRevision: number; publishedRevision: number | null; missingFields: string[]; published: PageContent | null }
 const textareaClass = 'min-h-24 w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-primary'
 
-function routerFields(schema: GeneralHomeFieldRule, path: string): Array<{ path: string; label: string; limit: number; variables: boolean }> {
-  if (schema.kind === 'object') return Object.entries(schema.fields).flatMap(([key, field]) => routerFields(field, path ? path + '.' + key : key))
-  return schema.kind === 'text' && routerEditableField(path) ? [{ path, label: routerFieldLabel(path), limit: schema.limit, variables: schema.variables }] : []
+function structuredFields(schema: GeneralHomeFieldRule, path: string, editable: (path: unknown) => path is string, label: (path: string) => string): Array<{ path: string; label: string; limit: number; variables: boolean }> {
+  if (schema.kind === 'object') return Object.entries(schema.fields).flatMap(([key, field]) => structuredFields(field, path ? path + '.' + key : key, editable, label))
+  if (schema.kind === 'list' && schema.min === schema.max) return Array.from({ length: schema.min }, (_, index) => structuredFields(schema.item, path + '.' + index, editable, label)).flat()
+  return schema.kind === 'text' && editable(path) ? [{ path, label: label(path), limit: schema.limit, variables: schema.variables }] : []
 }
 
 const editors = {
@@ -31,11 +33,19 @@ const editors = {
     intro: 'Измените заголовок, тексты шести разделов и вопросы. Карточки и порядок разделов сохраняются.',
     sections: speedTestEditorSections, editable: speedTestEditableField, label: speedTestFieldLabel,
   },
+  movix: {
+    slug: MOVIX_PAGE_SLUG, seo: 'EQUIPMENT_TV_BOX', title: 'ТВ-приставки Movix',
+    intro: 'Измените тексты блоков, цены, условия по моделям и вопросы.',
+    sections: Object.entries(MOVIX_SECTION_LABELS).map(([id, title]) => ({
+      id, title, fields: structuredFields(MOVIX_PAGE_SCHEMA, '', movixEditableField, movixFieldLabel).filter(field => field.path.startsWith(id + '.')),
+    })),
+    editable: movixEditableField, label: movixFieldLabel,
+  },
   routers: {
     slug: ROUTER_PAGE_SLUG, seo: 'EQUIPMENT_ROUTER', title: 'Роутеры',
     intro: 'Измените тексты блоков и вопросы. Состав моделей, цены и порядок блоков заданы в шаблоне.',
     sections: Object.entries(ROUTER_SECTION_LABELS).map(([id, title]) => ({
-      id, title, fields: routerFields(ROUTER_PAGE_SCHEMA, '').filter(field => field.path.startsWith(id + '.')),
+      id, title, fields: structuredFields(ROUTER_PAGE_SCHEMA, '', routerEditableField, routerFieldLabel).filter(field => field.path.startsWith(id + '.')),
     })),
     editable: routerEditableField, label: routerFieldLabel,
   },

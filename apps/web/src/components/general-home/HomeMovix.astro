@@ -1,11 +1,13 @@
 ---
 import type { GeneralHomeDataByType } from '../../../../api/src/general-home-model';
 import { renderMovix } from '../../lib/general-home-render';
+import { loadSiteData } from '../../data/site';
 import { publicAsset } from '../../data/public-asset';
 import HomeBlockStyles from './HomeBlockStyles.astro';
+const movixAvailable = (await loadSiteData()).routes.some(route => route.path === '/movix');
 interface Props { content: GeneralHomeDataByType['home.movix']; tariffHref?: string | null }
 ---
-<Fragment set:html={renderMovix(Astro.props.content, { asset: publicAsset, interactive: true, tariffHref: Astro.props.tariffHref })} />
+<Fragment set:html={renderMovix(Astro.props.content, { asset: publicAsset, interactive: true, movixAvailable, tariffHref: Astro.props.tariffHref })} />
 <HomeBlockStyles />
 <style is:global>
   .home-movix { position: relative; display: flex; flex-direction: column; gap: 24px; padding: 24px 40px; border-radius: 24px; overflow: hidden; background: linear-gradient(90deg, #071229, #102751); }

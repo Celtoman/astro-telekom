@@ -5,6 +5,8 @@ import { newsRoutes } from '../../../api/src/news-projection';
 import type { EditorialSource } from '../../../api/src/editorial-publication-model';
 import { ADDRESS_PAGE_SLUG, ADDRESS_PAGE_BLOCK_ORDER, ADDRESS_PAGE_VERSION, ADDRESS_PAGE_IMPLEMENTATION } from '../../../api/src/address-page-model';
 import { assertAccountPage } from './account-page';
+import { MOVIX_PAGE_SLUG, MOVIX_PAGE_TYPE } from '../../../api/src/movix-page-model';
+import { assertMovixPage } from './movix-page';
 import { ROUTER_PAGE_SLUG, ROUTER_PAGE_TYPE } from '../../../api/src/router-page-model';
 import { assertRouterPage } from './router-page';
 import { assertSpeedTestPage } from './speed-test-page';
@@ -137,7 +139,7 @@ function assertCityHomeTemplate(city: CityView): void {
 
 function expectedReleaseOneRoutes(cities: CityView[], globalPages: PageView[]): PublicRouteView[] {
   const pagesByType = new Map(globalPages.map((page) => [page.type, page]));
-  const supported = [...releaseOneGlobalPages, { type: 'FAQ', slug: 'faq' }, { type: 'ACCOUNT', slug: 'lichnyy-kabinet-dom-ru' }, { type: 'OFFICIAL_SITE', slug: 'official-site-domru' }, { type: 'SPEED_TEST', slug: 'proverit-skorost-interneta' }, { type: ROUTER_PAGE_TYPE, slug: ROUTER_PAGE_SLUG }];
+  const supported = [...releaseOneGlobalPages, { type: 'FAQ', slug: 'faq' }, { type: 'ACCOUNT', slug: 'lichnyy-kabinet-dom-ru' }, { type: 'OFFICIAL_SITE', slug: 'official-site-domru' }, { type: 'SPEED_TEST', slug: 'proverit-skorost-interneta' }, { type: ROUTER_PAGE_TYPE, slug: ROUTER_PAGE_SLUG }, { type: MOVIX_PAGE_TYPE, slug: MOVIX_PAGE_SLUG }];
   if (pagesByType.size !== globalPages.length || globalPages.some(p => !supported.some(e => e.type === p.type))) {
     throw new Error(`Release 1 требует ровно ${releaseOneGlobalPages.length} опубликованные общие страницы`);
   }
@@ -146,8 +148,9 @@ function expectedReleaseOneRoutes(cities: CityView[], globalPages: PageView[]): 
   const occupiedPaths = new Set(['/']);
   for (const expected of supported) {
     const page = pagesByType.get(expected.type);
-    if (!page && ['ACCOUNT','OFFICIAL_SITE','SPEED_TEST','EQUIPMENT_ROUTER','FAQ'].includes(expected.type)) continue;
+    if (!page && ['ACCOUNT','OFFICIAL_SITE','SPEED_TEST','EQUIPMENT_ROUTER','EQUIPMENT_TV_BOX','FAQ'].includes(expected.type)) continue;
     if (page?.type === ROUTER_PAGE_TYPE) assertRouterPage(page.content);
+    if (page?.type === MOVIX_PAGE_TYPE) assertMovixPage(page.content);
     if (page?.type === 'SPEED_TEST') assertSpeedTestPage(page.content);
     if (page?.type === 'OFFICIAL_SITE') assertOfficialSitePage(page.content);
     if (page?.type === 'ACCOUNT') assertAccountPage(page.content);
