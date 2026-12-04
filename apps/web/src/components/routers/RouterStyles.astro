@@ -1,7 +1,7 @@
 <style is:global>
   body:has(.router-page) { padding-bottom: 0; }
   .general-home-page > main:has(.router-page) { padding: 0; }
-  .router-page { display: flex; flex-direction: column; gap: 48px; width: min(1360px, calc(100% - 80px)); margin: 24px auto 48px; color: #18202a; font-family: 'Geist Variable', sans-serif; }
+  .router-page { display: flex; flex-direction: column; gap: 24px; width: min(1360px, calc(100% - 32px)); margin: 24px auto; color: #18202a; font-family: 'Geist Variable', sans-serif; }
   .router-page [hidden] { display: none !important; }
   .router-page :is(a, button, [tabindex]):focus-visible { outline: 3px solid #1769aa; outline-offset: 3px; }
   .router-page :is(h1, h2, h3, p) { overflow-wrap: anywhere; }
@@ -68,7 +68,7 @@
   .router-mesh-specs li + li { border-left: 1px solid #dcecf7; }
   .router-mesh-specs img { flex: 0 0 24px; }
   @media (max-width: 1100px) {
-    .router-page { width: min(720px, calc(100% - 48px)); gap: 32px; margin-block: 16px 32px; }
+    .router-page { width: min(720px, calc(100% - 32px)); }
     .router-hero { grid-template-columns: minmax(0, 1fr); gap: 16px; }
     .router-hero h1 { max-width: 520px; white-space: normal; }
     .router-hero-copy { gap: 20px; }
@@ -85,8 +85,6 @@
     .router-mesh-specs li + li { border: 0; }
   }
   @media (max-width: 620px) {
-    .router-page { width: calc(100% - 32px); gap: 32px; }
-    .router-hero { padding: 0; }
     .router-hero-copy, .router-section { gap: 16px; }
     .router-hero h1 { margin-top: -8px; font-size: 30px; line-height: 1.08; }
     .router-actions { display: grid; gap: 4px; }
@@ -109,6 +107,5 @@
   }
   @media (max-width: 360px) {
     .router-hero h1 { font-size: 26px; }
-    .router-page { width: calc(100% - 24px); }
   }
 </style>

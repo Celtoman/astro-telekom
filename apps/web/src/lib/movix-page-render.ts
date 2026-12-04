@@ -46,7 +46,7 @@ export function renderMovixIntro(c: MovixPageContent, o: Options) {
   const hero = c.hero;
   const pills = [['models', hero.models], ['resolution', hero.resolution], ['warranty', hero.warranty]];
   return `<section class="movix-hero" aria-labelledby="movix-title"><div class="movix-hero-copy">
-    <p class="movix-eyebrow">${e(hero.eyebrow)}</p><h1 id="movix-title">${e(hero.h1)}</h1><p>${e(hero.intro)}</p>
+    <div class="movix-hero-heading"><p class="movix-eyebrow">${e(hero.eyebrow)}</p><h1 id="movix-title">${e(hero.h1)}</h1></div><p>${e(hero.intro)}</p>
     <ul class="movix-pills">${pills.map(([name, text]) => `<li>${icon(o, name, 20)}${e(text)}</li>`).join('')}</ul>
     <div class="movix-hero-actions">${actionLink(o, 'movix-models', hero.choose, true)}${actionLink(o, 'movix-comparison', c.catalog.compare)}</div>
   </div>${image(o, 'hero', 'Телевизор, приставка и пульт Movix', 700, 444, true)}</section>
@@ -57,8 +57,8 @@ export function renderMovixIntro(c: MovixPageContent, o: Options) {
       const m = movixCatalogV1[key], offer = c.offers[key];
       const memory = `${m.values.ram.split(' ')[0]} / ${m.values.storage}`;
       const summary = [['Изображение', m.values.dolbyVision === 'Есть' ? '4K, Dolby Vision' : '4K, HDR10'], ['Память', memory], ['Подключение', m.values.ethernet === 'Нет' ? 'Wi-Fi' : 'Wi-Fi, Ethernet']];
-      return `<article class="movix-model" data-movix-model="${key}">${image(o, m.image, m.name, 363, 363)}<div class="movix-model-copy">
-        <p class="movix-model-kicker">${e(offer.title)}</p><h3>${e(m.name)}</h3><p>${e(offer.body)}</p>
+      return `<article class="movix-model" data-movix-model="${key}"><div class="movix-model-media">${image(o, m.image, m.name, key === 'movix-pro' ? 400 : 724, key === 'movix-pro' ? 284 : 529)}</div><div class="movix-model-copy">
+        <div class="movix-model-heading"><p class="movix-model-kicker">${e(offer.title)}</p><h3>${e(m.name)}</h3><p class="movix-model-description">${e(offer.body)}</p></div>
         <dl>${summary.map(([label, value]) => `<div><dt>${label}</dt><dd>${e(value)}</dd></div>`).join('')}</dl>
         <div class="movix-model-bottom"><p class="movix-price">${e(offer.price)}</p>${offer.installment ? `<p>${e(offer.installment)}</p>` : ''}
         <div class="movix-model-actions">${orderButton(c, key, o)}<button type="button" class="movix-link" aria-label="${e(`${c.catalog.details} ${m.name}`)}" data-movix-details="${key}" ${o.interactive === false ? 'disabled' : ''}>${e(c.catalog.details)}</button></div></div></div></article>`;
@@ -70,8 +70,8 @@ function renderComparison(c: MovixPageContent, o: Options) {
   const total = movixComparisonGroups.reduce((count, group) => count + group.fields.length, 0);
   return `<section id="movix-comparison" tabindex="-1" aria-labelledby="movix-comparison-title"><h2 id="movix-comparison-title">${e(c.comparison.title)}</h2><p>${e(c.comparison.intro)}</p>
     <div class="movix-comparison-toolbar"><label><input type="checkbox" data-movix-differences ${o.interactive === false ? 'disabled' : ''}><span>${e(c.comparison.differences)}</span></label><span data-movix-count aria-live="polite">${total} параметров</span></div>
-    <table class="movix-compare-table" aria-label="${e(c.comparison.title)}"><thead role="rowgroup"><tr role="row"><th class="movix-compare-corner" scope="col" role="columnheader">Параметр</th>${modelHeaders}</tr></thead>
-    ${movixComparisonGroups.map(group => `<tbody role="rowgroup" data-movix-comparison-group><tr role="row" class="movix-compare-category"><th role="rowheader" scope="rowgroup" colspan="4">${e(group.title)}</th></tr>${group.fields.map(([field, label]) => {
+    <table class="movix-compare-table" aria-label="${e(c.comparison.title)}"><colgroup><col class="movix-compare-label-col"><col span="3"></colgroup><thead role="rowgroup"><tr role="row"><th class="movix-compare-corner" scope="col" role="columnheader">Параметр</th>${modelHeaders}</tr></thead>
+    ${movixComparisonGroups.map(group => `<tbody role="rowgroup" data-movix-comparison-group><tr role="row" class="movix-compare-category"><th role="rowheader" scope="rowgroup">${e(group.title)}</th><td colspan="3" aria-hidden="true"></td></tr>${group.fields.map(([field, label]) => {
       const values = movixModelKeys.map(key => movixCatalogV1[key].values[field]);
       return `<tr role="row" data-movix-compare-row ${new Set(values).size === 1 ? 'data-movix-common' : ''}><th role="rowheader" scope="row">${e(label)}</th>${values.map(v => `<td role="cell">${e(v)}</td>`).join('')}</tr>`;
     }).join('')}</tbody>`).join('')}</table><p class="movix-note">${e(c.comparison.note)}</p></section>`;
@@ -94,9 +94,9 @@ function renderFeatures(c: MovixPageContent, o: Options) {
 function renderEntertainment(c: MovixPageContent, o: Options) {
   const data = c.entertainment;
   return `<section class="movix-entertainment" aria-labelledby="movix-entertainment-title"><h2 id="movix-entertainment-title">${e(data.title)}</h2><p>${e(data.intro)}</p>
-    <h3 id="movix-cinemas-title">${e(data.cinemasTitle)}</h3><div class="movix-entertainment-rail movix-cinemas" aria-labelledby="movix-cinemas-title" tabindex="0">${data.cinemas.map((card, index) => `<article>${image(o, `cinema-${cinemaAssets[index]}`, '', 344, 115)}<div><h4>${e(card.title)}</h4><p>${e(card.body)}</p></div></article>`).join('')}</div>
-    <h3 id="movix-channels-title">${e(data.categoryTitle)}</h3><p>${e(data.categoryIntro)}</p><div class="movix-entertainment-rail movix-categories" aria-labelledby="movix-channels-title" tabindex="0">${data.categories.map((card, index) => `<article><div><h4>${e(card.title)}</h4><p>${e(card.body)}</p></div>${image(o, `category-${categoryAssets[index]}`, '', 261, 174)}</article>`).join('')}</div>
-    <ul class="movix-channel-list" aria-label="Примеры телеканалов Movix" tabindex="0">${channels.map(([key, name, slug]) => `<li><a ${o.interactive === false ? 'aria-disabled="true"' : `href="https://movix.ru/television/${slug}" target="_blank" rel="noopener noreferrer"`}>${image(o, `channel-${key}`, name, 104, 59)}</a></li>`).join('')}</ul>
+    <div class="movix-entertainment-group"><h3 id="movix-cinemas-title">${e(data.cinemasTitle)}</h3><div class="movix-entertainment-scroll"><p class="movix-rail-hint">${data.cinemas.length} онлайн-кинотеатров · Листайте <span aria-hidden="true">→</span></p><div class="movix-entertainment-rail movix-cinemas" aria-labelledby="movix-cinemas-title" tabindex="0">${data.cinemas.map((card, index) => `<article>${image(o, `cinema-${cinemaAssets[index]}`, '', 320, 107)}<div><h4>${e(card.title)}</h4><p>${e(card.body)}</p></div></article>`).join('')}</div></div></div>
+    <div class="movix-entertainment-group"><div class="movix-channels-heading"><h3 id="movix-channels-title">${e(data.categoryTitle)}</h3><p>${e(data.categoryIntro)}</p></div><div class="movix-entertainment-scroll"><p class="movix-rail-hint">${data.categories.length} категорий · Листайте <span aria-hidden="true">→</span></p><div class="movix-entertainment-rail movix-categories" aria-labelledby="movix-channels-title" tabindex="0">${data.categories.map((card, index) => `<article><div><h4>${e(card.title)}</h4><p>${e(card.body)}</p></div>${image(o, `category-${categoryAssets[index]}`, '', 214, 144)}</article>`).join('')}</div></div>
+    <div class="movix-entertainment-scroll"><p class="movix-rail-hint">${channels.length} каналов · Листайте <span aria-hidden="true">→</span></p><ul class="movix-channel-list" aria-label="Примеры телеканалов Movix" tabindex="0">${channels.map(([key, name, slug]) => `<li><a ${o.interactive === false ? 'aria-disabled="true"' : `href="https://movix.ru/television/${slug}" target="_blank" rel="noopener noreferrer"`}>${image(o, `channel-${key}`, name, 104, 59)}</a></li>`).join('')}</ul></div></div>
   </section>`;
 }
 

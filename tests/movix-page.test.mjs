@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
@@ -12,6 +13,7 @@ const { speedTestSource } = require('./helpers/speed-test-source.cjs');
 const { SiteCatalogService } = require('../apps/api/dist/site-catalog.service.js');
 const { globalPageType } = require('../apps/api/dist/serving-publication-context.js');
 const { validateMovixPage } = require('../apps/api/dist/movix-page.js');
+const { movixCatalogV1 } = require('../apps/api/dist/movix-catalog-v1.js');
 const content = require('../apps/api/src/assets/movix-page-v1.json');
 
 function renderCatalog(includeMovix = true) {
@@ -35,6 +37,23 @@ test('Movix preserves historical inventories and one global owner for the live r
   assert.equal(globalPageType('kazan/movix'), null);
   assert.deepEqual(validateMovixPage(content), []);
   assert.throws(() => validateMovixPage({ ...content, offers: { ...content.offers, other: content.offers.movix } }));
+});
+
+test('Movix cards, detail covers and channel logos have distinct non-placeholder images', async () => {
+  const assetDir = new URL('../apps/web/public/images/movix/v1/', import.meta.url);
+  const models = Object.values(movixCatalogV1);
+  const channels = ['first', 'match', 'carousel', 'russia-1', 'ntv', 'sts', 'tnt', 'friday', 'mosfilm', 'domashniy', 'ren', 'fifth', 'tv-3', 'russia-24', 'russia-k'];
+  for (const names of [models.map(model => model.image), models.map(model => model.gallery[0][0]), channels.map(channel => `channel-${channel}`)]) {
+    const hashes = new Set();
+    for (const name of names) {
+      const bytes = await readFile(new URL(`${name}.webp`, assetDir));
+      assert.equal(bytes.toString('ascii', 8, 12), 'WEBP', name);
+      assert.ok(bytes.length > 100, `${name} must not be a placeholder`);
+      const digest = createHash('sha256').update(bytes).digest('hex');
+      assert.ok(!hashes.has(digest), `${name} duplicates another image in the group`);
+      hashes.add(digest);
+    }
+  }
 });
 
 test('Movix published Astro HTML and CMS preview share the approved models, comparison and prices', { timeout: 180_000 }, async () => {
