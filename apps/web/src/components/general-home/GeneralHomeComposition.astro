@@ -45,7 +45,7 @@ const display = publicDisplayForCatalog(site, home);
 </div>
 {city && <AddressForm {apiUrl} siteSlug={site.slug} pageSlug="" {city} {site} presentation="dialog" dialogId={addressDialogId} />}
 <style is:global>
-  .general-home-composition { display: flex; flex-direction: column; gap: 24px; width: min(1360px, calc(100% - 32px)); margin: 0 auto; }
+  .general-home-composition { display: flex; flex-direction: column; gap: var(--ui-section-gap); width: min(1360px, calc(100% - 32px)); margin: 0 auto; }
   .general-home-composition [data-general-home-hero] { padding: 0; }
   .general-home-composition [data-general-home-hero] .hero-container { width: 100%; }
   @media (max-width: 1100px) { .general-home-composition { width: min(720px, calc(100% - 32px)); } }

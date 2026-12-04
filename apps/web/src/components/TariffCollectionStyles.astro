@@ -1,6 +1,6 @@
 <style is:global>
   html[data-tariff-collections-js] .tariff-collection:not([data-collection-prepared]) { visibility: hidden; }
-  .tariff-collection { width: min(1360px, calc(100% - 64px)); margin: 32px auto 64px; border-radius: 26px; background: #eef8ff; color: #18202a; }
+  .tariff-collection { width: min(1360px, calc(100% - 64px)); margin-inline: auto; border-radius: 26px; background: #eef8ff; color: #18202a; }
   .tariff-collection * { box-sizing: border-box; }
   .tariff-collection [hidden] { display: none !important; }
   .collection-container { padding: 32px; }
@@ -76,7 +76,7 @@
   @media (max-width: 620px) { .collection-filter-row { flex-direction: column; gap: 8px; } .collection-filter-track { flex: auto; width: calc(100% + 6px); } .collection-reset { align-self: flex-start; } }
   @media (max-width: 1100px) { .tariff-collection { width: min(720px, calc(100% - 48px)); } .collection-container { padding: 24px; } .collection-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .collection-card { min-height: 523px; } .collection-card:nth-child(3):not(:has(.collection-badge)) { padding-top: 20px; } .collection-card-gaming { min-height: 485px; } }
   @media (max-width: 620px) {
-    .tariff-collection { width: calc(100% - 32px); margin: 24px auto 40px; border-radius: 20px; }
+    .tariff-collection { width: calc(100% - 32px); border-radius: 20px; }
     .collection-container { padding: 16px; }
     .tariff-collection h2 { font-size: 24px; line-height: 29px; letter-spacing: -.8px; }
     .collection-intro { margin: 24px 0; }

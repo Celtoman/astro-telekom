@@ -1,5 +1,5 @@
 <style is:global>
-  .city-home-composition { display: flex; flex-direction: column; gap: 24px; width: min(1360px, calc(100% - 32px)); margin: 0 auto; min-width: 0; }
+  .city-home-composition { display: flex; flex-direction: column; gap: var(--ui-section-gap); width: min(1360px, calc(100% - 32px)); margin: 0 auto; min-width: 0; }
   .city-home-composition > * { min-width: 0; }
   .city-home-composition > [data-city-block="hero"] .home-hero { padding: 0; }
   .city-home-composition > [data-city-block="hero"] .hero-container { width: 100%; margin: 0; }
@@ -10,7 +10,7 @@
   .city-section-intro { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
   .city-section-intro h2, .city-contacts h2 { margin: 0; font-size: 32px; font-weight: 700; line-height: 38px; letter-spacing: -1.1px; overflow-wrap: anywhere; }
   .city-section-intro p { margin: 0; color: #526071; font-size: 16px; line-height: 24px; overflow-wrap: anywhere; }
-  .city-comparison { display: flex; flex-direction: column; gap: 28px; padding: 38px 36px; border-radius: 28px; background: #fff; box-shadow: 0 8px 24px rgb(21 40 66 / 5%); }
+  .city-comparison { display: flex; flex-direction: column; gap: 28px; padding: 0 36px; border-radius: 28px; background: #fff; box-shadow: 0 8px 24px rgb(21 40 66 / 5%); }
   .comparison-sort-row, .comparison-sort-control, .comparison-scroll-hint, .comparison-static-label, .comparison-tv-compact { display: none; }
   .comparison-scroll { position: relative; min-width: 0; width: 100%; overflow-x: auto; overscroll-behavior-x: contain; margin-block: -10px; }
   .comparison-scroll:focus-visible { outline: 3px solid #1769aa; outline-offset: 3px; border-radius: 16px; }
@@ -52,7 +52,7 @@
   .city-comparison .home-action:active, .city-contacts .home-action:active { background: #ad1916; }
   .comparison-connect { width: 140px; max-width: 100%; }
   .city-comparison button:focus-visible, .city-contacts :is(button, a):focus-visible, .city-regional-cities a:focus-visible { outline: 3px solid #1769aa; outline-offset: 3px; }
-  .city-regional-cities { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; padding: 48px; border-radius: 26px; background: #fff; }
+  .city-regional-cities { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; padding: 0 48px; border-radius: 26px; background: #fff; }
   .city-region-chip { display: inline-flex; align-items: center; gap: 8px; max-width: min(260px, 100%); margin-top: -8px; padding: 8px 12px; border-radius: 999px; background: #eaf7ff; font-size: 14px; line-height: 20px; }
   .city-region-chip img { flex: 0 0 20px; }
   .city-region-chip span { min-width: 0; overflow-wrap: anywhere; }
@@ -88,7 +88,7 @@
   .city-sr-only { position: absolute; left: 0; top: 0; width: 1px; height: 1px; margin: -1px; overflow: hidden; padding: 0; border: 0; clip: rect(0,0,0,0); white-space: nowrap; }
   @media (max-width: 1100px) {
     .city-home-composition { width: min(720px, calc(100% - 32px)); }
-    .city-comparison { padding: 24px; }
+    .city-comparison { padding: 0 24px; }
     .comparison-sort-row { display: flex; align-items: center; gap: 24px; }
     .comparison-sort-control { display: flex; align-items: center; gap: 24px; font-size: 14px; font-weight: 600; line-height: 20px; }
     .comparison-select { position: relative; display: flex; align-items: center; width: 256px; max-width: 100%; min-height: 44px; padding: 1px 36px 1px 12px; border: 1px solid #f0f3f6; border-radius: 14px; background: #fff; }
@@ -99,7 +99,7 @@
     .comparison-scroll-hint { display: block; margin: 0; color: #526071; font-size: 12px; line-height: 16px; }
     .comparison-scroll thead button { display: none; }
     .comparison-static-label { display: inline; }
-    .city-regional-cities { padding: 32px; }
+    .city-regional-cities { padding: 0 32px; }
     .city-contacts { padding: 24px; }
     .city-contact-card { min-height: 341px; padding: 20px; }
     .city-contact-schedules { grid-template-columns: 1fr; }
@@ -107,7 +107,7 @@
   }
   @media (max-width: 620px) {
     .city-section-intro h2, .city-contacts h2 { font-size: 24px; line-height: 29px; letter-spacing: -.8px; }
-    .city-comparison { gap: 24px; padding: 16px; }
+    .city-comparison { gap: 24px; padding: 0 16px; }
     .comparison-sort-row { flex-direction: column; align-items: flex-start; gap: 24px; }
     .comparison-sort-control { flex-direction: column; align-items: flex-start; gap: 8px; }
     .comparison-scroll { margin-block: -6px; }
@@ -122,7 +122,7 @@
     .comparison-tv-wide { display: none; }
     .comparison-tv-compact { display: inline; }
     .comparison-connect { width: 148px; }
-    .city-regional-cities { padding: 20px; gap: 20px; }
+    .city-regional-cities { padding: 0 20px; gap: 20px; }
     .city-region-chip { margin-top: -4px; }
     .city-contacts { padding: 16px; gap: 20px; }
     .city-contact-groups { flex-direction: column; gap: 12px; }

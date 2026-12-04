@@ -1,7 +1,6 @@
 <style is:global>
   body:has(.movix-page) { padding-bottom: 0; }
-  .general-home-page > main:has(.movix-page) { padding: 0; }
-  .movix-page { --movix-blue: #eef8ff; --movix-border: #dcecf7; --movix-ink: #18202a; --movix-text: #526071; --movix-accent: #e0231e; color: var(--movix-ink); width: min(1360px, calc(100% - 32px)); margin: 24px auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; font-family: 'Geist Variable', sans-serif; }
+  .movix-page { --movix-blue: #eef8ff; --movix-border: #dcecf7; --movix-ink: #18202a; --movix-text: #526071; --movix-accent: #e0231e; color: var(--movix-ink); width: min(1360px, calc(100% - 32px)); margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--ui-section-gap); font-family: 'Geist Variable', sans-serif; }
   .movix-page [hidden] { display: none !important; }
   .movix-page :is(a, button, input, [tabindex]):focus-visible { outline: 2px solid #1769aa; outline-offset: 3px; }
   .movix-page :is(h1, h2, h3, h4, p, dl, dd, figure) { margin: 0; }
@@ -13,7 +12,7 @@
   .movix-page h4 { font-size: 20px; line-height: 25px; letter-spacing: -.2px; }
   .movix-page h2 + p { margin-top: 12px; color: var(--movix-text); line-height: 24px; }
   .movix-page [id^="movix-"] { scroll-margin-top: 24px; }
-  .movix-hero { display: grid; grid-template-columns: minmax(0, 612fr) minmax(0, 700fr); align-items: center; gap: 48px; padding-block: 24px 48px; }
+  .movix-hero { display: grid; grid-template-columns: minmax(0, 612fr) minmax(0, 700fr); align-items: center; gap: 48px; }
   .movix-hero > img { width: 100%; height: auto; aspect-ratio: 700 / 444; object-fit: cover; border-radius: 24px; }
   .movix-hero-copy { display: grid; gap: 24px; }
   .movix-hero-heading { display: grid; gap: 12px; }
@@ -30,8 +29,7 @@
   .movix-link { color: var(--movix-ink); background: transparent; padding-inline: 8px; }
   .movix-link:hover { color: #1769aa; text-decoration: underline; }
   .movix-page :is(button:disabled, a[aria-disabled=true]) { cursor: default; }
-  .movix-models { padding-block: 32px; }
-  .movix-heading { display: grid; grid-template: auto auto / minmax(0, 1fr) auto; align-items: center; gap: 16px 24px; margin-bottom: 16px; }
+  .movix-heading { display: grid; grid-template: auto auto / minmax(0, 1fr) auto; align-items: start; gap: 16px 24px; margin-bottom: 16px; }
   .movix-heading > .movix-link { grid-column: 2; grid-row: 1; }
   .movix-page .movix-heading > p { grid-column: 1 / -1; margin: 0; }
   .movix-rail-hint { display: none; }
@@ -54,7 +52,6 @@
   .movix-model-bottom .movix-price + p { color: var(--movix-text); font-size: 14px; line-height: 20px; }
   .movix-model-actions { margin-top: 4px; }
   .movix-model-actions .movix-primary { flex: 1; }
-  #movix-comparison { padding-block: 40px 48px; }
   .movix-comparison-toolbar { margin: 32px 0; display: flex; gap: 8px; justify-content: space-between; align-items: center; color: var(--movix-text); font-size: 14px; line-height: 20px; }
   .movix-comparison-toolbar label { min-height: 44px; display: flex; align-items: center; gap: 8px; font-weight: 650; color: var(--movix-ink); cursor: pointer; }
   .movix-comparison-toolbar input { appearance: none; width: 36px; height: 20px; margin: 0; border-radius: 16px; background: var(--movix-text); position: relative; cursor: pointer; }
@@ -70,7 +67,6 @@
   .movix-compare-table thead, .movix-compare-table tbody th, .movix-compare-category { background: var(--movix-blue); }
   .movix-compare-table small { display: block; margin-top: 4px; color: var(--movix-text); font-size: 14px; font-weight: 400; line-height: 20px; }
   .movix-page .movix-note { margin-top: 32px; color: var(--movix-text); font-size: 14px; line-height: 20px; }
-  .movix-page section[aria-labelledby=movix-about-title] { padding-block: 32px 40px; }
   .movix-page #movix-about-title + p { margin-top: 14px; font-size: 18px; line-height: 26px; }
   .movix-about-grid { margin-top: 28px; display: grid; grid-template-columns: minmax(0, 600fr) repeat(2, minmax(0, 364fr)); gap: 16px; }
   .movix-about-grid article, .movix-feature { overflow: hidden; position: relative; border-radius: 24px; }
@@ -86,7 +82,6 @@
   .movix-stat-channels strong { font-size: 62px; line-height: 65px; }
   .movix-stat p { font-weight: 700; font-size: 24px; line-height: 29px; }
   .movix-stat small { color: var(--movix-text); font-size: 16px; line-height: 24px; }
-  .movix-page section[aria-labelledby=movix-features-title] { padding-block: 32px 36px; }
   .movix-feature-grid { display: grid; grid-template-columns: minmax(0, 444fr) minmax(0, 330fr) minmax(0, 54fr) minmax(0, 484fr); gap: 16px; margin-top: 22px; }
   .movix-feature { min-height: 262px; background: var(--movix-blue); }
   .movix-feature div { position: relative; z-index: 1; padding: 22px; }
@@ -114,7 +109,7 @@
   .movix-categories article { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 49%); align-items: center; min-height: 144px; }
   .movix-categories article > div { padding: 12px 12px 12px 16px; }
   .movix-categories img { width: 100%; height: 100%; min-height: 0; object-fit: cover; clip-path: polygon(18% 0, 100% 0, 100% 100%, 0 100%); }
-  .movix-channel-list { display: flex; gap: 12px; overflow-x: auto; padding: 8px 0 16px; margin: 0; list-style: none; scrollbar-width: thin; }
+  .movix-channel-list { display: flex; gap: 12px; overflow-x: auto; padding: 8px 0 0; margin: 0; list-style: none; scrollbar-width: thin; }
   .movix-channel-list li { flex: 0 0 120px; }
   .movix-channel-list a { display: block; padding: 9px 7px; border: 1px solid var(--movix-border); border-radius: 14px; }
   .movix-channel-list img { width: 100%; height: auto; aspect-ratio: 104 / 59; object-fit: contain; border-radius: 8px; }
@@ -183,14 +178,13 @@
   @media (max-width: 620px) {
     .movix-page h2 { font-size: 24px; line-height: 29px; letter-spacing: -.8px; }
     .movix-page h3 { font-size: 20px; line-height: 25px; letter-spacing: -.2px; }
-    .movix-hero { padding-block: 16px 32px; gap: 20px; }
+    .movix-hero { gap: 20px; }
     .movix-hero h1 { font-size: 28px; line-height: 31px; letter-spacing: -1.1px; white-space: pre-line; }
     .movix-hero-copy { gap: 16px; }
     .movix-hero-copy > p { font-size: 16px; line-height: 24px; }
     .movix-pills { flex-direction: column; align-items: flex-start; }
     .movix-hero-actions, .movix-model-actions { display: grid; gap: 12px; }
     .movix-model-actions { gap: 8px; }
-    .movix-models { padding-block: 24px; }
     .movix-heading { grid-template: auto / minmax(0, 1fr); gap: 8px; }
     .movix-heading > .movix-link { grid-column: auto; grid-row: auto; justify-self: start; }
     .movix-page .movix-rail-hint { display: block; margin-bottom: 12px; color: var(--movix-text); font-size: 12px; line-height: 16px; }
@@ -200,7 +194,6 @@
     .movix-model-media { flex-basis: auto; }
     .movix-model-description { min-height: 72px; }
     .movix-model-actions .movix-link { border: 1px solid var(--movix-border); background: white; }
-    #movix-comparison { padding-block: 24px 28px; }
     .movix-comparison-toolbar, .movix-page .movix-note { margin-block-start: 24px; }
     .movix-comparison-toolbar { margin-block-end: 24px; }
     .movix-compare-table, .movix-compare-table :is(thead, tbody) { display: block; }
@@ -214,7 +207,6 @@
     .movix-compare-table thead th { padding-block: 12px; }
     .movix-compare-table [data-movix-compare-row] th { padding-bottom: 2px; border-bottom: 0; }
     .movix-compare-table [data-movix-compare-row] td { padding-top: 2px; }
-    .movix-page :is(section[aria-labelledby=movix-about-title], section[aria-labelledby=movix-features-title]) { padding-block: 24px 28px; }
     .movix-page #movix-about-title + p { margin-top: 12px; font-size: 16px; line-height: 24px; }
     .movix-about-grid, .movix-feature-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
     .movix-about-grid { margin-top: 20px; }
@@ -241,7 +233,6 @@
     .movix-cinemas article { min-height: 207px; }
     .movix-categories article { min-height: 114px; grid-template-columns: minmax(0, 1fr) minmax(0, calc(100% - 195px)); }
     .movix-categories article > div { padding-block: 10px; }
-    .movix-channel-list { padding-block: 8px 16px; }
     .movix-page .address-only-copy { gap: 12px; }
     .movix-page .address-only-heading { margin-bottom: 12px; }
     .movix-page .address-only-heading h2 { font-size: 20px; line-height: 25px; letter-spacing: -.2px; }

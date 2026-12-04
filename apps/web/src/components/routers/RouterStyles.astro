@@ -1,12 +1,11 @@
 <style is:global>
   body:has(.router-page) { padding-bottom: 0; }
-  .general-home-page > main:has(.router-page) { padding: 0; }
-  .router-page { display: flex; flex-direction: column; gap: 24px; width: min(1360px, calc(100% - 32px)); margin: 24px auto; color: #18202a; font-family: 'Geist Variable', sans-serif; }
+  .router-page { display: flex; flex-direction: column; gap: var(--ui-section-gap); width: min(1360px, calc(100% - 32px)); margin-inline: auto; color: #18202a; font-family: 'Geist Variable', sans-serif; }
   .router-page [hidden] { display: none !important; }
   .router-page :is(a, button, [tabindex]):focus-visible { outline: 3px solid #1769aa; outline-offset: 3px; }
   .router-page :is(h1, h2, h3, p) { overflow-wrap: anywhere; }
   .router-page :is(#router-catalog, #router-comparison, #router-mesh, #router-consultation) { scroll-margin-top: 20px; }
-  .router-hero { display: grid; grid-template-columns: 45% minmax(0, 1fr); align-items: center; gap: 48px; padding-block: 16px; }
+  .router-hero { display: grid; grid-template-columns: 45% minmax(0, 1fr); align-items: center; gap: 48px; }
   .router-hero-copy, .router-section { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
   .router-hero h1 { margin: -12px 0 0; font-size: clamp(32px, 3.35vw, 48px); font-weight: 800; line-height: 1.05; letter-spacing: -.05em; white-space: pre-line; }
   .router-hero p.router-eyebrow { color: #d1221d; text-transform: uppercase; font-size: 13px; font-weight: 700; line-height: 18px; letter-spacing: .8px; }

@@ -27,7 +27,7 @@ const monthWord = (count: number) => {
 ---
 
 <article class="tariff-detail" data-tariff-detail>
-  <div class="container">
+  <div class="container tariff-intro">
     <nav class="breadcrumbs" aria-label="Хлебные крошки">
       <a href="/">Главная</a><span aria-hidden="true">/</span><a href={publicHtmlPath(city.slug)}>{city.name}</a><span aria-hidden="true">/</span><span aria-current="page">{tariff.name}</span>
     </nav>
@@ -180,12 +180,13 @@ const monthWord = (count: number) => {
 </article>
 
 <style>
+  .tariff-detail, .tariff-intro { display: flex; flex-direction: column; gap: var(--ui-section-gap); }
   .tariff-detail { background: #f6f7f9; }
   .container { width: min(1200px, calc(100% - 32px)); margin: 0 auto; }
-  .breadcrumbs { display: flex; flex-wrap: wrap; gap: 8px; padding: 22px 0 4px; color: #697789; font-size: 14px; }
+  .breadcrumbs { display: flex; flex-wrap: wrap; gap: 8px; color: #697789; font-size: 14px; }
   .breadcrumbs a { color: #334155; text-decoration: none; }
   .breadcrumbs a:hover { color: #c91f5c; }
-  .tariff-hero { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(300px, .6fr); gap: 18px; padding: 18px 0 34px; }
+  .tariff-hero { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(300px, .6fr); gap: 18px; }
   .tariff-copy, .price-panel { border: 1px solid #dcecf7; border-radius: 30px; background: #eaf7ff; box-shadow: 0 18px 50px rgb(21 40 66 / 8%); }
   .tariff-copy { padding: clamp(28px, 4vw, 52px); }
   .tariff-labels { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
@@ -206,8 +207,8 @@ const monthWord = (count: number) => {
   .price-panel .button { width: 100%; margin-top: 18px; }
   button.button { border: 0; cursor: pointer; font: inherit; }
   .price-panel small { margin-top: 16px; color: #697789; line-height: 1.45; }
-  .section { padding: 64px 0; }
-  .section h2 { margin: 10px 0 28px; font-size: clamp(32px, 4vw, 46px); line-height: 1.08; letter-spacing: -.04em; }
+  .section:is(.soft-section, .address-section) { padding-block: 64px; }
+  .section h2 { margin: 0 0 28px; font-size: clamp(32px, 4vw, 46px); line-height: 1.08; letter-spacing: -.04em; }
   .details-section { display: grid; grid-template-columns: .65fr 1.35fr; gap: 56px; }
   .details-copy { margin: 0; color: #334155; font-size: 19px; line-height: 1.65; white-space: pre-line; }
   .soft-section, .address-section { background: #edf4fb; }
@@ -246,6 +247,6 @@ const monthWord = (count: number) => {
     .container { width: min(100% - 20px, 1200px); }
     .tariff-copy, .price-panel { border-radius: 22px; padding: 24px 20px; }
     .tariff-facts, .cards { grid-template-columns: 1fr; }
-    .section { padding: 48px 0; }
+    .section:is(.soft-section, .address-section) { padding-block: 48px; }
   }
 </style>
