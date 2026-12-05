@@ -4,6 +4,7 @@ const { existsSync } = require('node:fs');
 const { join } = require('node:path');
 const load = name => existsSync(join(__dirname, `../apps/api/dist/${name}.js`)) ? require(`../apps/api/dist/${name}.js`) : {};
 const policy = load('public-route-policy');
+const { publicationSource } = require('./helpers/publication-source.cjs');
 const view = load('address-page-view');
 const model = load('address-page-model');
 const defaults = load('address-page-defaults');
@@ -17,14 +18,14 @@ const template = () => {
 };
 
 test('historical snapshots preserve the previous route inventory until ADDRESS is explicitly enabled', () => {
-  const routes = policy.buildReleaseOneRoutes(cities(), globals());
+  const routes = policy.buildReleaseOneRoutes(cities(), publicationSource().globalPages);
   assert.equal(routes.length, 3 + 3 + 6);
   assert.equal(routes.filter(x => x.kind === 'CITY_ADDRESS_CHECK').length, 0);
 });
 
 test('new snapshots contain exactly one ADDRESS route per published city and preserve tariff routes', () => {
   const routes = policy.buildReleaseOneRoutes(cities(), globals(), { addressCheck: true });
-  assert.equal(routes.length, 2 * 3 + 3 + 6);
+  assert.equal(routes.length, 2 * 3 + 3 + 5);
   assert.deepEqual(routes.filter(x => x.kind === 'CITY_ADDRESS_CHECK').map(x => ({ id: x.id, path: x.path, citySlug: x.citySlug })), cities().map(x => ({ id: 'CITY_ADDRESS_CHECK', path: `/${x.slug}/${slug}`, citySlug: x.slug })));
   assert.equal(routes.filter(x => x.kind === 'CITY_TARIFF_DETAIL').length, 3);
 });

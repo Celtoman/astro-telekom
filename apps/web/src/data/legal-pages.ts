@@ -1,3 +1,5 @@
+import { LEGACY_COOKIE_POLICY_SLUG } from '../../../api/src/global-page-paths.ts';
+
 export interface LegalSection {
   title: string;
   paragraphs: string[];
@@ -8,7 +10,7 @@ type LegalPageType = 'PRIVACY' | 'PERSONAL_DATA_CONSENT' | 'COOKIE_POLICY';
 const operator = 'ИП Кочергин Александр Андреевич, ИНН 165038398334, ОГРНИП 323169000159136, адрес: г. Набережные Челны, переулок Энергетиков, д. 2, офис 7';
 const connectionRecipient = 'АО «ЭР-Телеком Холдинг» (бренд Дом.ру) и (или) официальный партнер АО «ЭР-Телеком Холдинг» — ИП Горбушин Алексей Александрович, ИНН 635003964992, ОГРНИП 316631300113332';
 
-export function legalSections(type: string, domain: string): LegalSection[] {
+export function legalSections(type: string, domain: string, cookiePolicySlug: string = LEGACY_COOKIE_POLICY_SLUG): LegalSection[] {
   if (!['PRIVACY', 'PERSONAL_DATA_CONSENT', 'COOKIE_POLICY'].includes(type)) return [];
   const legalType = type as LegalPageType;
   const siteUrl = `https://${domain}`;
@@ -41,7 +43,7 @@ export function legalSections(type: string, domain: string): LegalSection[] {
     },
     {
       title: '7. Связанные документы',
-      paragraphs: [`Подробные условия изложены в Политике обработки персональных данных ${siteUrl}/politika-konfidencialnosti и Политике обработки файлов cookie ${siteUrl}/politika-obrabotki-faylov-kuki.`],
+      paragraphs: [`Подробные условия изложены в Политике обработки персональных данных ${siteUrl}/politika-konfidencialnosti и Политике обработки файлов cookie ${siteUrl}/${cookiePolicySlug}.`],
     },
   ];
 

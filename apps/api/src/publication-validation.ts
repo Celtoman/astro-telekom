@@ -9,10 +9,10 @@ import { readCookieNotice, validateFaqPage } from './faq-cookie-validation';
 import { validateOfficialSitePage } from './official-site-page';
 import { validateTariffCollection } from './tariff-collection';
 import { validateAccountPage } from './account-page';
-import { SUPPORTED_GLOBAL_PAGES, isLegacyPublicRoute } from './public-route-policy';
+import { globalPagePolicy, OPTIONAL_GLOBAL_PAGES, isLegacyPublicRoute } from './public-route-policy';
 import { validateCityHomeBlocks, validatePublishedBlocks } from './block-validation';
 import { resolveCatalogVariables } from './catalog-variables';
-import { RELEASE_ONE_GLOBAL_PAGES, type PublicRoute } from './public-route-policy';
+import type { PublicRoute } from './public-route-policy';
 import { normalizeRedirectPath } from './redirect-path';
 import { materializeCityHomeSource } from './page-template';
 import type { CatalogSource } from './site-catalog.service';
@@ -67,9 +67,9 @@ function message(error: unknown): string {
 
 function routeSources(source: CatalogSource): RouteSource[] {
   const routes: RouteSource[] = [{ route: { id: 'HOME', kind: 'HOME', path: '/' } }];
-  for (const expected of SUPPORTED_GLOBAL_PAGES) {
+  for (const expected of globalPagePolicy(source.globalPages).supported) {
     const page = source.globalPages.find((item) => item.type === expected.type);
-    if (!page && (expected.type === 'ACCOUNT' || expected.type === 'OFFICIAL_SITE' || expected.type === 'SPEED_TEST' || expected.type === 'EQUIPMENT_ROUTER' || expected.type === 'EQUIPMENT_TV_BOX' || expected.type === 'FAQ')) continue;
+    if (!page && OPTIONAL_GLOBAL_PAGES.some(item => item.type === expected.type)) continue;
     routes.push({
       route: { id: expected.type, kind: 'GLOBAL_PAGE', path: `/${expected.slug}`, pageType: expected.type },
       page,
@@ -202,11 +202,12 @@ export function validatePublicationSource(
   for (const missing of sitePhoneReadinessErrors(site)) {
     add('BLOCKING', 'SITE_PHONE_MISSING', '/', `Не заполнено обязательное поле ${missing}`);
   }
-  if (RELEASE_ONE_GLOBAL_PAGES.some(expected => !source.globalPages.some(page => page.type === expected.type))) {
-    add('BLOCKING', 'GLOBAL_PAGE_SET', '/', `Release 1 требует ровно ${RELEASE_ONE_GLOBAL_PAGES.length} общих страниц`);
+  const { required, supported } = globalPagePolicy(source.globalPages);
+  if (required.some(expected => !source.globalPages.some(page => page.type === expected.type))) {
+    add('BLOCKING', 'GLOBAL_PAGE_SET', '/', `Release 1 требует ровно ${required.length} общих страниц`);
   }
   for (const page of source.globalPages) {
-    const expected = SUPPORTED_GLOBAL_PAGES.find((item) => item.type === page.type);
+    const expected = supported.find((item) => item.type === page.type);
     if (!expected) add('BLOCKING', 'UNKNOWN_GLOBAL_PAGE', `/${page.slug}`, `Неизвестный тип опубликованной общей страницы: ${page.type}`);
     else if (page.slug !== expected.slug) add('BLOCKING', 'GLOBAL_PAGE_SLUG', `/${expected.slug}`, `Некорректный slug общей страницы ${page.type}: ${page.slug}`);
     if (source.globalPages.filter((item) => item.type === page.type).length > 1) {

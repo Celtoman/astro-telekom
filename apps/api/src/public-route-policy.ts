@@ -3,18 +3,28 @@ import { SUPPORT_PAGE_SLUG } from './support-page-model';
 import { MOVIX_PAGE_SLUG, MOVIX_PAGE_TYPE } from './movix-page-model';
 import { ROUTER_PAGE_SLUG, ROUTER_PAGE_TYPE } from './router-page-model';
 import type { NewsRoute } from './news-projection';
+import { COVERAGE_PAGE_SLUG, COOKIE_POLICY_SLUG, LEGACY_COOKIE_POLICY_SLUG } from './global-page-paths';
 
 export const RELEASE_ONE_GLOBAL_PAGES = [
-  { type: 'COVERAGE', slug: 'karta-pokrytiya-provaydera' },
   { type: 'CITIES', slug: 'goroda-obsluzhivaniya' },
   { type: 'PRIVACY', slug: 'politika-konfidencialnosti' },
   { type: 'PERSONAL_DATA_CONSENT', slug: 'soglasie-na-obrabotku-personalnyh-dannyh' },
-  { type: 'COOKIE_POLICY', slug: 'politika-obrabotki-faylov-kuki' },
+  { type: 'COOKIE_POLICY', slug: COOKIE_POLICY_SLUG },
 ] as const;
 
-export type ReleaseOneGlobalPageType = typeof RELEASE_ONE_GLOBAL_PAGES[number]['type'];
+const legacyGlobalPages = [
+  { type: 'COVERAGE', slug: COVERAGE_PAGE_SLUG },
+  ...RELEASE_ONE_GLOBAL_PAGES.map(page => page.type === 'COOKIE_POLICY' ? { ...page, slug: LEGACY_COOKIE_POLICY_SLUG } : page),
+] as const;
+
+export type ReleaseOneGlobalPageType = typeof legacyGlobalPages[number]['type'];
 export const OPTIONAL_GLOBAL_PAGES = [{ type: 'FAQ', slug: 'faq' }, { type: 'ACCOUNT', slug: 'lichnyy-kabinet-dom-ru' }, { type: 'OFFICIAL_SITE', slug: 'official-site-domru' }, { type: 'SPEED_TEST', slug: 'proverit-skorost-interneta' }, { type: ROUTER_PAGE_TYPE, slug: ROUTER_PAGE_SLUG }, { type: MOVIX_PAGE_TYPE, slug: MOVIX_PAGE_SLUG }] as const;
-export const SUPPORTED_GLOBAL_PAGES = [...RELEASE_ONE_GLOBAL_PAGES, ...OPTIONAL_GLOBAL_PAGES] as const;
+export function globalPagePolicy(pages: readonly GlobalPageRouteSource[]) {
+  // The persisted cookie slug identifies the route set of the exact snapshot.
+  const current = pages.some(page => page.type === 'COOKIE_POLICY' && page.slug === COOKIE_POLICY_SLUG);
+  const required = current ? RELEASE_ONE_GLOBAL_PAGES : legacyGlobalPages;
+  return { required, supported: [...required, ...OPTIONAL_GLOBAL_PAGES] };
+}
 
 export type LegacyPublicRoute = {
   id: 'HOME' | 'CITY_HOME' | 'CITY_TARIFF_DETAIL' | 'CITY_ADDRESS_CHECK' | 'CITY_SUPPORT' | ReleaseOneGlobalPageType | 'ACCOUNT' | 'OFFICIAL_SITE' | 'SPEED_TEST' | 'EQUIPMENT_ROUTER' | 'EQUIPMENT_TV_BOX' | 'FAQ';
@@ -40,7 +50,8 @@ export function buildReleaseOneRoutes(cities: CityRouteSource[], globalPages: Gl
 
   const routes: LegacyPublicRoute[] = [{ id: 'HOME', kind: 'HOME', path: '/' }];
   const occupiedPaths = new Set(['/']);
-  for (const expected of SUPPORTED_GLOBAL_PAGES) {
+  const { required, supported } = globalPagePolicy(globalPages);
+  for (const expected of supported) {
     const page = pagesByType.get(expected.type);
     if (!page && OPTIONAL_GLOBAL_PAGES.some(p => p.type === expected.type)) continue;
     if (!page) throw new Error(`Не опубликована обязательная общая страница Release 1: ${expected.type}`);
@@ -51,8 +62,8 @@ export function buildReleaseOneRoutes(cities: CityRouteSource[], globalPages: Gl
     routes.push({ id: expected.type, kind: 'GLOBAL_PAGE', path, pageType: expected.type });
     occupiedPaths.add(path);
   }
-  if (globalPages.some(page => !SUPPORTED_GLOBAL_PAGES.some(expected => expected.type === page.type))) {
-    throw new Error(`Release 1 требует ровно ${RELEASE_ONE_GLOBAL_PAGES.length} опубликованные общие страницы`);
+  if (globalPages.some(page => !supported.some(expected => expected.type === page.type))) {
+    throw new Error(`Release 1 требует ровно ${required.length} опубликованные общие страницы`);
   }
 
   for (const city of cities) {

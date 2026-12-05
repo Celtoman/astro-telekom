@@ -480,7 +480,7 @@ test('web build uses Release 1 demo data only when ALLOW_DEMO_DATA=true is expli
   const build = await runWebBuild({ SITE_DATA_API_URL: '', PUBLIC_API_URL: 'http://127.0.0.1:1/api/v1', PUBLIC_SITE_URL: productionSite, ALLOW_DEMO_DATA: 'true' });
   assert.equal(build.code, 0, build.output);
   assert.match(build.output, /ALLOW_DEMO_DATA=true: используются демонстрационные данные/);
-  assert.match(build.output, /Pre-publication SEO gate passed: 9 indexable URL\(s\), 10 HTML file\(s\)\./);
+  assert.match(build.output, /Pre-publication SEO gate passed: 8 indexable URL\(s\), 9 HTML file\(s\)\./);
 });
 
 test('web build rejects duplicate published tariff slugs inside one city', { timeout: 120_000 }, async () => {

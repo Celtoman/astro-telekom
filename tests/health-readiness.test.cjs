@@ -246,11 +246,13 @@ test('bootstrap seed does not republish demo tariffs over an imported city catal
 test('bootstrap seed creates the complete published Release 1 page skeleton', () => {
   const seedSource = readFileSync(join(repositoryRoot, 'apps', 'api', 'src', 'seed.ts'), 'utf8');
 
-  assert.match(seedSource, /type: 'COVERAGE'[\s\S]*slug: 'karta-pokrytiya-provaydera'/);
+  const globalPagePaths = readFileSync(join(repositoryRoot, 'apps', 'api', 'src', 'global-page-paths.ts'), 'utf8');
+  assert.doesNotMatch(seedSource, /type: 'COVERAGE'|slug: 'karta-pokrytiya-provaydera'/);
   assert.match(seedSource, /type: 'CITIES'[\s\S]*slug: 'goroda-obsluzhivaniya'/);
   assert.match(seedSource, /type: 'PRIVACY'[\s\S]*slug: 'politika-konfidencialnosti'/);
   assert.match(seedSource, /type: 'PERSONAL_DATA_CONSENT'[\s\S]*slug: 'soglasie-na-obrabotku-personalnyh-dannyh'/);
-  assert.match(seedSource, /type: 'COOKIE_POLICY'[\s\S]*slug: 'politika-obrabotki-faylov-kuki'/);
+  assert.match(seedSource, /type: 'COOKIE_POLICY'[^{}\r\n]*slug: COOKIE_POLICY_SLUG/);
+  assert.match(globalPagePaths, /COOKIE_POLICY_SLUG = 'politika-obrabotki-faylov-cookie'/);
   assert.match(seedSource, /globalPages[\s\S]*status: PUBLISHED/);
   assert.match(seedSource, /namePrepositional: 'Казани'/);
   assert.match(seedSource, /const pages = \[\s*\{ type: HOME,[\s\S]*?\] as const;/);

@@ -63,7 +63,11 @@ try {
   source = await catalogService.captureSourceBySiteId(site.id);
   const validation = validatePublicationSource(source, { appVersion: 'seed-rehearsal', siteRevision: site.workingRevision }, (candidate, now) => catalogService.renderSource(candidate, now));
   assert.notEqual(validation.report.outcome, 'BLOCKED', JSON.stringify(validation.report.issues));
-  assert.equal(validation.catalog.routes.length, 15, 'root, five required globals, five optional globals, city HOME, ADDRESS, SUPPORT and one synthetic published tariff');
+  assert.equal(validation.catalog.routes.length, 14, 'root, four required globals, five optional globals, city HOME, ADDRESS, SUPPORT and one synthetic published tariff');
+  assert.deepEqual(validation.catalog.routes.filter(route => route.id === 'COOKIE_POLICY'), [
+    { id: 'COOKIE_POLICY', kind: 'GLOBAL_PAGE', path: '/politika-obrabotki-faylov-cookie', pageType: 'COOKIE_POLICY' },
+  ]);
+  assert.ok(!validation.catalog.routes.some(route => route.id === 'COVERAGE' || route.path === '/politika-obrabotki-faylov-kuki'));
   assert.deepEqual(validation.catalog.routes.filter(route => route.id === 'SPEED_TEST'), [{ id: 'SPEED_TEST', kind: 'GLOBAL_PAGE', path: `/${SPEED_TEST_PAGE_SLUG}`, pageType: 'SPEED_TEST' }]);
   const speedTestPages = source.globalPages.filter(page => page.type === 'SPEED_TEST');
   assert.equal(speedTestPages.length, 1, 'seed initializes one site-global SPEED_TEST source');

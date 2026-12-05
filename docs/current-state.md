@@ -61,16 +61,19 @@ SPEED_TEST14.11.2026 выпущен в защищённый test-контур: �
 
 ## Публичные маршруты
 
-Static output строится из точного inventory опубликованного снимка. В текущем коде поддержаны:
+Static output строится из точного inventory опубликованного снимка. Новый рабочий набор Release 1 использует `/politika-obrabotki-faylov-cookie`. Миграция 0085 переводит карту покрытия в черновик, переносит slug политики cookie и записывает одну рабочую ревизию на сайт. Переключение обслуживаемого HTML происходит при CMS-публикации. Исторический снимок сохраняет карту покрытия, прежний URL политики cookie и соответствующие ссылки при CODE-пересборке.
+
+В коде поддержаны:
 
 - `/`, `/{location}` и `/{location}/{tariffSlug}` опубликованных городов/тарифов;
 - городской `/{location}/proverka-podklyucheniya-k-domru-po-adresu`, если снимок поддерживает ADDRESS;
-- пять обязательных общих страниц на действующих URL: `/goroda-obsluzhivaniya`, `/karta-pokrytiya-provaydera`, `/politika-konfidencialnosti`, `/soglasie-na-obrabotku-personalnyh-dannyh`, `/politika-obrabotki-faylov-kuki`;
-- опциональный для исторических снимков `/lichnyy-kabinet-dom-ru`;
+- справочник городов `/goroda-obsluzhivaniya` и три юридических документа. Политика конфиденциальности и согласие сохраняют `/politika-konfidencialnosti` и `/soglasie-na-obrabotku-personalnyh-dannyh`. Исторические снимки с `/politika-obrabotki-faylov-kuki` включают `/karta-pokrytiya-provaydera`;
+- городской `/{location}/tehpodderzhka` при наличии шаблона CITY_SUPPORT в снимке;
+- шесть общих маршрутов, опциональных для исторических снимков: `/faq`, `/lichnyy-kabinet-dom-ru`, `/official-site-domru`, `/proverit-skorost-interneta`, `/wifi-router`, `/movix`;
 - `/news`, опубликованные статьи/категории и path-пагинация; недоступные материалы и номера страниц сохраняют 404;
 - системные robots, XML sitemap, redirects и общий ответ 404 для неизвестных URL.
 
-Три городские категории не создают отдельные посадочные: действующая навигация использует фильтры CITY_HOME. Общий справочник городов реализован; страница покрытия пока содержит список городов и адресную проверку, а не географическую карту.
+Три городские категории не создают отдельные посадочные: действующая навигация использует фильтры CITY_HOME. Общий справочник городов реализован; историческая страница покрытия содержит список городов и адресную проверку.
 
 Исходный inventory `N + T + 6`, варианты с ADDRESS/ACCOUNT и редакционными маршрутами относятся к разным версиям снимков. Одну старую формулу нельзя применять ко всем текущим и историческим публикациям. Источники: [route policy](../apps/api/src/public-route-policy.ts), [news projection](../apps/api/src/news-projection.ts), [структура сайта](site-structure.md).
 

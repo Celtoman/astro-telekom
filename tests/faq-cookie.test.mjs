@@ -141,6 +141,41 @@ test('Astro builds FAQ, Schema and the shared cookie notice from the selected sn
   }
 });
 
+test('the new release snapshot serves the renamed cookie policy and omits coverage', { timeout: 240_000 }, async () => {
+  const source = applyFaqCookieSelection(officialSiteSource(), { cookie: cookieNoticeDefaults() });
+  const cookieSlug = 'politika-obrabotki-faylov-cookie';
+  const removedSlugs = ['karta-pokrytiya-provaydera', 'politika-obrabotki-faylov-kuki'];
+  source.globalPages = source.globalPages.filter(page => page.type !== 'COVERAGE')
+    .map(page => page.type === 'COOKIE_POLICY' ? { ...page, slug: cookieSlug } : page);
+  source.sitemapExclusions = [{ path: '/karta-pokrytiya-provaydera' }];
+  const service = new SiteCatalogService({});
+  const { report, catalog } = validatePublicationSource(source, { appVersion: 'test', siteRevision: 10 },
+    (data, now, resolution) => service.renderSource(data, now, resolution));
+  assert.ok(catalog, JSON.stringify(report.issues));
+  assert.equal(catalog.routes.find(route => route.id === 'COOKIE_POLICY')?.path, '/' + cookieSlug);
+  assert.ok(!catalog.routes.some(route => removedSlugs.includes(route.path.slice(1))));
+  assert.ok(!catalog.redirects.some(redirect => removedSlugs.includes(redirect.sourcePath.slice(1))));
+
+  await mkdir(fixtureRoot, { recursive: true });
+  const root = await mkdtemp(join(fixtureRoot, 'release-one-routes-'));
+  const { dist } = await buildSpeedTestFixture({ root, catalog, origin: origin.href.slice(0, -1) });
+  const home = await readFile(join(dist, 'index.html'), 'utf8');
+  assert.match(home, /data-cookie-notice/);
+  assert.ok(home.includes('href="/' + cookieSlug + '"'));
+  assert.ok(home.match(/<footer[\s\S]*?<\/footer>/)?.[0].includes('href="/' + cookieSlug + '"'));
+  const policy = await readFile(join(dist, cookieSlug, 'index.html'), 'utf8');
+  assert.ok(policy.includes('rel="canonical" href="' + origin.href + cookieSlug + '"'));
+  const consent = await readFile(join(dist, 'soglasie-na-obrabotku-personalnyh-dannyh/index.html'), 'utf8');
+  assert.ok(consent.includes(origin.href + cookieSlug));
+  const sitemap = await readFile(join(dist, 'sitemap-pages.xml'), 'utf8');
+  assert.ok(sitemap.includes('<loc>' + origin.href + cookieSlug + '</loc>'));
+  const redirects = await readFile(join(dist, 'redirects.caddy'), 'utf8');
+  for (const slug of removedSlugs) {
+    await assert.rejects(readFile(join(dist, slug, 'index.html')), { code: 'ENOENT' });
+    for (const output of [home, consent, sitemap, redirects]) assert.ok(!output.includes(slug), slug);
+  }
+});
+
 test('PostgreSQL validates scoped FAQ/cookie saving and publication against the actual schema', { timeout: 240_000 }, () => {
   const result = spawnSync(process.execPath, ['scripts/rehearse-faq-cookie-db.mjs'], {
     encoding: 'utf8', timeout: 230_000, windowsHide: true,

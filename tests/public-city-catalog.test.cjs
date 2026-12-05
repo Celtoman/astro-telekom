@@ -12,6 +12,21 @@ const releaseOneGlobalPages = [
   { type: 'COOKIE_POLICY', slug: 'politika-obrabotki-faylov-kuki' },
 ];
 
+test('current and historical global page routes cannot be mixed in one snapshot', () => {
+  const current = releaseOneGlobalPages.filter(page => page.type !== 'COVERAGE').map(page =>
+    page.type === 'COOKIE_POLICY' ? { ...page, slug: 'politika-obrabotki-faylov-cookie' } : page);
+  const oldPaths = buildReleaseOneRoutes([], releaseOneGlobalPages).map(route => route.path);
+  const currentPaths = buildReleaseOneRoutes([], current).map(route => route.path);
+  assert.ok(oldPaths.includes('/karta-pokrytiya-provaydera'));
+  assert.ok(oldPaths.includes('/politika-obrabotki-faylov-kuki'));
+  assert.ok(currentPaths.includes('/politika-obrabotki-faylov-cookie'));
+  assert.deepEqual(oldPaths.filter(path => !currentPaths.includes(path)), [
+    '/karta-pokrytiya-provaydera', '/politika-obrabotki-faylov-kuki',
+  ]);
+  assert.throws(() => buildReleaseOneRoutes([], [...current, releaseOneGlobalPages[0]]), /общие страницы/);
+  assert.throws(() => buildReleaseOneRoutes([], releaseOneGlobalPages.slice(1)), /COVERAGE/);
+});
+
 const canonicalHome = (id = 'home') => ({
   id,
   slug: '',

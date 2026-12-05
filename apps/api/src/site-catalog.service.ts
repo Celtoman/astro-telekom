@@ -15,6 +15,7 @@ import { resolveCatalogVariables } from './catalog-variables';
 import { mergeContent, publicContent } from './content-resolution';
 import { PrismaService } from './prisma.service';
 import { buildReleaseOneRoutes } from './public-route-policy';
+import { COVERAGE_PAGE_SLUG, COOKIE_POLICY_SLUG } from './global-page-paths';
 import { validateAddressPageComposition } from './address-page';
 import { normalizeRedirectPath } from './redirect-path';
 import { materializeCityHomeSource } from './page-template';
@@ -220,6 +221,9 @@ export class SiteCatalogService {
     if (homeScreen) validateFirstScreen('HOME', homeHero, false, homeScreen.passportVersion);
     const resolvedGlobalPages = globalPages.map((page: any) => this.pageResponse(page, mergeContent(publicContent(site.provider.settings), publicContent(site.settings)), {}));
     const { routes, editorialRoutes, allRoutes } = this.catalogRoutes(cities, resolvedGlobalPages, source.pageTemplates, source.editorial);
+    const currentReleaseRoutes = resolvedGlobalPages.some(page => page.type === 'COOKIE_POLICY' && page.slug === COOKIE_POLICY_SLUG);
+    const excludedPaths = sitemapExclusions.map(item => item.path)
+      .filter(path => !currentReleaseRoutes || path !== '/' + COVERAGE_PAGE_SLUG);
     const variableTemplates = resolution?.variableTemplates ?? new VariableTextTemplates();
     const resolved = resolveCatalogVariables({
       ...(generalHome ? { generalHome } : {}),
@@ -238,7 +242,7 @@ export class SiteCatalogService {
       },
       globalPages: resolvedGlobalPages,
       routes:allRoutes,
-      sitemap: { excludedPaths: sitemapExclusions.map((item) => item.path) },
+      sitemap: { excludedPaths },
       redirects: this.effectiveRedirects(allRoutes, redirects),
       cities: cities.map((city: any) => this.cityResponse(city, site, verifiedCityHomes, readSupportRuns)),
     }, {

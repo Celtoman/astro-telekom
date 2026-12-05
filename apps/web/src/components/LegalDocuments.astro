@@ -3,11 +3,12 @@ import { loadSiteData } from '../data/site';
 import { legalSections } from '../data/legal-pages';
 const { globalPages } = await loadSiteData();
 const domain = Astro.site?.hostname || 'tv-internet-dom.ru';
+const cookiePolicySlug = globalPages.find(page => page.type === 'COOKIE_POLICY')?.slug;
 const types = ['PRIVACY', 'PERSONAL_DATA_CONSENT'] as const;
 ---
 {types.map(type => {
   const page = globalPages.find(item => item.type === type);
-  const sections = legalSections(type, domain);
+  const sections = legalSections(type, domain, cookiePolicySlug);
   const text = typeof page?.content?.text === 'string' ? page.content.text : '';
   return <template data-legal-template={type}><div class="flow-documents" tabindex="0">
     {text && !sections.length && <p>{text}</p>}

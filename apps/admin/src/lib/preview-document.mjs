@@ -175,7 +175,8 @@ function renderGlobal(catalog, route) {
   if (route.pageType === 'ACCOUNT') { const options = { interactive: false, asset: path => asset(catalog, path) }; return wrap('account', `<div class="account-page">${renderAccountIntro(page.content, catalog.site, options)}${renderAddressOnlyPreview(options.asset)}${renderAccountBody(page.content, catalog.site, options)}</div>`) }
   if (route.pageType === 'CITIES') return renderCities(catalog)
   const coverage = route.pageType === 'COVERAGE', cities = list(catalog.cities)
-  const sections = legalSections(route.pageType, text(catalog.site?.domain, 'tv-internet-dom.ru'))
+  const cookiePolicySlug = list(catalog.globalPages).find(page => page.type === 'COOKIE_POLICY')?.slug
+  const sections = legalSections(route.pageType, text(catalog.site?.domain, 'tv-internet-dom.ru'), cookiePolicySlug)
   if (['PRIVACY', 'PERSONAL_DATA_CONSENT', 'COOKIE_POLICY'].includes(route.pageType)) {
     return wrap('legal', renderLegalDocument({
       title: typeof page.title === 'string' ? page.title : '',

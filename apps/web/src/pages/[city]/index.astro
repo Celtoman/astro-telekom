@@ -1,5 +1,6 @@
 ---
 import FaqPage from "../../components/faq/FaqPage.astro";
+import GlobalPage from '../../components/GlobalPage.astro';
 import type { FaqPageContent } from "../../../../api/src/faq-page-model";
 import { faqStructuredData } from "../../lib/faq-render";
 import OfficialSitePage from '../../components/official-site/OfficialSitePage.astro';
@@ -21,11 +22,16 @@ import CityHomeComposition from '../../components/city-home/CityHomeComposition.
 import { cityHomeImageOrigins } from '../../data/general-home';
 import { loadSiteData, pageMeta, seoMeta, publicSiteSlug, type CityView, type SiteView, type PageView } from '../../data/site';
 
-interface Props { city?: CityView; site: SiteView; account?: PageView; official?: PageView; speedTest?: PageView; router?: PageView; movix?: PageView; faq?: PageView }
+interface Props { city?: CityView; site: SiteView; globalPage?: 'COVERAGE' | 'COOKIE_POLICY'; account?: PageView; official?: PageView; speedTest?: PageView; router?: PageView; movix?: PageView; faq?: PageView }
 
 export async function getStaticPaths() {
   const { cities, site, globalPages } = await loadSiteData();
   const paths: Array<{ params: { city: string }; props: Props }> = cities.map((city) => ({ params: { city: city.slug }, props: { city, site } }));
+  for (const page of globalPages) {
+    if (page.type === 'COVERAGE' || page.type === 'COOKIE_POLICY') {
+      paths.push({ params: { city: page.slug }, props: { globalPage: page.type, site } });
+    }
+  }
   const account = globalPages.find(page => page.type === 'ACCOUNT');
   if (account) paths.push({ params: { city: account.slug }, props: { account, site } });
   const official=globalPages.find(page=>page.type==='OFFICIAL_SITE');
@@ -41,20 +47,20 @@ export async function getStaticPaths() {
   return paths;
 }
 
-const { city, site, account, official, speedTest, router, movix, faq } = Astro.props as Props;
+const { city, site, globalPage, account, official, speedTest, router, movix, faq } = Astro.props as Props;
 if (speedTest) Astro.csp.insertDirective('frame-src https://openspeedtest.com');
 const homePage = city?.pages.find((page) => page.type === 'HOME' && page.slug === '');
-if (!faq && !official && !account && !speedTest && !router && !movix && !homePage) throw new Error(`Не опубликована HOME города «${city?.name}»`);
-const meta = seoMeta(await loadSiteData(), faq ? "/faq" : movix ? `/${movix.slug}` : router ? `/${router.slug}` : speedTest ? `/${speedTest.slug}` : official ? `/${official.slug}` : account ? `/${account.slug}` : `/${city!.slug}`, pageMeta(faq?.title || movix?.title || router?.title || speedTest?.title || official?.title || account?.title || `Домашний интернет в ${city?.nameIn}`, movix ? 'Сравните приставки Movix, Movix Go и Movix Pro от Дом.ру.' : router ? 'Сравните характеристики и стоимость роутеров Дом.ру для домашнего интернета.' : speedTest ? 'Проверка скорости интернета и рекомендации по замеру.' : account ? 'Вход и инструкции личного кабинета Дом.ру.' : `Тарифы домашнего интернета, телевидения и подключения в ${city?.nameIn}.`));
+if (!globalPage && !faq && !official && !account && !speedTest && !router && !movix && !homePage) throw new Error(`Не опубликована HOME города «${city?.name}»`);
+const meta = globalPage ? undefined : seoMeta(await loadSiteData(), faq ? "/faq" : movix ? `/${movix.slug}` : router ? `/${router.slug}` : speedTest ? `/${speedTest.slug}` : official ? `/${official.slug}` : account ? `/${account.slug}` : `/${city!.slug}`, pageMeta(faq?.title || movix?.title || router?.title || speedTest?.title || official?.title || account?.title || `Домашний интернет в ${city?.nameIn}`, movix ? 'Сравните приставки Movix, Movix Go и Movix Pro от Дом.ру.' : router ? 'Сравните характеристики и стоимость роутеров Дом.ру для домашнего интернета.' : speedTest ? 'Проверка скорости интернета и рекомендации по замеру.' : account ? 'Вход и инструкции личного кабинета Дом.ру.' : `Тарифы домашнего интернета, телевидения и подключения в ${city?.nameIn}.`));
 const faqContent = faq?.content as unknown as FaqPageContent | undefined;
 const heroBlock = homePage?.blocks?.find((block) => block.blockType === 'hero');
-if (!faq && !official && !account && !speedTest && !router && !movix && !heroBlock) throw new Error(`HOME города «${city?.name}» не содержит hero канонического шаблона`);
+if (!globalPage && !faq && !official && !account && !speedTest && !router && !movix && !heroBlock) throw new Error(`HOME города «${city?.name}» не содержит hero канонического шаблона`);
 const contentBlocks = homePage?.blocks?.filter((block) => block.blockType !== 'hero') || [];
 const apiUrl = import.meta.env.PUBLIC_API_URL || 'http://localhost:3000/api/v1';
 const imageOrigins = cityHomeImageOrigins(homePage?.blocks ?? []);
 ---
 
-<BaseLayout structuredData={faqContent ? faqStructuredData(faqContent, Astro.site!) : undefined} title={meta.title} description={meta.description} ogTitle={meta.ogTitle} ogDescription={meta.ogDescription} ogImage={meta.ogImage} firstScreenImage={movix ? movixAssetsV1 + '/hero.webp' : router ? routerAssetsV1 + '/hero.webp' : official ? (official.content as unknown as OfficialSitePageContent).images.hero.src : account ? (account.content as unknown as AccountPageContent).images.heroLogin.src : heroBlock?.data.image} {imageOrigins} indexable={meta.indexState !== 'NOINDEX'} city={city} pages={city?.pages} {site}>
+{globalPage ? <GlobalPage type={globalPage} /> : meta && <BaseLayout structuredData={faqContent ? faqStructuredData(faqContent, Astro.site!) : undefined} title={meta.title} description={meta.description} ogTitle={meta.ogTitle} ogDescription={meta.ogDescription} ogImage={meta.ogImage} firstScreenImage={movix ? movixAssetsV1 + '/hero.webp' : router ? routerAssetsV1 + '/hero.webp' : official ? (official.content as unknown as OfficialSitePageContent).images.hero.src : account ? (account.content as unknown as AccountPageContent).images.heroLogin.src : heroBlock?.data.image} {imageOrigins} indexable={meta.indexState !== 'NOINDEX'} city={city} pages={city?.pages} {site}>
   {faqContent ? <FaqPage content={faqContent} {site} /> : movix ? <MovixPage content={movix.content as unknown as MovixPageContent} {site} {apiUrl} /> : router ? <RouterPage content={router.content as unknown as RouterPageContent} {site} {apiUrl} /> : speedTest ? <SpeedTestPage content={speedTest.content as unknown as SpeedTestPageContent} {site} {apiUrl} /> : official ? <OfficialSitePage content={official.content as unknown as OfficialSitePageContent} {site} {apiUrl}/> : account ? <AccountPage content={account.content as unknown as AccountPageContent} {site} {apiUrl} /> : city && homePage && heroBlock ? <>
   {homePage.content?.homeCompositionVersion === '3.0.0' ? <CityHomeComposition page={homePage} {city} {site} {apiUrl} cities={(await loadSiteData()).cities} /> : <>
   <CityHomeFirstScreen block={heroBlock} {city} {site} tariffs={city.tariffs} {apiUrl} siteSlug={publicSiteSlug} pageSlug={homePage.slug} />
@@ -71,4 +77,4 @@ const imageOrigins = cityHomeImageOrigins(homePage?.blocks ?? []);
   />
   </>}
   </> : null}
-</BaseLayout>
+</BaseLayout>}

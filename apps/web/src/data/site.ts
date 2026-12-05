@@ -1,13 +1,15 @@
 import type { CookieNotice } from '../../../api/src/cookie-notice-model';
+import { globalPagePolicy, OPTIONAL_GLOBAL_PAGES } from '../../../api/src/public-route-policy';
+import { COOKIE_POLICY_SLUG } from '../../../api/src/global-page-paths';
 import { assertOfficialSitePage } from './official-site-page';
 import { editorialCatalog } from './news';
 import { newsRoutes } from '../../../api/src/news-projection';
 import type { EditorialSource } from '../../../api/src/editorial-publication-model';
 import { ADDRESS_PAGE_SLUG, ADDRESS_PAGE_BLOCK_ORDER, ADDRESS_PAGE_VERSION, ADDRESS_PAGE_IMPLEMENTATION } from '../../../api/src/address-page-model';
 import { assertAccountPage } from './account-page';
-import { MOVIX_PAGE_SLUG, MOVIX_PAGE_TYPE } from '../../../api/src/movix-page-model';
+import { MOVIX_PAGE_TYPE } from '../../../api/src/movix-page-model';
 import { assertMovixPage } from './movix-page';
-import { ROUTER_PAGE_SLUG, ROUTER_PAGE_TYPE } from '../../../api/src/router-page-model';
+import { ROUTER_PAGE_TYPE } from '../../../api/src/router-page-model';
 import { assertRouterPage } from './router-page';
 import { assertSpeedTestPage } from './speed-test-page';
 import { assertSupportMedia, type SupportMediaRegistry } from '../../../api/src/support-media-model';
@@ -100,14 +102,6 @@ const redirectIdPattern = /^[a-zA-Z0-9_-]+$/;
 const redirectPathPattern = /^\/[a-z0-9._~/-]*$/;
 const cityHomeBlockSequence = ['hero', 'tariff_grid'];
 
-export const releaseOneGlobalPages = [
-  { type: 'COVERAGE', slug: 'karta-pokrytiya-provaydera' },
-  { type: 'CITIES', slug: 'goroda-obsluzhivaniya' },
-  { type: 'PRIVACY', slug: 'politika-konfidencialnosti' },
-  { type: 'PERSONAL_DATA_CONSENT', slug: 'soglasie-na-obrabotku-personalnyh-dannyh' },
-  { type: 'COOKIE_POLICY', slug: 'politika-obrabotki-faylov-kuki' },
-] as const;
-
 function normalizePage(item: Record<string, any>): PageView {
   const { seo: _legacySeo, ...page } = item;
       return {
@@ -139,16 +133,16 @@ function assertCityHomeTemplate(city: CityView): void {
 
 function expectedReleaseOneRoutes(cities: CityView[], globalPages: PageView[]): PublicRouteView[] {
   const pagesByType = new Map(globalPages.map((page) => [page.type, page]));
-  const supported = [...releaseOneGlobalPages, { type: 'FAQ', slug: 'faq' }, { type: 'ACCOUNT', slug: 'lichnyy-kabinet-dom-ru' }, { type: 'OFFICIAL_SITE', slug: 'official-site-domru' }, { type: 'SPEED_TEST', slug: 'proverit-skorost-interneta' }, { type: ROUTER_PAGE_TYPE, slug: ROUTER_PAGE_SLUG }, { type: MOVIX_PAGE_TYPE, slug: MOVIX_PAGE_SLUG }];
+  const { required, supported } = globalPagePolicy(globalPages);
   if (pagesByType.size !== globalPages.length || globalPages.some(p => !supported.some(e => e.type === p.type))) {
-    throw new Error(`Release 1 требует ровно ${releaseOneGlobalPages.length} опубликованные общие страницы`);
+    throw new Error(`Release 1 требует ровно ${required.length} опубликованные общие страницы`);
   }
 
   const routes: PublicRouteView[] = [{ id: 'HOME', kind: 'HOME', path: '/' }];
   const occupiedPaths = new Set(['/']);
   for (const expected of supported) {
     const page = pagesByType.get(expected.type);
-    if (!page && ['ACCOUNT','OFFICIAL_SITE','SPEED_TEST','EQUIPMENT_ROUTER','EQUIPMENT_TV_BOX','FAQ'].includes(expected.type)) continue;
+    if (!page && OPTIONAL_GLOBAL_PAGES.some(item => item.type === expected.type)) continue;
     if (page?.type === ROUTER_PAGE_TYPE) assertRouterPage(page.content);
     if (page?.type === MOVIX_PAGE_TYPE) assertMovixPage(page.content);
     if (page?.type === 'SPEED_TEST') assertSpeedTestPage(page.content);
@@ -302,11 +296,10 @@ function normalizeSeoByPath(value: unknown, routes: PublicRouteView[]): SiteCata
 }
 
 const demoGlobalPages: PageView[] = [
-  { type: 'COVERAGE', slug: 'karta-pokrytiya-provaydera', title: 'Карта покрытия', status: 'PUBLISHED', content: { text: 'Выберите город и проверьте возможность подключения по адресу.' } },
   { type: 'CITIES', slug: 'goroda-obsluzhivaniya', title: 'Города обслуживания', status: 'PUBLISHED', content: { text: 'Список опубликованных городов обслуживания.' } },
   { type: 'PRIVACY', slug: 'politika-konfidencialnosti', title: 'Политика конфиденциальности', status: 'PUBLISHED', content: { text: 'Демонстрационный текст политики конфиденциальности.' } },
   { type: 'PERSONAL_DATA_CONSENT', slug: 'soglasie-na-obrabotku-personalnyh-dannyh', title: 'Согласие на обработку персональных данных', status: 'PUBLISHED', content: { text: 'Демонстрационный текст согласия на обработку персональных данных.' } },
-  { type: 'COOKIE_POLICY', slug: 'politika-obrabotki-faylov-kuki', title: 'Политика обработки файлов cookie', status: 'PUBLISHED', content: { text: 'Демонстрационный текст политики обработки файлов cookie.' } },
+  { type: 'COOKIE_POLICY', slug: COOKIE_POLICY_SLUG, title: 'Политика обработки файлов cookie', status: 'PUBLISHED', content: { text: 'Демонстрационный текст политики обработки файлов cookie.' } },
 ];
 const demoCities: CityView[] = [{
   name: 'Казань',

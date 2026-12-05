@@ -4,6 +4,7 @@ import { Prisma } from '../generated';
 import { AdminTokenGuard } from './admin-token.guard';
 import { PrismaService } from './prisma.service';
 import { RELEASE_ONE_GLOBAL_PAGES } from './public-route-policy';
+import { COVERAGE_PAGE_SLUG } from './global-page-paths';
 import { PublicationWorkflowService } from './publication-workflow.service';
 
 type PageType = 'HOME' | 'INTERNET' | 'INTERNET_TV' | 'TV' | 'TARIFF' | 'ADDRESS_CHECK' | 'FAQ'
@@ -25,6 +26,7 @@ interface AdminRequest {
 }
 
 const globalPageSlugs = new Map<PageType, string>(RELEASE_ONE_GLOBAL_PAGES.map((page) => [page.type, page.slug]));
+globalPageSlugs.set('COVERAGE', COVERAGE_PAGE_SLUG);
 
 function assertPageScope(page: Pick<PageBody, 'type' | 'cityId' | 'slug'>) {
   const expectedSlug = globalPageSlugs.get(page.type);

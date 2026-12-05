@@ -43,7 +43,7 @@ const contentText = typeof page.content?.text === 'string' ? page.content.text :
 const richTextBlocks = (page.blocks || []).filter((block) => block.blockType === 'rich_text');
 const isCoverage = type === 'COVERAGE';
 const domain = Astro.site?.hostname || 'tv-internet-dom.ru';
-const versionedLegalSections = legalSections(type, domain);
+const versionedLegalSections = legalSections(type, domain, globalPages.find(item => item.type === 'COOKIE_POLICY')?.slug);
 const isLegal = ['PRIVACY', 'PERSONAL_DATA_CONSENT', 'COOKIE_POLICY'].includes(type);
 const documentSections = [...versionedLegalSections, ...richTextBlocks.map(block => ({
   title: typeof block.data.title === 'string' ? block.data.title : '',

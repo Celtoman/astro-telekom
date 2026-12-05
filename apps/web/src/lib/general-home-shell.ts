@@ -3,9 +3,10 @@ import { publicDisplayForCatalog, publicPhoneLabel, compactConnectionHours } fro
 import type { SitePublicDisplay } from '../../../api/src/site-public-display-model.ts';
 import { cityServicePath } from './city-context.mjs';
 import { siteFooterGroups } from './site-footer-navigation.ts';
+import { COVERAGE_PAGE_SLUG, COOKIE_POLICY_SLUG, LEGACY_COOKIE_POLICY_SLUG } from '../../../api/src/global-page-paths.ts';
 
 interface ShellSite { name: string; slug: string; connectionPhone: string; supportPhone: string; connectionHours?: string; callbackWithinMinutes?: number; publicDisplay?: SitePublicDisplay }
-export interface HomeShellOptions extends HomeRenderOptions { city?: { slug: string; name: string }; addressDialogId?: string | null; routeCity?: string; localSections?: string[]; addressPageSlug?: string; supportPageSlug?: string; citySwitchPath?: string; globalFaq?: boolean; globalMovix?: boolean; footerRoutes?: readonly { path: string }[] }
+export interface HomeShellOptions extends HomeRenderOptions { city?: { slug: string; name: string }; addressDialogId?: string | null; routeCity?: string; localSections?: string[]; addressPageSlug?: string; supportPageSlug?: string; citySwitchPath?: string; globalFaq?: boolean; globalMovix?: boolean; globalCoverage?: boolean; footerRoutes?: readonly { path: string }[] }
 const phoneHref = (phone: string) => {
   const href = `tel:${phone.replace(/[^+\d]/g, '')}`;
   if (!/^tel:\+?[0-9]{10,15}$/.test(href)) throw new Error('Некорректный телефон сайта.');
@@ -43,6 +44,7 @@ function headerPhone(site: ShellSite, display: SitePublicDisplay, options: HomeS
 }
 
 function renderMobileMenu(site: ShellSite, display: SitePublicDisplay, options: HomeShellOptions) {
+  const coverage = options.globalCoverage ? link('Карта покрытия', '/' + COVERAGE_PAGE_SLUG, options) : '';
   const city = button(
     `${image('/images/general-home/header-map-pin.svg', options, 16)}<span data-current-city-label>${homeHtml(options.city?.name || 'Выберите город')}</span><span class="gh-sr-only"> — выбрать город</span>`,
     options, ' data-city-choice-trigger aria-haspopup="dialog" aria-controls="site-city-picker"', 'gh-menu-city',
@@ -71,7 +73,7 @@ function renderMobileMenu(site: ShellSite, display: SitePublicDisplay, options: 
         <div class="gh-menu-links gh-menu-links-secondary">
           ${anchor('О Movix', 'movix', options)}
           ${link('Города', '/goroda-obsluzhivaniya', options)}
-          ${link('Карта покрытия', '/karta-pokrytiya-provaydera', options)}
+          ${coverage}
         </div>
       </nav>
       ${headerPhone(site, display, options, 'gh-menu-phone')}
@@ -113,7 +115,9 @@ export function renderHomeFooter(site: ShellSite, options: HomeShellOptions = {}
   const columns = groups.map(group => `<div class="gh-footer-column ${group.className}"><strong>${group.title}</strong>${group.links}</div>`);
   const connection = link(homeHtml(publicPhoneLabel(site.connectionPhone)), phoneHref(site.connectionPhone), options), supportPhone = link(homeHtml(publicPhoneLabel(site.supportPhone)), phoneHref(site.supportPhone), options);
   const apply = button(homeHtml(display.footerCtaText), options, ' data-callback-trigger aria-haspopup="dialog"', 'gh-footer-apply');
-  const documents = [['Политика конфиденциальности', '/politika-konfidencialnosti'], ['Согласие на обработку данных', '/soglasie-na-obrabotku-personalnyh-dannyh'], ['Политика cookie', '/politika-obrabotki-faylov-kuki']].map(([label, href]) => link(label, href, options)).join('');
+  const cookiePolicyPath = options.footerRoutes?.find(route => route.path === '/' + COOKIE_POLICY_SLUG)?.path
+    ?? '/' + LEGACY_COOKIE_POLICY_SLUG;
+  const documents = [['Политика конфиденциальности', '/politika-konfidencialnosti'], ['Согласие на обработку данных', '/soglasie-na-obrabotku-personalnyh-dannyh'], ['Политика cookie', cookiePolicyPath]].map(([label, href]) => link(label, href, options)).join('');
   const legalCopy = homeHtml(display.footerLegalText).replace(/(^|[\s(:])dom\.ru(?=$|[\s),;!?]|\.(?=$|[\s),;!?]))/g, `$1${link('dom.ru', 'https://dom.ru/', options, ' target="_blank" rel="noopener noreferrer"')}`);
   return `<footer class="gh-footer" data-general-home-footer><div class="gh-contact-strip"><div><span class="gh-contact-label">Подключение<span class="gh-contact-mobile-hours"> · ${homeHtml(compactConnectionHours(display.connectionHours))}</span></span>${connection}<span class="gh-contact-hours">${homeHtml(display.connectionHours)}</span></div><div><span class="gh-contact-label"><span class="gh-contact-desktop-label">Техническая поддержка</span><span class="gh-contact-mobile-label">Поддержка</span><span class="gh-contact-mobile-hours"> · ${homeHtml(display.supportHours)}</span></span>${supportPhone}<span class="gh-contact-hours">${homeHtml(display.supportHours)}</span></div>${apply}</div><div class="gh-footer-divider"></div><div class="gh-footer-content">${brand(options)}<div class="gh-footer-group-stack">${columns[0]}${columns[1]}</div>${columns[2]}<nav class="gh-footer-mobile-links" aria-label="Навигация в подвале">${groups.map(group => group.links).join('')}</nav></div><div class="gh-footer-divider"></div><div class="gh-footer-legal"><nav aria-label="Юридические документы">${documents}</nav><div class="gh-footer-information"><p>Материалы сайта носят информационный характер и не являются публичной офертой (ст. 437 ГК РФ).</p><p>${legalCopy}</p></div></div></footer>`;
 }

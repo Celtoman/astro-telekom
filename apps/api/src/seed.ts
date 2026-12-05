@@ -1,3 +1,4 @@
+import { COOKIE_POLICY_SLUG } from './global-page-paths';
 import movixPageDefaults from './assets/movix-page-v1.json';
 import { MOVIX_PAGE_SLUG, MOVIX_PAGE_TITLE, MOVIX_PAGE_TYPE } from './movix-page-model';
 import routerPageDefaults from './assets/router-page-v1.json';
@@ -63,11 +64,10 @@ async function main() {
     });
 
     const globalPages = [
-      { type: 'COVERAGE', title: 'Карта покрытия', slug: 'karta-pokrytiya-provaydera', content: { text: 'Выберите город и проверьте возможность подключения Дом.ру по точному адресу.' } },
       { type: 'CITIES', title: 'Города обслуживания', slug: 'goroda-obsluzhivaniya', content: { text: 'Полный список городов из опубликованного каталога сайта.' } },
       { type: 'PRIVACY', title: 'Политика обработки персональных данных', slug: 'politika-konfidencialnosti', content: { legalTemplate: 'privacy-2026-09-14' } },
       { type: 'PERSONAL_DATA_CONSENT', title: 'Согласие на обработку персональных данных', slug: 'soglasie-na-obrabotku-personalnyh-dannyh', content: { legalTemplate: 'consent-2026-09-14' } },
-      { type: 'COOKIE_POLICY', title: 'Политика обработки файлов cookie', slug: 'politika-obrabotki-faylov-kuki', content: { legalTemplate: 'cookies-2026-09-14' } },
+      { type: 'COOKIE_POLICY', title: 'Политика обработки файлов cookie', slug: COOKIE_POLICY_SLUG, content: { legalTemplate: 'cookies-2026-09-14' } },
       { type: MOVIX_PAGE_TYPE, title: MOVIX_PAGE_TITLE, slug: MOVIX_PAGE_SLUG, content: movixPageDefaults },
       { type: 'EQUIPMENT_ROUTER', title: 'Wi-Fi-роутеры Дом.ру', slug: 'wifi-router', content: routerPageDefaults },
       { type: 'SPEED_TEST', title: 'Проверка скорости интернета', slug: 'proverit-skorost-interneta', content: JSON.parse(JSON.stringify(speedTestPageDefaults())) },

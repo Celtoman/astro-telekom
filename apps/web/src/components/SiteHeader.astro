@@ -7,7 +7,8 @@ import { publicHtmlPath } from '../data/public-url';
 import { publishedMoscow } from '../lib/city-context.mjs';
 interface Props { city?: CityView; site: SiteView }
 const { city, site } = Astro.props as Props;
-const { cities } = await loadSiteData();
+const { cities, routes } = await loadSiteData();
+const coverage = routes.find(route => route.id === 'COVERAGE');
 const activeCity = city || publishedMoscow(cities) || undefined;
 const currentCityHome = city && Astro.url.pathname === publicHtmlPath(city.slug);
 const localCheck = currentCityHome;
@@ -19,7 +20,7 @@ const connectionHref = `tel:${site.connectionPhone.replace(/[^+\d]/g, '')}`;
 const navigation = [
   { label: 'Тарифы', href: tariffHref, anchor: 'tariffs' },
   { label: 'Города', href: '/goroda-obsluzhivaniya', anchor: '' },
-  { label: 'Карта покрытия', href: '/karta-pokrytiya-provaydera', anchor: '' },
+  ...(coverage ? [{ label: 'Карта покрытия', href: coverage.path, anchor: '' }] : []),
 ];
 ---
 <header class="site-header" data-site-header data-route-city={city?.slug || ''} data-site-slug={site.slug}>
