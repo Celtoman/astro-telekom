@@ -7,6 +7,7 @@ export function initializeSiteHeader() {
   applyCityContext();
   const picker = document.querySelector('[data-city-picker]');
   const menu = document.querySelector('[data-header-menu]');
+  const menuBody = menu?.querySelector('.gh-menu-body');
   const search = picker?.querySelector('[data-city-search]');
   let pickerOpener;
   let menuOpener;
@@ -63,6 +64,7 @@ export function initializeSiteHeader() {
       menuOpener = target;
       restoreMenuFocus = true;
       menu.showModal();
+      if (menuBody) menuBody.scrollTop = 0;
     } else if (target.hasAttribute('data-header-dialog-close')) {
       target.closest('dialog')?.close();
     } else if (target.hasAttribute('data-address-focus') && target.getAttribute('href') === '#address-check') {
@@ -70,9 +72,17 @@ export function initializeSiteHeader() {
       closeMenu();
       if (location.hash !== '#address-check') history.pushState(null, '', '#address-check');
       focusAddress();
-    } else if (menu?.contains(target) && target instanceof HTMLAnchorElement) closeMenu();
+    } else if (menu?.contains(target) && target instanceof HTMLAnchorElement) {
+      if (target.protocol === 'tel:') menu.close();
+      else closeMenu();
+    }
   });
   picker?.addEventListener('close', () => { citySearch.close(); pickerOpener?.focus(); });
+  menu?.addEventListener('click', event => {
+    if (event.target !== menu) return;
+    const bounds = menu.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX >= bounds.right || event.clientY < bounds.top || event.clientY >= bounds.bottom) menu.close();
+  });
   menu?.addEventListener('close', () => { if (restoreMenuFocus && !document.querySelector('dialog[open]')) menuOpener?.focus(); });
   for (const dialog of [picker, menu]) {
     dialog?.addEventListener('keydown', (event) => {

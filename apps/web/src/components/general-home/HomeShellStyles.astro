@@ -34,12 +34,27 @@
   .gh-menu-trigger img { display: block; width: 44px; height: 44px; }
   .gh-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .gh-header :is(a, button):focus-visible, .gh-footer :is(a, button):focus-visible { outline: 2px solid #1769aa; outline-offset: 2px; }
-  .gh-menu { width: min(620px, calc(100% - 32px)); max-height: 85dvh; padding: 32px; border: 0; border-radius: 26px; background: #fff; color: #18202a; }
+  html:has(.gh-menu[open]) { overflow: hidden; scrollbar-gutter: stable; }
+  .gh-menu { position: fixed; inset: max(16px, env(safe-area-inset-top)) 0 auto; width: min(358px, calc(100% - 32px)); max-height: calc(100dvh - max(16px, env(safe-area-inset-top)) - max(16px, env(safe-area-inset-bottom))); margin: 0 auto; padding: 0; overflow: hidden; border: 0; border-radius: 16px; background: #fff; color: #18202a; }
+  .gh-menu[open] { display: flex; flex-direction: column; }
   .gh-menu::backdrop { background: rgb(15 23 42 / 62%); }
-  .gh-menu h2 { margin: 0 44px 16px 0; font-size: 28px; line-height: 32px; }
-  .gh-menu-close { position: absolute; right: 16px; top: 16px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: #f0f3f6; cursor: pointer; }
-  .gh-menu-nav { display: grid; gap: 12px; }
-  .gh-menu-nav a, .gh-menu-nav > button:not(.gh-callback) { display: flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: #18202a; font: inherit; text-align: left; text-decoration: none; }
+  .gh-menu-top { display: flex; flex: 0 0 auto; align-items: center; justify-content: space-between; gap: 8px; min-height: 72px; padding: 0 8px 0 16px; border-bottom: 1px solid #e8edf2; }
+  .gh-header .gh-menu .gh-brand { width: 109.32px; height: 36px; }
+  .gh-menu-close { display: grid; place-items: center; flex: 0 0 44px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 8px; background: transparent; }
+  .gh-menu-body { min-height: 0; overflow-y: auto; overscroll-behavior-y: contain; }
+  .gh-menu :is(.gh-menu-city, .gh-menu-links > a, .gh-menu-links > button) { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; padding: 8px 16px; border: 0; border-bottom: 1px solid #e8edf2; background: #fff; color: #18202a; font-size: 16px; font-weight: 600; line-height: 20px; text-align: left; overflow-wrap: anywhere; }
+  .gh-menu .gh-menu-city { min-height: 48px; }
+  .gh-menu .gh-menu-links-secondary :is(a, button) { min-height: 44px; color: #526071; font-size: 14px; font-weight: 400; }
+  .gh-menu :is(.gh-menu-city, .gh-menu-links > a, .gh-menu-links > button)::after { content: ''; flex: 0 0 7px; height: 7px; margin-inline-start: auto; border: solid currentColor; border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); }
+  .gh-menu :is(.gh-menu-close, .gh-menu-city, .gh-menu-links > a, .gh-menu-links > button):hover { background: #f5f8fb; }
+  .gh-menu :is(a, button):focus-visible { outline-offset: -3px; }
+  .gh-menu .gh-menu-phone { gap: 10px; min-height: 64px; padding: 12px 16px; }
+  .gh-menu .gh-menu-phone .gh-phone-icon { display: block; flex-basis: 18px; width: 18px; height: 18px; }
+  .gh-menu .gh-menu-phone .gh-phone-copy { max-width: none; }
+  .gh-menu .gh-menu-phone [data-phone-value] { font-size: 18px; line-height: 22px; white-space: normal; overflow-wrap: anywhere; }
+  .gh-menu .gh-menu-phone .gh-phone-caption { font-size: 12px; }
+  .gh-menu-action { flex: 0 0 auto; padding: 10px 16px 16px; border-top: 1px solid #e8edf2; background: #fff; }
+  .gh-menu-action .gh-callback { width: 100%; }
   .gh-footer { display: flex; flex-direction: column; align-items: stretch; gap: 32px; padding: 48px 40px 32px; background: #18202a; color: #fff; }
   .gh-footer-content { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; min-height: 140px; }
   .gh-footer .gh-brand { width: 151.833px; height: 50px; }
@@ -117,15 +132,14 @@
     .gh-utility { min-height: 36px; }
     .gh-city-trigger { min-height: 35px; }
     .gh-utility-links, .gh-city-trigger .gh-city-chevron, .gh-navigation, .gh-actions > .gh-callback { display: none; }
-    .gh-main-row { min-height: 72px; }
+    .gh-main-row { gap: 0; min-height: 72px; }
     .gh-header .gh-brand { width: 109.32px; height: 36px; }
     .gh-actions { gap: 12px; flex-shrink: 1; min-width: 0; }
     .gh-actions > .gh-phone { display: flex !important; gap: 6px; }
     .gh-phone-icon { flex-basis: 18px; width: 18px; height: 18px; }
-    .gh-phone [data-phone-value] { font-size: 14px; line-height: normal; }
+    .gh-actions .gh-phone [data-phone-value] { font-size: 15px; line-height: normal; white-space: normal; overflow-wrap: anywhere; }
     .gh-phone-caption { font-size: 10px; }
     .gh-phone-copy { max-width: 140px; }
-    .gh-menu { padding: 24px 20px; }
     .gh-footer { gap: 24px; padding: 32px 16px; }
     .gh-contact-strip { grid-template-columns: minmax(0, 1fr); gap: 16px; }
     .gh-contact-strip a { font-size: 22px; line-height: 27px; letter-spacing: 0; }
@@ -150,7 +164,7 @@
     .gh-header .gh-brand { width: 91.093px; height: 30px; }
     .gh-phone-icon { display: none; }
     .gh-actions { gap: 8px; }
-    .gh-phone [data-phone-value] { font-size: 12px; }
+    .gh-actions .gh-phone [data-phone-value] { font-size: 14px; }
     .gh-phone-copy { white-space: normal; overflow-wrap: anywhere; }
   }
 </style>

@@ -36,6 +36,22 @@ test('parser-time shell preparation restores confirmed city and subscriber phone
   assert.equal(f.writes(), 1, 'late initialization must not rewrite already prepared text');
 });
 
+test('subscriber mode prepares both phone links and their configured support hours', () => {
+  const shell = fixture();
+  const menu = fixture();
+  const query = shell.header.querySelectorAll;
+  shell.header.querySelectorAll = selector => selector === '.subscriber-phone'
+    ? [shell.phone, menu.phone] : query(selector);
+  for (const phone of [shell, menu]) phone.phoneAttrs.set('data-support-phone-caption', 'Техподдержка, Круглосуточно');
+
+  shell.context.window.__domruPublicShell.prepare(shell.header);
+  for (const phone of [shell, menu]) {
+    assert.equal(phone.value.textContent, '8-800-250-77-77');
+    assert.equal(phone.phoneAttrs.get('href'), 'tel:88002507777');
+    assert.equal(phone.caption.textContent, 'Техподдержка, Круглосуточно');
+  }
+});
+
 test('route context wins; expired and unavailable storage preserve safe server behavior', () => {
   const expired = fixture({ route: 'moscow', expires: '1' });
   expired.context.window.__domruPublicShell.prepare(expired.header);

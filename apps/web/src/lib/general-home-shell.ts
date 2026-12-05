@@ -31,25 +31,74 @@ const supportLink = (label:string,site:ShellSite,options:HomeShellOptions) => op
 const connect = (options: HomeShellOptions, className = '') => button('Подключить', options, ' data-callback-trigger aria-haspopup="dialog"', className);
 const callback = (options: HomeShellOptions, className = '') => button('Заказать звонок', options, ' data-callback-trigger aria-haspopup="dialog" aria-controls="site-callback"', className);
 const brand = (options: HomeShellOptions, className = '') => link(image('/images/figma/domru-logo.png', options, 2071, 682), '/', options, ' aria-label="Дом.ру — главная"', `gh-brand ${className}`);
+
+function headerPhone(site: ShellSite, display: SitePublicDisplay, options: HomeShellOptions, className: string) {
+  const number = homeHtml(publicPhoneLabel(site.connectionPhone));
+  const caption = homeHtml(compactConnectionHours(display.connectionHours));
+  const supportCaption = homeHtml(compactConnectionHours(display.supportHours));
+  const support = ` data-support-phone="${homeHtml(publicPhoneLabel(site.supportPhone))}" data-support-phone-href="${homeHtml(phoneHref(site.supportPhone))}" data-support-phone-caption="Техподдержка, ${supportCaption}"`;
+  const content = `${image('/images/general-home/header-phone.svg', options, 22, 22, 'gh-phone-icon')}
+    <span class="gh-phone-copy"><span data-phone-value>${number}</span><span class="gh-phone-caption" data-phone-caption>Подключение, ${caption}</span></span>`;
+  return link(content, phoneHref(site.connectionPhone), options, support, `gh-phone subscriber-phone ${className}`.trim());
+}
+
+function renderMobileMenu(site: ShellSite, display: SitePublicDisplay, options: HomeShellOptions) {
+  const city = button(
+    `${image('/images/general-home/header-map-pin.svg', options, 16)}<span data-current-city-label>${homeHtml(options.city?.name || 'Выберите город')}</span><span class="gh-sr-only"> — выбрать город</span>`,
+    options, ' data-city-choice-trigger aria-haspopup="dialog" aria-controls="site-city-picker"', 'gh-menu-city',
+  );
+  const address = anchor(`${image('/images/general-home/header-search.svg', options, 16)}Проверить адрес`, 'address-check', options, ' data-address-focus');
+  const support = link(`${image('/images/general-home/header-support.svg', options, 16)}Техническая поддержка`, phoneHref(site.supportPhone), options);
+
+  return `<dialog id="site-menu" class="gh-menu" data-header-menu aria-labelledby="site-menu-title">
+    <div class="gh-menu-top">
+      <h2 class="gh-sr-only" id="site-menu-title">Меню</h2>
+      ${brand(options)}
+      <button type="button" class="gh-menu-close" data-header-dialog-close aria-label="Закрыть меню" autofocus>${image('/images/figma/close.svg', options, 22)}</button>
+    </div>
+    <div class="gh-menu-body">
+      ${city}
+      <nav class="gh-menu-nav" aria-label="Мобильная навигация">
+        <div class="gh-menu-links">
+          ${service('Домашний интернет', 'internet', options)}
+          ${service('Интернет + ТВ', 'internet_tv', options)}
+          ${anchor('Помощь', 'faq', options)}
+        </div>
+        <div class="gh-menu-links gh-menu-links-secondary">
+          ${address}
+          ${support}
+        </div>
+        <div class="gh-menu-links gh-menu-links-secondary">
+          ${anchor('О Movix', 'movix', options)}
+          ${link('Города', '/goroda-obsluzhivaniya', options)}
+          ${link('Карта покрытия', '/karta-pokrytiya-provaydera', options)}
+        </div>
+      </nav>
+      ${headerPhone(site, display, options, 'gh-menu-phone')}
+    </div>
+    <div class="gh-menu-action">${callback(options, 'gh-callback')}</div>
+  </dialog>`;
+}
+
 function checkSite(site: ShellSite, options: HomeShellOptions) {
   phoneHref(site.connectionPhone); phoneHref(site.supportPhone);
-  publicDisplayForCatalog(site);
+  const display = publicDisplayForCatalog(site);
   if (options.city) cityServicePath(options.city.slug, 'internet');
   if (options.addressDialogId && !/^[a-zA-Z][a-zA-Z0-9_-]*$/.test(options.addressDialogId)) throw new Error('Некорректный ID адресного диалога.');
+  return display;
 }
 
 export function renderHomeHeader(site: ShellSite, options: HomeShellOptions = {}): string {
-  checkSite(site, options);
+  const display = checkSite(site, options);
   const city = button(`${image('/images/general-home/header-map-pin.svg', options, 16)}<span data-current-city-label>${homeHtml(options.city?.name || 'Выберите город')}</span>${image('/images/general-home/header-chevron-down.svg', options, 14, 14, 'gh-city-chevron')}<span class="gh-sr-only"> — выбрать город</span>`, options, ' data-city-choice-trigger aria-haspopup="dialog" aria-controls="site-city-picker"', 'gh-city-trigger');
   const navigation = `${connect(options, 'gh-nav-connect')}${service('<span class="gh-desktop-label">Домашний интернет</span><span class="gh-tablet-label">Интернет</span>', 'internet', options, 'gh-nav-internet')}${service('Интернет + ТВ', 'internet_tv', options, 'gh-nav-internet-tv')}${anchor('Помощь', 'faq', options, '', 'gh-nav-help')}`;
-  const phone = link(`${image('/images/general-home/header-phone.svg', options, 22, 22, 'gh-phone-icon')}<span class="gh-phone-copy"><span data-phone-value>${homeHtml(publicPhoneLabel(site.connectionPhone))}</span><span class="gh-phone-caption" data-phone-caption>Подключение, ${homeHtml(compactConnectionHours(publicDisplayForCatalog(site).connectionHours))}</span></span>`, phoneHref(site.connectionPhone), options, ` data-support-phone="${homeHtml(publicPhoneLabel(site.supportPhone))}" data-support-phone-href="${homeHtml(phoneHref(site.supportPhone))}"`, 'gh-phone subscriber-phone');
-  const menu = options.interactive === false ? '' : `<dialog id="site-menu" class="header-dialog gh-menu" data-header-menu aria-labelledby="site-menu-title"><button type="button" class="gh-menu-close" data-header-dialog-close aria-label="Закрыть меню">${image('/images/figma/close.svg', options, 24)}</button><h2 id="site-menu-title">Меню</h2><nav class="gh-menu-nav" aria-label="Мобильная навигация">${connect(options)}${service('Домашний интернет', 'internet', options)}${service('Интернет + ТВ', 'internet_tv', options)}${anchor('Помощь', 'faq', options)}${anchor('О Movix', 'movix', options)}${anchor('Проверить адрес', 'address-check', options, ' data-address-focus')}${link('Города', '/goroda-obsluzhivaniya', options)}${link('Карта покрытия', '/karta-pokrytiya-provaydera', options)}${link(`Техподдержка: ${homeHtml(publicPhoneLabel(site.supportPhone))}`, phoneHref(site.supportPhone), options)}${callback(options, 'gh-callback')}</nav></dialog>`;
-  return `<header class="gh-header" data-site-header data-route-city="${homeHtml(options.routeCity || '')}" data-site-slug="${homeHtml(site.slug)}" data-city-switch-path="${homeHtml(options.citySwitchPath || '')}"><div class="gh-utility">${city}<div class="gh-utility-links">${anchor(`${image('/images/general-home/header-search.svg', options, 16)}Проверка подключения`, 'address-check', options, ' data-address-focus')}${supportLink(`${image('/images/general-home/header-support.svg', options, 16)}Техническая поддержка`, site, options)}</div></div><div class="gh-main-row"><div class="gh-logo-nav">${brand(options)}<nav class="gh-navigation" aria-label="Основная навигация">${navigation}</nav></div><div class="gh-actions">${phone}${callback(options, 'gh-callback')}${button(image('/images/general-home/header-menu.svg', options, 44), options, ' data-menu-trigger aria-haspopup="dialog" aria-controls="site-menu" aria-label="Открыть меню"', 'gh-menu-trigger')}</div></div></header>${menu}`;
+  const phone = headerPhone(site, display, options, '');
+  const menu = options.interactive === false ? '' : renderMobileMenu(site, display, options);
+  return `<header class="gh-header" data-site-header data-route-city="${homeHtml(options.routeCity || '')}" data-site-slug="${homeHtml(site.slug)}" data-city-switch-path="${homeHtml(options.citySwitchPath || '')}"><div class="gh-utility">${city}<div class="gh-utility-links">${anchor(`${image('/images/general-home/header-search.svg', options, 16)}Проверка подключения`, 'address-check', options, ' data-address-focus')}${supportLink(`${image('/images/general-home/header-support.svg', options, 16)}Техническая поддержка`, site, options)}</div></div><div class="gh-main-row"><div class="gh-logo-nav">${brand(options)}<nav class="gh-navigation" aria-label="Основная навигация">${navigation}</nav></div><div class="gh-actions">${phone}${callback(options, 'gh-callback')}${button(image('/images/general-home/header-menu.svg', options, 44), options, ' data-menu-trigger aria-haspopup="dialog" aria-controls="site-menu" aria-label="Открыть меню"', 'gh-menu-trigger')}</div></div>${menu}</header>`;
 }
 
 export function renderHomeFooter(site: ShellSite, options: HomeShellOptions = {}): string {
-  checkSite(site, options);
-  const display = publicDisplayForCatalog(site);
+  const display = checkSite(site, options);
   // Footer destinations are canonical for the selected city, independent of
   // the current page's local anchors (the header keeps its existing behavior).
   const footerOptions = { ...options, localSections: [] };

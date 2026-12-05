@@ -8,8 +8,9 @@ export function applySubscriberPhone(root) {
     if (!support || !/^tel:\+?[0-9]{10,15}$/.test(href || '')) continue;
     const value = node.querySelector('[data-phone-value]');
     const caption = node.querySelector('[data-phone-caption]');
+    const supportCaption = node.getAttribute('data-support-phone-caption') || 'Техподдержка';
     if (value && value.textContent !== support) value.textContent = support;
-    if (caption && caption.textContent !== 'Техподдержка') caption.textContent = 'Техподдержка';
+    if (caption && caption.textContent !== supportCaption) caption.textContent = supportCaption;
     node.setAttribute('href', href);
     node.setAttribute('aria-label', `Техническая поддержка: ${support}`);
   }
