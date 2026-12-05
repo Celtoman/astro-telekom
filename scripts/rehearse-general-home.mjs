@@ -22,7 +22,7 @@ function apply() { return docker(['exec', '-i', container, 'psql', '-U', 'postgr
 const json = value => JSON.parse(JSON.stringify(value));
 let db;
 try {
-  checked(docker(['run', '--rm', '-d', '--name', container, '-p', '127.0.0.1::5432', '-e', 'POSTGRES_PASSWORD=postgres', '-e', 'POSTGRES_DB=provider', 'postgres:18.6-alpine']));
+  checked(docker(['run', '--rm', '-d', '--name', container, '-p', '127.0.0.1::5432', '-e', 'POSTGRES_PASSWORD=postgres', '-e', 'POSTGRES_DB=provider', 'postgres:18.7-alpine']));
   let ready = false;
   for (let i = 0; i < 60; i++) {
     if (docker(['exec', container, 'pg_isready', '-U', 'postgres', '-d', 'provider'], { timeout: 5000 }).status === 0) { ready = true; break; }

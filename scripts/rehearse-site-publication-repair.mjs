@@ -8,7 +8,7 @@ const repositoryRoot = resolve(import.meta.dirname, '..');
 const migrationRoot = join(repositoryRoot, 'prisma', 'migrations');
 const repairMigration = join(migrationRoot, '0039_repair_site_publication_revision', 'migration.sql');
 const containerName = `astro-publication-repair-${randomUUID().slice(0, 8)}`;
-const image = 'postgres:18.6-alpine';
+const image = 'postgres:18.7-alpine';
 
 function runDocker(args, options = {}) {
   return spawnSync('docker', args, {

@@ -15,7 +15,7 @@ function docker(args) {
 }
 let db;
 try {
-  docker(['run', '--rm', '-d', '--name', container, '-p', '127.0.0.1::5432', '-e', 'POSTGRES_PASSWORD=postgres', '-e', 'POSTGRES_DB=provider', 'postgres:18.6-alpine']);
+  docker(['run', '--rm', '-d', '--name', container, '-p', '127.0.0.1::5432', '-e', 'POSTGRES_PASSWORD=postgres', '-e', 'POSTGRES_DB=provider', 'postgres:18.7-alpine']);
   const deadline = Date.now() + 60000;
   let ready = false;
   while (Date.now() < deadline) {

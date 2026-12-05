@@ -23,7 +23,7 @@ const apply = () => docker(['exec', '-i', container, 'psql', '-U', 'postgres', '
 const json = value => JSON.parse(JSON.stringify(value));
 let db, owned = false;
 try {
-  checked(docker(['run', '--rm', '-d', '--name', container, '-p', '127.0.0.1::5432', '-e', 'POSTGRES_PASSWORD=postgres', '-e', 'POSTGRES_DB=provider', 'postgres:18.6-alpine'])); owned = true;
+  checked(docker(['run', '--rm', '-d', '--name', container, '-p', '127.0.0.1::5432', '-e', 'POSTGRES_PASSWORD=postgres', '-e', 'POSTGRES_DB=provider', 'postgres:18.7-alpine'])); owned = true;
   let ready = false;
   for (let attempt = 0; attempt < 60; attempt++) {
     if (docker(['exec', container, 'pg_isready', '-U', 'postgres', '-d', 'provider'], { timeout: 5000 }).status === 0) { ready = true; break; }

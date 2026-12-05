@@ -3,14 +3,14 @@ packages:
   - services/*
   - packages/*
 overrides:
-  fastify: 5.12.5
+  fastify: 5.12.8
   # Security fixes (#258), scoped by parent or existing major version.
   '@prisma/config>deepmerge-ts': 8.0.0
   'prisma>mysql2': 3.23.1
   'lodash@<4.18.1': 4.18.1
-  'fast-uri@>=3.0.0 <4.0.0': 3.1.8
-  'fast-uri@>=4.0.0 <4.1.5': 4.1.5
-  'ip-address@>=10.0.0 <10.7.1': 10.7.1
+  'fast-uri@>=3.0.0 <3.1.9': 3.1.9
+  'fast-uri@>=4.0.0 <4.2.4': 4.2.4
+  'ip-address@>=10.0.0 <10.7.7': 10.7.7
   'brace-expansion@>=1.0.0 <2.0.0': 1.1.21
   'brace-expansion@>=2.0.0 <3.0.0': 2.1.7
   'brace-expansion@>=5.0.0 <5.0.12': 5.0.12
@@ -18,6 +18,13 @@ overrides:
   'http-cache-semantics@>=4.0.0 <4.3.0': 4.3.0
   'smol-toml@>=1.0.0 <1.9.0': 1.9.0
   'source-map-js@>=1.0.0 <1.2.2': 1.2.2
+  # Security fixes (#603).
+  'commit-and-tag-version>fast-xml-parser': 5.12.1
+  'cross-spawn@>=7.0.0 <7.1.2': 7.1.2
+  '@prisma/config>effect': 3.22.6
+  'cacache@19.0.1>tar': 8.0.2
+  'node-gyp@11.5.0>tar': 8.0.2
+  'terser@>=5.0.0 <5.51.3': 5.51.3
   # Security audit during ACCOUNT implementation (#513), same-major patch fixes.
   'sharp@>=0.35.0 <0.35.5': 0.35.5
   'vite@>=8.0.0 <8.3.6': 8.3.6

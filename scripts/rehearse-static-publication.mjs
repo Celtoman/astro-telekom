@@ -76,7 +76,7 @@ try {
   await new Promise(done => reservation.listen(0, '127.0.0.1', done));
   const postgresPort = reservation.address().port;
   await new Promise(done => reservation.close(done));
-  docker(['run', '-d', '--name', postgres, '-p', `127.0.0.1:${postgresPort}:5432`, '-e', 'POSTGRES_PASSWORD=postgres', '-e', 'POSTGRES_DB=provider', 'postgres:18.6-alpine']);
+  docker(['run', '-d', '--name', postgres, '-p', `127.0.0.1:${postgresPort}:5432`, '-e', 'POSTGRES_PASSWORD=postgres', '-e', 'POSTGRES_DB=provider', 'postgres:18.7-alpine']);
   await until(async () => {
     const logs = spawnSync('docker', ['logs', postgres], { encoding: 'utf8', timeout: 5000 });
     return `${logs.stdout}${logs.stderr}`.includes('PostgreSQL init process complete')
@@ -85,7 +85,7 @@ try {
   process.env.DATABASE_URL = `postgresql://postgres:postgres@127.0.0.1:${port(postgres, '5432/tcp')}/provider`;
   const migrations = spawnSync('pnpm', ['--filter', '@provider/database', 'migrate:deploy'], { env: process.env, encoding: 'utf8', timeout: 120000, shell: process.platform === 'win32' });
   assert.equal(migrations.status, 0, migrations.stderr || migrations.stdout);
-  docker(['run', '--rm', '-d', '--name', redis, '-p', '127.0.0.1::6379', 'redis:8.10.1-alpine']);
+  docker(['run', '--rm', '-d', '--name', redis, '-p', '127.0.0.1::6379', 'redis:8.10.3-alpine']);
   process.env.REDIS_URL = `redis://127.0.0.1:${port(redis, '6379/tcp')}`;
   db = new PrismaService(); await db.onModuleInit();
   const source = publicationSource([city('kazan', ['internet-300'])]);

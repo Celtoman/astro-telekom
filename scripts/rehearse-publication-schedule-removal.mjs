@@ -25,7 +25,7 @@ const sql = (input) => command('docker', ['exec', '-i', postgres, 'psql', '-U', 
 const port = (container, service) => Number(run('docker', ['port', container, service]).match(/:(\d+)\s*$/)[1]);
 let db, queue, events, worker;
 try {
-  run('docker', ['run', '--rm', '-d', '--name', postgres, '-p', '127.0.0.1::5432', '-e', 'POSTGRES_PASSWORD=postgres', '-e', 'POSTGRES_DB=provider', 'postgres:18.6-alpine']);
+  run('docker', ['run', '--rm', '-d', '--name', postgres, '-p', '127.0.0.1::5432', '-e', 'POSTGRES_PASSWORD=postgres', '-e', 'POSTGRES_DB=provider', 'postgres:18.7-alpine']);
   let ready = false;
   for (let attempt = 0; attempt < 60; attempt++) {
     const logs = command('docker', ['logs', postgres]);
@@ -71,7 +71,7 @@ try {
   assert.equal((await db.site.findUnique({ where: { id: 'retire-site' } })).publishedRevision, 0);
   await assert.rejects(() => db.$executeRaw`UPDATE "SitePublication" SET status='SCHEDULED' WHERE id='waiting'`, /invalid input value/);
 
-  run('docker', ['run', '--rm', '-d', '--name', redis, '-p', '127.0.0.1::6379', 'redis:8.10.1-alpine']);
+  run('docker', ['run', '--rm', '-d', '--name', redis, '-p', '127.0.0.1::6379', 'redis:8.10.3-alpine']);
   const connection = { host: '127.0.0.1', port: port(redis, '6379/tcp'), maxRetriesPerRequest: null };
   queue = new Queue('maintenance', { connection });
   await queue.upsertJobScheduler('publication-schedules-every-minute', { pattern: '* * * * *' }, { name: 'publication-schedules', data: {} });

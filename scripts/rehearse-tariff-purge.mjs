@@ -18,7 +18,7 @@ function run(command, args, options = {}) {
 let db;
 try {
   run('docker', ['run', '--rm', '-d', '--name', container, '-p', '127.0.0.1::5432',
-    '-e', 'POSTGRES_PASSWORD=postgres', '-e', 'POSTGRES_DB=provider', 'postgres:18.6-alpine']);
+    '-e', 'POSTGRES_PASSWORD=postgres', '-e', 'POSTGRES_DB=provider', 'postgres:18.7-alpine']);
   let ready = false;
   for (let attempt = 0; attempt < 60; attempt += 1) {
     const logs = spawnSync('docker', ['logs', container], { encoding: 'utf8' });

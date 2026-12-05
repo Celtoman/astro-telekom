@@ -16,7 +16,7 @@ test('real Redis and BullMQ recover uncertain activation beyond failure-attempt 
   };
   let connection; let queue; let worker; let timer;
   try {
-    docker(['run', '-d', '--name', container, '-p', '127.0.0.1::6379', 'redis:8.10.1-alpine']);
+    docker(['run', '-d', '--name', container, '-p', '127.0.0.1::6379', 'redis:8.10.3-alpine']);
     const readyDeadline = Date.now() + 30000;
     let ready = false;
     while (Date.now() < readyDeadline) {

@@ -46,7 +46,7 @@ docker exec $postgresContainer rm -f /tmp/release-one-pre.dump
 
 $backupFile = Get-Item -LiteralPath $backupPath
 if ($backupFile.Length -le 0) { throw 'Получен пустой dump' }
-docker run --rm --mount "type=bind,source=$backupRoot,target=/backup,readonly" postgres:18.6-alpine pg_restore --list "/backup/$backupName" | Out-Null
+docker run --rm --mount "type=bind,source=$backupRoot,target=/backup,readonly" postgres:18.7-alpine pg_restore --list "/backup/$backupName" | Out-Null
 if ($LASTEXITCODE -ne 0) { throw 'pg_restore не смог прочитать dump' }
 $backupFile | Select-Object FullName, Length, LastWriteTimeUtc
 ```

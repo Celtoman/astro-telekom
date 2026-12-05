@@ -20,7 +20,7 @@ function sql(statement, allowFailure = false) {
 }
 
 try {
-  docker(['run', '--rm', '-d', '--name', container, '-e', 'POSTGRES_PASSWORD=postgres', '-e', 'POSTGRES_DB=provider', 'postgres:18.6-alpine']);
+  docker(['run', '--rm', '-d', '--name', container, '-e', 'POSTGRES_PASSWORD=postgres', '-e', 'POSTGRES_DB=provider', 'postgres:18.7-alpine']);
   let ready = false;
   for (let attempt = 0; attempt < 60; attempt += 1) {
     // The official image briefly starts PostgreSQL during initdb, then stops it.

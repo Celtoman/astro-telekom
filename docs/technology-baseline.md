@@ -12,21 +12,21 @@
 
 | Технология | Версия в проекте | Использование |
 | --- | --- | --- |
-| Node.js | 22.23.4 в Dockerfiles и локальной проверке | API, worker, Astro build, Prisma CLI. |
-| pnpm | 11.19.0 | package manager, указан в root `packageManager`. |
+| Node.js | 22.23.5 в Dockerfiles и локальной проверке | API, worker, Astro build, Prisma CLI. |
+| pnpm | 11.29.0 | package manager, указан в root `packageManager`. |
 | TypeScript | 6.0.3 | API и web; API не повышается до TypeScript 7, пока Nest CLI требует Compiler API. |
 | Astro | 7.4.7 | Static web и admin. |
 | React | 19.2.8 | Интерактивные страницы admin как React-roots внутри Astro. |
 | Tailwind CSS | 4.3.3 | Стили shadcn/ui в admin. |
 | Vite | 8 через Astro | Сборка Astro-приложений. |
 | NestJS | 12.1.2 (manifest `^12.0.3`, resolved lockfile) | HTTP API. |
-| Fastify | 5.12.5 через adapter NestJS 12 и корневой `overrides` в `pnpm-workspace.yaml` | HTTP transport API, body limit 35 MB. |
+| Fastify | 5.12.8 через adapter NestJS 12 и корневой `overrides` в `pnpm-workspace.yaml` | HTTP transport API, body limit 35 MB. |
 | @fastify/rate-limit | 11.2.0 | Redis-backed IP rate limiting login, public writes и остальных routes. |
 | class-validator / class-transformer | 0.15.1 / 0.5.1 | Runtime DTO validation и transform в NestJS. |
-| PostgreSQL | 18.6-alpine | Основное persistent store. |
+| PostgreSQL | 18.7-alpine | Основное persistent store. |
 | Prisma | 7.10.0 | Схема, миграции и `@prisma/adapter-pg`. |
 | pg | 8.23.0 (manifest и resolved lockfile) | Pool для Prisma PostgreSQL driver adapter. |
-| Redis | 8.10.1-alpine | Backend очередей. |
+| Redis | 8.10.3-alpine | Backend очередей. |
 | BullMQ | 6.3.4 | Очереди доставки лидов и пересборки сайта; import listener пока без producer. |
 | ioredis | 6.0.0 | Redis connections для API и worker. |
 | read-excel-file | 9.3.4 | Безопасный разбор первого листа XLSX в API; лимиты 25 МБ, 10 000 строк и 256 столбцов. |
@@ -37,7 +37,7 @@
 
 ## Принципы использования стека
 
-Контейнер витрины с контроллером статических публикаций использует Node.js 22.23.5. Runtime-образы витрины и админки требуют системный zlib не ниже `1.4-r0`.
+Контейнер витрины с контроллером статических публикаций использует Node.js 22.23.5. Runtime-образы API, worker, витрины и админки и образ миграций требуют системный zlib не ниже `1.4-r0`. В Node-образах этих ролей удаляется глобальный npm; контроллер публикации сохраняет Corepack и pnpm.
 
 ### Astro
 
@@ -94,6 +94,10 @@ API создает `lead-decisions`, `lead-deliveries` и `site-rebuilds` при
 `0056_first_screen_content` добавляет общий HOME с `home.hero` и дополняет существующий CITY_HOME утверждёнными полями. Она сохраняет городской заголовок и описание, остальные блоки, прежние опубликованные снимки; повышает рабочую ревизию сайта один раз и записывает before/after аудит каждого шаблона. Неизвестная композиция HOME или отсутствие единственного городского Hero останавливает транзакцию. Повторное выполнение сохраняет последующие редакционные изменения. Проверка `node scripts/rehearse-first-screen-content.mjs` использует изолированный PostgreSQL 18; результат внешнего применения фиксируется отдельно в #193. После штатного one-shot migrate нужны read-only проверки двух редакторов, их ревизий и preview. Публикация рабочего контента выполняется отдельно.
 
 ## Security dependency baseline
+
+4 декабря 2026 года в рамках [#603](https://github.com/Celtoman/astro-telekom/issues/603) обновлены образы Node и Compose, менеджер пакетов и зависимости. Fastify, обе ветки fast-uri, ip-address, cross-spawn, effect и terser остаются в своих основных версиях. Исключения для tar 8 ограничены цепочками cacache и node-gyp. Проверка lockfile на уровне high пройдена. Три записи moderate относятся к glob/minimatch в сборке иконок админки и Nest CLI. Эти цепочки проверяются отдельно от runtime-образов.
+
+PostgreSQL 18.7 сохраняет layout тома. Перед обновлением с более ранней версии нужно проверить применимость [рекомендаций PostgreSQL 18.7](https://www.postgresql.org/docs/18/release-18-7.html) к индексам и используемому режиму резервирования. Для Redis 8.10.3 повторно сверяется состав пакетов официального образа.
 
 На 6 октября после #258 `pnpm audit --json` возвращает ноль advisory entries (раньше 31: 15 high, 15 moderate, 1 low). NestJS/Fastify обновлены в существующих major; lodash, fast-uri, ip-address, brace-expansion, devalue, http-cache-semantics, smol-toml и source-map-js закреплены overrides с ограничением диапазона. Prisma остаётся 7.10.0; mysql2 обновлён только в CLI-графе, deepmerge-ts 8.0.0 — только под `@prisma/config`. Его совместимость с plain-object Prisma config и реальными migrate/generate проверяется отдельно. Регрессии проверяют absolute request target у Nest middleware и циклический граф deepmerge. Собственная классификация rate-limit для absolute target исправлена в закрытой [#259](https://github.com/Celtoman/astro-telekom/issues/259): `f70cc164`, [зелёный exact CI37471585298](https://github.com/Celtoman/astro-telekom/actions/runs/37471585298), raw TCP/TLS проверки в [приёмке 6 октября](research/2026-10-06-admin-navigation-and-rate-limits.md). Это датированное доказательство; audit 6 октября не гарантирует отсутствие новых advisory в будущем. Новые advisory проверяются при каждом изменении зависимостей.
 

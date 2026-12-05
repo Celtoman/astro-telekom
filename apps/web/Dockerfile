@@ -45,6 +45,7 @@ RUN --mount=type=cache,id=pnpm-store,target=/root/.local/share/pnpm/store \
 
 FROM web-runtime-deps AS publication-runtime
 RUN apk add --no-cache 'zlib>=1.4-r0'
+RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
 COPY .npmrc ./.npmrc
 COPY apps/web ./apps/web
 COPY apps/api/src ./apps/api/src

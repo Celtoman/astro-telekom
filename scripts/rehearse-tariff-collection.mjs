@@ -11,7 +11,7 @@ function docker(args, input, allowFailure = false) {
 }
 const sql = (input, allowFailure = false) => docker(['exec', '-i', container, 'psql', '-A', '-t', '-v', 'ON_ERROR_STOP=1', '-U', 'postgres', '-d', 'provider'], input, allowFailure);
 try {
-  docker(['run', '--rm', '-d', '--name', container, '-e', 'POSTGRES_PASSWORD=postgres', '-e', 'POSTGRES_DB=provider', 'postgres:18.6-alpine']);
+  docker(['run', '--rm', '-d', '--name', container, '-e', 'POSTGRES_PASSWORD=postgres', '-e', 'POSTGRES_DB=provider', 'postgres:18.7-alpine']);
   let ready = false;
   for (let attempt = 0; attempt < 60; attempt++) {
     const logs = docker(['logs', container], undefined, true);

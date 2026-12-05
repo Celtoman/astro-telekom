@@ -33,7 +33,7 @@ Test-выпуск SPEED_TEST14.11.2026: код8a3ccfbd, exact-SHA CI зелён�
 
 ## Локальный запуск
 
-Проверяемый runtime — Node.js **22.23.4**, менеджер пакетов — pnpm **11.19.0**. Нужны Docker с Compose и доступный в `PATH` pnpm. Версии закреплены в manifests, Dockerfile и CI; пояснения — в [технологической базе](docs/technology-baseline.md).
+Проверяемый runtime — Node.js **22.23.5**, менеджер пакетов — pnpm **11.29.0**. Нужны Docker с Compose и доступный в `PATH` pnpm. Версии закреплены в manifests, Dockerfile и CI; пояснения — в [технологической базе](docs/technology-baseline.md).
 
 Из корня репозитория создайте локальную конфигурацию, если её ещё нет:
 

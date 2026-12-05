@@ -68,7 +68,7 @@ test('serving warmer discovers durable exact IDs and leases, avoids locking ACK 
   let active;
   let output = '';
   try {
-    docker(['run', '--rm', '-d', '--name', container, '-p', '127.0.0.1::5432', '-e', 'POSTGRES_PASSWORD=postgres', '-e', 'POSTGRES_DB=provider', 'postgres:18.6-alpine']);
+    docker(['run', '--rm', '-d', '--name', container, '-p', '127.0.0.1::5432', '-e', 'POSTGRES_PASSWORD=postgres', '-e', 'POSTGRES_DB=provider', 'postgres:18.7-alpine']);
     await until(() => docker(['logs', container]).includes('PostgreSQL init process complete'), 'PostgreSQL init timeout', 30_000);
     const port = Number(docker(['port', container, '5432/tcp']).match(/:(\d+)\s*$/)[1]);
     process.env.DATABASE_URL = `postgresql://postgres:postgres@127.0.0.1:${port}/provider`;

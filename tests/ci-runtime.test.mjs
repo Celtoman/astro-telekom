@@ -15,7 +15,7 @@ test('GitHub workflows use Node 24 actions without weakening the release gate', 
   assert.match(ci, /pnpm\/action-setup@[a-f0-9]{40} # v6/);
   assert.match(ci, /actions\/setup-node@[a-f0-9]{40} # v7/);
   assert.match(release, /actions\/checkout@[a-f0-9]{40} # v7/);
-  assert.match(ci, /node-version:\s*["']22\.23\.4["']/);
+  assert.match(ci, /node-version:\s*["']22\.23\.5["']/);
   assert.match(ci, /pnpm install --frozen-lockfile/);
   assert.match(ci, /pnpm check/);
   assert.match(readFileSync(join(repositoryRoot, '.gitattributes'), 'utf8'), /^\*\.sh text eol=lf$/m);

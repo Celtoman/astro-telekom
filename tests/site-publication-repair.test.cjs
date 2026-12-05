@@ -43,7 +43,7 @@ test('0039 has a PostgreSQL 18 rehearsal for broken, published, prepared and cle
   assert.equal(fs.existsSync(rehearsalPath), true, 'production-like PostgreSQL rehearsal must exist');
   const rehearsal = fs.readFileSync(rehearsalPath, 'utf8');
 
-  assert.match(rehearsal, /postgres:18\.6-alpine/);
+  assert.match(rehearsal, /postgres:18\.7-alpine/);
   assert.match(rehearsal, /legacy-broken/);
   assert.match(rehearsal, /published-repaired/);
   assert.match(rehearsal, /prepared-repair/);

@@ -20,7 +20,7 @@ const checked=r=>{assert.equal(r.status,0,(r.stdout??'')+'\n'+(r.stderr??'')+'\n
 const apply=()=>docker(['exec','-i',container,'psql','-U','postgres','-d','provider','-v','ON_ERROR_STOP=1'],{input:migration});
 const json=x=>JSON.parse(JSON.stringify(x));let db,owned=false,success=false;
 try{
- checked(docker(['run','--rm','-d','--name',container,'-p','127.0.0.1::5432','-e','POSTGRES_PASSWORD=postgres','-e','POSTGRES_DB=provider','postgres:18.6-alpine']));owned=true;
+ checked(docker(['run','--rm','-d','--name',container,'-p','127.0.0.1::5432','-e','POSTGRES_PASSWORD=postgres','-e','POSTGRES_DB=provider','postgres:18.7-alpine']));owned=true;
  for (let attempt = 0; ; attempt++) {
   // The temporary initialization server only accepts socket connections.
   const probe = docker(['exec', container, 'pg_isready', '-h', '127.0.0.1', '-U', 'postgres', '-d', 'provider'], {timeout: 5000});

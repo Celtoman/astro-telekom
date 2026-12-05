@@ -16,7 +16,7 @@ const checked = result => { assert.equal(result.status, 0, result.stderr || resu
 const queue = { enqueue: async data => ({ id: 'queue-' + data.publicationId, status: 'PENDING' }) };
 let db, owned = false;
 try {
-  checked(docker(['run', '--rm', '-d', '--name', container, '-p', '127.0.0.1::5432', '-e', 'POSTGRES_PASSWORD=postgres', '-e', 'POSTGRES_DB=provider', 'postgres:18.6-alpine']));
+  checked(docker(['run', '--rm', '-d', '--name', container, '-p', '127.0.0.1::5432', '-e', 'POSTGRES_PASSWORD=postgres', '-e', 'POSTGRES_DB=provider', 'postgres:18.7-alpine']));
   owned = true;
   for (let i = 0; i < 60; i++) {
     if (docker(['exec', container, 'pg_isready', '-U', 'postgres', '-d', 'provider']).status === 0) break;
