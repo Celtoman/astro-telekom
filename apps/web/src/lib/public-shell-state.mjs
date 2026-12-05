@@ -11,6 +11,7 @@ export function applySubscriberPhone(root) {
     const supportCaption = node.getAttribute('data-support-phone-caption') || 'Техподдержка';
     if (value && value.textContent !== support) value.textContent = support;
     if (caption && caption.textContent !== supportCaption) caption.textContent = supportCaption;
+    if (node.getAttribute('data-menu-contact') === 'connection') node.setAttribute('data-menu-contact', 'support');
     node.setAttribute('href', href);
     node.setAttribute('aria-label', `Техническая поддержка: ${support}`);
   }

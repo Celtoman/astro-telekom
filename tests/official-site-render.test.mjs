@@ -18,7 +18,7 @@ test('runtime and read-only preview preserve the accepted content and use native
 });
 test('OFFICIAL_SITE uses the same shared footer as every other page',()=>{
  const site={name:'Дом.ру',slug:'domru-site',connectionPhone:'78005557244',supportPhone:'78002507777'};
- const options={city:{slug:'moscow',name:'Москва'},footerRoutes:[{path:'/official-site-domru'}]};
+ const options={city:{slug:'moscow',name:'Москва'},routes:[{path:'/official-site-domru'}]};
  const footer=renderHomeFooter(site,options);
  assert.equal(footer,renderHomeFooter(site,{...options,localSections:['faq','tariffs','movix']}));
  assert.doesNotMatch(footer,/official-site-footer|Телевидение|Оборудование/);

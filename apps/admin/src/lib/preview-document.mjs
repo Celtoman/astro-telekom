@@ -227,7 +227,14 @@ export function buildPreviewDocument(catalog, routePath, publicStyles = '', asse
   // fallback metrics in the accepted Screens composition.
   if (route.pageType === 'OFFICIAL_SITE') publicStyles = publicStyles.replaceAll('font-display: optional;', 'font-display: swap;')
   const city = route.citySlug ? cityBySlug(catalog, route.citySlug) : null
-  const shellOptions = { globalFaq: list(catalog.routes).some(item => item.id === 'FAQ'), globalMovix: list(catalog.routes).some(item => item.id === 'EQUIPMENT_TV_BOX'), interactive: false, asset: path => asset(catalog, path), city: city || publishedMoscow(catalog.cities) || undefined }
+  const routes = list(catalog.routes)
+  const shellOptions = {
+    routes,
+    interactive: false,
+    asset: path => asset(catalog, path),
+    city: city || publishedMoscow(catalog.cities) || undefined,
+    addressPageSlug: routes.some(item => item.kind === 'CITY_ADDRESS_CHECK') ? 'proverka-podklyucheniya-k-domru-po-adresu' : undefined,
+  }
   let content
   if (override) content = override.body
   else if (route.kind === 'HOME') content = renderHome(catalog)
@@ -242,5 +249,5 @@ export function buildPreviewDocument(catalog, routePath, publicStyles = '', asse
   else if (route.kind === 'GLOBAL_PAGE') content = renderGlobal(catalog, route)
   else throw new Error('Тип маршрута не поддерживается предпросмотром')
   const assetOrigins = [...new Set(Object.values(assets).filter(value => /^https?:\/\//.test(value)).map(value => new URL(value).origin))].map(html).join(' ')
-  return `<!doctype html><html lang="ru" class="full-general-home"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data: https: ${assetOrigins}; font-src data:"><title>${html(override?.title || previewRouteLabel(catalog, route))} — предпросмотр</title><style>${previewStyleText(publicStyles)}</style></head><body class="general-home-page${route.kind === 'CITY_HOME' && city?.pages?.find(page => page.type === 'HOME' && page.slug === '')?.content?.homeCompositionVersion === '3.0.0' ? ' city-home-page' : ''}">${wrap('homeshell', renderHomeHeader(catalog.site, shellOptions))}<main>${content}</main>${wrap('homeshell', renderHomeFooter(catalog.site, { ...shellOptions, footerRoutes: catalog.routes, addressPageSlug: list(catalog.routes).some(item => item.kind === 'CITY_ADDRESS_CHECK') ? 'proverka-podklyucheniya-k-domru-po-adresu' : undefined }))}</body></html>`
+  return `<!doctype html><html lang="ru" class="full-general-home"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data: https: ${assetOrigins}; font-src data:"><title>${html(override?.title || previewRouteLabel(catalog, route))} — предпросмотр</title><style>${previewStyleText(publicStyles)}</style></head><body class="general-home-page${route.kind === 'CITY_HOME' && city?.pages?.find(page => page.type === 'HOME' && page.slug === '')?.content?.homeCompositionVersion === '3.0.0' ? ' city-home-page' : ''}">${wrap('homeshell', renderHomeHeader(catalog.site, shellOptions))}<main>${content}</main>${wrap('homeshell', renderHomeFooter(catalog.site, shellOptions))}</body></html>`
 }

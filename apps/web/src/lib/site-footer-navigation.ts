@@ -1,29 +1,29 @@
 type FooterItem = { label: string } & (
-  | { service: string }
-  | { anchor: string }
+  | { service: 'internet' | 'internet_tv' }
+  | { anchor: 'tariffs' | 'movix' | 'address-check' | 'faq' }
   | { path: string; required?: true }
   | { support: true }
 );
 
-// One menu feeds every public page, both responsive layouts and CMS preview.
-export const siteFooterGroups: readonly { title: string; className: string; items: readonly FooterItem[] }[] = [
-  { title: 'Услуги', className: 'gh-footer-services', items: [
+export const siteFooterGroups: readonly { title: string; items: readonly FooterItem[] }[] = [
+  { title: 'Тарифы и оборудование', items: [
+    { label: 'Все тарифы', anchor: 'tariffs' },
     { label: 'Домашний интернет', service: 'internet' },
     { label: 'Интернет + ТВ', service: 'internet_tv' },
-    { label: 'Тарифы', anchor: 'tariffs' },
-    { label: 'О Movix', anchor: 'movix' },
+    { label: 'Movix', anchor: 'movix' },
+    { label: 'Wi-Fi-роутеры', path: '/wifi-router' },
   ] },
-  { title: 'Клиентам', className: 'gh-footer-clients', items: [
+  { title: 'Помощь и сервисы', items: [
     { label: 'Проверить адрес', anchor: 'address-check' },
-    { label: 'Личный кабинет', path: '/lichnyy-kabinet-dom-ru' },
-    { label: 'Популярные вопросы', anchor: 'faq' },
     { label: 'Техническая поддержка', support: true },
+    { label: 'Вопросы и ответы', anchor: 'faq' },
+    { label: 'Проверить скорость', path: '/proverit-skorost-interneta' },
+    { label: 'Личный кабинет', path: '/lichnyy-kabinet-dom-ru' },
   ] },
-  { title: 'Информация', className: 'gh-footer-help', items: [
-    { label: 'Контакты', anchor: 'contacts' },
+  { title: 'О сайте', items: [
     { label: 'Города обслуживания', path: '/goroda-obsluzhivaniya', required: true },
-    { label: 'Карта покрытия', path: '/karta-pokrytiya-provaydera', required: true },
     { label: 'Новости', path: '/news' },
-    { label: 'Официальный сайт', path: '/official-site-domru' },
+    { label: 'Официальный сайт Дом.ру', path: '/official-site-domru' },
+    { label: 'Карта покрытия', path: '/karta-pokrytiya-provaydera' },
   ] },
 ];

@@ -44,7 +44,9 @@ test('subscriber mode prepares both phone links and their configured support hou
     ? [shell.phone, menu.phone] : query(selector);
   for (const phone of [shell, menu]) phone.phoneAttrs.set('data-support-phone-caption', 'Техподдержка, Круглосуточно');
 
+  menu.phoneAttrs.set('data-menu-contact', 'connection');
   shell.context.window.__domruPublicShell.prepare(shell.header);
+  assert.equal(menu.phoneAttrs.get('data-menu-contact'), 'support');
   for (const phone of [shell, menu]) {
     assert.equal(phone.value.textContent, '8-800-250-77-77');
     assert.equal(phone.phoneAttrs.get('href'), 'tel:88002507777');

@@ -56,9 +56,10 @@ test('immutable Astro HOME builds every approved block with exact image CSP and 
     for (const origin of ['https://address-images.example.test', 'https://movix-images.example.test', 'https://cinema-images.example.test']) assert.ok(images.includes(origin), origin);
     assert.ok(!images.includes('research.example.test'), 'A research link is not an image permission');
     assert.ok(!images.includes('https: '), 'There is no blanket HTTPS image permission');
-    for (const path of ['header-menu.svg', 'header-phone.svg', 'header-map-pin.svg', 'header-chevron-down.svg', 'header-search.svg', 'header-support.svg', 'benefit-speed.svg']) {
-      assert.ok(html.includes(`${prefix}/images/general-home/${path}`), path);
-      assert.ok(artifact.files.some(file => file.path === `images/general-home/${path}`), `Shipped asset ${path}`);
+    const navigationIcons = ['arrow', 'chevron', 'close', 'menu-support-phone', 'menu', 'mobile-phone', 'phone', 'pin', 'search', 'support'];
+    for (const path of [...navigationIcons.map(name => `images/navigation/${name}.svg`), 'images/general-home/benefit-speed.svg']) {
+      assert.ok(html.includes(`${prefix}/${path}`), path);
+      assert.ok(artifact.files.some(file => file.path === path), `Shipped asset ${path}`);
     }
     for (const [, attributes, content] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
       if (/\bsrc=/.test(attributes)) continue;
@@ -70,7 +71,6 @@ test('immutable Astro HOME builds every approved block with exact image CSP and 
     assert.match(cityHtml, /class="gh-header"/);
     assert.ok(!cityHtml.includes('address-images.example.test'));
     assert.equal(artifact.catalogDigest, bundle.catalogDigest);
-    assert.ok(artifact.files.some(file => file.path === 'images/general-home/header-menu.svg'));
     assert.ok(!html.includes('Пользовательское соглашение</a>'));
   } finally { await rm(root, { recursive: true, force: true }); }
 });
