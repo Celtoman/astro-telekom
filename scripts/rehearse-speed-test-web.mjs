@@ -2,7 +2,7 @@ import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 import { createHash } from 'node:crypto';
 import { spawn } from 'node:child_process';
-import { mkdir, mkdtemp, writeFile, readFile, stat, cp, symlink, rm } from 'node:fs/promises';
+import { mkdir, mkdtemp, writeFile, readFile, stat, cp, symlink, rm, realpath } from 'node:fs/promises';
 import { resolve, join, extname, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { verifyPublication } from '../apps/web/scripts/verify-publication.mjs';
@@ -28,17 +28,18 @@ export async function buildSpeedTestFixture({ root = join(workspace, '.codex-tmp
   const publicationId = includePage ? 'speed-test-web-fixture' : 'before-speed-test-web-fixture';
   const snapshot = { publicationId, siteSlug: 'domru-site', catalogDigest: createHash('sha256').update(JSON.stringify(catalog)).digest('hex'), catalog };
   await mkdir(root, { recursive: true });
-  const snapshotFile = join(root, 'snapshot.json'), dist = join(root, 'dist');
+  const buildRoot = await realpath(root);
+  const snapshotFile = join(buildRoot, 'snapshot.json'), dist = join(buildRoot, 'dist');
   await writeFile(snapshotFile, JSON.stringify(snapshot));
   const local = new URL(origin).hostname === 'localhost';
   // The standard demo flag permits a loopback API. Data still comes exclusively
   // from the exact fixture snapshot above, so this never exercises demo fallback.
   const publicSiteUrl = local ? 'http://localhost:4321' : origin;
-  const env = { ...process.env, ALLOW_DEMO_DATA: String(local), SITE_DATA_SNAPSHOT_FILE: snapshotFile, SITE_DATA_PUBLICATION_ID: publicationId, PUBLIC_SITE_URL: publicSiteUrl, PUBLIC_API_URL: `${origin}/api/v1`, PUBLIC_SITE_SLUG: 'domru-site', PUBLIC_YANDEX_METRIKA_ID: metrikaId, PUBLICATION_BUILD_OUT_DIR: dist, PUBLICATION_BUILD_CACHE_DIR: join(root, 'cache') };
+  const env = { ...process.env, ALLOW_DEMO_DATA: String(local), SITE_DATA_SNAPSHOT_FILE: snapshotFile, SITE_DATA_PUBLICATION_ID: publicationId, PUBLIC_SITE_URL: publicSiteUrl, PUBLIC_API_URL: `${origin}/api/v1`, PUBLIC_SITE_SLUG: 'domru-site', PUBLIC_YANDEX_METRIKA_ID: metrikaId, PUBLICATION_BUILD_OUT_DIR: dist, PUBLICATION_BUILD_CACHE_DIR: join(buildRoot, 'cache') };
   delete env.PUBLIC_STATIC_ARTIFACT_ID;
   // Like StaticArtifactBuilder, isolate Astro's project-root .astro/.prerender
   // files as well as dist/cache. The full test runner builds other routes too.
-  const projectRoot = await mkdtemp(join(root, 'renderer-'));
+  const projectRoot = await mkdtemp(join(buildRoot, 'renderer-'));
   try {
     for (const path of ['package.json', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', 'apps/web/package.json', 'apps/web/astro.config.mjs', 'apps/web/src', 'apps/web/public', 'apps/web/scripts', 'apps/api/src', 'scripts']) {
       const target = join(projectRoot, path);
@@ -54,7 +55,7 @@ export async function buildSpeedTestFixture({ root = join(workspace, '.codex-tmp
       child.on('error', reject); child.on('exit', code => code === 0 ? accept() : reject(new Error(output)));
     });
   } finally {
-    if (!resolve(projectRoot).startsWith(root + sep)) throw new Error('Invalid temporary renderer cleanup path');
+    if (!resolve(projectRoot).startsWith(buildRoot + sep)) throw new Error('Invalid temporary renderer cleanup path');
     await rm(projectRoot, { recursive: true, force: true });
   }
   await verifyPublication({ distDirectory: dist, publicSiteUrl, allowDemoData: local });

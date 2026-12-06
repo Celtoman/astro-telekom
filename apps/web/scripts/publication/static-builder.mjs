@@ -1,5 +1,5 @@
 import { createHash, randomUUID } from 'node:crypto';
-import { readFile, readdir, mkdir, writeFile, rm, lstat, cp, symlink, statfs } from 'node:fs/promises';
+import { readFile, readdir, mkdir, writeFile, rm, lstat, cp, symlink, statfs, realpath } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
 import { resolve, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -159,7 +159,10 @@ export class StaticArtifactBuilder {
     await requireBuildSpace(this.root, this.spaceProbe);
     const builds = join(this.root, 'builds'); await mkdir(builds, { recursive: true });
     if (!(await lstat(builds)).isDirectory()) throw new Error('Private build directory cannot be a symlink');
-    const operationRoot = join(builds, randomUUID()); await mkdir(operationRoot, { mode: 0o700 });
+    // Astro matches page paths to Vite's CSS modules by their real paths.
+    // Keep cwd and all build directories on the same side of any junction.
+    const physicalBuilds = await realpath(builds);
+    const operationRoot = join(physicalBuilds, randomUUID()); await mkdir(operationRoot, { mode: 0o700 });
     const output = join(operationRoot, 'public');
     try {
       const snapshotPath = join(operationRoot, 'snapshot.json');
@@ -199,7 +202,7 @@ export class StaticArtifactBuilder {
         onTiming: async (name, duration) => { workTimings[name] = duration; await report({ stage, workTimings: { ...workTimings } }); },
       }));
     } finally {
-      if (resolve(operationRoot, '..') !== resolve(builds)) throw new Error('Unsafe private build cleanup');
+      if (resolve(operationRoot, '..') !== physicalBuilds) throw new Error('Unsafe private build cleanup');
       await rm(operationRoot, { recursive: true, force: true });
     }
   }

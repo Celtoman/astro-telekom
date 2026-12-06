@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, mkdir, readFile, rm, lstat } from 'node:fs/promises';
+import { mkdtemp, mkdir, readFile, rm, lstat, realpath, symlink } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
@@ -30,7 +30,7 @@ test('renderer identity binds normalized serving settings without exposing proxy
   assert.ok(identities.every(identity => /^[a-f0-9]{64}$/.test(identity)));
 });
 
-test('real Astro builder seals the exact saved catalog with versioned assets and intact inline CSP', { timeout: 180000 }, async () => {
+test('real Astro builder seals the saved catalog through a linked root with versioned assets and intact CSP', { timeout: 180000 }, async () => {
   const { StaticArtifactBuilder } = await import('../apps/web/scripts/publication/static-builder.mjs');
   const { SiteCatalogService } = require('../apps/api/dist/site-catalog.service.js');
   const { publicationSource, city } = require('./helpers/publication-source.cjs');
@@ -43,9 +43,13 @@ test('real Astro builder seals the exact saved catalog with versioned assets and
     catalogDigest: createHash('sha256').update(JSON.stringify(catalog)).digest('hex'), catalog };
   const temporary = fileURLToPath(new URL('../.codex-tmp/', import.meta.url));
   await mkdir(temporary, { recursive: true });
-  const root = await mkdtemp(join(temporary, 'astro-builder-test-'));
+  const sandbox = await mkdtemp(join(temporary, 'astro-builder-test-'));
+  const publicationDirectory = join(sandbox, 'publication');
+  const root = join(sandbox, 'linked-publication');
   let calls = 0;
   try {
+    await mkdir(publicationDirectory);
+    await symlink(await realpath(publicationDirectory), root, process.platform === 'win32' ? 'junction' : 'dir');
     const builder = new StaticArtifactBuilder({ publicationRoot: root, apiUrl: 'http://api.internal/api/v1', adminToken: 'synthetic',
       // A small positive fixture must not depend on space left by other Docker suites.
       // The same builder is explicitly checked with a zero-space probe below.
@@ -90,5 +94,5 @@ test('real Astro builder seals the exact saved catalog with versioned assets and
     bundle.publicationId = job.publicationId;
     bundle.catalogDigest = '0'.repeat(64);
     await assert.rejects(builder.build(job), /snapshot|digest/i);
-  } finally { await rm(root, { recursive: true, force: true }); }
+  } finally { await rm(sandbox, { recursive: true, force: true }); }
 });
