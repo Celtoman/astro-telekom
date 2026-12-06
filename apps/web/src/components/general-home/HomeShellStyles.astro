@@ -6,7 +6,7 @@
   .gh-brand { display: flex; flex: none; align-items: center; }
   .gh-brand img { display: block; width: 100%; height: auto; }
   .gh-utility { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 40px; border-bottom: 1px solid #f0f3f6; }
-  .gh-header .gh-city-trigger, .gh-utility-links :is(a, button), .gh-header .gh-menu-city {
+  .gh-header .gh-city-trigger, .gh-utility-links :is(a, button) {
     display: inline-flex; align-items: center; gap: 6px; min-width: 0; padding: 0; border: 0;
     background: none; color: #526071; font-size: 14px; line-height: 20px; text-align: left;
   }
@@ -59,23 +59,15 @@
 
   html:has(.gh-menu[open]) { overflow: hidden; }
   .gh-menu {
-    position: fixed; inset: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) auto auto;
-    width: min(390px, calc(100% - 32px));
-    max-height: calc(100dvh - max(16px, env(safe-area-inset-top)) - max(16px, env(safe-area-inset-bottom)));
-    margin: 0; padding: 0; overflow: hidden; border: 0; border-radius: 16px; background: #fff; color: #18202a;
+    position: fixed; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none;
+    margin: 0; padding: 0; overflow: hidden; border: 0; background: #fff; color: #18202a;
+    padding-inline: env(safe-area-inset-left) calc(env(safe-area-inset-right) + var(--gh-menu-page-gutter, 0px));
   }
   .gh-menu[open] { display: flex; flex-direction: column; }
-  .gh-menu::backdrop { background: rgb(15 23 42 / 62%); }
-  .gh-menu-mobile-header { display: none; }
-  .gh-menu-top {
-    display: flex; flex: none; align-items: center; justify-content: space-between; gap: 8px;
-    min-height: 72px; padding: 0 8px 0 16px; border-bottom: 1px solid #f0f3f6;
-  }
+  .gh-menu::backdrop { background: #fff; }
   .gh-header .gh-menu .gh-brand { width: 109.32px; }
   .gh-menu-close { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 8px; background: transparent; }
   .gh-menu-body { min-height: 0; overflow: auto; overscroll-behavior: contain; }
-  .gh-menu picture, .gh-menu-trigger picture { display: block; flex: none; }
-  .gh-header .gh-menu-city { display: flex; min-height: 44px; padding-inline: 16px; font-weight: 500; }
   .gh-menu .gh-menu-card {
     display: flex; align-items: center; gap: 12px; width: calc(100% - 32px); min-height: 80px;
     margin: 2px 16px 12px; padding: 16px 14px; border: 1px solid #dcecf7; border-radius: 14px;
@@ -92,15 +84,12 @@
   .gh-menu .gh-information { border-block: 1px solid #f0f3f6; }
   .gh-menu .gh-information-links { position: static; width: 100%; padding: 0; border: 0; border-radius: 0; box-shadow: none; }
   .gh-menu .gh-information-links :is(a, button) { padding-inline-start: 28px; }
-  .gh-menu :is(.gh-menu-close, .gh-menu-city, .gh-menu-nav > a, .gh-menu-nav > button, summary):hover { background: #f5f8fb; }
+  .gh-menu :is(.gh-menu-close, .gh-menu-nav > a, .gh-menu-nav > button, summary):hover { background: #f5f8fb; }
   .gh-menu :is(a, button, summary):focus-visible { outline-offset: -3px; }
   .gh-menu .gh-menu-phone { display: flex; align-items: center; gap: 10px; width: fit-content; max-width: 100%; padding: 16px 16px 0; }
-  .gh-menu .gh-menu-phone-mobile { display: none; }
   .gh-menu-phone .gh-phone-copy { gap: 0; max-width: none; }
   .gh-menu-phone :is(.gh-menu-phone-label, [data-phone-caption]) { color: #526071; font-size: 13px; line-height: 17px; overflow-wrap: anywhere; }
   .gh-menu-phone [data-phone-value] { font-size: 18px; font-weight: 700; line-height: 23px; overflow-wrap: anywhere; }
-  .gh-menu-phone[data-menu-contact="connection"] .gh-menu-handset,
-  .gh-menu-phone[data-menu-contact="support"] .gh-menu-phone-label { display: none; }
   .gh-menu-action { padding: 16px; }
   .gh-menu-action .gh-callback { width: 100%; }
 
@@ -163,8 +152,6 @@
     .gh-navigation { grid-row: 2; grid-column: 1 / -1; justify-content: space-between; gap: 8px; min-height: 52px; }
     .gh-navigation .gh-information-links { inset-inline: auto 0; }
     .gh-actions { gap: 16px; }
-    .gh-actions > .gh-phone { display: none; }
-    .gh-menu-trigger { display: grid; place-items: center; }
     .gh-footer { gap: 24px; padding: 32px 24px; }
     .gh-contact-strip { grid-template-columns: repeat(2, minmax(0, 1fr)) 184px; }
     .gh-contact-strip a { font-size: 22px; line-height: 27px; }
@@ -183,22 +170,16 @@
     .gh-actions > .gh-phone-wide-only { display: none; }
     .gh-phone .gh-phone-icon-mobile { display: block; }
     .gh-phone .gh-phone-icon-desktop { display: none; }
+    .gh-menu-trigger { display: grid; place-items: center; }
     .gh-menu-trigger img { display: block; width: 22px; height: 22px; }
     .gh-phone [data-phone-value] { font-size: 15px; line-height: 18px; }
     .gh-phone-caption { font-size: 10px; }
     .gh-phone-copy { max-width: 140px; }
-    .gh-menu {
-      inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; border-radius: 0;
-      padding-inline: env(safe-area-inset-left) calc(env(safe-area-inset-right) + var(--gh-menu-page-gutter, 0px));
-    }
-    .gh-menu::backdrop { background: #fff; }
     .gh-menu-mobile-header {
       position: relative; z-index: 1; display: block; flex: none; margin-inline: 16px;
       padding-top: env(safe-area-inset-top); border-bottom: 1px solid #dcecf7; background: #fff;
     }
     .gh-menu-mobile-header .gh-menu-close { flex: 0 0 44px; border: 1px solid #dcecf7; border-radius: 10px; background: #eaf7ff; }
-    .gh-menu .gh-menu-top, .gh-header .gh-menu-city, .gh-menu .gh-menu-phone-compact { display: none; }
-    .gh-menu .gh-menu-phone-mobile { display: flex; }
     .gh-menu-body { padding-bottom: max(16px, env(safe-area-inset-bottom)); scrollbar-width: none; }
     .gh-menu .gh-information-links :is(a, button) { padding-inline-start: 16px; }
     .gh-footer { padding-inline: 16px; }

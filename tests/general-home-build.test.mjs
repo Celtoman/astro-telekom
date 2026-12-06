@@ -47,7 +47,9 @@ test('immutable Astro HOME builds every approved block with exact image CSP and 
     assert.equal([...html.matchAll(/<h1\b/g)].length, 1);
     assert.ok(html.includes('data-callback-trigger'));
     assert.ok(html.includes('id="address-check"'));
-    assert.ok(html.includes('href="/moscow?category=INTERNET#tariffs"'));
+    const catalogHrefs = [...html.matchAll(/<a href="([^"]+)" data-city-context-catalog="[^"]+"/g)].map(match => match[1]);
+    const expectedCatalogHrefs = ['/moscow', '/moscow?category=INTERNET', '/moscow?category=INTERNET_TV'];
+    assert.deepEqual(catalogHrefs, [...expectedCatalogHrefs, ...expectedCatalogHrefs]);
     assert.ok(html.includes('data-require-confirmed-city="true"'));
     const csp = html.match(/http-equiv="content-security-policy" content="([^"]+)"/i)?.[1];
     assert.ok(csp, 'CSP is emitted by the actual Astro build');
@@ -56,7 +58,7 @@ test('immutable Astro HOME builds every approved block with exact image CSP and 
     for (const origin of ['https://address-images.example.test', 'https://movix-images.example.test', 'https://cinema-images.example.test']) assert.ok(images.includes(origin), origin);
     assert.ok(!images.includes('research.example.test'), 'A research link is not an image permission');
     assert.ok(!images.includes('https: '), 'There is no blanket HTTPS image permission');
-    const navigationIcons = ['arrow', 'chevron', 'close', 'menu-support-phone', 'menu', 'mobile-phone', 'phone', 'pin', 'search', 'support'];
+    const navigationIcons = ['arrow', 'chevron', 'mobile-close', 'mobile-menu', 'mobile-chevron-right', 'mobile-phone', 'phone', 'pin', 'search', 'support'];
     for (const path of [...navigationIcons.map(name => `images/navigation/${name}.svg`), 'images/general-home/benefit-speed.svg']) {
       assert.ok(html.includes(`${prefix}/${path}`), path);
       assert.ok(artifact.files.some(file => file.path === path), `Shipped asset ${path}`);

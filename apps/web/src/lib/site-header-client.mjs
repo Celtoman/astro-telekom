@@ -2,18 +2,15 @@ import { applyCityContext, selectCity, cityCatalogPath, cityServicePath, CITY_SE
 import { createCitySearch } from './city-search.mjs';
 
 function initializeNavigationMenu(menu) {
-  const closeButtons = [...menu.querySelectorAll('[data-header-dialog-close]')];
+  const closeButton = menu.querySelector('[data-header-dialog-close]');
   const body = menu.querySelector('.gh-menu-body');
   const information = menu.querySelector('details');
-  const compactScreen = matchMedia('(max-width: 1100px)');
-  const fullScreen = matchMedia('(max-width: 620px)');
+  const narrowScreen = matchMedia('(max-width: 620px)');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let opener;
   let animation;
   let closing = false;
   let scrollPosition;
-  const animationTarget = () => fullScreen.matches ? body : menu;
-  const focusCloseButton = () => closeButtons.find(button => button.getClientRects().length)?.focus({ preventScroll: true });
 
   function reset() {
     animation?.cancel();
@@ -41,7 +38,7 @@ function initializeNavigationMenu(menu) {
       after();
       return;
     }
-    const next = animationTarget().animate([
+    const next = body.animate([
       from,
       { opacity: open ? 1 : 0, transform: open ? 'translateY(0)' : 'translateY(-12px)' },
     ], { duration: open ? 240 : 180, easing: open ? 'ease-out' : 'ease-in', fill: 'both' });
@@ -55,12 +52,12 @@ function initializeNavigationMenu(menu) {
   }
 
   function currentAppearance() {
-    const { opacity, transform } = getComputedStyle(animationTarget());
+    const { opacity, transform } = getComputedStyle(body);
     return { opacity, transform };
   }
 
   function open(trigger) {
-    if (!compactScreen.matches || (menu.open && !closing)) return;
+    if (!narrowScreen.matches || (menu.open && !closing)) return;
     opener = trigger;
     opener.setAttribute('aria-expanded', 'true');
     const from = menu.open ? currentAppearance() : { opacity: 0, transform: 'translateY(-12px)' };
@@ -74,7 +71,7 @@ function initializeNavigationMenu(menu) {
       body.scrollTop = 0;
     }
     closing = false;
-    focusCloseButton();
+    closeButton.focus({ preventScroll: true });
     animate(true, from, () => {});
   }
 
@@ -104,17 +101,7 @@ function initializeNavigationMenu(menu) {
       first.focus();
     }
   });
-  compactScreen.addEventListener('change', () => { if (!compactScreen.matches) finishClose(false); });
-  fullScreen.addEventListener('change', () => {
-    if (!menu.open) return;
-    if (closing) {
-      finishClose(true);
-      return;
-    }
-    animation?.cancel();
-    animation = undefined;
-    if (!menu.contains(document.activeElement) || closeButtons.includes(document.activeElement)) focusCloseButton();
-  });
+  narrowScreen.addEventListener('change', event => { if (!event.matches) finishClose(false); });
   reducedMotion.addEventListener('change', () => {
     if (!reducedMotion.matches || !animation) return;
     if (closing) finishClose(true);
