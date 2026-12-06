@@ -1,4 +1,4 @@
-import { applyCityContext, selectCity, cityServicePath, CITY_SERVICE_SLUGS } from './city-context.mjs';
+import { applyCityContext, selectCity, cityCatalogPath, cityServicePath, CITY_SERVICE_SLUGS } from './city-context.mjs';
 import { createCitySearch } from './city-search.mjs';
 
 function initializeNavigationMenu(menu) {
@@ -214,14 +214,16 @@ export function initializeSiteHeader() {
     pickerOpener = target;
     const anchor = target.dataset.cityChoiceAnchor || '';
     const service = target.dataset.cityChoiceService;
-    const slug = target.dataset.cityChoicePath || (!anchor && !service ? header.dataset.citySwitchPath : '');
+    const catalog = target.dataset.cityChoiceCatalog;
+    const slug = target.dataset.cityChoicePath || (!anchor && !service && !catalog ? header.dataset.citySwitchPath : '');
     picker.querySelector('[data-city-choice-message]').textContent = anchor === 'address-check'
       ? 'Выберите город, затем проверьте адрес на его странице.'
       : 'Тарифы и проверка подключения доступны на странице выбранного города.';
     for (const link of picker.querySelectorAll('[data-city-choice-link]')) {
       const citySlug = link.dataset.citySlug;
       const cityPath = link.dataset.cityHomeHref || `/${citySlug}`;
-      const href = service && Object.hasOwn(CITY_SERVICE_SLUGS, service) ? cityServicePath(citySlug, service) : cityPath;
+      const href = catalog ? cityCatalogPath(citySlug, catalog)
+        : service && Object.hasOwn(CITY_SERVICE_SLUGS, service) ? cityServicePath(citySlug, service) : cityPath;
       const url = new URL(href, location.origin);
       if (slug && /^[a-z0-9-]+$/.test(slug)) url.pathname = `/${citySlug}/${slug}`;
       else if (anchor) url.hash = anchor;

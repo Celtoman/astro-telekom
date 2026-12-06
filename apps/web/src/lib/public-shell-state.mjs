@@ -1,4 +1,5 @@
 import { SUBSCRIBER_MODE_STORAGE_KEY } from './subscriber-mode.mjs';
+import { cityCatalogPath } from './city-context.mjs';
 
 /** Shared by the parser-time initializer and the explicit subscriber-mode event. */
 export function applySubscriberPhone(root) {
@@ -19,7 +20,7 @@ export function applySubscriberPhone(root) {
 
 // This function is serialized into a CSP-hashed, synchronous head script.
 // Keep it self-contained: it must not close over imported runtime symbols.
-function startPublicShell(data, applyPhone) {
+function startPublicShell(data, applyPhone, catalogPath) {
   const html = document.documentElement;
   const fontKey = `provider:${data.siteSlug}:shell-font`;
   let fontStarted = false;
@@ -76,7 +77,7 @@ function startPublicShell(data, applyPhone) {
           for (const label of root.querySelectorAll('[data-current-city-label]')) {
             if (label.textContent !== active.name) label.textContent = active.name;
           }
-          for (let node of root.querySelectorAll('[data-city-context-address], [data-city-context-service], [data-city-context-anchor]:not([data-current-section])')) {
+          for (let node of root.querySelectorAll('[data-city-context-address], [data-city-context-catalog], [data-city-context-service], [data-city-context-anchor]:not([data-current-section])')) {
             if (node.tagName === 'BUTTON') {
               const anchor = document.createElement('a');
               for (const attr of node.attributes) anchor.setAttribute(attr.name, attr.value);
@@ -85,9 +86,11 @@ function startPublicShell(data, applyPhone) {
               node.replaceWith(anchor); node = anchor;
             }
             const service = node.dataset.cityContextService;
+            const catalog = node.dataset.cityContextCatalog;
             const section = node.dataset.cityContextAnchor;
             if (node.dataset.cityContextAddress) node.setAttribute('href', `/${active.slug}/${node.dataset.cityContextAddress}`);
-            else if (service) node.setAttribute('href', `/${active.slug}?category=${service === 'internet_tv' ? 'INTERNET_TV' : service === 'internet' ? 'INTERNET' : 'ALL'}#tariffs`);
+            else if (catalog) node.setAttribute('href', catalogPath(active.slug, catalog));
+            else if (service) node.setAttribute('href', `${catalogPath(active.slug, service)}#tariffs`);
             else if (section && /^[a-z-]+$/.test(section)) node.setAttribute('href', `/${active.slug}#${section}`);
             node.removeAttribute('data-city-choice-trigger');
           }
@@ -116,5 +119,5 @@ export function publicShellBootstrap(cities, siteSlug) {
       .map(({ id, slug, name }) => ({ id: id || slug, slug, name })),
   };
   const json = JSON.stringify(data).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
-  return `(${startPublicShell.toString()})(${json},${applySubscriberPhone.toString()});`;
+  return `(${startPublicShell.toString()})(${json},${applySubscriberPhone.toString()},${cityCatalogPath.toString()});`;
 }

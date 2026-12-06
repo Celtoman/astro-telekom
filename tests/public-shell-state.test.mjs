@@ -12,14 +12,17 @@ function fixture({ route = '', selected = 'kzn', expires = String(Date.now() + 6
   const phoneAttrs = new Map([['data-support-phone', '8-800-250-77-77'], ['data-support-phone-href', 'tel:88002507777'], ['href', 'tel:88005557244']]);
   const phone = { getAttribute: key => phoneAttrs.get(key), setAttribute: (key, val) => phoneAttrs.set(key, val), querySelector: selector => selector === '[data-phone-value]' ? value : caption };
   const service = { tagName: 'A', dataset: { cityContextService: 'internet' }, setAttribute: (key, val) => { service[key] = val; }, removeAttribute() {} };
-  const header = { dataset: { routeCity: route }, hasAttribute: key => key === 'data-site-header', querySelectorAll: selector => selector === '.subscriber-phone' ? [phone] : selector === '[data-current-city-label]' ? [label] : [service] };
+  const catalogLinks = ['all', 'internet', 'internet_tv'].map(category => ({
+    tagName: 'A', dataset: { cityContextCatalog: category }, setAttribute(key, value) { this[key] = value; }, removeAttribute() {},
+  }));
+  const header = { dataset: { routeCity: route }, hasAttribute: key => key === 'data-site-header', querySelectorAll: selector => selector === '.subscriber-phone' ? [phone] : selector === '[data-current-city-label]' ? [label] : [service, ...catalogLinks] };
   const session = new Map([['provider:domru-site:selected-city', selected], ['provider:domru-site:shell-font', fontChoice]]);
   const local = new Map([['provider_subscriber_mode_expires_at', expires]]), timers = new Map();
   const storage = values => ({ getItem(key) { if (blocked) throw Error('blocked'); return values.get(key) ?? null; }, removeItem(key) { removed.push(key); values.delete(key); }, setItem(key, val) { if (blocked || readOnly) throw Error('blocked'); values.set(key, val); } });
   const context = { window: {}, document: { fonts, documentElement: { setAttribute: (k, v) => attributes.set(k, v), removeAttribute: k => attributes.delete(k) } }, sessionStorage: storage(session), localStorage: storage(local), Date,
     setTimeout: fn => { timers.set(1, fn); return 1; }, clearTimeout: id => timers.delete(id) };
   runInNewContext(publicShellBootstrap(cities, 'domru-site'), context);
-  return { context, attributes, header, phone, phoneAttrs, value, caption, label, service, removed, session, timers, writes: () => writes };
+  return { context, attributes, header, phone, phoneAttrs, value, caption, label, service, catalogLinks, removed, session, timers, writes: () => writes };
 }
 
 test('parser-time shell preparation restores confirmed city and subscriber phone together', () => {
@@ -32,6 +35,7 @@ test('parser-time shell preparation restores confirmed city and subscriber phone
   assert.equal(f.phoneAttrs.get('href'), 'tel:88002507777');
   assert.equal(f.caption.textContent, 'Техподдержка');
   assert.equal(f.service.href, '/kazan?category=INTERNET#tariffs');
+  assert.deepEqual(f.catalogLinks.map(link => link.href), ['/kazan', '/kazan?category=INTERNET', '/kazan?category=INTERNET_TV']);
   applySubscriberPhone(f.header);
   assert.equal(f.writes(), 1, 'late initialization must not rewrite already prepared text');
 });

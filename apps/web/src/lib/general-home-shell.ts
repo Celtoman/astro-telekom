@@ -1,7 +1,7 @@
 import { homeHtml, type HomeRenderOptions } from './general-home-render.ts';
 import { publicDisplayForCatalog, publicPhoneLabel, compactConnectionHours } from './public-display.ts';
 import type { SitePublicDisplay } from '../../../api/src/site-public-display-model.ts';
-import { cityServicePath } from './city-context.mjs';
+import { cityCatalogPath, cityServicePath } from './city-context.mjs';
 import { siteFooterGroups } from './site-footer-navigation.ts';
 import { COOKIE_POLICY_SLUG, LEGACY_COOKIE_POLICY_SLUG } from '../../../api/src/global-page-paths.ts';
 
@@ -47,6 +47,13 @@ const hasRoute = (options: HomeShellOptions, path: string) => options.routes?.so
 const service = (label: string, key: 'internet' | 'internet_tv', options: HomeShellOptions, className = '') => options.city
   ? link(label, cityServicePath(options.city.slug, key), options, ` data-city-context-service="${key}"`, className)
   : button(label, options, ` data-city-choice-trigger data-city-choice-service="${key}" data-city-context-service="${key}" aria-haspopup="dialog"`, className);
+
+function catalogLink(label: string, key: 'all' | 'internet' | 'internet_tv', options: HomeShellOptions) {
+  const attrs = ` data-city-context-catalog="${key}"`;
+  return options.city
+    ? link(label, cityCatalogPath(options.city.slug, key), options, attrs)
+    : button(label, options, ` data-city-choice-trigger data-city-choice-catalog="${key}"${attrs} aria-haspopup="dialog"`);
+}
 
 function cityPageLink(label: string, slug: string, options: HomeShellOptions, className = '') {
   const attrs = ` data-city-context-address="${homeHtml(slug)}"`;
@@ -168,9 +175,9 @@ function renderMobileMenu(site: ShellSite, display: SitePublicDisplay, options: 
       ${cityButton(options, 'gh-menu-city')}
       ${address}
       <nav class="gh-menu-nav" aria-label="Мобильная навигация">
-        ${anchor(row('Все тарифы'), 'tariffs', options)}
-        ${service(row('Домашний интернет'), 'internet', options)}
-        ${service(row('Интернет + ТВ'), 'internet_tv', options)}
+        ${catalogLink(row('Все тарифы'), 'all', options)}
+        ${catalogLink(row('Домашний интернет'), 'internet', options)}
+        ${catalogLink(row('Интернет + ТВ'), 'internet_tv', options)}
         ${supportLink(row('Техническая поддержка'), site, options)}
         ${anchor(row('Movix'), 'movix', options)}
         ${information(site, options, true)}
@@ -203,9 +210,9 @@ export function renderHomeHeader(site: ShellSite, options: HomeShellOptions = {}
     <div class="gh-main-row">
       ${brand(options)}
       <nav class="gh-navigation" aria-label="Основная навигация">
-        ${anchor('Все тарифы', 'tariffs', options)}
-        ${service('Домашний интернет', 'internet', options)}
-        ${service('Интернет + ТВ', 'internet_tv', options)}
+        ${catalogLink('Все тарифы', 'all', options)}
+        ${catalogLink('Домашний интернет', 'internet', options)}
+        ${catalogLink('Интернет + ТВ', 'internet_tv', options)}
         ${anchor('Movix', 'movix', options)}
         ${information(site, options)}
       </nav>

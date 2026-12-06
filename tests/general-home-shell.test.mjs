@@ -9,7 +9,10 @@ test('HOME shell links use the canonical selected city and approved callback and
   const header = renderHomeHeader(site, options), footer = renderHomeFooter(site, options);
   assert.match(header, /data-callback-trigger/);
   assert.match(header, /href="\/moscow#faq"/);
-  assert.match(header, /href="\/moscow\?category=INTERNET#tariffs"/);
+  for (const [key, path] of [['all', '/moscow'], ['internet', '/moscow?category=INTERNET'], ['internet_tv', '/moscow?category=INTERNET_TV']]) {
+    assert.equal(header.split(`href="${path}" data-city-context-catalog="${key}"`).length - 1, 2);
+  }
+  assert.doesNotMatch(header, /#tariffs/);
   assert.match(header, /href="tel:88005557244"/);
   assert.match(header, /Звонки 8:00–22:00/);
   assert.match(footer, /Ежедневно с 8:00 до 22:00/);
@@ -27,7 +30,7 @@ test('HOME shell links use the canonical selected city and approved callback and
 
 test('HOME shell has no fabricated city fallback and preview cannot navigate or open dialogs', () => {
   const header = renderHomeHeader(site, {}), footer = renderHomeFooter(site, {});
-  assert.match(header, /data-city-choice-service="internet"/);
+  assert.match(header, /data-city-choice-catalog="internet"/);
   assert.match(header, /data-city-choice-anchor="address-check"/);
   assert.match(header, /data-current-city-label>Выберите город<\/span>/);
   assert.doesNotMatch(header + footer, /href="\/(?:moskva|moscow|kazan)/);

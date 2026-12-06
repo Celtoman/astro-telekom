@@ -1,8 +1,13 @@
 export const normalizeCityQuery = value => String(value || '').trim().replace(/\s+/gu, ' ').toLocaleLowerCase('ru-RU').replaceAll('ё', 'е');
 export const CITY_SERVICE_SLUGS = Object.freeze({ internet: 'domru-domashniy-internet', internet_tv: 'domru-domashniy-internet-televidenie', tv: 'cifrovoe-televidenie-domru' });
+export function cityCatalogPath(citySlug, service) {
+  const categories = { internet: 'INTERNET', internet_tv: 'INTERNET_TV', tv: 'ALL' };
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(citySlug) || (service !== 'all' && !Object.hasOwn(categories, service))) throw new Error('Некорректное городское назначение.');
+  return service === 'all' ? `/${citySlug}` : `/${citySlug}?category=${categories[service]}`;
+}
 export function cityServicePath(citySlug, service) {
-  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(citySlug) || !Object.hasOwn(CITY_SERVICE_SLUGS, service)) throw new Error('Некорректное городское назначение.');
-  return `/${citySlug}?category=${service === 'internet_tv' ? 'INTERNET_TV' : service === 'internet' ? 'INTERNET' : 'ALL'}#tariffs`;
+  if (!Object.hasOwn(CITY_SERVICE_SLUGS, service)) throw new Error('Некорректное городское назначение.');
+  return `${cityCatalogPath(citySlug, service)}#tariffs`;
 }
 /** @template {{ name?: string }} T @param {T[]} cities @returns {T | null} */
 export function publishedMoscow(cities) {
@@ -46,13 +51,15 @@ export function applyCityContext() {
     element.href = `${active.href}#${element.dataset.cityContextAnchor}`;
     element.removeAttribute('data-city-choice-trigger');
   }
-  if (!header.dataset.routeCity) for (let element of document.querySelectorAll('[data-city-context-service]')) {
+  if (!header.dataset.routeCity) for (let element of document.querySelectorAll('[data-city-context-service], [data-city-context-catalog]')) {
+    const key = element.dataset.cityContextCatalog ? 'cityContextCatalog' : 'cityContextService';
+    const service = element.dataset[key];
     if (element.tagName === 'BUTTON') {
-      const link = document.createElement('a'); link.className = element.className; link.dataset.cityContextService = element.dataset.cityContextService;
+      const link = document.createElement('a'); link.className = element.className; link.dataset[key] = service;
       while (element.firstChild) link.appendChild(element.firstChild);
       element.replaceWith(link); element = link;
     }
-    element.href = cityServicePath(active.slug, element.dataset.cityContextService);
+    element.href = key === 'cityContextCatalog' ? cityCatalogPath(active.slug, service) : cityServicePath(active.slug, service);
     element.removeAttribute('data-city-choice-trigger');
   }
   for (const link of document.querySelectorAll('[data-city-choice-link]')) {

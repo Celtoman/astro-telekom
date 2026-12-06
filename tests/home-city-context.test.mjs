@@ -40,11 +40,14 @@ test('full HOME keeps city-service URLs canonical and consultation city requires
   const header={dataset:{siteSlug:'site',routeCity:''}},callback={dataset:{requireConfirmedCity:'true',citySlug:''}};
   const choices=[{id:'m',slug:'moscow',name:'Москва'},{id:'k',slug:'kazan',name:'Казань'}].map(c=>({dataset:{cityId:c.id,citySlug:c.slug,cityName:c.name,cityHomeHref:`/${c.slug}`},href:`https://example.test/${c.slug}/domru-domashniy-internet`,setAttribute(){},removeAttribute(){},querySelector(){return null;}}));
   const service={tagName:'A',dataset:{cityContextService:'internet'},href:'',removeAttribute(){}};
+  const menuCatalog={tagName:'A',dataset:{cityContextCatalog:'internet_tv'},href:'',removeAttribute(){}};
   globalThis.window={sessionStorage:{getItem:()=>stored}};
-  globalThis.document={querySelector:s=>s==='[data-site-header]'?header:s==='[data-callback-dialog]'?callback:null,querySelectorAll:s=>s==='[data-city-choice-link][data-city-id]'||s==='[data-city-choice-link]'?choices:s==='[data-city-context-service]'?[service]:[]};
+  globalThis.document={querySelector:s=>s==='[data-site-header]'?header:s==='[data-callback-dialog]'?callback:null,querySelectorAll:s=>s==='[data-city-choice-link][data-city-id]'||s==='[data-city-choice-link]'?choices:s==='[data-city-context-service], [data-city-context-catalog]'?[service,menuCatalog]:[]};
   assert.equal(applyCityContext().active.href,'/moscow');
   assert.equal(service.href,'/moscow?category=INTERNET#tariffs');
+  assert.equal(menuCatalog.href,'/moscow?category=INTERNET_TV');
   assert.equal(callback.dataset.citySlug,'');
   stored='k';assert.equal(applyCityContext().active.href,'/kazan');assert.equal(service.href,'/kazan?category=INTERNET#tariffs');assert.equal(callback.dataset.citySlug,'kazan');
+  assert.equal(menuCatalog.href,'/kazan?category=INTERNET_TV');
   stored=null;callback.dataset.requireConfirmedCity='false';applyCityContext();assert.equal(callback.dataset.citySlug,'moscow');
 });
