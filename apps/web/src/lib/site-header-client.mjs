@@ -2,20 +2,24 @@ import { applyCityContext, selectCity, cityServicePath, CITY_SERVICE_SLUGS } fro
 import { createCitySearch } from './city-search.mjs';
 
 function initializeNavigationMenu(menu) {
-  const closeButton = menu.querySelector('[data-header-dialog-close]');
+  const closeButtons = [...menu.querySelectorAll('[data-header-dialog-close]')];
   const body = menu.querySelector('.gh-menu-body');
   const information = menu.querySelector('details');
   const compactScreen = matchMedia('(max-width: 1100px)');
+  const fullScreen = matchMedia('(max-width: 620px)');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let opener;
   let animation;
   let closing = false;
   let scrollPosition;
+  const animationTarget = () => fullScreen.matches ? body : menu;
+  const focusCloseButton = () => closeButtons.find(button => button.getClientRects().length)?.focus({ preventScroll: true });
 
   function reset() {
     animation?.cancel();
     animation = undefined;
     closing = false;
+    menu.style.removeProperty('--gh-menu-page-gutter');
     opener?.setAttribute('aria-expanded', 'false');
   }
 
@@ -37,7 +41,7 @@ function initializeNavigationMenu(menu) {
       after();
       return;
     }
-    const next = menu.animate([
+    const next = animationTarget().animate([
       from,
       { opacity: open ? 1 : 0, transform: open ? 'translateY(0)' : 'translateY(-12px)' },
     ], { duration: open ? 240 : 180, easing: open ? 'ease-out' : 'ease-in', fill: 'both' });
@@ -51,7 +55,7 @@ function initializeNavigationMenu(menu) {
   }
 
   function currentAppearance() {
-    const { opacity, transform } = getComputedStyle(menu);
+    const { opacity, transform } = getComputedStyle(animationTarget());
     return { opacity, transform };
   }
 
@@ -62,12 +66,15 @@ function initializeNavigationMenu(menu) {
     const from = menu.open ? currentAppearance() : { opacity: 0, transform: 'translateY(-12px)' };
     if (!menu.open) {
       scrollPosition = { left: scrollX, top: scrollY };
+      // The modal hides the page scrollbar. Keep the header aligned with the
+      // trigger on browsers that reserve space for a regular scrollbar.
+      menu.style.setProperty('--gh-menu-page-gutter', `${innerWidth - document.documentElement.clientWidth}px`);
       information.open = false;
       menu.showModal();
       body.scrollTop = 0;
     }
     closing = false;
-    closeButton.focus({ preventScroll: true });
+    focusCloseButton();
     animate(true, from, () => {});
   }
 
@@ -98,6 +105,16 @@ function initializeNavigationMenu(menu) {
     }
   });
   compactScreen.addEventListener('change', () => { if (!compactScreen.matches) finishClose(false); });
+  fullScreen.addEventListener('change', () => {
+    if (!menu.open) return;
+    if (closing) {
+      finishClose(true);
+      return;
+    }
+    animation?.cancel();
+    animation = undefined;
+    if (!menu.contains(document.activeElement) || closeButtons.includes(document.activeElement)) focusCloseButton();
+  });
   reducedMotion.addEventListener('change', () => {
     if (!reducedMotion.matches || !animation) return;
     if (closing) finishClose(true);
@@ -106,6 +123,65 @@ function initializeNavigationMenu(menu) {
   window.addEventListener('hashchange', () => finishClose(false));
   window.addEventListener('pagehide', () => finishClose(false));
   return { open, close, closeImmediately: () => finishClose(false) };
+}
+
+function initializeHeaderInformation(information) {
+  if (!information) return;
+  const summary = information.querySelector('summary');
+  const links = information.querySelector('.gh-information-links');
+  const desktop = matchMedia('(min-width: 1101px)');
+  let hovering = false;
+  let openedOnHover = false;
+  let closeTimer;
+
+  function close() {
+    clearTimeout(closeTimer);
+    openedOnHover = false;
+    information.open = false;
+  }
+
+  function closeAfterPointerLeaves() {
+    clearTimeout(closeTimer);
+    if (!openedOnHover || hovering) return;
+    closeTimer = setTimeout(() => {
+      if (!hovering && !links.contains(document.activeElement)) close();
+    }, 120);
+  }
+
+  information.addEventListener('pointerenter', event => {
+    if (!desktop.matches || event.pointerType !== 'mouse') return;
+    clearTimeout(closeTimer);
+    hovering = true;
+    if (information.open) return;
+    openedOnHover = true;
+    information.open = true;
+  });
+  information.addEventListener('pointerleave', event => {
+    if (event.pointerType !== 'mouse') return;
+    hovering = false;
+    closeAfterPointerLeaves();
+  });
+  information.addEventListener('focusout', closeAfterPointerLeaves);
+  summary.addEventListener('click', event => {
+    if (hovering && openedOnHover && event.detail > 0) {
+      event.preventDefault();
+      return;
+    }
+    openedOnHover = false;
+    clearTimeout(closeTimer);
+  });
+  information.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !information.open) return;
+    event.preventDefault();
+    close();
+    summary.focus();
+  });
+  desktop.addEventListener('change', () => {
+    hovering = false;
+    close();
+  });
+  matchMedia('(max-width: 620px)').addEventListener('change', event => { if (event.matches) close(); });
+  return close;
 }
 
 export function initializeSiteHeader() {
@@ -117,6 +193,7 @@ export function initializeSiteHeader() {
   const menu = document.querySelector('[data-header-menu]');
   const menuControls = menu?.querySelector('.gh-menu-body') ? initializeNavigationMenu(menu) : null;
   const information = header.querySelector('.gh-navigation details');
+  const closeInformation = initializeHeaderInformation(information);
   const search = picker?.querySelector('[data-city-search]');
   let pickerOpener;
 
@@ -169,18 +246,9 @@ export function initializeSiteHeader() {
     pickerOpener?.focus({ preventScroll: true });
     pickerOpener = undefined;
   });
-  information?.addEventListener('keydown', event => {
-    if (event.key !== 'Escape' || !information.open) return;
-    event.preventDefault();
-    information.open = false;
-    information.querySelector('summary').focus();
-  });
-  matchMedia('(max-width: 620px)').addEventListener('change', event => {
-    if (event.matches && information) information.open = false;
-  });
   document.addEventListener('click', event => {
     if (!(event.target instanceof Element)) return;
-    if (information?.open && !information.contains(event.target)) information.open = false;
+    if (information?.open && !information.contains(event.target)) closeInformation();
     const target = event.target.closest('button, a');
     if (!target || event.defaultPrevented) return;
     if (target.hasAttribute('data-city-choice-trigger') && picker && citySearch) {
@@ -207,7 +275,7 @@ export function initializeSiteHeader() {
       if (menuControls && dialog === menu) menuControls.close();
       else dialog?.close();
     } else if (target instanceof HTMLAnchorElement && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
-      if (information?.contains(target)) information.open = false;
+      if (information?.contains(target)) closeInformation();
       const inMenu = menu?.contains(target);
       if (target.hasAttribute('data-address-focus') && target.getAttribute('href') === '#address-check') {
         event.preventDefault();

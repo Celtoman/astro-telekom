@@ -35,6 +35,10 @@ const image = (path: string, options: HomeRenderOptions, width: number, height =
   `<img${className ? ` class="${className}"` : ''} src="${homeHtml((options.asset ?? (value => value))(path))}" width="${width}" height="${height}" alt="">`;
 const icon = (name: string, options: HomeRenderOptions, size: number, className = '') =>
   image(`/images/navigation/${name}.svg`, options, size, size, className);
+const responsiveIcon = (name: string, mobileName: string, options: HomeRenderOptions, size: number) => {
+  const mobileSrc = (options.asset ?? (value => value))(`/images/navigation/${mobileName}.svg`);
+  return `<picture><source media="(max-width: 620px)" srcset="${homeHtml(mobileSrc)}">${icon(name, options, size)}</picture>`;
+};
 const link = (label: string, href: string, options: HomeShellOptions, attrs = '', className = '') =>
   `<a${className ? ` class="${className}"` : ''}${options.interactive === false ? ' aria-disabled="true"' : ` href="${homeHtml(href)}"${attrs}`}>${label}</a>`;
 const button = (label: string, options: HomeShellOptions, attrs: string, className = '') =>
@@ -91,16 +95,18 @@ function subscriberPhoneAttributes(site: ShellSite, caption: string) {
   return ` data-support-phone="${homeHtml(publicPhoneLabel(site.supportPhone))}" data-support-phone-href="${homeHtml(phoneHref(site.supportPhone))}" data-support-phone-caption="${homeHtml(caption)}"`;
 }
 
-function headerPhone(site: ShellSite, display: SitePublicDisplay, options: HomeShellOptions) {
-  const number = homeHtml(publicPhoneLabel(site.connectionPhone));
-  const caption = homeHtml(compactConnectionHours(display.connectionHours));
+function headerPhone(site: ShellSite, display: SitePublicDisplay, options: HomeShellOptions, support = false, className = '') {
+  const phone = support ? site.supportPhone : site.connectionPhone;
+  const number = homeHtml(publicPhoneLabel(phone));
   const supportCaption = `Техподдержка, ${compactConnectionHours(display.supportHours)}`;
+  const caption = support ? compactConnectionHours(display.supportHours) : `Звонки ${compactConnectionHours(display.connectionHours)}`;
   const content = `${icon('phone', options, 22, 'gh-phone-icon gh-phone-icon-desktop')}${icon('mobile-phone', options, 18, 'gh-phone-icon gh-phone-icon-mobile')}
-    <span class="gh-phone-copy"><span data-phone-value>${number}</span><span class="gh-phone-caption" data-phone-caption>Звонки ${caption}</span></span>`;
-  return link(content, phoneHref(site.connectionPhone), options, subscriberPhoneAttributes(site, supportCaption), 'gh-phone subscriber-phone');
+    <span class="gh-phone-copy"><span data-phone-value>${number}</span><span class="gh-phone-caption" data-phone-caption>${homeHtml(caption)}</span></span>`;
+  const attrs = support ? ` aria-label="Техническая поддержка: ${number}"` : subscriberPhoneAttributes(site, supportCaption);
+  return link(content, phoneHref(phone), options, attrs, `gh-phone${support ? '' : ' subscriber-phone'}${className ? ` ${className}` : ''}`);
 }
 
-function menuPhone(site: ShellSite, display: SitePublicDisplay, options: HomeShellOptions) {
+function compactMenuPhone(site: ShellSite, display: SitePublicDisplay, options: HomeShellOptions) {
   const support = options.menuSupportContact === true;
   const phone = support ? site.supportPhone : site.connectionPhone;
   const number = homeHtml(publicPhoneLabel(phone));
@@ -110,34 +116,53 @@ function menuPhone(site: ShellSite, display: SitePublicDisplay, options: HomeShe
     <span class="gh-menu-phone-label">Подключение:</span><span data-phone-value>${number}</span><span data-phone-caption>${caption}</span>
   </span>`;
   const attrs = ` data-menu-contact="${support ? 'support' : 'connection'}"${support ? ` aria-label="Техническая поддержка: ${number}"` : subscriberPhoneAttributes(site, display.supportHours)}`;
-  return link(content, phoneHref(phone), options, attrs, support ? 'gh-menu-phone' : 'gh-menu-phone subscriber-phone');
+  return link(content, phoneHref(phone), options, attrs, support ? 'gh-menu-phone gh-menu-phone-compact' : 'gh-menu-phone gh-menu-phone-compact subscriber-phone');
+}
+
+function mobileSupportPhone(site: ShellSite, display: SitePublicDisplay, options: HomeShellOptions) {
+  const number = homeHtml(publicPhoneLabel(site.supportPhone));
+  const content = `<span class="gh-phone-copy">
+    <span class="gh-menu-phone-label">Поддержка:</span><span data-phone-value>${number}</span><span data-phone-caption>${homeHtml(display.supportHours)}</span>
+  </span>`;
+  return link(content, phoneHref(site.supportPhone), options, ` aria-label="Техническая поддержка: ${number}"`, 'gh-menu-phone gh-menu-phone-mobile');
 }
 
 function information(site: ShellSite, options: HomeShellOptions, mobile = false) {
-  const arrow = icon('arrow', options, 16);
-  const row = (label: string) => `<span>${label}</span>${arrow}`;
-  const label = `Информация${icon('chevron', options, 14)}`;
+  const row = (label: string, glyph: string) => mobile
+    ? `<span>${label}</span>${responsiveIcon('arrow', 'mobile-chevron-right', options, 16)}`
+    : `${icon(glyph, options, 16, 'gh-information-leading')}<span>${label}</span>${icon('arrow', options, 16, 'gh-information-compact-arrow')}`;
+  const label = `Информация${icon('chevron', options, 14, 'gh-information-chevron')}`;
   if (options.interactive === false) return button(label, options, '', 'gh-info-preview');
-  const speed = hasRoute(options, '/proverit-skorost-interneta') ? link(row('Проверить скорость'), '/proverit-skorost-interneta', options) : '';
-  const account = hasRoute(options, '/lichnyy-kabinet-dom-ru') ? link(row('Личный кабинет'), '/lichnyy-kabinet-dom-ru', options) : '';
+  const speed = hasRoute(options, '/proverit-skorost-interneta') ? link(row('Проверить скорость', 'information-speed'), '/proverit-skorost-interneta', options) : '';
+  const account = hasRoute(options, '/lichnyy-kabinet-dom-ru') ? link(row('Личный кабинет', 'information-account'), '/lichnyy-kabinet-dom-ru', options) : '';
   return `<details class="gh-information${mobile ? ' gh-information-mobile' : ''}">
     <summary>${label}</summary>
     <div class="gh-information-links">
-      ${mobile ? '' : supportLink(row('Техническая поддержка'), site, options)}
-      ${anchor(row('Вопросы и ответы'), 'faq', options)}
+      ${mobile ? '' : supportLink(row('Техническая поддержка', 'support'), site, options)}
+      ${anchor(row('Вопросы и ответы', 'information-faq'), 'faq', options)}
       ${speed}${account}
     </div>
   </details>`;
 }
 
 function renderMobileMenu(site: ShellSite, display: SitePublicDisplay, options: HomeShellOptions) {
-  const row = (label: string) => `<span>${label}</span>${icon('arrow', options, 16)}`;
-  const address = anchor(`<span class="gh-menu-card-copy"><strong>Проверить подключение</strong><span>Покажем, есть ли Дом.ру по вашему адресу.</span></span>${icon('arrow', options, 18)}`, 'address-check', options, 'gh-menu-card');
+  const row = (label: string) => `<span>${label}</span>${responsiveIcon('arrow', 'mobile-chevron-right', options, 16)}`;
+  const address = anchor(`<span class="gh-menu-card-copy"><strong>Проверить подключение</strong><span>Покажем, есть ли Дом.ру по вашему адресу.</span></span>${responsiveIcon('arrow', 'mobile-chevron-right', options, 18)}`, 'address-check', options, 'gh-menu-card');
   return `<dialog id="site-menu" class="gh-menu" data-header-menu aria-labelledby="site-menu-title">
+    <h2 class="gh-sr-only" id="site-menu-title">Меню</h2>
+    <div class="gh-menu-mobile-header">
+      <div class="gh-utility">${cityButton(options, 'gh-city-trigger')}</div>
+      <div class="gh-main-row">
+        ${brand(options)}
+        <div class="gh-actions">
+          ${headerPhone(site, display, options, options.menuSupportContact === true)}
+          <button type="button" class="gh-menu-close gh-menu-trigger" data-header-dialog-close aria-label="Закрыть меню">${icon('mobile-close', options, 22)}</button>
+        </div>
+      </div>
+    </div>
     <div class="gh-menu-top">
-      <h2 class="gh-sr-only" id="site-menu-title">Меню</h2>
       ${brand(options)}
-      <button type="button" class="gh-menu-close" data-header-dialog-close aria-label="Закрыть меню" autofocus>${icon('close', options, 22)}</button>
+      <button type="button" class="gh-menu-close" data-header-dialog-close aria-label="Закрыть меню">${icon('close', options, 22)}</button>
     </div>
     <div class="gh-menu-body">
       ${cityButton(options, 'gh-menu-city')}
@@ -150,7 +175,8 @@ function renderMobileMenu(site: ShellSite, display: SitePublicDisplay, options: 
         ${anchor(row('Movix'), 'movix', options)}
         ${information(site, options, true)}
       </nav>
-      ${menuPhone(site, display, options)}
+      ${compactMenuPhone(site, display, options)}
+      ${mobileSupportPhone(site, display, options)}
       <div class="gh-menu-action">${callback(options)}</div>
     </div>
   </dialog>`;
@@ -165,6 +191,7 @@ function checkSite(site: ShellSite, options: HomeShellOptions) {
 
 export function renderHomeHeader(site: ShellSite, options: HomeShellOptions = {}): string {
   const display = checkSite(site, options);
+  const mobileSupport = options.menuSupportContact === true;
   return `<header class="gh-header" data-site-header data-route-city="${homeHtml(options.routeCity || '')}" data-site-slug="${homeHtml(site.slug)}" data-city-switch-path="${homeHtml(options.citySwitchPath || '')}">
     <div class="gh-utility">
       ${cityButton(options, 'gh-city-trigger')}
@@ -183,9 +210,10 @@ export function renderHomeHeader(site: ShellSite, options: HomeShellOptions = {}
         ${information(site, options)}
       </nav>
       <div class="gh-actions">
-        ${headerPhone(site, display, options)}
+        ${headerPhone(site, display, options, false, mobileSupport ? 'gh-phone-wide-only' : '')}
+        ${mobileSupport ? headerPhone(site, display, options, true, 'gh-phone-mobile-only') : ''}
         ${callback(options)}
-        ${button(icon('menu', options, 24), options, ' data-menu-trigger aria-haspopup="dialog" aria-controls="site-menu" aria-expanded="false" aria-label="Открыть меню"', 'gh-menu-trigger')}
+        ${button(responsiveIcon('menu', 'mobile-menu', options, 24), options, ' data-menu-trigger aria-haspopup="dialog" aria-controls="site-menu" aria-expanded="false" aria-label="Открыть меню"', 'gh-menu-trigger')}
       </div>
     </div>
     ${options.interactive === false ? '' : renderMobileMenu(site, display, options)}

@@ -36,18 +36,46 @@ test('HOME shell has no fabricated city fallback and preview cannot navigate or 
   assert.match(inactive, /aria-disabled="true"/);
 });
 
-test('the compact and fullscreen menu share a single address action and show the contextual phone', () => {
+test('the mobile header retains its phone in the dialog and the fullscreen menu links to support', () => {
   const routes = ['/faq', '/movix', '/proverit-skorost-interneta', '/lichnyy-kabinet-dom-ru'].map(path => ({ path }));
   const addressPageSlug = 'proverka-podklyucheniya-k-domru-po-adresu';
   const supportPageSlug = 'tehpodderzhka';
   const render = menuSupportContact => renderHomeHeader(site, { ...options, routes, addressPageSlug, supportPageSlug, menuSupportContact });
-  const regular = render(false).split('<dialog')[1];
-  const support = render(true).split('<dialog')[1];
+  const [regularHeader, regular] = render(false).split('<dialog');
+  const [supportHeader, support] = render(true).split('<dialog');
   assert.equal((regular.match(/Проверить подключение/g) || []).length, 1);
   assert.match(regular, /Все тарифы.*Домашний интернет.*Интернет \+ ТВ.*Техническая поддержка.*Movix.*Информация/s);
   assert.match(regular, /class="gh-information gh-information-mobile">/);
   assert.doesNotMatch(regular.split('class="gh-information-links"')[1].split('</details>')[0], /Техническая поддержка/);
   assert.match(regular, /data-menu-contact="connection"/);
   assert.match(support, /href="tel:88002502525" data-menu-contact="support"/);
-  assert.match(render(true).split('<dialog')[0], /href="tel:88005557244"/);
+  const fixedHeader = html => html.split('class="gh-menu-mobile-header"')[1].split('class="gh-menu-top"')[0];
+  assert.match(fixedHeader(regular), /data-current-city-label>Москва<\/span>.*class="gh-brand".*href="tel:88005557244".*mobile-close\.svg/s);
+  assert.match(fixedHeader(support), /href="tel:88002502525"/);
+  assert.doesNotMatch(fixedHeader(support), /href="tel:88005557244"/);
+  assert.match(supportHeader, /gh-phone-wide-only" href="tel:88005557244"/);
+  assert.match(supportHeader, /gh-phone-mobile-only" href="tel:88002502525"/);
+  assert.doesNotMatch(regularHeader, /gh-phone-mobile-only/);
+  assert.match(regularHeader, /media="\(max-width: 620px\)" srcset="\/images\/navigation\/mobile-menu\.svg"/);
+  const body = regular.split('class="gh-menu-body">')[1];
+  assert.match(body, /<a class="gh-menu-card".*Проверить подключение/);
+  assert.match(body, /mobile-chevron-right\.svg/);
+  assert.match(body, /gh-menu-phone-mobile" href="tel:88002502525".*Поддержка:.*Круглосуточно/s);
+  assert.doesNotMatch(body.split('gh-menu-phone-mobile"')[1], /menu-support-phone\.svg/);
+});
+
+test('desktop information links have contextual leading icons and preserve available destinations', () => {
+  const routes = ['/faq', '/proverit-skorost-interneta', '/lichnyy-kabinet-dom-ru'].map(path => ({ path }));
+  const header = renderHomeHeader(site, { ...options, routes, supportPageSlug: 'tehpodderzhka' });
+  const navigation = header.split('class="gh-navigation"')[1].split('</nav>')[0];
+  for (const [href, glyph, label] of [
+    ['/moscow/tehpodderzhka', 'support', 'Техническая поддержка'],
+    ['/faq', 'information-faq', 'Вопросы и ответы'],
+    ['/proverit-skorost-interneta', 'information-speed', 'Проверить скорость'],
+    ['/lichnyy-kabinet-dom-ru', 'information-account', 'Личный кабинет'],
+  ]) {
+    const row = navigation.split(`href="${href}"`)[1].split('</a>')[0];
+    assert.ok(row.indexOf(`class="gh-information-leading" src="/images/navigation/${glyph}.svg"`) >= 0);
+    assert.ok(row.indexOf(`${glyph}.svg`) < row.indexOf(`<span>${label}</span>`));
+  }
 });
