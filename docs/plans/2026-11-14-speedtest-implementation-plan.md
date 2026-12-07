@@ -1,6 +1,6 @@
 # SPEED_TEST: план переноса в код
 
-14 ноября 2026. Статус: TEST_RELEASED / WIDGET_QA_BLOCKED. Код8a3ccfbd и контент выпущены в защищённый test-контур, CMS33/33. Внешний iframe получил TLS connection reset в сети финальной проверки; ручной live-замер и повтор пока не приняты, #601/#605 открыты. [Доказательства и снимки](../research/2026-11-14-speedtest-code-and-test.md). Владелец разрешил реализацию, проверки и test-выпуск; замена сервиса не согласована.
+14 ноября 2026 года код `8a3ccfbd` и контент выпущены в защищённом тестовом контуре. Сеть финальной проверки вернула TLS connection reset при загрузке OpenSpeedTest. Владелец подтвердил нормальную работу виджета и закрыл #605 в тот же день. В [#601](https://github.com/Celtoman/astro-telekom/issues/601) остаётся без отметки проверка ручного замера, четырёх показателей и повтора. [Доказательства выпуска](../research/2026-11-14-speedtest-code-and-test.md), [решение по #605](https://github.com/Celtoman/astro-telekom/issues/605#issuecomment-6881263760).
 
 План исполнения: [#601](https://github.com/Celtoman/astro-telekom/issues/601).
 

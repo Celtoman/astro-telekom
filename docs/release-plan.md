@@ -10,10 +10,10 @@
 
 | Область учёта | Где смотреть | Как трактовать |
 | --- | --- | --- |
-| Согласованность документации | [#566](https://github.com/Celtoman/astro-telekom/issues/566) | Отдельные согласованные пакеты правок документов; они не меняют продуктовый scope |
+| Согласованность документации | [Предыдущая сверка #566](https://github.com/Celtoman/astro-telekom/issues/566) | Согласованные пакеты правок описывают факты и сохраняют границы продукта |
 | Публичные страницы | [Состав Release 1](site-structure.md#состав-release-1) и [#348](https://github.com/Celtoman/astro-telekom/issues/348) | Согласованный реестр URL и оставшаяся работа по структуре |
-| Редакционный контур | [#534](https://github.com/Celtoman/astro-telekom/issues/534), [#564](https://github.com/Celtoman/astro-telekom/issues/564), [#562](https://github.com/Celtoman/astro-telekom/issues/562) | Реализация, внешний выпуск, приёмка контента и замер настоящего batch — разные этапы; статус проверяется в каждом issue |
-| CMS и переменные | [#167](https://github.com/Celtoman/astro-telekom/issues/167), [#166](https://github.com/Celtoman/astro-telekom/issues/166), [#190](https://github.com/Celtoman/astro-telekom/issues/190) | Родительские scope выполнены частично; наличие специализированных редакторов не закрывает весь будущий объём |
+| Редакционный контур | [#534](https://github.com/Celtoman/astro-telekom/issues/534), [#564](https://github.com/Celtoman/astro-telekom/issues/564), [#562](https://github.com/Celtoman/astro-telekom/issues/562) | Датированные доказательства интеграции, выпуска и замеров. Ограничения остаются в [текущем состоянии](current-state.md) |
+| CMS и переменные | [#167](https://github.com/Celtoman/astro-telekom/issues/167), [#166](https://github.com/Celtoman/astro-telekom/issues/166), [#190](https://github.com/Celtoman/astro-telekom/issues/190) | Общие задачи выполнены частично; наличие специализированных редакторов не закрывает весь будущий объём |
 | Технические ограничения и идеи | [Индекс долга](technical-debt.md), [product findings](product-findings.md), GitHub Issues | Приоритет и граница конкретной работы обсуждаются отдельно. Все открытые улучшения не становятся автоматически условиями ближайшего запуска |
 
 Изменение текущих страниц, маршрутов, CMS, кода, публикация реальных материалов и deployment не следуют из этой таблицы. Release 1 milestone отражает только явно включённые в него записи; только владелец определяет допуск реального трафика.
@@ -57,7 +57,7 @@
 
 | Направление | Уже реализовано | Где граница остатка |
 | --- | --- | --- |
-| Контентный контур | HOME/CITY_HOME, страницы тарифов, ADDRESS, SUPPORT, новости, шесть согласованных общих страниц и оболочка. В снимке Release 1 применяется согласованный URL политики cookie, карта покрытия исключена | Новые 301 и полный новый дизайн тарифа остаются отдельными задачами. [#348](https://github.com/Celtoman/astro-telekom/issues/348) |
+| Контентный контур | HOME и CITY_HOME, тарифные страницы, ADDRESS, SUPPORT, новости, шесть согласованных общих страниц и общая оболочка. Выпуск детальной страницы тарифа подтверждён на защищённом стенде в [#669](https://github.com/Celtoman/astro-telekom/issues/669). Снимок Release 1 использует согласованный URL политики cookie и исключает карту покрытия. | Все новые 301 отложены. Полная структура и границы первого релиза приведены в [#348](https://github.com/Celtoman/astro-telekom/issues/348) и [реестре URL](site-structure.md#состав-release-1). |
 | Управляемая CMS | Типизированные шаблоны/паспорта, специализированные редакторы, preview, история, audit, корзина, SEO/OG и переменные | C4 функциональных редакторов, C5 legal-editor и C6 legacy content cleanup остаются в [#194](https://github.com/Celtoman/astro-telekom/issues/194)/[#195](https://github.com/Celtoman/astro-telekom/issues/195)/[#196](https://github.com/Celtoman/astro-telekom/issues/196); V3 — #190. Список не назначает их в ближайший релиз |
 | Медиа и эксплуатация | Загрузка/кадрирование редакционных изображений, scoped editorial backup/restore, публикационные receipts/recovery и архивная очистка HTML | Общая медиатека, универсальный rollback и дополнительные панели не объявляются готовыми по наличию редакционных инструментов |
 
@@ -76,5 +76,3 @@ Q1–Q20 от 4 ноября относятся к [CITY_ADDRESS_CHECK](plans/20
 - [Стабилизационный план 7 сентября](archive/plans/2026-09-07-platform-stabilization-and-mvp.md) — историческое обоснование зависимостей.
 - [План целевой платформы 21 сентября](plans/2026-09-21-target-platform-implementation-plan.md) — прежняя декомпозиция и контекст; его старые числовые срезы и очередь не заменяют актуальные issues или поручение владельца.
 - [Исследования и приёмки](research/README.md) — датированные CI/deployment/HTTP/SQL/Figma результаты и непроверенные границы.
-
-Новые назначения, реализация страниц или расширение релиза в рамках обновления этих документов не выполнялись.

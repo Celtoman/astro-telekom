@@ -1,10 +1,10 @@
 # Технический долг — индекс
 
-Дата последнего обновления индекса: 20 ноября 2026 года. **Полное описание каждой проблемы (доказательство, влияние, следующее действие) живёт в GitHub Issue, не здесь** — эта таблица дублировала текст до 8 сентября 2026, что и было источником рассинхронизации; теперь она только индекс. Как устроена вся система — [docs/task-management.md](task-management.md).
+Индекс сверен с GitHub 7 декабря 2026 года. Доказательства, влияние и следующие действия хранятся в карточке проблемы. [Правила учёта](task-management.md).
 
 Приоритеты: P0 — блокирует безопасный запуск или ведет к недостоверным данным; P1 — нарушает ключевой путь первого релиза; P2 — существенно ограничивает эксплуатацию; P3 — улучшение качества и поддерживаемости.
 
-**Статус ведётся в GitHub Issues** (репозиторий `Celtoman/astro-telekom`, label `tech-debt` + приоритет). 🟢 — open, ✅ — closed. Актуально на момент чтения этой таблицы issue может отличаться от статуса ниже — сверяться по ссылке, не по этому файлу, если нужен текущий статус.
+**Источник статусов — GitHub Issues.** 🟢 — открыта, ✅ — закрыта. Причина отмены указана для записей, где это влияет на понимание результата.
 
 ## Быстродействие админки, 20 ноября 2026
 
@@ -23,7 +23,7 @@
 
 | ID | Issue | Суть |
 | --- | --- | --- |
-| #605 | [#605](https://github.com/Celtoman/astro-telekom/issues/605) 🟢 | Внешний iframe OpenSpeedTest не загрузился из сети финальной проверки; live-замер и повтор пока не приняты |
+| #605 | [#605](https://github.com/Celtoman/astro-telekom/issues/605) ✅ | Сбой iframe из сети проверки. Владелец подтвердил работу виджета и закрыл инцидент |
 
 ## Принятые исторические ограничения, 7 ноября 2026
 
@@ -33,7 +33,7 @@
 
 ## Живые данные тарифов, 4 ноября 2026
 
-Локальный проверочный контур: [TD-213 / #496](https://github.com/Celtoman/astro-telekom/issues/496) 🟢 — intermittent timeout ожидания Automatic CODE в полном Windows/Docker gate; отдельный runtime rehearsal проходит, причина не установлена.
+Локальный проверочный контур: [TD-213 / #496](https://github.com/Celtoman/astro-telekom/issues/496) ✅ — intermittent timeout ожидания Automatic CODE в полном Windows/Docker gate; отдельный runtime rehearsal проходит, причина не установлена.
 
 | ID | Issue | Суть |
 | --- | --- | --- |
@@ -68,13 +68,13 @@
 | TD-193 | [#423](https://github.com/Celtoman/astro-telekom/issues/423) ✅ | Первый кадр каталога меняет список после JS-инициализации |
 | TD-194 | [#424](https://github.com/Celtoman/astro-telekom/issues/424) ✅ | Иконка телевидения в Hero не совпадает со Screens |
 | TD-195 | [#425](https://github.com/Celtoman/astro-telekom/issues/425) ✅ | Вертикальный ритм мобильного футера отличается от Screens |
-| TD-196 | [#426](https://github.com/Celtoman/astro-telekom/issues/426) 🟢 | Принятый Screens хранит дефектные иконки Movix |
-| TD-197 | [#427](https://github.com/Celtoman/astro-telekom/issues/427) 🟢 | Коллизия исторического BLK-0032 между файлами |
+| TD-196 | [#426](https://github.com/Celtoman/astro-telekom/issues/426) ✅ | Историческое замечание к иконкам Movix. Закрыто без планирования |
+| TD-197 | [#427](https://github.com/Celtoman/astro-telekom/issues/427) ✅ | Коллизия исторического BLK-0032 между файлами |
 | TD-180 | [#402](https://github.com/Celtoman/astro-telekom/issues/402) ✅ | Миграция0062 сохраняет владельческие подписи HOME в общих фактах |
 | TD-181 | [#404](https://github.com/Celtoman/astro-telekom/issues/404) ✅ | Стабильный порядок блоков в audit/content revisions CMS |
 | TD-182 | [#405](https://github.com/Celtoman/astro-telekom/issues/405) ✅ | Исправлены CITY overflow/tie/CSP assets, recovery links, callback context и preview CTA |
 | TD-183 | [#406](https://github.com/Celtoman/astro-telekom/issues/406) ✅ | Guard baseline различает тесты и исторические Figma occurrences |
-| TD-191 | [#417](https://github.com/Celtoman/astro-telekom/issues/417) 🟢 | Диагностировать Windows EPERM в admin CSP build-тесте |
+| TD-191 | [#417](https://github.com/Celtoman/astro-telekom/issues/417) ✅ | Диагностировать Windows EPERM в admin CSP build-тесте |
 | TD-190 | [#415](https://github.com/Celtoman/astro-telekom/issues/415) ✅ | Ограничить ширину fieldset конфигуратора на320 |
 | TD-187 | [#411](https://github.com/Celtoman/astro-telekom/issues/411) ✅ | Стабилизировать первый кадр общей шапки и оболочку страниц |
 | TD-188 | [#412](https://github.com/Celtoman/astro-telekom/issues/412) ✅ | Убрать внутреннюю вертикальную прокрутку сравнения |
@@ -240,8 +240,8 @@
 | TD-132 | [#215](https://github.com/Celtoman/astro-telekom/issues/215) ✅ | Ручной редактор тарифа отклоняет некорректные коды в `promoText` до сохранения |
 | TD-133 | [#216](https://github.com/Celtoman/astro-telekom/issues/216) ✅ | SEO/OG-редактор отклоняет некорректные коды в четырёх текстовых полях до сохранения |
 | TD-263 | [#647](https://github.com/Celtoman/astro-telekom/issues/647) 🟢 | При одновременной отправке с разными ключами две заявки могут пройти проверку дублей до коммита |
-| TD-264 | [#648](https://github.com/Celtoman/astro-telekom/issues/648) 🟢 | Общий предпросмотр предлагает маршруты новостей, но общий рендерер оставляет документ пустым |
-| TD-265 | [#649](https://github.com/Celtoman/astro-telekom/issues/649) 🟢 | Повторное чтение сессии и списка сайтов задерживает запрос настроек SEO и Sitemap при переходе |
+| TD-264 | [#648](https://github.com/Celtoman/astro-telekom/issues/648) ✅ | Общий предпросмотр предлагает маршруты новостей, но общий рендерер оставляет документ пустым |
+| TD-265 | [#649](https://github.com/Celtoman/astro-telekom/issues/649) ✅ | Повторное чтение сессии и списка сайтов задерживает запрос настроек SEO и Sitemap при переходе |
 
 ## P3
 
@@ -252,7 +252,7 @@
 | TD-166 | [#263](https://github.com/Celtoman/astro-telekom/issues/263) ✅ | Publication/architecture синхронизированы с подтверждёнными rollout и direct migration target |
 | TD-164 | [#261](https://github.com/Celtoman/astro-telekom/issues/261) ✅ | API contract ссылается на выполненную внешнюю приёмку private static controller |
 | #237 | [#237](https://github.com/Celtoman/astro-telekom/issues/237) ✅ | Действующие документы и CMS/variables Issues синхронизированы; исторические планы отделены |
-| TD-155 | [#251](https://github.com/Celtoman/astro-telekom/issues/251) 🟢 | Windows Docker CLI иногда не читает context meta.json из-за блокировки другим процессом |
+| TD-155 | [#251](https://github.com/Celtoman/astro-telekom/issues/251) ✅ | Windows Docker CLI иногда не читает context meta.json из-за блокировки другим процессом |
 | TD-159 | [#253](https://github.com/Celtoman/astro-telekom/issues/253) ✅ | Caddy restart rehearsal использует новые HTTP-соединения и повторно занимает прежние порты |
 | TD-160 | [#254](https://github.com/Celtoman/astro-telekom/issues/254) ✅ | Устаревшие утверждения architecture о provider, приёмке static и React Aria требуют синхронизации |
 | TD-161 | [#255](https://github.com/Celtoman/astro-telekom/issues/255) ✅ | В публикации отсутствовали фактические этапы, счётчики и оценка времени |
@@ -347,7 +347,7 @@
 
 | TD-243 | [#563](https://github.com/Celtoman/astro-telekom/issues/563) ✅ | Astro transition:animate генерирует CSS без разрешённого CSP-хеша; план #564 |
 | TD-244 | [#565](https://github.com/Celtoman/astro-telekom/issues/565) ✅ | Пакет не принимал опубликованные новости с рабочими правками CHANGED |
-| TD-245 | [#567](https://github.com/Celtoman/astro-telekom/issues/567) 🟢 | Локальный ACCOUNT seed P2028 при параллельном gate; изоляция и concurrency2 проходят |
+| TD-245 | [#567](https://github.com/Celtoman/astro-telekom/issues/567) ✅ | Локальный ACCOUNT seed P2028 при параллельном gate; изоляция и concurrency2 проходят |
 | TD-246 | [#568](https://github.com/Celtoman/astro-telekom/issues/568) ✅ | Повтор анонса над обложкой дублирует первый абзац новости; план #569 |
 | TD-247 | [#570](https://github.com/Celtoman/astro-telekom/issues/570) 🟢 | Разобрать оставшиеся low/moderate advisory текущего dependency baseline |
 | TD-248 | [#571](https://github.com/Celtoman/astro-telekom/issues/571) 🟢 | Отдельный asset-set protocol и production HTML reuse после native probe |
@@ -366,10 +366,13 @@
 | TD-260 | [#617](https://github.com/Celtoman/astro-telekom/issues/617) ✅ | SUPPORT: вернуть десктопную композицию карточек сообществ |
 | TD-261 | [#618](https://github.com/Celtoman/astro-telekom/issues/618) ✅ | SUPPORT: сверить мобильный первый экран |
 | TD-262 | [#619](https://github.com/Celtoman/astro-telekom/issues/619) 🟢 | SUPPORT: сверить типографику и высоту отдельного введения на ПК |
-| TD-263 | [#652](https://github.com/Celtoman/astro-telekom/issues/652) ✅ | Начальное содержимое редакторов FAQ и cookie ошибочно блокировало навигацию |
-| TD-264 | [#653](https://github.com/Celtoman/astro-telekom/issues/653) 🟢 | Редакторы настроек новостей и 404 читают полный обслуживаемый исходник |
+| TD-267 | [#652](https://github.com/Celtoman/astro-telekom/issues/652) ✅ | Начальное содержимое редакторов FAQ и cookie ошибочно блокировало навигацию |
+| TD-268 | [#653](https://github.com/Celtoman/astro-telekom/issues/653) 🟢 | Редакторы настроек новостей и 404 читают полный обслуживаемый исходник |
 
-- [#625](https://github.com/Celtoman/astro-telekom/issues/625) — OPEN, P1: защищённый тестовый web-контур возвращает HTTP 503 на прежнем GHCR-выпуске.
+## Эксплуатационные инциденты
 
-- [#650](https://github.com/Celtoman/astro-telekom/issues/650) — OPEN, P2: превышение Redis rate limit возвращает HTTP 500 вместо 429.
-- [#651](https://github.com/Celtoman/astro-telekom/issues/651) — OPEN, P1: нехватка дискового места блокирует CODE при здоровом Coolify deployment.
+| ID | Issue | Суть |
+| --- | --- | --- |
+| #625 | [#625](https://github.com/Celtoman/astro-telekom/issues/625) ✅ | Восстановление защищённой витрины после HTTP 503 |
+| #650 | [#650](https://github.com/Celtoman/astro-telekom/issues/650) 🟢 | Превышение Redis rate limit возвращает HTTP 500 вместо 429 |
+| #651 | [#651](https://github.com/Celtoman/astro-telekom/issues/651) ✅ | Нехватка дискового места при подготовке CODE на Coolify |
