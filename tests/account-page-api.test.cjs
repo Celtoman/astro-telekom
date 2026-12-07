@@ -82,7 +82,7 @@ test('GLOBAL positive lead uses serving city/page and retries are idempotent', a
   let stored,writes=0,notifications=0,decisions=0;
   prisma.lead={findUnique:async()=>stored?{id:'lead-1',status:'NEW',...stored,site:{slug:'domru-site'},city:{slug:city.slug},page:{slug:page.slug,type:'ACCOUNT'},tariff:null}:null,findMany:async()=>[]};
   prisma.addressCheck={findFirst:async()=>check};
-  prisma.$transaction=async fn=>fn({lead:{create:async({data})=>{writes++;stored=data;return{id:'lead-1',status:'NEW'}}}});
+  prisma.$transaction=async fn=>fn({$executeRaw:async()=>{},$queryRaw:async()=>{},lead:{findMany:prisma.lead.findMany,create:async({data})=>{writes++;stored=data;return{id:'lead-1',status:'NEW'}}}});
   const controller=new PublicLeadsController(prisma,{enqueueTracked:async()=>{decisions++}},{create:async()=>({id:'notification-1'}),enqueueTracked:async()=>{notifications++}});
   const body={siteSlug:'domru-site',citySlug:city.slug,pageScope:'GLOBAL',pageSlug:ACCOUNT_PAGE_SLUG,phone:'+7 (912) 000-00-01',submissionKey:'11111111-1111-4111-8111-111111111111',consentVersion:LEAD_CONSENT_VERSION,consentAccepted:true,reasonCode:'new_connection',serviceType:'INTERNET',addressCheckId:check.id,address:check.address,objectType:'apartment'};
   const first=await controller.create(body,{}),replay=await controller.create(body,{});

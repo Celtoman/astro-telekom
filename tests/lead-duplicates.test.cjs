@@ -22,7 +22,6 @@ function coverage(data, options = {}) {
 
 function fixture(rows) {
   const reads = [];
-  const transactions = [];
   const findMany = async query => {
     const { where, orderBy, select } = query;
     reads.push(query);
@@ -33,15 +32,9 @@ function fixture(rows) {
       .sort((a, b) => b.createdAt - a.createdAt || (a.id < b.id ? 1 : -1))
       .map(row => Object.fromEntries(Object.keys(select).map(field => [field, row[field]])));
   };
-  const prisma = {
-    lead: { findMany },
-    $transaction: async (callback, options) => {
-      transactions.push(options);
-      return callback({ lead: { findMany } });
-    },
-  };
+  const tx = { lead: { findMany } };
   const input = { siteId, cutoff, phone };
-  return { run: overrides => findRecentLeadDuplicate(prisma, { ...input, ...overrides }), reads, transactions };
+  return { run: overrides => findRecentLeadDuplicate(tx, { ...input, ...overrides }), reads };
 }
 
 test('phone takes priority across historical formats and uses the exact site, cutoff and tie order', async () => {
@@ -56,13 +49,11 @@ test('phone takes priority across historical formats and uses the exact site, cu
     { id: 'tie-z', phone: '8 (900) 000-06-42', createdAt: justAfter },
   ]);
   assert.deepEqual(await candidate.run({ address, premise: { flat: '7', flat_type: 'кв' } }), { id: 'tie-z', reason: 'phone_24h' });
-  assert.deepEqual(candidate.transactions, [{ isolationLevel: 'RepeatableRead' }]);
   assert.deepEqual(candidate.reads.map(read => read.select), [{ id: true, phone: true, address: true }]);
   assert.deepEqual(candidate.reads[0].where, { siteId, createdAt: { gte: cutoff } });
 
   const phoneOnly = fixture([{ id: 'cutoff', phone: '\u00a0\ufeff+7 (900) 000-06-42', createdAt: cutoff }]);
   assert.deepEqual(await phoneOnly.run({ address, premise: { flat: 7 } }), { id: 'cutoff', reason: 'phone_24h' });
-  assert.deepEqual(phoneOnly.transactions, []);
   assert.deepEqual(phoneOnly.reads.map(read => read.select), [{ id: true, phone: true }]);
 });
 

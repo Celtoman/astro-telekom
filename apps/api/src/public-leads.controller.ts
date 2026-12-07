@@ -1,10 +1,10 @@
-import { BadRequestException, Body, Controller, Logger, NotFoundException, Param, Post, Req } from '@nestjs/common';
+import { BadRequestException, Body, Controller, Logger, NotFoundException, Param, Post, Req, ServiceUnavailableException } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
-import { Prisma } from '../generated';
+import { Prisma, type LeadProcessingStatus } from '../generated';
 import { PrismaService } from './prisma.service';
 import { LeadDecisionService } from './lead-decision.service';
 import { LeadNotificationOutboxService } from './lead-notification-outbox.service';
-import { findRecentLeadDuplicate } from './lead-duplicates';
+import { findRecentLeadDuplicate, lockLeadDuplicateKeys } from './lead-duplicates';
 import { normalizePhone } from './lead-utils';
 import { CreateLeadDto, LeadDecisionStatusDto } from './public.dto';
 import { readTarifnikCoverageSnapshot } from './coverage.service';
@@ -211,21 +211,26 @@ export class PublicLeadsController {
       }
     }
 
-    const cutoff = new Date(Date.now() - 24 * 60 * 60 * 1000);
-    const duplicate = await findRecentLeadDuplicate(this.prisma, {
-      siteId: site.id, cutoff, phone, address, premise: coverage?.suggestion.data,
-    });
-    const duplicateReason = duplicate?.reason;
-
-    let processingStatus: 'DECISION_PENDING' | 'DUPLICATE_SUPPRESSED' | 'NON_SALES_NOT_SENT' | 'MANUAL_CHECK' = 'DECISION_PENDING';
-    if (commentAnalysis?.outcome === 'MANUAL_REVIEW') processingStatus = 'MANUAL_CHECK';
-    else if (reason?.route === 'NON_SALES') processingStatus = 'NON_SALES_NOT_SENT';
-    else if (reason?.route === 'MANUAL') processingStatus = 'MANUAL_CHECK';
-    else if (duplicate) processingStatus = 'DUPLICATE_SUPPRESSED';
-
-    let leadAndNotification: { lead: { id: string; status: unknown }; notification: { id: string } };
+    const duplicateIdentity = { siteId: site.id, phone, address, premise: coverage?.suggestion.data };
+    let leadAndNotification: {
+      lead: { id: string; status: unknown };
+      notification: { id: string };
+      processingStatus: LeadProcessingStatus;
+    };
     try {
       leadAndNotification = await this.prisma.$transaction(async (tx) => {
+        await lockLeadDuplicateKeys(tx, duplicateIdentity);
+        // Read after acquiring the locks, so a preceding submission's commit is visible.
+        const cutoff = new Date(Date.now() - 24 * 60 * 60 * 1000);
+        const duplicate = await findRecentLeadDuplicate(tx, { ...duplicateIdentity, cutoff });
+        const duplicateReason = duplicate?.reason;
+
+        let processingStatus: LeadProcessingStatus = 'DECISION_PENDING';
+        if (commentAnalysis?.outcome === 'MANUAL_REVIEW') processingStatus = 'MANUAL_CHECK';
+        else if (reason?.route === 'NON_SALES') processingStatus = 'NON_SALES_NOT_SENT';
+        else if (reason?.route === 'MANUAL') processingStatus = 'MANUAL_CHECK';
+        else if (duplicate) processingStatus = 'DUPLICATE_SUPPRESSED';
+
         const created = await tx.lead.create({
           data: {
             siteId: site.id,
@@ -297,17 +302,23 @@ export class PublicLeadsController {
           });
         }
         const createdNotification = await this.notifications.create(tx, created.id);
-        return { lead: created, notification: createdNotification };
-      });
+        return { lead: created, notification: createdNotification, processingStatus };
+      }, { isolationLevel: Prisma.TransactionIsolationLevel.ReadCommitted, timeout: 8_000 });
     } catch (error) {
       const code = typeof error === 'object' && error !== null && 'code' in error ? String(error.code) : null;
       if (code === 'P2002') {
         const racedSubmission = returnExistingSubmission(await findSubmission());
         if (racedSubmission) return racedSubmission;
       }
+      if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2010') {
+        const adapterError = error.meta?.driverAdapterError as { cause?: { originalCode?: string } } | undefined;
+        if (adapterError?.cause?.originalCode === '55P03') {
+          throw new ServiceUnavailableException('Заявка пока не сохранена. Повторите отправку через несколько секунд');
+        }
+      }
       throw error;
     }
-    const { lead, notification } = leadAndNotification;
+    const { lead, notification, processingStatus } = leadAndNotification;
 
     try {
       await this.notifications.enqueueTracked(notification.id);

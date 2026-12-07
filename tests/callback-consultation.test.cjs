@@ -6,7 +6,7 @@ const { createGlobalValidationPipe } = require('../apps/api/dist/security-option
 const body = { phone: '+7 (999) 123-45-67', reasonCode: 'callback_consultation', consentAccepted: true, consentVersion: 'lead-form-v1-2026-09-22', submissionKey: '11111111-1111-4111-8111-111111111111' };
 function fixture(publication = null) {
   let saved, notifications = 0, decisions = 0, creates = 0;
-  const prisma = { site: { findFirst: async () => ({ id: 'site' }) }, city: { findFirst: async ({ where }) => where.slug === 'kazan' ? { id: 'city', slug: 'kazan' } : null }, lead: { findUnique: async () => saved ? { ...saved, site: { slug: 'domru-site' }, city: saved.cityId ? { slug: 'kazan' } : null, page: null, tariff: null, addressCheckId: null, configurationSnapshot: null, comment: saved.comment || null, serviceType: null } : null, findMany: async () => [] }, $transaction: async action => action({ lead: { create: async ({data}) => { creates++; saved = { ...data, id: 'callback', status: 'NEW' }; return saved; } }, leadDecisionEvent: { create: async () => ({}) } }) };
+  const prisma = { site: { findFirst: async () => ({ id: 'site' }) }, city: { findFirst: async ({ where }) => where.slug === 'kazan' ? { id: 'city', slug: 'kazan' } : null }, lead: { findUnique: async () => saved ? { ...saved, site: { slug: 'domru-site' }, city: saved.cityId ? { slug: 'kazan' } : null, page: null, tariff: null, addressCheckId: null, configurationSnapshot: null, comment: saved.comment || null, serviceType: null } : null, findMany: async () => [] }, $transaction: async action => action({ $executeRaw: async () => {}, $queryRaw: async () => {}, lead: { findMany: async () => [], create: async ({data}) => { creates++; saved = { ...data, id: 'callback', status: 'NEW' }; return saved; } }, leadDecisionEvent: { create: async () => ({}) } }) };
   prisma.sitePublication = { findFirst: async () => publication };
   const controller = new PublicLeadsController(prisma, { enqueueTracked: async () => { decisions++; } }, { create: async () => ({ id: 'outbox' }), enqueueTracked: async () => { notifications++; } });
   return { controller, saved: () => saved, counts: () => ({ notifications, decisions, creates }) };
@@ -50,7 +50,7 @@ test('callback preserves tariff interest and city without address, quote, phone 
     site: { findFirst: async () => ({ id: 'site-1' }) }, city: { findFirst: async () => ({ id: 'city-1', slug: 'kazan' }) },
     tariff: { findFirst: async ({ where }) => where.slug === tariff.slug ? tariff : null },
     lead: { findUnique: async () => saved ? { ...saved, site: { slug: 'domru-site' }, city: { slug: 'kazan' }, tariff, page: null, addressCheckId: null, configurationSnapshot: null } : null, findMany: async () => [] },
-    $transaction: async action => action({ lead: { create: async ({ data }) => { saved = { ...data, id: 'interest', status: 'NEW' }; return saved; } }, leadDecisionEvent: { create: async () => ({}) } }),
+    $transaction: async action => action({ $executeRaw: async () => {}, $queryRaw: async () => {}, lead: { findMany: async () => [], create: async ({ data }) => { saved = { ...data, id: 'interest', status: 'NEW' }; return saved; } }, leadDecisionEvent: { create: async () => ({}) } }),
   };
   const controller = new PublicLeadsController(prisma, { enqueueTracked: async () => assert.fail('manual callback must not start sales delivery') }, { create: async () => ({ id: 'notification' }), enqueueTracked: async () => { notices++; } });
   const input = { ...body, citySlug: 'kazan', tariffSlug: tariff.slug };
@@ -84,7 +84,7 @@ test('operator notification retains the serving tariff and city names when worki
   const workingTariff = { ...tariff, name: 'Неопубликованное новое название', cityId: city.id };
   let saved, delivered;
   const prisma = { sitePublication: { findUnique: async () => publication }, tariff: { findFirst: async () => workingTariff }, lead: { findUnique: async () => null, findMany: async () => [] },
-    $transaction: async fn => fn({ lead: { create: async ({ data }) => { saved = { ...data, id: 'lead1', status: 'NEW' }; return saved; } }, leadDecisionEvent: { create: async () => ({}) } }) };
+    $transaction: async fn => fn({ $executeRaw: async () => {}, $queryRaw: async () => {}, lead: { findMany: async () => [], create: async ({ data }) => { saved = { ...data, id: 'lead1', status: 'NEW' }; return saved; } }, leadDecisionEvent: { create: async () => ({}) } }) };
   await new PublicLeadsController(prisma, { enqueueTracked: async () => assert.fail('manual route') }, { create: async () => ({ id: 'notice1' }), enqueueTracked: async () => {} }).create({ ...body, citySlug: city.slug, tariffSlug: tariff.slug }, { headers: {} });
   const outbox = new LeadNotificationOutboxService({ leadNotification: { findUnique: async () => ({ id: 'notice1', status: 'QUEUED', revision: 1, attempts: 0, maxAttempts: 3, lead: { ...saved, city: { ...city, name: 'Неопубликованный город' }, tariff: workingTariff } }), updateMany: async () => ({ count: 1 }) } }, { notifyLead: async value => { delivered = value; return { transport: 'webhook' }; } });
   await outbox.process('notice1', 1, 3, 1);

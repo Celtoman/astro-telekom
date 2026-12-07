@@ -61,7 +61,9 @@ test('lead preserves served tariff identity and quoted prices while the working 
     return { ...tariff, cityId: 'city-1', slug: 'working-slug', serviceType: 'INTERNET_TV', standardPrice: '2000', status: 'ARCHIVED' };
   } };
   prisma.$transaction = async callback => callback({
-    lead: { create: async ({ data }) => { saved.push(data); return { id: `lead-${saved.length}`, status: 'NEW' }; } },
+    $executeRaw: async () => {},
+    $queryRaw: async () => {},
+    lead: { findMany: prisma.lead.findMany, create: async ({ data }) => { saved.push(data); return { id: `lead-${saved.length}`, status: 'NEW' }; } },
     leadDecisionEvent: { create: async () => ({}) },
   });
   const leads = new PublicLeadsController(prisma, {}, { create: async () => ({ id: 'notification-1' }), enqueueTracked: async () => true });

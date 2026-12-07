@@ -35,6 +35,8 @@ function fixture(check, recentLeads = [], enqueueNotification = async () => true
   };
 
   const transaction = {
+    $executeRaw: async () => {},
+    $queryRaw: async () => {},
     lead: { findMany, create: async ({ data }) => {
       leadCreates += 1;
       saved = { ...data, id: 'lead', status: 'NEW' };
@@ -774,25 +776,27 @@ test('concurrent replay of the same submission key creates one lead and one outb
   const readExisting = ({ where }) => leads.get(where.submissionKey) ?? null;
   const prisma = {
     site: { findFirst: async () => ({ id: 'synthetic-site' }) },
-    lead: {
-      findUnique: readExisting,
-      findMany: async ({ select }) => {
-        assert.deepEqual(select, { id: true, phone: true });
-        if (++arrived === 2) proceed();
-        await barrier;
-        return [];
-      },
-    },
+    lead: { findUnique: readExisting },
     $transaction: async callback => callback({
-      lead: { create: async ({ data }) => {
-        if (leads.has(data.submissionKey)) throw Object.assign(new Error('duplicate submission key'), { code: 'P2002' });
-        const row = {
-          ...data, id: 'synthetic-lead', status: 'NEW', site: { slug: 'domru-site' },
-          city: null, page: null, tariff: null, addressCheckId: null,
-        };
-        leads.set(data.submissionKey, row);
-        return row;
-      } },
+      $executeRaw: async () => {},
+      $queryRaw: async () => {},
+      lead: {
+        findMany: async ({ select }) => {
+          assert.deepEqual(select, { id: true, phone: true });
+          if (++arrived === 2) proceed();
+          await barrier;
+          return [];
+        },
+        create: async ({ data }) => {
+          if (leads.has(data.submissionKey)) throw Object.assign(new Error('duplicate submission key'), { code: 'P2002' });
+          const row = {
+            ...data, id: 'synthetic-lead', status: 'NEW', site: { slug: 'domru-site' },
+            city: null, page: null, tariff: null, addressCheckId: null,
+          };
+          leads.set(data.submissionKey, row);
+          return row;
+        },
+      },
       leadDecisionEvent: { create: async () => ({}) },
     }),
   };
