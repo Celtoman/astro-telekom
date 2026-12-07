@@ -1,6 +1,6 @@
 # SPEED_TEST: план переноса в код
 
-14 ноября 2026 года код `8a3ccfbd` и контент выпущены в защищённом тестовом контуре. Сеть финальной проверки вернула TLS connection reset при загрузке OpenSpeedTest. Владелец подтвердил нормальную работу виджета и закрыл #605 в тот же день. В [#601](https://github.com/Celtoman/astro-telekom/issues/601) остаётся без отметки проверка ручного замера, четырёх показателей и повтора. [Доказательства выпуска](../research/2026-11-14-speedtest-code-and-test.md), [решение по #605](https://github.com/Celtoman/astro-telekom/issues/605#issuecomment-6881263760).
+14 ноября 2026 года код `8a3ccfbd` и контент выпущены в защищённом тестовом контуре. Сеть финальной проверки вернула TLS connection reset при загрузке OpenSpeedTest. Владелец подтвердил нормальную работу виджета и закрыл #605 в тот же день. 7 декабря владелец подтвердил работу виджета на опубликованной странице и принял результат. Отдельный протокол повторного замера с четырьмя показателями не приложен. [Приёмка #601](https://github.com/Celtoman/astro-telekom/issues/601#issuecomment-7480220527) · [Доказательства выпуска](../research/2026-11-14-speedtest-code-and-test.md) · [Решение по #605](https://github.com/Celtoman/astro-telekom/issues/605#issuecomment-6881263760).
 
 План исполнения: [#601](https://github.com/Celtoman/astro-telekom/issues/601).
 

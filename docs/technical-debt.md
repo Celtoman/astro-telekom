@@ -367,7 +367,7 @@
 | TD-261 | [#618](https://github.com/Celtoman/astro-telekom/issues/618) ✅ | SUPPORT: сверить мобильный первый экран |
 | TD-262 | [#619](https://github.com/Celtoman/astro-telekom/issues/619) 🟢 | SUPPORT: сверить типографику и высоту отдельного введения на ПК |
 | TD-267 | [#652](https://github.com/Celtoman/astro-telekom/issues/652) ✅ | Начальное содержимое редакторов FAQ и cookie ошибочно блокировало навигацию |
-| TD-268 | [#653](https://github.com/Celtoman/astro-telekom/issues/653) 🟢 | Редакторы настроек новостей и 404 читают полный обслуживаемый исходник |
+| TD-268 | [#653](https://github.com/Celtoman/astro-telekom/issues/653) ✅ | Сокращено чтение опубликованных настроек новостей и 404. Владелец принял результат |
 
 ## Эксплуатационные инциденты
 

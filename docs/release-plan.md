@@ -11,7 +11,7 @@
 | Область учёта | Где смотреть | Как трактовать |
 | --- | --- | --- |
 | Согласованность документации | [Предыдущая сверка #566](https://github.com/Celtoman/astro-telekom/issues/566) | Согласованные пакеты правок описывают факты и сохраняют границы продукта |
-| Публичные страницы | [Состав Release 1](site-structure.md#состав-release-1) и [#348](https://github.com/Celtoman/astro-telekom/issues/348) | Согласованный реестр URL и оставшаяся работа по структуре |
+| Публичные страницы | [Состав Release 1](site-structure.md#состав-release-1) и [#348](https://github.com/Celtoman/astro-telekom/issues/348) | Реестр URL и подтверждение владельца, что все страницы текущего релиза опубликованы |
 | Редакционный контур | [#534](https://github.com/Celtoman/astro-telekom/issues/534), [#564](https://github.com/Celtoman/astro-telekom/issues/564), [#562](https://github.com/Celtoman/astro-telekom/issues/562) | Датированные доказательства интеграции, выпуска и замеров. Ограничения остаются в [текущем состоянии](current-state.md) |
 | CMS и переменные | [#167](https://github.com/Celtoman/astro-telekom/issues/167), [#166](https://github.com/Celtoman/astro-telekom/issues/166), [#190](https://github.com/Celtoman/astro-telekom/issues/190) | Общие задачи выполнены частично; наличие специализированных редакторов не закрывает весь будущий объём |
 | Технические ограничения и идеи | [Индекс долга](technical-debt.md), [product findings](product-findings.md), GitHub Issues | Приоритет и граница конкретной работы обсуждаются отдельно. Все открытые улучшения не становятся автоматически условиями ближайшего запуска |
