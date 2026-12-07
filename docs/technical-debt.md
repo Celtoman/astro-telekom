@@ -331,7 +331,7 @@
 
 | TD-234 | [#552](https://github.com/Celtoman/astro-telekom/issues/552) ✅ | Seed fixture ждёт окончательную TCP-готовность перед миграцией |
 
-| TD-235 | [#553](https://github.com/Celtoman/astro-telekom/issues/553) 🟢 | Исследовать длительную подготовку исходников Coolify до Docker-сборки |
+| TD-235 | [#553](https://github.com/Celtoman/astro-telekom/issues/553) ✅ | Исследование старого импорта исходников снято после перехода выпуска на GHCR |
 | TD-236 | [#554](https://github.com/Celtoman/astro-telekom/issues/554) ✅ | Backup SQL fixture использует короткий system temp вместо Windows MAX_PATH |
 
 ## Исправления новостей после аудита, 7 ноября 2026
