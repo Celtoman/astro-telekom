@@ -1,8 +1,14 @@
 ---
-import AddressForm from './AddressForm.astro';
+import AddressOnly from './general-home/AddressOnly.astro';
+import HomeFaq from './general-home/HomeFaq.astro';
 import TariffConfigurator from './TariffConfigurator';
+import TariffCollectionStyles from './TariffCollectionStyles.astro';
+import TariffDetailStyles from './TariffDetailStyles.astro';
+import { renderTariffCards } from '../../../api/src/tariff-collection-model';
+import { defaultTariffDetailContent, resolveTariffDetailFaq, resolveTariffDetailText, type TariffDetailContent, type TariffDetailVariables } from '../../../api/src/tariff-detail-content';
+import { publicAsset } from '../data/public-asset';
 import { publicHtmlPath } from '../data/public-url';
-import type { CityView, SiteView } from '../data/site';
+import type { CityView, SiteCatalog, SiteView } from '../data/site';
 import type { TariffView } from '../data/tariff-view';
 
 interface Props {
@@ -12,241 +18,181 @@ interface Props {
   relatedTariffs: TariffView[];
   apiUrl: string;
   siteSlug: string;
+  content?: TariffDetailContent;
+  variableSources?: SiteCatalog['variableSources'];
+  equipmentPages: Partial<Record<'router' | 'tvbox', string>>;
 }
 
-const { city, site, tariff, relatedTariffs, apiUrl, siteSlug } = Astro.props as Props;
-const addressDialogId = `address-entry-${city.slug}-${tariff.slug}`;
-const monthWord = (count: number) => {
-  const mod100 = count % 100;
-  const mod10 = count % 10;
-  if (mod100 >= 11 && mod100 <= 14) return 'месяцев';
-  if (mod10 === 1) return 'месяц';
-  if (mod10 >= 2 && mod10 <= 4) return 'месяца';
-  return 'месяцев';
+const { city, site, tariff, relatedTariffs, apiUrl, siteSlug, content = defaultTariffDetailContent, variableSources, equipmentPages } = Astro.props as Props;
+const { texts } = content;
+const withoutPeriod = (value: string) => value.replace(/мес\./g, 'мес');
+const number = new Intl.NumberFormat('ru-RU');
+const asset = (key: string) => publicAsset(`/images/tariff-detail/${key}.svg`);
+const quoteContextId = tariff.pricing.currentAmount === null ? undefined : `tariff-${city.slug}-${tariff.slug}`;
+const equipmentAvailable = tariff.equipment.length > 0;
+const termsAvailable = Boolean(tariff.description || tariff.promoText);
+const terms = tariff.description?.split(/\r?\n\s*\r?\n/).filter(Boolean) ?? [];
+const termsIntro = terms.length > 3 ? terms[0] : terms.join('\n\n');
+const termsDetails = terms.length > 3 ? terms.slice(1).join('\n\n') : '';
+const game = tariff.game;
+const media = { lesta: ['lesta-crown', 'lesta-palette', 'lesta-anchor', 'lesta-calendar', 'lesta-coins'],
+  warface: ['warface-coins', 'warface-lightning', 'warface-crosshair', 'warface-gift'] };
+const relatedCards = renderTariffCards({
+  connectButtonText: texts.connectButton,
+  detailsButtonText: texts.relatedDetailsButton,
+  initialCount: 3,
+}, relatedTariffs.map(candidate => ({ ...candidate, price: withoutPeriod(candidate.price), pricing: {
+  ...candidate.pricing,
+  standardLabel: candidate.pricing.standardLabel && withoutPeriod(candidate.pricing.standardLabel),
+} })), { interactive: true, citySlug: city.slug, cityName: city.name });
+const oneTime = [{ code: 'connection', title: 'Подключение', amount: tariff.connectionAmount }];
+const mandatoryOnt = tariff.services.find(service => service.code === 'ont' && service.status === 'INCLUDED');
+if (mandatoryOnt) oneTime.push({ code: 'ont', title: mandatoryOnt.title, amount: mandatoryOnt.oneTimeCharges[0]?.amount ?? null });
+const knownOneTime = oneTime.reduce((sum, charge) => sum + (charge.amount ?? 0), 0);
+const baseline = {
+  totals: { monthly: tariff.pricing.currentAmount ?? 0, oneTime: oneTime.some(charge => charge.amount === null) ? null : knownOneTime, knownOneTime },
+  charges: { monthly: [{ code: 'base', title: 'Тариф', amount: tariff.pricing.currentAmount }], oneTime },
 };
+const resolvedAt = variableSources ? new Date(variableSources.resolvedAt) : null;
+const priceDate = resolvedAt && Number.isFinite(resolvedAt.getTime())
+  ? `${new Intl.DateTimeFormat('ru-RU', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(resolvedAt).replace(/\s*г\.$/, '')} года`
+  : 'декабрь 2026 года';
+const variables = {
+  PROVIDER_NAME: variableSources?.providerName || 'Дом.ру',
+  CITY_NAME: city.name, CITY_NAME_PREPOSITIONAL: city.nameIn, CITY_NAME_GENITIVE: city.nameOf || city.name,
+  TARIFF_NAME: tariff.name, TARIFF_SPEED: tariff.speedMbps, TARIFF_CHANNELS: tariff.tvChannelsTotal,
+  TARIFF_PRICE: tariff.priceAmount === null ? null : number.format(tariff.priceAmount),
+  CONNECTION_PHONE: site.connectionPhone, SUPPORT_PHONE: site.supportPhone, PRICE_MONTH_YEAR: priceDate,
+} satisfies TariffDetailVariables;
+const faq = resolveTariffDetailFaq(content.faq, variables);
+const months = new Intl.PluralRules('ru-RU');
+const monthLabels: Record<string, string> = { one: 'месяц', few: 'месяца', many: 'месяцев' };
+const monthWord = (count: number) => monthLabels[months.select(count)] ?? 'месяца';
 ---
 
 <article class="tariff-detail" data-tariff-detail>
-  <div class="container tariff-intro">
-    <nav class="breadcrumbs" aria-label="Хлебные крошки">
-      <a href="/">Главная</a><span aria-hidden="true">/</span><a href={publicHtmlPath(city.slug)}>{city.name}</a><span aria-hidden="true">/</span><span aria-current="page">{tariff.name}</span>
-    </nav>
+  <nav class="tariff-detail-width tariff-breadcrumbs" aria-label="Хлебные крошки">
+    <ol><li><a href="/">Главная</a></li><li><a href={publicHtmlPath(city.slug)}>{city.name}</a></li><li aria-current="page">{tariff.name}</li></ol>
+  </nav>
 
+  <div class:list={['tariff-detail-width tariff-layout', { 'tariff-with-quote': quoteContextId }]}>
     <section class="tariff-hero" data-tariff-block="hero">
-      <div class="tariff-copy">
-        <div class="tariff-labels">
-          <span class="service-label">{tariff.service}</span>
-          {tariff.badge && <span class="badge">{tariff.badge}</span>}
-        </div>
+      <div class="tariff-hero-heading">
+        <p>{city.region.name}, {city.name}</p>
         <h1>{tariff.name}</h1>
-        {tariff.subtitle && <p class="subtitle">{tariff.subtitle}</p>}
-        <dl class="tariff-facts">
-          {tariff.baseComponents.map((component) => (
-            <div class:list={{ 'is-missing': !component.included }} data-component={component.code}>
-              <dt>{component.title}</dt>
-              <dd>{component.value}</dd>
-            </div>
-          ))}
-          <div><dt>Доступность</dt><dd>{tariff.availability ? 'Проверяется по адресу' : 'Тариф в архиве'}</dd></div>
-        </dl>
       </div>
-      <aside class="price-panel" aria-label="Стоимость тарифа">
-        {tariff.promoText && <span class="promo">{tariff.promoText}</span>}
-        {tariff.pricing.standardLabel && <del class="standard-price">{tariff.pricing.standardLabel}</del>}
-        <div class="price">{tariff.pricing.currentLabel}</div>
-        {tariff.connection && <p>{tariff.connection}</p>}
-        <button class="button" type="button" data-callback-trigger data-callback-tariff-slug={tariff.slug} data-callback-tariff-name={tariff.name} data-callback-city-slug={city.slug} data-callback-city-name={city.name} aria-haspopup="dialog">Подключить</button>
-        <small>Окончательные условия и техническую возможность подтвердит оператор.</small>
-      </aside>
+      <dl class="tariff-facts">
+        <div class="tariff-fact">
+          <dt><span><img src={asset('internet')} width="20" height="20" alt="" /></span>{texts.internetTitle}</dt>
+          <dd>{tariff.speedMbps !== null ? <>до <strong>{number.format(tariff.speedMbps)}</strong> Мбит/с</> : tariff.speed}</dd>
+        </div>
+        {tariff.tvChannelsTotal !== null && <div class="tariff-fact">
+          <dt><span><img src={asset('television')} width="20" height="20" alt="" /></span>{texts.televisionTitle}</dt>
+          <dd><strong>{number.format(tariff.tvChannelsTotal)}</strong> телеканалов</dd>
+          {tariff.tvChannelsHd !== null && <dd class="tariff-fact-note">Из них {number.format(tariff.tvChannelsHd)} в HD</dd>}
+        </div>}
+      </dl>
     </section>
+
+    {quoteContextId && <aside class="tariff-quote-column" data-tariff-block="configurator">
+      <TariffConfigurator client:load {apiUrl} {siteSlug} citySlug={city.slug} cityName={city.name}
+        tariffSlug={tariff.slug} tariffName={tariff.name} {quoteContextId} {texts} {baseline}
+        priorPrice={tariff.pricing.standardLabel && withoutPeriod(tariff.pricing.standardLabel)}>
+        <img slot="closeIcon" src={publicAsset('/images/figma/close.svg')} width="24" height="24" alt="" />
+      </TariffConfigurator>
+    </aside>}
+
+    <div class="tariff-sections" data-tariff-quote-start={equipmentAvailable ? undefined : ''}>
+      {tariff.cinemas.length > 0 && <section class="tariff-surface tariff-cinemas" data-tariff-block="cinemas">
+        <h2>{texts.cinemasTitle}</h2>
+        <ul>{tariff.cinemas.map(cinema => <li data-cinema-code={cinema.code}>
+          <img src={publicAsset(`/images/movix/v1/cinema-${cinema.code}.webp`)} width="104" height="44" alt={cinema.title} loading="lazy" />
+        </li>)}</ul>
+      </section>}
+
+      {game && <section class:list={['tariff-game', `tariff-game-${game.code}`]} data-tariff-block="game" data-game-code={game.code}>
+        <div class="tariff-game-heading">
+          <h2>{content.games[game.code].title}</h2>
+          <span>{game.status === 'INCLUDED' ? texts.included : texts.optional}</span>
+        </div>
+        <p>{content.games[game.code].intro}</p>
+        <ul>{content.games[game.code].features.map((feature, index) => <li>
+          {media[game.code][index] && <img src={asset(media[game.code][index])} width="24" height="24" alt="" loading="lazy" />}
+          <span>{feature}</span>
+        </li>)}</ul>
+      </section>}
+
+      {equipmentAvailable && <section class="tariff-surface tariff-equipment" data-tariff-block="equipment" data-tariff-quote-start>
+        <h2>{texts.equipmentTitle}</h2>
+        {tariff.equipment.map(item => <fieldset data-equipment-code={item.code}>
+          <legend>{item.title}</legend>
+          {equipmentPages[item.code] && <a class="tariff-device-details" href={publicHtmlPath(equipmentPages[item.code]!)}>{texts.equipmentDetails}</a>}
+          <div class="tariff-equipment-options">
+            <label>
+              <input type="radio" name={`tariff-${item.code}`} value="NONE" data-quote-equipment={item.code} checked disabled />
+              <span>{item.alternative}</span><strong>0 ₽</strong>
+            </label>
+            {item.options.map(option => <label>
+              <input type="radio" name={`tariff-${item.code}`} value={option.kind} data-quote-equipment={item.code} disabled />
+              <span>{option.kind === 'INSTALLMENT' ? texts.equipmentInstallment : texts.equipmentBuyout}</span>
+              <strong>{withoutPeriod(option.amountLabel)}</strong>
+              <small>{option.months ? `на ${option.months} ${monthWord(option.months)}` : 'Единоразово'}</small>
+            </label>)}
+          </div>
+        </fieldset>)}
+      </section>}
+
+      {tariff.services.length > 0 && <section class="tariff-surface tariff-services" data-tariff-block="services">
+        <h2>{texts.servicesTitle}</h2>
+        <ul>{tariff.services.map(service => {
+          const selectable = service.code === 'video' && service.status === 'OPTIONAL'
+            && service.monthlyPriceAmount !== null && service.oneTimeCharges.length === 2;
+          const status = service.code === 'ont' || (service.code === 'video' && !selectable && service.status === 'OPTIONAL')
+            ? service.statusLabel
+            : service.status === 'INCLUDED' ? texts.included : texts.optional;
+          return <li data-service-code={service.code}>
+            <div class="tariff-service-heading"><h3>{service.title}</h3><span>{status}</span></div>
+            {service.monthlyPriceLabel && <p>{withoutPeriod(service.monthlyPriceLabel)}</p>}
+            {service.oneTimeCharges.length > 0 && <dl class="tariff-charge-list">
+              {service.oneTimeCharges.map(charge => <div><dt>{charge.label}</dt><dd>{charge.amountLabel}</dd></div>)}
+            </dl>}
+            {selectable && <label class="tariff-service-choice"><input type="checkbox" data-quote-service={service.code} disabled />Добавить к тарифу</label>}
+          </li>;
+        })}</ul>
+      </section>}
+
+      {termsAvailable && <section class="tariff-surface tariff-conditions" data-tariff-block="description">
+        <h2>{texts.conditionsTitle}</h2>
+        <p class="tariff-terms-summary">
+          {tariff.connection && <span>{tariff.connection}. </span>}
+          {tariff.priceAmount !== null && <span>Абонентская плата — {withoutPeriod(tariff.price)}{equipmentAvailable ? ', а ' : ''}</span>}
+          {equipmentAvailable && <span>{tariff.priceAmount === null ? 'Платежи' : 'платежи'} за оборудование зависят от выбранного способа оплаты.</span>}
+        </p>
+        {termsIntro && <p>{termsIntro}</p>}
+        {termsDetails && <details class="tariff-terms-details"><summary>{texts.conditionsDetails}</summary><p>{termsDetails}</p></details>}
+        {tariff.promoText && <div class="tariff-promo-terms"><h3>{texts.promoTitle}</h3><p>{tariff.promoText}</p></div>}
+      </section>}
+    </div>
   </div>
 
-  {tariff.description && (
-    <section class="section container details-section" data-tariff-block="description">
-      <div><span class="section-kicker">Состав тарифа</span><h2>Что входит</h2></div>
-      <p class="details-copy">{tariff.description}</p>
-    </section>
-  )}
+  <div class="tariff-detail-width" data-tariff-block="address">
+    <AddressOnly {site} {apiUrl} {city} pageSlug="" {tariff} {quoteContextId}
+      title={texts.addressTitle} intro={texts.addressIntro} checkButtonText={texts.addressButton} />
+  </div>
 
-  {tariff.cinemas.length > 0 && (
-    <section class="section container" data-tariff-block="cinemas">
-      <h2>Подписки в тарифе</h2>
-      <div class="cinema-list">
-        {tariff.cinemas.map((cinema) => <span class="cinema-chip" data-cinema-code={cinema.code}>{cinema.title}</span>)}
-      </div>
-    </section>
-  )}
-
-  {tariff.equipment.length > 0 && (
-    <section class="section soft-section" data-tariff-block="equipment">
-      <div class="container">
-        <span class="section-kicker">Оборудование</span>
-        <h2>Варианты для подключения</h2>
-        <div class="cards">
-          {tariff.equipment.map((item) => (
-            <article class="card" data-equipment-code={item.code}>
-              <h3>{item.title}</h3>
-              <ul class="option-list">
-                {item.options.map((option) => (
-                  <li>
-                    <span>{option.label}</span>
-                    <strong>{option.amountLabel}{option.months ? ` на ${option.months} ${monthWord(option.months)}` : ''}</strong>
-                  </li>
-                ))}
-                <li><span>Без оборудования</span><strong>{item.alternative}</strong></li>
-              </ul>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  )}
-
-  {(tariff.game || tariff.services.length > 0) && (
-    <section class="section container" data-tariff-block="services">
-      <span class="section-kicker">Дополнительные возможности</span>
-      <h2>Сервисы и игры</h2>
-      <div class="cards">
-        {tariff.game && (
-          <article class="card accent-card" data-game-code={tariff.game.code}>
-            <span class="card-eyebrow">Игровое предложение</span>
-            <h3>{tariff.game.title}</h3>
-            <p>{tariff.game.statusLabel}</p>
-          </article>
-        )}
-        {tariff.services.map((service) => (
-          <article class="card" data-service-code={service.code}>
-            <h3>{service.title}</h3>
-            <p>{service.statusLabel}</p>
-            {service.monthlyPriceLabel && <p><strong>{service.monthlyPriceLabel}</strong></p>}
-            {service.oneTimeCharges.length > 0 && (
-              <ul class="charge-list">
-                {service.oneTimeCharges.map((item) => <li>{item.label}: <strong>{item.amountLabel}</strong></li>)}
-              </ul>
-            )}
-          </article>
-        ))}
-      </div>
-    </section>
-  )}
-
-  {tariff.pricing.currentAmount !== null && (
-    <section class="section container" data-tariff-block="configurator">
-      <TariffConfigurator client:idle {apiUrl} {siteSlug} citySlug={city.slug} tariffSlug={tariff.slug} dialogId={addressDialogId} />
-    </section>
-  )}
-
-  <section class="section address-section" data-tariff-block="address">
-    <div class="container address-layout">
-      <div>
-        <span class="section-kicker">Проверка подключения</span>
-        <h2>Доступен ли тариф по вашему адресу</h2>
-        <p>Введите точный адрес. Если подключение возможно, форма предложит оставить номер для оформления заявки.</p>
-      </div>
-      <button class="button address-button" type="button" data-address-dialog-trigger={addressDialogId}>Проверить адрес</button>
+  {relatedTariffs.length > 0 && <section class="tariff-collection tariff-detail-width tariff-related" data-collection-prepared="true"
+    data-tariff-block="related" aria-labelledby="related-tariffs-title">
+    <div class="collection-container">
+      <h2 id="related-tariffs-title">{resolveTariffDetailText(texts.relatedTitle, variables)}</h2>
+      <div class="collection-grid" set:html={relatedCards} />
+      <a class="tariff-related-catalog" href={`${publicHtmlPath(city.slug)}#tariffs`}>{resolveTariffDetailText(texts.relatedCatalogButton, variables)}</a>
     </div>
-  </section>
+  </section>}
 
-  {relatedTariffs.length > 0 && (
-    <section class="section container" data-tariff-block="related">
-      <span class="section-kicker">Другие варианты</span>
-      <h2>Похожие тарифы в {city.nameIn}</h2>
-      <div class="cards related-cards">
-        {relatedTariffs.map((item) => (
-          <article class="card">
-            <span class="service-label">{item.service}</span>
-            <h3>{item.name}</h3>
-            <p>{item.speed}</p>
-            {item.cardFeature && <p>{item.cardFeature}</p>}
-            <div class="related-price">{item.price}</div>
-            <a class="card-link" href={publicHtmlPath(city.slug, item.slug)}>Подробнее о тарифе →</a>
-          </article>
-        ))}
-      </div>
-    </section>
-  )}
-
-  <section id="faq" class="section soft-section" data-tariff-block="faq">
-    <div class="container faq-layout">
-      <div><span class="section-kicker">Вопросы и ответы</span><h2>О тарифе и подключении</h2></div>
-      <div class="faq-list">
-        <details><summary>Как узнать, доступен ли тариф по моему адресу?</summary><p>Введите город, улицу и дом в форме выше. Техническая доступность проверяется для точного адреса.</p></details>
-        <details><summary>Какая стоимость будет после заявки?</summary><p>На странице показаны опубликованные условия тарифа. Итоговую стоимость, оборудование и доступные опции подтвердит оператор перед подключением.</p></details>
-        <details><summary>Можно ли выбрать другой тариф?</summary><p>Да. Ниже и на странице города показаны другие опубликованные предложения для {city.nameIn}.</p></details>
-      </div>
-    </div>
-  </section>
-  <AddressForm {apiUrl} {siteSlug} pageSlug="" {city} {site} presentation="dialog" dialogId={addressDialogId} {tariff} />
+  <div class="tariff-detail-width" data-tariff-block="faq">
+    <HomeFaq content={{ title: texts.faqTitle, items: faq }} phoneLinks={[site.connectionPhone, site.supportPhone]} />
+  </div>
 </article>
 
-<style>
-  .tariff-detail, .tariff-intro { display: flex; flex-direction: column; gap: var(--ui-section-gap); }
-  .tariff-detail { background: #f6f7f9; }
-  .container { width: min(1200px, calc(100% - 32px)); margin: 0 auto; }
-  .breadcrumbs { display: flex; flex-wrap: wrap; gap: 8px; color: #697789; font-size: 14px; }
-  .breadcrumbs a { color: #334155; text-decoration: none; }
-  .breadcrumbs a:hover { color: #c91f5c; }
-  .tariff-hero { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(300px, .6fr); gap: 18px; }
-  .tariff-copy, .price-panel { border: 1px solid #dcecf7; border-radius: 30px; background: #eaf7ff; box-shadow: 0 18px 50px rgb(21 40 66 / 8%); }
-  .tariff-copy { padding: clamp(28px, 4vw, 52px); }
-  .tariff-labels { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-  .service-label, .section-kicker, .card-eyebrow { color: #c91f5c; font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
-  .badge, .promo { display: inline-flex; border-radius: 999px; padding: 7px 11px; color: #8d1744; background: #fde8f0; font-size: 13px; font-weight: 800; }
-  h1 { max-width: 760px; margin: 18px 0 14px; font-size: clamp(40px, 5.5vw, 68px); line-height: .98; letter-spacing: -.055em; }
-  .subtitle { max-width: 700px; margin: 0; color: #526071; font-size: clamp(18px, 2vw, 22px); line-height: 1.45; }
-  .tariff-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 30px 0 0; }
-  .tariff-facts div { border: 1px solid rgb(255 255 255 / 88%); border-radius: 16px; padding: 14px; background: rgb(255 255 255 / 74%); }
-  .tariff-facts .is-missing { background: rgb(255 255 255 / 45%); }
-  .tariff-facts dt { margin-bottom: 6px; color: #697789; font-size: 12px; font-weight: 700; }
-  .tariff-facts dd { margin: 0; font-weight: 850; }
-  .tariff-facts .is-missing dd { color: #697789; }
-  .price-panel { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 32px; background: #fff; }
-  .standard-price { margin-top: 18px; color: #697789; font-size: 18px; }
-  .price { margin: 4px 0; font-size: clamp(34px, 4vw, 46px); font-weight: 900; letter-spacing: -.05em; }
-  .price-panel p { color: #526071; }
-  .price-panel .button { width: 100%; margin-top: 18px; }
-  button.button { border: 0; cursor: pointer; font: inherit; }
-  .price-panel small { margin-top: 16px; color: #697789; line-height: 1.45; }
-  .section:is(.soft-section, .address-section) { padding-block: 64px; }
-  .section h2 { margin: 0 0 28px; font-size: clamp(32px, 4vw, 46px); line-height: 1.08; letter-spacing: -.04em; }
-  .details-section { display: grid; grid-template-columns: .65fr 1.35fr; gap: 56px; }
-  .details-copy { margin: 0; color: #334155; font-size: 19px; line-height: 1.65; white-space: pre-line; }
-  .soft-section, .address-section { background: #edf4fb; }
-  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-  .card { border: 1px solid #dce5ee; border-radius: 22px; padding: 26px; background: #fff; }
-  .accent-card { border-color: #f3b4cc; background: #fff7fa; }
-  .card h3 { margin: 10px 0; font-size: 22px; }
-  .card p, .card li { color: #526071; line-height: 1.5; }
-  .option-list, .charge-list { display: grid; gap: 10px; padding: 0; list-style: none; }
-  .option-list li { display: flex; flex-direction: column; gap: 3px; padding-top: 10px; border-top: 1px solid #edf1f5; }
-  .cinema-list { display: flex; flex-wrap: wrap; gap: 10px; }
-  .cinema-chip { border: 1px solid #dce5ee; border-radius: 999px; padding: 12px 18px; background: #fff; font-weight: 800; }
-  .address-layout, .faq-layout { display: grid; grid-template-columns: .75fr 1.25fr; align-items: start; gap: 48px; }
-  .address-layout > div > p { color: #526071; font-size: 18px; line-height: 1.55; }
-  .address-button { align-self: center; justify-self: start; }
-  .related-price { margin: 20px 0 4px; font-size: 25px; font-weight: 850; }
-  .card-link { display: inline-block; margin-top: 16px; color: #c91f5c; font-weight: 800; text-decoration: none; }
-  .faq-list { display: grid; gap: 12px; }
-  .faq-list details { border: 1px solid #dce5ee; border-radius: 18px; padding: 0 22px; background: #fff; }
-  .faq-list summary { cursor: pointer; padding: 22px 30px 22px 0; font-size: 18px; font-weight: 750; }
-  .faq-list p { margin: 0; padding: 0 0 22px; color: #526071; line-height: 1.55; }
-  .tariff-detail :global(.tariff-configurator) { border: 1px solid #dce5ee; border-radius: 24px; padding: clamp(20px, 3vw, 40px); background: #fff; }
-  .tariff-detail :global(.tariff-configurator h2) { margin: 0 0 10px; font-size: clamp(28px, 3vw, 40px); }
-  .tariff-detail :global(.tariff-configurator h3) { margin: 28px 0 8px; }
-  .tariff-detail :global(.tariff-configurator fieldset) { min-width: 0; margin: 20px 0; border: 0; padding: 0; }
-  .tariff-detail :global(.tariff-configurator legend) { margin-bottom: 8px; font-weight: 750; }
-  .tariff-detail :global(.tariff-configurator select) { max-width: 100%; border: 1px solid #aab9c7; border-radius: 10px; padding: 10px 12px; background: #fff; font: inherit; }
-  .tariff-detail :global(.tariff-configurator ul) { padding-left: 22px; line-height: 1.8; }
-  .tariff-detail :global(.service-choice) { display: flex; gap: 10px; align-items: center; margin: 14px 0; }
-  .tariff-detail :global(.configurator-disclaimer) { margin-top: 28px; color: #526071; }
-  @media (max-width: 900px) {
-    .tariff-hero, .details-section, .address-layout, .faq-layout { grid-template-columns: 1fr; }
-    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-  @media (max-width: 620px) {
-    .container { width: min(100% - 20px, 1200px); }
-    .tariff-copy, .price-panel { border-radius: 22px; padding: 24px 20px; }
-    .tariff-facts, .cards { grid-template-columns: 1fr; }
-    .section:is(.soft-section, .address-section) { padding-block: 48px; }
-  }
-</style>
+<TariffDetailStyles />
+{relatedTariffs.length > 0 && <TariffCollectionStyles />}

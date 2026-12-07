@@ -15,6 +15,7 @@ import { assertSpeedTestPage } from './speed-test-page';
 import { assertSupportMedia, type SupportMediaRegistry } from '../../../api/src/support-media-model';
 import { assertSupportPage } from './support-page';
 import { projectCityHomeBlocks } from '../../../api/src/tariff-collection-model';
+import { tariffDetailContent, type TariffDetailContent } from '../../../api/src/tariff-detail-content';
 import { tariffView, type TariffView } from './tariff-view';
 import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
@@ -38,6 +39,7 @@ export interface CityView {
   id?: string;
   name: string;
   nameIn: string;
+  nameOf?: string;
   slug: string;
   region: { name: string; slug: string };
   status: string;
@@ -78,6 +80,8 @@ export interface PublicRouteView {
 }
 
 export interface SiteCatalog {
+  tariffDetail?: TariffDetailContent;
+  variableSources?: { providerName: string | null; resolvedAt: string };
   supportMedia?: SupportMediaRegistry;
   editorial?: EditorialSource;
   generalHome?: GeneralHomeCatalog;
@@ -363,6 +367,7 @@ function normalizedCatalog(value: unknown): SiteCatalog {
         id: typeof item.id === 'string' && item.id ? item.id : slug,
         name: String(item.name || slug),
         nameIn: String(item.namePrepositional || item.name || slug),
+        nameOf: String(item.nameGenitive || item.name || slug),
         slug,
         region: { name: regionName, slug: regionSlug },
         status: 'PUBLISHED',
@@ -395,6 +400,8 @@ function normalizedCatalog(value: unknown): SiteCatalog {
   const generalHome = generalHomeCatalog(payload.generalHome);
   const publicDisplay = publicDisplayForCatalog(payload.site, generalHome);
   return {
+    ...(payload.tariffDetail ? { tariffDetail: tariffDetailContent(payload.tariffDetail) } : {}),
+    ...(typeof payload.variableSources?.resolvedAt === 'string' ? { variableSources: payload.variableSources } : {}),
     site: {
       name: String(payload.site.name || 'Дом.ру'),
       slug: String(payload.site.slug || publicSiteSlug),

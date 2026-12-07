@@ -195,7 +195,8 @@ test('address component exposes one accessible autocomplete and separates busine
 
   assert.match(cityFirstScreen, /<HomeHero variant="city"/);
   assert.match(blockRenderer, /data-address-dialog-trigger/);
-  assert.match(tariffDetail, /data-address-dialog-trigger/);
+  assert.match(tariffDetail, /<AddressOnly[\s\S]*\{tariff\}\s+\{quoteContextId\}/);
+  assert.match(addressClient, /root\.dataset\.quoteContextId/);
   assert.match(globalPage, /data-address-dialog-trigger/);
   assert.match(globalPage, /data-city-slug=\{city\.slug\}/);
   assert.match(globalPage, /<AddressForm[\s\S]*presentation="dialog"/);
@@ -207,7 +208,8 @@ test('tariff form sends only a settled server quote fingerprint with its selecte
   const addressClient = await readFile(join(repositoryRoot, 'apps', 'web', 'src', 'lib', 'address-check-client.mjs'), 'utf8');
   assert.match(widget, /tariff-quote-updated/);
   assert.match(widget, /fingerprint: quote\.fingerprint/);
-  assert.match(widget, /publishQuote\(props\.dialogId, props\.tariffSlug, null\)/);
+  assert.match(widget, /publishQuote\(quoteContextId, tariffSlug, null\)/);
+  assert.match(addressClient, /detail\.dialogId !== quoteContextId/);
   assert.match(addressClient, /quoteTariffSlug === selectedTariffSlug/);
   assert.match(addressClient, /Дождитесь пересчёта тарифа/);
   assert.match(addressClient, /configuration: configuration \|\| undefined/);

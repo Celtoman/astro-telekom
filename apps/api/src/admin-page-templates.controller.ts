@@ -16,6 +16,7 @@ import { cityHomeFromTemplate } from './city-home-view';
 import { validateCityHomeComposition } from './city-home';
 import { readSitePublicDisplay } from './site-public-display';
 import { ContentValidationError } from './content-validation-error';
+import { tariffDetailContent } from './tariff-detail-content';
 
 type TemplateBlockInput = {
   blockType: string;
@@ -173,6 +174,57 @@ export class AdminPageTemplatesController {
         system: { connectionPhone: site.connectionPhone, supportPhone: site.supportPhone, publicDisplay: readSitePublicDisplay(site.settings) },
       };
     }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable });
+  }
+
+  @Get('tariff-detail')
+  async tariffDetail(@Param('siteId') siteId: string) {
+    return this.prisma.$transaction(async (tx: Prisma.TransactionClient) => {
+      const site = await tx.site.findUnique({ where: { id: siteId }, select: { workingRevision: true, publishedRevision: true } });
+      if (!site) throw new NotFoundException('Сайт не найден');
+      const template = await tx.pageTemplate.findUnique({ where: { siteId_kind: { siteId, kind: 'CITY_TARIFF_DETAIL' } } });
+      return { ...site, content: tariffDetailContent(template?.content) };
+    }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable });
+  }
+
+  @Patch('tariff-detail')
+  async updateTariffDetail(@Param('siteId') siteId: string,
+    @Body() body: { expectedWorkingRevision: number; content: unknown }, @Req() request?: { user?: { id: string } }) {
+    if (!body || Object.keys(body).some(key => !['expectedWorkingRevision', 'content'].includes(key))
+      || !Number.isSafeInteger(body.expectedWorkingRevision) || body.expectedWorkingRevision < 0 || !body.content) {
+      throw new BadRequestException('Передайте статичные данные страницы тарифа и актуальную рабочую ревизию.');
+    }
+    let content;
+    try { content = tariffDetailContent(body.content); }
+    catch (error) { throw new BadRequestException((error as Error).message); }
+    try {
+      return await this.prisma.$transaction(async (tx: Prisma.TransactionClient) => {
+        const site = await tx.site.findUnique({ where: { id: siteId }, select: { workingRevision: true, publishedRevision: true } });
+        if (!site) throw new NotFoundException('Сайт не найден');
+        if (site.workingRevision !== body.expectedWorkingRevision) {
+          throw new ConflictException('Рабочая ревизия изменилась. Обновите данные перед сохранением.');
+        }
+        const where = { siteId_kind: { siteId, kind: 'CITY_TARIFF_DETAIL' as const } };
+        const before = await tx.pageTemplate.findUnique({ where });
+        const data = { content: content as unknown as Prisma.InputJsonObject };
+        const after = await tx.pageTemplate.upsert({
+          where,
+          create: { ...where.siteId_kind, ...data, titleTemplate: 'Страница тарифа', status: 'PUBLISHED' },
+          update: data,
+        });
+        const revision = await this.publications.recordWorkingRevision(tx, {
+          siteId, entityType: 'PAGE_TEMPLATE', entityId: after.id,
+          action: before ? 'UPDATE' : 'CREATE', actorId: request?.user?.id, source: 'admin:tariff-detail',
+          previousSnapshot: before as unknown as Record<string, unknown> | null,
+          snapshot: after as unknown as Record<string, unknown>, changedFields: ['content'],
+        });
+        return { content, workingRevision: revision.siteRevision, publishedRevision: site.publishedRevision };
+      }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable });
+    } catch (error) {
+      if (error && typeof error === 'object' && 'code' in error && ['P2034', 'P2002'].includes(String(error.code))) {
+        throw new ConflictException('Шаблон изменился параллельно. Обновите данные перед сохранением.');
+      }
+      throw error;
+    }
   }
 
   @Patch('address-composition')

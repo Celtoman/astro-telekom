@@ -209,6 +209,12 @@ test('web build emits city and tariff detail inventory for every published city'
     const built = await readBuilt(route.path === '/' ? 'index.html' : `${route.path.slice(1)}/index.html`);
     const visibleMain = built.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1];
     assert.ok(visibleMain, route.path);
+    if (route.kind === 'CITY_TARIFF_DETAIL') {
+      const current = headings(visibleMain);
+      assert.deepEqual(current.filter(label => ['Ваш расчёт', 'Проверьте подключение Дом.ру по адресу', 'Вопросы о тарифе'].includes(label)),
+        ['Ваш расчёт', 'Проверьте подключение Дом.ру по адресу', 'Вопросы о тарифе'], route.path);
+      continue;
+    }
     const preview = buildPreviewDocument(apiFixture, route.path);
     assert.deepEqual(headings(preview), headings(visibleMain), `preview heading composition: ${route.path}`);
   }
@@ -309,33 +315,37 @@ test('web build emits city and tariff detail inventory for every published city'
   assert.match(tariffDetail, /<link rel="canonical" href="https:\/\/partner\.example\.test\/kazan\/api-internet-500">/);
   assert.match(tariffDetail, /<h1[^>]*>API Интернет 500<\/h1>/);
   assert.equal((tariffDetail.match(/<h1\b/g) || []).length, 1);
-  assert.match(tariffDetail, /Для большой квартиры/);
-  assert.match(tariffDetail, /до 500 Мбит\/с/);
-  assert.match(tariffDetail, /777 ₽\/мес\./);
+  assert.doesNotMatch(tariffDetail, /Для большой квартиры/);
+  assert.match(tariffDetail, /до <strong>500<\/strong> Мбит\/с/);
+  const tariffText = tariffDetail.replace(/<[^>]*>/g, '').replace(/&nbsp;/g, '\u00a0');
+  assert.match(tariffText, /777\s₽\/мес/);
   assert.match(tariffDetail, /Wi-Fi-роутер/);
   assert.match(tariffDetail, /У меня свой роутер/);
   assert.match(tariffDetail, /12 месяцев/);
-  assert.match(tariffDetail, /200 ₽\/мес\./);
-  assert.match(tariffDetail, /ТВ не включено/);
+  assert.match(tariffText, /200\s₽\/мес/);
+  const internetHero = tariffDetail.match(/<section\b[^>]*data-tariff-block="hero"[^>]*>[\s\S]*?<\/section>/)?.[0];
+  assert.ok(internetHero);
+  assert.doesNotMatch(internetHero, /ТВ не включено|Цифровое ТВ/);
   assert.match(tariffDetail, /data-tariff-slug="api-internet-500"/);
   assert.match(tariffDetail, /data-tariff-block="configurator"/);
-  assert.match(tariffDetail, /Соберите свой тариф/);
-  assert.match(tariffDetail, /Оборудование и дополнительные услуги согласуйте с оператором/);
-  assert.match(tariffDetail, /href="\/kazan\/api-internet-tv-500"/);
+  assert.match(tariffDetail, /Ваш расчёт/);
+  assert.match(tariffDetail, /Расчёт предварительный\. Итоговые условия подтвердит оператор\./);
+  assert.doesNotMatch(tariffDetail, /data-tariff-block="related"/);
   assert.doesNotMatch(tariffDetail, /private_token|secret/);
-  const tariffBlockOrder = ['hero', 'description', 'equipment', 'configurator', 'address', 'related', 'faq']
+  const tariffBlockOrder = ['hero', 'configurator', 'equipment', 'description', 'address', 'faq']
     .map((block) => tariffDetail.indexOf(`data-tariff-block="${block}"`));
   assert.ok(tariffBlockOrder.every((index) => index >= 0));
   assert.deepEqual(tariffBlockOrder, [...tariffBlockOrder].sort((left, right) => left - right));
 
-  assert.match(comboTariffDetail, /190 каналов, 60 HD/);
+  assert.match(comboTariffDetail, /190<\/strong> телеканалов/);
+  assert.match(comboTariffDetail, /Из них 60 в HD/);
   assert.match(comboTariffDetail, /Иви/);
   assert.match(comboTariffDetail, /Кинопоиск/);
   assert.match(comboTariffDetail, /ТВ-приставка/);
   assert.match(comboTariffDetail, /Warface/);
   assert.match(comboTariffDetail, /Включено в тариф/);
   assert.match(comboTariffDetail, /ЛитРес/);
-  assert.match(comboTariffDetail, /Доступно, стоимость уточняется/);
+  assert.match(comboTariffDetail, /Доступно дополнительно/);
 
   assert.match(coverage, /<h1>Карта покрытия<\/h1>/);
   assert.match(coverage, /data-address-dialog-trigger="address-entry-coverage"[^>]*data-city-slug="kazan"/);

@@ -39,7 +39,7 @@ const sources = [
   ['address', 'components/AddressForm.astro'],
   ['blocks', 'components/BlockRenderer.astro'],
   ['collection', 'components/TariffCollectionStyles.astro'],
-  ['tariff', 'components/TariffDetail.astro'],
+  ['tariff', 'components/TariffLegacyPreviewStyles.astro'],
   ['global', 'components/GlobalPage.astro'],
   ['legal', 'components/LegalDocument.astro'],
   ['cities', 'components/CitiesDirectory.astro'],

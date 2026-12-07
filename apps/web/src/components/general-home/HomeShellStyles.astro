@@ -191,7 +191,8 @@
     .gh-footer-legal nav { gap: 0; align-items: stretch; }
   }
   @media (max-width: 360px) {
-    .gh-main-row { column-gap: 8px; }
+    .gh-main-row { grid-template-columns: minmax(0, 1fr) max-content; column-gap: 8px; }
+    .gh-main-row > .gh-brand { max-width: 100%; }
     .gh-actions { gap: 8px; }
     .gh-phone .gh-phone-icon-mobile { display: none; }
     .gh-phone [data-phone-value] { font-size: 14px; }

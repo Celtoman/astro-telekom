@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import TariffDetail from '../../components/TariffDetail.astro';
 import { loadSiteData, seoMeta, publicSiteSlug, type CityView, type SiteView } from '../../data/site';
 import type { TariffView } from '../../data/tariff-view';
+import { selectRelatedTariffs } from '../../data/related-tariffs';
 
 interface Props {
   city: CityView;
@@ -26,12 +27,18 @@ export async function getStaticPaths() {
 
 const { city, tariff, site } = Astro.props as Props;
 const title = `${tariff.name} в ${city.nameIn} — подключить Дом.ру`;
-const description = `${tariff.name}: ${tariff.speed}, ${tariff.price}. Проверьте возможность подключения по адресу в ${city.nameIn}.`;
-const meta = seoMeta(await loadSiteData(), `/${city.slug}/${tariff.slug}`, { title, description });
-const relatedTariffs = city.tariffs.filter((item) => item.slug !== tariff.slug).slice(0, 3);
+const description = `${tariff.name}: ${tariff.speed}, ${tariff.price.replace(/мес\./g, 'мес')}. Проверьте возможность подключения по адресу в ${city.nameIn}.`;
+const catalog = await loadSiteData();
+const meta = seoMeta(catalog, `/${city.slug}/${tariff.slug}`, { title, description });
+const relatedTariffs = selectRelatedTariffs(tariff, city.tariffs);
+const equipmentPages = {
+  router: catalog.globalPages.find(page => page.type === 'EQUIPMENT_ROUTER')?.slug,
+  tvbox: catalog.globalPages.find(page => page.type === 'EQUIPMENT_TV_BOX')?.slug,
+};
 const apiUrl = import.meta.env.PUBLIC_API_URL || 'http://localhost:3000/api/v1';
 ---
 
 <BaseLayout title={meta.title} description={meta.description} ogTitle={meta.ogTitle} ogDescription={meta.ogDescription} ogImage={meta.ogImage} indexable={meta.indexState !== 'NOINDEX'} {city} pages={city.pages} {site}>
-  <TariffDetail {city} {site} {tariff} {relatedTariffs} {apiUrl} siteSlug={publicSiteSlug} />
+  <TariffDetail {city} {site} {tariff} {relatedTariffs} {apiUrl} siteSlug={publicSiteSlug}
+    content={catalog.tariffDetail} variableSources={catalog.variableSources} {equipmentPages} />
 </BaseLayout>

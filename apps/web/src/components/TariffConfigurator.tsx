@@ -1,23 +1,38 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import type { TariffDetailContent } from '../../../api/src/tariff-detail-content';
 
-type EquipmentChoice = { code: 'router' | 'tvbox'; title: string; options: Array<{
-  code: 'INSTALLMENT' | 'BUYOUT'; title: string; monthlyAmount: number; oneTimeAmount: number;
-}> };
-type ServiceChoice = { code: string; title: string; monthlyAmount: number; oneTimeCharges: Array<{
-  code: string; title: string; amount: number;
-}> };
-type Selection = { router: 'NONE' | 'INSTALLMENT' | 'BUYOUT'; tvbox: 'NONE' | 'INSTALLMENT' | 'BUYOUT'; services: string[] };
-type Quote = {
-  fingerprint: string;
-  selection: Selection;
-  choices: { equipment: EquipmentChoice[]; services: ServiceChoice[] };
-  charges: { monthly: Array<{ code: string; title: string; amount: number }>;
-    oneTime: Array<{ code: string; title: string; amount: number | null }> };
+type Equipment = 'router' | 'tvbox';
+type EquipmentMethod = 'NONE' | 'INSTALLMENT' | 'BUYOUT';
+type Selection = Record<Equipment, EquipmentMethod> & { services: string[] };
+type Charge = { code: string; title: string; amount: number | null };
+type Payments = {
+  charges: { monthly: Charge[]; oneTime: Charge[] };
   totals: { monthly: number; oneTime: number | null; knownOneTime: number };
 };
+type Quote = Payments & { fingerprint: string; selection: Selection };
+type Texts = TariffDetailContent['texts'];
+
+interface Props {
+  apiUrl: string;
+  siteSlug: string;
+  citySlug: string;
+  cityName: string;
+  tariffSlug: string;
+  tariffName: string;
+  quoteContextId: string;
+  texts: Texts;
+  baseline: Payments;
+  priorPrice: string | null;
+  closeIcon?: ReactNode;
+}
 
 const initialSelection: Selection = { router: 'NONE', tvbox: 'NONE', services: [] };
-const rubles = (amount: number) => `${new Intl.NumberFormat('ru-RU').format(amount)} ₽`;
+const amountFormat = new Intl.NumberFormat('ru-RU');
+const rubles = (amount: number) => `${amountFormat.format(amount)} ₽`;
+const oneTimeAmount = (totals: Payments['totals']) => totals.oneTime === null
+  ? totals.knownOneTime ? `${rubles(totals.knownOneTime)} + уточняется` : 'Уточняется'
+  : rubles(totals.oneTime);
+
 function publishQuote(dialogId: string, tariffSlug: string, quote: Quote | null) {
   const detail = {
     dialogId, tariffSlug,
@@ -29,92 +44,191 @@ function publishQuote(dialogId: string, tariffSlug: string, quote: Quote | null)
   window.dispatchEvent(new CustomEvent('tariff-quote-updated', { detail }));
 }
 
-export default function TariffConfigurator(props: {
-  apiUrl: string; siteSlug: string; citySlug: string; tariffSlug: string; dialogId: string;
-}) {
-  const [selection, setSelection] = useState<Selection>(initialSelection);
+function ChargeList({ charges }: { charges: Charge[] }) {
+  return <dl className="tariff-charge-list">
+    {charges.map((charge) => <div key={charge.code}>
+      <dt>{charge.title}</dt>
+      <dd>{charge.amount === null ? 'Уточняется' : rubles(charge.amount)}</dd>
+    </div>)}
+  </dl>;
+}
+
+function PaymentBreakdown({ payments, texts, priorPrice }: { payments: Payments; texts: Texts; priorPrice: string | null }) {
+  return <>
+    <div className="tariff-charge-group">
+      <div className="tariff-payment-label"><h3>{texts.monthlyTitle}</h3><strong>{rubles(payments.totals.monthly)}</strong></div>
+      <ChargeList charges={payments.charges.monthly} />
+      {priorPrice && <p className="tariff-payment-note">Без акции {priorPrice}</p>}
+      {payments.charges.monthly.some(({ code }) => code === 'router' || code === 'tvbox')
+        && <p className="tariff-payment-note">{texts.installmentNote}</p>}
+    </div>
+    <div className="tariff-charge-group">
+      <div className="tariff-payment-label"><h3>{texts.oneTimeTitle}</h3><strong>{oneTimeAmount(payments.totals)}</strong></div>
+      <ChargeList charges={payments.charges.oneTime} />
+    </div>
+  </>;
+}
+
+export default function TariffConfigurator(props: Props) {
+  const { apiUrl, siteSlug, citySlug, tariffSlug, quoteContextId, texts, baseline, priorPrice } = props;
+  const [selection, setSelection] = useState(initialSelection);
   const [quote, setQuote] = useState<Quote | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
   const [retry, setRetry] = useState(0);
-  const quoteGeneration = useRef(0);
+  const [fixed, setFixed] = useState(false);
+  const panel = useRef<HTMLDivElement>(null);
+  const paymentDialog = useRef<HTMLDialogElement>(null);
+  const generation = useRef(0);
+
+  useEffect(() => {
+    const root = panel.current?.closest('[data-tariff-detail]');
+    if (!root) return;
+    const onSelection = (event: Event) => {
+      const input = event.target;
+      if (!(input instanceof HTMLInputElement)) return;
+      const equipment = input.dataset.quoteEquipment;
+      const service = input.dataset.quoteService;
+      const method = input.value;
+      if ((equipment === 'router' || equipment === 'tvbox')
+        && (method === 'NONE' || method === 'INSTALLMENT' || method === 'BUYOUT')) {
+        setSelection(previous => ({ ...previous, [equipment]: method }));
+      } else if (service) {
+        setSelection(previous => ({
+          ...previous,
+          services: input.checked ? [...new Set([...previous.services, service])] : previous.services.filter(code => code !== service),
+        }));
+      } else return;
+      generation.current += 1;
+      setStatus('loading');
+      publishQuote(quoteContextId, tariffSlug, null);
+    };
+    for (const input of root.querySelectorAll<HTMLInputElement>('[data-quote-equipment], [data-quote-service]')) {
+      input.disabled = false;
+      input.checked = input.dataset.quoteEquipment ? input.value === 'NONE' : false;
+    }
+    root.addEventListener('change', onSelection);
+    return () => root.removeEventListener('change', onSelection);
+  }, [quoteContextId, tariffSlug]);
 
   useEffect(() => {
     const controller = new AbortController();
-    const generation = ++quoteGeneration.current;
-    setLoading(true);
-    setError(null);
-    publishQuote(props.dialogId, props.tariffSlug, null);
-    const path = ['public', 'sites', props.siteSlug, 'cities', props.citySlug, 'tariffs', props.tariffSlug, 'quote']
+    const request = ++generation.current;
+    const path = ['public', 'sites', siteSlug, 'cities', citySlug, 'tariffs', tariffSlug, 'quote']
       .map(encodeURIComponent).join('/');
-    fetch(`${props.apiUrl.replace(/\/$/, '')}/${path}`, {
-      method: 'POST', headers: { 'content-type': 'application/json' },
-      body: JSON.stringify(selection), signal: controller.signal,
-    }).then(async (response) => {
-      if (!response.ok) throw new Error('Не удалось рассчитать стоимость. Попробуйте ещё раз.');
-      return response.json() as Promise<Quote>;
-    }).then((next) => {
-      if (controller.signal.aborted || generation !== quoteGeneration.current) return;
-      setQuote(next);
-      setLoading(false);
-      publishQuote(props.dialogId, props.tariffSlug, next);
-    }).catch((reason: unknown) => {
-      if (controller.signal.aborted || generation !== quoteGeneration.current) return;
-      setError(reason instanceof Error ? reason.message : 'Не удалось рассчитать стоимость.');
-      setLoading(false);
-      publishQuote(props.dialogId, props.tariffSlug, null);
-    });
-    return () => { quoteGeneration.current += 1; controller.abort(); };
-  }, [props.apiUrl, props.siteSlug, props.citySlug, props.tariffSlug, props.dialogId, selection, retry]);
+    publishQuote(quoteContextId, tariffSlug, null);
+    const getQuote = async () => {
+      try {
+        const response = await fetch(`${apiUrl.replace(/\/$/, '')}/${path}`, {
+          method: 'POST', headers: { 'content-type': 'application/json' },
+          body: JSON.stringify(selection), signal: controller.signal,
+        });
+        if (!response.ok) throw new Error('Tariff quote request failed');
+        const next = await response.json() as Quote;
+        if (controller.signal.aborted || request !== generation.current) return;
+        setQuote(next);
+        setStatus('ready');
+        publishQuote(quoteContextId, tariffSlug, next);
+      } catch {
+        if (controller.signal.aborted || request !== generation.current) return;
+        setStatus('error');
+      }
+    };
+    void getQuote();
+    return () => controller.abort();
+  }, [apiUrl, siteSlug, citySlug, tariffSlug, quoteContextId, selection, retry]);
 
-  const equipment = quote?.choices.equipment ?? [];
-  const services = quote?.choices.services ?? [];
-  return <div className="tariff-configurator" aria-busy={loading}>
-    <h2>Соберите свой тариф</h2>
-    <p>Дополнительное оборудование и услуги не выбраны по умолчанию.</p>
-    {loading && <p role="status">Рассчитываем стоимость…</p>}
-    {error && <p role="alert">{error}</p>}
-    {error && <button type="button" onClick={() => setRetry((value) => value + 1)}>Повторить расчёт</button>}
-    {equipment.map((item) => <fieldset key={item.code}>
-      <legend>{item.title}</legend>
-      <select aria-label={item.title} value={selection[item.code]} onChange={(event) => {
-        quoteGeneration.current += 1;
-        setLoading(true);
-        publishQuote(props.dialogId, props.tariffSlug, null);
-        setSelection((previous) => ({ ...previous, [item.code]: event.target.value }));
-      }}>
-        <option value="NONE">У меня свой / не нужно</option>
-        {item.options.map((option) => <option value={option.code} key={option.code}>
-          {option.title} — {option.monthlyAmount ? `${rubles(option.monthlyAmount)}/мес.` : rubles(option.oneTimeAmount)}
-        </option>)}
-      </select>
-    </fieldset>)}
-    {services.map((item) => <label className="service-choice" key={item.code}>
-      <input type="checkbox" checked={selection.services.includes(item.code)} onChange={(event) => {
-        quoteGeneration.current += 1;
-        setLoading(true);
-        publishQuote(props.dialogId, props.tariffSlug, null);
-        setSelection((previous) => ({ ...previous, services: event.target.checked
-          ? [...previous.services, item.code]
-          : previous.services.filter((code) => code !== item.code) }));
-      }} />
-      {item.title} — {rubles(item.monthlyAmount)}/мес.
-    </label>)}
-    {quote && !loading && !error && <div aria-live="polite">
-      <h3>Ежемесячно</h3>
-      <ul>{quote.charges.monthly.map((item) => <li key={item.code}>{item.title}: {rubles(item.amount)}</li>)}</ul>
-      <strong>{rubles(quote.totals.monthly)}/мес.</strong>
-      {quote.charges.monthly.some((item) => item.code === 'router' || item.code === 'tvbox')
-        && <p>Платёж по рассрочке входит в эту сумму только на указанный для оборудования срок.</p>}
-      <h3>Разовые платежи</h3>
-      <ul>{quote.charges.oneTime.map((item) => <li key={item.code}>
-        {item.title}: {item.amount === null ? 'стоимость уточняется' : rubles(item.amount)}
-      </li>)}</ul>
-      <strong>{quote.totals.oneTime === null
-        ? `Известная часть: ${rubles(quote.totals.knownOneTime)}; полная сумма уточняется`
-        : rubles(quote.totals.oneTime)}</strong>
-    </div>}
-    <p className="configurator-disclaimer">Расчёт предварительный. Оборудование и дополнительные услуги согласуйте с оператором.
-      Окончательную доступность и стоимость он подтвердит перед подключением.</p>
-  </div>;
+  useEffect(() => {
+    const root = panel.current?.closest('[data-tariff-detail]');
+    const start = root?.querySelector('[data-tariff-quote-start]');
+    const stop = root?.querySelector('[data-tariff-block="address"]');
+    const media = window.matchMedia('(max-width: 1023px)');
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const view = window.innerHeight;
+      const visible = Boolean(media.matches && panel.current && start && stop
+        && panel.current.getBoundingClientRect().bottom < 0
+        && start.getBoundingClientRect().top < view * 0.7
+        && stop.getBoundingClientRect().top > view);
+      setFixed(visible);
+      if (!media.matches) paymentDialog.current?.close();
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+    update();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    media.addEventListener('change', schedule);
+    const observer = new ResizeObserver(schedule);
+    if (root) observer.observe(root);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      media.removeEventListener('change', schedule);
+    };
+  }, []);
+
+  // The initial amounts are part of the static document. An option changes the
+  // displayed amounts only after the server returns the matching quote.
+  const payments = status === 'ready' && quote ? quote : baseline;
+  const available = status === 'ready' || (selection === initialSelection && status === 'loading');
+  const connect = {
+    'data-callback-trigger': '',
+    'data-callback-tariff-slug': tariffSlug,
+    'data-callback-tariff-name': props.tariffName,
+    'data-callback-city-slug': citySlug,
+    'data-callback-city-name': props.cityName,
+    'aria-haspopup': 'dialog' as const,
+  };
+  const feedback = status === 'error'
+    ? <div className="tariff-quote-feedback"><p role="alert">Не удалось рассчитать стоимость.</p><button type="button" className="tariff-link-button" onClick={() => {
+      setStatus('loading');
+      setRetry(current => current + 1);
+    }}>Повторить расчёт</button></div>
+    : !available ? <p className="tariff-quote-feedback" role="status">Пересчитываем стоимость…</p> : null;
+
+  return <>
+    <div className="tariff-quote-panel" ref={panel} data-tariff-quote-panel aria-labelledby="tariff-quote-title" aria-busy={status === 'loading'}>
+      <div className="tariff-quote-heading">
+        <h2 id="tariff-quote-title">{texts.quoteTitle}</h2>
+        {available && <strong>{rubles(payments.totals.monthly)}/мес</strong>}
+        {available && <p className="tariff-compact-one-time">{texts.oneTimeTitle}: {oneTimeAmount(payments.totals)}</p>}
+      </div>
+      {feedback}
+      {available && <PaymentBreakdown { ...{ payments, texts, priorPrice } } />}
+      <div className="tariff-quote-actions">
+        <button type="button" className="button tariff-connect" {...connect}>{texts.connectButton}</button>
+        <a className="tariff-address-link" href="#address-check">{texts.addressButton}</a>
+      </div>
+      <button type="button" className="tariff-inline-payments tariff-link-button" aria-haspopup="dialog" aria-controls="tariff-payments"
+        onClick={() => paymentDialog.current?.showModal()}>{texts.paymentsTitle}</button>
+      <p className="tariff-payment-note">{texts.quoteNote}</p>
+    </div>
+    <div className="tariff-fixed-quote" data-tariff-fixed-quote hidden={!fixed}>
+      <div>
+        <button type="button" className="tariff-payments-trigger" aria-haspopup="dialog" aria-controls="tariff-payments"
+          onClick={() => paymentDialog.current?.showModal()}>
+          {available && <><strong>{rubles(payments.totals.monthly)}/мес</strong><small>{oneTimeAmount(payments.totals)} разово</small></>}
+          <span>{texts.paymentsTitle}</span>
+        </button>
+        <button type="button" className="button tariff-connect" {...connect}>{texts.connectButton}</button>
+      </div>
+    </div>
+    <dialog id="tariff-payments" className="tariff-payments-dialog" data-tariff-payments ref={paymentDialog} aria-labelledby="tariff-payments-title">
+      <div className="tariff-payments-header">
+        <h2 id="tariff-payments-title">{texts.paymentsTitle}</h2>
+        <button type="button" className="tariff-payment-close" aria-label="Закрыть состав платежей" onClick={() => paymentDialog.current?.close()}>
+          {props.closeIcon}
+        </button>
+      </div>
+      {feedback}
+      {available && <PaymentBreakdown { ...{ payments, texts, priorPrice } } />}
+      <div className="tariff-quote-actions">
+        <button type="button" className="button tariff-connect" {...connect}>{texts.connectButton}</button>
+        <a className="tariff-address-link" href="#address-check" onClick={() => paymentDialog.current?.close()}>{texts.addressButton}</a>
+      </div>
+      <p className="tariff-payment-note">{texts.quoteNote}</p>
+    </dialog>
+  </>;
 }

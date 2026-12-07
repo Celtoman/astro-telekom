@@ -3,14 +3,26 @@ import AddressForm from '../AddressForm.astro';
 import HomeAddressFormStyles from './HomeAddressFormStyles.astro';
 import { publicAsset } from '../../data/public-asset';
 import type { CityView, SiteView } from '../../data/site';
+import type { TariffView } from '../../data/tariff-view';
 import { renderAddressOnlyHeading, renderAddressOnlyArt } from '../../lib/address-only-render';
-interface Props { site: SiteView; apiUrl: string; city?: CityView; pageSlug: string; pageScope?: 'GLOBAL' }
-const { site, apiUrl, city, pageSlug, pageScope } = Astro.props;
+interface Props {
+  site: SiteView;
+  apiUrl: string;
+  city?: CityView;
+  pageSlug: string;
+  pageScope?: 'GLOBAL';
+  tariff?: TariffView;
+  quoteContextId?: string;
+  title?: string;
+  intro?: string;
+  checkButtonText?: string;
+}
+const { site, apiUrl, city, pageSlug, pageScope, tariff, quoteContextId, title, intro, checkButtonText = 'Проверить адрес' } = Astro.props;
 ---
 <section class="home-block address-only" aria-label="Проверка подключения">
   <div class="address-only-copy">
-    <Fragment set:html={renderAddressOnlyHeading()} />
-    <AddressForm {apiUrl} siteSlug={site.slug} {pageSlug} {pageScope} {city} {site} variant="home-entry" addressLabel="Адрес подключения" addressPlaceholder="Город, улица, дом" checkButtonText="Проверить адрес" />
+    <Fragment set:html={renderAddressOnlyHeading(title, intro)} />
+    <AddressForm {apiUrl} siteSlug={site.slug} {pageSlug} {pageScope} {city} {site} {tariff} {quoteContextId} variant="home-entry" addressLabel="Адрес подключения" addressPlaceholder="Город, улица, дом" {checkButtonText} />
     <p class="address-only-reassurance"><img src={publicAsset('/images/general-home/address-shield.svg')} width="24" height="24" alt="" />Проверка бесплатная и ни к чему не обязывает.</p>
   </div>
   <Fragment set:html={renderAddressOnlyArt(publicAsset)} />

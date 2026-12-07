@@ -37,6 +37,7 @@ export function initializeCallbackDialog() {
     } : null;
     opener = menu?.matches('[data-movix-detail]') && movix
       ? [...document.querySelectorAll('[data-movix-details]')].find(button => button.dataset.movixDetails === movix.key) ?? target
+      : menu?.matches('[data-tariff-payments]') ? document.querySelector('.tariff-fixed-quote:not([hidden]) [aria-controls="tariff-payments"]') ?? document.querySelector('.tariff-inline-payments') ?? target
       : menu ? document.querySelector('[data-menu-trigger]') : target;
     menu?.close();
     const router = target.dataset.callbackRouterName || '';

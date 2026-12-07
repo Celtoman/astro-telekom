@@ -1,0 +1,170 @@
+<style is:global>
+  .tariff-detail {
+    --tariff-ink: #18202a;
+    --tariff-muted: #526071;
+    --tariff-surface: #eaf7ff;
+    --tariff-border: #dcecf7;
+    --tariff-link: #0e538e;
+    display: grid;
+    gap: 24px;
+    padding-block: 24px 48px;
+    background: #fff;
+    color: var(--tariff-ink);
+  }
+  .tariff-detail .tariff-detail-width { width: min(1360px, calc(100% - 80px)); margin-inline: auto; min-width: 0; }
+  .tariff-detail :is(h1, h2, h3, p, ul, ol, dl, dd, fieldset) { margin: 0; }
+  .tariff-detail :is(h1, h2, h3, p, dt, dd, label) { overflow-wrap: anywhere; }
+  .tariff-detail :is(ul, ol) { padding: 0; list-style: none; }
+  .tariff-detail :is(button, a, input):focus-visible { outline: 3px solid #1769aa; outline-offset: 3px; }
+  .tariff-detail h1 { font-size: 48px; font-weight: 800; line-height: 1.05; letter-spacing: -.05em; }
+  .tariff-detail h2 { font-size: 32px; font-weight: 700; line-height: 1.19; letter-spacing: -.034em; }
+  .tariff-breadcrumbs { font-size: 14px; line-height: 20px; color: var(--tariff-muted); }
+  .tariff-breadcrumbs ol { display: flex; flex-wrap: wrap; gap: 4px 8px; }
+  .tariff-breadcrumbs a { color: inherit; }
+  .tariff-breadcrumbs li + li::before { content: '/'; margin-inline-end: 8px; color: #78889a; }
+  .tariff-layout { display: grid; gap: 24px; }
+  .tariff-hero, .tariff-sections { display: grid; align-content: start; gap: 24px; min-width: 0; }
+  .tariff-hero-heading { display: grid; gap: 8px; }
+  .tariff-hero-heading p { color: var(--tariff-muted); font-size: 14px; line-height: 20px; }
+  .tariff-layout .tariff-sections:empty { display: none; }
+  .tariff-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(224px, 100%), 1fr)); gap: 24px; }
+  .tariff-fact { display: grid; align-content: start; gap: 8px; padding: 24px; min-height: 140px; border-radius: 24px; background: var(--tariff-surface); }
+  .tariff-fact dt { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 18px; line-height: 24px; }
+  .tariff-fact dt span { display: grid; flex: 0 0 36px; width: 36px; height: 36px; place-items: center; border-radius: 10px; background: #fff; }
+  .tariff-fact img { display: block; }
+  .tariff-fact dd { font-weight: 600; line-height: 32px; }
+  .tariff-fact dd strong { font-size: 30px; font-weight: 800; letter-spacing: -.02em; }
+  .tariff-fact dd.tariff-fact-note { color: var(--tariff-muted); font-weight: 400; font-size: 14px; line-height: 20px; }
+  .tariff-surface { display: grid; gap: 24px; padding: 24px; border-radius: 24px; background: var(--tariff-surface); }
+  .tariff-surface h2, .tariff-quote-panel h2 { font-size: 20px; line-height: 25px; letter-spacing: -.01em; }
+  .tariff-cinemas ul { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tariff-cinemas li { display: grid; place-items: center; padding: 6px 12px; border: 1px solid var(--tariff-border); border-radius: 10px; background: #fff; }
+  .tariff-cinemas li img { display: block; object-fit: contain; }
+  .tariff-game { display: grid; gap: 24px; padding: 32px; border-radius: 24px; background: #18202a; color: #fff; }
+  .tariff-game-lesta { background: linear-gradient(143deg, #176b45 10%, #18202a 90%); }
+  .tariff-game-heading { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px 16px; }
+  .tariff-game h2 { white-space: pre-line; }
+  .tariff-game-heading > span { border-radius: 999px; padding: 4px 12px; color: #fff; background: rgb(0 0 0 / 23%); font-size: 14px; font-weight: 600; line-height: 20px; }
+  .tariff-game p { max-width: 62ch; line-height: 24px; }
+  .tariff-game ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .tariff-game li { display: flex; gap: 16px; align-items: flex-start; min-width: 0; padding: 16px; border-radius: 10px; background: rgb(0 0 0 / 16%); font-weight: 600; line-height: 24px; overflow-wrap: anywhere; }
+  .tariff-game li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .tariff-game li img { flex: 0 0 auto; }
+  .tariff-equipment fieldset { display: grid; gap: 12px; min-width: 0; padding: 0; border: 0; }
+  .tariff-equipment legend { padding: 0; font-weight: 700; font-size: 18px; line-height: 24px; }
+  .tariff-device-details, .tariff-link-button { justify-self: start; color: var(--tariff-link); font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: .15em; }
+  .tariff-equipment-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(152px, 100%), 1fr)); gap: 12px; }
+  .tariff-equipment-options label { position: relative; display: grid; align-content: start; gap: 4px; min-width: 0; padding: 14px 14px 14px 42px; border: 1px solid var(--tariff-border); border-radius: 14px; background: #fff; cursor: pointer; font-size: 14px; }
+  .tariff-equipment-options label:has(input:checked) { border-color: #0e538e; box-shadow: inset 0 0 0 1px #0e538e; }
+  .tariff-equipment-options input { position: absolute; inset: 14px auto auto 14px; margin: 0; accent-color: #0e538e; width: 18px; height: 18px; cursor: pointer; }
+  .tariff-equipment-options strong { font-size: 18px; line-height: 24px; }
+  .tariff-equipment-options small { font-size: 13px; color: var(--tariff-muted); }
+  .tariff-services > ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 12px; }
+  .tariff-services > ul > li { display: grid; align-content: start; gap: 8px; padding: 16px; background: #fff; border: 1px solid var(--tariff-border); border-radius: 14px; }
+  .tariff-service-heading { display: grid; gap: 4px; }
+  .tariff-service-heading h3 { font-weight: 700; font-size: 18px; }
+  .tariff-service-heading span { color: var(--tariff-muted); font-size: 14px; }
+  .tariff-service-choice { display: flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; font-weight: 600; }
+  .tariff-service-choice input { width: 18px; height: 18px; accent-color: #0e538e; }
+  .tariff-conditions { gap: 12px; }
+  .tariff-conditions p { line-height: 24px; white-space: pre-line; }
+  .tariff-terms-details summary { width: fit-content; min-height: 44px; padding-block-start: 10px; color: var(--tariff-link); font-weight: 600; cursor: pointer; }
+  .tariff-promo-terms { display: grid; gap: 4px; }
+  .tariff-promo-terms h3 { font-weight: 700; }
+  .tariff-quote-column { display: block; min-width: 0; }
+  .tariff-quote-panel { display: grid; gap: 16px; padding: 24px; border-radius: 24px; background: var(--tariff-surface); }
+  .tariff-quote-heading { display: grid; gap: 8px; }
+  .tariff-quote-heading > strong { font-size: 30px; font-weight: 800; line-height: 33px; letter-spacing: -.02em; }
+  .tariff-quote-panel .tariff-charge-group { padding: 8px 0; border: 0; border-radius: 0; border-block-end: 1px solid var(--tariff-border); background: transparent; }
+  .tariff-inline-payments, .tariff-compact-one-time { display: none; }
+  .tariff-charge-group { display: grid; gap: 8px; padding: 12px 14px; border: 1px solid var(--tariff-border); border-radius: 14px; background: #fff; }
+  .tariff-payment-label, .tariff-charge-list > div { display: flex; justify-content: space-between; gap: 4px 12px; }
+  .tariff-payment-label h3, .tariff-payment-label strong { font-size: 16px; line-height: 22px; font-weight: 700; }
+  .tariff-payment-label strong, .tariff-charge-list dd { text-align: end; }
+  .tariff-charge-list { display: grid; gap: 4px; font-size: 14px; line-height: 20px; }
+  .tariff-charge-list dt { min-width: 0; }
+  .tariff-charge-list dd { flex: 0 1 auto; font-weight: 600; }
+  .tariff-quote-actions { display: grid; gap: 8px; }
+  .tariff-connect, .tariff-quote-actions .tariff-address-link {
+    display: flex; align-items: center; justify-content: center; min-height: 48px;
+    padding: 8px 14px; border-radius: 14px; font-weight: 600; text-align: center;
+  }
+  .tariff-quote-actions .tariff-address-link { border: 1px solid #a9c5d9; background: #fff; color: var(--tariff-link); text-decoration: none; }
+  .tariff-quote-actions .tariff-address-link:hover { border-color: var(--tariff-link); }
+  .tariff-payment-note, .tariff-quote-feedback { font-size: 14px; line-height: 20px; color: var(--tariff-muted); }
+  .tariff-link-button { padding: 4px 0; border: 0; background: transparent; cursor: pointer; }
+  .tariff-fixed-quote { display: none; }
+  .tariff-payments-dialog { display: none; }
+  .tariff-detail [data-tariff-block="address"] { min-width: 0; }
+  .tariff-detail #address-check { scroll-margin-block-start: 24px; }
+  .tariff-detail .tariff-related { background: #fff; border-radius: 0; }
+  .tariff-related .collection-container { padding: 24px 0; }
+  .tariff-related .collection-grid { gap: 24px; margin-block-start: 24px; }
+  .tariff-related-catalog { display: inline-flex; min-height: 48px; align-items: center; margin-block-start: 24px; padding: 8px 20px; border-radius: 14px; background: #eef8ff; color: var(--tariff-link); text-decoration: none; font-weight: 600; }
+  @media (min-width: 1024px) {
+    .tariff-with-quote { grid-template-columns: minmax(0, 1fr) clamp(315px, 28vw, 400px); column-gap: 32px; grid-template-rows: auto 1fr; }
+    .tariff-with-quote .tariff-hero { grid-area: 1 / 1; }
+    .tariff-with-quote .tariff-sections { grid-area: 2 / 1; }
+    .tariff-quote-column { grid-area: 1 / 2 / 3; }
+    .tariff-quote-panel { position: sticky; inset-block-start: 24px; max-height: calc(100dvh - 48px); overflow: auto; }
+  }
+  @media (max-width: 1023px) {
+    .tariff-detail .tariff-detail-width { width: min(720px, calc(100% - 48px)); }
+    .tariff-detail h1 { font-size: 40px; }
+    .tariff-game { padding: 24px; }
+    .tariff-fixed-quote:not([hidden]) {
+      display: block; position: fixed; z-index: 20; inset: auto 0 0;
+      padding: 6px 16px calc(6px + env(safe-area-inset-bottom, 0px));
+      border-block-start: 1px solid #d8e6ef; background: #fff; box-shadow: 0 -4px 18px rgb(21 40 66 / 8%);
+    }
+    body:has([data-cookie-notice]:not([hidden])) .tariff-fixed-quote { display: none; }
+    .tariff-fixed-quote > div { display: flex; gap: 10px; align-items: center; justify-content: space-between; width: min(100%, 720px); margin-inline: auto; }
+    .tariff-fixed-quote .tariff-connect { min-width: 110px; }
+    .tariff-payments-trigger { display: grid; gap: 1px; min-width: 0; min-height: 64px; padding: 2px 0; text-align: start; border: 0; background: transparent; cursor: pointer; }
+    .tariff-payments-trigger strong { font-size: 20px; font-weight: 700; line-height: 26px; }
+    .tariff-payments-trigger small, .tariff-payments-trigger span { font-size: 13px; line-height: 17px; }
+    .tariff-payments-trigger small { color: var(--tariff-muted); }
+    .tariff-payments-trigger span { font-weight: 600; color: var(--tariff-link); }
+    .tariff-payments-dialog[open] {
+      display: grid; align-content: start; gap: 14px; position: fixed; inset: auto 0 0;
+      width: min(100%, 720px); max-width: 100%; max-height: calc(100dvh - 24px);
+      margin: 0 auto; padding: 20px 20px calc(20px + env(safe-area-inset-bottom, 0px));
+      overflow: auto; overscroll-behavior: contain; border: 0; border-radius: 24px 24px 0 0; background: #fff;
+    }
+    .tariff-payments-dialog::backdrop { background: rgb(24 32 42 / 45%); }
+    body:has(.tariff-payments-dialog[open]) { overflow: hidden; }
+    .tariff-payments-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .tariff-payments-header h2 { font-size: 24px; }
+    .tariff-payment-close { display: grid; flex: 0 0 44px; width: 44px; height: 44px; place-items: center; padding: 0; border: 0; border-radius: 12px; background: #eef8ff; cursor: pointer; }
+    .tariff-payment-close img { display: block; }
+  }
+  @media (max-width: 620px) {
+    .tariff-detail .tariff-detail-width { width: calc(100% - 32px); }
+    .tariff-detail h1 { font-size: 32px; letter-spacing: -.035em; }
+    .tariff-detail h2 { font-size: 24px; line-height: 29px; }
+    .tariff-hero, .tariff-sections { gap: 16px; }
+    .tariff-facts { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .tariff-fact { min-height: 0; padding: 16px 16px 20px; border-radius: 24px; }
+    .tariff-fact dt { gap: 12px; font-size: 16px; line-height: 20px; }
+    .tariff-fact dt span { flex-basis: 32px; width: 32px; height: 32px; }
+    .tariff-fact dd { font-size: 14px; line-height: 28px; }
+    .tariff-fact dd strong { font-size: 24px; }
+    .tariff-fact dd.tariff-fact-note { font-size: 12px; line-height: 16px; }
+    .tariff-game, .tariff-surface, .tariff-quote-panel { gap: 16px; padding: 16px; border-radius: 20px; }
+    .tariff-quote-panel > .tariff-charge-group { display: none; }
+    .tariff-compact-one-time { display: block; color: var(--tariff-muted); font-size: 14px; }
+    .tariff-inline-payments { display: block; min-height: 44px; }
+    .tariff-game ul { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .tariff-game li { gap: 10px; padding: 12px; font-size: 14px; line-height: 20px; }
+    .tariff-equipment-options { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .tariff-equipment-options label { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+    .tariff-equipment-options strong { justify-self: end; font-size: 16px; }
+    .tariff-equipment-options small { grid-column: 2; justify-self: end; text-align: end; }
+    .tariff-related .collection-container { padding: 16px 0; }
+    .tariff-related .collection-grid { display: grid; grid-template-columns: minmax(0, 1fr); overflow: visible; }
+    .tariff-related .collection-card { flex: none; width: auto; }
+  }
+  @media (max-width: 360px) {
+    .tariff-payments-dialog[open] { padding-inline: 16px; }
+  }
+</style>

@@ -1,7 +1,9 @@
 import { homeHtml as html } from './general-home-render.ts';
 export const ADDRESS_ONLY_TITLE = 'Проверьте подключение Дом.ру по адресу';
 export const ADDRESS_ONLY_INTRO = 'Укажите город, улицу и дом — проверим возможность подключения Дом.ру по вашему адресу.';
-export function renderAddressOnlyHeading() { return `<div class="address-only-heading"><h2>${ADDRESS_ONLY_TITLE}</h2><p>${ADDRESS_ONLY_INTRO}</p></div>`; }
+export function renderAddressOnlyHeading(title = ADDRESS_ONLY_TITLE, intro = ADDRESS_ONLY_INTRO) {
+  return `<div class="address-only-heading"><h2>${html(title)}</h2><p>${html(intro)}</p></div>`;
+}
 export function renderAddressOnlyArt(asset: (path: string) => string) {
   return `<figure class="address-only-art"><img src="${html(asset('/images/general-home/address-house.png'))}" width="320" height="256" alt="" loading="lazy"><figcaption>Проверим<br>за пару секунд</figcaption></figure>`;
 }

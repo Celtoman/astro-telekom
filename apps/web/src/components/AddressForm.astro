@@ -15,6 +15,7 @@ interface Props {
   site: SiteView;
   presentation?: Presentation;
   dialogId?: string;
+  quoteContextId?: string;
   serviceType?: ServiceType;
   tariff?: TariffView;
   variant?: 'standard' | 'hero' | 'home-entry';
@@ -31,6 +32,7 @@ const {
   pageScope,
   presentation = 'embedded',
   dialogId,
+  quoteContextId,
   serviceType = 'INTERNET',
   tariff,
   variant = 'standard',
@@ -49,7 +51,7 @@ const consentVersion = 'lead-form-v1-2026-09-22';
 const tariffSummary = tariff ? JSON.stringify({
   slug: tariff.slug,
   name: tariff.name,
-  price: tariff.price,
+  price: quoteContextId ? tariff.price.replace(/мес\./g, 'мес') : tariff.price,
   serviceType: tariff.serviceType,
   components: tariff.baseComponents.filter((item) => item.included).map((item) => item.value),
 }) : '';
@@ -61,6 +63,7 @@ const EntryContainer = presentation === 'dialog' ? 'dialog' : 'section';
   data-address-check-root
   data-presentation={presentation}
   data-entry-dialog-id={presentation === 'dialog' ? entryDialogId : ''}
+  data-quote-context-id={quoteContextId}
 >
   <EntryContainer
     id={presentation === 'dialog' ? entryDialogId : 'address-check'}

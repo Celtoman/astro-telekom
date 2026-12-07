@@ -9,7 +9,7 @@ test('tariff diff distinguishes new, removed and changed values regardless of JS
   assert.deepEqual(tariffPreviewDiff({ name: 'Новый' }, null), ['Тариф ещё не опубликован']);
   assert.deepEqual(tariffPreviewDiff(null, { name: 'Старый' }), ['Тариф отсутствует в рабочей версии']);
   assert.deepEqual(tariffPreviewDiff({ name: 'Гига', standardPrice: '900', attributes: { a: 1, b: 2 } }, { name: 'Гига', standardPrice: '1000', attributes: { b: 2, a: 1 } }), ['Базовая цена']);
-  assert.equal(tariffTemplateBlocks.map((item) => item.id).join('/'), 'hero/description/cinemas/equipment/services/configurator/address/related/faq');
+  assert.equal(tariffTemplateBlocks.map((item) => item.id).join('/'), 'hero/configurator/cinemas/game/equipment/services/description/address/related/faq');
 });
 
 test('template screen has four viewport controls and no submit or external transition in preview canvas', async () => {

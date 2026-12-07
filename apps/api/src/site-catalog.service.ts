@@ -7,6 +7,7 @@ import { readCorporatePhone } from './site-contact-settings';
 import { readCookieNotice, validateFaqPage } from './faq-cookie-validation';
 import { validateOfficialSitePage } from './official-site-page';
 import { projectCityHomeBlocks } from './tariff-collection-model';
+import { tariffDetailContent } from './tariff-detail-content';
 import { validateAccountPage } from './account-page';
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { Prisma } from '../generated';
@@ -215,6 +216,10 @@ export class SiteCatalogService {
     const homeScreen = homeTemplate ? firstScreenFromTemplate(homeTemplate) : undefined;
     const homeHero = homeScreen?.data;
     const generalHome = homeTemplate ? generalHomeFromTemplate(homeTemplate) : null;
+    const tariffDetailTemplate = source.pageTemplates?.find(template => template.kind === 'CITY_TARIFF_DETAIL');
+    let tariffDetail;
+    try { tariffDetail = tariffDetailTemplate?.content == null ? null : tariffDetailContent(tariffDetailTemplate.content); }
+    catch (error) { throw new BadRequestException((error as Error).message); }
     const publicDisplay = readSitePublicDisplay(site.settings);
     const cookieNotice = readCookieNotice(site.settings);
     if (source.pageTemplates?.some(t => t.kind === 'CITY_SUPPORT') && !readCorporatePhone(site.settings)) throw new BadRequestException('CITY_SUPPORT: заполните телефон корпоративной поддержки в общих настройках сайта.');
@@ -263,6 +268,7 @@ export class SiteCatalogService {
     const noindexPaths = Object.entries(seo.byPath).filter(([, meta]) => meta.indexState === 'NOINDEX').map(([path]) => path);
     return {
       ...resolved,
+      ...(tariffDetail ? { tariffDetail } : {}),
       ...(source.supportMedia?{supportMedia:source.supportMedia}:{}),
       ...(source.editorial?{editorial:structuredClone(source.editorial)}:{}),
       variableUsages: [...resolved.variableUsages, ...collectSeoTemplateUsages(seoTemplates)],

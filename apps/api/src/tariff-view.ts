@@ -131,6 +131,7 @@ export interface TariffView {
     hasPromo: boolean;
   };
   connection: string | null;
+  connectionAmount: number | null;
   promoText: string | null;
   availability: boolean;
   subtitle: string | null;
@@ -389,6 +390,7 @@ export function tariffView(tariff: Record<string, unknown>): TariffView {
     priceAmount: tariffPricing.currentAmount,
     pricing: tariffPricing,
     connection: connectionLabel(tariff.connectionFee),
+    connectionAmount: numberValue(tariff.connectionFee),
     promoText: typeof tariff.promoText === 'string' && tariff.promoText.trim() ? tariff.promoText.trim() : null,
     availability: tariff.availability === true || tariff.availability === 'ACTIVE',
     subtitle: textAttribute(source, 'card_subtitle'),

@@ -23,13 +23,14 @@ export function tariffPreviewDiff(working, published) {
 }
 
 export const tariffTemplateBlocks = [
-  { id: 'hero', title: 'Первый экран и цена', source: 'Название, тип услуги, скорость, цены, акция, состав ТВ' },
-  { id: 'description', title: 'Описание', source: 'opisanie_tarifa; показывается при наличии текста' },
+  { id: 'hero', title: 'Первый экран', source: 'Название, скорость и состав ТВ' },
+  { id: 'configurator', title: 'Расчёт тарифа', source: 'Серверный расчёт из тарифных цен и доступных опций' },
   { id: 'cinemas', title: 'Онлайн-кинотеатры', source: 'online_cinemas; показывается при наличии кодов' },
+  { id: 'game', title: 'Игровая опция', source: '«Леста Игры» или Warface по game_code' },
   { id: 'equipment', title: 'Оборудование', source: 'Цены роутера и ТВ-приставки; только доступные варианты' },
-  { id: 'services', title: 'Сервисы и игры', source: 'Статусы услуг, цены и точный game_code' },
-  { id: 'configurator', title: 'Конфигуратор', source: 'Серверный расчёт из тарифных цен и доступных опций' },
-  { id: 'address', title: 'Проверка адреса', source: 'Форма подключения; в preview заблокирована' },
-  { id: 'related', title: 'Похожие тарифы', source: 'Другие опубликованные тарифы города' },
-  { id: 'faq', title: 'Вопросы и ответы', source: 'Фиксированные вопросы программного шаблона' },
+  { id: 'services', title: 'Дополнительные возможности', source: 'Статусы услуг и цены' },
+  { id: 'description', title: 'Условия тарифа', source: 'Описание предложения и текст акции' },
+  { id: 'address', title: 'Проверка адреса', source: 'Встроенная форма с выбранной комплектацией' },
+  { id: 'related', title: 'Похожие тарифы', source: 'До трёх опубликованных тарифов города с тем же набором услуг' },
+  { id: 'faq', title: 'Вопросы и ответы', source: 'Восемь пар общего шаблона с подстановками' },
 ]

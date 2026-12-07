@@ -93,6 +93,7 @@ function initializeRoot(root) {
   if (!form || !addressInput || !submitButton || !suggestionList || !resultDialog || !resultHeading) return;
 
   const { apiUrl, siteSlug } = form.dataset;
+  const quoteContextId = root.dataset.quoteContextId || root.dataset.entryDialogId;
   let currentTariff = parseSummary(form.dataset.tariffSummary);
   let quoteSeen = false;
   let quoteTariffSlug = '';
@@ -188,10 +189,10 @@ function initializeRoot(root) {
     const format = (amount) => `${new Intl.NumberFormat('ru-RU').format(amount)} ₽`;
     currentTariff = {
       ...currentTariff,
-      price: `${format(activeQuote.totals.monthly)}/мес.`,
+      price: `${format(activeQuote.totals.monthly)}/мес`,
       components: [
         ...(base?.components || []),
-        ...activeQuote.charges.monthly.filter((item) => item.code !== 'base').map((item) => `${item.title}: ${format(item.amount)}/мес.`),
+        ...activeQuote.charges.monthly.filter((item) => item.code !== 'base').map((item) => `${item.title}: ${format(item.amount)}/мес`),
         ...activeQuote.charges.oneTime.filter((item) => item.code !== 'connection' && item.amount !== null)
           .map((item) => `${item.title}: ${format(item.amount)}`),
       ],
@@ -200,7 +201,7 @@ function initializeRoot(root) {
   };
 
   const onQuoteUpdated = (detail) => {
-    if (!detail || detail.dialogId !== root.dataset.entryDialogId) return;
+    if (!detail || !quoteContextId || detail.dialogId !== quoteContextId) return;
     quoteSeen = true;
     quoteTariffSlug = detail.tariffSlug;
     quoteConfiguration = detail.configuration;
@@ -212,7 +213,7 @@ function initializeRoot(root) {
     applyQuoteToTariff();
   };
   window.addEventListener('tariff-quote-updated', (event) => onQuoteUpdated(event.detail));
-  onQuoteUpdated(window.__tariffQuoteCache?.[root.dataset.entryDialogId]);
+  onQuoteUpdated(window.__tariffQuoteCache?.[quoteContextId]);
 
   const phoneFormatError = 'Введите мобильный номер в формате +7 (9XX) XXX-XX-XX';
   const phonePrefixError = 'После +7 мобильный номер должен начинаться с 9';
@@ -629,7 +630,7 @@ function initializeRoot(root) {
       const selectedTariffSlug = form.dataset.tariffSlug || '';
       let configuration = quoteTariffSlug === selectedTariffSlug ? quoteConfiguration : null;
       if (selectedTariffSlug && !configuration) {
-        if (quoteSeen && quoteTariffSlug === selectedTariffSlug) {
+        if ((quoteSeen && quoteTariffSlug === selectedTariffSlug) || (root.dataset.quoteContextId && selectedTariffSlug === parseSummary(form.dataset.tariffSummary)?.slug)) {
           throw new Error('Дождитесь пересчёта тарифа перед отправкой заявки.');
         }
         const quoteResponse = await fetch(`${apiUrl}/public/sites/${encodeURIComponent(siteSlug)}/cities/${encodeURIComponent(form.dataset.citySlug)}/tariffs/${encodeURIComponent(selectedTariffSlug)}/quote`, {

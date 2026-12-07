@@ -24,7 +24,7 @@ test('passport search uses Russian names, ignores case and ё, and preserves the
 test('placement filter distinguishes root, shared city template, tariff and future blocks', () => {
   assert.deepEqual(filterPassports(passports, '', 'root').map(passport => passport.id), ['home.hero', 'home.address_check', 'home.provider_about', 'home.benefits', 'home.connection_steps', 'home.movix', 'home.more_possibilities', 'home.connection_help', 'home.city_directory', 'home.faq']);
   assert.deepEqual(filterPassports(passports, '', 'global').map(passport => passport.id), ['header']);
-  assert.equal(filterPassports(passports, '', 'tariff').length, 9);
+  assert.equal(filterPassports(passports, '', 'tariff').length, 10);
   assert.equal(filterPassports(passports, '', 'city').length, 10);
   assert.equal(filterPassports(passports, '', 'account').length, 13);
   for (const passport of filterPassports(passports, '', 'account')) assert.equal(passportSource(passport).href, '/templates/account');
