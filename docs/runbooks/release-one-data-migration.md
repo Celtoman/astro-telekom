@@ -145,7 +145,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Post-migration audit завершился ош
 - `/soglasie-na-obrabotku-personalnyh-dannyh`.
 - `/politika-obrabotki-faylov-kuki`.
 
-Три legal-текста версионированы в `apps/web/src/data/legal-pages.ts` и используют hostname текущего `PUBLIC_SITE_URL`. Дополнительная сверка ИП, ИНН, ОГРНИП, адреса, получателей данных и `info@tv-internet-dom.ru` вынесена в низкоприоритетную #144 и не является rollout-gate; публикация всех пяти записей остается техническим условием build-time inventory.
+Три legal-текста версионированы в `apps/web/src/data/legal-pages.ts` и используют hostname текущего `PUBLIC_SITE_URL`. Дополнительная сверка ИП, ИНН, ОГРНИП, адреса, получателей данных и `info@tv-internet-dom.ru` завершена по подтверждению владельца в #144. Публикация всех пяти записей остается техническим условием build-time inventory.
 
 ## 7. Проверить production-like build и deployment
 

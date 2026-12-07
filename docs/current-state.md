@@ -58,7 +58,7 @@
 
 В Coolify контент собирает private static controller, активация Caddy атомарна и не требует redeploy приложений. Успех подтверждается durable receipt и SQL acknowledgment; неопределённый исход сохраняет ту же rebuild job для восстановления. Выпуск кода пересобирает уже обслуживаемый снимок новым renderer и не публикует рабочие черновики. Публикации по расписанию нет. Подробный контракт — [publication.md](publication.md).
 
-Общие legacy-страницы ещё используют Provider → Site → Page content resolution; CITY_HOME использует общий PageTemplate. Удаление deep merge требует доказанной миграции непустых данных и эквивалентности ([#196](https://github.com/Celtoman/astro-telekom/issues/196)).
+Общие legacy-страницы ещё используют Provider → Site → Page content resolution; CITY_HOME использует общий PageTemplate. Типизированные шаблоны и паспорта приняты в [#167](https://github.com/Celtoman/astro-telekom/issues/167). Удаление deep merge ведётся отдельно и требует доказанной миграции непустых данных и эквивалентности ([#196](https://github.com/Celtoman/astro-telekom/issues/196)).
 
 ## Проверки и окружение
 
@@ -66,7 +66,7 @@
 
 Локальные сбои и ограничения ресурсов описаны в GitHub. Прерывание репетиции публикации остаётся в [#517](https://github.com/Celtoman/astro-telekom/issues/517), отдельные нестабильные проверки Windows — в [#662](https://github.com/Celtoman/astro-telekom/issues/662) и [#663](https://github.com/Celtoman/astro-telekom/issues/663). История локальных инцидентов сохранена в [#455](https://github.com/Celtoman/astro-telekom/issues/455), [#496](https://github.com/Celtoman/astro-telekom/issues/496) и [#567](https://github.com/Celtoman/astro-telekom/issues/567).
 
-Синтетическая доставка в Tarifnik и email ранее подтверждена отдельным [протоколом](research/2026-09-25-release-one-synthetic-lead-acceptance.md). Production campaign Tarifnik не меняется агентом без отдельного решения. Дополнительная legal-проверка [#144](https://github.com/Celtoman/astro-telekom/issues/144) оставлена владельцем как P3 вне milestone Release 1 и не является автоматическим gate допуска трафика.
+Синтетическая доставка в Tarifnik и email ранее подтверждена отдельным [протоколом](research/2026-09-25-release-one-synthetic-lead-acceptance.md). Production campaign Tarifnik не меняется агентом без отдельного решения. Владелец подтвердил завершение дополнительной сверки правового основания, оператора и согласия. Задача [#144](https://github.com/Celtoman/astro-telekom/issues/144) закрыта с приоритетом P3 вне milestone Release 1.
 
 С 18 ноября 2026 года защищённый внешний контур запускает готовые GHCR-образы через Coolify. Compose закреплён в `Celtoman/astro-telekom-release`. В первом выпуске сохранены SHA кода `bf230692`, четыре тома и обслуживаемый снимок ревизии 34. Сборка образов, обновление Compose и запуск Coolify выполняются по отдельным шагам. [Порядок выпуска и проверка первого деплоя](runbooks/ghcr-release.md).
 
