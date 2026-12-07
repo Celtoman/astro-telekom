@@ -45,7 +45,7 @@ test('public DTO rejects client IP/User-Agent spoofing and oversized session con
   const { createGlobalValidationPipe } = require('../apps/api/dist/security-options.js');
   const pipe = createGlobalValidationPipe();
   const metadata = { type: 'body', metatype: CreateLeadDto, data: undefined };
-  const base = { citySlug: 'kazan', phone: '+79000000000', submissionKey: '11111111-1111-4111-8111-111111111111', consentVersion: 'lead-form-v1-2026-09-22' };
+  const base = { citySlug: 'kazan', phone: '+79000000000', submissionKey: '11111111-1111-4111-8111-111111111111', consentVersion: 'lead-form-v1-2026-09-22', consentAccepted: true };
   const session = { firstTouch: { url: 'https://example.test/' }, lastTouch: { url: 'https://example.test/kazan' }, startedAt: '2026-09-25T00:08:00.000Z', viewedPages: ['/', '/kazan'] };
   assert.equal((await pipe.transform({ ...base, session }, metadata)).session.firstTouch.url, session.firstTouch.url);
   for (const invalid of [

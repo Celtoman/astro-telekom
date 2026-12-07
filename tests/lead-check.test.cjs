@@ -2,6 +2,13 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { readFileSync } = require('node:fs');
 const { join } = require('node:path');
+const { Module } = require('../apps/api/node_modules/@nestjs/common');
+const { NestFactory } = require('../apps/api/node_modules/@nestjs/core');
+const { FastifyAdapter } = require('../apps/api/node_modules/@nestjs/platform-fastify');
+const { PrismaService } = require('../apps/api/dist/prisma.service.js');
+const { LeadDecisionService } = require('../apps/api/dist/lead-decision.service.js');
+const { LeadNotificationOutboxService } = require('../apps/api/dist/lead-notification-outbox.service.js');
+const { createGlobalValidationPipe } = require('../apps/api/dist/security-options.js');
 const { PublicLeadsController } = require('../apps/api/dist/public-leads.controller.js');
 function fixture(check, recentLeads = [], enqueueNotification = async () => true) {
   let saved;
@@ -82,6 +89,9 @@ function fixture(check, recentLeads = [], enqueueNotification = async () => true
   const controller = new PublicLeadsController(prisma, decisions, notifications);
   return {
     controller,
+    prisma,
+    decisions,
+    notifications,
     create: (body, request = { headers: {}, url: '/leads' }) => { submittedBody = body; return controller.create(body, request); },
     saved: () => saved,
     contractChecks: () => 0,
@@ -99,6 +109,7 @@ const base = {
   phone: '+79000000000',
   submissionKey: '11111111-1111-4111-8111-111111111111',
   consentVersion: 'lead-form-v1-2026-09-22',
+  consentAccepted: true,
 };
 
 function targetCheck(overrides = {}) {
@@ -129,6 +140,61 @@ function premiseCheck(flat) {
   check.response.suggestion.data.flat_type = 'кв';
   return check;
 }
+
+test('public lead submission requires explicit consent before recording or queuing either flow', async (t) => {
+  const f = fixture(targetCheck());
+  class LeadApiFixture {}
+  Module({
+    controllers: [PublicLeadsController],
+    providers: [
+      { provide: PrismaService, useValue: f.prisma },
+      { provide: LeadDecisionService, useValue: f.decisions },
+      { provide: LeadNotificationOutboxService, useValue: f.notifications },
+    ],
+  })(LeadApiFixture);
+  const app = await NestFactory.create(LeadApiFixture, new FastifyAdapter(), { logger: false, abortOnError: false });
+  t.after(() => app.close());
+  app.setGlobalPrefix('api/v1');
+  app.useGlobalPipes(createGlobalValidationPipe());
+  await app.init();
+  const server = app.getHttpAdapter().getInstance();
+  await server.ready();
+
+  const { citySlug, phone, submissionKey, consentVersion } = base;
+  const connection = { citySlug, phone, submissionKey, consentVersion, reasonCode: 'new_connection', addressCheckId: 'check' };
+  const callback = {
+    phone, consentVersion, reasonCode: 'callback_consultation',
+    submissionKey: '22222222-2222-4222-8222-222222222222',
+  };
+  const submit = (payload) => server.inject({ method: 'POST', url: '/api/v1/leads', payload });
+
+  for (const payload of [connection, callback]) {
+    for (const consentAccepted of [undefined, null, false, 'true']) {
+      const response = await submit({ ...payload, consentAccepted });
+      assert.equal(response.statusCode, 400, payload.reasonCode + ' with ' + consentAccepted + ': ' + response.body);
+      assert.deepEqual(response.json().message, ['Подтвердите согласие на обработку персональных данных']);
+    }
+  }
+  const outdatedConsent = await submit({ ...connection, consentAccepted: true, consentVersion: 'outdated-copy' });
+  assert.equal(outdatedConsent.statusCode, 400, outdatedConsent.body);
+  assert.equal(f.leadCreates(), 0);
+  assert.equal(f.notificationCreated(), undefined);
+  assert.equal(f.notificationEnqueues(), 0);
+  assert.equal(f.decisionEnqueues(), 0);
+
+  const verifiedConnection = await submit({ ...connection, consentAccepted: true });
+  assert.equal(verifiedConnection.statusCode, 201, verifiedConnection.body);
+  assert.ok(f.saved().consentAcceptedAt instanceof Date);
+  assert.equal(f.saved().processingStatus, 'DECISION_PENDING');
+
+  const verifiedCallback = await submit({ ...callback, consentAccepted: true });
+  assert.equal(verifiedCallback.statusCode, 201, verifiedCallback.body);
+  assert.ok(f.saved().consentAcceptedAt instanceof Date);
+  assert.equal(f.saved().processingStatus, 'MANUAL_CHECK');
+  assert.equal(f.leadCreates(), 2);
+  assert.equal(f.notificationEnqueues(), 2);
+  assert.equal(f.decisionEnqueues(), 1);
+});
 
 test('lead rejects a site that is not publicly published', async () => {
   const prisma = {

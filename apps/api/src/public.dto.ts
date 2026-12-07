@@ -337,9 +337,8 @@ export class CreateLeadDto {
   @IsIn(['GLOBAL'])
   pageScope?: 'GLOBAL';
 
-  @IsOptional()
-  @Equals(true)
-  consentAccepted?: true;
+  @Equals(true, { message: 'Подтвердите согласие на обработку персональных данных' })
+  consentAccepted!: true;
   @IsOptional()
   @ValidateNested()
   @Type(() => LeadSessionDto)

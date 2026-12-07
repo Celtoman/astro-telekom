@@ -46,7 +46,7 @@ test('global security options enforce strict DTOs and tighter public write limit
     (error) => error.getStatus() === 400,
   );
   await assert.rejects(
-    pipe.transform({ citySlug: 'kazan', phone: '+7 900 000-00-00', viewedPages: Array.from({ length: 51 }, (_, index) => `/${index}`) }, metadata(CreateLeadDto)),
+    pipe.transform({ citySlug: 'kazan', phone: '+7 900 000-00-00', submissionKey: '11111111-1111-4111-8111-111111111111', consentVersion: 'lead-form-v1-2026-09-22', consentAccepted: true, viewedPages: Array.from({ length: 51 }, (_, index) => `/${index}`) }, metadata(CreateLeadDto)),
     (error) => error.getStatus() === 400,
   );
 });
@@ -58,6 +58,7 @@ test('lead telemetry is allowlisted and bounded before the controller runs', asy
     phone: '+7 900 000-00-00',
     submissionKey: '11111111-1111-4111-8111-111111111111',
     consentVersion: 'lead-form-v1-2026-09-22',
+    consentAccepted: true,
   };
 
   const valid = await pipe.transform({
@@ -96,7 +97,7 @@ test('lead telemetry is allowlisted and bounded before the controller runs', asy
 test('lead configuration DTO rejects forged fields and malformed quote fingerprints', async () => {
   const pipe = createGlobalValidationPipe();
   const base = { citySlug: 'kazan', phone: '+7 900 000-00-00',
-    submissionKey: '11111111-1111-4111-8111-111111111111', consentVersion: 'lead-form-v1-2026-09-22' };
+    submissionKey: '11111111-1111-4111-8111-111111111111', consentVersion: 'lead-form-v1-2026-09-22', consentAccepted: true };
   const valid = await pipe.transform({ ...base, tariffSlug: 'giga-500', configuration: {
     selection: { router: 'BUYOUT', services: [] }, fingerprint: 'a'.repeat(64),
   } }, metadata(CreateLeadDto));

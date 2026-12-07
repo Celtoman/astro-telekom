@@ -234,7 +234,7 @@ try {
   assert.deepEqual(directQuote, quote);
   const lead = await jsonRequest(`${publicUrl}/api/v1/leads`, { method: 'POST', body: JSON.stringify({
     siteSlug: source.site.slug, citySlug: savedCity.slug, tariffSlug: savedTariff.slug, reasonCode: 'billing',
-    phone: '+7 999 123-45-67', submissionKey: randomUUID(), consentVersion: LEAD_CONSENT_VERSION,
+    phone: '+7 999 123-45-67', submissionKey: randomUUID(), consentVersion: LEAD_CONSENT_VERSION, consentAccepted: true,
     configuration: { selection: quote.selection, fingerprint: quote.fingerprint },
   }) });
   const storedLead = await db.lead.findUnique({ where: { id: lead.id } });

@@ -68,7 +68,7 @@ test('public DTO bounds optional customer comments and rejects non-strings', asy
   const { createGlobalValidationPipe } = require('../apps/api/dist/security-options.js');
   const pipe = createGlobalValidationPipe();
   const metadata = { type: 'body', metatype: CreateLeadDto, data: undefined };
-  const body = { citySlug: 'kazan', phone: '+79000000000', submissionKey: '11111111-1111-4111-8111-111111111111', consentVersion: 'lead-form-v1-2026-09-22' };
+  const body = { citySlug: 'kazan', phone: '+79000000000', submissionKey: '11111111-1111-4111-8111-111111111111', consentVersion: 'lead-form-v1-2026-09-22', consentAccepted: true };
   assert.equal((await pipe.transform({ ...body, comment: 'Помогите с оплатой' }, metadata)).comment, 'Помогите с оплатой');
   await assert.rejects(pipe.transform({ ...body, comment: 'x'.repeat(2001) }, metadata), (error) => error.getStatus() === 400);
   await assert.rejects(pipe.transform({ ...body, comment: 42 }, metadata), (error) => error.getStatus() === 400);
