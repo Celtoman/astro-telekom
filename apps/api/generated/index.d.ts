@@ -22965,12 +22965,14 @@ export namespace Prisma {
   }
 
   export type MediaAssetAvgAggregateOutputType = {
+    metadataRevision: number | null
     bytes: number | null
     width: number | null
     height: number | null
   }
 
   export type MediaAssetSumAggregateOutputType = {
+    metadataRevision: number | null
     bytes: number | null
     width: number | null
     height: number | null
@@ -22980,6 +22982,12 @@ export namespace Prisma {
     id: string | null
     siteId: string | null
     filename: string | null
+    originalFilename: string | null
+    title: string | null
+    caption: string | null
+    description: string | null
+    defaultAlt: string | null
+    metadataRevision: number | null
     purpose: string | null
     originalKey: string | null
     sha256: string | null
@@ -22996,6 +23004,12 @@ export namespace Prisma {
     id: string | null
     siteId: string | null
     filename: string | null
+    originalFilename: string | null
+    title: string | null
+    caption: string | null
+    description: string | null
+    defaultAlt: string | null
+    metadataRevision: number | null
     purpose: string | null
     originalKey: string | null
     sha256: string | null
@@ -23012,6 +23026,13 @@ export namespace Prisma {
     id: number
     siteId: number
     filename: number
+    originalFilename: number
+    title: number
+    caption: number
+    description: number
+    defaultAlt: number
+    metadataRevision: number
+    staticPublication: number
     purpose: number
     originalKey: number
     sha256: number
@@ -23028,12 +23049,14 @@ export namespace Prisma {
 
 
   export type MediaAssetAvgAggregateInputType = {
+    metadataRevision?: true
     bytes?: true
     width?: true
     height?: true
   }
 
   export type MediaAssetSumAggregateInputType = {
+    metadataRevision?: true
     bytes?: true
     width?: true
     height?: true
@@ -23043,6 +23066,12 @@ export namespace Prisma {
     id?: true
     siteId?: true
     filename?: true
+    originalFilename?: true
+    title?: true
+    caption?: true
+    description?: true
+    defaultAlt?: true
+    metadataRevision?: true
     purpose?: true
     originalKey?: true
     sha256?: true
@@ -23059,6 +23088,12 @@ export namespace Prisma {
     id?: true
     siteId?: true
     filename?: true
+    originalFilename?: true
+    title?: true
+    caption?: true
+    description?: true
+    defaultAlt?: true
+    metadataRevision?: true
     purpose?: true
     originalKey?: true
     sha256?: true
@@ -23075,6 +23110,13 @@ export namespace Prisma {
     id?: true
     siteId?: true
     filename?: true
+    originalFilename?: true
+    title?: true
+    caption?: true
+    description?: true
+    defaultAlt?: true
+    metadataRevision?: true
+    staticPublication?: true
     purpose?: true
     originalKey?: true
     sha256?: true
@@ -23179,6 +23221,13 @@ export namespace Prisma {
     id: string
     siteId: string
     filename: string
+    originalFilename: string | null
+    title: string
+    caption: string
+    description: string
+    defaultAlt: string
+    metadataRevision: number
+    staticPublication: JsonValue | null
     purpose: string
     originalKey: string
     sha256: string
@@ -23215,6 +23264,13 @@ export namespace Prisma {
     id?: boolean
     siteId?: boolean
     filename?: boolean
+    originalFilename?: boolean
+    title?: boolean
+    caption?: boolean
+    description?: boolean
+    defaultAlt?: boolean
+    metadataRevision?: boolean
+    staticPublication?: boolean
     purpose?: boolean
     originalKey?: boolean
     sha256?: boolean
@@ -23233,6 +23289,13 @@ export namespace Prisma {
     id?: boolean
     siteId?: boolean
     filename?: boolean
+    originalFilename?: boolean
+    title?: boolean
+    caption?: boolean
+    description?: boolean
+    defaultAlt?: boolean
+    metadataRevision?: boolean
+    staticPublication?: boolean
     purpose?: boolean
     originalKey?: boolean
     sha256?: boolean
@@ -23251,6 +23314,13 @@ export namespace Prisma {
     id?: boolean
     siteId?: boolean
     filename?: boolean
+    originalFilename?: boolean
+    title?: boolean
+    caption?: boolean
+    description?: boolean
+    defaultAlt?: boolean
+    metadataRevision?: boolean
+    staticPublication?: boolean
     purpose?: boolean
     originalKey?: boolean
     sha256?: boolean
@@ -23269,6 +23339,13 @@ export namespace Prisma {
     id?: boolean
     siteId?: boolean
     filename?: boolean
+    originalFilename?: boolean
+    title?: boolean
+    caption?: boolean
+    description?: boolean
+    defaultAlt?: boolean
+    metadataRevision?: boolean
+    staticPublication?: boolean
     purpose?: boolean
     originalKey?: boolean
     sha256?: boolean
@@ -23282,7 +23359,7 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type MediaAssetOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "siteId" | "filename" | "purpose" | "originalKey" | "sha256" | "mimeType" | "bytes" | "width" | "height" | "derivatives" | "ready" | "createdAt" | "updatedAt", ExtArgs["result"]["mediaAsset"]>
+  export type MediaAssetOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "siteId" | "filename" | "originalFilename" | "title" | "caption" | "description" | "defaultAlt" | "metadataRevision" | "staticPublication" | "purpose" | "originalKey" | "sha256" | "mimeType" | "bytes" | "width" | "height" | "derivatives" | "ready" | "createdAt" | "updatedAt", ExtArgs["result"]["mediaAsset"]>
   export type MediaAssetInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     site?: boolean | SiteDefaultArgs<ExtArgs>
   }
@@ -23302,6 +23379,13 @@ export namespace Prisma {
       id: string
       siteId: string
       filename: string
+      originalFilename: string | null
+      title: string
+      caption: string
+      description: string
+      defaultAlt: string
+      metadataRevision: number
+      staticPublication: Prisma.JsonValue | null
       purpose: string
       originalKey: string
       sha256: string
@@ -23740,6 +23824,13 @@ export namespace Prisma {
     readonly id: FieldRef<"MediaAsset", 'String'>
     readonly siteId: FieldRef<"MediaAsset", 'String'>
     readonly filename: FieldRef<"MediaAsset", 'String'>
+    readonly originalFilename: FieldRef<"MediaAsset", 'String'>
+    readonly title: FieldRef<"MediaAsset", 'String'>
+    readonly caption: FieldRef<"MediaAsset", 'String'>
+    readonly description: FieldRef<"MediaAsset", 'String'>
+    readonly defaultAlt: FieldRef<"MediaAsset", 'String'>
+    readonly metadataRevision: FieldRef<"MediaAsset", 'Int'>
+    readonly staticPublication: FieldRef<"MediaAsset", 'Json'>
     readonly purpose: FieldRef<"MediaAsset", 'String'>
     readonly originalKey: FieldRef<"MediaAsset", 'String'>
     readonly sha256: FieldRef<"MediaAsset", 'String'>
@@ -52760,6 +52851,13 @@ export namespace Prisma {
     id: 'id',
     siteId: 'siteId',
     filename: 'filename',
+    originalFilename: 'originalFilename',
+    title: 'title',
+    caption: 'caption',
+    description: 'description',
+    defaultAlt: 'defaultAlt',
+    metadataRevision: 'metadataRevision',
+    staticPublication: 'staticPublication',
     purpose: 'purpose',
     originalKey: 'originalKey',
     sha256: 'sha256',
@@ -55045,6 +55143,13 @@ export namespace Prisma {
     id?: StringFilter<"MediaAsset"> | string
     siteId?: StringFilter<"MediaAsset"> | string
     filename?: StringFilter<"MediaAsset"> | string
+    originalFilename?: StringNullableFilter<"MediaAsset"> | string | null
+    title?: StringFilter<"MediaAsset"> | string
+    caption?: StringFilter<"MediaAsset"> | string
+    description?: StringFilter<"MediaAsset"> | string
+    defaultAlt?: StringFilter<"MediaAsset"> | string
+    metadataRevision?: IntFilter<"MediaAsset"> | number
+    staticPublication?: JsonNullableFilter<"MediaAsset">
     purpose?: StringFilter<"MediaAsset"> | string
     originalKey?: StringFilter<"MediaAsset"> | string
     sha256?: StringFilter<"MediaAsset"> | string
@@ -55063,6 +55168,13 @@ export namespace Prisma {
     id?: SortOrder
     siteId?: SortOrder
     filename?: SortOrder
+    originalFilename?: SortOrderInput | SortOrder
+    title?: SortOrder
+    caption?: SortOrder
+    description?: SortOrder
+    defaultAlt?: SortOrder
+    metadataRevision?: SortOrder
+    staticPublication?: SortOrderInput | SortOrder
     purpose?: SortOrder
     originalKey?: SortOrder
     sha256?: SortOrder
@@ -55085,6 +55197,13 @@ export namespace Prisma {
     NOT?: MediaAssetWhereInput | MediaAssetWhereInput[]
     siteId?: StringFilter<"MediaAsset"> | string
     filename?: StringFilter<"MediaAsset"> | string
+    originalFilename?: StringNullableFilter<"MediaAsset"> | string | null
+    title?: StringFilter<"MediaAsset"> | string
+    caption?: StringFilter<"MediaAsset"> | string
+    description?: StringFilter<"MediaAsset"> | string
+    defaultAlt?: StringFilter<"MediaAsset"> | string
+    metadataRevision?: IntFilter<"MediaAsset"> | number
+    staticPublication?: JsonNullableFilter<"MediaAsset">
     purpose?: StringFilter<"MediaAsset"> | string
     originalKey?: StringFilter<"MediaAsset"> | string
     sha256?: StringFilter<"MediaAsset"> | string
@@ -55103,6 +55222,13 @@ export namespace Prisma {
     id?: SortOrder
     siteId?: SortOrder
     filename?: SortOrder
+    originalFilename?: SortOrderInput | SortOrder
+    title?: SortOrder
+    caption?: SortOrder
+    description?: SortOrder
+    defaultAlt?: SortOrder
+    metadataRevision?: SortOrder
+    staticPublication?: SortOrderInput | SortOrder
     purpose?: SortOrder
     originalKey?: SortOrder
     sha256?: SortOrder
@@ -55128,6 +55254,13 @@ export namespace Prisma {
     id?: StringWithAggregatesFilter<"MediaAsset"> | string
     siteId?: StringWithAggregatesFilter<"MediaAsset"> | string
     filename?: StringWithAggregatesFilter<"MediaAsset"> | string
+    originalFilename?: StringNullableWithAggregatesFilter<"MediaAsset"> | string | null
+    title?: StringWithAggregatesFilter<"MediaAsset"> | string
+    caption?: StringWithAggregatesFilter<"MediaAsset"> | string
+    description?: StringWithAggregatesFilter<"MediaAsset"> | string
+    defaultAlt?: StringWithAggregatesFilter<"MediaAsset"> | string
+    metadataRevision?: IntWithAggregatesFilter<"MediaAsset"> | number
+    staticPublication?: JsonNullableWithAggregatesFilter<"MediaAsset">
     purpose?: StringWithAggregatesFilter<"MediaAsset"> | string
     originalKey?: StringWithAggregatesFilter<"MediaAsset"> | string
     sha256?: StringWithAggregatesFilter<"MediaAsset"> | string
@@ -58923,6 +59056,13 @@ export namespace Prisma {
   export type MediaAssetCreateInput = {
     id?: string
     filename?: string
+    originalFilename?: string | null
+    title?: string
+    caption?: string
+    description?: string
+    defaultAlt?: string
+    metadataRevision?: number
+    staticPublication?: NullableJsonNullValueInput | InputJsonValue
     purpose?: string
     originalKey: string
     sha256: string
@@ -58941,6 +59081,13 @@ export namespace Prisma {
     id?: string
     siteId: string
     filename?: string
+    originalFilename?: string | null
+    title?: string
+    caption?: string
+    description?: string
+    defaultAlt?: string
+    metadataRevision?: number
+    staticPublication?: NullableJsonNullValueInput | InputJsonValue
     purpose?: string
     originalKey: string
     sha256: string
@@ -58957,6 +59104,13 @@ export namespace Prisma {
   export type MediaAssetUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     filename?: StringFieldUpdateOperationsInput | string
+    originalFilename?: NullableStringFieldUpdateOperationsInput | string | null
+    title?: StringFieldUpdateOperationsInput | string
+    caption?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    defaultAlt?: StringFieldUpdateOperationsInput | string
+    metadataRevision?: IntFieldUpdateOperationsInput | number
+    staticPublication?: NullableJsonNullValueInput | InputJsonValue
     purpose?: StringFieldUpdateOperationsInput | string
     originalKey?: StringFieldUpdateOperationsInput | string
     sha256?: StringFieldUpdateOperationsInput | string
@@ -58975,6 +59129,13 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     siteId?: StringFieldUpdateOperationsInput | string
     filename?: StringFieldUpdateOperationsInput | string
+    originalFilename?: NullableStringFieldUpdateOperationsInput | string | null
+    title?: StringFieldUpdateOperationsInput | string
+    caption?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    defaultAlt?: StringFieldUpdateOperationsInput | string
+    metadataRevision?: IntFieldUpdateOperationsInput | number
+    staticPublication?: NullableJsonNullValueInput | InputJsonValue
     purpose?: StringFieldUpdateOperationsInput | string
     originalKey?: StringFieldUpdateOperationsInput | string
     sha256?: StringFieldUpdateOperationsInput | string
@@ -58992,6 +59153,13 @@ export namespace Prisma {
     id?: string
     siteId: string
     filename?: string
+    originalFilename?: string | null
+    title?: string
+    caption?: string
+    description?: string
+    defaultAlt?: string
+    metadataRevision?: number
+    staticPublication?: NullableJsonNullValueInput | InputJsonValue
     purpose?: string
     originalKey: string
     sha256: string
@@ -59008,6 +59176,13 @@ export namespace Prisma {
   export type MediaAssetUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
     filename?: StringFieldUpdateOperationsInput | string
+    originalFilename?: NullableStringFieldUpdateOperationsInput | string | null
+    title?: StringFieldUpdateOperationsInput | string
+    caption?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    defaultAlt?: StringFieldUpdateOperationsInput | string
+    metadataRevision?: IntFieldUpdateOperationsInput | number
+    staticPublication?: NullableJsonNullValueInput | InputJsonValue
     purpose?: StringFieldUpdateOperationsInput | string
     originalKey?: StringFieldUpdateOperationsInput | string
     sha256?: StringFieldUpdateOperationsInput | string
@@ -59025,6 +59200,13 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     siteId?: StringFieldUpdateOperationsInput | string
     filename?: StringFieldUpdateOperationsInput | string
+    originalFilename?: NullableStringFieldUpdateOperationsInput | string | null
+    title?: StringFieldUpdateOperationsInput | string
+    caption?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    defaultAlt?: StringFieldUpdateOperationsInput | string
+    metadataRevision?: IntFieldUpdateOperationsInput | number
+    staticPublication?: NullableJsonNullValueInput | InputJsonValue
     purpose?: StringFieldUpdateOperationsInput | string
     originalKey?: StringFieldUpdateOperationsInput | string
     sha256?: StringFieldUpdateOperationsInput | string
@@ -63046,6 +63228,13 @@ export namespace Prisma {
     id?: SortOrder
     siteId?: SortOrder
     filename?: SortOrder
+    originalFilename?: SortOrder
+    title?: SortOrder
+    caption?: SortOrder
+    description?: SortOrder
+    defaultAlt?: SortOrder
+    metadataRevision?: SortOrder
+    staticPublication?: SortOrder
     purpose?: SortOrder
     originalKey?: SortOrder
     sha256?: SortOrder
@@ -63060,6 +63249,7 @@ export namespace Prisma {
   }
 
   export type MediaAssetAvgOrderByAggregateInput = {
+    metadataRevision?: SortOrder
     bytes?: SortOrder
     width?: SortOrder
     height?: SortOrder
@@ -63069,6 +63259,12 @@ export namespace Prisma {
     id?: SortOrder
     siteId?: SortOrder
     filename?: SortOrder
+    originalFilename?: SortOrder
+    title?: SortOrder
+    caption?: SortOrder
+    description?: SortOrder
+    defaultAlt?: SortOrder
+    metadataRevision?: SortOrder
     purpose?: SortOrder
     originalKey?: SortOrder
     sha256?: SortOrder
@@ -63085,6 +63281,12 @@ export namespace Prisma {
     id?: SortOrder
     siteId?: SortOrder
     filename?: SortOrder
+    originalFilename?: SortOrder
+    title?: SortOrder
+    caption?: SortOrder
+    description?: SortOrder
+    defaultAlt?: SortOrder
+    metadataRevision?: SortOrder
     purpose?: SortOrder
     originalKey?: SortOrder
     sha256?: SortOrder
@@ -63098,6 +63300,7 @@ export namespace Prisma {
   }
 
   export type MediaAssetSumOrderByAggregateInput = {
+    metadataRevision?: SortOrder
     bytes?: SortOrder
     width?: SortOrder
     height?: SortOrder
@@ -70277,6 +70480,13 @@ export namespace Prisma {
   export type MediaAssetCreateWithoutSiteInput = {
     id?: string
     filename?: string
+    originalFilename?: string | null
+    title?: string
+    caption?: string
+    description?: string
+    defaultAlt?: string
+    metadataRevision?: number
+    staticPublication?: NullableJsonNullValueInput | InputJsonValue
     purpose?: string
     originalKey: string
     sha256: string
@@ -70293,6 +70503,13 @@ export namespace Prisma {
   export type MediaAssetUncheckedCreateWithoutSiteInput = {
     id?: string
     filename?: string
+    originalFilename?: string | null
+    title?: string
+    caption?: string
+    description?: string
+    defaultAlt?: string
+    metadataRevision?: number
+    staticPublication?: NullableJsonNullValueInput | InputJsonValue
     purpose?: string
     originalKey: string
     sha256: string
@@ -71104,6 +71321,13 @@ export namespace Prisma {
     id?: StringFilter<"MediaAsset"> | string
     siteId?: StringFilter<"MediaAsset"> | string
     filename?: StringFilter<"MediaAsset"> | string
+    originalFilename?: StringNullableFilter<"MediaAsset"> | string | null
+    title?: StringFilter<"MediaAsset"> | string
+    caption?: StringFilter<"MediaAsset"> | string
+    description?: StringFilter<"MediaAsset"> | string
+    defaultAlt?: StringFilter<"MediaAsset"> | string
+    metadataRevision?: IntFilter<"MediaAsset"> | number
+    staticPublication?: JsonNullableFilter<"MediaAsset">
     purpose?: StringFilter<"MediaAsset"> | string
     originalKey?: StringFilter<"MediaAsset"> | string
     sha256?: StringFilter<"MediaAsset"> | string
@@ -83109,6 +83333,13 @@ export namespace Prisma {
   export type MediaAssetCreateManySiteInput = {
     id?: string
     filename?: string
+    originalFilename?: string | null
+    title?: string
+    caption?: string
+    description?: string
+    defaultAlt?: string
+    metadataRevision?: number
+    staticPublication?: NullableJsonNullValueInput | InputJsonValue
     purpose?: string
     originalKey: string
     sha256: string
@@ -84043,6 +84274,13 @@ export namespace Prisma {
   export type MediaAssetUpdateWithoutSiteInput = {
     id?: StringFieldUpdateOperationsInput | string
     filename?: StringFieldUpdateOperationsInput | string
+    originalFilename?: NullableStringFieldUpdateOperationsInput | string | null
+    title?: StringFieldUpdateOperationsInput | string
+    caption?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    defaultAlt?: StringFieldUpdateOperationsInput | string
+    metadataRevision?: IntFieldUpdateOperationsInput | number
+    staticPublication?: NullableJsonNullValueInput | InputJsonValue
     purpose?: StringFieldUpdateOperationsInput | string
     originalKey?: StringFieldUpdateOperationsInput | string
     sha256?: StringFieldUpdateOperationsInput | string
@@ -84059,6 +84297,13 @@ export namespace Prisma {
   export type MediaAssetUncheckedUpdateWithoutSiteInput = {
     id?: StringFieldUpdateOperationsInput | string
     filename?: StringFieldUpdateOperationsInput | string
+    originalFilename?: NullableStringFieldUpdateOperationsInput | string | null
+    title?: StringFieldUpdateOperationsInput | string
+    caption?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    defaultAlt?: StringFieldUpdateOperationsInput | string
+    metadataRevision?: IntFieldUpdateOperationsInput | number
+    staticPublication?: NullableJsonNullValueInput | InputJsonValue
     purpose?: StringFieldUpdateOperationsInput | string
     originalKey?: StringFieldUpdateOperationsInput | string
     sha256?: StringFieldUpdateOperationsInput | string
@@ -84075,6 +84320,13 @@ export namespace Prisma {
   export type MediaAssetUncheckedUpdateManyWithoutSiteInput = {
     id?: StringFieldUpdateOperationsInput | string
     filename?: StringFieldUpdateOperationsInput | string
+    originalFilename?: NullableStringFieldUpdateOperationsInput | string | null
+    title?: StringFieldUpdateOperationsInput | string
+    caption?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    defaultAlt?: StringFieldUpdateOperationsInput | string
+    metadataRevision?: IntFieldUpdateOperationsInput | number
+    staticPublication?: NullableJsonNullValueInput | InputJsonValue
     purpose?: StringFieldUpdateOperationsInput | string
     originalKey?: StringFieldUpdateOperationsInput | string
     sha256?: StringFieldUpdateOperationsInput | string

@@ -163,10 +163,11 @@ function PlacementEditor({ apiUrl, siteId, mode }: { apiUrl: string; siteId: str
                 siteId={siteId}
                 label="Изменить"
                 disabled={busy}
-                onSelect={(item) => {
+                currentUse={draft ?? undefined}
+                onSelect={(item, alt) => {
                   setCropOpen(false)
                   setNotice('')
-                  setDraft({ assetId: item.id, alt: draft?.alt ?? '' })
+                  setDraft({ assetId: item.id, alt, ...(draft?.assetId===item.id && draft.crop ? {crop:draft.crop}:{}) })
                 }}
               />
               {draft && (

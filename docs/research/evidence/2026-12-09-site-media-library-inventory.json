@@ -1,0 +1,1635 @@
+{
+  "catalogDigest": "c41c6d9b17c23c2a7c5dd7845e6f9b6a6f4edc6f31a50fb25c87d76dacfa5edb",
+  "artifactId": "c257353be25bbae84af090b59ef017b14302ac99f216c1a51fcafc0082fccd0c",
+  "routeKinds": {
+    "HOME": 1,
+    "GLOBAL_PAGE": 10,
+    "CITY_HOME": 207,
+    "CITY_ADDRESS_CHECK": 207,
+    "CITY_SUPPORT": 207,
+    "CITY_TARIFF_DETAIL": 3805,
+    "NEWS_LIST": 1,
+    "NEWS_CATEGORY": 4,
+    "NEWS_ARTICLE": 10
+  },
+  "sampledPages": [
+    {
+      "path": "/",
+      "kind": "HOME",
+      "status": 200
+    },
+    {
+      "path": "/404",
+      "kind": "NOT_FOUND",
+      "status": 404
+    },
+    {
+      "path": "/faq",
+      "kind": "GLOBAL_PAGE",
+      "status": 200
+    },
+    {
+      "path": "/goroda-obsluzhivaniya",
+      "kind": "GLOBAL_PAGE",
+      "status": 200
+    },
+    {
+      "path": "/kazan",
+      "kind": "CITY_HOME",
+      "status": 200
+    },
+    {
+      "path": "/kazan/geyming-300-lesta",
+      "kind": "CITY_TARIFF_DETAIL",
+      "status": 200
+    },
+    {
+      "path": "/kazan/proverka-podklyucheniya-k-domru-po-adresu",
+      "kind": "CITY_ADDRESS_CHECK",
+      "status": 200
+    },
+    {
+      "path": "/kazan/tehpodderzhka",
+      "kind": "CITY_SUPPORT",
+      "status": 200
+    },
+    {
+      "path": "/lichnyy-kabinet-dom-ru",
+      "kind": "GLOBAL_PAGE",
+      "status": 200
+    },
+    {
+      "path": "/movix",
+      "kind": "GLOBAL_PAGE",
+      "status": 200
+    },
+    {
+      "path": "/news",
+      "kind": "NEWS_LIST",
+      "status": 200
+    },
+    {
+      "path": "/news/category/kompaniya",
+      "kind": "NEWS_CATEGORY",
+      "status": 200
+    },
+    {
+      "path": "/news/category/oborudovanie",
+      "kind": "NEWS_CATEGORY",
+      "status": 200
+    },
+    {
+      "path": "/news/category/tarify",
+      "kind": "NEWS_CATEGORY",
+      "status": 200
+    },
+    {
+      "path": "/news/category/uslugi",
+      "kind": "NEWS_CATEGORY",
+      "status": 200
+    },
+    {
+      "path": "/news/dom-ru-predlagaet-specialnye-uslovija-na-jandeks-360-premium",
+      "kind": "NEWS_ARTICLE",
+      "status": 200
+    },
+    {
+      "path": "/news/multiki-i-ne-tolko-otkrojte-mir-detskogo-kontenta-s-movix-i-dom-ru",
+      "kind": "NEWS_ARTICLE",
+      "status": 200
+    },
+    {
+      "path": "/news/novyj-router-wave-ot-dom-ru",
+      "kind": "NEWS_ARTICLE",
+      "status": 200
+    },
+    {
+      "path": "/news/prilozhenie-umnyj-dom-ru-teper-dostupno-dlja-umnyh-chasov-na-baze-wear-os",
+      "kind": "NEWS_ARTICLE",
+      "status": 200
+    },
+    {
+      "path": "/news/programma-lojalnosti-dom-ru",
+      "kind": "NEWS_ARTICLE",
+      "status": 200
+    },
+    {
+      "path": "/news/provajder-dom-ru-povyshaet-ceny-na-uslugi-s-1-oktjabrja-2024",
+      "kind": "NEWS_ARTICLE",
+      "status": 200
+    },
+    {
+      "path": "/news/provajder-dom-ru-zapustil-onlajn-galereju-v-chest-jubileja-domena-ru",
+      "kind": "NEWS_ARTICLE",
+      "status": 200
+    },
+    {
+      "path": "/news/rasshirjaem-gorizonty-dom-ru-predstavljaet-14-novyh-telekanalov",
+      "kind": "NEWS_ARTICLE",
+      "status": 200
+    },
+    {
+      "path": "/news/tarif-klassnyj-internet-dlja-ucheby-i-razvlechenij",
+      "kind": "NEWS_ARTICLE",
+      "status": 200
+    },
+    {
+      "path": "/news/tarify-zasmotris-s-kinoteatrami-tv-pristavkoj-i-50-skidkoj-na-2-mesjaca",
+      "kind": "NEWS_ARTICLE",
+      "status": 200
+    },
+    {
+      "path": "/official-site-domru",
+      "kind": "GLOBAL_PAGE",
+      "status": 200
+    },
+    {
+      "path": "/politika-konfidencialnosti",
+      "kind": "GLOBAL_PAGE",
+      "status": 200
+    },
+    {
+      "path": "/politika-obrabotki-faylov-cookie",
+      "kind": "GLOBAL_PAGE",
+      "status": 200
+    },
+    {
+      "path": "/proverit-skorost-interneta",
+      "kind": "GLOBAL_PAGE",
+      "status": 200
+    },
+    {
+      "path": "/soglasie-na-obrabotku-personalnyh-dannyh",
+      "kind": "GLOBAL_PAGE",
+      "status": 200
+    },
+    {
+      "path": "/wifi-router",
+      "kind": "GLOBAL_PAGE",
+      "status": 200
+    }
+  ],
+  "classification": {
+    "site-icon": 5,
+    "content-raster": 102,
+    "interface-icon": 202,
+    "content-vector": 4,
+    "responsive-variant": 23,
+    "decorative-background": 6,
+    "unused-design-export": 9
+  },
+  "verifiedStaticFiles": 129,
+  "originals": [
+    {
+      "paths": [
+        "/images/account/v1/app-screen-ebba0b7b3ccd1ae5.jpg",
+        "/images/support/v1/app-ebba0b7b3ccd1ae560d57b38.jpg"
+      ],
+      "sha256": "ebba0b7b3ccd1ae560d57b38798b988614c4acd797d53b712d1f01922bb27bdf",
+      "bytes": 318130,
+      "role": "content-raster",
+      "variants": [],
+      "samplePage": "/lichnyy-kabinet-dom-ru",
+      "sampleSrc": "/images/account/v1/app-screen-ebba0b7b3ccd1ae5.jpg"
+    },
+    {
+      "paths": [
+        "/images/account/v1/appgallery.png"
+      ],
+      "sha256": "38ca83e6712bd4f1e40c383715b8f83e5ceed444592bf99eff629f8953587f6b",
+      "bytes": 2027,
+      "role": "content-raster",
+      "variants": [],
+      "defaultAlt": "AppGallery",
+      "samplePage": "/lichnyy-kabinet-dom-ru",
+      "sampleSrc": "/images/account/v1/appgallery.png"
+    },
+    {
+      "paths": [
+        "/images/account/v1/business-illustration-9f23973c7882b747.png"
+      ],
+      "sha256": "9f23973c7882b747014b45e1c6bb6f9888282beec02ab15451473871a54d57ad",
+      "bytes": 85253,
+      "role": "content-raster",
+      "variants": [],
+      "defaultAlt": "CRM и ip-телефония",
+      "samplePage": "/lichnyy-kabinet-dom-ru",
+      "sampleSrc": "/images/account/v1/business-illustration-9f23973c7882b747.png"
+    },
+    {
+      "paths": [
+        "/images/account/v1/capabilities-overview-1e6afb354b5163bd.png"
+      ],
+      "sha256": "1e6afb354b5163bd946c0213514260549a114e7a4559aa25f82c799a397e9a72",
+      "bytes": 308451,
+      "role": "content-raster",
+      "variants": [],
+      "defaultAlt": "Главная страница личного кабинета Дом ру",
+      "samplePage": "/lichnyy-kabinet-dom-ru",
+      "sampleSrc": "/images/account/v1/capabilities-overview-1e6afb354b5163bd.png"
+    },
+    {
+      "paths": [
+        "/images/account/v1/google-play.png"
+      ],
+      "sha256": "b766aaaa49ad7a01668d9a09bd68e23a40cc51e42b4daa84582f7b2786a9668d",
+      "bytes": 2757,
+      "role": "content-raster",
+      "variants": [],
+      "defaultAlt": "Google Play",
+      "samplePage": "/lichnyy-kabinet-dom-ru",
+      "sampleSrc": "/images/account/v1/google-play.png"
+    },
+    {
+      "paths": [
+        "/images/account/v1/hero-login-07434dabcc931648.png"
+      ],
+      "sha256": "07434dabcc931648b1e46130d82cfe9d5c4fa06112c47e62daf6b6160b2e5314",
+      "bytes": 9134,
+      "role": "content-raster",
+      "variants": [],
+      "defaultAlt": "Меню входа в ЛК Дом.ру",
+      "samplePage": "/lichnyy-kabinet-dom-ru",
+      "sampleSrc": "/images/account/v1/hero-login-07434dabcc931648.png"
+    },
+    {
+      "paths": [
+        "/images/account/v1/interface-dashboard-f6a48fbd3d7e55aa.png"
+      ],
+      "sha256": "f6a48fbd3d7e55aa5334180772e32342974bfa80b4c768754aa433fe7eabd2c9",
+      "bytes": 273134,
+      "role": "content-raster",
+      "variants": [],
+      "defaultAlt": "Меню личного кабинета Дом ру",
+      "samplePage": "/lichnyy-kabinet-dom-ru",
+      "sampleSrc": "/images/account/v1/interface-dashboard-f6a48fbd3d7e55aa.png"
+    },
+    {
+      "paths": [
+        "/images/account/v1/interface-top-menu-138569ced478da72.png"
+      ],
+      "sha256": "138569ced478da72af2e1a9d5e5ad3e994862d2a77cf596ec9586cf5939dcbe5",
+      "bytes": 9885,
+      "role": "content-raster",
+      "variants": [],
+      "defaultAlt": "Меню личного кабинета Дом ру",
+      "samplePage": "/lichnyy-kabinet-dom-ru",
+      "sampleSrc": "/images/account/v1/interface-top-menu-138569ced478da72.png"
+    },
+    {
+      "paths": [
+        "/images/account/v1/login-entry-ba7d0402929b891d.png"
+      ],
+      "sha256": "ba7d0402929b891d2480fef774ebf4a2fd68a5480a6915a5ceb8c7188eab2f78",
+      "bytes": 18085,
+      "role": "content-raster",
+      "variants": [],
+      "defaultAlt": "Кнопка для входа в ЛК Дом.ру",
+      "samplePage": "/lichnyy-kabinet-dom-ru",
+      "sampleSrc": "/images/account/v1/login-entry-ba7d0402929b891d.png"
+    },
+    {
+      "paths": [
+        "/images/account/v1/password-recovery-a24ac5d2ec3421bc.png"
+      ],
+      "sha256": "a24ac5d2ec3421bc8d245e45ff367a897db8c44f86638f3919525bf9b25f87c6",
+      "bytes": 11794,
+      "role": "content-raster",
+      "variants": [],
+      "defaultAlt": "Восстановить пароль к личному кабинету Домру",
+      "samplePage": "/lichnyy-kabinet-dom-ru",
+      "sampleSrc": "/images/account/v1/password-recovery-a24ac5d2ec3421bc.png"
+    },
+    {
+      "paths": [
+        "/images/account/v1/payment-screen-7567984a98709ba6.png"
+      ],
+      "sha256": "7567984a98709ba6339db0554d06e6765e8ccf570a6ee76bee349c1180a022e3",
+      "bytes": 32153,
+      "role": "content-raster",
+      "variants": [],
+      "defaultAlt": "Оплата Домру через личный кабинет",
+      "samplePage": "/lichnyy-kabinet-dom-ru",
+      "sampleSrc": "/images/account/v1/payment-screen-7567984a98709ba6.png"
+    },
+    {
+      "paths": [
+        "/images/account/v1/promised-payment-screen-4c3db734fc9bd330.png"
+      ],
+      "sha256": "4c3db734fc9bd330531e92680a3012c58d9be2844902b4f03dfa45b496992a00",
+      "bytes": 9189,
+      "role": "content-raster",
+      "variants": [],
+      "defaultAlt": "Как получить обещанный платеж в кабинете Дом ру",
+      "samplePage": "/lichnyy-kabinet-dom-ru",
+      "sampleSrc": "/images/account/v1/promised-payment-screen-4c3db734fc9bd330.png"
+    },
+    {
+      "paths": [
+        "/images/account/v1/registration-request-a95efec9a128c7cf.png"
+      ],
+      "sha256": "a95efec9a128c7cfe81d3ca65b58034e3bdaceb6936230c0fb1e55ca83b37019",
+      "bytes": 60984,
+      "role": "content-raster",
+      "variants": [],
+      "defaultAlt": "Оставить заявку на подключение к Дом ру",
+      "samplePage": "/lichnyy-kabinet-dom-ru",
+      "sampleSrc": "/images/account/v1/registration-request-a95efec9a128c7cf.png"
+    },
+    {
+      "paths": [
+        "/images/account/v1/rustore.png"
+      ],
+      "sha256": "62fe8c55495bdf4971c6d9db2608359ae7699c52ab3ee710d6ebf913b1929d29",
+      "bytes": 2820,
+      "role": "content-raster",
+      "variants": [],
+      "defaultAlt": "RuStore",
+      "samplePage": "/lichnyy-kabinet-dom-ru",
+      "sampleSrc": "/images/account/v1/rustore.png"
+    },
+    {
+      "paths": [
+        "/images/account/v1/suspension-screen-7eeb4216491ca286.png"
+      ],
+      "sha256": "7eeb4216491ca286b594e66ac17c8c300cddda552d6472b1768e952be6cfb2f6",
+      "bytes": 17248,
+      "role": "content-raster",
+      "variants": [],
+      "defaultAlt": "Как приостановить договор в кабинете Дом ру",
+      "samplePage": "/lichnyy-kabinet-dom-ru",
+      "sampleSrc": "/images/account/v1/suspension-screen-7eeb4216491ca286.png"
+    },
+    {
+      "paths": [
+        "/images/account/v1/termination-entry-fe49b7268207cd11.png"
+      ],
+      "sha256": "fe49b7268207cd11c4399f7e26cd3ed036a38ed829d76670eeca7b6cb5164132",
+      "bytes": 7219,
+      "role": "content-raster",
+      "variants": [],
+      "defaultAlt": "Где расторгнуть договор с дом ру",
+      "samplePage": "/lichnyy-kabinet-dom-ru",
+      "sampleSrc": "/images/account/v1/termination-entry-fe49b7268207cd11.png"
+    },
+    {
+      "paths": [
+        "/images/account/v1/termination-screen-3136d94f64633cf0.png"
+      ],
+      "sha256": "3136d94f64633cf01f6712d24a164190d3b7902cb5b6db5a75e60da92e8f2dba",
+      "bytes": 16001,
+      "role": "content-raster",
+      "variants": [],
+      "defaultAlt": "Расторгнуть договор с Домру",
+      "samplePage": "/lichnyy-kabinet-dom-ru",
+      "sampleSrc": "/images/account/v1/termination-screen-3136d94f64633cf0.png"
+    },
+    {
+      "paths": [
+        "/images/figma/domru-logo.png",
+        "/images/support/v1/brand-6513a291f1b65495c13e0b7d.png"
+      ],
+      "sha256": "6513a291f1b65495c13e0b7dee25793c6ec994bce57166b543c6dad06f4b126f",
+      "bytes": 422711,
+      "role": "content-raster",
+      "variants": [
+        {
+          "path": "/images/home-variants/domru-logo-112.webp",
+          "sha256": "a4797705ad9bc4d93ae9a8fb6da965734dd0241717458121a1f8134e467bd945",
+          "bytes": 3426
+        },
+        {
+          "path": "/images/home-variants/domru-logo-224.webp",
+          "sha256": "b615b6911ad0a10f2de686a8b6e32355c35d224fb0e5afd89044eb021672ad62",
+          "bytes": 8698
+        },
+        {
+          "path": "/images/home-variants/domru-logo-336.webp",
+          "sha256": "f760d424aed12096a09c43b3f07fbde1aeb149600e66dc7739e9eea7fab783d3",
+          "bytes": 15114
+        },
+        {
+          "path": "/images/home-variants/domru-logo-448.webp",
+          "sha256": "7d25c9bd09bd5857f20a7642be0e19f9031e7340869d0a6399e992f660222cea",
+          "bytes": 24218
+        }
+      ],
+      "samplePage": "/kazan/tehpodderzhka",
+      "sampleSrc": "/images/support/v1/brand-6513a291f1b65495c13e0b7d.png"
+    },
+    {
+      "paths": [
+        "/images/figma/home-hero.png"
+      ],
+      "sha256": "ca91ea509844d4997a0a3fbd6e54ec3b8370bdda865aaf1bbc755a49507b1773",
+      "bytes": 1336691,
+      "role": "content-raster",
+      "variants": [
+        {
+          "path": "/images/home-variants/home-hero-1080.webp",
+          "sha256": "6d33813a146ec7c2fa8ec8cd9ff8cadd2fb20a375f67470b60879e4b7db3d8eb",
+          "bytes": 52564
+        },
+        {
+          "path": "/images/home-variants/home-hero-1448.webp",
+          "sha256": "b0c3062662ea75753bffa2411806d94704fea0836e6ef423b997744e00abaafe",
+          "bytes": 77354
+        },
+        {
+          "path": "/images/home-variants/home-hero-480.webp",
+          "sha256": "e54f8431235f31e5218febdf3381aef14297a286e60134ce6da5f0c1b5719084",
+          "bytes": 16890
+        },
+        {
+          "path": "/images/home-variants/home-hero-720.webp",
+          "sha256": "4d2d723bff484ed62f486c724531eb0eb136649ad21481b2175736dfe1a18b09",
+          "bytes": 29216
+        }
+      ],
+      "defaultAlt": "Wi-Fi-роутер, ТВ-приставка и пульт для домашнего подключения",
+      "samplePage": "/kazan",
+      "sampleSrc": "/images/home-variants/home-hero-1448.webp"
+    },
+    {
+      "paths": [
+        "/images/general-home/address-house.png"
+      ],
+      "sha256": "bd7ccee43505d77bf0e763fa635a21d447f17c0ba21fc4a1f1003e544a85f6eb",
+      "bytes": 974519,
+      "role": "content-raster",
+      "variants": [
+        {
+          "path": "/images/home-variants/address-house-320.webp",
+          "sha256": "e535af81657fb3392289df4bb5e884371b798de5bb24fc261e7d3d761d85b8d3",
+          "bytes": 19258
+        },
+        {
+          "path": "/images/home-variants/address-house-640.webp",
+          "sha256": "84c45d78e3457a421b248b42a27895e83ec536c8bb3f8cf9a257946ad112447e",
+          "bytes": 43338
+        },
+        {
+          "path": "/images/home-variants/address-house-960.webp",
+          "sha256": "9b025b06bafe12985168391b0b8c30e3ea62600b070c7bb1866179b71b32d01f",
+          "bytes": 77038
+        }
+      ],
+      "defaultAlt": "Дом и отметка проверки подключения на карте",
+      "samplePage": "/kazan/geyming-300-lesta",
+      "sampleSrc": "/images/general-home/address-house.png"
+    },
+    {
+      "paths": [
+        "/images/general-home/cinema-amediateka.svg"
+      ],
+      "sha256": "e64955ef66636c912bd9b3debf109de2f594f02d38fff4e97740f1a96b7ab5ac",
+      "bytes": 2116,
+      "role": "content-vector",
+      "variants": [
+        {
+          "path": "/images/general-home/cinema-compact-amediateka.svg",
+          "sha256": "38b945a29ac8fa6a9cf454e339e2453232398d8f6579eb97774ffbbc60640824",
+          "bytes": 2124
+        }
+      ],
+      "defaultAlt": "Amediateka",
+      "samplePage": "/",
+      "sampleSrc": "/images/general-home/cinema-amediateka.svg"
+    },
+    {
+      "paths": [
+        "/images/general-home/cinema-ivi.svg"
+      ],
+      "sha256": "56dab45ab6614a12a11ea3bfeb4bf22b8e235c62b2c63e7086b5e3098a81bda3",
+      "bytes": 3657,
+      "role": "content-vector",
+      "variants": [],
+      "defaultAlt": "Иви",
+      "samplePage": "/",
+      "sampleSrc": "/images/general-home/cinema-ivi.svg"
+    },
+    {
+      "paths": [
+        "/images/general-home/cinema-kinopoisk.png"
+      ],
+      "sha256": "80597bc0722eb13e1f2e064ca8bb1346b5a42a482acf3ab0ed31cd34e19d6981",
+      "bytes": 258158,
+      "role": "content-raster",
+      "variants": [
+        {
+          "path": "/images/home-variants/cinema-kinopoisk-176.webp",
+          "sha256": "166bc21928289bd8378a381dad79095ae9ebd07b1b39f35cfa5d58069554d07f",
+          "bytes": 6136
+        },
+        {
+          "path": "/images/home-variants/cinema-kinopoisk-264.webp",
+          "sha256": "0b025a27e878021abdd6a59fcb3dcda9d3e5de18e3629e475aeb4dcaca0b1079",
+          "bytes": 9724
+        },
+        {
+          "path": "/images/home-variants/cinema-kinopoisk-88.webp",
+          "sha256": "53a9d5f9095d6724d5f539a39bbc4d4c42f8e9c748581170d7d75b5e849ac636",
+          "bytes": 2028
+        }
+      ],
+      "defaultAlt": "Кинопоиск",
+      "samplePage": "/",
+      "sampleSrc": "/images/home-variants/cinema-kinopoisk-264.webp"
+    },
+    {
+      "paths": [
+        "/images/general-home/cinema-okko.svg"
+      ],
+      "sha256": "7c97d98403991ff0e7558aad71e74f4fb3b3927b022caefa1dc26310ac926f22",
+      "bytes": 2421,
+      "role": "content-vector",
+      "variants": [],
+      "defaultAlt": "Okko",
+      "samplePage": "/",
+      "sampleSrc": "/images/general-home/cinema-okko.svg"
+    },
+    {
+      "paths": [
+        "/images/general-home/cinema-premier.svg"
+      ],
+      "sha256": "fda7ac30790476842ef7659763c3a0879c6468f698604a9931dbcb4549aaafa8",
+      "bytes": 6757,
+      "role": "content-vector",
+      "variants": [
+        {
+          "path": "/images/general-home/cinema-compact-premier.svg",
+          "sha256": "eaddf5dd436e4896544e848bf23a7c8808ccc47a9c9eb37689bd42cbf4e27cd2",
+          "bytes": 6813
+        }
+      ],
+      "defaultAlt": "PREMIER",
+      "samplePage": "/",
+      "sampleSrc": "/images/general-home/cinema-premier.svg"
+    },
+    {
+      "paths": [
+        "/images/general-home/cinema-start.png"
+      ],
+      "sha256": "c679d8a4a24fc345b348c980dc0385e4b7fdf1730cc12b1659d4463e448e16b0",
+      "bytes": 3590,
+      "role": "content-raster",
+      "variants": [
+        {
+          "path": "/images/home-variants/cinema-start-176.webp",
+          "sha256": "3adecd622bfbbd7328a40123fafc26af848713bd009d98f28044a7f58c6a18eb",
+          "bytes": 2810
+        },
+        {
+          "path": "/images/home-variants/cinema-start-264.webp",
+          "sha256": "d284a442fa7152276595b4bc1240119cd38cc9b8f0cbb3cb23fc07546f65ec12",
+          "bytes": 4148
+        },
+        {
+          "path": "/images/home-variants/cinema-start-88.webp",
+          "sha256": "32b635ebc76f007dc2bd2adfc2104e456e0f2ab10c8d407fb76c1ad2a96fe470",
+          "bytes": 1316
+        }
+      ],
+      "defaultAlt": "START",
+      "samplePage": "/",
+      "sampleSrc": "/images/home-variants/cinema-start-264.webp"
+    },
+    {
+      "paths": [
+        "/images/general-home/movix-devices.png"
+      ],
+      "sha256": "985d75fa32de125810f921d041b390dcb25b42be1184a58d2560e40cc604e832",
+      "bytes": 1298086,
+      "role": "content-raster",
+      "variants": [
+        {
+          "path": "/images/home-variants/movix-devices-1080.webp",
+          "sha256": "d32ff73ceb3ce92acfc8f6b0c887035a5c11dad8996f570e4f6a15302699a190",
+          "bytes": 140432
+        },
+        {
+          "path": "/images/home-variants/movix-devices-1586.webp",
+          "sha256": "9c8a45ea6c93df9cf9788efc2bec9e12ec277461656cf08794dfc00364c34468",
+          "bytes": 239842
+        },
+        {
+          "path": "/images/home-variants/movix-devices-360.webp",
+          "sha256": "abf56658f96e315e4836fb593cd1314bf91f95a7da9063ce13ad044abd9f5caf",
+          "bytes": 26558
+        },
+        {
+          "path": "/images/home-variants/movix-devices-720.webp",
+          "sha256": "bc030e094bf7f6ec3f6c5cf48e1ec59058a132dbd700e814072c107d81ac46d5",
+          "bytes": 72926
+        }
+      ],
+      "defaultAlt": "Устройства для просмотра Movix",
+      "samplePage": "/",
+      "sampleSrc": "/images/home-variants/movix-devices-1586.webp"
+    },
+    {
+      "paths": [
+        "/images/home-connection-equipment.webp"
+      ],
+      "sha256": "ac3327316580d47252831d0465bfa9a50eae42cbfa6bb9f8457b8e8c5740ea90",
+      "bytes": 15230,
+      "role": "content-raster",
+      "variants": [],
+      "samplePage": "/",
+      "sampleSrc": "/images/home-connection-equipment.webp"
+    },
+    {
+      "paths": [
+        "/images/movix/v1/about-archive.webp"
+      ],
+      "sha256": "c7efcf7144a45bad09307415e4ae119da20ade8194ca7ce14a50e1a53396e161",
+      "bytes": 41186,
+      "role": "content-raster",
+      "variants": [],
+      "samplePage": "/movix",
+      "sampleSrc": "/images/movix/v1/about-archive.webp"
+    },
+    {
+      "paths": [
+        "/images/movix/v1/about-channels.webp"
+      ],
+      "sha256": "02f264546345abd3c579d61036c4c4fa4e4417ccf443c08d6aed4fee380b859f",
+      "bytes": 74494,
+      "role": "content-raster",
+      "variants": [],
+      "samplePage": "/movix",
+      "sampleSrc": "/images/movix/v1/about-channels.webp"
+    },
+    {
+      "paths": [
+        "/images/movix/v1/about-devices.webp"
+      ],
+      "sha256": "eb7abdf906075dcdec43a8d0ec09853889de98201230050e0330ef6b9d724050",
+      "bytes": 145104,
+      "role": "content-raster",
+      "variants": [],
+      "samplePage": "/movix",
+      "sampleSrc": "/images/movix/v1/about-devices.webp"
+    },
+    {
+      "paths": [
+        "/images/movix/v1/about-films.webp"
+      ],
+      "sha256": "dbdea6ed65cf03a6a3b89ff00fec78ec5d381da2d24ce2634dedf6edba8499e3",
+      "bytes": 180700,
+      "role": "content-raster",
+      "variants": [],
+      "samplePage": "/movix",
+      "sampleSrc": "/images/movix/v1/about-films.webp"
+    },
+    {
+      "paths": [
+        "/images/movix/v1/android.webp"
+      ],
+      "sha256": "0ed36426f49394c2bd81cba7412fa788334c49112215b097d4a1c4eb4e7443d1",
+      "bytes": 72298,
+      "role": "content-raster",
+      "variants": [],
+      "samplePage": "/movix",
+      "sampleSrc": "/images/movix/v1/android.webp"
+    },
+    {
+      "paths": [
+        "/images/movix/v1/bluetooth.webp"
+      ],
+      "sha256": "15474e2fc1278c7cbed5d018744c1386cba6c8b81d5311e0a48c472280022040",
+      "bytes": 91862,
+      "role": "content-raster",
+      "variants": [],
+      "samplePage": "/movix",
+      "sampleSrc": "/images/movix/v1/bluetooth.webp"
+    },
+    {
+      "paths": [
+        "/images/movix/v1/category-kids.webp"
+      ],
+      "sha256": "536baf53a1489986657273303f2c3733be5551f7084eaac896f229c67c08bf0f",
+      "bytes": 44166,
+      "role": "content-raster",
+      "variants": [],
+      "samplePage": "/movix",
+      "sampleSrc": "/images/movix/v1/category-kids.webp"
+    },
+    {
+      "paths": [
+        "/images/movix/v1/category-knowledge.webp"
+      ],
+      "sha256": "274b6b3cbbf144c3fffde594b4f400a7a28df6a036f70e15618c38fe60055681",
+      "bytes": 53020,
+      "role": "content-raster",
+      "variants": [],
+      "samplePage": "/movix",
+      "sampleSrc": "/images/movix/v1/category-knowledge.webp"
+    },
+    {
+      "paths": [
+        "/images/movix/v1/category-main.webp"
+      ],
+      "sha256": "954c0f1f81b4b9986306e0c66ae1927a69a80889cff6c135f963cb92253bf9f3",
+      "bytes": 39712,
+      "role": "content-raster",
+      "variants": [],
+      "samplePage": "/movix",
+      "sampleSrc": "/images/movix/v1/category-main.webp"
+    },
+    {
+      "paths": [
+        "/images/movix/v1/category-movies.webp"
+      ],
+      "sha256": "39b0938df0cace99a7699e5f16427b346dbe2c9fba71b6084e2923434a6eed55",
+      "bytes": 35158,
+      "role": "content-raster",
+      "variants": [],
+      "samplePage": "/movix",
+      "sampleSrc": "/images/movix/v1/category-movies.webp"
+    },
+    {
+      "paths": [
+        "/images/movix/v1/category-music.webp"
+      ],
+      "sha256": "e1aac83295e45422b9accaff48ad4b56dea0a14c0e528ccd6ba9356e08316b1b",
+      "bytes": 40466,
+      "role": "content-raster",
+      "variants": [],
+      "samplePage": "/movix",
+      "sampleSrc": "/images/movix/v1/category-music.webp"
+    },
+    {
+      "paths": [
+        "/images/movix/v1/category-sports.webp"
+      ],
+      "sha256": "32979ffc53ac4fa32ebf97e7dc41d785061d10550f1849ac3d1c5231f1565c96",
+      "bytes": 40962,
+      "role": "content-raster",
+      "variants": [],
+      "samplePage": "/movix",
+      "sampleSrc": "/images/movix/v1/category-sports.webp"
+    },
+    {
+      "paths": [
+        "/images/movix/v1/channel-carousel.webp"
+      ],
+      "sha256": "1088ab8fc1486def46e0b788f2a59bc1dbce476b3058dcb0c3155111d8faa357",
+      "bytes": 7496,
+      "role": "content-raster",
+      "variants": [],
+      "defaultAlt": "Карусель",
+      "samplePage": "/movix",
+      "sampleSrc": "/images/movix/v1/channel-carousel.webp"
+    },
+    {
+      "paths": [
+        "/images/movix/v1/channel-domashniy.webp"
+      ],
+      "sha256": "b095f1a94fc9970a3ab24cd2dc62909b1ceaa56f54187ad48fed061d1cb06a07",
+      "bytes": 6828,
+      "role": "content-raster",
+      "variants": [],
+      "defaultAlt": "Домашний",
+      "samplePage": "/movix",
+      "sampleSrc": "/images/movix/v1/channel-domashniy.webp"
+    },
+    {
+      "paths": [
+        "/images/movix/v1/channel-fifth.webp"
+      ],
+      "sha256": "22ffdfd8f9f165fe8ff8a0676e8514c3495e481d9b893792e6f68a4d7a30a09f",
+      "bytes": 21236,
+      "role": "content-raster",
+      "variants": [],
+      "defaultAlt": "Пятый канал",
+      "samplePage": "/movix",
+      "sampleSrc": "/images/movix/v1/channel-fifth.webp"
+    },
+    {
+      "paths": [
+        "/images/movix/v1/channel-first.webp"
+      ],
+      "sha256": "9cb8c277bc730cfc33d1b365f55cde53a0ae6085f2713f49f7bfd84173ab01f9",
+      "bytes": 5690,
+      "role": "content-raster",
+      "variants": [],
+      "defaultAlt": "Первый канал HD",
+      "samplePage": "/movix",
+      "sampleSrc": "/images/movix/v1/channel-first.webp"
+    },
+    {
+      "paths": [
+        "/images/movix/v1/channel-friday.webp"
+      ],
+      "sha256": "8b18cf89e506142e4349faffdb9583c9cb3b84f6711f37d592cd3a038183f4ce",
+      "bytes": 15200,
+      "role": "content-raster",
+      "variants": [],
+      "defaultAlt": "Пятница",
+      "samplePage": "/movix",
+      "sampleSrc": "/images/movix/v1/channel-friday.webp"
+    },
+    {
+      "paths": [
+        "/images/movix/v1/channel-match.webp"
+      ],
+      "sha256": "6f80969dc25e42f9b7169f1812c7e37d46656f340c30fb552e4ed26397c0a556",
+      "bytes": 6406,
+      "role": "content-raster",
+      "variants": [],
+      "defaultAlt": "Матч ТВ",
+      "samplePage": "/movix",
+      "sampleSrc": "/images/movix/v1/channel-match.webp"
+    },
+    {
+      "paths": [
+        "/images/movix/v1/channel-mosfilm.webp"
+      ],
+      "sha256": "e888770a6fea1630daaaf1c9a52a253afce4689bbbc613cd398c18f2c4901e81",
+      "bytes": 8082,
+      "role": "content-raster",
+      "variants": [],
+      "defaultAlt": "Мосфильм. Золотая коллекция HD",
+      "samplePage": "/movix",
+      "sampleSrc": "/images/movix/v1/channel-mosfilm.webp"
+    },
+    {
+      "paths": [
+        "/images/movix/v1/channel-ntv.webp"
+      ],
+      "sha256": "22ec1ad3006540ab511dd007691179d5a1b35372900c3ae478622320fdc37727",
+      "bytes": 6888,
+      "role": "content-raster",
+      "variants": [],
+      "defaultAlt": "НТВ",
+      "samplePage": "/movix",
+      "sampleSrc": "/images/movix/v1/channel-ntv.webp"
+    },
+    {
+      "paths": [
+        "/images/movix/v1/channel-ren.webp"
+      ],
+      "sha256": "c08cf7fcc2e9a9afde78a2e01f1af242a68a9362812072542d557b1b73ed8d4f",
+      "bytes": 23040,
+      "role": "content-raster",
+      "variants": [],
+      "defaultAlt": "РЕН ТВ",
+      "samplePage": "/movix",
+      "sampleSrc": "/images/movix/v1/channel-ren.webp"
+    },
+    {
+      "paths": [
+        "/images/movix/v1/channel-russia-1.webp"
+      ],
+      "sha256": "ae38d70bb7eb0e3eee670222684bd37d92c12ac3c85738a5b098755d5eb5bc3b",
+      "bytes": 7188,
+      "role": "content-raster",
+      "variants": [],
+      "defaultAlt": "Россия 1",
+      "samplePage": "/movix",
+      "sampleSrc": "/images/movix/v1/channel-russia-1.webp"
+    },
+    {
+      "paths": [
+        "/images/movix/v1/channel-russia-24.webp"
+      ],
+      "sha256": "788dac105785b061ad0be19ebdde38fa45467e0a5c6cdb963b2cb60576709914",
+      "bytes": 21918,
+      "role": "content-raster",
+      "variants": [],
+      "defaultAlt": "Россия 24",
+      "samplePage": "/movix",
+      "sampleSrc": "/images/movix/v1/channel-russia-24.webp"
+    },
+    {
+      "paths": [
+        "/images/movix/v1/channel-russia-k.webp"
+      ],
+      "sha256": "1bae50408517891436e39590b375a58f3356f1255f8d08e7c22232a704959f11",
+      "bytes": 23972,
+      "role": "content-raster",
+      "variants": [],
+      "defaultAlt": "Россия К",
+      "samplePage": "/movix",
+      "sampleSrc": "/images/movix/v1/channel-russia-k.webp"
+    },
+    {
+      "paths": [
+        "/images/movix/v1/channel-sts.webp"
+      ],
+      "sha256": "e401fdf7a14cfe5a3f24ce18b380a14a55911b9220a297efbcd0c3b429c57bb4",
+      "bytes": 6308,
+      "role": "content-raster",
+      "variants": [],
+      "defaultAlt": "СТС",
+      "samplePage": "/movix",
+      "sampleSrc": "/images/movix/v1/channel-sts.webp"
+    },
+    {
+      "paths": [
+        "/images/movix/v1/channel-tnt.webp"
+      ],
+      "sha256": "02d7b6ca7975f52203c56d8475bcfc48e93468cc2fe86872ecd6d2b7bfb21a02",
+      "bytes": 7038,
+      "role": "content-raster",
+      "variants": [],
+      "defaultAlt": "ТНТ",
+      "samplePage": "/movix",
+      "sampleSrc": "/images/movix/v1/channel-tnt.webp"
+    },
+    {
+      "paths": [
+        "/images/movix/v1/channel-tv-3.webp"
+      ],
+      "sha256": "23034de6d5cec2b31d43510f50ac2f55db41e85fa13cc8ff50e53ca80178b11b",
+      "bytes": 20472,
+      "role": "content-raster",
+      "variants": [],
+      "defaultAlt": "ТВ-3",
+      "samplePage": "/movix",
+      "sampleSrc": "/images/movix/v1/channel-tv-3.webp"
+    },
+    {
+      "paths": [
+        "/images/movix/v1/cinema-amediateka.webp"
+      ],
+      "sha256": "fe75e96b96c7b775ec3e50d7bb0c69f805b0bac033eed94a589eac62fbc2975c",
+      "bytes": 27924,
+      "role": "content-raster",
+      "variants": [],
+      "samplePage": "/movix",
+      "sampleSrc": "/images/movix/v1/cinema-amediateka.webp"
+    },
+    {
+      "paths": [
+        "/images/movix/v1/cinema-dorama.webp"
+      ],
+      "sha256": "d9659f0aad6df7e4fbc7100b795eacf63d68de11299262db7ccfc656ed556816",
+      "bytes": 36912,
+      "role": "content-raster",
+      "variants": [],
+      "samplePage": "/movix",
+      "sampleSrc": "/images/movix/v1/cinema-dorama.webp"
+    },
+    {
+      "paths": [
+        "/images/movix/v1/cinema-ivi.webp"
+      ],
+      "sha256": "4f80435e251820900db3caccec126c6146303b8ff13bb2d216f418928f5d451e",
+      "bytes": 32952,
+      "role": "content-raster",
+      "variants": [],
+      "samplePage": "/movix",
+      "sampleSrc": "/images/movix/v1/cinema-ivi.webp"
+    },
+    {
+      "paths": [
+        "/images/movix/v1/cinema-kinopoisk.webp"
+      ],
+      "sha256": "533a8b222334ff2f25868673b9b8cf1979485cc0ffeda6ee6be95c750d79d39d",
+      "bytes": 36692,
+      "role": "content-raster",
+      "variants": [],
+      "samplePage": "/movix",
+      "sampleSrc": "/images/movix/v1/cinema-kinopoisk.webp"
+    },
+    {
+      "paths": [
+        "/images/movix/v1/cinema-okko.webp"
+      ],
+      "sha256": "1d3245fc061b21b3a5423ea086be7707e2e6bb9921174558a6c757284fa06002",
+      "bytes": 35942,
+      "role": "content-raster",
+      "variants": [],
+      "samplePage": "/movix",
+      "sampleSrc": "/images/movix/v1/cinema-okko.webp"
+    },
+    {
+      "paths": [
+        "/images/movix/v1/cinema-premier.webp"
+      ],
+      "sha256": "fb36069b9adc91354c50915174ddb446cae23ac99ae9158b500b549e15f929b7",
+      "bytes": 27556,
+      "role": "content-raster",
+      "variants": [],
+      "samplePage": "/movix",
+      "sampleSrc": "/images/movix/v1/cinema-premier.webp"
+    },
+    {
+      "paths": [
+        "/images/movix/v1/cinema-start.webp"
+      ],
+      "sha256": "74f2350ac90dcd8b057bd2a4fea86834649e2b62a4b9678975860e30509951fa",
+      "bytes": 32542,
+      "role": "content-raster",
+      "variants": [],
+      "samplePage": "/movix",
+      "sampleSrc": "/images/movix/v1/cinema-start.webp"
+    },
+    {
+      "paths": [
+        "/images/movix/v1/cinema-viju.webp"
+      ],
+      "sha256": "80efd201169b2c8bb9ea030c020e17e5b7db5bf7516607dc68090ba2fb0eb701",
+      "bytes": 29488,
+      "role": "content-raster",
+      "variants": [],
+      "samplePage": "/movix",
+      "sampleSrc": "/images/movix/v1/cinema-viju.webp"
+    },
+    {
+      "paths": [
+        "/images/movix/v1/detail-movix-go.webp"
+      ],
+      "sha256": "053526ab4889ce1398ac2769c276681c71aa9aa530829bb964060e89361a6e89",
+      "bytes": 15034,
+      "role": "content-raster",
+      "variants": [],
+      "defaultAlt": "Приставка и пульт",
+      "samplePage": "/movix",
+      "sampleSrc": "/images/movix/v1/detail-movix-go.webp"
+    },
+    {
+      "paths": [
+        "/images/movix/v1/detail-movix-ports.webp"
+      ],
+      "sha256": "5db0443f6be7b163c3d653623300f9edaf55e986c9b8583bb8c081e1c7db5062",
+      "bytes": 9784,
+      "role": "content-raster",
+      "variants": [],
+      "samplePage": "/movix",
+      "sampleSrc": "/images/movix/v1/detail-movix-ports.webp"
+    },
+    {
+      "paths": [
+        "/images/movix/v1/detail-movix-pro-ports.webp"
+      ],
+      "sha256": "e7a50797fb00512b8a36bb404262edf4813fabfd57fecf5528f910fa2e2326c3",
+      "bytes": 5204,
+      "role": "content-raster",
+      "variants": [],
+      "samplePage": "/movix",
+      "sampleSrc": "/images/movix/v1/detail-movix-pro-ports.webp"
+    },
+    {
+      "paths": [
+        "/images/movix/v1/detail-movix-pro-remote.webp"
+      ],
+      "sha256": "a4831a30311d042a956cefc813ff4b6a66c7153f6a7ba473f311bc4a06e4dc89",
+      "bytes": 8864,
+      "role": "content-raster",
+      "variants": [],
+      "samplePage": "/movix",
+      "sampleSrc": "/images/movix/v1/detail-movix-pro-remote.webp"
+    },
+    {
+      "paths": [
+        "/images/movix/v1/detail-movix-pro-top.webp"
+      ],
+      "sha256": "3af7d7fd14553a6f60641ba00b6e0815a1e2445806bd875105b67450404ae629",
+      "bytes": 4536,
+      "role": "content-raster",
+      "variants": [],
+      "samplePage": "/movix",
+      "sampleSrc": "/images/movix/v1/detail-movix-pro-top.webp"
+    },
+    {
+      "paths": [
+        "/images/movix/v1/detail-movix-pro.webp"
+      ],
+      "sha256": "3f0efadc319ed7926ec15eb70b0e0ee0125bf53f81bf972bdad9ae0204095130",
+      "bytes": 9916,
+      "role": "content-raster",
+      "variants": [],
+      "defaultAlt": "Приставка и пульт",
+      "samplePage": "/movix",
+      "sampleSrc": "/images/movix/v1/detail-movix-pro.webp"
+    },
+    {
+      "paths": [
+        "/images/movix/v1/detail-movix-usb.webp"
+      ],
+      "sha256": "3f07366b65c119a22382e843929fbe5db7c654d267b1e9b0f4dc661c64a2ef08",
+      "bytes": 9968,
+      "role": "content-raster",
+      "variants": [],
+      "samplePage": "/movix",
+      "sampleSrc": "/images/movix/v1/detail-movix-usb.webp"
+    },
+    {
+      "paths": [
+        "/images/movix/v1/detail-movix.webp"
+      ],
+      "sha256": "e9bce02845fdbbe66f2f2bdc8cbcfc36080aa46c3e64ec8035b089cfe6e683a5",
+      "bytes": 16440,
+      "role": "content-raster",
+      "variants": [],
+      "defaultAlt": "Приставка и пульт",
+      "samplePage": "/movix",
+      "sampleSrc": "/images/movix/v1/detail-movix.webp"
+    },
+    {
+      "paths": [
+        "/images/movix/v1/hero.webp"
+      ],
+      "sha256": "8c66133e8914f002da88fbbf99631b7728062afe74c32bee58a0c71e2b850b00",
+      "bytes": 297912,
+      "role": "content-raster",
+      "variants": [],
+      "defaultAlt": "Телевизор, приставка и пульт Movix",
+      "samplePage": "/movix",
+      "sampleSrc": "/images/movix/v1/hero.webp"
+    },
+    {
+      "paths": [
+        "/images/movix/v1/movix-go.webp"
+      ],
+      "sha256": "27ef3123d9f952ed3ba031e1f83fd682a35ccb26b39008ac7209def0f6f78d93",
+      "bytes": 31898,
+      "role": "content-raster",
+      "variants": [],
+      "defaultAlt": "Movix Go",
+      "samplePage": "/movix",
+      "sampleSrc": "/images/movix/v1/movix-go.webp"
+    },
+    {
+      "paths": [
+        "/images/movix/v1/movix-pro.webp"
+      ],
+      "sha256": "fcdc14d0501e63d4dd2dc9c254d24ffae302320b96bb7acb771f0b3b51c0c926",
+      "bytes": 11210,
+      "role": "content-raster",
+      "variants": [],
+      "defaultAlt": "Movix Pro",
+      "samplePage": "/movix",
+      "sampleSrc": "/images/movix/v1/movix-pro.webp"
+    },
+    {
+      "paths": [
+        "/images/movix/v1/movix.webp"
+      ],
+      "sha256": "1b2dbfd4bf68d64a90e5c31f8e3b747bcb4a05ad3440bd82429302748706f75e",
+      "bytes": 30990,
+      "role": "content-raster",
+      "variants": [],
+      "defaultAlt": "Movix",
+      "samplePage": "/movix",
+      "sampleSrc": "/images/movix/v1/movix.webp"
+    },
+    {
+      "paths": [
+        "/images/movix/v1/parental.webp"
+      ],
+      "sha256": "92638596fba7df348566f68494091add14f978e9ad2084ff670e9e12d204a9dd",
+      "bytes": 83368,
+      "role": "content-raster",
+      "variants": [],
+      "samplePage": "/movix",
+      "sampleSrc": "/images/movix/v1/parental.webp"
+    },
+    {
+      "paths": [
+        "/images/movix/v1/ultra-hd.webp"
+      ],
+      "sha256": "247b9b601c46ce9ab1d7a3cb95f37fba562ff5718a12c987a2907793b3bce391",
+      "bytes": 353564,
+      "role": "content-raster",
+      "variants": [],
+      "samplePage": "/movix",
+      "sampleSrc": "/images/movix/v1/ultra-hd.webp"
+    },
+    {
+      "paths": [
+        "/images/movix/v1/voice.webp"
+      ],
+      "sha256": "305fbe8b01c2cbd673243c051daca931de0848c02eb7e5da2c79aae37ad2580d",
+      "bytes": 56030,
+      "role": "content-raster",
+      "variants": [],
+      "samplePage": "/movix",
+      "sampleSrc": "/images/movix/v1/voice.webp"
+    },
+    {
+      "paths": [
+        "/images/official-site/v1/additional-ed816a01ede6c88a.png"
+      ],
+      "sha256": "ed816a01ede6c88a1bb7e2f229d858496cfbe82848742b4fcb5b4abcd22c9467",
+      "bytes": 68293,
+      "role": "content-raster",
+      "variants": [],
+      "defaultAlt": "Возможности личного кабинета",
+      "samplePage": "/official-site-domru",
+      "sampleSrc": "/images/official-site/v1/additional-ed816a01ede6c88a.png"
+    },
+    {
+      "paths": [
+        "/images/official-site/v1/constructor-2b2bfe8c4ac08b68.png"
+      ],
+      "sha256": "2b2bfe8c4ac08b68795598fc272effa9e017036a833f8963acb372c6cc0089ac",
+      "bytes": 77126,
+      "role": "content-raster",
+      "variants": [],
+      "defaultAlt": "Собери уникальный тариф",
+      "samplePage": "/official-site-domru",
+      "sampleSrc": "/images/official-site/v1/constructor-2b2bfe8c4ac08b68.png"
+    },
+    {
+      "paths": [
+        "/images/official-site/v1/equipment-6590634011bb2127.png"
+      ],
+      "sha256": "6590634011bb2127297097a1491d079d4352ce87263c10e0ba1a65224876424e",
+      "bytes": 48903,
+      "role": "content-raster",
+      "variants": [],
+      "defaultAlt": "Роутеры и ТВ-приставки Домру",
+      "samplePage": "/official-site-domru",
+      "sampleSrc": "/images/official-site/v1/equipment-6590634011bb2127.png"
+    },
+    {
+      "paths": [
+        "/images/official-site/v1/hero-16c4c3a2c8d854e0.png"
+      ],
+      "sha256": "16c4c3a2c8d854e04b6b9b4841f1a11ab0c5c77dd65b93dd65cbd34feaa9b43c",
+      "bytes": 1359552,
+      "role": "content-raster",
+      "variants": [],
+      "defaultAlt": "Ноутбук и смартфон с интерфейсом Дом.ру",
+      "samplePage": "/official-site-domru",
+      "sampleSrc": "/images/official-site/v1/hero-16c4c3a2c8d854e0.png"
+    },
+    {
+      "paths": [
+        "/images/official-site/v1/menu-c7a9ad412cfdd31c.png"
+      ],
+      "sha256": "c7a9ad412cfdd31cd2ccc895f6594a873bc52edd58f282ac3f55c2fcf37cf1a7",
+      "bytes": 8290,
+      "role": "content-raster",
+      "variants": [],
+      "defaultAlt": "Главное меню сайта Дом ру",
+      "samplePage": "/official-site-domru",
+      "sampleSrc": "/images/official-site/v1/menu-c7a9ad412cfdd31c.png"
+    },
+    {
+      "paths": [
+        "/images/official-site/v1/overview-c5da044f96e4e279.png"
+      ],
+      "sha256": "c5da044f96e4e279e07b7aed6c2ba4be1f8a21dc95e9f24b6fe490fe16ae170a",
+      "bytes": 289143,
+      "role": "content-raster",
+      "variants": [],
+      "defaultAlt": "Карточки с услугами и сервисами",
+      "samplePage": "/official-site-domru",
+      "sampleSrc": "/images/official-site/v1/overview-c5da044f96e4e279.png"
+    },
+    {
+      "paths": [
+        "/images/official-site/v1/regional-281a0a4554144631.png"
+      ],
+      "sha256": "281a0a45541446310cf905b5592520d65839c83b142dbae37cb8a090ecf9f42c",
+      "bytes": 210963,
+      "role": "content-raster",
+      "variants": [],
+      "defaultAlt": "Популярные тарифы",
+      "samplePage": "/official-site-domru",
+      "sampleSrc": "/images/official-site/v1/regional-281a0a4554144631.png"
+    },
+    {
+      "paths": [
+        "/images/routers/v1/delivery.webp"
+      ],
+      "sha256": "4b52b7ea77080350bc47820d2381007cd448db3264ce09ea4d589af15123de58",
+      "bytes": 104434,
+      "role": "content-raster",
+      "variants": [],
+      "samplePage": "/wifi-router",
+      "sampleSrc": "/images/routers/v1/delivery.webp"
+    },
+    {
+      "paths": [
+        "/images/routers/v1/hero.webp"
+      ],
+      "sha256": "829d1ffc899d5088290e6bf3a505088c6b95a00f7335975a77c1da697316eca6",
+      "bytes": 69654,
+      "role": "content-raster",
+      "variants": [],
+      "defaultAlt": "Роутеры Дом.ру с Wi-Fi 6",
+      "samplePage": "/wifi-router",
+      "sampleSrc": "/images/routers/v1/hero.webp"
+    },
+    {
+      "paths": [
+        "/images/routers/v1/mesh.webp"
+      ],
+      "sha256": "7feafdf008d13f897dc6550fcabc7546d15de3cd771095c39d87543a7f70cd4d",
+      "bytes": 181282,
+      "role": "content-raster",
+      "variants": [],
+      "defaultAlt": "Два модуля Mesh создают одну сеть Wi-Fi в разных комнатах",
+      "samplePage": "/wifi-router",
+      "sampleSrc": "/images/routers/v1/mesh.webp"
+    },
+    {
+      "paths": [
+        "/images/routers/v1/support.webp"
+      ],
+      "sha256": "e788b3ab252053587042fa4f07269b98cba6483584d1c89e9696eca0bb4c823e",
+      "bytes": 46288,
+      "role": "content-raster",
+      "variants": [],
+      "samplePage": "/wifi-router",
+      "sampleSrc": "/images/routers/v1/support.webp"
+    },
+    {
+      "paths": [
+        "/images/routers/v1/wave-mesh.webp"
+      ],
+      "sha256": "11dc78f87094e0ece76b2e9e6aa39bf4615d4b2cda1ca88d0ae609ac28ec6f5a",
+      "bytes": 57014,
+      "role": "content-raster",
+      "variants": [],
+      "samplePage": "/wifi-router",
+      "sampleSrc": "/images/routers/v1/wave-mesh.webp"
+    },
+    {
+      "paths": [
+        "/images/routers/v1/wave-plus.webp"
+      ],
+      "sha256": "26172f68601a3fd43460f9b4d649bf11cabbb0e1157c84260002eb329b7ad2ae",
+      "bytes": 41576,
+      "role": "content-raster",
+      "variants": [],
+      "samplePage": "/wifi-router",
+      "sampleSrc": "/images/routers/v1/wave-plus.webp"
+    },
+    {
+      "paths": [
+        "/images/routers/v1/wave.webp"
+      ],
+      "sha256": "e9f21f835db685a01a89bc5f723a15a95c14053949be0988796636bef1074691",
+      "bytes": 43552,
+      "role": "content-raster",
+      "variants": [],
+      "samplePage": "/wifi-router",
+      "sampleSrc": "/images/routers/v1/wave.webp"
+    },
+    {
+      "paths": [
+        "/images/support/v1/account-ae00e0dcc92620e8d6e26468.png"
+      ],
+      "sha256": "ae00e0dcc92620e8d6e26468fb2bbd29080092418e64bbba2bfd0739e1919ef7",
+      "bytes": 116250,
+      "role": "content-raster",
+      "variants": [],
+      "defaultAlt": "Обращение в поддержку в ЛК Дом.ру",
+      "samplePage": "/kazan/tehpodderzhka",
+      "sampleSrc": "/images/support/v1/account-ae00e0dcc92620e8d6e26468.png"
+    },
+    {
+      "paths": [
+        "/images/support/v1/appgallery-25be47af5cd18f401b64f577.png"
+      ],
+      "sha256": "25be47af5cd18f401b64f577eb0ad73c95a549ad6066db21669063f183f4c218",
+      "bytes": 2049,
+      "role": "content-raster",
+      "variants": [],
+      "samplePage": "/kazan/tehpodderzhka",
+      "sampleSrc": "/images/support/v1/appgallery-25be47af5cd18f401b64f577.png"
+    },
+    {
+      "paths": [
+        "/images/support/v1/business-734271a567ea7bc8a3fd98df.png"
+      ],
+      "sha256": "734271a567ea7bc8a3fd98dfcfcd255a7a1ba9018112bc7ff30ab7bcc71c09c0",
+      "bytes": 377595,
+      "role": "content-raster",
+      "variants": [],
+      "defaultAlt": "Дом.ру для бизнеса",
+      "samplePage": "/kazan/tehpodderzhka",
+      "sampleSrc": "/images/support/v1/business-734271a567ea7bc8a3fd98df.png"
+    },
+    {
+      "paths": [
+        "/images/support/v1/callbackform-5d45af31654b989b701622b9.png"
+      ],
+      "sha256": "5d45af31654b989b701622b912adbdd6ae9e71f0546af5f2529b43476f542314",
+      "bytes": 502390,
+      "role": "content-raster",
+      "variants": [],
+      "defaultAlt": "Форма заказа обратного звонка от Дом ру",
+      "samplePage": "/kazan/tehpodderzhka",
+      "sampleSrc": "/images/support/v1/callbackform-5d45af31654b989b701622b9.png"
+    },
+    {
+      "paths": [
+        "/images/support/v1/callbackmenu-029126b2cafde1baabc881a7.png"
+      ],
+      "sha256": "029126b2cafde1baabc881a7233521db547528486f291f47f98294b5a02bbf2b",
+      "bytes": 184648,
+      "role": "content-raster",
+      "variants": [],
+      "defaultAlt": "Меню раздела помощь на сайте Дом.ру",
+      "samplePage": "/kazan/tehpodderzhka",
+      "sampleSrc": "/images/support/v1/callbackmenu-029126b2cafde1baabc881a7.png"
+    },
+    {
+      "paths": [
+        "/images/support/v1/chatdialogue-fafd16d2e12dbbf5d665f7db.png"
+      ],
+      "sha256": "fafd16d2e12dbbf5d665f7db6563a5ccd7efb344a5432348f96ebd3e339e3074",
+      "bytes": 262194,
+      "role": "content-raster",
+      "variants": [],
+      "defaultAlt": "Окно для переписки",
+      "samplePage": "/kazan/tehpodderzhka",
+      "sampleSrc": "/images/support/v1/chatdialogue-fafd16d2e12dbbf5d665f7db.png"
+    },
+    {
+      "paths": [
+        "/images/support/v1/chatentry-d948e16f0a56eb23dbb608ca.png"
+      ],
+      "sha256": "d948e16f0a56eb23dbb608ca9941329026e0e33521400ed739f23a7651333df3",
+      "bytes": 84071,
+      "role": "content-raster",
+      "variants": [],
+      "defaultAlt": "Иконка чата на сайте",
+      "samplePage": "/kazan/tehpodderzhka",
+      "sampleSrc": "/images/support/v1/chatentry-d948e16f0a56eb23dbb608ca.png"
+    },
+    {
+      "paths": [
+        "/images/support/v1/googleplay-f1d7c7dba26254d91aad379f.png"
+      ],
+      "sha256": "f1d7c7dba26254d91aad379fd2e702a9265e712234e7aee9f6ba692a516d4c35",
+      "bytes": 2317,
+      "role": "content-raster",
+      "variants": [],
+      "samplePage": "/kazan/tehpodderzhka",
+      "sampleSrc": "/images/support/v1/googleplay-f1d7c7dba26254d91aad379f.png"
+    },
+    {
+      "paths": [
+        "/images/support/v1/introduction-3928f4daecce4a9d1ce95787.png"
+      ],
+      "sha256": "3928f4daecce4a9d1ce95787ab3192bd4e0fd4b5e517b4e655fa78a0b0f22abd",
+      "bytes": 1012987,
+      "role": "content-raster",
+      "variants": [],
+      "defaultAlt": "Оператор технической поддержки Дом.ру",
+      "samplePage": "/kazan/tehpodderzhka",
+      "sampleSrc": "/images/support/v1/introduction-3928f4daecce4a9d1ce95787.png"
+    },
+    {
+      "paths": [
+        "/images/support/v1/phone-96eb76c738cb3b1f4e9384c0.png"
+      ],
+      "sha256": "96eb76c738cb3b1f4e9384c0f7c345da8e4da5a5001af321ed5f1f4af28c0484",
+      "bytes": 133538,
+      "role": "content-raster",
+      "variants": [],
+      "defaultAlt": "Телефон технической поддержки Дом ру в Казани",
+      "samplePage": "/kazan/tehpodderzhka",
+      "sampleSrc": "/images/support/v1/phone-96eb76c738cb3b1f4e9384c0.png"
+    },
+    {
+      "paths": [
+        "/images/support/v1/rustore-fbd40c613ccde36d473bc45b.png"
+      ],
+      "sha256": "fbd40c613ccde36d473bc45b785453bf47bc0faf67b88f6339d1df4635f33cd3",
+      "bytes": 2414,
+      "role": "content-raster",
+      "variants": [],
+      "samplePage": "/kazan/tehpodderzhka",
+      "sampleSrc": "/images/support/v1/rustore-fbd40c613ccde36d473bc45b.png"
+    },
+    {
+      "paths": [
+        "/images/support/v1/social-069c4ed1610673e35a9d7fbb.png"
+      ],
+      "sha256": "069c4ed1610673e35a9d7fbba90587149bc96df998a441bad334c6e1ccb04cbd",
+      "bytes": 316035,
+      "role": "content-raster",
+      "variants": [],
+      "defaultAlt": "Официальное сообщество Дом.ру Вконтакте",
+      "samplePage": "/kazan/tehpodderzhka",
+      "sampleSrc": "/images/support/v1/social-069c4ed1610673e35a9d7fbb.png"
+    }
+  ],
+  "editorial": {
+    "covers": [
+      {
+        "assetId": "cmw5lt6tn000201rpyov4c5wt",
+        "article": "novyj-router-wave-ot-dom-ru",
+        "articleTitle": "Новый роутер Wave от Дом.ру",
+        "alt": "Роутер Wave от Домру"
+      },
+      {
+        "assetId": "cmw5lt9ce000501rpjuf4inw0",
+        "article": "provajder-dom-ru-povyshaet-ceny-na-uslugi-s-1-oktjabrja-2024",
+        "articleTitle": "Провайдер Дом.ру повышает цены на услуги с 1 октября 2024",
+        "alt": "Оплата услуг"
+      },
+      {
+        "assetId": "cmw5ltdup000901rpyp0lw2g7",
+        "article": "provajder-dom-ru-zapustil-onlajn-galereju-v-chest-jubileja-domena-ru",
+        "articleTitle": "Провайдер Дом.ру запустил онлайн-галерею в честь юбилея домена .ru",
+        "alt": "Юбилей Рунета"
+      },
+      {
+        "assetId": "cmw5ltbl8000701rpfycn3asi",
+        "article": "prilozhenie-umnyj-dom-ru-teper-dostupno-dlja-umnyh-chasov-na-baze-wear-os",
+        "articleTitle": "Приложение «Умный Дом.ру» теперь доступно для умных часов на базе Wear OS",
+        "alt": "Умный Домру на часах"
+      },
+      {
+        "assetId": "cmw5ltg6s000b01rpqd3aq2a0",
+        "article": "rasshirjaem-gorizonty-dom-ru-predstavljaet-14-novyh-telekanalov",
+        "articleTitle": "Новые телеканалы в сетке вещания Movix от Дом.ру",
+        "alt": "Каналы Домру"
+      },
+      {
+        "assetId": "cmw5ltilt000d01rp6vfubfs6",
+        "article": "multiki-i-ne-tolko-otkrojte-mir-detskogo-kontenta-s-movix-i-dom-ru",
+        "articleTitle": "Мультики и не только: откройте мир детского контента с Movix и Дом.ру",
+        "alt": "RuTube и Movix"
+      },
+      {
+        "assetId": "cmw7u5f2v000801nxz25nsa1g",
+        "article": "tarif-klassnyj-internet-dlja-ucheby-i-razvlechenij",
+        "articleTitle": "Тариф Классный — Интернет для учебы и развлечений",
+        "alt": "тариф классный"
+      },
+      {
+        "assetId": "cmw7u5hjw000a01nxrjaowf3x",
+        "article": "tarify-zasmotris-s-kinoteatrami-tv-pristavkoj-i-50-skidkoj-na-2-mesjaca",
+        "articleTitle": "Тарифы «Засмотрись» с кинотеатрами, ТВ-приставкой и 50% скидкой на 2 месяца",
+        "alt": "Онлайн-кинотеатры"
+      },
+      {
+        "assetId": "cmw7u5cs0000601nxv4spyb07",
+        "article": "programma-lojalnosti-dom-ru",
+        "articleTitle": "Программа лояльности Дом.ру",
+        "alt": "Программа лояльности Дом.ру"
+      },
+      {
+        "assetId": "cmw7u59yx000401nx889104rz",
+        "article": "dom-ru-predlagaet-specialnye-uslovija-na-jandeks-360-premium",
+        "articleTitle": "Дом.ру предлагает специальные условия на Яндекс 360 Премиум",
+        "alt": "Лого Яндекс 360"
+      }
+    ],
+    "variantUrls": [
+      "/media/editorial/22693668b2bfb46bf1aa7c18a7e830f326c3d66e264b47854f6f97ebf9a818c6/003d39537b391873f1565232a0e89f62bdc9ed0fc88fb43314a553dce6003b75.webp",
+      "/media/editorial/22693668b2bfb46bf1aa7c18a7e830f326c3d66e264b47854f6f97ebf9a818c6/0241a17c1156329e354a8e3540c72a5a3d3a57fa7bab35b50eaa514a1cc8091b.webp",
+      "/media/editorial/22693668b2bfb46bf1aa7c18a7e830f326c3d66e264b47854f6f97ebf9a818c6/032b9b4b35cbba73541dd271da0ebeb806ae86e3678f6e502a38bf14a9046df7.webp",
+      "/media/editorial/22693668b2bfb46bf1aa7c18a7e830f326c3d66e264b47854f6f97ebf9a818c6/033dcb8d15d082606c0c62a5006de01f3596bd082026ee0f83548d7f9e1c5c6d.webp",
+      "/media/editorial/22693668b2bfb46bf1aa7c18a7e830f326c3d66e264b47854f6f97ebf9a818c6/03e3ff0554d85d55b3a962e7992886e529693700baf9dffaadde56a6ef6b992d.webp",
+      "/media/editorial/22693668b2bfb46bf1aa7c18a7e830f326c3d66e264b47854f6f97ebf9a818c6/07e6d44d13289221752d27f219ad2f885fcc5d78c0ac5a90002158a5e1857687.webp",
+      "/media/editorial/22693668b2bfb46bf1aa7c18a7e830f326c3d66e264b47854f6f97ebf9a818c6/0937600c826dd45451047a56c3ebfc3bce1831d09e7a82bfca8d175b1f493046.webp",
+      "/media/editorial/22693668b2bfb46bf1aa7c18a7e830f326c3d66e264b47854f6f97ebf9a818c6/0abf7e0b5f3e407285f9a266ac870a045cd398ecf8cf8999729c0b9d7b1f6bbe.webp",
+      "/media/editorial/22693668b2bfb46bf1aa7c18a7e830f326c3d66e264b47854f6f97ebf9a818c6/0c457d232069cdbd03dcea5ab78726132193d54fb16653ba1ca54eebf97b04ff.webp",
+      "/media/editorial/22693668b2bfb46bf1aa7c18a7e830f326c3d66e264b47854f6f97ebf9a818c6/1bd2ed7565bb8c191ecccfa7d1b05f2a5f96aaf30f07c593915a2eaebdeddae4.webp",
+      "/media/editorial/22693668b2bfb46bf1aa7c18a7e830f326c3d66e264b47854f6f97ebf9a818c6/2b5a3217607f5b7a62376e3097e02202eae0db9f305e87924ed07a9985ff127d.webp",
+      "/media/editorial/22693668b2bfb46bf1aa7c18a7e830f326c3d66e264b47854f6f97ebf9a818c6/2cb9c852406eb671da53e1ad3db1edfdfe919ea756d9e86ecd0bdc7afd3d848b.webp",
+      "/media/editorial/22693668b2bfb46bf1aa7c18a7e830f326c3d66e264b47854f6f97ebf9a818c6/2dfc3627b2569088b40371fd7293402b5974a852f5799d5ce1dfe130b3275ab9.webp",
+      "/media/editorial/22693668b2bfb46bf1aa7c18a7e830f326c3d66e264b47854f6f97ebf9a818c6/2e4622edbc1be75b3ca72196fe0958b9c49a9fc36ca058d79e1a0ce1b246a624.webp",
+      "/media/editorial/22693668b2bfb46bf1aa7c18a7e830f326c3d66e264b47854f6f97ebf9a818c6/2f558ee34e90d5bcc90f5498dc444371c4da2d1ce157fbdf37e4aad983f27154.webp",
+      "/media/editorial/22693668b2bfb46bf1aa7c18a7e830f326c3d66e264b47854f6f97ebf9a818c6/5435a3c8bd38754f1ff495c7d396465dd18646f02510ca1f375eee55350441cb.webp",
+      "/media/editorial/22693668b2bfb46bf1aa7c18a7e830f326c3d66e264b47854f6f97ebf9a818c6/5d214dbc0d27a288214af2e2f5d0af03bc05dd41333ccfbf3ebfa7f554f03840.webp",
+      "/media/editorial/22693668b2bfb46bf1aa7c18a7e830f326c3d66e264b47854f6f97ebf9a818c6/6290a7a9005560103f264422b306112463473e046714d9a73b9bafeece1f4900.webp",
+      "/media/editorial/22693668b2bfb46bf1aa7c18a7e830f326c3d66e264b47854f6f97ebf9a818c6/768321ed0f95a20c13f3ea4becbf0e1e75e20a4885babf506de84b07cd263558.webp",
+      "/media/editorial/22693668b2bfb46bf1aa7c18a7e830f326c3d66e264b47854f6f97ebf9a818c6/7c2c9d4730eb9d9180e624997d65936941262eb29eb5b9525a96ffac35c78bf6.webp",
+      "/media/editorial/22693668b2bfb46bf1aa7c18a7e830f326c3d66e264b47854f6f97ebf9a818c6/9f1dc385b78b3927611488253af668f7d5d765fabb87a92e5b4e17f11b3e9b8b.webp",
+      "/media/editorial/22693668b2bfb46bf1aa7c18a7e830f326c3d66e264b47854f6f97ebf9a818c6/9f824e64ec4ae3af44576a6533ab94b3b0acc4c47bf860b322b556a7fa92634a.webp",
+      "/media/editorial/22693668b2bfb46bf1aa7c18a7e830f326c3d66e264b47854f6f97ebf9a818c6/a2475d85683ce6eb4bd99cfc687dd5a58ea0ce0d8ee61213036f0181553bb96a.webp",
+      "/media/editorial/22693668b2bfb46bf1aa7c18a7e830f326c3d66e264b47854f6f97ebf9a818c6/afdaa95fc382f109d49f7a182af19b219b7dfe13c412bd77451c0bbfd03c34e8.webp",
+      "/media/editorial/22693668b2bfb46bf1aa7c18a7e830f326c3d66e264b47854f6f97ebf9a818c6/b018b24bb3ff14ba560e407526e3d90860326c906ba528c0084d2747a83d608c.webp",
+      "/media/editorial/22693668b2bfb46bf1aa7c18a7e830f326c3d66e264b47854f6f97ebf9a818c6/b5c13598e0c05fe6da33f26eb80942c457d93d14f08552c31cfd890cdec9935a.webp",
+      "/media/editorial/22693668b2bfb46bf1aa7c18a7e830f326c3d66e264b47854f6f97ebf9a818c6/b6c5d0f0b142f30b7a12b12ee3eb10f4dd9c28adcc7ffd696c45c3d90db97a6e.webp",
+      "/media/editorial/22693668b2bfb46bf1aa7c18a7e830f326c3d66e264b47854f6f97ebf9a818c6/e6afd5ff4dab8bc4fa55a353cf8311b094baa271875488f6a4c5db0316d23e02.webp",
+      "/media/editorial/22693668b2bfb46bf1aa7c18a7e830f326c3d66e264b47854f6f97ebf9a818c6/ed9f7b1e153e99eac4338a265f642b729e34536feabd7c9b472a6feb9b425098.webp",
+      "/media/editorial/22693668b2bfb46bf1aa7c18a7e830f326c3d66e264b47854f6f97ebf9a818c6/ef2c65e5a59127ef607eb6a3e10e4764ad80993f5d7296905ef848f73a6df870.webp",
+      "/media/editorial/22693668b2bfb46bf1aa7c18a7e830f326c3d66e264b47854f6f97ebf9a818c6/f34c0da773f763edeaf1f148d1870ec9629e74b1d07d9fb302ba2c859c9e1490.webp",
+      "/media/editorial/22693668b2bfb46bf1aa7c18a7e830f326c3d66e264b47854f6f97ebf9a818c6/fd27e9390c75ddc105fafd925a2d0ed16b23e4d4d9f5396c3ffa5a48c84c12c1.webp"
+    ]
+  },
+  "historicalRemoteUrls": [
+    "https://tarify-dom.ru/wp-content/uploads/2024/09/istorjai-runeta.jpeg",
+    "https://tarify-dom.ru/wp-content/uploads/2024/09/movix-i-dom.ru.webp",
+    "https://tarify-dom.ru/wp-content/uploads/2024/09/novj-kanaly-domru.webp",
+    "https://tarify-dom.ru/wp-content/uploads/2024/09/router-wave.jpeg",
+    "https://tarify-dom.ru/wp-content/uploads/2024/09/umnyj-dom-ru.webp",
+    "https://tarify-dom.ru/wp-content/uploads/2024/09/uslugi-domru.webp"
+  ],
+  "currentRemoteUrls": [],
+  "missingSources": [],
+  "dryRun": {
+    "mode": "dry-run",
+    "uploads": 0,
+    "existing": 0,
+    "pending": 104,
+    "libraryBefore": 10,
+    "libraryAfter": 10,
+    "editorialMissing": []
+  }
+}

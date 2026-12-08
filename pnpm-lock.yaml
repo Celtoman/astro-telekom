@@ -220,6 +220,9 @@ importers:
       astro:
         specifier: ^7.4.7
         version: 7.4.7(@types/node@26.4.1)(aws4fetch@1.0.20)(esbuild@0.28.2)(ioredis@5.11.1(supports-color@8.1.1))(jiti@2.7.0)(terser@5.51.3)(tsx@4.23.13)(yaml@2.9.1)
+      parse5:
+        specifier: 7.3.0
+        version: 7.3.0
       react:
         specifier: ^19.2.8
         version: 19.2.8

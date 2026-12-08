@@ -519,6 +519,13 @@ model MediaAsset {
   id             String @id @default(cuid())
   siteId         String
   filename       String @default("Изображение")
+  originalFilename String?
+  title          String @default("")
+  caption        String @default("")
+  description    String @default("")
+  defaultAlt     String @default("")
+  metadataRevision Int @default(1)
+  staticPublication Json?
   purpose        String @default("other")
   originalKey    String
   sha256         String

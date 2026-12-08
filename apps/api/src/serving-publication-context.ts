@@ -9,7 +9,7 @@ import { PrismaService } from './prisma.service';
 import { catalogDigest, SERVING_CATALOG_PROJECTION_VERSION } from './serving-catalog-projection';
 
 type ServingIdentity = { publicationId: string; siteId?: string; siteSlug?: string; siteRevision?: number; releaseSequence?:number; catalogDigest?: string };
-type ActiveServingIdentity = Required<Omit<ServingIdentity, 'releaseSequence'>> & Pick<ServingIdentity, 'releaseSequence'>;
+type ActiveServingIdentity = Required<Omit<ServingIdentity, 'releaseSequence'>> & Pick<ServingIdentity, 'releaseSequence'> & {artifactId?: string};
 const requestPublication = new AsyncLocalStorage<ServingIdentity | undefined>();
 const validId = (value: unknown): value is string => typeof value === 'string' && /^[a-zA-Z0-9_-]{1,200}$/.test(value);
 const staticServing = () => process.env.REBUILD_PROVIDER === 'static';
@@ -57,9 +57,9 @@ export async function servingPublication(client: Pick<PrismaService, 'sitePublic
   return (await servingPublicationProof(client, siteSlug))?.publication ?? null;
 }
 
-export async function servingPublicationProof(client: Pick<PrismaService, 'sitePublication'>, siteSlug: string) {
+export async function servingPublicationProof(client: Pick<PrismaService, 'sitePublication'>, siteSlug: string, captured?: ActiveServingIdentity) {
   if (!staticServing()) return null;
-  const identity = requestPublication.getStore() || await activeServing();
+  const identity = captured ?? requestPublication.getStore() ?? await activeServing();
   return fullServingPublication(client, identity, siteSlug);
 }
 
@@ -89,9 +89,10 @@ function checkedServingPublication<T extends ServingPublicationRow>(publication:
 }
 
 export async function readStoredProjection<T>(client: ServingProjectionClient, siteSlug: string,
-  data: Prisma.Sql, fallback: (catalog: Prisma.JsonValue, publication: FullServingPublication) => T | Promise<T>, joins = Prisma.empty) {
+  data: Prisma.Sql, fallback: (catalog: Prisma.JsonValue, publication: FullServingPublication) => T | Promise<T>, joins = Prisma.empty,
+  captured?: ActiveServingIdentity) {
   if (!storedProjectionsEnabled()) return null;
-  const identity = requestPublication.getStore() || await activeServing();
+  const identity = captured ?? requestPublication.getStore() ?? await activeServing();
   const [row] = await client.$queryRaw<Array<ServingPublicationRow & {
     validationId: string | null; catalogGeneration: number; digest: string | null; catalogSiteSlug: unknown; complete: boolean; data: T;
   }>>(Prisma.sql`

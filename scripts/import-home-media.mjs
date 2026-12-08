@@ -129,7 +129,7 @@ export async function importHomeMedia({ api, siteId, apply = false } = {}) {
   return report;
 }
 
-function authenticatedApi(endpoint) {
+export function authenticatedApi(endpoint) {
   const url = new URL(endpoint);
   if (
     !['https:', 'http:'].includes(url.protocol) ||
@@ -141,9 +141,10 @@ function authenticatedApi(endpoint) {
   )
     throw Error('Используйте HTTPS API или локальный HTTP');
   const cookie = process.env.MEDIA_IMPORT_ADMIN_COOKIE;
-  if (!cookie) throw Error('Для чтения рабочего каталога требуется MEDIA_IMPORT_ADMIN_COOKIE');
+  const token = process.env.MEDIA_IMPORT_ADMIN_TOKEN;
+  if (!cookie && !token) throw Error('Требуется MEDIA_IMPORT_ADMIN_COOKIE или MEDIA_IMPORT_ADMIN_TOKEN');
   return async (path, options = {}) => {
-    const headers = { cookie };
+    const headers = token ? { 'x-admin-token': token } : { cookie };
     if (process.env.MEDIA_IMPORT_BASIC_AUTH) headers.authorization = 'Basic ' + process.env.MEDIA_IMPORT_BASIC_AUTH;
     let body = options.body;
     if (body && !(body instanceof FormData)) {

@@ -5,7 +5,7 @@ import { Prisma } from '../generated';
 import { PrismaService } from './prisma.service';
 import { SITE_IMAGE_WIDTHS, type SiteImageProfile, inspectEditorialImage, mediaHash, mediaCropKey, renderEditorialImage, safeMediaPath, type MediaDerivatives, type MediaVariant } from './editorial-media';
 import type { MediaUse } from './news-types';
-import { mediaFilename, type MediaPurpose } from './media-library-model';
+import { mediaFilename, originalMediaFilename, type MediaPurpose } from './media-library-model';
 
 const READY_ASSET_BATCH_SIZE = 256;
 
@@ -37,20 +37,23 @@ export class EditorialMediaService {
     }
     return variants;
   }
-  async upload(siteId: string, input: Buffer, mimeType: string, filename?: string, purpose: MediaPurpose = 'other') {
+  async upload(siteId: string, input: Buffer, mimeType: string, filename?: string, purpose: MediaPurpose = 'other', trustedVector = false,
+    initialMetadata: { title?: string; defaultAlt?: string } = {}) {
     if (!await this.prisma.site.findUnique({where:{id:siteId},select:{id:true}})) throw new NotFoundException('Сайт не найден');
     let info: Awaited<ReturnType<typeof inspectEditorialImage>>;
-    try { info = await inspectEditorialImage(input,mimeType); } catch (error) { throw new BadRequestException(error instanceof Error ? error.message : 'Не удалось обработать изображение'); }
+    try { info = await inspectEditorialImage(input,mimeType,trustedVector); } catch (error) { throw new BadRequestException(error instanceof Error ? error.message : 'Не удалось обработать изображение'); }
     const sha256 = mediaHash(input);
     const existing = await this.prisma.mediaAsset.findUnique({where:{siteId_sha256:{siteId,sha256}}});
     if (existing?.ready) return this.response(existing);
-    const originalKey = `${mediaHash(siteId)}/${sha256}.${mimeType === 'image/jpeg' ? 'jpg' : mimeType === 'image/png' ? 'png' : 'webp'}`;
+    const originalKey = `${mediaHash(siteId)}/${sha256}.${trustedVector ? 'svg' : mimeType === 'image/jpeg' ? 'jpg' : mimeType === 'image/png' ? 'png' : 'webp'}`;
     await this.persist(originalKey,input);
     let derivatives: MediaDerivatives;
     try { derivatives = {body:await this.variants(siteId,input,'body'),cover:await this.variants(siteId,input,'cover'),social:await this.variants(siteId,input,'social')}; }
     catch { throw new BadRequestException('Не удалось подготовить изображение. Проверьте размер и повторите загрузку.'); }
+    const label = mediaFilename(filename, sha256, mimeType);
     const data = {
-      filename: mediaFilename(filename, sha256, mimeType), purpose, originalKey, mimeType,
+      filename: label, originalFilename: originalMediaFilename(filename), title: initialMetadata.title ?? label,
+      defaultAlt: initialMetadata.defaultAlt ?? '', purpose, originalKey, mimeType,
       bytes:input.length, width:info.width, height:info.height,
       derivatives:derivatives as unknown as Prisma.InputJsonValue, ready:true,
     };

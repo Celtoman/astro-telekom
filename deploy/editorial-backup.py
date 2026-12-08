@@ -60,7 +60,7 @@ def sha(path):
     return h.hexdigest()
 
 def safe_key(value):
-    if not isinstance(value, str) or not re.fullmatch(r'[a-f0-9]{64}/[a-f0-9]{64}\.(?:jpeg|jpg|png|webp)', value):
+    if not isinstance(value, str) or not re.fullmatch(r'[a-f0-9]{64}/[a-f0-9]{64}\.(?:jpeg|jpg|png|webp|svg)', value):
         raise ValueError('Unsafe editorial storage key')
     return value
 

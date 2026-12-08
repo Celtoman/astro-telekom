@@ -19,6 +19,72 @@ const { AdminPageTemplatesController } = require('../apps/api/dist/admin-page-te
 const { AdminTokenGuard } = require('../apps/api/dist/admin-token.guard.js');
 const { AuthService } = require('../apps/api/dist/auth.service.js');
 const { captureSiteMedia } = require('../apps/api/dist/site-media-registry.js');
+const { catalogDigest } = require('../apps/api/dist/serving-catalog-projection.js');
+const { mediaLibraryPublicUrl } = require('../apps/api/dist/media-library-public-url.js');
+
+async function rehearseCardPublication(db, site, placements, registry) {
+  const slots = ['home.address', 'cityHome.movix.devices', 'cityHome.hero'];
+  const [siteAsset, newsAsset, supportAsset] = slots.map(slot => placements[slot].assetId);
+  const catalog = {
+    site: { slug: site.slug, domain: site.domain, mediaPlacements: { 'home.address': registry['home.address'] } },
+    editorial: { media: { [newsAsset + '|body|default']: registry[slots[1]].variants } },
+    supportMedia: { [supportAsset + '|body|default']: registry[slots[2]].variants },
+  };
+  const validation = await db.sitePublicationValidation.create({ data: {
+    siteId: site.id, siteRevision: 1, sourceSnapshot: { site: { settings: { mediaPlacements: placements } } },
+    report: {}, appVersion: 'rehearsal', outcome: 'PASSED', checkedUrlCount: 1,
+  } });
+  const publication = await db.sitePublication.create({ data: {
+    siteId: site.id, siteRevision: 1, catalog, status: 'SUCCEEDED', validationId: validation.id,
+    triggerEntity: 'SITE', triggerEntityId: site.id,
+  } });
+  const previous = { fetch: global.fetch, env: Object.fromEntries(
+    ['REBUILD_PROVIDER','STATIC_PUBLICATION_URL','PUBLIC_SITE_URL','SERVING_CATALOG_PROJECTIONS_ENABLED'].map(k => [k, process.env[k]])) };
+  try {
+    Object.assign(process.env, { REBUILD_PROVIDER: 'static', STATIC_PUBLICATION_URL: 'http://controller.test', PUBLIC_SITE_URL: 'https://media.example.test' });
+    const active = { artifactId: 'b'.repeat(64), publicationId: publication.id, siteId: site.id,
+      siteSlug: site.slug, siteRevision: 1, catalogDigest: catalogDigest(publication.catalog) };
+    let staticReferenced = true;
+    global.fetch = async (url, options) => {
+      if (String(url) === 'http://controller.test/media/verify-static') {
+        const request = JSON.parse(options.body);
+        assert.equal(request.siteId, site.id);
+        return Response.json({ verified: staticReferenced && request.artifactId === active.artifactId });
+      }
+      assert.equal(String(url), 'http://controller.test/active');
+      return Response.json(active);
+    };
+    for (const projected of ['false', 'true']) {
+      process.env.SERVING_CATALOG_PROJECTIONS_ENABLED = projected;
+      for (const [i, id] of [siteAsset, newsAsset, supportAsset].entries()) {
+        const sizes = registry[slots[i]].variants.map(v => ({...v, key: v.sourceKey}));
+        const url = await mediaLibraryPublicUrl(db, site, id, sizes, null);
+        assert.equal(url, 'https://media.example.test/__publication_assets/' + active.artifactId + sizes.at(-1).src);
+        assert.equal(await mediaLibraryPublicUrl(db, site, 'unused', sizes, null), null);
+      }
+    }
+    const sizes = registry[slots[0]].variants.map(v => ({...v, key: v.sourceKey}));
+    const { sha256 } = await db.mediaAsset.findUniqueOrThrow({ where: { id: siteAsset }, select: { sha256: true } });
+    const observation = { artifactId: active.artifactId, originalSha256: sha256, sha256: 'a'.repeat(64),
+      bytes: 42, path: '/images/observed.png', pagePath: '/kazan' };
+    const controller = new AdminMediaLibraryController(db);
+    await assert.rejects(controller.registerStaticPublication(site.id, siteAsset, { ...observation, originalSha256: 'a'.repeat(64) }),
+      e => e.getStatus() === 409);
+    assert.deepEqual(await controller.registerStaticPublication(site.id, siteAsset, observation), observation);
+    assert.deepEqual((await db.mediaAsset.findUniqueOrThrow({ where: { id: siteAsset } })).staticPublication, observation);
+    const staticUrl = () => mediaLibraryPublicUrl(db, site, 'unused', sizes, observation);
+    assert.equal(await staticUrl(), 'https://media.example.test/__publication_assets/' + active.artifactId + observation.path);
+    active.artifactId = 'c'.repeat(64);
+    assert.equal(await staticUrl(), 'https://media.example.test/__publication_assets/' + active.artifactId + observation.path);
+    staticReferenced = false;
+    assert.equal(await staticUrl(), null);
+  } finally {
+    global.fetch = previous.fetch;
+    for (const [key, value] of Object.entries(previous.env)) {
+      if (value === undefined) delete process.env[key]; else process.env[key] = value;
+    }
+  }
+}
 
 export async function rehearseMediaLibrary(db, workflow, providerId) {
   const root = await mkdtemp(join(tmpdir(), 'astro-media-rehearsal-'));
@@ -98,6 +164,22 @@ export async function rehearseMediaLibrary(db, workflow, providerId) {
     const repeat = await importHomeMedia({ api, siteId: site.id, apply: true });
     assert.equal(repeat.finalRevision, applied.finalRevision);
     const firstSettings = await api(base + '/placements');
+    const id = firstSettings.placements['home.address'].assetId;
+    const detail = await api(base + '/' + id);
+    assert.ok(detail.originalFilename && detail.createdAt && detail.variants.every(v => v.bytes > 0));
+    assert.equal(detail.publicUrl, null);
+    assert.equal(detail.variants.length, new Set(detail.variants.map(v => v.sha256)).size);
+    const metadata = { expectedRevision: detail.metadataRevision, title: 'Проверка адреса', caption: 'Изображение здания',
+      description: 'Проверено в репетиции', defaultAlt: 'Дом с адресом' };
+    const saved = await api(base + '/' + id, { method: 'PATCH', body: metadata });
+    assert.equal(saved.metadataRevision, detail.metadataRevision + 1);
+    assert.equal(saved.originalFilename, detail.originalFilename);
+    for (const q of [metadata.title, metadata.caption, metadata.description, metadata.defaultAlt])
+      assert.deepEqual((await api(base + '?q=' + encodeURIComponent(q.toLowerCase()))).items.map(x => x.id), [id]);
+    await assert.rejects(api(base + '/' + id, { method: 'PATCH', body: metadata }), /409/);
+    await assert.rejects(api(base + '/' + id, { method: 'PATCH', body: { ...metadata, originalKey: 'foreign' } }), /400/);
+    await assert.rejects(api(base.replace(site.id, 'foreign-site') + '/' + id), /404/);
+    assert.deepEqual((await api(base + '/placements')).placements, firstSettings.placements);
     const capture = async () =>
       captureSiteMedia(
         site.id,
@@ -105,6 +187,7 @@ export async function rehearseMediaLibrary(db, workflow, providerId) {
         db.mediaAsset,
       );
     const first = await capture();
+    await rehearseCardPublication(db, site, firstSettings.placements, first);
     assert.equal(
       first['home.movix.devices'].variants[0].sha256,
       first['cityHome.movix.devices'].variants[0].sha256,

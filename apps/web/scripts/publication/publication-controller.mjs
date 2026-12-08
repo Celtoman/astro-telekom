@@ -6,6 +6,7 @@ import { readArtifact, readHistoricalArtifact, readReceipt, writeImmutableJson }
 import { planRetention, acknowledgeArchive, collectArtifact, restoreArtifact } from './artifact-retention.mjs';
 import { ActivationConflictError, ActivationUncertainError, ActivationRejectedError } from './caddy-activation.mjs';
 import { publicationIsNewer } from './publication-order.mjs';
+import { verifyStaticMedia } from './static-media-reference.mjs';
 
 class InputError extends Error { constructor(message, status = 400) { super(message); this.status = status; } }
 class BuildFailedError extends Error {}
@@ -40,6 +41,10 @@ export class PublicationController {
   }
 
   async active() { return (await this.activation.current()).active; }
+
+  async staticMedia(input) {
+    return { verified: await verifyStaticMedia(this.root, await this.active(), input) };
+  }
 
   async rendererIdentity() { return { rendererId: await this.builder.renderer, instanceId: this.instanceId }; }
 
@@ -268,6 +273,7 @@ export function createPublicationServer({ adminToken, controller, onError = () =
       const supplied = Buffer.from(String(request.headers['x-admin-token'] || ''));
       if (supplied.length !== token.length || !timingSafeEqual(supplied, token)) { request.resume(); send(401, { error: 'Unauthorized' }); return; }
       if (request.method === 'GET' && request.url === '/active') { send(200, await controller.active()); return; }
+      if (request.method === 'POST' && request.url === '/media/verify-static') { send(200, await controller.staticMedia(await requestBody(request))); return; }
       if (request.method === 'GET' && request.url === '/renderer') { send(200, await controller.rendererIdentity()); return; }
       if (request.method === 'GET' && request.url === '/retention/plan') { send(200, await controller.retentionPlan()); return; }
       if (request.method === 'POST' && request.url === '/retention/archive') { send(200, await controller.acknowledgeArchive(await requestBody(request))); return; }

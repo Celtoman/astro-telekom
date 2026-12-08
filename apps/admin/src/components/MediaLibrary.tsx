@@ -9,15 +9,12 @@ import {
 import { requestJson } from '../lib/admin-api.mjs'
 import { Button } from './ui/button'
 import { Input } from './ui/input'
+import { MediaAssetDialog, mediaSize, type MediaSelection } from './MediaAssetDialog'
+import { mediaFormat } from '../lib/media-attachment'
 
 const accepted = ['image/jpeg', 'image/png', 'image/webp']
-const number = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 1 })
 function details(item: LibraryImage) {
-  const size =
-    item.bytes < 1024 * 1024
-      ? number.format(item.bytes / 1024) + ' КБ'
-      : number.format(item.bytes / 1024 / 1024) + ' МБ'
-  return [item.mimeType.slice(6).toUpperCase(), `${item.width} × ${item.height}`, size].join(' · ')
+  return [mediaFormat(item.mimeType), `${item.width} × ${item.height}`, mediaSize(item.bytes)].join(' · ')
 }
 
 // The thumbnail is private. Read it with the same credentials as the workspace;
@@ -63,12 +60,18 @@ function AssetPreview({
     }
   }, [apiUrl, item.thumbnailPath, originalPath])
   return (
-    <div className="flex aspect-video items-center justify-center overflow-hidden rounded-md bg-muted">
+    <div
+      className={
+        originalPath
+          ? 'flex h-56 items-center justify-center overflow-hidden rounded-md bg-muted sm:h-72 md:h-[min(60dvh,38rem)]'
+          : 'flex aspect-video items-center justify-center overflow-hidden rounded-md bg-muted'
+      }
+    >
       {src ? (
         <img src={src} alt={originalPath ? item.filename : ''} className="size-full object-contain" />
       ) : (
         <span className="text-xs text-muted-foreground">
-          {failed ? 'Изображение недоступно' : item.mimeType.slice(6).toUpperCase()}
+          {failed ? 'Изображение недоступно' : mediaFormat(item.mimeType)}
         </span>
       )}
     </div>
@@ -79,10 +82,19 @@ interface BrowserProps {
   apiUrl: string
   siteId: string
   defaultPurpose?: MediaPurpose
-  onSelect?: (item: LibraryImage) => void
+  currentUse?: { assetId: string; alt: string }
+  maxPlacementAlt?: number
+  onSelect?: MediaSelection
 }
 
-export function MediaBrowser({ apiUrl, siteId, defaultPurpose = 'site', onSelect }: BrowserProps) {
+export function MediaBrowser({
+  apiUrl,
+  siteId,
+  defaultPurpose = 'site',
+  currentUse,
+  maxPlacementAlt,
+  onSelect,
+}: BrowserProps) {
   const id = useId()
   const fileInput = useRef<HTMLInputElement>(null)
   const [search, setSearch] = useState('')
@@ -149,8 +161,7 @@ export function MediaBrowser({ apiUrl, siteId, defaultPurpose = 'site', onSelect
       setPurpose('')
       setCursors([])
       setRefresh((n) => n + 1)
-      if (onSelect) onSelect(item)
-      else setDetail(item)
+      setDetail(item)
     } catch (e) {
       if (!controller.signal.aborted) setError(e instanceof Error ? e.message : 'Не удалось загрузить файл')
     } finally {
@@ -162,7 +173,7 @@ export function MediaBrowser({ apiUrl, siteId, defaultPurpose = 'site', onSelect
     <div className="min-w-0 space-y-4">
       <div className="flex flex-wrap items-end gap-3">
         <label htmlFor={id + '-search'} className="min-w-40 flex-1 space-y-1 text-sm font-medium">
-          <span>Поиск по названию</span>
+          <span>Поиск по названию или имени файла</span>
           <Input
             id={id + '-search'}
             type="search"
@@ -224,7 +235,7 @@ export function MediaBrowser({ apiUrl, siteId, defaultPurpose = 'site', onSelect
               const card = (
                 <>
                   <AssetPreview apiUrl={apiUrl} item={item} />
-                  <span className="mt-2 block break-all text-sm font-medium">{item.filename}</span>
+                  <span className="mt-2 block break-words text-sm font-medium">{item.title || item.filename}</span>
                   <span className="block text-xs text-muted-foreground">{details(item)}</span>
                 </>
               )
@@ -234,7 +245,7 @@ export function MediaBrowser({ apiUrl, siteId, defaultPurpose = 'site', onSelect
                     type="button"
                     disabled={busy}
                     className="block w-full rounded-md text-left hover:bg-muted/50 focus-visible:outline-2 focus-visible:outline-ring"
-                    onClick={() => (onSelect || setDetail)(item)}
+                    onClick={() => setDetail(item)}
                   >
                     {card}
                   </button>
@@ -268,33 +279,24 @@ export function MediaBrowser({ apiUrl, siteId, defaultPurpose = 'site', onSelect
         </div>
       )}
       {detail && (
-        <ModalOverlay
-          isOpen
-          isDismissable
-          onOpenChange={(open) => {
-            if (!open) setDetail(null)
-          }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-foreground/35 p-3"
-        >
-          <Modal className="max-h-[90dvh] w-full max-w-2xl overflow-auto rounded-xl border bg-background p-5 shadow-xl">
-            <Dialog className="space-y-3 outline-none">
-              <div className="flex justify-between gap-3">
-                <Heading slot="title" className="break-all font-heading text-lg font-semibold">
-                  {detail.filename}
-                </Heading>
-                <Button variant="ghost" onClick={() => setDetail(null)}>
-                  Закрыть
-                </Button>
-              </div>
-              <AssetPreview
-                apiUrl={apiUrl}
-                item={detail}
-                originalPath={base + '/' + encodeURIComponent(detail.id) + '/original'}
-              />
-              <p className="text-sm">Оригинал · {details(detail)}</p>
-            </Dialog>
-          </Modal>
-        </ModalOverlay>
+        <MediaAssetDialog
+          key={detail.id}
+          apiUrl={apiUrl}
+          path={base + '/' + encodeURIComponent(detail.id)}
+          item={detail}
+          preview={
+            <AssetPreview
+              apiUrl={apiUrl}
+              item={detail}
+              originalPath={base + '/' + encodeURIComponent(detail.id) + '/original'}
+            />
+          }
+          currentUse={currentUse}
+          maxPlacementAlt={maxPlacementAlt}
+          onClose={() => setDetail(null)}
+          onSaved={() => setRefresh((n) => n + 1)}
+          onSelect={onSelect}
+        />
       )}
     </div>
   )
@@ -304,7 +306,7 @@ export function MediaPicker({
   label,
   disabled,
   ...props
-}: BrowserProps & { label: string; disabled?: boolean; onSelect: (item: LibraryImage) => void }) {
+}: BrowserProps & { label: string; disabled?: boolean; onSelect: MediaSelection }) {
   const [open, setOpen] = useState(false)
   return (
     <>
@@ -329,8 +331,8 @@ export function MediaPicker({
             </div>
             <MediaBrowser
               {...props}
-              onSelect={(item) => {
-                props.onSelect(item)
+              onSelect={(item, alt) => {
+                props.onSelect(item, alt)
                 setOpen(false)
               }}
             />

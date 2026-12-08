@@ -66,9 +66,9 @@ export function EditorialMediaField({apiUrl,siteId,label,value,onChange,onBusyCh
     {preview.error&&<p className="text-sm text-destructive" role="status">{preview.error}</p>}
     <DropZone isDisabled={disabled||busy} className="rounded-lg border border-dashed border-input p-4 text-center outline-none data-[drop-target]:border-primary data-[drop-target]:bg-accent focus-visible:ring-2 focus-visible:ring-ring" getDropOperation={types=>accepted.some(t=>types.has(t))?'copy':'cancel'} onDrop={async event=>{const item=event.items.find(item=>item.kind==='file');if(item?.kind==='file')await upload(await item.getFile())}}>
       <Text slot="label" className="mb-3 block text-sm text-muted-foreground">Перетащите изображение сюда или выберите файл. JPEG, PNG, WebP до 10 МБ.</Text>
-      <MediaPicker apiUrl={apiUrl} siteId={siteId} defaultPurpose="news" disabled={disabled||busy} label={value?'Изменить':'Выбрать изображение'} onSelect={item=>{
+      <MediaPicker apiUrl={apiUrl} siteId={siteId} defaultPurpose="news" currentUse={value??undefined} disabled={disabled||busy} label={value?'Изменить':'Выбрать изображение'} onSelect={(item,alt)=>{
         setDimensions(item);setCropOpen(false);setError('');setRetry(false)
-        onChange({assetId:item.id,alt:value?.alt??'',decorative:value?.decorative??false,...(value?.caption?{caption:value.caption}:{})})
+        onChange({assetId:item.id,alt,decorative:value?.assetId===item.id&&value.decorative===true&&!alt,...(value?.assetId===item.id&&value.crop?{crop:value.crop}:{}),...(value?.caption?{caption:value.caption}:{})})
       }}/>
     </DropZone>
     {busy&&<div className="flex flex-wrap items-center gap-3"><p role="status" className="text-sm">Загружаем и обрабатываем изображение…</p>{abortRef.current&&<Button type="button" variant="ghost" onClick={()=>{generation.current++;abortRef.current?.abort();abortRef.current=null;markBusy(false)}}>Отменить загрузку</Button>}</div>}

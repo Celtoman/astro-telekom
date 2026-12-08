@@ -64,9 +64,10 @@ export function SupportImageField({id,apiUrl,siteId,slot,label,value,disabled=fa
   {previewError&&<Button type="button" variant="outline" onClick={()=>setPreviewRetry(n=>n+1)}>Повторить предпросмотр</Button>}
   <div id={id+'-src'} tabIndex={-1}><DropZone isDisabled={disabled||busy||cropOpen} className="rounded-lg border border-dashed border-input p-4 text-center outline-none data-[drop-target]:border-primary data-[drop-target]:bg-accent focus-visible:ring-2 focus-visible:ring-ring" getDropOperation={types=>accepted.some(t=>types.has(t))?'copy':'cancel'} onDrop={async event=>{const item=event.items.find(item=>item.kind==='file');if(item?.kind==='file')await upload(await item.getFile())}}>
    <Text slot="label" className="mb-2 block text-sm text-muted-foreground">JPEG, PNG или WebP, до 10 МБ</Text>
-   <MediaPicker apiUrl={apiUrl} siteId={siteId} defaultPurpose="support" label="Изменить" disabled={disabled||busy||cropOpen} onSelect={item=>{
-     rollback.current=value;setDimensions(item);setRegion({...SUPPORT_FULL_CROP});setError('');setRetry(false)
-     onChange({...value,assetId:item.id,src:item.src,crop:{...SUPPORT_FULL_CROP}})
+   <MediaPicker apiUrl={apiUrl} siteId={siteId} defaultPurpose="support" currentUse={value} maxPlacementAlt={500} label="Изменить" disabled={disabled||busy||cropOpen} onSelect={(item,alt)=>{
+     const crop=value.assetId===item.id?value.crop:{...SUPPORT_FULL_CROP}
+     rollback.current=value;setDimensions(item);setRegion(crop);setError('');setRetry(false)
+     onChange({...value,assetId:item.id,src:item.src,alt,crop})
      if(croppable)setCropOpen(true)
    }}/>
   </DropZone></div>

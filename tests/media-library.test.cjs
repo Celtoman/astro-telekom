@@ -32,7 +32,9 @@ test('media library scopes query and continuation to one site and returns a boun
   const result = await controller.list('mine', '  Дом  ', 'news', 'last');
   assert.deepEqual(calls[0].where, { id: 'last', siteId: 'mine', ready: true });
   assert.equal(calls[1].where.siteId, 'mine');
-  assert.equal(calls[1].where.filename.contains, 'Дом');
+  assert.deepEqual(calls[1].where.AND[0].OR.map(match => Object.keys(match)[0]),
+    ['title', 'filename', 'caption', 'description', 'defaultAlt']);
+  assert.ok(calls[1].where.AND[0].OR.every(match => Object.values(match)[0].contains === 'Дом'));
   assert.equal(calls[1].where.purpose, 'news');
   assert.equal(calls[1].take, 25);
   assert.equal(result.items.length, 24);

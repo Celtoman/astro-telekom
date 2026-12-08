@@ -37,3 +37,21 @@ test('media paths reject traversal and cross-root keys and references include co
 test('crop keys do not depend on JSON property order',()=>{
  assert.equal(media.mediaCropKey('cover',{x:.1,y:.2,width:.8,height:.7}),media.mediaCropKey('cover',{height:.7,width:.8,y:.2,x:.1}));
 });
+
+test('trusted importer retains exact site vectors and prepares raster variants for all three uses', async () => {
+  const { readFileSync } = require('node:fs');
+  const vectors = require('../apps/api/src/assets/trusted-library-vectors.json');
+  for (const [url, digest] of Object.entries(vectors)) {
+    const source = readFileSync(path.join(__dirname, '../apps/web/public', url), 'utf8');
+    const original = Buffer.from(source.replace(/\r\n/g, '\n'));
+    assert.equal(media.mediaHash(original), digest);
+    await assert.rejects(() => media.inspectEditorialImage(original, 'image/svg+xml'));
+    await assert.rejects(() => media.inspectEditorialImage(Buffer.concat([original, Buffer.from(' ')]), 'image/svg+xml', true));
+    const info = await media.inspectEditorialImage(original, 'image/svg+xml', true);
+    assert.ok(info.width > 0 && info.height > 0);
+    for (const use of ['body', 'cover', 'social']) {
+      const result = await media.renderEditorialImage(original, use, 360);
+      assert.equal((await sharp(result.buffer).metadata()).format, 'webp');
+    }
+  }
+});
