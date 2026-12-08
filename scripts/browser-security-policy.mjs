@@ -42,7 +42,17 @@ function apiOrigin(value, baseUrl) {
   }
 }
 
-export function createPublicCsp({ publicApiUrl, metrikaId }) {
+/** Astro merges these directives into the public page's base policy. */
+export function metrikaPageDirectives() {
+  const sources = YANDEX_METRIKA_HTTPS_ORIGINS.join(' ');
+  const frames = YANDEX_METRIKA_HOSTS.map(host => 'https://' + host).join(' ');
+  return [
+    `connect-src ${sources} ${YANDEX_METRIKA_WSS_ORIGINS.join(' ')}`,
+    `img-src ${sources}`, `frame-src blob: ${frames}`, `child-src blob: ${frames}`,
+  ];
+}
+
+export function createPublicCsp({ publicApiUrl, metrikaId = '', perPageFrames = false }) {
   const metrikaEnabled = /^\d+$/.test(String(metrikaId || ''));
   const api = apiOrigin(publicApiUrl, 'http://localhost:4321');
   const httpsOrigins = metrikaEnabled ? YANDEX_METRIKA_HTTPS_ORIGINS : [];
@@ -56,8 +66,10 @@ export function createPublicCsp({ publicApiUrl, metrikaId }) {
       "form-action 'self'",
       `connect-src ${unique(["'self'", api, ...httpsOrigins, ...(metrikaEnabled ? YANDEX_METRIKA_WSS_ORIGINS : [])]).join(' ')}`,
       `img-src ${unique(["'self'", 'data:', ...httpsOrigins]).join(' ')}`,
-      metrikaEnabled ? `child-src blob: ${frameOrigins.join(' ')}` : "child-src 'none'",
-      metrikaEnabled ? `frame-src blob: ${frameOrigins.join(' ')}` : "frame-src 'none'",
+      ...(perPageFrames ? [] : [
+        metrikaEnabled ? `child-src blob: ${frameOrigins.join(' ')}` : "child-src 'none'",
+        metrikaEnabled ? `frame-src blob: ${frameOrigins.join(' ')}` : "frame-src 'none'",
+      ]),
       "font-src 'self' data:",
       "manifest-src 'self'",
     ],

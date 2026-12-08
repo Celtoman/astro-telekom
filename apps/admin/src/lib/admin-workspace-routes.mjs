@@ -1,4 +1,5 @@
 export const workspaceRoutes = {
+  "/integrations": { screen: "integrations", active: "integrations", title: "Яндекс Метрика · Интеграции" },
   "/news/categories": { screen: "news-categories", active: "news-categories", title: "Категории новостей · Дом.ру Платформа" },
   "/pages/news": { screen: "editorial-pages", active: "pages-news", title: "Страница новостей · Дом.ру Платформа" },
   "/pages/not-found": { screen: "editorial-pages", active: "pages-not-found", title: "Страница 404 · Дом.ру Платформа" },

@@ -1,3 +1,4 @@
+import { formEpisode, trackGoal } from './metrika-events.mjs';
 import {
   createSubmissionKey,
   createLatestRequestGate,
@@ -95,6 +96,9 @@ function initializeRoot(root) {
   const { apiUrl, siteSlug } = form.dataset;
   const quoteContextId = root.dataset.quoteContextId || root.dataset.entryDialogId;
   let currentTariff = parseSummary(form.dataset.tariffSummary);
+  let addressInputStarted = false;
+  const trackingParams = () => ({ tariff_slug: form.dataset.tariffSlug, placement: 'address_result' });
+  const episode = formEpisode('address', trackingParams);
   let quoteSeen = false;
   let quoteTariffSlug = '';
   let quoteConfiguration = null;
@@ -225,6 +229,7 @@ function initializeRoot(root) {
   };
 
   const resetLeadState = () => {
+    episode.reset();
     leadSubmitting = false;
     submissionKey = createSubmissionKey();
     if (leadContent) leadContent.hidden = false;
@@ -272,6 +277,7 @@ function initializeRoot(root) {
       setResultIcon('unavailable');
     }
     showResultDialog();
+    trackGoal('address_check_completed', { ...trackingParams(), form: entryDialog ? 'address_dialog' : 'address_inline', outcome: check.outcome });
   };
 
   const renderTechnicalError = (message = 'Не удалось выполнить проверку. Попробуйте еще раз.') => {
@@ -415,6 +421,10 @@ function initializeRoot(root) {
   };
 
   addressInput.addEventListener('input', () => {
+    if (!addressInputStarted) {
+      addressInputStarted = true;
+      trackGoal('address_input_started', { form: entryDialog ? 'address_dialog' : 'address_inline' });
+    }
     selectedSuggestion = null;
     invalidateChecks();
     setConfirmed(false);
@@ -508,6 +518,8 @@ function initializeRoot(root) {
     submitButton.textContent = 'Проверяем…';
     formResult.textContent = '';
     try {
+      addressInputStarted = false;
+      trackGoal('address_check_started', { ...trackingParams(), form: entryDialog ? 'address_dialog' : 'address_inline' });
       const response = await fetch(`${apiUrl}/address-checks`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -593,7 +605,11 @@ function initializeRoot(root) {
     if (!entryDialog?.open) restoreOpener();
   });
 
+  phoneInput?.addEventListener('focus', () => episode.open());
+  consentInput?.addEventListener('change', () => episode.open());
   phoneInput?.addEventListener('input', () => {
+    episode.open();
+    episode.phone(normalizeRussianPhone(phoneInput.value));
     phoneInput.value = formatRussianPhone(phoneInput.value);
     const invalidPrefix = hasInvalidRussianMobilePrefix(phoneInput.value);
     setPhoneError(invalidPrefix, phonePrefixError);
@@ -670,10 +686,11 @@ function initializeRoot(root) {
         }),
       });
       const lead = await response.json().catch(() => null);
-      if (!response.ok || typeof lead?.id !== 'string' || !lead.id) {
+      if (!response.ok || typeof lead?.id !== 'string' || !lead.id.trim()) {
         const responseMessage = Array.isArray(lead?.message) ? lead.message[0] : lead?.message;
         throw new Error(typeof responseMessage === 'string' && responseMessage ? responseMessage : 'Не удалось сохранить заявку');
       }
+      episode.saved(lead.id, 'new_connection');
       if (lead?.subscriberMode) {
         try { localStorage.setItem(SUBSCRIBER_MODE_STORAGE_KEY, String(subscriberModeExpiresAt())); } catch { /* private browsing can disable localStorage */ }
         window.dispatchEvent(new Event(SUBSCRIBER_MODE_EVENT));

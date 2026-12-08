@@ -41,7 +41,7 @@ export function renderTariffCards(data: { connectButtonText: string; detailsButt
     const features = [tariff.cardFeature, ...(gaming ? [tariff.game.title] : []), ...((tariff.baseComponents ?? []).filter((item: any) => item.included && !['internet', 'television'].includes(item.code)).map((item: any) => item.value))].filter(Boolean);
     const subscriptions = (tariff.cinemas ?? []).map((cinema: any) => `<span class="collection-subscription" data-cinema="${e(cinema.code)}">${e(cinema.title)}</span>`).join('');
     const tv = tariff.serviceType === 'INTERNET_TV' || tariff.serviceType === 'TV';
-    const details = options.interactive ? `href="/${e(options.citySlug)}/${e(tariff.slug)}"` : 'aria-disabled="true"';
+    const details = options.interactive ? `href="/${e(options.citySlug)}/${e(tariff.slug)}" data-metrika-tariff="${e(tariff.slug)}"` : 'aria-disabled="true"';
     const connect = options.interactive ? `data-callback-trigger data-callback-tariff-slug="${e(tariff.slug)}" data-callback-tariff-name="${e(tariff.name)}" data-callback-city-slug="${e(options.citySlug)}" data-callback-city-name="${e(options.cityName)}" aria-haspopup="dialog"` : 'disabled';
     return `<article class="collection-card${gaming ? ' collection-card-gaming' : ''}" data-collection-card data-service-type="${e(tariff.serviceType)}" data-speed="${tariff.speedMbps ?? ''}" data-gaming="${gaming}" data-cinemas="${Boolean(tariff.cinemas?.length)}" ${index >= data.initialCount ? 'data-collection-overflow' + (!options.interactive ? ' hidden' : '') : ''}>
       ${tariff.badge ? `<span class="collection-badge">${e(tariff.badge)}</span>` : ''}<div class="collection-heading"><h3>${e(tariff.name)}</h3>${tariff.subtitle ? `<p>${e(tariff.subtitle)}</p>` : ''}</div>

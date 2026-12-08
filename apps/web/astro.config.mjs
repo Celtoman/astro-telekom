@@ -27,7 +27,7 @@ export default defineConfig({
   security: {
     csp: createPublicCsp({
       publicApiUrl,
-      metrikaId: process.env.PUBLIC_YANDEX_METRIKA_ID,
+      perPageFrames: true,
     }),
   },
   vite: {

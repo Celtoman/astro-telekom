@@ -69,8 +69,12 @@ test('CITIES preview uses BLK-0035, its working catalog and inert controls witho
 });
 
 test('preview document renders working city and tariff data without executable content', () => {
-  const cityDocument = buildPreviewDocument(catalog, '/kazan');
-  const tariffDocument = buildPreviewDocument(catalog, '/kazan/giga-300');
+  const enabled = {...catalog, metrika: {enabled:true,counterId:'777777',events:{lead_created:true}}};
+  const cityDocument = buildPreviewDocument(enabled, '/kazan');
+  const tariffDocument = buildPreviewDocument(enabled, '/kazan/giga-300');
+  for (const route of enabled.routes) {
+    assert.doesNotMatch(buildPreviewDocument(enabled, route.path), /mc\.yandex\.|__siteMetrika|reachGoal|metrika\/tag\.js/i, route.path);
+  }
 
   assert.match(cityDocument, /Рабочая версия/);
   assert.match(cityDocument, /<h2>Тарифы<\/h2>/);

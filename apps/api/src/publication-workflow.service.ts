@@ -710,7 +710,7 @@ export class PublicationWorkflowService {
           data: { publishedRevision: publication.siteRevision },
         });
       }
-      if (publication.scopeKey && publication.scopeKey !== 'legacy') {
+      if (publication.scopeKey && publication.scopeKey !== 'legacy' && !publication.scopeKey.startsWith('metrika:')) {
         const items = await transaction.editorialPublicationItem.findMany({where:{publicationId:publication.id}});
         for (const item of items) {
           if(item.kind==='ARTICLE'&&item.action==='REASSIGN')continue;

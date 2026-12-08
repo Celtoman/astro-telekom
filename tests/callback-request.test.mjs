@@ -22,6 +22,10 @@ test('callback adapter sends only a manual consultation and requires an API rece
   assert.equal(requests[1].body.equipment, undefined);
   globalThis.fetch = async () => ({ ok: true, json: async () => ({ accepted: true }) });
   await assert.rejects(sendCallbackRequest('https://api.example.test/api/v1', payload), /Не удалось сохранить заявку/);
+  for (const id of [true, 22, '  ']) {
+    globalThis.fetch = async () => ({ ok: true, json: async () => ({ id }) });
+    await assert.rejects(sendCallbackRequest('https://api.example.test/api/v1', payload), /Не удалось сохранить заявку/);
+  }
   globalThis.fetch = async () => ({ ok: false, json: async () => ({ message: ['Временная ошибка'] }) });
   await assert.rejects(sendCallbackRequest('https://api.example.test/api/v1', payload), /Временная ошибка/);
 });

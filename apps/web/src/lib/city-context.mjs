@@ -1,3 +1,5 @@
+import { trackGoal } from './metrika-events.mjs';
+
 export const normalizeCityQuery = value => String(value || '').trim().replace(/\s+/gu, ' ').toLocaleLowerCase('ru-RU').replaceAll('ё', 'е');
 export const CITY_SERVICE_SLUGS = Object.freeze({ internet: 'domru-domashniy-internet', internet_tv: 'domru-domashniy-internet-televidenie', tv: 'cifrovoe-televidenie-domru' });
 export function cityCatalogPath(citySlug, service) {
@@ -71,10 +73,11 @@ export function applyCityContext() {
   }
   return context;
 }
-export function selectCity(id) {
+export function selectCity(id, placement = 'picker') {
   const context = cityContext(), city = context.cities.find(candidate => candidate.id === id);
   if (!city) return null;
   try { context.storage?.setItem(context.key, id); } catch { /* navigation still works */ }
   const header = document.querySelector('[data-site-header]'); if (header) header.dataset.selectedCity = id;
+  trackGoal('city_selected', { city: city.slug, placement, selection: context.confirmed && context.confirmed.id !== city.id ? 'change' : 'confirm' });
   applyCityContext(); return city;
 }

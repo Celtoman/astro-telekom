@@ -21,6 +21,8 @@ import { AdminAccountController } from './admin-account.controller';
 import { AdminMovixController } from './admin-movix.controller';
 import { AdminRouterController } from './admin-router.controller';
 import { AdminSpeedTestController } from './admin-speed-test.controller';
+import { AdminMetrikaController } from './admin-metrika.controller';
+import { MetrikaSettingsService } from './metrika-settings.service';
 import { AdminSupportMediaController } from './admin-support-media.controller';
 import { AdminSupportController } from './admin-support.controller';
 import { AdminOfficialSiteController } from './admin-official-site.controller';
@@ -83,6 +85,7 @@ import { CodeReleaseService } from './code-release.service';
 
 @Module({
   controllers: [
+    AdminMetrikaController,
     AdminSupportController,
     AdminSupportMediaController,
     AdminEditorialMediaController,
@@ -132,6 +135,6 @@ import { CodeReleaseService } from './code-release.service';
     AdminTariffTemplateController,
     AdminPageTemplatesController,
   ],
-  providers: [NewsImportService, EditorialStoreService, EditorialPublicationService, EditorialMediaRegistryService, EditorialMediaService, PrismaService, HealthService, ReleaseReadinessService, PiiRetentionService, NotificationsService, LeadNotificationOutboxService, AuthService, AdminTokenGuard, CoverageService, DadataService, SiteCatalogService, SitemapService, PublicationWorkflowService, FaqCookieService, CodeReleaseService, SeoTemplateService, SiteValuesService, WorkingVariableUsagesService, CityReadinessService, RebuildQueueService, TariffImportService, TariffPurgeService, DomruContractService, LeadDecisionService, LeadDeliveryService, CityImportService, LeadAccessService, RedirectService],
+  providers: [MetrikaSettingsService, NewsImportService, EditorialStoreService, EditorialPublicationService, EditorialMediaRegistryService, EditorialMediaService, PrismaService, HealthService, ReleaseReadinessService, PiiRetentionService, NotificationsService, LeadNotificationOutboxService, AuthService, AdminTokenGuard, CoverageService, DadataService, SiteCatalogService, SitemapService, PublicationWorkflowService, FaqCookieService, CodeReleaseService, SeoTemplateService, SiteValuesService, WorkingVariableUsagesService, CityReadinessService, RebuildQueueService, TariffImportService, TariffPurgeService, DomruContractService, LeadDecisionService, LeadDeliveryService, CityImportService, LeadAccessService, RedirectService],
 })
 export class AppModule {}

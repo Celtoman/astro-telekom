@@ -217,13 +217,15 @@ export async function editorialServingRouteInventory(client: EditorialClient, si
 export async function editorialServingWorkingPreviewBase(client: EditorialClient, site: EditorialSite) {
   // Only the shape of the large city/page branches is needed for this read.
   const query: EditorialSourceQuery = validationId => Prisma.sql`
-    SELECT source.editorial, source.redirects
+    SELECT source.editorial, source.redirects, source.metrika, source."metrikaRevision"
     FROM "SitePublicationValidation" validation
     CROSS JOIN LATERAL JSON_TABLE(validation."sourceSnapshot", 'strict $ ? (@.type() == "object")' COLUMNS (
       site jsonb FORMAT JSON PATH 'strict $.site' NULL ON EMPTY NULL ON ERROR,
       "citiesType" text PATH 'strict $.cities.type()' NULL ON EMPTY NULL ON ERROR,
       "globalPagesType" text PATH 'strict $.globalPages.type()' NULL ON EMPTY NULL ON ERROR,
       "articlesType" text PATH 'strict $.editorial.articles.type()' NULL ON EMPTY NULL ON ERROR,
+      metrika jsonb FORMAT JSON PATH 'strict $.metrika' NULL ON EMPTY NULL ON ERROR,
+      "metrikaRevision" integer PATH 'strict $.metrikaRevision' NULL ON EMPTY NULL ON ERROR,
       editorial jsonb FORMAT JSON PATH 'strict $.editorial' NULL ON EMPTY NULL ON ERROR,
       redirects jsonb FORMAT JSON PATH 'strict $.redirects' NULL ON EMPTY NULL ON ERROR
     )) AS source
@@ -233,12 +235,24 @@ export async function editorialServingWorkingPreviewBase(client: EditorialClient
       AND source."globalPagesType" = 'array'
       AND COALESCE(source."articlesType", 'null') IN ('array', 'null')
   `;
-  const { publication, validationId, data, verifiedCatalogDigest } = await readEditorialView<Pick<CatalogSource, 'editorial' | 'redirects'>>(
+  const { publication, validationId, data, verifiedCatalogDigest } = await readEditorialView<Pick<CatalogSource, 'editorial' | 'redirects' | 'metrika' | 'metrikaRevision'>>(
     client, site, query, { compactLegacy: true, missing: id => fullEditorialSnapshot(client, site, id) },
   );
   // Historical malformed redirects follow the original capture of this exact validation.
   const source = Array.isArray(data.redirects) ? data : await fullEditorialSnapshot(client, site, validationId);
   return { publication, source, verifiedCatalogDigest };
+}
+
+export async function servingMetrika(client: EditorialClient, site: EditorialSite) {
+  const { data } = await readEditorialView<{ config: CatalogSource['metrika'] | null; revision: number | null }>(
+    client, site, validationId => Prisma.sql`
+      SELECT validation."sourceSnapshot" -> 'metrika' AS config,
+             (validation."sourceSnapshot" ->> 'metrikaRevision')::int AS revision
+      FROM "SitePublicationValidation" validation
+      JOIN "SitePublication" receipt ON receipt."validationId" = validation.id
+      WHERE validation.id = ${validationId} AND validation."siteId" = ${site.id} AND receipt.status = 'SUCCEEDED'
+    `, { compactLegacy: true });
+  return data.config ? { config: data.config, revision: data.revision } : null;
 }
 
 export async function editorialServingArticles(client: EditorialClient, site: EditorialSite, ids: readonly string[]) {

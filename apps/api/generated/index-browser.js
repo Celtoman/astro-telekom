@@ -146,6 +146,14 @@ exports.Prisma.SiteScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.MetrikaRevisionScalarFieldEnum = {
+  siteId: 'siteId',
+  revision: 'revision',
+  config: 'config',
+  actorId: 'actorId',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.SeoTemplateScalarFieldEnum = {
   id: 'id',
   siteId: 'siteId',
@@ -930,6 +938,7 @@ exports.DeliveryAttemptStatus = exports.$Enums.DeliveryAttemptStatus = {
 exports.Prisma.ModelName = {
   Provider: 'Provider',
   Site: 'Site',
+  MetrikaRevision: 'MetrikaRevision',
   SeoTemplate: 'SeoTemplate',
   SitemapExclusion: 'SitemapExclusion',
   SiteRebuild: 'SiteRebuild',

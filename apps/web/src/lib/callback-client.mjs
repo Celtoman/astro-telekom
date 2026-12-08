@@ -1,3 +1,4 @@
+import { formEpisode, goalPlacement, trackGoal } from './metrika-events.mjs';
 import { createSubmissionKey, formatRussianPhone, normalizeRussianPhone, hasInvalidRussianMobilePrefix } from './address-check-flow.mjs';
 import { sessionForLead } from './session-attribution.mjs';
 import { sendCallbackRequest } from './callback-request.mjs';
@@ -15,6 +16,9 @@ export function initializeCallbackDialog() {
   const defaultIntro = intro.textContent, defaultPlaceholder = question.placeholder, defaultSuccessCopy = successCopy.textContent;
   let sending = false, key = null, opener = null, mode = 'new', done = false;
   let selectedTariff = null, selectedRouter = '', selectedMovix = null, submittedSignature = null;
+  let placement = 'page';
+  const params = () => ({ tariff_slug: selectedTariff?.slug, placement });
+  const episode = formEpisode('callback', params);
   const update = () => { submit.disabled = sending || !consent.checked || !normalizeRussianPhone(phone.value); };
   const switchMode = (next) => {
     mode = next;
@@ -30,6 +34,8 @@ export function initializeCallbackDialog() {
     if (!target) return;
     event.preventDefault();
     if (sending) return;
+    placement = goalPlacement(target);
+    if (target.dataset.callbackTariffSlug) trackGoal('tariff_connect_click', { tariff_slug: target.dataset.callbackTariffSlug, placement });
     const menu = target.closest('dialog');
     const movix = target.dataset.callbackMovixKey ? {
       key: target.dataset.callbackMovixKey, name: target.dataset.callbackMovixName, price: target.dataset.callbackMovixPrice,
@@ -74,11 +80,15 @@ export function initializeCallbackDialog() {
     }
     switchMode('new');
     update();
-    dialog.showModal();
+    if (!dialog.open) {
+      dialog.showModal();
+      episode.reset();
+      episode.open();
+    }
     phone.focus();
   });
   for (const button of audience.querySelectorAll('button')) button.addEventListener('click', () => { if (!sending && !selectedRouter && !selectedMovix) switchMode(button.dataset.callbackMode); });
-  phone.addEventListener('input', () => { phone.value = formatRussianPhone(phone.value); const invalid = hasInvalidRussianMobilePrefix(phone.value); phoneError.hidden = !invalid; phone.setAttribute('aria-invalid', String(invalid)); update(); });
+  phone.addEventListener('input', () => { phone.value = formatRussianPhone(phone.value); episode.phone(normalizeRussianPhone(phone.value)); const invalid = hasInvalidRussianMobilePrefix(phone.value); phoneError.hidden = !invalid; phone.setAttribute('aria-invalid', String(invalid)); update(); });
   phone.addEventListener('blur', () => { if (phone.value && !normalizeRussianPhone(phone.value)) { phoneError.hidden = false; phone.setAttribute('aria-invalid', 'true'); } });
   consent.addEventListener('change', update);
   form.addEventListener('submit', async (event) => {
@@ -96,7 +106,8 @@ export function initializeCallbackDialog() {
       let session;
       try { session = sessionForLead(sessionStorage, location.href, document.referrer); } catch { session = sessionForLead(null, location.href, document.referrer); }
       const { timeOnSiteSeconds, ...sessionContext } = session;
-      await sendCallbackRequest(dialog.dataset.apiUrl, { siteSlug: dialog.dataset.siteSlug, citySlug: selectedMovix ? undefined : selectedTariff?.citySlug || dialog.dataset.citySlug || undefined, tariffSlug: selectedTariff?.slug, movixModelKey: selectedMovix?.key, phone: normalized, comment: question.value.trim() || undefined, submissionKey: key, consentVersion: form.dataset.consentVersion, consentAccepted: true, formName: selectedMovix ? 'movix-order' : 'callback-dialog', session: sessionContext, timeOnSiteSeconds, website: form.elements.website.value });
+      const saved = await sendCallbackRequest(dialog.dataset.apiUrl, { siteSlug: dialog.dataset.siteSlug, citySlug: selectedMovix ? undefined : selectedTariff?.citySlug || dialog.dataset.citySlug || undefined, tariffSlug: selectedTariff?.slug, movixModelKey: selectedMovix?.key, phone: normalized, comment: question.value.trim() || undefined, submissionKey: key, consentVersion: form.dataset.consentVersion, consentAccepted: true, formName: selectedMovix ? 'movix-order' : 'callback-dialog', session: sessionContext, timeOnSiteSeconds, website: form.elements.website.value });
+      episode.saved(saved.id, 'callback_consultation');
       done = true; form.hidden = audience.hidden = true; dialog.querySelector('[data-callback-success]').hidden = false;
       dialog.querySelector('#callback-title').textContent = 'Заявка отправлена';
       const icon = dialog.querySelector('[data-callback-icon]'); icon.dataset.mode = 'success'; icon.querySelector('img').src = dialog.dataset.successIcon;
@@ -106,5 +117,5 @@ export function initializeCallbackDialog() {
   });
   dialog.addEventListener('close', () => opener?.focus());
   update();
-  if (new URL(location.href).searchParams.get('callback') === '1') { opener = document.querySelector('[data-callback-trigger]'); dialog.showModal(); phone.focus(); }
+  if (new URL(location.href).searchParams.get('callback') === '1') { opener = document.querySelector('[data-callback-trigger]'); dialog.showModal(); episode.open(); phone.focus(); }
 }

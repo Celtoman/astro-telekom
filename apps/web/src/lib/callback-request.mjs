@@ -7,7 +7,7 @@ export async function sendCallbackRequest(apiUrl, payload) {
     body: JSON.stringify({ siteSlug, citySlug: citySlug || undefined, tariffSlug: tariffSlug || undefined, movixModelKey: movixModelKey || undefined, reasonCode: 'callback_consultation', phone, comment: comment || undefined, submissionKey, consentVersion, consentAccepted, formName, session, timeOnSiteSeconds, website }),
   });
   const result = await response.json().catch(() => null);
-  if (!response.ok || !result?.id) {
+  if (!response.ok || typeof result?.id !== 'string' || !result.id.trim()) {
     const message = Array.isArray(result?.message) ? result.message[0] : result?.message;
     throw new Error(message || 'Не удалось сохранить заявку. Повторите попытку.');
   }

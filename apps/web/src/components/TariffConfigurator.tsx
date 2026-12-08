@@ -1,3 +1,4 @@
+import { trackGoal } from '../lib/metrika-events.mjs';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { TariffDetailContent } from '../../../api/src/tariff-detail-content';
 
@@ -79,6 +80,7 @@ export default function TariffConfigurator(props: Props) {
   const panel = useRef<HTMLDivElement>(null);
   const paymentDialog = useRef<HTMLDialogElement>(null);
   const generation = useRef(0);
+  const changedOption = useRef<string | null>(null);
 
   useEffect(() => {
     const root = panel.current?.closest('[data-tariff-detail]');
@@ -98,6 +100,7 @@ export default function TariffConfigurator(props: Props) {
           services: input.checked ? [...new Set([...previous.services, service])] : previous.services.filter(code => code !== service),
         }));
       } else return;
+      changedOption.current = equipment || 'service';
       generation.current += 1;
       setStatus('loading');
       publishQuote(quoteContextId, tariffSlug, null);
@@ -128,6 +131,10 @@ export default function TariffConfigurator(props: Props) {
         setQuote(next);
         setStatus('ready');
         publishQuote(quoteContextId, tariffSlug, next);
+        if (changedOption.current) {
+          trackGoal('tariff_configuration_changed', { tariff_slug: tariffSlug, option: changedOption.current });
+          changedOption.current = null;
+        }
       } catch {
         if (controller.signal.aborted || request !== generation.current) return;
         setStatus('error');

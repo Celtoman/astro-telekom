@@ -216,6 +216,7 @@ export function initializeSiteHeader() {
       else if (anchor) url.hash = anchor;
       if (target.hasAttribute('data-callback-intent')) url.searchParams.set('callback', '1');
       else url.searchParams.delete('callback');
+      link.dataset.metrikaCatalog = catalog === 'all' ? 'all' : '';
       link.href = url.href;
     }
     picker.querySelector('[data-city-choice-message]').hidden = !anchor;

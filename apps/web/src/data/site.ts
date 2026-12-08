@@ -5,6 +5,7 @@ import { assertOfficialSitePage } from './official-site-page';
 import { editorialCatalog } from './news';
 import { newsRoutes } from '../../../api/src/news-projection';
 import type { EditorialSource } from '../../../api/src/editorial-publication-model';
+import { parseMetrikaConfig, type MetrikaConfig } from '../../../api/src/metrika-model';
 import { ADDRESS_PAGE_SLUG, ADDRESS_PAGE_BLOCK_ORDER, ADDRESS_PAGE_VERSION, ADDRESS_PAGE_IMPLEMENTATION } from '../../../api/src/address-page-model';
 import { assertAccountPage } from './account-page';
 import { MOVIX_PAGE_TYPE } from '../../../api/src/movix-page-model';
@@ -80,6 +81,7 @@ export interface PublicRouteView {
 }
 
 export interface SiteCatalog {
+  metrika?: MetrikaConfig;
   tariffDetail?: TariffDetailContent;
   variableSources?: { providerName: string | null; resolvedAt: string };
   supportMedia?: SupportMediaRegistry;
@@ -416,6 +418,7 @@ function normalizedCatalog(value: unknown): SiteCatalog {
     },
     ...(generalHome ? { generalHome, homeHero: generalHome.blocks[0].data, homeHeroVersion: '2.0.0' as const } : payload.homeHero ? { homeHero: payload.homeHero, homeHeroVersion: normalizeHomeHeroVersion(payload.homeHeroVersion) } : {}),
     ...(editorial ? {editorial} : {}),
+    ...(payload.metrika !== undefined ? { metrika: parseMetrikaConfig(payload.metrika) } : {}),
     ...(payload.supportMedia?{supportMedia:payload.supportMedia}:{}),
     globalPages,
     routes,

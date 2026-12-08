@@ -21,7 +21,7 @@ export function initializeHomeHero() {
   root.addEventListener('click', event => {
     const link = event.target instanceof Element ? event.target.closest('[data-hero-city-choice], [data-hero-city-option] a') : null;
     if (!link) return;
-    const city = selectCity(link.dataset.cityId); if (city) showSelected(city);
+    const city = selectCity(link.dataset.cityId, 'hero'); if (city) showSelected(city);
   });
   form.addEventListener('submit', event => {
     event.preventDefault();

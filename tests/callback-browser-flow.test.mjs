@@ -1,6 +1,9 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {initializeCallbackDialog} from '../apps/web/src/lib/callback-client.mjs';
+import {runInNewContext} from 'node:vm';
+import {metrikaBootstrap} from '../apps/web/src/lib/metrika-bootstrap.mjs';
+import {initializeMetrikaLinks} from '../apps/web/src/lib/metrika-links.mjs';
 
 // Small event/DOM fixture: exercises the shipped client without a browser dependency
 // and without sending any request to the project's API.
@@ -10,13 +13,14 @@ class Node extends EventTarget {
   querySelectorAll(selector) { return this.nodes.get(selector) || []; }
   setAttribute(name, value) { this.attributes.set(name,value); }
   focus() { globalThis.document.activeElement = this; }
-  closest(selector) { return selector === '[data-callback-trigger]' && this.trigger ? this : null; }
+  closest(selector) { return (selector === '[data-callback-trigger]' && this.trigger) || (selector === 'a[href]' && this.href) || selector === this.placement ? this : null; }
+  getAttribute(name) { return this.attributes.get(name); }
   showModal() { this.open = true; }
   close() { this.open = false; this.dispatchEvent(new Event('close')); }
 }
 const node = () => new Node();
 test('tariff and router callbacks keep the submission on error and restore the generic dialog on reopen', async t => {
-  const previous = Object.fromEntries(['document','Element','location','fetch'].map(key=>[key,Object.getOwnPropertyDescriptor(globalThis,key)]));
+  const previous = Object.fromEntries(['document','Element','location','fetch','window'].map(key=>[key,Object.getOwnPropertyDescriptor(globalThis,key)]));
   t.after(()=>{for(const [key,descriptor] of Object.entries(previous)){if(descriptor)Object.defineProperty(globalThis,key,descriptor);else delete globalThis[key];}});
   const document=node(),dialog=node(),form=node(),phone=node(),question=node(),consent=node(),submit=node(),label=node(),error=node(),phoneError=node(),spinner=node(),audience=node(),title=node(),icon=node(),iconImage=node(),success=node(),successButton=node(),support=node(),trigger=node();
   trigger.trigger=true; trigger.dataset={callbackTariffSlug:'internet-500',callbackTariffName:'Интернет 500',callbackCitySlug:'kazan',callbackCityName:'Казань'};
@@ -36,6 +40,8 @@ test('tariff and router callbacks keep the submission on error and restore the g
   for(const [selector,value] of [['[data-callback-form]',form],['[data-callback-audience]',audience],['[data-callback-support]',support],['[data-callback-success]',success],['[data-callback-success] button',successButton],['#callback-title',title],['[data-callback-icon]',icon]])dialog.nodes.set(selector,value);
   for(const [selector,value] of [['[type=submit]',submit],['[data-callback-submit-label]',label],['[data-callback-error]',error],['[data-callback-phone-error]',phoneError],['[data-callback-spinner]',spinner]])form.nodes.set(selector,value);
   icon.nodes.set('img',iconImage);error.hidden=phoneError.hidden=spinner.hidden=success.hidden=support.hidden=true;
+  const goals = [];
+  globalThis.window = { __siteMetrika: { counterId: 321, events: ['tariff_connect_click','lead_form_open','lead_phone_completed','lead_created'], pageType: 'CITY_HOME', path: '/kazan' }, ym: (...args) => goals.push(args[2]) };
   const requests=[];
   Object.assign(globalThis,{document,Element:Node,location:{href:'https://local-fixture.invalid/'},fetch:async (_url,options)=>{
     requests.push(JSON.parse(options.body));
@@ -50,7 +56,9 @@ test('tariff and router callbacks keep the submission on error and restore the g
   existingButton.dispatchEvent(new Event('click'));await send();assert.equal(requests.length,0);assert.equal(support.hidden,false);assert.equal(form.hidden,true);
   newButton.dispatchEvent(new Event('click'));assert.equal(consent.checked,true);assert.equal(question.value,'Нужна консультация');
   await send();assert.equal(error.hidden,false);assert.equal(document.activeElement,error);assert.equal(label.textContent,'Попробовать ещё раз');assert.equal(consent.checked,true);assert.equal(phone.disabled,false);
+  assert.deepEqual(goals, ['tariff_connect_click','lead_form_open','lead_phone_completed']);
   await send();assert.equal(requests.length,2);assert.equal(requests[0].submissionKey,requests[1].submissionKey);assert.equal(requests[0].phone,requests[1].phone);assert.equal(requests[0].citySlug,'kazan');assert.equal(requests[0].tariffSlug,'internet-500');assert.equal(requests[0].configuration,undefined);assert.equal(requests[0].reasonCode,'callback_consultation');assert.equal(requests[0].consentAccepted,true);assert.equal(requests[0].addressCheckId,undefined);assert.equal(success.hidden,false);
+  assert.equal(goals.filter(id => id === 'lead_created').length, 1);
   dialog.close();trigger.dataset={};open();assert.equal(context.hidden,true);assert.equal(context.textContent,'');assert.equal(label.textContent,'Заказать звонок');assert.equal(phone.value,'');assert.equal(consent.checked,false);assert.equal(submit.disabled,true);assert.equal(success.hidden,true);assert.equal(form.hidden,false);assert.equal(title.textContent,'Заказать звонок');
 
   dialog.close();
@@ -95,4 +103,51 @@ test('tariff and router callbacks keep the submission on error and restore the g
   assert.equal(intro.textContent,'Оставьте номер телефона.');
   assert.equal(question.placeholder,'Например: можно ли подключить интернет и ТВ?');
   assert.doesNotMatch(successCopy.textContent,/роутера/);
+
+  const tariffPath='/kazan/internet-500', cityPath='/kazan', origin='https://local-fixture.invalid';
+  document.body=node();
+  initializeMetrikaLinks();
+  const details=node();
+  details.href=origin+tariffPath;
+  details.dataset.metrikaTariff='internet-500';
+  details.placement='[data-collection-card]';
+  const events=['tariff_details_click','tariff_connect_click','lead_form_open','lead_phone_completed','lead_created'];
+  const sharedTail=['lead_form_open','lead_phone_completed','lead_created'];
+  const visits=[
+    {name:'list to detail',path:cityPath,details:true,tariff:true,placement:'[data-tariff-quote-panel]',source:'configurator',steps:[cityPath,'tariff_details_click',tariffPath,'tariff_connect_click',...sharedTail]},
+    {name:'list to form',path:cityPath,tariff:true,placement:'[data-collection-card]',source:'tariff_card',steps:[cityPath,'tariff_connect_click',...sharedTail]},
+    {name:'detail from search',path:tariffPath,tariff:true,placement:'[data-tariff-fixed-quote]',source:'sticky_panel',steps:[tariffPath,'tariff_connect_click',...sharedTail]},
+    {name:'header callback',path:cityPath,placement:'[data-site-header]',source:'header',steps:[cityPath,...sharedTail]},
+    {name:'footer callback',path:cityPath,placement:'[data-general-home-footer]',source:'footer',steps:[cityPath,...sharedTail]},
+  ];
+  for (const visit of visits) {
+    dialog.close();
+    const steps=[], goals=[];
+    const navigate=path=>{
+      globalThis.location={href:origin+path,origin};
+      globalThis.window={ym(_id,method,value,params){
+        if(method==='hit')steps.push(new URL(value).pathname);
+        if(method==='reachGoal'){steps.push(value);goals.push({name:value,params});}
+      }};
+      runInNewContext(metrikaBootstrap({counterId:653,events},{pageType:path===cityPath?'CITY_HOME':'CITY_TARIFF_DETAIL',path}),{
+        window,location,URL,document:{createElement:()=>({}),head:{appendChild(){}}},setTimeout(){},
+      });
+    };
+    navigate(visit.path);
+    if(visit.details){
+      const click=new Event('click');Object.defineProperty(click,'target',{value:details});document.dispatchEvent(click);
+      navigate(tariffPath);
+    }
+    trigger.dataset=visit.tariff?{callbackTariffSlug:'internet-500',callbackTariffName:'Интернет 500'}:{};
+    trigger.placement=visit.placement;
+    globalThis.fetch=async()=>({ok:true,json:async()=>({id:'receipt-'+visit.name})});
+    open();phone.value='79991234567';phone.dispatchEvent(new Event('input'));
+    consent.checked=true;consent.dispatchEvent(new Event('change'));
+    await send();
+    assert.deepEqual(steps,visit.steps,visit.name);
+    for (const goal of goals.filter(g=>sharedTail.includes(g.name))) {
+      assert.equal(goal.params.placement,visit.source,visit.name);
+      assert.equal(goal.params.tariff_slug,visit.tariff?'internet-500':undefined,visit.name);
+    }
+  }
 });

@@ -181,5 +181,5 @@ test('PostgreSQL validates scoped FAQ/cookie saving and publication against the 
     encoding: 'utf8', timeout: 230_000, windowsHide: true,
   });
   assert.equal(result.status, 0, result.stdout + result.stderr);
-  assert.match(result.stdout, /optimistic saving, stale review, selective publication, idempotent retry/);
+  assert.match(result.stdout, /FAQ, cookie, NEWS, SITE and Metrika releases, revision conflicts, retries, immutable catalogs and working drafts passed/);
 });

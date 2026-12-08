@@ -1,5 +1,8 @@
 ---
 import { createHash } from 'node:crypto';
+import { METRIKA_EVENT_IDS } from '../../../api/src/metrika-model';
+import { metrikaBootstrap as renderMetrikaBootstrap, resolveMetrikaConfig } from '../lib/metrika-bootstrap.mjs';
+import { metrikaPageDirectives, YANDEX_METRIKA_HTTPS_ORIGINS } from '../../../../scripts/browser-security-policy.mjs';
 import '../styles/public-fonts.css';
 import geistLatin from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
 import geistCyrillic from '@fontsource-variable/geist/files/geist-cyrillic-wght-normal.woff2?url';
@@ -57,7 +60,14 @@ for (const origin of imageOrigins) {
   if (url.protocol !== 'https:' || url.origin !== origin || url.username || url.password) throw new Error('Некорректный origin изображения.');
 }
 if (imageOrigins.size) Astro.csp.insertDirective(`img-src ${[...imageOrigins].sort().join(' ')}`);
-const metrikaId = String(import.meta.env.PUBLIC_YANDEX_METRIKA_ID || '').match(/^\d+$/)?.[0];
+const metrikaConfig = resolveMetrikaConfig(catalog.metrika, import.meta.env.PUBLIC_YANDEX_METRIKA_ID, METRIKA_EVENT_IDS);
+if (metrikaConfig) {
+  for (const directive of metrikaPageDirectives()) Astro.csp.insertDirective(directive as Parameters<typeof Astro.csp.insertDirective>[0]);
+  for (const origin of YANDEX_METRIKA_HTTPS_ORIGINS) Astro.csp.insertScriptResource(origin);
+} else {
+  Astro.csp.insertDirective("child-src 'none'");
+  if (currentRoute?.id !== 'SPEED_TEST') Astro.csp.insertDirective("frame-src 'none'");
+}
 const canonicalUrl = new URL(normalizePublicHtmlPath(Astro.url.pathname), Astro.site);
 const socialImageUrl = new URL(publicAsset(ogImage), Astro.site);
 const jsonLd = JSON.stringify(Astro.props.structuredData ?? {
@@ -68,9 +78,9 @@ const jsonLd = JSON.stringify(Astro.props.structuredData ?? {
   url: canonicalUrl.href,
   inLanguage: 'ru-RU',
 }).replace(/</g, '\\u003c');
-const metrikaBootstrap = metrikaId
-  ? `window.__YANDEX_METRIKA_ID__=${metrikaId};(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t);a=e.getElementsByTagName(t)[0];k.async=1;k.src=r;a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js','ym');ym(${metrikaId},'init',{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});`
-  : undefined;
+const metrikaBootstrap = renderMetrikaBootstrap(metrikaConfig, {
+  pageType: currentRoute?.kind ?? 'NOT_FOUND', path: currentRoute?.path ?? '/404', city: city?.slug,
+});
 const scriptHash = (source: string) => `sha256-${createHash('sha256').update(source).digest('base64')}` as const;
 const shellBootstrap = publicShellBootstrap(catalog.cities, site.slug);
 for (const source of [shellBootstrap, prepareHeaderScript, prepareFooterScript, collectionBootstrap, prepareCollectionScript]) Astro.csp.insertScriptHash(scriptHash(source));
@@ -108,7 +118,7 @@ if (metrikaBootstrap) Astro.csp.insertScriptHash(scriptHash(metrikaBootstrap));
     {indexable && <script is:inline type="application/ld+json" set:html={jsonLd}></script>}
     {metrikaBootstrap && <script is:inline set:html={metrikaBootstrap}></script>}
   </head>
-  <body class:list={["general-home-page", { "city-home-page": currentRoute?.kind === "CITY_HOME" && cityComposition === "3.0.0" }]}>
+  <body data-connection-phone={site.connectionPhone} data-support-phone={site.supportPhone} class:list={["general-home-page", { "city-home-page": currentRoute?.kind === "CITY_HOME" && cityComposition === "3.0.0" }]}>
     <GeneralHomeHeader {site} {city} cities={catalog.cities} routes={catalog.routes} {localSections} {addressPageSlug} {supportPageSlug} {citySwitchPath} {menuSupportContact} />
     <main>
       <slot />
@@ -122,20 +132,10 @@ if (metrikaBootstrap) Astro.csp.insertScriptHash(scriptHash(metrikaBootstrap));
       import { applySubscriberPhone } from '../lib/public-shell-state.mjs';
       import { recordSessionPage } from '../lib/session-attribution.mjs';
 
-      type MetrikaWindow = Window & {
-        __YANDEX_METRIKA_ID__?: number;
-        ym?: (...args: unknown[]) => void;
-      };
-      const metrikaWindow = window as MetrikaWindow;
+      import { initializeMetrikaLinks } from '../lib/metrika-links.mjs';
       try { recordSessionPage(sessionStorage, location.href, document.referrer); } catch { /* Storage may be unavailable. */ }
       window.addEventListener(SUBSCRIBER_MODE_EVENT, () => applySubscriberPhone(document));
-      document.addEventListener('click', (event) => {
-        const target = event.target instanceof Element ? event.target.closest('a[href^="tel:"]') : null;
-        if (target && typeof metrikaWindow.ym === 'function') metrikaWindow.ym(metrikaWindow.__YANDEX_METRIKA_ID__, 'reachGoal', 'phone_click');
-      });
-      document.addEventListener('submit', () => {
-        if (typeof metrikaWindow.ym === 'function') metrikaWindow.ym(metrikaWindow.__YANDEX_METRIKA_ID__, 'reachGoal', 'lead_form_submit');
-      });
+      initializeMetrikaLinks();
     </script>
   </body>
 </html>

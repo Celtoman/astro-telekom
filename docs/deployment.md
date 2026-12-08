@@ -2,7 +2,7 @@
 
 Действующий внешний контур `astro-telekom` запускает готовые образы из GHCR. Команды сборки, правила commit/push, закрепление Compose в Coolify, проверка и откат приведены в [runbook выпуска](runbooks/ghcr-release.md). Датированные выпуски ниже описывают конфигурацию на момент каждой операции.
 
-В дереве 84 каталога миграций. Последняя миграция `0085_release_one_routes` переводит карту покрытия в черновик, переносит URL политики cookie и обновляет ревизию рабочего каталога. HTML меняется после CMS-публикации. CODE пересобирает исторический снимок с его исходными маршрутами. [Цепочка миграций](technology-baseline.md#prisma-и-postgresql), [проверка двух снимков](https://github.com/Celtoman/astro-telekom/issues/348).
+В дереве 85 каталогов миграций. Последняя миграция `0086_metrika_revisions` добавляет версии настроек Метрики. Миграция `0085_release_one_routes` переводит карту покрытия в черновик, переносит URL политики cookie и обновляет ревизию рабочего каталога. HTML меняется после CMS-публикации. CODE пересобирает исторический снимок с его исходными маршрутами. [Цепочка миграций](technology-baseline.md#prisma-и-postgresql), [проверка двух снимков](https://github.com/Celtoman/astro-telekom/issues/348).
 
 На 17 ноября 2026 последняя из 76 миграций — `0076_support_page`. Миграция 0075 добавляет enum CITY_SUPPORT, а 0076 создаёт рабочий шаблон, городские страницы и SEO только для Дом.ру. После проверки полного списка изменений отдельно опубликована ревизия 34 с 207 страницами поддержки. Развёртывание `703df070` и CODE-пересборка подтверждены. Рабочий каталог и опубликованный снимок остались на ревизии 34. [Протокол выпуска](research/2026-11-17-support-implementation.md).
 
@@ -135,7 +135,7 @@ Seed не становится автоматической операцией �
 | --- | --- |
 | База и Redis | `DATABASE_URL`, `POSTGRES_*`, `REDIS_URL` |
 | Public build | `PUBLIC_SITE_URL`, `PUBLIC_SITE_SLUG`, server-only `SITE_DATA_API_URL`; последний определяет источник каталога во время Astro build и совместимо откатывается к `PUBLIC_API_URL`, если не задан |
-| Public browser/runtime | `PUBLIC_API_URL` — нормализуемый HTTPS base URL с path `/api/v1`; `PUBLIC_YANDEX_METRIKA_ID`; внутренний `API_UPSTREAM` для Caddy web-контейнера задается Compose как `api:3000`. `PUBLIC_CONNECTION_PHONE` и `PUBLIC_SUPPORT_PHONE` используются только явным `ALLOW_DEMO_DATA=true`; production получает оба номера из опубликованного Site snapshot. |
+| Public browser/runtime | `PUBLIC_API_URL` — нормализуемый HTTPS base URL с path `/api/v1`; `PUBLIC_YANDEX_METRIKA_ID` задаёт счётчик только при сборке исторического снимка без поля `metrika`; внутренний `API_UPSTREAM` для Caddy web-контейнера задается Compose как `api:3000`. `PUBLIC_CONNECTION_PHONE` и `PUBLIC_SUPPORT_PHONE` используются только явным `ALLOW_DEMO_DATA=true`; production получает оба номера из опубликованного Site snapshot. |
 | Domains/CORS | `PUBLIC_DOMAIN`, `ADMIN_DOMAIN`, `API_DOMAIN` только для direct Compose; `CORS_ORIGINS`, `ADMIN_URL` |
 | Coolify bootstrap/access | `RUN_BOOTSTRAP_SEED` (обязательный явный `true`/`false`), `TEST_BASIC_AUTH_USERS` (bcrypt verifier, Literal + Buildtime + Runtime; label escaping выключен) |
 | Локальная работа агента с Coolify MCP | `COOLIFY_MCP_TOKEN` — токен подключения из корневого `.env`; используется локальным MCP-клиентом, отдельно от runtime `COOLIFY_API_TOKEN` |

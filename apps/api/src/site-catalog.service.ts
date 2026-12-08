@@ -31,6 +31,7 @@ import { CITY_HOME_VERSION } from './city-home-model';
 import type { EditorialSource } from './editorial-publication-model';
 import { editorialServingRouteInventory, editorialServingSource, editorialServingWorkingPreviewBase } from './editorial-serving-source';
 import { readWorkingCatalogTariffs } from './working-catalog-tariffs';
+import { parseMetrikaConfig, type MetrikaConfig } from './metrika-model';
 
 type WorkingPreviewCapture = {
   base?: Awaited<ReturnType<typeof editorialServingWorkingPreviewBase>> | null;
@@ -44,6 +45,8 @@ import { createSupportTextRunReader, type SupportTextRunReader } from './support
 
 type CatalogClient = Prisma.TransactionClient | PrismaService;
 export type CatalogSource = {
+  metrika?: MetrikaConfig;
+  metrikaRevision?: number;
   site: any;
   cities: any[];
   globalPages: any[];
@@ -188,12 +191,14 @@ export class SiteCatalogService {
     // this leaves historical/bootstrap sources unchanged; afterwards live source
     // is authoritative even when working legacy content has changed.
     let editorial:EditorialSource|undefined;
+    let metrika: Pick<CatalogSource, 'metrika' | 'metrikaRevision'> = {};
     let publicationBaseId:string|undefined;
     const serving = preview
       ? (preview.base === undefined ? await this.readWorkingPreviewBase(site, client) : preview.base)
       : await this.editorialRelease(client, site.id) ? await editorialServingSource(client, site) : null;
     if (serving) {
       const baseline = serving.source;
+      if (baseline.metrika) metrika = { metrika: baseline.metrika, metrikaRevision: baseline.metrikaRevision };
       publicationBaseId=serving.publication.id;
       editorial=baseline.editorial;
       const owned=new Set(editorial?.redirectIds??[]);
@@ -205,7 +210,7 @@ export class SiteCatalogService {
       }
     }
     const supportMedia=await captureSupportMedia(site.id,pageTemplates,client.mediaAsset);
-    return { site, cities, globalPages, redirects, sitemapExclusions, seoTemplates, pageTemplates, ...(Object.keys(supportMedia).length?{supportMedia}:{}), ...(editorial?{editorial}:{}),...(publicationBaseId?{publicationBaseId}:{}) };
+    return { site, cities, globalPages, redirects, sitemapExclusions, seoTemplates, pageTemplates, ...metrika, ...(Object.keys(supportMedia).length?{supportMedia}:{}), ...(editorial?{editorial}:{}),...(publicationBaseId?{publicationBaseId}:{}) };
   }
 
   renderSource(source: CatalogSource, now = new Date(), resolution?: PublicationResolutionContext) {
@@ -270,6 +275,7 @@ export class SiteCatalogService {
       ...resolved,
       ...(tariffDetail ? { tariffDetail } : {}),
       ...(source.supportMedia?{supportMedia:source.supportMedia}:{}),
+      ...(source.metrika !== undefined ? { metrika: parseMetrikaConfig(source.metrika) } : {}),
       ...(source.editorial?{editorial:structuredClone(source.editorial)}:{}),
       variableUsages: [...resolved.variableUsages, ...collectSeoTemplateUsages(seoTemplates)],
       variableUsageVersion: 2,

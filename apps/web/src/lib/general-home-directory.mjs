@@ -41,7 +41,7 @@ export function initializeHomeDirectories(root = document) {
       expanded = true; update();
       if (event.detail === 0) firstNew?.querySelector('a')?.focus({ preventScroll: true });
     });
-    for (const link of links) link.addEventListener('click', () => selectCity(link.dataset.cityId));
+    for (const link of links) link.addEventListener('click', () => selectCity(link.dataset.cityId, 'directory'));
     for (const query of ['(max-width: 1100px)', '(max-width: 620px)']) window.matchMedia(query).addEventListener('change', update);
     update();
   }

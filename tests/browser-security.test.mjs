@@ -159,7 +159,7 @@ test('admin production build emits hash-based CSP while allowing only checkbox s
   assert.match(version.componentUrl, /^\/_astro\/AdminWorkspace\.[a-zA-Z0-9_-]+\.js$/);
   const htmlFiles = await collectHtmlFiles(adminDist);
   assert.deepEqual(htmlFiles.map((path) => path.slice(adminDist.length + 1).replaceAll('\\', '/')).sort(), [
-    'audit/index.html', 'cities/import/index.html', 'cities/index.html', 'index.html', 'lead-access/index.html', 'leads/index.html',
+    'audit/index.html', 'cities/import/index.html', 'cities/index.html', 'index.html', 'integrations/index.html', 'lead-access/index.html', 'leads/index.html',
     'login/index.html', 'news/categories/index.html', 'news/edit/index.html', 'news/index.html', 'news/new/index.html', 'pages/news/index.html', 'pages/not-found/index.html', 'preview/index.html', 'publication/index.html', 'redirects/index.html', 'seo/sitemap/index.html', 'seo/templates/index.html', 'tariffs/edit/index.html', 'tariffs/import/index.html', 'tariffs/index.html', 'templates/account/index.html', 'templates/faq/index.html', 'templates/home/index.html', 'templates/index.html', 'templates/movix/index.html', 'templates/official-site/index.html', 'templates/passports/index.html', 'templates/routers/index.html', 'templates/speed-test/index.html', 'templates/support/index.html', 'templates/tariff/index.html', 'templates/tariffs/index.html', 'trash/index.html', 'variables/index.html',
   ]);
   for (const path of htmlFiles) {

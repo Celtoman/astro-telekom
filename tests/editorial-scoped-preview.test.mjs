@@ -159,6 +159,7 @@ test('guarded editorial preview uses exactly the selected surface and renders th
       }
       const oldDocument = editorialPreviewDocument(oldPayload, surface, '', {});
       const newDocument = editorialPreviewDocument(payload, surface, '', {});
+      assert.doesNotMatch(newDocument.document, /<script[\s>]|mc\.yandex\.|__siteMetrika|metrika\/tag\.js/i);
       assert.deepEqual(newDocument, oldDocument);
       for (const key of ['mode', 'kind', 'entityId', 'revision', 'selectedRevision', 'publicationId']) {
         assert.equal(payload[key], oldPayload[key]);

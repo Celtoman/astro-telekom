@@ -4,7 +4,8 @@ import { createHash } from 'node:crypto';
 import { mkdir, mkdtemp, readFile, rm } from 'node:fs/promises';
 import { join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildSpeedTestFixture, serveSpeedTestFixture } from '../scripts/rehearse-speed-test-web.mjs';
+import { defaultMetrikaConfig } from '../apps/api/src/metrika-model.ts';
+import { speedTestFixtureCatalog, buildSpeedTestFixture, serveSpeedTestFixture } from '../scripts/rehearse-speed-test-web.mjs';
 import { createPublicCsp, createAdminCsp } from '../scripts/browser-security-policy.mjs';
 
 const temporary = fileURLToPath(new URL('../.codex-tmp/', import.meta.url));
@@ -17,10 +18,19 @@ test('SPEED_TEST real Astro fixtures preserve optional routing, final CSP isolat
   await mkdir(temporary, { recursive: true });
   const root = await mkdtemp(join(temporary, 'speed-test-build-'));
   try {
-    const before = await buildSpeedTestFixture({ root: join(root, 'before'), includePage: false, origin: 'https://partner.example.test' });
+    const disabled = { ...speedTestFixtureCatalog({ includePage: false }), metrika: defaultMetrikaConfig() };
+    const before = await buildSpeedTestFixture({ root: join(root, 'before'), includePage: false, origin: 'https://partner.example.test', catalog: disabled, metrikaId: '987654321' });
+    const disabledHtml = await readFile(join(before.dist, 'index.html'), 'utf8');
+    assert.doesNotMatch(disabledHtml, /mc\.yandex\.ru|__siteMetrika=/);
     assert.doesNotMatch(await readFile(join(before.dist, 'sitemap-pages.xml'), 'utf8'), /proverit-skorost-interneta/);
     await assert.rejects(readFile(join(before.dist, 'proverit-skorost-interneta/index.html')));
-    const next = await buildSpeedTestFixture({ root: join(root, 'after'), origin: 'https://partner.example.test', metrikaId: '12345678' });
+    const managed = { ...speedTestFixtureCatalog(), metrika: { ...defaultMetrikaConfig(), enabled: true, counterId: '12345678' } };
+    const next = await buildSpeedTestFixture({ root: join(root, 'after'), origin: 'https://partner.example.test', catalog: managed });
+    for (const path of ['index.html', '404.html', 'politika-konfidencialnosti/index.html']) {
+      const page = await readFile(join(next.dist, path), 'utf8');
+      assert.equal((page.match(/__siteMetrika=settings/g) ?? []).length, 1, path);
+      assert.match(page, /"counterId":12345678/);
+    }
     const html = await readFile(join(next.dist, 'proverit-skorost-interneta/index.html'), 'utf8');
     const csp = policy(html);
     assert.ok(csp.get('frame-src').includes('https://openspeedtest.com'));

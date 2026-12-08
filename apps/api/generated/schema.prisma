@@ -236,6 +236,7 @@ model Provider {
 }
 
 model Site {
+  metrikaRevisions       MetrikaRevision[]
   id                     String                      @id @default(cuid())
   providerId             String
   name                   String
@@ -270,6 +271,17 @@ model Site {
   seoTemplates           SeoTemplate[]
   createdAt              DateTime                    @default(now())
   updatedAt              DateTime                    @updatedAt
+}
+
+model MetrikaRevision {
+  siteId    String
+  revision  Int
+  config    Json
+  actorId   String?
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  site      Site     @relation(fields: [siteId], references: [id], onDelete: Cascade)
+
+  @@id([siteId, revision])
 }
 
 model SeoTemplate {

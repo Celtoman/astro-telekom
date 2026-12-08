@@ -24,6 +24,11 @@ export type Provider = $Result.DefaultSelection<Prisma.$ProviderPayload>
  */
 export type Site = $Result.DefaultSelection<Prisma.$SitePayload>
 /**
+ * Model MetrikaRevision
+ * 
+ */
+export type MetrikaRevision = $Result.DefaultSelection<Prisma.$MetrikaRevisionPayload>
+/**
  * Model SeoTemplate
  * 
  */
@@ -734,6 +739,16 @@ export class PrismaClient<
     * ```
     */
   get site(): Prisma.SiteDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.metrikaRevision`: Exposes CRUD operations for the **MetrikaRevision** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more MetrikaRevisions
+    * const metrikaRevisions = await prisma.metrikaRevision.findMany()
+    * ```
+    */
+  get metrikaRevision(): Prisma.MetrikaRevisionDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.seoTemplate`: Exposes CRUD operations for the **SeoTemplate** model.
@@ -1533,6 +1548,7 @@ export namespace Prisma {
   export const ModelName: {
     Provider: 'Provider',
     Site: 'Site',
+    MetrikaRevision: 'MetrikaRevision',
     SeoTemplate: 'SeoTemplate',
     SitemapExclusion: 'SitemapExclusion',
     SiteRebuild: 'SiteRebuild',
@@ -1583,7 +1599,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "provider" | "site" | "seoTemplate" | "sitemapExclusion" | "siteRebuild" | "contentRevision" | "sitePublication" | "sitePublicationProjection" | "sitePublicationCityProjection" | "newsArticle" | "newsCategory" | "editorialSettings" | "editorialRevision" | "mediaAsset" | "editorialPublicationItem" | "sitePublicationValidation" | "auditEvent" | "region" | "city" | "page" | "pageTemplate" | "pageTemplateBlock" | "pageBlock" | "tariff" | "tariffImportRun" | "cityImportRun" | "addressCheck" | "lead" | "leadDecisionEvent" | "leadNotification" | "leadAccessToken" | "leadDeliveryAttempt" | "leadActivityEvent" | "redirect" | "leadStatusHistory" | "user" | "session"
+      modelProps: "provider" | "site" | "metrikaRevision" | "seoTemplate" | "sitemapExclusion" | "siteRebuild" | "contentRevision" | "sitePublication" | "sitePublicationProjection" | "sitePublicationCityProjection" | "newsArticle" | "newsCategory" | "editorialSettings" | "editorialRevision" | "mediaAsset" | "editorialPublicationItem" | "sitePublicationValidation" | "auditEvent" | "region" | "city" | "page" | "pageTemplate" | "pageTemplateBlock" | "pageBlock" | "tariff" | "tariffImportRun" | "cityImportRun" | "addressCheck" | "lead" | "leadDecisionEvent" | "leadNotification" | "leadAccessToken" | "leadDeliveryAttempt" | "leadActivityEvent" | "redirect" | "leadStatusHistory" | "user" | "session"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1732,6 +1748,80 @@ export namespace Prisma {
           count: {
             args: Prisma.SiteCountArgs<ExtArgs>
             result: $Utils.Optional<SiteCountAggregateOutputType> | number
+          }
+        }
+      }
+      MetrikaRevision: {
+        payload: Prisma.$MetrikaRevisionPayload<ExtArgs>
+        fields: Prisma.MetrikaRevisionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.MetrikaRevisionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MetrikaRevisionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.MetrikaRevisionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MetrikaRevisionPayload>
+          }
+          findFirst: {
+            args: Prisma.MetrikaRevisionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MetrikaRevisionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.MetrikaRevisionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MetrikaRevisionPayload>
+          }
+          findMany: {
+            args: Prisma.MetrikaRevisionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MetrikaRevisionPayload>[]
+          }
+          create: {
+            args: Prisma.MetrikaRevisionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MetrikaRevisionPayload>
+          }
+          createMany: {
+            args: Prisma.MetrikaRevisionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.MetrikaRevisionCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MetrikaRevisionPayload>[]
+          }
+          delete: {
+            args: Prisma.MetrikaRevisionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MetrikaRevisionPayload>
+          }
+          update: {
+            args: Prisma.MetrikaRevisionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MetrikaRevisionPayload>
+          }
+          deleteMany: {
+            args: Prisma.MetrikaRevisionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.MetrikaRevisionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.MetrikaRevisionUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MetrikaRevisionPayload>[]
+          }
+          upsert: {
+            args: Prisma.MetrikaRevisionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MetrikaRevisionPayload>
+          }
+          aggregate: {
+            args: Prisma.MetrikaRevisionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateMetrikaRevision>
+          }
+          groupBy: {
+            args: Prisma.MetrikaRevisionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<MetrikaRevisionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.MetrikaRevisionCountArgs<ExtArgs>
+            result: $Utils.Optional<MetrikaRevisionCountAggregateOutputType> | number
           }
         }
       }
@@ -4450,6 +4540,7 @@ export namespace Prisma {
   export type GlobalOmitConfig = {
     provider?: ProviderOmit
     site?: SiteOmit
+    metrikaRevision?: MetrikaRevisionOmit
     seoTemplate?: SeoTemplateOmit
     sitemapExclusion?: SitemapExclusionOmit
     siteRebuild?: SiteRebuildOmit
@@ -4614,6 +4705,7 @@ export namespace Prisma {
    */
 
   export type SiteCountOutputType = {
+    metrikaRevisions: number
     regions: number
     cities: number
     pages: number
@@ -4637,6 +4729,7 @@ export namespace Prisma {
   }
 
   export type SiteCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    metrikaRevisions?: boolean | SiteCountOutputTypeCountMetrikaRevisionsArgs
     regions?: boolean | SiteCountOutputTypeCountRegionsArgs
     cities?: boolean | SiteCountOutputTypeCountCitiesArgs
     pages?: boolean | SiteCountOutputTypeCountPagesArgs
@@ -4668,6 +4761,13 @@ export namespace Prisma {
      * Select specific fields to fetch from the SiteCountOutputType
      */
     select?: SiteCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * SiteCountOutputType without action
+   */
+  export type SiteCountOutputTypeCountMetrikaRevisionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: MetrikaRevisionWhereInput
   }
 
   /**
@@ -6814,6 +6914,7 @@ export namespace Prisma {
     publishedRevision?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    metrikaRevisions?: boolean | Site$metrikaRevisionsArgs<ExtArgs>
     provider?: boolean | ProviderDefaultArgs<ExtArgs>
     regions?: boolean | Site$regionsArgs<ExtArgs>
     cities?: boolean | Site$citiesArgs<ExtArgs>
@@ -6890,6 +6991,7 @@ export namespace Prisma {
 
   export type SiteOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "providerId" | "name" | "slug" | "domain" | "connectionPhone" | "supportPhone" | "settings" | "status" | "workingRevision" | "publishedRevision" | "createdAt" | "updatedAt", ExtArgs["result"]["site"]>
   export type SiteInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    metrikaRevisions?: boolean | Site$metrikaRevisionsArgs<ExtArgs>
     provider?: boolean | ProviderDefaultArgs<ExtArgs>
     regions?: boolean | Site$regionsArgs<ExtArgs>
     cities?: boolean | Site$citiesArgs<ExtArgs>
@@ -6923,6 +7025,7 @@ export namespace Prisma {
   export type $SitePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Site"
     objects: {
+      metrikaRevisions: Prisma.$MetrikaRevisionPayload<ExtArgs>[]
       provider: Prisma.$ProviderPayload<ExtArgs>
       regions: Prisma.$RegionPayload<ExtArgs>[]
       cities: Prisma.$CityPayload<ExtArgs>[]
@@ -7353,6 +7456,7 @@ export namespace Prisma {
    */
   export interface Prisma__SiteClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    metrikaRevisions<T extends Site$metrikaRevisionsArgs<ExtArgs> = {}>(args?: Subset<T, Site$metrikaRevisionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MetrikaRevisionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     provider<T extends ProviderDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ProviderDefaultArgs<ExtArgs>>): Prisma__ProviderClient<$Result.GetResult<Prisma.$ProviderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     regions<T extends Site$regionsArgs<ExtArgs> = {}>(args?: Subset<T, Site$regionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RegionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     cities<T extends Site$citiesArgs<ExtArgs> = {}>(args?: Subset<T, Site$citiesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -7814,6 +7918,30 @@ export namespace Prisma {
      * Limit how many Sites to delete.
      */
     limit?: number
+  }
+
+  /**
+   * Site.metrikaRevisions
+   */
+  export type Site$metrikaRevisionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MetrikaRevision
+     */
+    select?: MetrikaRevisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MetrikaRevision
+     */
+    omit?: MetrikaRevisionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MetrikaRevisionInclude<ExtArgs> | null
+    where?: MetrikaRevisionWhereInput
+    orderBy?: MetrikaRevisionOrderByWithRelationInput | MetrikaRevisionOrderByWithRelationInput[]
+    cursor?: MetrikaRevisionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: MetrikaRevisionScalarFieldEnum | MetrikaRevisionScalarFieldEnum[]
   }
 
   /**
@@ -8312,6 +8440,1099 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: SiteInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model MetrikaRevision
+   */
+
+  export type AggregateMetrikaRevision = {
+    _count: MetrikaRevisionCountAggregateOutputType | null
+    _avg: MetrikaRevisionAvgAggregateOutputType | null
+    _sum: MetrikaRevisionSumAggregateOutputType | null
+    _min: MetrikaRevisionMinAggregateOutputType | null
+    _max: MetrikaRevisionMaxAggregateOutputType | null
+  }
+
+  export type MetrikaRevisionAvgAggregateOutputType = {
+    revision: number | null
+  }
+
+  export type MetrikaRevisionSumAggregateOutputType = {
+    revision: number | null
+  }
+
+  export type MetrikaRevisionMinAggregateOutputType = {
+    siteId: string | null
+    revision: number | null
+    actorId: string | null
+    createdAt: Date | null
+  }
+
+  export type MetrikaRevisionMaxAggregateOutputType = {
+    siteId: string | null
+    revision: number | null
+    actorId: string | null
+    createdAt: Date | null
+  }
+
+  export type MetrikaRevisionCountAggregateOutputType = {
+    siteId: number
+    revision: number
+    config: number
+    actorId: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type MetrikaRevisionAvgAggregateInputType = {
+    revision?: true
+  }
+
+  export type MetrikaRevisionSumAggregateInputType = {
+    revision?: true
+  }
+
+  export type MetrikaRevisionMinAggregateInputType = {
+    siteId?: true
+    revision?: true
+    actorId?: true
+    createdAt?: true
+  }
+
+  export type MetrikaRevisionMaxAggregateInputType = {
+    siteId?: true
+    revision?: true
+    actorId?: true
+    createdAt?: true
+  }
+
+  export type MetrikaRevisionCountAggregateInputType = {
+    siteId?: true
+    revision?: true
+    config?: true
+    actorId?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type MetrikaRevisionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which MetrikaRevision to aggregate.
+     */
+    where?: MetrikaRevisionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MetrikaRevisions to fetch.
+     */
+    orderBy?: MetrikaRevisionOrderByWithRelationInput | MetrikaRevisionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: MetrikaRevisionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MetrikaRevisions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MetrikaRevisions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned MetrikaRevisions
+    **/
+    _count?: true | MetrikaRevisionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: MetrikaRevisionAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: MetrikaRevisionSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: MetrikaRevisionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: MetrikaRevisionMaxAggregateInputType
+  }
+
+  export type GetMetrikaRevisionAggregateType<T extends MetrikaRevisionAggregateArgs> = {
+        [P in keyof T & keyof AggregateMetrikaRevision]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateMetrikaRevision[P]>
+      : GetScalarType<T[P], AggregateMetrikaRevision[P]>
+  }
+
+
+
+
+  export type MetrikaRevisionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: MetrikaRevisionWhereInput
+    orderBy?: MetrikaRevisionOrderByWithAggregationInput | MetrikaRevisionOrderByWithAggregationInput[]
+    by: MetrikaRevisionScalarFieldEnum[] | MetrikaRevisionScalarFieldEnum
+    having?: MetrikaRevisionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: MetrikaRevisionCountAggregateInputType | true
+    _avg?: MetrikaRevisionAvgAggregateInputType
+    _sum?: MetrikaRevisionSumAggregateInputType
+    _min?: MetrikaRevisionMinAggregateInputType
+    _max?: MetrikaRevisionMaxAggregateInputType
+  }
+
+  export type MetrikaRevisionGroupByOutputType = {
+    siteId: string
+    revision: number
+    config: JsonValue
+    actorId: string | null
+    createdAt: Date
+    _count: MetrikaRevisionCountAggregateOutputType | null
+    _avg: MetrikaRevisionAvgAggregateOutputType | null
+    _sum: MetrikaRevisionSumAggregateOutputType | null
+    _min: MetrikaRevisionMinAggregateOutputType | null
+    _max: MetrikaRevisionMaxAggregateOutputType | null
+  }
+
+  type GetMetrikaRevisionGroupByPayload<T extends MetrikaRevisionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<MetrikaRevisionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof MetrikaRevisionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], MetrikaRevisionGroupByOutputType[P]>
+            : GetScalarType<T[P], MetrikaRevisionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type MetrikaRevisionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    siteId?: boolean
+    revision?: boolean
+    config?: boolean
+    actorId?: boolean
+    createdAt?: boolean
+    site?: boolean | SiteDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["metrikaRevision"]>
+
+  export type MetrikaRevisionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    siteId?: boolean
+    revision?: boolean
+    config?: boolean
+    actorId?: boolean
+    createdAt?: boolean
+    site?: boolean | SiteDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["metrikaRevision"]>
+
+  export type MetrikaRevisionSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    siteId?: boolean
+    revision?: boolean
+    config?: boolean
+    actorId?: boolean
+    createdAt?: boolean
+    site?: boolean | SiteDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["metrikaRevision"]>
+
+  export type MetrikaRevisionSelectScalar = {
+    siteId?: boolean
+    revision?: boolean
+    config?: boolean
+    actorId?: boolean
+    createdAt?: boolean
+  }
+
+  export type MetrikaRevisionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"siteId" | "revision" | "config" | "actorId" | "createdAt", ExtArgs["result"]["metrikaRevision"]>
+  export type MetrikaRevisionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    site?: boolean | SiteDefaultArgs<ExtArgs>
+  }
+  export type MetrikaRevisionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    site?: boolean | SiteDefaultArgs<ExtArgs>
+  }
+  export type MetrikaRevisionIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    site?: boolean | SiteDefaultArgs<ExtArgs>
+  }
+
+  export type $MetrikaRevisionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "MetrikaRevision"
+    objects: {
+      site: Prisma.$SitePayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      siteId: string
+      revision: number
+      config: Prisma.JsonValue
+      actorId: string | null
+      createdAt: Date
+    }, ExtArgs["result"]["metrikaRevision"]>
+    composites: {}
+  }
+
+  type MetrikaRevisionGetPayload<S extends boolean | null | undefined | MetrikaRevisionDefaultArgs> = $Result.GetResult<Prisma.$MetrikaRevisionPayload, S>
+
+  type MetrikaRevisionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<MetrikaRevisionFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: MetrikaRevisionCountAggregateInputType | true
+    }
+
+  export interface MetrikaRevisionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['MetrikaRevision'], meta: { name: 'MetrikaRevision' } }
+    /**
+     * Find zero or one MetrikaRevision that matches the filter.
+     * @param {MetrikaRevisionFindUniqueArgs} args - Arguments to find a MetrikaRevision
+     * @example
+     * // Get one MetrikaRevision
+     * const metrikaRevision = await prisma.metrikaRevision.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends MetrikaRevisionFindUniqueArgs>(args: SelectSubset<T, MetrikaRevisionFindUniqueArgs<ExtArgs>>): Prisma__MetrikaRevisionClient<$Result.GetResult<Prisma.$MetrikaRevisionPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one MetrikaRevision that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {MetrikaRevisionFindUniqueOrThrowArgs} args - Arguments to find a MetrikaRevision
+     * @example
+     * // Get one MetrikaRevision
+     * const metrikaRevision = await prisma.metrikaRevision.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends MetrikaRevisionFindUniqueOrThrowArgs>(args: SelectSubset<T, MetrikaRevisionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__MetrikaRevisionClient<$Result.GetResult<Prisma.$MetrikaRevisionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first MetrikaRevision that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MetrikaRevisionFindFirstArgs} args - Arguments to find a MetrikaRevision
+     * @example
+     * // Get one MetrikaRevision
+     * const metrikaRevision = await prisma.metrikaRevision.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends MetrikaRevisionFindFirstArgs>(args?: SelectSubset<T, MetrikaRevisionFindFirstArgs<ExtArgs>>): Prisma__MetrikaRevisionClient<$Result.GetResult<Prisma.$MetrikaRevisionPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first MetrikaRevision that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MetrikaRevisionFindFirstOrThrowArgs} args - Arguments to find a MetrikaRevision
+     * @example
+     * // Get one MetrikaRevision
+     * const metrikaRevision = await prisma.metrikaRevision.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends MetrikaRevisionFindFirstOrThrowArgs>(args?: SelectSubset<T, MetrikaRevisionFindFirstOrThrowArgs<ExtArgs>>): Prisma__MetrikaRevisionClient<$Result.GetResult<Prisma.$MetrikaRevisionPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more MetrikaRevisions that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MetrikaRevisionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all MetrikaRevisions
+     * const metrikaRevisions = await prisma.metrikaRevision.findMany()
+     * 
+     * // Get first 10 MetrikaRevisions
+     * const metrikaRevisions = await prisma.metrikaRevision.findMany({ take: 10 })
+     * 
+     * // Only select the `siteId`
+     * const metrikaRevisionWithSiteIdOnly = await prisma.metrikaRevision.findMany({ select: { siteId: true } })
+     * 
+     */
+    findMany<T extends MetrikaRevisionFindManyArgs>(args?: SelectSubset<T, MetrikaRevisionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MetrikaRevisionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a MetrikaRevision.
+     * @param {MetrikaRevisionCreateArgs} args - Arguments to create a MetrikaRevision.
+     * @example
+     * // Create one MetrikaRevision
+     * const MetrikaRevision = await prisma.metrikaRevision.create({
+     *   data: {
+     *     // ... data to create a MetrikaRevision
+     *   }
+     * })
+     * 
+     */
+    create<T extends MetrikaRevisionCreateArgs>(args: SelectSubset<T, MetrikaRevisionCreateArgs<ExtArgs>>): Prisma__MetrikaRevisionClient<$Result.GetResult<Prisma.$MetrikaRevisionPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many MetrikaRevisions.
+     * @param {MetrikaRevisionCreateManyArgs} args - Arguments to create many MetrikaRevisions.
+     * @example
+     * // Create many MetrikaRevisions
+     * const metrikaRevision = await prisma.metrikaRevision.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends MetrikaRevisionCreateManyArgs>(args?: SelectSubset<T, MetrikaRevisionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many MetrikaRevisions and returns the data saved in the database.
+     * @param {MetrikaRevisionCreateManyAndReturnArgs} args - Arguments to create many MetrikaRevisions.
+     * @example
+     * // Create many MetrikaRevisions
+     * const metrikaRevision = await prisma.metrikaRevision.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many MetrikaRevisions and only return the `siteId`
+     * const metrikaRevisionWithSiteIdOnly = await prisma.metrikaRevision.createManyAndReturn({
+     *   select: { siteId: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends MetrikaRevisionCreateManyAndReturnArgs>(args?: SelectSubset<T, MetrikaRevisionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MetrikaRevisionPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a MetrikaRevision.
+     * @param {MetrikaRevisionDeleteArgs} args - Arguments to delete one MetrikaRevision.
+     * @example
+     * // Delete one MetrikaRevision
+     * const MetrikaRevision = await prisma.metrikaRevision.delete({
+     *   where: {
+     *     // ... filter to delete one MetrikaRevision
+     *   }
+     * })
+     * 
+     */
+    delete<T extends MetrikaRevisionDeleteArgs>(args: SelectSubset<T, MetrikaRevisionDeleteArgs<ExtArgs>>): Prisma__MetrikaRevisionClient<$Result.GetResult<Prisma.$MetrikaRevisionPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one MetrikaRevision.
+     * @param {MetrikaRevisionUpdateArgs} args - Arguments to update one MetrikaRevision.
+     * @example
+     * // Update one MetrikaRevision
+     * const metrikaRevision = await prisma.metrikaRevision.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends MetrikaRevisionUpdateArgs>(args: SelectSubset<T, MetrikaRevisionUpdateArgs<ExtArgs>>): Prisma__MetrikaRevisionClient<$Result.GetResult<Prisma.$MetrikaRevisionPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more MetrikaRevisions.
+     * @param {MetrikaRevisionDeleteManyArgs} args - Arguments to filter MetrikaRevisions to delete.
+     * @example
+     * // Delete a few MetrikaRevisions
+     * const { count } = await prisma.metrikaRevision.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends MetrikaRevisionDeleteManyArgs>(args?: SelectSubset<T, MetrikaRevisionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more MetrikaRevisions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MetrikaRevisionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many MetrikaRevisions
+     * const metrikaRevision = await prisma.metrikaRevision.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends MetrikaRevisionUpdateManyArgs>(args: SelectSubset<T, MetrikaRevisionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more MetrikaRevisions and returns the data updated in the database.
+     * @param {MetrikaRevisionUpdateManyAndReturnArgs} args - Arguments to update many MetrikaRevisions.
+     * @example
+     * // Update many MetrikaRevisions
+     * const metrikaRevision = await prisma.metrikaRevision.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more MetrikaRevisions and only return the `siteId`
+     * const metrikaRevisionWithSiteIdOnly = await prisma.metrikaRevision.updateManyAndReturn({
+     *   select: { siteId: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends MetrikaRevisionUpdateManyAndReturnArgs>(args: SelectSubset<T, MetrikaRevisionUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MetrikaRevisionPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one MetrikaRevision.
+     * @param {MetrikaRevisionUpsertArgs} args - Arguments to update or create a MetrikaRevision.
+     * @example
+     * // Update or create a MetrikaRevision
+     * const metrikaRevision = await prisma.metrikaRevision.upsert({
+     *   create: {
+     *     // ... data to create a MetrikaRevision
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the MetrikaRevision we want to update
+     *   }
+     * })
+     */
+    upsert<T extends MetrikaRevisionUpsertArgs>(args: SelectSubset<T, MetrikaRevisionUpsertArgs<ExtArgs>>): Prisma__MetrikaRevisionClient<$Result.GetResult<Prisma.$MetrikaRevisionPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of MetrikaRevisions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MetrikaRevisionCountArgs} args - Arguments to filter MetrikaRevisions to count.
+     * @example
+     * // Count the number of MetrikaRevisions
+     * const count = await prisma.metrikaRevision.count({
+     *   where: {
+     *     // ... the filter for the MetrikaRevisions we want to count
+     *   }
+     * })
+    **/
+    count<T extends MetrikaRevisionCountArgs>(
+      args?: Subset<T, MetrikaRevisionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], MetrikaRevisionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a MetrikaRevision.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MetrikaRevisionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends MetrikaRevisionAggregateArgs>(args: Subset<T, MetrikaRevisionAggregateArgs>): Prisma.PrismaPromise<GetMetrikaRevisionAggregateType<T>>
+
+    /**
+     * Group by MetrikaRevision.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MetrikaRevisionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends MetrikaRevisionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: MetrikaRevisionGroupByArgs['orderBy'] }
+        : { orderBy?: MetrikaRevisionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, MetrikaRevisionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetMetrikaRevisionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the MetrikaRevision model
+   */
+  readonly fields: MetrikaRevisionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for MetrikaRevision.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__MetrikaRevisionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    site<T extends SiteDefaultArgs<ExtArgs> = {}>(args?: Subset<T, SiteDefaultArgs<ExtArgs>>): Prisma__SiteClient<$Result.GetResult<Prisma.$SitePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the MetrikaRevision model
+   */
+  interface MetrikaRevisionFieldRefs {
+    readonly siteId: FieldRef<"MetrikaRevision", 'String'>
+    readonly revision: FieldRef<"MetrikaRevision", 'Int'>
+    readonly config: FieldRef<"MetrikaRevision", 'Json'>
+    readonly actorId: FieldRef<"MetrikaRevision", 'String'>
+    readonly createdAt: FieldRef<"MetrikaRevision", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * MetrikaRevision findUnique
+   */
+  export type MetrikaRevisionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MetrikaRevision
+     */
+    select?: MetrikaRevisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MetrikaRevision
+     */
+    omit?: MetrikaRevisionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MetrikaRevisionInclude<ExtArgs> | null
+    /**
+     * Filter, which MetrikaRevision to fetch.
+     */
+    where: MetrikaRevisionWhereUniqueInput
+  }
+
+  /**
+   * MetrikaRevision findUniqueOrThrow
+   */
+  export type MetrikaRevisionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MetrikaRevision
+     */
+    select?: MetrikaRevisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MetrikaRevision
+     */
+    omit?: MetrikaRevisionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MetrikaRevisionInclude<ExtArgs> | null
+    /**
+     * Filter, which MetrikaRevision to fetch.
+     */
+    where: MetrikaRevisionWhereUniqueInput
+  }
+
+  /**
+   * MetrikaRevision findFirst
+   */
+  export type MetrikaRevisionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MetrikaRevision
+     */
+    select?: MetrikaRevisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MetrikaRevision
+     */
+    omit?: MetrikaRevisionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MetrikaRevisionInclude<ExtArgs> | null
+    /**
+     * Filter, which MetrikaRevision to fetch.
+     */
+    where?: MetrikaRevisionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MetrikaRevisions to fetch.
+     */
+    orderBy?: MetrikaRevisionOrderByWithRelationInput | MetrikaRevisionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for MetrikaRevisions.
+     */
+    cursor?: MetrikaRevisionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MetrikaRevisions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MetrikaRevisions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of MetrikaRevisions.
+     */
+    distinct?: MetrikaRevisionScalarFieldEnum | MetrikaRevisionScalarFieldEnum[]
+  }
+
+  /**
+   * MetrikaRevision findFirstOrThrow
+   */
+  export type MetrikaRevisionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MetrikaRevision
+     */
+    select?: MetrikaRevisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MetrikaRevision
+     */
+    omit?: MetrikaRevisionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MetrikaRevisionInclude<ExtArgs> | null
+    /**
+     * Filter, which MetrikaRevision to fetch.
+     */
+    where?: MetrikaRevisionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MetrikaRevisions to fetch.
+     */
+    orderBy?: MetrikaRevisionOrderByWithRelationInput | MetrikaRevisionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for MetrikaRevisions.
+     */
+    cursor?: MetrikaRevisionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MetrikaRevisions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MetrikaRevisions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of MetrikaRevisions.
+     */
+    distinct?: MetrikaRevisionScalarFieldEnum | MetrikaRevisionScalarFieldEnum[]
+  }
+
+  /**
+   * MetrikaRevision findMany
+   */
+  export type MetrikaRevisionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MetrikaRevision
+     */
+    select?: MetrikaRevisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MetrikaRevision
+     */
+    omit?: MetrikaRevisionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MetrikaRevisionInclude<ExtArgs> | null
+    /**
+     * Filter, which MetrikaRevisions to fetch.
+     */
+    where?: MetrikaRevisionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MetrikaRevisions to fetch.
+     */
+    orderBy?: MetrikaRevisionOrderByWithRelationInput | MetrikaRevisionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing MetrikaRevisions.
+     */
+    cursor?: MetrikaRevisionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MetrikaRevisions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MetrikaRevisions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of MetrikaRevisions.
+     */
+    distinct?: MetrikaRevisionScalarFieldEnum | MetrikaRevisionScalarFieldEnum[]
+  }
+
+  /**
+   * MetrikaRevision create
+   */
+  export type MetrikaRevisionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MetrikaRevision
+     */
+    select?: MetrikaRevisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MetrikaRevision
+     */
+    omit?: MetrikaRevisionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MetrikaRevisionInclude<ExtArgs> | null
+    /**
+     * The data needed to create a MetrikaRevision.
+     */
+    data: XOR<MetrikaRevisionCreateInput, MetrikaRevisionUncheckedCreateInput>
+  }
+
+  /**
+   * MetrikaRevision createMany
+   */
+  export type MetrikaRevisionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many MetrikaRevisions.
+     */
+    data: MetrikaRevisionCreateManyInput | MetrikaRevisionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * MetrikaRevision createManyAndReturn
+   */
+  export type MetrikaRevisionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MetrikaRevision
+     */
+    select?: MetrikaRevisionSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the MetrikaRevision
+     */
+    omit?: MetrikaRevisionOmit<ExtArgs> | null
+    /**
+     * The data used to create many MetrikaRevisions.
+     */
+    data: MetrikaRevisionCreateManyInput | MetrikaRevisionCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MetrikaRevisionIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * MetrikaRevision update
+   */
+  export type MetrikaRevisionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MetrikaRevision
+     */
+    select?: MetrikaRevisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MetrikaRevision
+     */
+    omit?: MetrikaRevisionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MetrikaRevisionInclude<ExtArgs> | null
+    /**
+     * The data needed to update a MetrikaRevision.
+     */
+    data: XOR<MetrikaRevisionUpdateInput, MetrikaRevisionUncheckedUpdateInput>
+    /**
+     * Choose, which MetrikaRevision to update.
+     */
+    where: MetrikaRevisionWhereUniqueInput
+  }
+
+  /**
+   * MetrikaRevision updateMany
+   */
+  export type MetrikaRevisionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update MetrikaRevisions.
+     */
+    data: XOR<MetrikaRevisionUpdateManyMutationInput, MetrikaRevisionUncheckedUpdateManyInput>
+    /**
+     * Filter which MetrikaRevisions to update
+     */
+    where?: MetrikaRevisionWhereInput
+    /**
+     * Limit how many MetrikaRevisions to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * MetrikaRevision updateManyAndReturn
+   */
+  export type MetrikaRevisionUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MetrikaRevision
+     */
+    select?: MetrikaRevisionSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the MetrikaRevision
+     */
+    omit?: MetrikaRevisionOmit<ExtArgs> | null
+    /**
+     * The data used to update MetrikaRevisions.
+     */
+    data: XOR<MetrikaRevisionUpdateManyMutationInput, MetrikaRevisionUncheckedUpdateManyInput>
+    /**
+     * Filter which MetrikaRevisions to update
+     */
+    where?: MetrikaRevisionWhereInput
+    /**
+     * Limit how many MetrikaRevisions to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MetrikaRevisionIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * MetrikaRevision upsert
+   */
+  export type MetrikaRevisionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MetrikaRevision
+     */
+    select?: MetrikaRevisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MetrikaRevision
+     */
+    omit?: MetrikaRevisionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MetrikaRevisionInclude<ExtArgs> | null
+    /**
+     * The filter to search for the MetrikaRevision to update in case it exists.
+     */
+    where: MetrikaRevisionWhereUniqueInput
+    /**
+     * In case the MetrikaRevision found by the `where` argument doesn't exist, create a new MetrikaRevision with this data.
+     */
+    create: XOR<MetrikaRevisionCreateInput, MetrikaRevisionUncheckedCreateInput>
+    /**
+     * In case the MetrikaRevision was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<MetrikaRevisionUpdateInput, MetrikaRevisionUncheckedUpdateInput>
+  }
+
+  /**
+   * MetrikaRevision delete
+   */
+  export type MetrikaRevisionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MetrikaRevision
+     */
+    select?: MetrikaRevisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MetrikaRevision
+     */
+    omit?: MetrikaRevisionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MetrikaRevisionInclude<ExtArgs> | null
+    /**
+     * Filter which MetrikaRevision to delete.
+     */
+    where: MetrikaRevisionWhereUniqueInput
+  }
+
+  /**
+   * MetrikaRevision deleteMany
+   */
+  export type MetrikaRevisionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which MetrikaRevisions to delete
+     */
+    where?: MetrikaRevisionWhereInput
+    /**
+     * Limit how many MetrikaRevisions to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * MetrikaRevision without action
+   */
+  export type MetrikaRevisionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MetrikaRevision
+     */
+    select?: MetrikaRevisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MetrikaRevision
+     */
+    omit?: MetrikaRevisionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MetrikaRevisionInclude<ExtArgs> | null
   }
 
 
@@ -51298,6 +52519,17 @@ export namespace Prisma {
   export type SiteScalarFieldEnum = (typeof SiteScalarFieldEnum)[keyof typeof SiteScalarFieldEnum]
 
 
+  export const MetrikaRevisionScalarFieldEnum: {
+    siteId: 'siteId',
+    revision: 'revision',
+    config: 'config',
+    actorId: 'actorId',
+    createdAt: 'createdAt'
+  };
+
+  export type MetrikaRevisionScalarFieldEnum = (typeof MetrikaRevisionScalarFieldEnum)[keyof typeof MetrikaRevisionScalarFieldEnum]
+
+
   export const SeoTemplateScalarFieldEnum: {
     id: 'id',
     siteId: 'siteId',
@@ -52504,6 +53736,7 @@ export namespace Prisma {
     publishedRevision?: IntFilter<"Site"> | number
     createdAt?: DateTimeFilter<"Site"> | Date | string
     updatedAt?: DateTimeFilter<"Site"> | Date | string
+    metrikaRevisions?: MetrikaRevisionListRelationFilter
     provider?: XOR<ProviderScalarRelationFilter, ProviderWhereInput>
     regions?: RegionListRelationFilter
     cities?: CityListRelationFilter
@@ -52541,6 +53774,7 @@ export namespace Prisma {
     publishedRevision?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    metrikaRevisions?: MetrikaRevisionOrderByRelationAggregateInput
     provider?: ProviderOrderByWithRelationInput
     regions?: RegionOrderByRelationAggregateInput
     cities?: CityOrderByRelationAggregateInput
@@ -52581,6 +53815,7 @@ export namespace Prisma {
     publishedRevision?: IntFilter<"Site"> | number
     createdAt?: DateTimeFilter<"Site"> | Date | string
     updatedAt?: DateTimeFilter<"Site"> | Date | string
+    metrikaRevisions?: MetrikaRevisionListRelationFilter
     provider?: XOR<ProviderScalarRelationFilter, ProviderWhereInput>
     regions?: RegionListRelationFilter
     cities?: CityListRelationFilter
@@ -52642,6 +53877,64 @@ export namespace Prisma {
     publishedRevision?: IntWithAggregatesFilter<"Site"> | number
     createdAt?: DateTimeWithAggregatesFilter<"Site"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Site"> | Date | string
+  }
+
+  export type MetrikaRevisionWhereInput = {
+    AND?: MetrikaRevisionWhereInput | MetrikaRevisionWhereInput[]
+    OR?: MetrikaRevisionWhereInput[]
+    NOT?: MetrikaRevisionWhereInput | MetrikaRevisionWhereInput[]
+    siteId?: StringFilter<"MetrikaRevision"> | string
+    revision?: IntFilter<"MetrikaRevision"> | number
+    config?: JsonFilter<"MetrikaRevision">
+    actorId?: StringNullableFilter<"MetrikaRevision"> | string | null
+    createdAt?: DateTimeFilter<"MetrikaRevision"> | Date | string
+    site?: XOR<SiteScalarRelationFilter, SiteWhereInput>
+  }
+
+  export type MetrikaRevisionOrderByWithRelationInput = {
+    siteId?: SortOrder
+    revision?: SortOrder
+    config?: SortOrder
+    actorId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    site?: SiteOrderByWithRelationInput
+  }
+
+  export type MetrikaRevisionWhereUniqueInput = Prisma.AtLeast<{
+    siteId_revision?: MetrikaRevisionSiteIdRevisionCompoundUniqueInput
+    AND?: MetrikaRevisionWhereInput | MetrikaRevisionWhereInput[]
+    OR?: MetrikaRevisionWhereInput[]
+    NOT?: MetrikaRevisionWhereInput | MetrikaRevisionWhereInput[]
+    siteId?: StringFilter<"MetrikaRevision"> | string
+    revision?: IntFilter<"MetrikaRevision"> | number
+    config?: JsonFilter<"MetrikaRevision">
+    actorId?: StringNullableFilter<"MetrikaRevision"> | string | null
+    createdAt?: DateTimeFilter<"MetrikaRevision"> | Date | string
+    site?: XOR<SiteScalarRelationFilter, SiteWhereInput>
+  }, "siteId_revision">
+
+  export type MetrikaRevisionOrderByWithAggregationInput = {
+    siteId?: SortOrder
+    revision?: SortOrder
+    config?: SortOrder
+    actorId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: MetrikaRevisionCountOrderByAggregateInput
+    _avg?: MetrikaRevisionAvgOrderByAggregateInput
+    _max?: MetrikaRevisionMaxOrderByAggregateInput
+    _min?: MetrikaRevisionMinOrderByAggregateInput
+    _sum?: MetrikaRevisionSumOrderByAggregateInput
+  }
+
+  export type MetrikaRevisionScalarWhereWithAggregatesInput = {
+    AND?: MetrikaRevisionScalarWhereWithAggregatesInput | MetrikaRevisionScalarWhereWithAggregatesInput[]
+    OR?: MetrikaRevisionScalarWhereWithAggregatesInput[]
+    NOT?: MetrikaRevisionScalarWhereWithAggregatesInput | MetrikaRevisionScalarWhereWithAggregatesInput[]
+    siteId?: StringWithAggregatesFilter<"MetrikaRevision"> | string
+    revision?: IntWithAggregatesFilter<"MetrikaRevision"> | number
+    config?: JsonWithAggregatesFilter<"MetrikaRevision">
+    actorId?: StringNullableWithAggregatesFilter<"MetrikaRevision"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"MetrikaRevision"> | Date | string
   }
 
   export type SeoTemplateWhereInput = {
@@ -56176,6 +57469,7 @@ export namespace Prisma {
     publishedRevision?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    metrikaRevisions?: MetrikaRevisionCreateNestedManyWithoutSiteInput
     provider: ProviderCreateNestedOneWithoutSitesInput
     regions?: RegionCreateNestedManyWithoutSiteInput
     cities?: CityCreateNestedManyWithoutSiteInput
@@ -56213,6 +57507,7 @@ export namespace Prisma {
     publishedRevision?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    metrikaRevisions?: MetrikaRevisionUncheckedCreateNestedManyWithoutSiteInput
     regions?: RegionUncheckedCreateNestedManyWithoutSiteInput
     cities?: CityUncheckedCreateNestedManyWithoutSiteInput
     pages?: PageUncheckedCreateNestedManyWithoutSiteInput
@@ -56248,6 +57543,7 @@ export namespace Prisma {
     publishedRevision?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metrikaRevisions?: MetrikaRevisionUpdateManyWithoutSiteNestedInput
     provider?: ProviderUpdateOneRequiredWithoutSitesNestedInput
     regions?: RegionUpdateManyWithoutSiteNestedInput
     cities?: CityUpdateManyWithoutSiteNestedInput
@@ -56285,6 +57581,7 @@ export namespace Prisma {
     publishedRevision?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metrikaRevisions?: MetrikaRevisionUncheckedUpdateManyWithoutSiteNestedInput
     regions?: RegionUncheckedUpdateManyWithoutSiteNestedInput
     cities?: CityUncheckedUpdateManyWithoutSiteNestedInput
     pages?: PageUncheckedUpdateManyWithoutSiteNestedInput
@@ -56352,6 +57649,61 @@ export namespace Prisma {
     publishedRevision?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MetrikaRevisionCreateInput = {
+    revision: number
+    config: JsonNullValueInput | InputJsonValue
+    actorId?: string | null
+    createdAt?: Date | string
+    site: SiteCreateNestedOneWithoutMetrikaRevisionsInput
+  }
+
+  export type MetrikaRevisionUncheckedCreateInput = {
+    siteId: string
+    revision: number
+    config: JsonNullValueInput | InputJsonValue
+    actorId?: string | null
+    createdAt?: Date | string
+  }
+
+  export type MetrikaRevisionUpdateInput = {
+    revision?: IntFieldUpdateOperationsInput | number
+    config?: JsonNullValueInput | InputJsonValue
+    actorId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    site?: SiteUpdateOneRequiredWithoutMetrikaRevisionsNestedInput
+  }
+
+  export type MetrikaRevisionUncheckedUpdateInput = {
+    siteId?: StringFieldUpdateOperationsInput | string
+    revision?: IntFieldUpdateOperationsInput | number
+    config?: JsonNullValueInput | InputJsonValue
+    actorId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MetrikaRevisionCreateManyInput = {
+    siteId: string
+    revision: number
+    config: JsonNullValueInput | InputJsonValue
+    actorId?: string | null
+    createdAt?: Date | string
+  }
+
+  export type MetrikaRevisionUpdateManyMutationInput = {
+    revision?: IntFieldUpdateOperationsInput | number
+    config?: JsonNullValueInput | InputJsonValue
+    actorId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MetrikaRevisionUncheckedUpdateManyInput = {
+    siteId?: StringFieldUpdateOperationsInput | string
+    revision?: IntFieldUpdateOperationsInput | number
+    config?: JsonNullValueInput | InputJsonValue
+    actorId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type SeoTemplateCreateInput = {
@@ -60358,6 +61710,12 @@ export namespace Prisma {
     not?: NestedIntFilter<$PrismaModel> | number
   }
 
+  export type MetrikaRevisionListRelationFilter = {
+    every?: MetrikaRevisionWhereInput
+    some?: MetrikaRevisionWhereInput
+    none?: MetrikaRevisionWhereInput
+  }
+
   export type ProviderScalarRelationFilter = {
     is?: ProviderWhereInput
     isNot?: ProviderWhereInput
@@ -60481,6 +61839,10 @@ export namespace Prisma {
     every?: SeoTemplateWhereInput
     some?: SeoTemplateWhereInput
     none?: SeoTemplateWhereInput
+  }
+
+  export type MetrikaRevisionOrderByRelationAggregateInput = {
+    _count?: SortOrder
   }
 
   export type RegionOrderByRelationAggregateInput = {
@@ -60662,6 +62024,95 @@ export namespace Prisma {
     _min?: NestedIntFilter<$PrismaModel>
     _max?: NestedIntFilter<$PrismaModel>
   }
+  export type JsonFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
+
+  export type SiteScalarRelationFilter = {
+    is?: SiteWhereInput
+    isNot?: SiteWhereInput
+  }
+
+  export type MetrikaRevisionSiteIdRevisionCompoundUniqueInput = {
+    siteId: string
+    revision: number
+  }
+
+  export type MetrikaRevisionCountOrderByAggregateInput = {
+    siteId?: SortOrder
+    revision?: SortOrder
+    config?: SortOrder
+    actorId?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type MetrikaRevisionAvgOrderByAggregateInput = {
+    revision?: SortOrder
+  }
+
+  export type MetrikaRevisionMaxOrderByAggregateInput = {
+    siteId?: SortOrder
+    revision?: SortOrder
+    actorId?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type MetrikaRevisionMinOrderByAggregateInput = {
+    siteId?: SortOrder
+    revision?: SortOrder
+    actorId?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type MetrikaRevisionSumOrderByAggregateInput = {
+    revision?: SortOrder
+  }
+  export type JsonWithAggregatesFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonWithAggregatesFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonWithAggregatesFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedJsonFilter<$PrismaModel>
+    _max?: NestedJsonFilter<$PrismaModel>
+  }
 
   export type EnumSeoTemplateKindFilter<$PrismaModel = never> = {
     equals?: $Enums.SeoTemplateKind | EnumSeoTemplateKindFieldRefInput<$PrismaModel>
@@ -60675,11 +62126,6 @@ export namespace Prisma {
     in?: $Enums.SeoIndexState[] | ListEnumSeoIndexStateFieldRefInput<$PrismaModel>
     notIn?: $Enums.SeoIndexState[] | ListEnumSeoIndexStateFieldRefInput<$PrismaModel>
     not?: NestedEnumSeoIndexStateFilter<$PrismaModel> | $Enums.SeoIndexState
-  }
-
-  export type SiteScalarRelationFilter = {
-    is?: SiteWhereInput
-    isNot?: SiteWhereInput
   }
 
   export type SeoTemplateSiteIdKindCompoundUniqueInput = {
@@ -60794,29 +62240,6 @@ export namespace Prisma {
     in?: $Enums.SiteRebuildStatus[] | ListEnumSiteRebuildStatusFieldRefInput<$PrismaModel>
     notIn?: $Enums.SiteRebuildStatus[] | ListEnumSiteRebuildStatusFieldRefInput<$PrismaModel>
     not?: NestedEnumSiteRebuildStatusFilter<$PrismaModel> | $Enums.SiteRebuildStatus
-  }
-  export type JsonFilter<$PrismaModel = never> =
-    | PatchUndefined<
-        Either<Required<JsonFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonFilterBase<$PrismaModel>>, 'path'>>,
-        Required<JsonFilterBase<$PrismaModel>>
-      >
-    | OptionalFlat<Omit<Required<JsonFilterBase<$PrismaModel>>, 'path'>>
-
-  export type JsonFilterBase<$PrismaModel = never> = {
-    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    path?: string[]
-    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
-    string_contains?: string | StringFieldRefInput<$PrismaModel>
-    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
-    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
-    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
   }
 
   export type DateTimeNullableFilter<$PrismaModel = never> = {
@@ -60941,32 +62364,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumSiteRebuildStatusFilter<$PrismaModel>
     _max?: NestedEnumSiteRebuildStatusFilter<$PrismaModel>
-  }
-  export type JsonWithAggregatesFilter<$PrismaModel = never> =
-    | PatchUndefined<
-        Either<Required<JsonWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
-        Required<JsonWithAggregatesFilterBase<$PrismaModel>>
-      >
-    | OptionalFlat<Omit<Required<JsonWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
-
-  export type JsonWithAggregatesFilterBase<$PrismaModel = never> = {
-    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    path?: string[]
-    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
-    string_contains?: string | StringFieldRefInput<$PrismaModel>
-    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
-    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
-    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedJsonFilter<$PrismaModel>
-    _max?: NestedJsonFilter<$PrismaModel>
   }
 
   export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -63447,6 +64844,13 @@ export namespace Prisma {
     deleteMany?: TariffImportRunScalarWhereInput | TariffImportRunScalarWhereInput[]
   }
 
+  export type MetrikaRevisionCreateNestedManyWithoutSiteInput = {
+    create?: XOR<MetrikaRevisionCreateWithoutSiteInput, MetrikaRevisionUncheckedCreateWithoutSiteInput> | MetrikaRevisionCreateWithoutSiteInput[] | MetrikaRevisionUncheckedCreateWithoutSiteInput[]
+    connectOrCreate?: MetrikaRevisionCreateOrConnectWithoutSiteInput | MetrikaRevisionCreateOrConnectWithoutSiteInput[]
+    createMany?: MetrikaRevisionCreateManySiteInputEnvelope
+    connect?: MetrikaRevisionWhereUniqueInput | MetrikaRevisionWhereUniqueInput[]
+  }
+
   export type ProviderCreateNestedOneWithoutSitesInput = {
     create?: XOR<ProviderCreateWithoutSitesInput, ProviderUncheckedCreateWithoutSitesInput>
     connectOrCreate?: ProviderCreateOrConnectWithoutSitesInput
@@ -63591,6 +64995,13 @@ export namespace Prisma {
     connectOrCreate?: SeoTemplateCreateOrConnectWithoutSiteInput | SeoTemplateCreateOrConnectWithoutSiteInput[]
     createMany?: SeoTemplateCreateManySiteInputEnvelope
     connect?: SeoTemplateWhereUniqueInput | SeoTemplateWhereUniqueInput[]
+  }
+
+  export type MetrikaRevisionUncheckedCreateNestedManyWithoutSiteInput = {
+    create?: XOR<MetrikaRevisionCreateWithoutSiteInput, MetrikaRevisionUncheckedCreateWithoutSiteInput> | MetrikaRevisionCreateWithoutSiteInput[] | MetrikaRevisionUncheckedCreateWithoutSiteInput[]
+    connectOrCreate?: MetrikaRevisionCreateOrConnectWithoutSiteInput | MetrikaRevisionCreateOrConnectWithoutSiteInput[]
+    createMany?: MetrikaRevisionCreateManySiteInputEnvelope
+    connect?: MetrikaRevisionWhereUniqueInput | MetrikaRevisionWhereUniqueInput[]
   }
 
   export type RegionUncheckedCreateNestedManyWithoutSiteInput = {
@@ -63747,6 +65158,20 @@ export namespace Prisma {
     decrement?: number
     multiply?: number
     divide?: number
+  }
+
+  export type MetrikaRevisionUpdateManyWithoutSiteNestedInput = {
+    create?: XOR<MetrikaRevisionCreateWithoutSiteInput, MetrikaRevisionUncheckedCreateWithoutSiteInput> | MetrikaRevisionCreateWithoutSiteInput[] | MetrikaRevisionUncheckedCreateWithoutSiteInput[]
+    connectOrCreate?: MetrikaRevisionCreateOrConnectWithoutSiteInput | MetrikaRevisionCreateOrConnectWithoutSiteInput[]
+    upsert?: MetrikaRevisionUpsertWithWhereUniqueWithoutSiteInput | MetrikaRevisionUpsertWithWhereUniqueWithoutSiteInput[]
+    createMany?: MetrikaRevisionCreateManySiteInputEnvelope
+    set?: MetrikaRevisionWhereUniqueInput | MetrikaRevisionWhereUniqueInput[]
+    disconnect?: MetrikaRevisionWhereUniqueInput | MetrikaRevisionWhereUniqueInput[]
+    delete?: MetrikaRevisionWhereUniqueInput | MetrikaRevisionWhereUniqueInput[]
+    connect?: MetrikaRevisionWhereUniqueInput | MetrikaRevisionWhereUniqueInput[]
+    update?: MetrikaRevisionUpdateWithWhereUniqueWithoutSiteInput | MetrikaRevisionUpdateWithWhereUniqueWithoutSiteInput[]
+    updateMany?: MetrikaRevisionUpdateManyWithWhereWithoutSiteInput | MetrikaRevisionUpdateManyWithWhereWithoutSiteInput[]
+    deleteMany?: MetrikaRevisionScalarWhereInput | MetrikaRevisionScalarWhereInput[]
   }
 
   export type ProviderUpdateOneRequiredWithoutSitesNestedInput = {
@@ -64037,6 +65462,20 @@ export namespace Prisma {
     deleteMany?: SeoTemplateScalarWhereInput | SeoTemplateScalarWhereInput[]
   }
 
+  export type MetrikaRevisionUncheckedUpdateManyWithoutSiteNestedInput = {
+    create?: XOR<MetrikaRevisionCreateWithoutSiteInput, MetrikaRevisionUncheckedCreateWithoutSiteInput> | MetrikaRevisionCreateWithoutSiteInput[] | MetrikaRevisionUncheckedCreateWithoutSiteInput[]
+    connectOrCreate?: MetrikaRevisionCreateOrConnectWithoutSiteInput | MetrikaRevisionCreateOrConnectWithoutSiteInput[]
+    upsert?: MetrikaRevisionUpsertWithWhereUniqueWithoutSiteInput | MetrikaRevisionUpsertWithWhereUniqueWithoutSiteInput[]
+    createMany?: MetrikaRevisionCreateManySiteInputEnvelope
+    set?: MetrikaRevisionWhereUniqueInput | MetrikaRevisionWhereUniqueInput[]
+    disconnect?: MetrikaRevisionWhereUniqueInput | MetrikaRevisionWhereUniqueInput[]
+    delete?: MetrikaRevisionWhereUniqueInput | MetrikaRevisionWhereUniqueInput[]
+    connect?: MetrikaRevisionWhereUniqueInput | MetrikaRevisionWhereUniqueInput[]
+    update?: MetrikaRevisionUpdateWithWhereUniqueWithoutSiteInput | MetrikaRevisionUpdateWithWhereUniqueWithoutSiteInput[]
+    updateMany?: MetrikaRevisionUpdateManyWithWhereWithoutSiteInput | MetrikaRevisionUpdateManyWithWhereWithoutSiteInput[]
+    deleteMany?: MetrikaRevisionScalarWhereInput | MetrikaRevisionScalarWhereInput[]
+  }
+
   export type RegionUncheckedUpdateManyWithoutSiteNestedInput = {
     create?: XOR<RegionCreateWithoutSiteInput, RegionUncheckedCreateWithoutSiteInput> | RegionCreateWithoutSiteInput[] | RegionUncheckedCreateWithoutSiteInput[]
     connectOrCreate?: RegionCreateOrConnectWithoutSiteInput | RegionCreateOrConnectWithoutSiteInput[]
@@ -64315,6 +65754,20 @@ export namespace Prisma {
     update?: SeoTemplateUpdateWithWhereUniqueWithoutSiteInput | SeoTemplateUpdateWithWhereUniqueWithoutSiteInput[]
     updateMany?: SeoTemplateUpdateManyWithWhereWithoutSiteInput | SeoTemplateUpdateManyWithWhereWithoutSiteInput[]
     deleteMany?: SeoTemplateScalarWhereInput | SeoTemplateScalarWhereInput[]
+  }
+
+  export type SiteCreateNestedOneWithoutMetrikaRevisionsInput = {
+    create?: XOR<SiteCreateWithoutMetrikaRevisionsInput, SiteUncheckedCreateWithoutMetrikaRevisionsInput>
+    connectOrCreate?: SiteCreateOrConnectWithoutMetrikaRevisionsInput
+    connect?: SiteWhereUniqueInput
+  }
+
+  export type SiteUpdateOneRequiredWithoutMetrikaRevisionsNestedInput = {
+    create?: XOR<SiteCreateWithoutMetrikaRevisionsInput, SiteUncheckedCreateWithoutMetrikaRevisionsInput>
+    connectOrCreate?: SiteCreateOrConnectWithoutMetrikaRevisionsInput
+    upsert?: SiteUpsertWithoutMetrikaRevisionsInput
+    connect?: SiteWhereUniqueInput
+    update?: XOR<XOR<SiteUpdateToOneWithWhereWithoutMetrikaRevisionsInput, SiteUpdateWithoutMetrikaRevisionsInput>, SiteUncheckedUpdateWithoutMetrikaRevisionsInput>
   }
 
   export type SiteCreateNestedOneWithoutSeoTemplatesInput = {
@@ -67128,6 +68581,29 @@ export namespace Prisma {
     gte?: number | FloatFieldRefInput<$PrismaModel>
     not?: NestedFloatFilter<$PrismaModel> | number
   }
+  export type NestedJsonFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<NestedJsonFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>,
+        Required<NestedJsonFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>
+
+  export type NestedJsonFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
 
   export type NestedEnumSeoTemplateKindFilter<$PrismaModel = never> = {
     equals?: $Enums.SeoTemplateKind | EnumSeoTemplateKindFieldRefInput<$PrismaModel>
@@ -67189,29 +68665,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumSiteRebuildStatusFilter<$PrismaModel>
     _max?: NestedEnumSiteRebuildStatusFilter<$PrismaModel>
-  }
-  export type NestedJsonFilter<$PrismaModel = never> =
-    | PatchUndefined<
-        Either<Required<NestedJsonFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>,
-        Required<NestedJsonFilterBase<$PrismaModel>>
-      >
-    | OptionalFlat<Omit<Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>
-
-  export type NestedJsonFilterBase<$PrismaModel = never> = {
-    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    path?: string[]
-    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
-    string_contains?: string | StringFieldRefInput<$PrismaModel>
-    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
-    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
-    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
   }
 
   export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -67682,6 +69135,7 @@ export namespace Prisma {
     publishedRevision?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    metrikaRevisions?: MetrikaRevisionCreateNestedManyWithoutSiteInput
     regions?: RegionCreateNestedManyWithoutSiteInput
     cities?: CityCreateNestedManyWithoutSiteInput
     pages?: PageCreateNestedManyWithoutSiteInput
@@ -67717,6 +69171,7 @@ export namespace Prisma {
     publishedRevision?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    metrikaRevisions?: MetrikaRevisionUncheckedCreateNestedManyWithoutSiteInput
     regions?: RegionUncheckedCreateNestedManyWithoutSiteInput
     cities?: CityUncheckedCreateNestedManyWithoutSiteInput
     pages?: PageUncheckedCreateNestedManyWithoutSiteInput
@@ -67972,6 +69427,30 @@ export namespace Prisma {
     undoneAt?: DateTimeNullableFilter<"TariffImportRun"> | Date | string | null
     undoneById?: StringNullableFilter<"TariffImportRun"> | string | null
     undoSiteRevisions?: JsonNullableFilter<"TariffImportRun">
+  }
+
+  export type MetrikaRevisionCreateWithoutSiteInput = {
+    revision: number
+    config: JsonNullValueInput | InputJsonValue
+    actorId?: string | null
+    createdAt?: Date | string
+  }
+
+  export type MetrikaRevisionUncheckedCreateWithoutSiteInput = {
+    revision: number
+    config: JsonNullValueInput | InputJsonValue
+    actorId?: string | null
+    createdAt?: Date | string
+  }
+
+  export type MetrikaRevisionCreateOrConnectWithoutSiteInput = {
+    where: MetrikaRevisionWhereUniqueInput
+    create: XOR<MetrikaRevisionCreateWithoutSiteInput, MetrikaRevisionUncheckedCreateWithoutSiteInput>
+  }
+
+  export type MetrikaRevisionCreateManySiteInputEnvelope = {
+    data: MetrikaRevisionCreateManySiteInput | MetrikaRevisionCreateManySiteInput[]
+    skipDuplicates?: boolean
   }
 
   export type ProviderCreateWithoutSitesInput = {
@@ -68911,6 +70390,33 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type MetrikaRevisionUpsertWithWhereUniqueWithoutSiteInput = {
+    where: MetrikaRevisionWhereUniqueInput
+    update: XOR<MetrikaRevisionUpdateWithoutSiteInput, MetrikaRevisionUncheckedUpdateWithoutSiteInput>
+    create: XOR<MetrikaRevisionCreateWithoutSiteInput, MetrikaRevisionUncheckedCreateWithoutSiteInput>
+  }
+
+  export type MetrikaRevisionUpdateWithWhereUniqueWithoutSiteInput = {
+    where: MetrikaRevisionWhereUniqueInput
+    data: XOR<MetrikaRevisionUpdateWithoutSiteInput, MetrikaRevisionUncheckedUpdateWithoutSiteInput>
+  }
+
+  export type MetrikaRevisionUpdateManyWithWhereWithoutSiteInput = {
+    where: MetrikaRevisionScalarWhereInput
+    data: XOR<MetrikaRevisionUpdateManyMutationInput, MetrikaRevisionUncheckedUpdateManyWithoutSiteInput>
+  }
+
+  export type MetrikaRevisionScalarWhereInput = {
+    AND?: MetrikaRevisionScalarWhereInput | MetrikaRevisionScalarWhereInput[]
+    OR?: MetrikaRevisionScalarWhereInput[]
+    NOT?: MetrikaRevisionScalarWhereInput | MetrikaRevisionScalarWhereInput[]
+    siteId?: StringFilter<"MetrikaRevision"> | string
+    revision?: IntFilter<"MetrikaRevision"> | number
+    config?: JsonFilter<"MetrikaRevision">
+    actorId?: StringNullableFilter<"MetrikaRevision"> | string | null
+    createdAt?: DateTimeFilter<"MetrikaRevision"> | Date | string
+  }
+
   export type ProviderUpsertWithoutSitesInput = {
     update: XOR<ProviderUpdateWithoutSitesInput, ProviderUncheckedUpdateWithoutSitesInput>
     create: XOR<ProviderCreateWithoutSitesInput, ProviderUncheckedCreateWithoutSitesInput>
@@ -69674,6 +71180,166 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"SeoTemplate"> | Date | string
   }
 
+  export type SiteCreateWithoutMetrikaRevisionsInput = {
+    id?: string
+    name: string
+    slug: string
+    domain?: string | null
+    connectionPhone?: string | null
+    supportPhone?: string | null
+    settings?: NullableJsonNullValueInput | InputJsonValue
+    status?: $Enums.PublishStatus
+    workingRevision?: number
+    publishedRevision?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    provider: ProviderCreateNestedOneWithoutSitesInput
+    regions?: RegionCreateNestedManyWithoutSiteInput
+    cities?: CityCreateNestedManyWithoutSiteInput
+    pages?: PageCreateNestedManyWithoutSiteInput
+    pageTemplates?: PageTemplateCreateNestedManyWithoutSiteInput
+    leads?: LeadCreateNestedManyWithoutSiteInput
+    checks?: AddressCheckCreateNestedManyWithoutSiteInput
+    redirects?: RedirectCreateNestedManyWithoutSiteInput
+    cityImports?: CityImportRunCreateNestedManyWithoutSiteInput
+    rebuilds?: SiteRebuildCreateNestedManyWithoutSiteInput
+    contentRevisions?: ContentRevisionCreateNestedManyWithoutSiteInput
+    publications?: SitePublicationCreateNestedManyWithoutSiteInput
+    newsArticles?: NewsArticleCreateNestedManyWithoutSiteInput
+    newsCategories?: NewsCategoryCreateNestedManyWithoutSiteInput
+    editorialSettings?: EditorialSettingsCreateNestedManyWithoutSiteInput
+    editorialRevisions?: EditorialRevisionCreateNestedManyWithoutSiteInput
+    mediaAssets?: MediaAssetCreateNestedManyWithoutSiteInput
+    publicationValidations?: SitePublicationValidationCreateNestedManyWithoutSiteInput
+    auditEvents?: AuditEventCreateNestedManyWithoutSiteInput
+    sitemapExclusions?: SitemapExclusionCreateNestedManyWithoutSiteInput
+    seoTemplates?: SeoTemplateCreateNestedManyWithoutSiteInput
+  }
+
+  export type SiteUncheckedCreateWithoutMetrikaRevisionsInput = {
+    id?: string
+    providerId: string
+    name: string
+    slug: string
+    domain?: string | null
+    connectionPhone?: string | null
+    supportPhone?: string | null
+    settings?: NullableJsonNullValueInput | InputJsonValue
+    status?: $Enums.PublishStatus
+    workingRevision?: number
+    publishedRevision?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    regions?: RegionUncheckedCreateNestedManyWithoutSiteInput
+    cities?: CityUncheckedCreateNestedManyWithoutSiteInput
+    pages?: PageUncheckedCreateNestedManyWithoutSiteInput
+    pageTemplates?: PageTemplateUncheckedCreateNestedManyWithoutSiteInput
+    leads?: LeadUncheckedCreateNestedManyWithoutSiteInput
+    checks?: AddressCheckUncheckedCreateNestedManyWithoutSiteInput
+    redirects?: RedirectUncheckedCreateNestedManyWithoutSiteInput
+    cityImports?: CityImportRunUncheckedCreateNestedManyWithoutSiteInput
+    rebuilds?: SiteRebuildUncheckedCreateNestedManyWithoutSiteInput
+    contentRevisions?: ContentRevisionUncheckedCreateNestedManyWithoutSiteInput
+    publications?: SitePublicationUncheckedCreateNestedManyWithoutSiteInput
+    newsArticles?: NewsArticleUncheckedCreateNestedManyWithoutSiteInput
+    newsCategories?: NewsCategoryUncheckedCreateNestedManyWithoutSiteInput
+    editorialSettings?: EditorialSettingsUncheckedCreateNestedManyWithoutSiteInput
+    editorialRevisions?: EditorialRevisionUncheckedCreateNestedManyWithoutSiteInput
+    mediaAssets?: MediaAssetUncheckedCreateNestedManyWithoutSiteInput
+    publicationValidations?: SitePublicationValidationUncheckedCreateNestedManyWithoutSiteInput
+    auditEvents?: AuditEventUncheckedCreateNestedManyWithoutSiteInput
+    sitemapExclusions?: SitemapExclusionUncheckedCreateNestedManyWithoutSiteInput
+    seoTemplates?: SeoTemplateUncheckedCreateNestedManyWithoutSiteInput
+  }
+
+  export type SiteCreateOrConnectWithoutMetrikaRevisionsInput = {
+    where: SiteWhereUniqueInput
+    create: XOR<SiteCreateWithoutMetrikaRevisionsInput, SiteUncheckedCreateWithoutMetrikaRevisionsInput>
+  }
+
+  export type SiteUpsertWithoutMetrikaRevisionsInput = {
+    update: XOR<SiteUpdateWithoutMetrikaRevisionsInput, SiteUncheckedUpdateWithoutMetrikaRevisionsInput>
+    create: XOR<SiteCreateWithoutMetrikaRevisionsInput, SiteUncheckedCreateWithoutMetrikaRevisionsInput>
+    where?: SiteWhereInput
+  }
+
+  export type SiteUpdateToOneWithWhereWithoutMetrikaRevisionsInput = {
+    where?: SiteWhereInput
+    data: XOR<SiteUpdateWithoutMetrikaRevisionsInput, SiteUncheckedUpdateWithoutMetrikaRevisionsInput>
+  }
+
+  export type SiteUpdateWithoutMetrikaRevisionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    domain?: NullableStringFieldUpdateOperationsInput | string | null
+    connectionPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    supportPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    settings?: NullableJsonNullValueInput | InputJsonValue
+    status?: EnumPublishStatusFieldUpdateOperationsInput | $Enums.PublishStatus
+    workingRevision?: IntFieldUpdateOperationsInput | number
+    publishedRevision?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    provider?: ProviderUpdateOneRequiredWithoutSitesNestedInput
+    regions?: RegionUpdateManyWithoutSiteNestedInput
+    cities?: CityUpdateManyWithoutSiteNestedInput
+    pages?: PageUpdateManyWithoutSiteNestedInput
+    pageTemplates?: PageTemplateUpdateManyWithoutSiteNestedInput
+    leads?: LeadUpdateManyWithoutSiteNestedInput
+    checks?: AddressCheckUpdateManyWithoutSiteNestedInput
+    redirects?: RedirectUpdateManyWithoutSiteNestedInput
+    cityImports?: CityImportRunUpdateManyWithoutSiteNestedInput
+    rebuilds?: SiteRebuildUpdateManyWithoutSiteNestedInput
+    contentRevisions?: ContentRevisionUpdateManyWithoutSiteNestedInput
+    publications?: SitePublicationUpdateManyWithoutSiteNestedInput
+    newsArticles?: NewsArticleUpdateManyWithoutSiteNestedInput
+    newsCategories?: NewsCategoryUpdateManyWithoutSiteNestedInput
+    editorialSettings?: EditorialSettingsUpdateManyWithoutSiteNestedInput
+    editorialRevisions?: EditorialRevisionUpdateManyWithoutSiteNestedInput
+    mediaAssets?: MediaAssetUpdateManyWithoutSiteNestedInput
+    publicationValidations?: SitePublicationValidationUpdateManyWithoutSiteNestedInput
+    auditEvents?: AuditEventUpdateManyWithoutSiteNestedInput
+    sitemapExclusions?: SitemapExclusionUpdateManyWithoutSiteNestedInput
+    seoTemplates?: SeoTemplateUpdateManyWithoutSiteNestedInput
+  }
+
+  export type SiteUncheckedUpdateWithoutMetrikaRevisionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    providerId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    domain?: NullableStringFieldUpdateOperationsInput | string | null
+    connectionPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    supportPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    settings?: NullableJsonNullValueInput | InputJsonValue
+    status?: EnumPublishStatusFieldUpdateOperationsInput | $Enums.PublishStatus
+    workingRevision?: IntFieldUpdateOperationsInput | number
+    publishedRevision?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    regions?: RegionUncheckedUpdateManyWithoutSiteNestedInput
+    cities?: CityUncheckedUpdateManyWithoutSiteNestedInput
+    pages?: PageUncheckedUpdateManyWithoutSiteNestedInput
+    pageTemplates?: PageTemplateUncheckedUpdateManyWithoutSiteNestedInput
+    leads?: LeadUncheckedUpdateManyWithoutSiteNestedInput
+    checks?: AddressCheckUncheckedUpdateManyWithoutSiteNestedInput
+    redirects?: RedirectUncheckedUpdateManyWithoutSiteNestedInput
+    cityImports?: CityImportRunUncheckedUpdateManyWithoutSiteNestedInput
+    rebuilds?: SiteRebuildUncheckedUpdateManyWithoutSiteNestedInput
+    contentRevisions?: ContentRevisionUncheckedUpdateManyWithoutSiteNestedInput
+    publications?: SitePublicationUncheckedUpdateManyWithoutSiteNestedInput
+    newsArticles?: NewsArticleUncheckedUpdateManyWithoutSiteNestedInput
+    newsCategories?: NewsCategoryUncheckedUpdateManyWithoutSiteNestedInput
+    editorialSettings?: EditorialSettingsUncheckedUpdateManyWithoutSiteNestedInput
+    editorialRevisions?: EditorialRevisionUncheckedUpdateManyWithoutSiteNestedInput
+    mediaAssets?: MediaAssetUncheckedUpdateManyWithoutSiteNestedInput
+    publicationValidations?: SitePublicationValidationUncheckedUpdateManyWithoutSiteNestedInput
+    auditEvents?: AuditEventUncheckedUpdateManyWithoutSiteNestedInput
+    sitemapExclusions?: SitemapExclusionUncheckedUpdateManyWithoutSiteNestedInput
+    seoTemplates?: SeoTemplateUncheckedUpdateManyWithoutSiteNestedInput
+  }
+
   export type SiteCreateWithoutSeoTemplatesInput = {
     id?: string
     name: string
@@ -69687,6 +71353,7 @@ export namespace Prisma {
     publishedRevision?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    metrikaRevisions?: MetrikaRevisionCreateNestedManyWithoutSiteInput
     provider: ProviderCreateNestedOneWithoutSitesInput
     regions?: RegionCreateNestedManyWithoutSiteInput
     cities?: CityCreateNestedManyWithoutSiteInput
@@ -69723,6 +71390,7 @@ export namespace Prisma {
     publishedRevision?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    metrikaRevisions?: MetrikaRevisionUncheckedCreateNestedManyWithoutSiteInput
     regions?: RegionUncheckedCreateNestedManyWithoutSiteInput
     cities?: CityUncheckedCreateNestedManyWithoutSiteInput
     pages?: PageUncheckedCreateNestedManyWithoutSiteInput
@@ -69773,6 +71441,7 @@ export namespace Prisma {
     publishedRevision?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metrikaRevisions?: MetrikaRevisionUpdateManyWithoutSiteNestedInput
     provider?: ProviderUpdateOneRequiredWithoutSitesNestedInput
     regions?: RegionUpdateManyWithoutSiteNestedInput
     cities?: CityUpdateManyWithoutSiteNestedInput
@@ -69809,6 +71478,7 @@ export namespace Prisma {
     publishedRevision?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metrikaRevisions?: MetrikaRevisionUncheckedUpdateManyWithoutSiteNestedInput
     regions?: RegionUncheckedUpdateManyWithoutSiteNestedInput
     cities?: CityUncheckedUpdateManyWithoutSiteNestedInput
     pages?: PageUncheckedUpdateManyWithoutSiteNestedInput
@@ -69843,6 +71513,7 @@ export namespace Prisma {
     publishedRevision?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    metrikaRevisions?: MetrikaRevisionCreateNestedManyWithoutSiteInput
     provider: ProviderCreateNestedOneWithoutSitesInput
     regions?: RegionCreateNestedManyWithoutSiteInput
     cities?: CityCreateNestedManyWithoutSiteInput
@@ -69879,6 +71550,7 @@ export namespace Prisma {
     publishedRevision?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    metrikaRevisions?: MetrikaRevisionUncheckedCreateNestedManyWithoutSiteInput
     regions?: RegionUncheckedCreateNestedManyWithoutSiteInput
     cities?: CityUncheckedCreateNestedManyWithoutSiteInput
     pages?: PageUncheckedCreateNestedManyWithoutSiteInput
@@ -69972,6 +71644,7 @@ export namespace Prisma {
     publishedRevision?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metrikaRevisions?: MetrikaRevisionUpdateManyWithoutSiteNestedInput
     provider?: ProviderUpdateOneRequiredWithoutSitesNestedInput
     regions?: RegionUpdateManyWithoutSiteNestedInput
     cities?: CityUpdateManyWithoutSiteNestedInput
@@ -70008,6 +71681,7 @@ export namespace Prisma {
     publishedRevision?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metrikaRevisions?: MetrikaRevisionUncheckedUpdateManyWithoutSiteNestedInput
     regions?: RegionUncheckedUpdateManyWithoutSiteNestedInput
     cities?: CityUncheckedUpdateManyWithoutSiteNestedInput
     pages?: PageUncheckedUpdateManyWithoutSiteNestedInput
@@ -70091,6 +71765,7 @@ export namespace Prisma {
     publishedRevision?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    metrikaRevisions?: MetrikaRevisionCreateNestedManyWithoutSiteInput
     provider: ProviderCreateNestedOneWithoutSitesInput
     regions?: RegionCreateNestedManyWithoutSiteInput
     cities?: CityCreateNestedManyWithoutSiteInput
@@ -70127,6 +71802,7 @@ export namespace Prisma {
     publishedRevision?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    metrikaRevisions?: MetrikaRevisionUncheckedCreateNestedManyWithoutSiteInput
     regions?: RegionUncheckedCreateNestedManyWithoutSiteInput
     cities?: CityUncheckedCreateNestedManyWithoutSiteInput
     pages?: PageUncheckedCreateNestedManyWithoutSiteInput
@@ -70354,6 +72030,7 @@ export namespace Prisma {
     publishedRevision?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metrikaRevisions?: MetrikaRevisionUpdateManyWithoutSiteNestedInput
     provider?: ProviderUpdateOneRequiredWithoutSitesNestedInput
     regions?: RegionUpdateManyWithoutSiteNestedInput
     cities?: CityUpdateManyWithoutSiteNestedInput
@@ -70390,6 +72067,7 @@ export namespace Prisma {
     publishedRevision?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metrikaRevisions?: MetrikaRevisionUncheckedUpdateManyWithoutSiteNestedInput
     regions?: RegionUncheckedUpdateManyWithoutSiteNestedInput
     cities?: CityUncheckedUpdateManyWithoutSiteNestedInput
     pages?: PageUncheckedUpdateManyWithoutSiteNestedInput
@@ -70616,6 +72294,7 @@ export namespace Prisma {
     publishedRevision?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    metrikaRevisions?: MetrikaRevisionCreateNestedManyWithoutSiteInput
     provider: ProviderCreateNestedOneWithoutSitesInput
     regions?: RegionCreateNestedManyWithoutSiteInput
     cities?: CityCreateNestedManyWithoutSiteInput
@@ -70652,6 +72331,7 @@ export namespace Prisma {
     publishedRevision?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    metrikaRevisions?: MetrikaRevisionUncheckedCreateNestedManyWithoutSiteInput
     regions?: RegionUncheckedCreateNestedManyWithoutSiteInput
     cities?: CityUncheckedCreateNestedManyWithoutSiteInput
     pages?: PageUncheckedCreateNestedManyWithoutSiteInput
@@ -70745,6 +72425,7 @@ export namespace Prisma {
     publishedRevision?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metrikaRevisions?: MetrikaRevisionUpdateManyWithoutSiteNestedInput
     provider?: ProviderUpdateOneRequiredWithoutSitesNestedInput
     regions?: RegionUpdateManyWithoutSiteNestedInput
     cities?: CityUpdateManyWithoutSiteNestedInput
@@ -70781,6 +72462,7 @@ export namespace Prisma {
     publishedRevision?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metrikaRevisions?: MetrikaRevisionUncheckedUpdateManyWithoutSiteNestedInput
     regions?: RegionUncheckedUpdateManyWithoutSiteNestedInput
     cities?: CityUncheckedUpdateManyWithoutSiteNestedInput
     pages?: PageUncheckedUpdateManyWithoutSiteNestedInput
@@ -70864,6 +72546,7 @@ export namespace Prisma {
     publishedRevision?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    metrikaRevisions?: MetrikaRevisionCreateNestedManyWithoutSiteInput
     provider: ProviderCreateNestedOneWithoutSitesInput
     regions?: RegionCreateNestedManyWithoutSiteInput
     cities?: CityCreateNestedManyWithoutSiteInput
@@ -70900,6 +72583,7 @@ export namespace Prisma {
     publishedRevision?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    metrikaRevisions?: MetrikaRevisionUncheckedCreateNestedManyWithoutSiteInput
     regions?: RegionUncheckedCreateNestedManyWithoutSiteInput
     cities?: CityUncheckedCreateNestedManyWithoutSiteInput
     pages?: PageUncheckedCreateNestedManyWithoutSiteInput
@@ -71267,6 +72951,7 @@ export namespace Prisma {
     publishedRevision?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metrikaRevisions?: MetrikaRevisionUpdateManyWithoutSiteNestedInput
     provider?: ProviderUpdateOneRequiredWithoutSitesNestedInput
     regions?: RegionUpdateManyWithoutSiteNestedInput
     cities?: CityUpdateManyWithoutSiteNestedInput
@@ -71303,6 +72988,7 @@ export namespace Prisma {
     publishedRevision?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metrikaRevisions?: MetrikaRevisionUncheckedUpdateManyWithoutSiteNestedInput
     regions?: RegionUncheckedUpdateManyWithoutSiteNestedInput
     cities?: CityUncheckedUpdateManyWithoutSiteNestedInput
     pages?: PageUncheckedUpdateManyWithoutSiteNestedInput
@@ -71767,6 +73453,7 @@ export namespace Prisma {
     publishedRevision?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    metrikaRevisions?: MetrikaRevisionCreateNestedManyWithoutSiteInput
     provider: ProviderCreateNestedOneWithoutSitesInput
     regions?: RegionCreateNestedManyWithoutSiteInput
     cities?: CityCreateNestedManyWithoutSiteInput
@@ -71803,6 +73490,7 @@ export namespace Prisma {
     publishedRevision?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    metrikaRevisions?: MetrikaRevisionUncheckedCreateNestedManyWithoutSiteInput
     regions?: RegionUncheckedCreateNestedManyWithoutSiteInput
     cities?: CityUncheckedCreateNestedManyWithoutSiteInput
     pages?: PageUncheckedCreateNestedManyWithoutSiteInput
@@ -71886,6 +73574,7 @@ export namespace Prisma {
     publishedRevision?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metrikaRevisions?: MetrikaRevisionUpdateManyWithoutSiteNestedInput
     provider?: ProviderUpdateOneRequiredWithoutSitesNestedInput
     regions?: RegionUpdateManyWithoutSiteNestedInput
     cities?: CityUpdateManyWithoutSiteNestedInput
@@ -71922,6 +73611,7 @@ export namespace Prisma {
     publishedRevision?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metrikaRevisions?: MetrikaRevisionUncheckedUpdateManyWithoutSiteNestedInput
     regions?: RegionUncheckedUpdateManyWithoutSiteNestedInput
     cities?: CityUncheckedUpdateManyWithoutSiteNestedInput
     pages?: PageUncheckedUpdateManyWithoutSiteNestedInput
@@ -71995,6 +73685,7 @@ export namespace Prisma {
     publishedRevision?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    metrikaRevisions?: MetrikaRevisionCreateNestedManyWithoutSiteInput
     provider: ProviderCreateNestedOneWithoutSitesInput
     regions?: RegionCreateNestedManyWithoutSiteInput
     cities?: CityCreateNestedManyWithoutSiteInput
@@ -72031,6 +73722,7 @@ export namespace Prisma {
     publishedRevision?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    metrikaRevisions?: MetrikaRevisionUncheckedCreateNestedManyWithoutSiteInput
     regions?: RegionUncheckedCreateNestedManyWithoutSiteInput
     cities?: CityUncheckedCreateNestedManyWithoutSiteInput
     pages?: PageUncheckedCreateNestedManyWithoutSiteInput
@@ -72129,6 +73821,7 @@ export namespace Prisma {
     publishedRevision?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metrikaRevisions?: MetrikaRevisionUpdateManyWithoutSiteNestedInput
     provider?: ProviderUpdateOneRequiredWithoutSitesNestedInput
     regions?: RegionUpdateManyWithoutSiteNestedInput
     cities?: CityUpdateManyWithoutSiteNestedInput
@@ -72165,6 +73858,7 @@ export namespace Prisma {
     publishedRevision?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metrikaRevisions?: MetrikaRevisionUncheckedUpdateManyWithoutSiteNestedInput
     regions?: RegionUncheckedUpdateManyWithoutSiteNestedInput
     cities?: CityUncheckedUpdateManyWithoutSiteNestedInput
     pages?: PageUncheckedUpdateManyWithoutSiteNestedInput
@@ -72215,6 +73909,7 @@ export namespace Prisma {
     publishedRevision?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    metrikaRevisions?: MetrikaRevisionCreateNestedManyWithoutSiteInput
     provider: ProviderCreateNestedOneWithoutSitesInput
     regions?: RegionCreateNestedManyWithoutSiteInput
     cities?: CityCreateNestedManyWithoutSiteInput
@@ -72251,6 +73946,7 @@ export namespace Prisma {
     publishedRevision?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    metrikaRevisions?: MetrikaRevisionUncheckedCreateNestedManyWithoutSiteInput
     regions?: RegionUncheckedCreateNestedManyWithoutSiteInput
     cities?: CityUncheckedCreateNestedManyWithoutSiteInput
     pages?: PageUncheckedCreateNestedManyWithoutSiteInput
@@ -72301,6 +73997,7 @@ export namespace Prisma {
     publishedRevision?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metrikaRevisions?: MetrikaRevisionUpdateManyWithoutSiteNestedInput
     provider?: ProviderUpdateOneRequiredWithoutSitesNestedInput
     regions?: RegionUpdateManyWithoutSiteNestedInput
     cities?: CityUpdateManyWithoutSiteNestedInput
@@ -72337,6 +74034,7 @@ export namespace Prisma {
     publishedRevision?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metrikaRevisions?: MetrikaRevisionUncheckedUpdateManyWithoutSiteNestedInput
     regions?: RegionUncheckedUpdateManyWithoutSiteNestedInput
     cities?: CityUncheckedUpdateManyWithoutSiteNestedInput
     pages?: PageUncheckedUpdateManyWithoutSiteNestedInput
@@ -72371,6 +74069,7 @@ export namespace Prisma {
     publishedRevision?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    metrikaRevisions?: MetrikaRevisionCreateNestedManyWithoutSiteInput
     provider: ProviderCreateNestedOneWithoutSitesInput
     regions?: RegionCreateNestedManyWithoutSiteInput
     cities?: CityCreateNestedManyWithoutSiteInput
@@ -72407,6 +74106,7 @@ export namespace Prisma {
     publishedRevision?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    metrikaRevisions?: MetrikaRevisionUncheckedCreateNestedManyWithoutSiteInput
     regions?: RegionUncheckedCreateNestedManyWithoutSiteInput
     cities?: CityUncheckedCreateNestedManyWithoutSiteInput
     pages?: PageUncheckedCreateNestedManyWithoutSiteInput
@@ -72457,6 +74157,7 @@ export namespace Prisma {
     publishedRevision?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metrikaRevisions?: MetrikaRevisionUpdateManyWithoutSiteNestedInput
     provider?: ProviderUpdateOneRequiredWithoutSitesNestedInput
     regions?: RegionUpdateManyWithoutSiteNestedInput
     cities?: CityUpdateManyWithoutSiteNestedInput
@@ -72493,6 +74194,7 @@ export namespace Prisma {
     publishedRevision?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metrikaRevisions?: MetrikaRevisionUncheckedUpdateManyWithoutSiteNestedInput
     regions?: RegionUncheckedUpdateManyWithoutSiteNestedInput
     cities?: CityUncheckedUpdateManyWithoutSiteNestedInput
     pages?: PageUncheckedUpdateManyWithoutSiteNestedInput
@@ -72527,6 +74229,7 @@ export namespace Prisma {
     publishedRevision?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    metrikaRevisions?: MetrikaRevisionCreateNestedManyWithoutSiteInput
     provider: ProviderCreateNestedOneWithoutSitesInput
     regions?: RegionCreateNestedManyWithoutSiteInput
     cities?: CityCreateNestedManyWithoutSiteInput
@@ -72563,6 +74266,7 @@ export namespace Prisma {
     publishedRevision?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    metrikaRevisions?: MetrikaRevisionUncheckedCreateNestedManyWithoutSiteInput
     regions?: RegionUncheckedCreateNestedManyWithoutSiteInput
     cities?: CityUncheckedCreateNestedManyWithoutSiteInput
     pages?: PageUncheckedCreateNestedManyWithoutSiteInput
@@ -72613,6 +74317,7 @@ export namespace Prisma {
     publishedRevision?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metrikaRevisions?: MetrikaRevisionUpdateManyWithoutSiteNestedInput
     provider?: ProviderUpdateOneRequiredWithoutSitesNestedInput
     regions?: RegionUpdateManyWithoutSiteNestedInput
     cities?: CityUpdateManyWithoutSiteNestedInput
@@ -72649,6 +74354,7 @@ export namespace Prisma {
     publishedRevision?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metrikaRevisions?: MetrikaRevisionUncheckedUpdateManyWithoutSiteNestedInput
     regions?: RegionUncheckedUpdateManyWithoutSiteNestedInput
     cities?: CityUncheckedUpdateManyWithoutSiteNestedInput
     pages?: PageUncheckedUpdateManyWithoutSiteNestedInput
@@ -72806,6 +74512,7 @@ export namespace Prisma {
     publishedRevision?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    metrikaRevisions?: MetrikaRevisionCreateNestedManyWithoutSiteInput
     provider: ProviderCreateNestedOneWithoutSitesInput
     regions?: RegionCreateNestedManyWithoutSiteInput
     cities?: CityCreateNestedManyWithoutSiteInput
@@ -72842,6 +74549,7 @@ export namespace Prisma {
     publishedRevision?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    metrikaRevisions?: MetrikaRevisionUncheckedCreateNestedManyWithoutSiteInput
     regions?: RegionUncheckedCreateNestedManyWithoutSiteInput
     cities?: CityUncheckedCreateNestedManyWithoutSiteInput
     pages?: PageUncheckedCreateNestedManyWithoutSiteInput
@@ -72994,6 +74702,7 @@ export namespace Prisma {
     publishedRevision?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metrikaRevisions?: MetrikaRevisionUpdateManyWithoutSiteNestedInput
     provider?: ProviderUpdateOneRequiredWithoutSitesNestedInput
     regions?: RegionUpdateManyWithoutSiteNestedInput
     cities?: CityUpdateManyWithoutSiteNestedInput
@@ -73030,6 +74739,7 @@ export namespace Prisma {
     publishedRevision?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metrikaRevisions?: MetrikaRevisionUncheckedUpdateManyWithoutSiteNestedInput
     regions?: RegionUncheckedUpdateManyWithoutSiteNestedInput
     cities?: CityUncheckedUpdateManyWithoutSiteNestedInput
     pages?: PageUncheckedUpdateManyWithoutSiteNestedInput
@@ -73177,6 +74887,7 @@ export namespace Prisma {
     publishedRevision?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    metrikaRevisions?: MetrikaRevisionCreateNestedManyWithoutSiteInput
     provider: ProviderCreateNestedOneWithoutSitesInput
     regions?: RegionCreateNestedManyWithoutSiteInput
     cities?: CityCreateNestedManyWithoutSiteInput
@@ -73213,6 +74924,7 @@ export namespace Prisma {
     publishedRevision?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    metrikaRevisions?: MetrikaRevisionUncheckedCreateNestedManyWithoutSiteInput
     regions?: RegionUncheckedCreateNestedManyWithoutSiteInput
     cities?: CityUncheckedCreateNestedManyWithoutSiteInput
     pages?: PageUncheckedCreateNestedManyWithoutSiteInput
@@ -73306,6 +75018,7 @@ export namespace Prisma {
     publishedRevision?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metrikaRevisions?: MetrikaRevisionUpdateManyWithoutSiteNestedInput
     provider?: ProviderUpdateOneRequiredWithoutSitesNestedInput
     regions?: RegionUpdateManyWithoutSiteNestedInput
     cities?: CityUpdateManyWithoutSiteNestedInput
@@ -73342,6 +75055,7 @@ export namespace Prisma {
     publishedRevision?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metrikaRevisions?: MetrikaRevisionUncheckedUpdateManyWithoutSiteNestedInput
     regions?: RegionUncheckedUpdateManyWithoutSiteNestedInput
     cities?: CityUncheckedUpdateManyWithoutSiteNestedInput
     pages?: PageUncheckedUpdateManyWithoutSiteNestedInput
@@ -73425,6 +75139,7 @@ export namespace Prisma {
     publishedRevision?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    metrikaRevisions?: MetrikaRevisionCreateNestedManyWithoutSiteInput
     provider: ProviderCreateNestedOneWithoutSitesInput
     cities?: CityCreateNestedManyWithoutSiteInput
     pages?: PageCreateNestedManyWithoutSiteInput
@@ -73461,6 +75176,7 @@ export namespace Prisma {
     publishedRevision?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    metrikaRevisions?: MetrikaRevisionUncheckedCreateNestedManyWithoutSiteInput
     cities?: CityUncheckedCreateNestedManyWithoutSiteInput
     pages?: PageUncheckedCreateNestedManyWithoutSiteInput
     pageTemplates?: PageTemplateUncheckedCreateNestedManyWithoutSiteInput
@@ -73565,6 +75281,7 @@ export namespace Prisma {
     publishedRevision?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metrikaRevisions?: MetrikaRevisionUpdateManyWithoutSiteNestedInput
     provider?: ProviderUpdateOneRequiredWithoutSitesNestedInput
     cities?: CityUpdateManyWithoutSiteNestedInput
     pages?: PageUpdateManyWithoutSiteNestedInput
@@ -73601,6 +75318,7 @@ export namespace Prisma {
     publishedRevision?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metrikaRevisions?: MetrikaRevisionUncheckedUpdateManyWithoutSiteNestedInput
     cities?: CityUncheckedUpdateManyWithoutSiteNestedInput
     pages?: PageUncheckedUpdateManyWithoutSiteNestedInput
     pageTemplates?: PageTemplateUncheckedUpdateManyWithoutSiteNestedInput
@@ -73651,6 +75369,7 @@ export namespace Prisma {
     publishedRevision?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    metrikaRevisions?: MetrikaRevisionCreateNestedManyWithoutSiteInput
     provider: ProviderCreateNestedOneWithoutSitesInput
     regions?: RegionCreateNestedManyWithoutSiteInput
     pages?: PageCreateNestedManyWithoutSiteInput
@@ -73687,6 +75406,7 @@ export namespace Prisma {
     publishedRevision?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    metrikaRevisions?: MetrikaRevisionUncheckedCreateNestedManyWithoutSiteInput
     regions?: RegionUncheckedCreateNestedManyWithoutSiteInput
     pages?: PageUncheckedCreateNestedManyWithoutSiteInput
     pageTemplates?: PageTemplateUncheckedCreateNestedManyWithoutSiteInput
@@ -74074,6 +75794,7 @@ export namespace Prisma {
     publishedRevision?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metrikaRevisions?: MetrikaRevisionUpdateManyWithoutSiteNestedInput
     provider?: ProviderUpdateOneRequiredWithoutSitesNestedInput
     regions?: RegionUpdateManyWithoutSiteNestedInput
     pages?: PageUpdateManyWithoutSiteNestedInput
@@ -74110,6 +75831,7 @@ export namespace Prisma {
     publishedRevision?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metrikaRevisions?: MetrikaRevisionUncheckedUpdateManyWithoutSiteNestedInput
     regions?: RegionUncheckedUpdateManyWithoutSiteNestedInput
     pages?: PageUncheckedUpdateManyWithoutSiteNestedInput
     pageTemplates?: PageTemplateUncheckedUpdateManyWithoutSiteNestedInput
@@ -74249,6 +75971,7 @@ export namespace Prisma {
     publishedRevision?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    metrikaRevisions?: MetrikaRevisionCreateNestedManyWithoutSiteInput
     provider: ProviderCreateNestedOneWithoutSitesInput
     regions?: RegionCreateNestedManyWithoutSiteInput
     cities?: CityCreateNestedManyWithoutSiteInput
@@ -74285,6 +76008,7 @@ export namespace Prisma {
     publishedRevision?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    metrikaRevisions?: MetrikaRevisionUncheckedCreateNestedManyWithoutSiteInput
     regions?: RegionUncheckedCreateNestedManyWithoutSiteInput
     cities?: CityUncheckedCreateNestedManyWithoutSiteInput
     pageTemplates?: PageTemplateUncheckedCreateNestedManyWithoutSiteInput
@@ -74619,6 +76343,7 @@ export namespace Prisma {
     publishedRevision?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metrikaRevisions?: MetrikaRevisionUpdateManyWithoutSiteNestedInput
     provider?: ProviderUpdateOneRequiredWithoutSitesNestedInput
     regions?: RegionUpdateManyWithoutSiteNestedInput
     cities?: CityUpdateManyWithoutSiteNestedInput
@@ -74655,6 +76380,7 @@ export namespace Prisma {
     publishedRevision?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metrikaRevisions?: MetrikaRevisionUncheckedUpdateManyWithoutSiteNestedInput
     regions?: RegionUncheckedUpdateManyWithoutSiteNestedInput
     cities?: CityUncheckedUpdateManyWithoutSiteNestedInput
     pageTemplates?: PageTemplateUncheckedUpdateManyWithoutSiteNestedInput
@@ -74841,6 +76567,7 @@ export namespace Prisma {
     publishedRevision?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    metrikaRevisions?: MetrikaRevisionCreateNestedManyWithoutSiteInput
     provider: ProviderCreateNestedOneWithoutSitesInput
     regions?: RegionCreateNestedManyWithoutSiteInput
     cities?: CityCreateNestedManyWithoutSiteInput
@@ -74877,6 +76604,7 @@ export namespace Prisma {
     publishedRevision?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    metrikaRevisions?: MetrikaRevisionUncheckedCreateNestedManyWithoutSiteInput
     regions?: RegionUncheckedCreateNestedManyWithoutSiteInput
     cities?: CityUncheckedCreateNestedManyWithoutSiteInput
     pages?: PageUncheckedCreateNestedManyWithoutSiteInput
@@ -74997,6 +76725,7 @@ export namespace Prisma {
     publishedRevision?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metrikaRevisions?: MetrikaRevisionUpdateManyWithoutSiteNestedInput
     provider?: ProviderUpdateOneRequiredWithoutSitesNestedInput
     regions?: RegionUpdateManyWithoutSiteNestedInput
     cities?: CityUpdateManyWithoutSiteNestedInput
@@ -75033,6 +76762,7 @@ export namespace Prisma {
     publishedRevision?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metrikaRevisions?: MetrikaRevisionUncheckedUpdateManyWithoutSiteNestedInput
     regions?: RegionUncheckedUpdateManyWithoutSiteNestedInput
     cities?: CityUncheckedUpdateManyWithoutSiteNestedInput
     pages?: PageUncheckedUpdateManyWithoutSiteNestedInput
@@ -75996,6 +77726,7 @@ export namespace Prisma {
     publishedRevision?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    metrikaRevisions?: MetrikaRevisionCreateNestedManyWithoutSiteInput
     provider: ProviderCreateNestedOneWithoutSitesInput
     regions?: RegionCreateNestedManyWithoutSiteInput
     cities?: CityCreateNestedManyWithoutSiteInput
@@ -76032,6 +77763,7 @@ export namespace Prisma {
     publishedRevision?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    metrikaRevisions?: MetrikaRevisionUncheckedCreateNestedManyWithoutSiteInput
     regions?: RegionUncheckedCreateNestedManyWithoutSiteInput
     cities?: CityUncheckedCreateNestedManyWithoutSiteInput
     pages?: PageUncheckedCreateNestedManyWithoutSiteInput
@@ -76168,6 +77900,7 @@ export namespace Prisma {
     publishedRevision?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metrikaRevisions?: MetrikaRevisionUpdateManyWithoutSiteNestedInput
     provider?: ProviderUpdateOneRequiredWithoutSitesNestedInput
     regions?: RegionUpdateManyWithoutSiteNestedInput
     cities?: CityUpdateManyWithoutSiteNestedInput
@@ -76204,6 +77937,7 @@ export namespace Prisma {
     publishedRevision?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metrikaRevisions?: MetrikaRevisionUncheckedUpdateManyWithoutSiteNestedInput
     regions?: RegionUncheckedUpdateManyWithoutSiteNestedInput
     cities?: CityUncheckedUpdateManyWithoutSiteNestedInput
     pages?: PageUncheckedUpdateManyWithoutSiteNestedInput
@@ -76336,6 +78070,7 @@ export namespace Prisma {
     publishedRevision?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    metrikaRevisions?: MetrikaRevisionCreateNestedManyWithoutSiteInput
     provider: ProviderCreateNestedOneWithoutSitesInput
     regions?: RegionCreateNestedManyWithoutSiteInput
     cities?: CityCreateNestedManyWithoutSiteInput
@@ -76372,6 +78107,7 @@ export namespace Prisma {
     publishedRevision?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    metrikaRevisions?: MetrikaRevisionUncheckedCreateNestedManyWithoutSiteInput
     regions?: RegionUncheckedCreateNestedManyWithoutSiteInput
     cities?: CityUncheckedCreateNestedManyWithoutSiteInput
     pages?: PageUncheckedCreateNestedManyWithoutSiteInput
@@ -76648,6 +78384,7 @@ export namespace Prisma {
     publishedRevision?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metrikaRevisions?: MetrikaRevisionUpdateManyWithoutSiteNestedInput
     provider?: ProviderUpdateOneRequiredWithoutSitesNestedInput
     regions?: RegionUpdateManyWithoutSiteNestedInput
     cities?: CityUpdateManyWithoutSiteNestedInput
@@ -76684,6 +78421,7 @@ export namespace Prisma {
     publishedRevision?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metrikaRevisions?: MetrikaRevisionUncheckedUpdateManyWithoutSiteNestedInput
     regions?: RegionUncheckedUpdateManyWithoutSiteNestedInput
     cities?: CityUncheckedUpdateManyWithoutSiteNestedInput
     pages?: PageUncheckedUpdateManyWithoutSiteNestedInput
@@ -76832,6 +78570,7 @@ export namespace Prisma {
     publishedRevision?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    metrikaRevisions?: MetrikaRevisionCreateNestedManyWithoutSiteInput
     provider: ProviderCreateNestedOneWithoutSitesInput
     regions?: RegionCreateNestedManyWithoutSiteInput
     cities?: CityCreateNestedManyWithoutSiteInput
@@ -76868,6 +78607,7 @@ export namespace Prisma {
     publishedRevision?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    metrikaRevisions?: MetrikaRevisionUncheckedCreateNestedManyWithoutSiteInput
     regions?: RegionUncheckedCreateNestedManyWithoutSiteInput
     cities?: CityUncheckedCreateNestedManyWithoutSiteInput
     pages?: PageUncheckedCreateNestedManyWithoutSiteInput
@@ -77550,6 +79290,7 @@ export namespace Prisma {
     publishedRevision?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metrikaRevisions?: MetrikaRevisionUpdateManyWithoutSiteNestedInput
     provider?: ProviderUpdateOneRequiredWithoutSitesNestedInput
     regions?: RegionUpdateManyWithoutSiteNestedInput
     cities?: CityUpdateManyWithoutSiteNestedInput
@@ -77586,6 +79327,7 @@ export namespace Prisma {
     publishedRevision?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metrikaRevisions?: MetrikaRevisionUncheckedUpdateManyWithoutSiteNestedInput
     regions?: RegionUncheckedUpdateManyWithoutSiteNestedInput
     cities?: CityUncheckedUpdateManyWithoutSiteNestedInput
     pages?: PageUncheckedUpdateManyWithoutSiteNestedInput
@@ -79546,6 +81288,7 @@ export namespace Prisma {
     publishedRevision?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    metrikaRevisions?: MetrikaRevisionCreateNestedManyWithoutSiteInput
     provider: ProviderCreateNestedOneWithoutSitesInput
     regions?: RegionCreateNestedManyWithoutSiteInput
     cities?: CityCreateNestedManyWithoutSiteInput
@@ -79582,6 +81325,7 @@ export namespace Prisma {
     publishedRevision?: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    metrikaRevisions?: MetrikaRevisionUncheckedCreateNestedManyWithoutSiteInput
     regions?: RegionUncheckedCreateNestedManyWithoutSiteInput
     cities?: CityUncheckedCreateNestedManyWithoutSiteInput
     pages?: PageUncheckedCreateNestedManyWithoutSiteInput
@@ -79681,6 +81425,7 @@ export namespace Prisma {
     publishedRevision?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metrikaRevisions?: MetrikaRevisionUpdateManyWithoutSiteNestedInput
     provider?: ProviderUpdateOneRequiredWithoutSitesNestedInput
     regions?: RegionUpdateManyWithoutSiteNestedInput
     cities?: CityUpdateManyWithoutSiteNestedInput
@@ -79717,6 +81462,7 @@ export namespace Prisma {
     publishedRevision?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metrikaRevisions?: MetrikaRevisionUncheckedUpdateManyWithoutSiteNestedInput
     regions?: RegionUncheckedUpdateManyWithoutSiteNestedInput
     cities?: CityUncheckedUpdateManyWithoutSiteNestedInput
     pages?: PageUncheckedUpdateManyWithoutSiteNestedInput
@@ -80818,6 +82564,7 @@ export namespace Prisma {
     publishedRevision?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metrikaRevisions?: MetrikaRevisionUpdateManyWithoutSiteNestedInput
     regions?: RegionUpdateManyWithoutSiteNestedInput
     cities?: CityUpdateManyWithoutSiteNestedInput
     pages?: PageUpdateManyWithoutSiteNestedInput
@@ -80853,6 +82600,7 @@ export namespace Prisma {
     publishedRevision?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metrikaRevisions?: MetrikaRevisionUncheckedUpdateManyWithoutSiteNestedInput
     regions?: RegionUncheckedUpdateManyWithoutSiteNestedInput
     cities?: CityUncheckedUpdateManyWithoutSiteNestedInput
     pages?: PageUncheckedUpdateManyWithoutSiteNestedInput
@@ -81018,6 +82766,13 @@ export namespace Prisma {
     undoneAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     undoneById?: NullableStringFieldUpdateOperationsInput | string | null
     undoSiteRevisions?: NullableJsonNullValueInput | InputJsonValue
+  }
+
+  export type MetrikaRevisionCreateManySiteInput = {
+    revision: number
+    config: JsonNullValueInput | InputJsonValue
+    actorId?: string | null
+    createdAt?: Date | string
   }
 
   export type RegionCreateManySiteInput = {
@@ -81346,6 +83101,27 @@ export namespace Prisma {
     ogImageUrl?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+  }
+
+  export type MetrikaRevisionUpdateWithoutSiteInput = {
+    revision?: IntFieldUpdateOperationsInput | number
+    config?: JsonNullValueInput | InputJsonValue
+    actorId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MetrikaRevisionUncheckedUpdateWithoutSiteInput = {
+    revision?: IntFieldUpdateOperationsInput | number
+    config?: JsonNullValueInput | InputJsonValue
+    actorId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MetrikaRevisionUncheckedUpdateManyWithoutSiteInput = {
+    revision?: IntFieldUpdateOperationsInput | number
+    config?: JsonNullValueInput | InputJsonValue
+    actorId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type RegionUpdateWithoutSiteInput = {

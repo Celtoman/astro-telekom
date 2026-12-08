@@ -13,7 +13,7 @@ function view(content: AccountPageContent, site: AccountSite, options: AccountRe
     .replace(/8[−-]800[−-]250[−-]77[−-]77/g, publicPhoneLabel(site.supportPhone));
   const p = (value: string) => `<p>${html(text(value))}</p>`;
   const phoneHref = (value: string) => `tel:+7${value.replace(/\D/g, '').slice(-10)}`;
-  const link = (label: string, href: string, extra = '') => `<a${options.interactive === false ? ' aria-disabled="true"' : ` href="${html(href)}"`} ${extra}>${html(label)}</a>`;
+  const link = (label: string, href: string, extra = '') => `<a${options.interactive === false ? ' aria-disabled="true"' : ` href="${html(href)}"`} ${extra}${href === content.loginUrl ? ' data-account-type="personal"' : href === 'https://newlkb2b.dom.ru/lk' ? ' data-account-type="business"' : ''}>${html(label)}</a>`;
   const linked = (value: string, phrase: string, href: string) => html(text(value)).replace(html(text(phrase)), link(text(phrase), href));
   const figure = (slot: AccountImageSlot, classes = '') => {
     const image = content.images[slot], size = dimensions[slot];
