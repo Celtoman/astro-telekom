@@ -1,0 +1,195 @@
+{
+  "method": "Main-frame, renderer main thread, before LCP; invalidations count is not milliseconds",
+  "frameLayoutMs": 232.91,
+  "layoutPasses": [
+    {
+      "startMs": 1270,
+      "durationMs": 12.25,
+      "objects": 24,
+      "dirty": 24,
+      "topInvalidations": {
+        "header": 21,
+        "document": 3,
+        "?": 2
+      }
+    },
+    {
+      "startMs": 1318,
+      "durationMs": 40.57,
+      "objects": 47,
+      "dirty": 26,
+      "topInvalidations": {
+        "home.hero": 16,
+        "?": 5,
+        "document": 2
+      }
+    },
+    {
+      "startMs": 1416,
+      "durationMs": 145.24,
+      "objects": 682,
+      "dirty": 647,
+      "topInvalidations": {
+        "home.more_possibilities": 118,
+        "home.hero": 102,
+        "home.movix": 84,
+        "home.provider_about": 63,
+        "home.address_check": 62
+      }
+    },
+    {
+      "startMs": 1631,
+      "durationMs": 10.1,
+      "objects": 1553,
+      "dirty": 881,
+      "topInvalidations": {
+        "home.city_directory": 864,
+        "?": 7,
+        "header": 1
+      }
+    },
+    {
+      "startMs": 1662,
+      "durationMs": 0.85,
+      "objects": 1553,
+      "dirty": 27,
+      "topInvalidations": {
+        "header": 2,
+        "home.hero": 2
+      }
+    },
+    {
+      "startMs": 1706,
+      "durationMs": 17.97,
+      "objects": 1694,
+      "dirty": 157,
+      "topInvalidations": {
+        "footer": 92,
+        "home.city_directory": 33,
+        "home.faq": 14,
+        "?": 2,
+        "home.hero": 1
+      }
+    },
+    {
+      "startMs": 1843,
+      "durationMs": 0.96,
+      "objects": 1694,
+      "dirty": 14,
+      "topInvalidations": {
+        "home.hero": 1
+      }
+    },
+    {
+      "startMs": 1999,
+      "durationMs": 0.38,
+      "objects": 1694,
+      "dirty": 17,
+      "topInvalidations": {
+        "?": 1
+      }
+    },
+    {
+      "startMs": 2069,
+      "durationMs": 1.72,
+      "objects": 1694,
+      "dirty": 12,
+      "topInvalidations": {
+        "?": 1
+      }
+    },
+    {
+      "startMs": 2193,
+      "durationMs": 2.04,
+      "objects": 917,
+      "dirty": 13,
+      "topInvalidations": {
+        "home.city_directory": 784,
+        "?": 1
+      }
+    },
+    {
+      "startMs": 2222,
+      "durationMs": 0.83,
+      "objects": 930,
+      "dirty": 16,
+      "topInvalidations": {
+        "cookie": 13
+      }
+    }
+  ],
+  "invalidations": {
+    "?": 27,
+    "document": 5,
+    "header": 24,
+    "home.hero": 122,
+    "home.city_directory": 1682,
+    "home.connection_help": 49,
+    "home.news": 46,
+    "home.more_possibilities": 118,
+    "home.movix": 84,
+    "home.connection_steps": 41,
+    "home.benefits": 61,
+    "home.provider_about": 63,
+    "home.address_check": 62,
+    "footer": 92,
+    "home.faq": 14,
+    "cookie": 13
+  },
+  "reasons": {
+    "?": {
+      "Removed from layout": 3,
+      "Added to layout": 22,
+      "Style changed": 2
+    },
+    "document": {
+      "Unknown": 1,
+      "Added to layout": 4
+    },
+    "header": {
+      "Added to layout": 21,
+      "Size changed": 3
+    },
+    "home.hero": {
+      "Added to layout": 118,
+      "Size changed": 4
+    },
+    "home.city_directory": {
+      "Added to layout": 902,
+      "Removed from layout": 780
+    },
+    "home.connection_help": {
+      "Added to layout": 49
+    },
+    "home.news": {
+      "Added to layout": 46
+    },
+    "home.more_possibilities": {
+      "Added to layout": 118
+    },
+    "home.movix": {
+      "Added to layout": 84
+    },
+    "home.connection_steps": {
+      "Added to layout": 41
+    },
+    "home.benefits": {
+      "Added to layout": 61
+    },
+    "home.provider_about": {
+      "Added to layout": 63
+    },
+    "home.address_check": {
+      "Added to layout": 62
+    },
+    "footer": {
+      "Added to layout": 92
+    },
+    "home.faq": {
+      "Added to layout": 14
+    },
+    "cookie": {
+      "Added to layout": 13
+    }
+  }
+}

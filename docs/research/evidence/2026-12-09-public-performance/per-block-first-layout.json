@@ -1,0 +1,462 @@
+[
+  [
+    {
+      "b": "faq",
+      "before": "hidden",
+      "after": "visible",
+      "visibleCities": null,
+      "measuredMs": 16.685,
+      "Layout": 11.825,
+      "UpdateLayoutTree": 3.554
+    },
+    {
+      "b": "provider_about",
+      "before": "hidden",
+      "after": "visible",
+      "visibleCities": null,
+      "measuredMs": 14.859,
+      "Layout": 11.872,
+      "UpdateLayoutTree": 2.535
+    },
+    {
+      "b": "benefits",
+      "before": "hidden",
+      "after": "visible",
+      "visibleCities": null,
+      "measuredMs": 18.1,
+      "Layout": 16.518,
+      "UpdateLayoutTree": 1.26
+    },
+    {
+      "b": "address_check",
+      "before": "hidden",
+      "after": "visible",
+      "visibleCities": null,
+      "measuredMs": 13.981,
+      "Layout": 11.099,
+      "UpdateLayoutTree": 2.03
+    },
+    {
+      "b": "connection_steps",
+      "before": "hidden",
+      "after": "visible",
+      "visibleCities": null,
+      "measuredMs": 7.857,
+      "Layout": 5.82,
+      "UpdateLayoutTree": 1.306
+    },
+    {
+      "b": "movix",
+      "before": "hidden",
+      "after": "visible",
+      "visibleCities": null,
+      "measuredMs": 8.242,
+      "Layout": 4.821,
+      "UpdateLayoutTree": 3.124
+    },
+    {
+      "b": "news",
+      "before": "hidden",
+      "after": "visible",
+      "visibleCities": null,
+      "measuredMs": 17.266,
+      "Layout": 14.204,
+      "UpdateLayoutTree": 1.588
+    },
+    {
+      "b": "more_possibilities",
+      "before": "hidden",
+      "after": "visible",
+      "visibleCities": null,
+      "measuredMs": 12.037,
+      "Layout": 8.328,
+      "UpdateLayoutTree": 3.395
+    },
+    {
+      "b": "city_directory",
+      "before": "hidden",
+      "after": "visible",
+      "visibleCities": 207,
+      "measuredMs": 21.468,
+      "Layout": 16.852,
+      "UpdateLayoutTree": 4.342
+    },
+    {
+      "b": "connection_help",
+      "before": "hidden",
+      "after": "visible",
+      "visibleCities": null,
+      "measuredMs": 6.329,
+      "Layout": 2.325,
+      "UpdateLayoutTree": 3.695
+    }
+  ],
+  [
+    {
+      "b": "address_check",
+      "before": "hidden",
+      "after": "visible",
+      "visibleCities": null,
+      "measuredMs": 37.811,
+      "Layout": 30.804,
+      "UpdateLayoutTree": 6.197
+    },
+    {
+      "b": "movix",
+      "before": "hidden",
+      "after": "visible",
+      "visibleCities": null,
+      "measuredMs": 35.77,
+      "Layout": 22.996,
+      "UpdateLayoutTree": 11.013
+    },
+    {
+      "b": "connection_steps",
+      "before": "hidden",
+      "after": "visible",
+      "visibleCities": null,
+      "measuredMs": 8.421,
+      "Layout": 6.59,
+      "UpdateLayoutTree": 1.468
+    },
+    {
+      "b": "faq",
+      "before": "hidden",
+      "after": "visible",
+      "visibleCities": null,
+      "measuredMs": 5.045,
+      "Layout": 3.973,
+      "UpdateLayoutTree": 0.775
+    },
+    {
+      "b": "provider_about",
+      "before": "hidden",
+      "after": "visible",
+      "visibleCities": null,
+      "measuredMs": 21.23,
+      "Layout": 18.392,
+      "UpdateLayoutTree": 2.468
+    },
+    {
+      "b": "news",
+      "before": "hidden",
+      "after": "visible",
+      "visibleCities": null,
+      "measuredMs": 21.493,
+      "Layout": 16.006,
+      "UpdateLayoutTree": 4.095
+    },
+    {
+      "b": "connection_help",
+      "before": "hidden",
+      "after": "visible",
+      "visibleCities": null,
+      "measuredMs": 11.924,
+      "Layout": 3.326,
+      "UpdateLayoutTree": 7.952
+    },
+    {
+      "b": "city_directory",
+      "before": "hidden",
+      "after": "visible",
+      "visibleCities": 207,
+      "measuredMs": 33.592,
+      "Layout": 17.758,
+      "UpdateLayoutTree": 15.551
+    },
+    {
+      "b": "benefits",
+      "before": "hidden",
+      "after": "visible",
+      "visibleCities": null,
+      "measuredMs": 20.001,
+      "Layout": 18.087,
+      "UpdateLayoutTree": 1.556
+    },
+    {
+      "b": "more_possibilities",
+      "before": "hidden",
+      "after": "visible",
+      "visibleCities": null,
+      "measuredMs": 22.011,
+      "Layout": 18.99,
+      "UpdateLayoutTree": 2.685
+    }
+  ],
+  [
+    {
+      "b": "movix",
+      "before": "hidden",
+      "after": "visible",
+      "visibleCities": null,
+      "measuredMs": 26.816,
+      "Layout": 17.421,
+      "UpdateLayoutTree": 8.207
+    },
+    {
+      "b": "news",
+      "before": "hidden",
+      "after": "visible",
+      "visibleCities": null,
+      "measuredMs": 30.495,
+      "Layout": 24.441,
+      "UpdateLayoutTree": 5.432
+    },
+    {
+      "b": "faq",
+      "before": "hidden",
+      "after": "visible",
+      "visibleCities": null,
+      "measuredMs": 11.261,
+      "Layout": 9.377,
+      "UpdateLayoutTree": 1.378
+    },
+    {
+      "b": "benefits",
+      "before": "hidden",
+      "after": "visible",
+      "visibleCities": null,
+      "measuredMs": 33.342,
+      "Layout": 29.058,
+      "UpdateLayoutTree": 3.733
+    },
+    {
+      "b": "city_directory",
+      "before": "hidden",
+      "after": "visible",
+      "visibleCities": 207,
+      "measuredMs": 79.002,
+      "Layout": 64.435,
+      "UpdateLayoutTree": 13.577
+    },
+    {
+      "b": "provider_about",
+      "before": "hidden",
+      "after": "visible",
+      "visibleCities": null,
+      "measuredMs": 30.131,
+      "Layout": 22.983,
+      "UpdateLayoutTree": 5.492
+    },
+    {
+      "b": "address_check",
+      "before": "hidden",
+      "after": "visible",
+      "visibleCities": null,
+      "measuredMs": 28.706,
+      "Layout": 15.619,
+      "UpdateLayoutTree": 12.618
+    },
+    {
+      "b": "connection_help",
+      "before": "hidden",
+      "after": "visible",
+      "visibleCities": null,
+      "measuredMs": 25.215,
+      "Layout": 6.222,
+      "UpdateLayoutTree": 17.63
+    },
+    {
+      "b": "more_possibilities",
+      "before": "hidden",
+      "after": "visible",
+      "visibleCities": null,
+      "measuredMs": 32.882,
+      "Layout": 30.058,
+      "UpdateLayoutTree": 1.32
+    },
+    {
+      "b": "connection_steps",
+      "before": "hidden",
+      "after": "visible",
+      "visibleCities": null,
+      "measuredMs": 14.417,
+      "Layout": 8.003,
+      "UpdateLayoutTree": 5.02
+    }
+  ],
+  [
+    {
+      "b": "more_possibilities",
+      "before": "hidden",
+      "after": "visible",
+      "visibleCities": null,
+      "measuredMs": 31.48,
+      "Layout": 28.047,
+      "UpdateLayoutTree": 2.951
+    },
+    {
+      "b": "city_directory",
+      "before": "hidden",
+      "after": "visible",
+      "visibleCities": 207,
+      "measuredMs": 30.626,
+      "Layout": 19.752,
+      "UpdateLayoutTree": 10.595
+    },
+    {
+      "b": "connection_steps",
+      "before": "hidden",
+      "after": "visible",
+      "visibleCities": null,
+      "measuredMs": 14.893,
+      "Layout": 12.371,
+      "UpdateLayoutTree": 2.144
+    },
+    {
+      "b": "address_check",
+      "before": "hidden",
+      "after": "visible",
+      "visibleCities": null,
+      "measuredMs": 23.874,
+      "Layout": 16.98,
+      "UpdateLayoutTree": 5.757
+    },
+    {
+      "b": "provider_about",
+      "before": "hidden",
+      "after": "visible",
+      "visibleCities": null,
+      "measuredMs": 32.571,
+      "Layout": 30.113,
+      "UpdateLayoutTree": 2.073
+    },
+    {
+      "b": "benefits",
+      "before": "hidden",
+      "after": "visible",
+      "visibleCities": null,
+      "measuredMs": 14.491,
+      "Layout": 12.449,
+      "UpdateLayoutTree": 1.646
+    },
+    {
+      "b": "news",
+      "before": "hidden",
+      "after": "visible",
+      "visibleCities": null,
+      "measuredMs": 17.621,
+      "Layout": 15.485,
+      "UpdateLayoutTree": 1.858
+    },
+    {
+      "b": "movix",
+      "before": "hidden",
+      "after": "visible",
+      "visibleCities": null,
+      "measuredMs": 9.468,
+      "Layout": 4.695,
+      "UpdateLayoutTree": 4.48
+    },
+    {
+      "b": "connection_help",
+      "before": "hidden",
+      "after": "visible",
+      "visibleCities": null,
+      "measuredMs": 8.753,
+      "Layout": 5.061,
+      "UpdateLayoutTree": 3.375
+    },
+    {
+      "b": "faq",
+      "before": "hidden",
+      "after": "visible",
+      "visibleCities": null,
+      "measuredMs": 2.363,
+      "Layout": 0.767,
+      "UpdateLayoutTree": 1.322
+    }
+  ],
+  [
+    {
+      "b": "movix",
+      "before": "hidden",
+      "after": "visible",
+      "visibleCities": null,
+      "measuredMs": 47.666,
+      "Layout": 40.958,
+      "UpdateLayoutTree": 5.486
+    },
+    {
+      "b": "address_check",
+      "before": "hidden",
+      "after": "visible",
+      "visibleCities": null,
+      "measuredMs": 43.468,
+      "Layout": 35.499,
+      "UpdateLayoutTree": 7.335
+    },
+    {
+      "b": "city_directory",
+      "before": "hidden",
+      "after": "visible",
+      "visibleCities": 207,
+      "measuredMs": 53.023,
+      "Layout": 37.392,
+      "UpdateLayoutTree": 14.655
+    },
+    {
+      "b": "benefits",
+      "before": "hidden",
+      "after": "visible",
+      "visibleCities": null,
+      "measuredMs": 44.721,
+      "Layout": 39.856,
+      "UpdateLayoutTree": 3.683
+    },
+    {
+      "b": "connection_steps",
+      "before": "hidden",
+      "after": "visible",
+      "visibleCities": null,
+      "measuredMs": 13.631,
+      "Layout": 8.031,
+      "UpdateLayoutTree": 4.575
+    },
+    {
+      "b": "connection_help",
+      "before": "hidden",
+      "after": "visible",
+      "visibleCities": null,
+      "measuredMs": 22.338,
+      "Layout": 10.875,
+      "UpdateLayoutTree": 10.639
+    },
+    {
+      "b": "faq",
+      "before": "hidden",
+      "after": "visible",
+      "visibleCities": null,
+      "measuredMs": 7.957,
+      "Layout": 3.874,
+      "UpdateLayoutTree": 3.272
+    },
+    {
+      "b": "more_possibilities",
+      "before": "hidden",
+      "after": "visible",
+      "visibleCities": null,
+      "measuredMs": 32.786,
+      "Layout": 25.025,
+      "UpdateLayoutTree": 7.216
+    },
+    {
+      "b": "news",
+      "before": "hidden",
+      "after": "visible",
+      "visibleCities": null,
+      "measuredMs": 33.289,
+      "Layout": 27.157,
+      "UpdateLayoutTree": 5.28
+    },
+    {
+      "b": "provider_about",
+      "before": "hidden",
+      "after": "visible",
+      "visibleCities": null,
+      "measuredMs": 25.626,
+      "Layout": 20.53,
+      "UpdateLayoutTree": 4.3
+    }
+  ]
+]

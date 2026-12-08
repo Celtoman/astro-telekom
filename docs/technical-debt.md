@@ -19,6 +19,19 @@
 | #711 | [#711](https://github.com/Celtoman/astro-telekom/issues/711) ✅ | В Windows-тесте реального Node/Caddy превышен срок ожидания автоматической пересборки. |
 | #712 | [#712](https://github.com/Celtoman/astro-telekom/issues/712) ✅ | Тест ручной сверки доставки создавал заявки за пределами сайта журнала. |
 
+## Загрузка публичной витрины, 9 декабря 2026
+
+[Измерения всех шаблонов](research/2026-12-09-public-performance-audit.md) · [Предлагаемый порядок исправлений](plans/2026-12-09-public-performance.md).
+
+| Issue | Суть |
+| --- | --- |
+| [#621](https://github.com/Celtoman/astro-telekom/issues/621) ✅ | Передача изображений на общей и городской главных |
+| [#622](https://github.com/Celtoman/astro-telekom/issues/622) 🟢 | Появление cookie-уведомления и работа браузера до первого экрана |
+| [#674](https://github.com/Celtoman/astro-telekom/issues/674) 🟢 | Сдвиг вопросов при первом открытии FAQ |
+| [#682](https://github.com/Celtoman/astro-telekom/issues/682) 🟢 | Крупные изображения оборудования и справочных страниц |
+| [#683](https://github.com/Celtoman/astro-telekom/issues/683) 🟢 | Сторонний скоростемер до пользовательского действия |
+| [#684](https://github.com/Celtoman/astro-telekom/issues/684) 🟢 | CSS других шаблонов на странице политики cookie |
+
 ## Быстродействие админки, 20 ноября 2026
 
 [План #644](https://github.com/Celtoman/astro-telekom/issues/644) связывает полный набор проблем. [Первый пакет и проверки](research/2026-11-20-admin-performance-first-package.md).

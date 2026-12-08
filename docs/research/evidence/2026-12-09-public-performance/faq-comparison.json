@@ -1,0 +1,101 @@
+[
+  {
+    "variant": "published",
+    "round": 1,
+    "shifts": [
+      {
+        "v": 0.1238617083036009,
+        "t": 2196.199999999255,
+        "input": false,
+        "nodes": [
+          "faq-topics",
+          "faq-permalink"
+        ]
+      }
+    ],
+    "disclosure": [
+      [
+        2088.0999999996275,
+        false
+      ]
+    ],
+    "open": false,
+    "fp": 992,
+    "opensWithTap": true
+  },
+  {
+    "variant": "mobile-closed",
+    "round": 1,
+    "shifts": [],
+    "disclosure": [],
+    "open": false,
+    "fp": 2052,
+    "opensWithTap": true
+  },
+  {
+    "variant": "mobile-closed",
+    "round": 2,
+    "shifts": [],
+    "disclosure": [],
+    "open": false,
+    "fp": 868,
+    "opensWithTap": true
+  },
+  {
+    "variant": "published",
+    "round": 2,
+    "shifts": [
+      {
+        "v": 0.1238617083036009,
+        "t": 3082.5999999996275,
+        "input": false,
+        "nodes": [
+          "faq-topics",
+          "faq-permalink"
+        ]
+      }
+    ],
+    "disclosure": [
+      [
+        3032.300000000745,
+        false
+      ]
+    ],
+    "open": false,
+    "fp": 1208,
+    "opensWithTap": true
+  },
+  {
+    "variant": "published",
+    "round": 3,
+    "shifts": [
+      {
+        "v": 0.1238617083036009,
+        "t": 2665.4000000003725,
+        "input": false,
+        "nodes": [
+          "faq-topics",
+          "faq-permalink"
+        ]
+      }
+    ],
+    "disclosure": [
+      [
+        2574.4000000003725,
+        false
+      ]
+    ],
+    "open": false,
+    "fp": 1000,
+    "opensWithTap": true
+  },
+  {
+    "variant": "mobile-closed",
+    "round": 3,
+    "shifts": [],
+    "disclosure": [],
+    "open": false,
+    "fp": 1104,
+    "opensWithTap": true
+  }
+]

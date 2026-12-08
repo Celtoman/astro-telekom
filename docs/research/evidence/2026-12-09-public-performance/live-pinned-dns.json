@@ -1,0 +1,145 @@
+[
+  {
+    "events": {
+      "heroParsed": 1740.5999999996275,
+      "noticeParsed": 2366.4000000003725,
+      "noticeVisible": 2663.800000000745,
+      "dcl": 2668.0999999996275
+    },
+    "lcp": [
+      {
+        "ms": 2172,
+        "text": "Домашний интернет и ТВ Дом.ру в вашем городе",
+        "tag": "H1"
+      }
+    ],
+    "elements": {
+      "hero": 2172,
+      "notice": 2712
+    },
+    "cls": 0,
+    "read": 3360.800000000745,
+    "htmlEnd": 895.5,
+    "cssEnd": 1566.0999999996275,
+    "fcp": 2172,
+    "y": 0,
+    "docH": 12985,
+    "navBytes": 52468,
+    "lcpMs": 2172,
+    "mainThread": {
+      "Layout": 447.36,
+      "UpdateLayoutTree": 45.92,
+      "ParseHTML": 57.26,
+      "EvaluateScript": 9.48,
+      "RunTask": 0
+    },
+    "fullThread": {
+      "Layout": 559.42,
+      "UpdateLayoutTree": 86.0,
+      "ParseHTML": 74.04
+    },
+    "missing": [],
+    "mode": "control",
+    "issuer": "YR1",
+    "compression": "zstd",
+    "cycle": 0,
+    "browser": "145.0.7632.6"
+  },
+  {
+    "events": {
+      "heroParsed": 1025.699999999255,
+      "noticeParsed": 1042.4000000003725,
+      "noticeVisible": 2015.9000000003725,
+      "dcl": 2017.699999999255
+    },
+    "lcp": [
+      {
+        "ms": 1592,
+        "text": "Домашний интернет и ТВ Дом.ру в вашем городе",
+        "tag": "H1"
+      },
+      {
+        "ms": 2048,
+        "text": "Сайт использует cookie и сервисы аналитики. Они помогаю",
+        "tag": "P"
+      }
+    ],
+    "elements": {
+      "hero": 1592,
+      "notice": 2048
+    },
+    "cls": 0,
+    "read": 3162.800000000745,
+    "htmlEnd": 713.4000000003725,
+    "cssEnd": 1008.9000000003725,
+    "fcp": 1592,
+    "y": 0,
+    "docH": 12750,
+    "navBytes": 52468,
+    "lcpMs": 2048,
+    "mainThread": {
+      "Layout": 417.73,
+      "UpdateLayoutTree": 182.94,
+      "ParseHTML": 46.83,
+      "EvaluateScript": 10.56,
+      "RunTask": 0
+    },
+    "fullThread": {
+      "Layout": 423.13,
+      "UpdateLayoutTree": 189.11,
+      "ParseHTML": 48.3
+    },
+    "missing": [],
+    "mode": "control",
+    "issuer": "YR1",
+    "compression": "zstd",
+    "cycle": 1,
+    "browser": "145.0.7632.6"
+  },
+  {
+    "events": {
+      "heroParsed": 1415.8999999985099,
+      "noticeParsed": 1455.0999999996275,
+      "noticeVisible": 2001.199999999255,
+      "dcl": 2003.2999999988824
+    },
+    "lcp": [
+      {
+        "ms": 1872,
+        "text": "Домашний интернет и ТВ Дом.ру в вашем городе",
+        "tag": "H1"
+      }
+    ],
+    "elements": {
+      "hero": 1872,
+      "notice": 2024
+    },
+    "cls": 0,
+    "read": 3673.89999999851,
+    "htmlEnd": 940,
+    "cssEnd": 1378.0999999996275,
+    "fcp": 1872,
+    "y": 0,
+    "docH": 12985,
+    "navBytes": 52468,
+    "lcpMs": 1872,
+    "mainThread": {
+      "Layout": 279.68,
+      "UpdateLayoutTree": 46.37,
+      "ParseHTML": 66.48,
+      "EvaluateScript": 11.49,
+      "RunTask": 0
+    },
+    "fullThread": {
+      "Layout": 327.75,
+      "UpdateLayoutTree": 71.03,
+      "ParseHTML": 68.75
+    },
+    "missing": [],
+    "mode": "control",
+    "issuer": "YR1",
+    "compression": "zstd",
+    "cycle": 2,
+    "browser": "145.0.7632.6"
+  }
+]

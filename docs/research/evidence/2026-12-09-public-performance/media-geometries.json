@@ -1,0 +1,268 @@
+{
+  "/official-site-domru": {
+    "headings": "Официальный сайт Дом.ру — обзор и навигация",
+    "imgs": [
+      {
+        "file": "hero-16c4c3a2c8d854e0.png",
+        "path": "/__publication_assets/96a08583d1c3cec1b2fa9631ee22e09b66c43535f6c3d9baf5bd9614e20491af/images/official-site/v1/hero-16c4c3a2c8d854e0.png",
+        "width": 383.703125,
+        "height": 287.765625,
+        "top": 766.625,
+        "naturalWidth": 1448,
+        "naturalHeight": 1086,
+        "body": 1359552,
+        "loading": "auto",
+        "priority": "high",
+        "hasVariants": false,
+        "visible": true,
+        "alt": "Ноутбук и смартфон с интерфейсом Дом.ру"
+      },
+      {
+        "file": "overview-c5da044f96e4e279.png",
+        "path": "/__publication_assets/96a08583d1c3cec1b2fa9631ee22e09b66c43535f6c3d9baf5bd9614e20491af/images/official-site/v1/overview-c5da044f96e4e279.png",
+        "width": 1280,
+        "height": 697.875,
+        "top": 2336.921875,
+        "naturalWidth": 1581,
+        "naturalHeight": 862,
+        "body": 289143,
+        "loading": "lazy",
+        "priority": "auto",
+        "hasVariants": false,
+        "visible": true,
+        "alt": "Карточки с услугами и сервисами"
+      }
+    ],
+    "api": [],
+    "external": []
+  },
+  "/kazan/tehpodderzhka": {
+    "headings": "Техническая поддержка Дом.ру в Казани",
+    "imgs": [
+      {
+        "file": "introduction-3928f4daecce4a9d1ce95787.png",
+        "path": "/__publication_assets/96a08583d1c3cec1b2fa9631ee22e09b66c43535f6c3d9baf5bd9614e20491af/images/support/v1/introduction-3928f4daecce4a9d1ce95787.png",
+        "width": 340,
+        "height": 265.46875,
+        "top": 1571,
+        "naturalWidth": 1168,
+        "naturalHeight": 912,
+        "body": 1012987,
+        "loading": "lazy",
+        "priority": "auto",
+        "hasVariants": false,
+        "visible": true,
+        "alt": "Оператор технической поддержки Дом.ру"
+      },
+      {
+        "file": "brand-6513a291f1b65495c13e0b7d.png",
+        "path": "/__publication_assets/96a08583d1c3cec1b2fa9631ee22e09b66c43535f6c3d9baf5bd9614e20491af/images/support/v1/brand-6513a291f1b65495c13e0b7d.png",
+        "width": 154.515625,
+        "height": 50.875,
+        "top": 2469.671875,
+        "naturalWidth": 2071,
+        "naturalHeight": 682,
+        "body": 422711,
+        "loading": "lazy",
+        "priority": "auto",
+        "hasVariants": false,
+        "visible": true,
+        "alt": ""
+      }
+    ],
+    "api": [],
+    "external": []
+  },
+  "/lichnyy-kabinet-dom-ru": {
+    "headings": "Личный кабинет Дом.ру — вход и инструкции",
+    "imgs": [
+      {
+        "file": "registration-request-a95efec9a128c7cf.png",
+        "path": "/__publication_assets/96a08583d1c3cec1b2fa9631ee22e09b66c43535f6c3d9baf5bd9614e20491af/images/account/v1/registration-request-a95efec9a128c7cf.png",
+        "width": 358,
+        "height": 209.921875,
+        "top": 2564.890625,
+        "naturalWidth": 803,
+        "naturalHeight": 469,
+        "body": 60984,
+        "loading": "lazy",
+        "priority": "auto",
+        "hasVariants": false,
+        "visible": true,
+        "alt": "Оставить заявку на подключение к Дом ру"
+      }
+    ],
+    "api": [],
+    "external": []
+  },
+  "/wifi-router": {
+    "headings": "Wi-Fi-роутеры Дом.ру — модели, цены и характеристики",
+    "imgs": [
+      {
+        "file": "delivery.webp",
+        "path": "/__publication_assets/96a08583d1c3cec1b2fa9631ee22e09b66c43535f6c3d9baf5bd9614e20491af/images/routers/v1/delivery.webp",
+        "width": 358,
+        "height": 179,
+        "top": 826.421875,
+        "naturalWidth": 1536,
+        "naturalHeight": 1024,
+        "body": 104434,
+        "loading": "lazy",
+        "priority": "auto",
+        "hasVariants": false,
+        "visible": true,
+        "alt": ""
+      },
+      {
+        "file": "hero.webp",
+        "path": "/__publication_assets/96a08583d1c3cec1b2fa9631ee22e09b66c43535f6c3d9baf5bd9614e20491af/images/routers/v1/hero.webp",
+        "width": 358,
+        "height": 227.25,
+        "top": 501.171875,
+        "naturalWidth": 764,
+        "naturalHeight": 485,
+        "body": 69654,
+        "loading": "auto",
+        "priority": "high",
+        "hasVariants": false,
+        "visible": true,
+        "alt": "Роутеры Дом.ру с Wi-Fi 6"
+      },
+      {
+        "file": "wave-mesh.webp",
+        "path": "/__publication_assets/96a08583d1c3cec1b2fa9631ee22e09b66c43535f6c3d9baf5bd9614e20491af/images/routers/v1/wave-mesh.webp",
+        "width": 324,
+        "height": 324,
+        "top": 3084.421875,
+        "naturalWidth": 1200,
+        "naturalHeight": 1599,
+        "body": 57014,
+        "loading": "lazy",
+        "priority": "auto",
+        "hasVariants": false,
+        "visible": true,
+        "alt": ""
+      },
+      {
+        "file": "support.webp",
+        "path": "/__publication_assets/96a08583d1c3cec1b2fa9631ee22e09b66c43535f6c3d9baf5bd9614e20491af/images/routers/v1/support.webp",
+        "width": 358,
+        "height": 179,
+        "top": 1158.421875,
+        "naturalWidth": 1536,
+        "naturalHeight": 1024,
+        "body": 46288,
+        "loading": "lazy",
+        "priority": "auto",
+        "hasVariants": false,
+        "visible": true,
+        "alt": ""
+      },
+      {
+        "file": "wave.webp",
+        "path": "/__publication_assets/96a08583d1c3cec1b2fa9631ee22e09b66c43535f6c3d9baf5bd9614e20491af/images/routers/v1/wave.webp",
+        "width": 324,
+        "height": 324,
+        "top": 1612.421875,
+        "naturalWidth": 1200,
+        "naturalHeight": 1599,
+        "body": 43552,
+        "loading": "lazy",
+        "priority": "auto",
+        "hasVariants": false,
+        "visible": true,
+        "alt": ""
+      },
+      {
+        "file": "wave-plus.webp",
+        "path": "/__publication_assets/96a08583d1c3cec1b2fa9631ee22e09b66c43535f6c3d9baf5bd9614e20491af/images/routers/v1/wave-plus.webp",
+        "width": 324,
+        "height": 324,
+        "top": 2348.421875,
+        "naturalWidth": 1200,
+        "naturalHeight": 1599,
+        "body": 41576,
+        "loading": "lazy",
+        "priority": "auto",
+        "hasVariants": false,
+        "visible": true,
+        "alt": ""
+      }
+    ],
+    "api": [],
+    "external": []
+  },
+  "/movix": {
+    "headings": "ТВ-приставки Movix от Дом.ру — модели, цены и характеристики",
+    "imgs": [
+      {
+        "file": "hero.webp",
+        "path": "/__publication_assets/96a08583d1c3cec1b2fa9631ee22e09b66c43535f6c3d9baf5bd9614e20491af/images/movix/v1/hero.webp",
+        "width": 358,
+        "height": 227.0625,
+        "top": 598,
+        "naturalWidth": 700,
+        "naturalHeight": 444,
+        "body": 297912,
+        "loading": "auto",
+        "priority": "high",
+        "hasVariants": false,
+        "visible": true,
+        "alt": "Телевизор, приставка и пульт Movix"
+      },
+      {
+        "file": "movix-go.webp",
+        "path": "/__publication_assets/96a08583d1c3cec1b2fa9631ee22e09b66c43535f6c3d9baf5bd9614e20491af/images/movix/v1/movix-go.webp",
+        "width": 262,
+        "height": 262,
+        "top": 1114.0625,
+        "naturalWidth": 724,
+        "naturalHeight": 529,
+        "body": 31898,
+        "loading": "lazy",
+        "priority": "auto",
+        "hasVariants": false,
+        "visible": true,
+        "alt": "Movix Go"
+      },
+      {
+        "file": "movix.webp",
+        "path": "/__publication_assets/96a08583d1c3cec1b2fa9631ee22e09b66c43535f6c3d9baf5bd9614e20491af/images/movix/v1/movix.webp",
+        "width": 262,
+        "height": 262,
+        "top": 1114.0625,
+        "naturalWidth": 724,
+        "naturalHeight": 529,
+        "body": 30990,
+        "loading": "lazy",
+        "priority": "auto",
+        "hasVariants": false,
+        "visible": true,
+        "alt": "Movix"
+      }
+    ],
+    "api": [],
+    "external": []
+  },
+  "/kazan/geyming-300-lesta": {
+    "headings": "Гейминг+ 300 Леста в Казани — подключить Дом.ру",
+    "imgs": [],
+    "api": [
+      [
+        "/api/v1/public/sites/domru-site/cities/kazan/tariffs/geyming-300-lesta/quote",
+        0
+      ]
+    ],
+    "external": [
+      "https://tv-internet-dom.ru"
+    ]
+  },
+  "/proverit-skorost-interneta": {
+    "headings": "Проверить скорость интернета — спидтест онлайн",
+    "imgs": [],
+    "api": [],
+    "external": [
+      "https://openspeedtest.com"
+    ]
+  }
+}
