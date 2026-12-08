@@ -70,7 +70,7 @@ test('real Astro builder seals the saved catalog through a linked root with vers
     assert.equal(artifact.siteRevision, 7); assert.equal(artifact.catalogDigest, bundle.catalogDigest);
     const html = await readFile(join(root, 'releases', artifact.artifactId, 'index.html'), 'utf8');
     const prefix = `/__publication_assets/${artifact.artifactId}`;
-    assert.ok(html.includes(`${prefix}/images/figma/domru-logo.png`));
+    assert.ok(html.includes(`${prefix}/images/home-variants/domru-logo-112.webp`));
     assert.ok(html.includes(`${prefix}/favicon.ico`));
     assert.ok(html.includes('href="/favicon-96x96.png"'));
     assert.ok(html.includes(`${prefix}/apple-touch-icon.png`));

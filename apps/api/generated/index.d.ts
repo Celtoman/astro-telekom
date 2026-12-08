@@ -22979,6 +22979,8 @@ export namespace Prisma {
   export type MediaAssetMinAggregateOutputType = {
     id: string | null
     siteId: string | null
+    filename: string | null
+    purpose: string | null
     originalKey: string | null
     sha256: string | null
     mimeType: string | null
@@ -22993,6 +22995,8 @@ export namespace Prisma {
   export type MediaAssetMaxAggregateOutputType = {
     id: string | null
     siteId: string | null
+    filename: string | null
+    purpose: string | null
     originalKey: string | null
     sha256: string | null
     mimeType: string | null
@@ -23007,6 +23011,8 @@ export namespace Prisma {
   export type MediaAssetCountAggregateOutputType = {
     id: number
     siteId: number
+    filename: number
+    purpose: number
     originalKey: number
     sha256: number
     mimeType: number
@@ -23036,6 +23042,8 @@ export namespace Prisma {
   export type MediaAssetMinAggregateInputType = {
     id?: true
     siteId?: true
+    filename?: true
+    purpose?: true
     originalKey?: true
     sha256?: true
     mimeType?: true
@@ -23050,6 +23058,8 @@ export namespace Prisma {
   export type MediaAssetMaxAggregateInputType = {
     id?: true
     siteId?: true
+    filename?: true
+    purpose?: true
     originalKey?: true
     sha256?: true
     mimeType?: true
@@ -23064,6 +23074,8 @@ export namespace Prisma {
   export type MediaAssetCountAggregateInputType = {
     id?: true
     siteId?: true
+    filename?: true
+    purpose?: true
     originalKey?: true
     sha256?: true
     mimeType?: true
@@ -23166,6 +23178,8 @@ export namespace Prisma {
   export type MediaAssetGroupByOutputType = {
     id: string
     siteId: string
+    filename: string
+    purpose: string
     originalKey: string
     sha256: string
     mimeType: string
@@ -23200,6 +23214,8 @@ export namespace Prisma {
   export type MediaAssetSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     siteId?: boolean
+    filename?: boolean
+    purpose?: boolean
     originalKey?: boolean
     sha256?: boolean
     mimeType?: boolean
@@ -23216,6 +23232,8 @@ export namespace Prisma {
   export type MediaAssetSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     siteId?: boolean
+    filename?: boolean
+    purpose?: boolean
     originalKey?: boolean
     sha256?: boolean
     mimeType?: boolean
@@ -23232,6 +23250,8 @@ export namespace Prisma {
   export type MediaAssetSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     siteId?: boolean
+    filename?: boolean
+    purpose?: boolean
     originalKey?: boolean
     sha256?: boolean
     mimeType?: boolean
@@ -23248,6 +23268,8 @@ export namespace Prisma {
   export type MediaAssetSelectScalar = {
     id?: boolean
     siteId?: boolean
+    filename?: boolean
+    purpose?: boolean
     originalKey?: boolean
     sha256?: boolean
     mimeType?: boolean
@@ -23260,7 +23282,7 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type MediaAssetOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "siteId" | "originalKey" | "sha256" | "mimeType" | "bytes" | "width" | "height" | "derivatives" | "ready" | "createdAt" | "updatedAt", ExtArgs["result"]["mediaAsset"]>
+  export type MediaAssetOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "siteId" | "filename" | "purpose" | "originalKey" | "sha256" | "mimeType" | "bytes" | "width" | "height" | "derivatives" | "ready" | "createdAt" | "updatedAt", ExtArgs["result"]["mediaAsset"]>
   export type MediaAssetInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     site?: boolean | SiteDefaultArgs<ExtArgs>
   }
@@ -23279,6 +23301,8 @@ export namespace Prisma {
     scalars: $Extensions.GetPayloadResult<{
       id: string
       siteId: string
+      filename: string
+      purpose: string
       originalKey: string
       sha256: string
       mimeType: string
@@ -23715,6 +23739,8 @@ export namespace Prisma {
   interface MediaAssetFieldRefs {
     readonly id: FieldRef<"MediaAsset", 'String'>
     readonly siteId: FieldRef<"MediaAsset", 'String'>
+    readonly filename: FieldRef<"MediaAsset", 'String'>
+    readonly purpose: FieldRef<"MediaAsset", 'String'>
     readonly originalKey: FieldRef<"MediaAsset", 'String'>
     readonly sha256: FieldRef<"MediaAsset", 'String'>
     readonly mimeType: FieldRef<"MediaAsset", 'String'>
@@ -52733,6 +52759,8 @@ export namespace Prisma {
   export const MediaAssetScalarFieldEnum: {
     id: 'id',
     siteId: 'siteId',
+    filename: 'filename',
+    purpose: 'purpose',
     originalKey: 'originalKey',
     sha256: 'sha256',
     mimeType: 'mimeType',
@@ -55016,6 +55044,8 @@ export namespace Prisma {
     NOT?: MediaAssetWhereInput | MediaAssetWhereInput[]
     id?: StringFilter<"MediaAsset"> | string
     siteId?: StringFilter<"MediaAsset"> | string
+    filename?: StringFilter<"MediaAsset"> | string
+    purpose?: StringFilter<"MediaAsset"> | string
     originalKey?: StringFilter<"MediaAsset"> | string
     sha256?: StringFilter<"MediaAsset"> | string
     mimeType?: StringFilter<"MediaAsset"> | string
@@ -55032,6 +55062,8 @@ export namespace Prisma {
   export type MediaAssetOrderByWithRelationInput = {
     id?: SortOrder
     siteId?: SortOrder
+    filename?: SortOrder
+    purpose?: SortOrder
     originalKey?: SortOrder
     sha256?: SortOrder
     mimeType?: SortOrder
@@ -55052,6 +55084,8 @@ export namespace Prisma {
     OR?: MediaAssetWhereInput[]
     NOT?: MediaAssetWhereInput | MediaAssetWhereInput[]
     siteId?: StringFilter<"MediaAsset"> | string
+    filename?: StringFilter<"MediaAsset"> | string
+    purpose?: StringFilter<"MediaAsset"> | string
     originalKey?: StringFilter<"MediaAsset"> | string
     sha256?: StringFilter<"MediaAsset"> | string
     mimeType?: StringFilter<"MediaAsset"> | string
@@ -55068,6 +55102,8 @@ export namespace Prisma {
   export type MediaAssetOrderByWithAggregationInput = {
     id?: SortOrder
     siteId?: SortOrder
+    filename?: SortOrder
+    purpose?: SortOrder
     originalKey?: SortOrder
     sha256?: SortOrder
     mimeType?: SortOrder
@@ -55091,6 +55127,8 @@ export namespace Prisma {
     NOT?: MediaAssetScalarWhereWithAggregatesInput | MediaAssetScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"MediaAsset"> | string
     siteId?: StringWithAggregatesFilter<"MediaAsset"> | string
+    filename?: StringWithAggregatesFilter<"MediaAsset"> | string
+    purpose?: StringWithAggregatesFilter<"MediaAsset"> | string
     originalKey?: StringWithAggregatesFilter<"MediaAsset"> | string
     sha256?: StringWithAggregatesFilter<"MediaAsset"> | string
     mimeType?: StringWithAggregatesFilter<"MediaAsset"> | string
@@ -58884,6 +58922,8 @@ export namespace Prisma {
 
   export type MediaAssetCreateInput = {
     id?: string
+    filename?: string
+    purpose?: string
     originalKey: string
     sha256: string
     mimeType: string
@@ -58900,6 +58940,8 @@ export namespace Prisma {
   export type MediaAssetUncheckedCreateInput = {
     id?: string
     siteId: string
+    filename?: string
+    purpose?: string
     originalKey: string
     sha256: string
     mimeType: string
@@ -58914,6 +58956,8 @@ export namespace Prisma {
 
   export type MediaAssetUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
+    filename?: StringFieldUpdateOperationsInput | string
+    purpose?: StringFieldUpdateOperationsInput | string
     originalKey?: StringFieldUpdateOperationsInput | string
     sha256?: StringFieldUpdateOperationsInput | string
     mimeType?: StringFieldUpdateOperationsInput | string
@@ -58930,6 +58974,8 @@ export namespace Prisma {
   export type MediaAssetUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     siteId?: StringFieldUpdateOperationsInput | string
+    filename?: StringFieldUpdateOperationsInput | string
+    purpose?: StringFieldUpdateOperationsInput | string
     originalKey?: StringFieldUpdateOperationsInput | string
     sha256?: StringFieldUpdateOperationsInput | string
     mimeType?: StringFieldUpdateOperationsInput | string
@@ -58945,6 +58991,8 @@ export namespace Prisma {
   export type MediaAssetCreateManyInput = {
     id?: string
     siteId: string
+    filename?: string
+    purpose?: string
     originalKey: string
     sha256: string
     mimeType: string
@@ -58959,6 +59007,8 @@ export namespace Prisma {
 
   export type MediaAssetUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
+    filename?: StringFieldUpdateOperationsInput | string
+    purpose?: StringFieldUpdateOperationsInput | string
     originalKey?: StringFieldUpdateOperationsInput | string
     sha256?: StringFieldUpdateOperationsInput | string
     mimeType?: StringFieldUpdateOperationsInput | string
@@ -58974,6 +59024,8 @@ export namespace Prisma {
   export type MediaAssetUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
     siteId?: StringFieldUpdateOperationsInput | string
+    filename?: StringFieldUpdateOperationsInput | string
+    purpose?: StringFieldUpdateOperationsInput | string
     originalKey?: StringFieldUpdateOperationsInput | string
     sha256?: StringFieldUpdateOperationsInput | string
     mimeType?: StringFieldUpdateOperationsInput | string
@@ -62993,6 +63045,8 @@ export namespace Prisma {
   export type MediaAssetCountOrderByAggregateInput = {
     id?: SortOrder
     siteId?: SortOrder
+    filename?: SortOrder
+    purpose?: SortOrder
     originalKey?: SortOrder
     sha256?: SortOrder
     mimeType?: SortOrder
@@ -63014,6 +63068,8 @@ export namespace Prisma {
   export type MediaAssetMaxOrderByAggregateInput = {
     id?: SortOrder
     siteId?: SortOrder
+    filename?: SortOrder
+    purpose?: SortOrder
     originalKey?: SortOrder
     sha256?: SortOrder
     mimeType?: SortOrder
@@ -63028,6 +63084,8 @@ export namespace Prisma {
   export type MediaAssetMinOrderByAggregateInput = {
     id?: SortOrder
     siteId?: SortOrder
+    filename?: SortOrder
+    purpose?: SortOrder
     originalKey?: SortOrder
     sha256?: SortOrder
     mimeType?: SortOrder
@@ -70218,6 +70276,8 @@ export namespace Prisma {
 
   export type MediaAssetCreateWithoutSiteInput = {
     id?: string
+    filename?: string
+    purpose?: string
     originalKey: string
     sha256: string
     mimeType: string
@@ -70232,6 +70292,8 @@ export namespace Prisma {
 
   export type MediaAssetUncheckedCreateWithoutSiteInput = {
     id?: string
+    filename?: string
+    purpose?: string
     originalKey: string
     sha256: string
     mimeType: string
@@ -71041,6 +71103,8 @@ export namespace Prisma {
     NOT?: MediaAssetScalarWhereInput | MediaAssetScalarWhereInput[]
     id?: StringFilter<"MediaAsset"> | string
     siteId?: StringFilter<"MediaAsset"> | string
+    filename?: StringFilter<"MediaAsset"> | string
+    purpose?: StringFilter<"MediaAsset"> | string
     originalKey?: StringFilter<"MediaAsset"> | string
     sha256?: StringFilter<"MediaAsset"> | string
     mimeType?: StringFilter<"MediaAsset"> | string
@@ -83044,6 +83108,8 @@ export namespace Prisma {
 
   export type MediaAssetCreateManySiteInput = {
     id?: string
+    filename?: string
+    purpose?: string
     originalKey: string
     sha256: string
     mimeType: string
@@ -83976,6 +84042,8 @@ export namespace Prisma {
 
   export type MediaAssetUpdateWithoutSiteInput = {
     id?: StringFieldUpdateOperationsInput | string
+    filename?: StringFieldUpdateOperationsInput | string
+    purpose?: StringFieldUpdateOperationsInput | string
     originalKey?: StringFieldUpdateOperationsInput | string
     sha256?: StringFieldUpdateOperationsInput | string
     mimeType?: StringFieldUpdateOperationsInput | string
@@ -83990,6 +84058,8 @@ export namespace Prisma {
 
   export type MediaAssetUncheckedUpdateWithoutSiteInput = {
     id?: StringFieldUpdateOperationsInput | string
+    filename?: StringFieldUpdateOperationsInput | string
+    purpose?: StringFieldUpdateOperationsInput | string
     originalKey?: StringFieldUpdateOperationsInput | string
     sha256?: StringFieldUpdateOperationsInput | string
     mimeType?: StringFieldUpdateOperationsInput | string
@@ -84004,6 +84074,8 @@ export namespace Prisma {
 
   export type MediaAssetUncheckedUpdateManyWithoutSiteInput = {
     id?: StringFieldUpdateOperationsInput | string
+    filename?: StringFieldUpdateOperationsInput | string
+    purpose?: StringFieldUpdateOperationsInput | string
     originalKey?: StringFieldUpdateOperationsInput | string
     sha256?: StringFieldUpdateOperationsInput | string
     mimeType?: StringFieldUpdateOperationsInput | string

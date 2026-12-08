@@ -4,11 +4,11 @@ import { renderAddressEntry } from '../../lib/general-home-render';
 import { publicAsset } from '../../data/public-asset';
 import HomeBlockStyles from './HomeBlockStyles.astro';
 import HomeAddressFormStyles from './HomeAddressFormStyles.astro';
-interface Props { content: GeneralHomeDataByType['home.address_check']; phone: string; phoneHref: string; callbackWithinMinutes?: number }
+interface Props { content: GeneralHomeDataByType['home.address_check']; phone: string; phoneHref: string; callbackWithinMinutes?: number; mediaPlacements?: import('../../data/site').SiteView['mediaPlacements'] }
 const { content, phone, phoneHref } = Astro.props;
 const addressForm = await Astro.slots.render('address');
 ---
-<Fragment set:html={renderAddressEntry(content, { asset: publicAsset, phone, phoneHref, callbackWithinMinutes: Astro.props.callbackWithinMinutes }, addressForm)} />
+<Fragment set:html={renderAddressEntry(content, { asset: publicAsset, mediaPlacements: Astro.props.mediaPlacements, phone, phoneHref, callbackWithinMinutes: Astro.props.callbackWithinMinutes }, addressForm)} />
 <HomeBlockStyles /><HomeAddressFormStyles />
 <style is:global>
   /* Paint the SSR block only after its final child has arrived. */

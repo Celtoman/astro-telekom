@@ -37,7 +37,7 @@ const regionCities = cities.filter(other => other.slug !== city.slug && other.re
   <div data-city-block="city.help"><HomeConnectionHelp content={data('city.help')} {phone} {phoneHref} {apiUrl} siteSlug={site.slug} callbackWithinMinutes={display.callbackWithinMinutes} /></div>
   <div data-city-block="city.benefits"><HomeBenefits content={benefits} /></div>
   <div data-city-block="city.connection_steps"><HomeConnectionSteps content={data('city.connection_steps')} {phone} {phoneHref} /></div>
-  <div data-city-block="city.movix"><HomeMovix content={data('city.movix')} tariffHref={`/${city.slug}#tariffs`} /></div>
+  <div data-city-block="city.movix"><HomeMovix placementScope="cityHome" content={data('city.movix')} tariffHref={`/${city.slug}#tariffs`} /></div>
   {regionCities.length > 0 && <div data-city-block="city.regional_cities"><CityRegionalCities data={data('city.regional_cities')} {city} {cities} /></div>}
   {data('city.faq').items.length > 0 && <div data-city-block="city.faq"><HomeFaq content={data('city.faq')} /></div>}
   <div data-city-block="city.contacts"><CityContacts data={data('city.contacts')} site={{ ...site, publicDisplay: display }} /></div>

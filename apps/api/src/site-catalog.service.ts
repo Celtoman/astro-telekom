@@ -43,6 +43,8 @@ import { previewRouteOptions } from './preview-route-labels';
 import { resolveVariableText, VariableTextTemplates } from './variable-registry';
 import { createSupportTextRunReader, type SupportTextRunReader } from './support-rich-text';
 
+import { captureSiteMedia, type PublishedSiteMedia } from './site-media-registry';
+
 type CatalogClient = Prisma.TransactionClient | PrismaService;
 export type CatalogSource = {
   metrika?: MetrikaConfig;
@@ -57,6 +59,7 @@ export type CatalogSource = {
   editorial?: EditorialSource;
   publicationBaseId?: string;
   supportMedia?: SupportMediaRegistry;
+  mediaPlacements?: PublishedSiteMedia;
 };
 
 @Injectable()
@@ -209,8 +212,9 @@ export class SiteCatalogService {
         if(index>=0)redirects.splice(index,1,{...alias,status:'PUBLISHED'});else redirects.push({...alias,status:'PUBLISHED'});
       }
     }
+    const placements = await captureSiteMedia(site.id, site.settings, client.mediaAsset);
     const supportMedia=await captureSupportMedia(site.id,pageTemplates,client.mediaAsset);
-    return { site, cities, globalPages, redirects, sitemapExclusions, seoTemplates, pageTemplates, ...metrika, ...(Object.keys(supportMedia).length?{supportMedia}:{}), ...(editorial?{editorial}:{}),...(publicationBaseId?{publicationBaseId}:{}) };
+    return { site, cities, globalPages, redirects, sitemapExclusions, seoTemplates, pageTemplates, ...(Object.keys(placements).length ? {mediaPlacements: placements} : {}), ...metrika, ...(Object.keys(supportMedia).length?{supportMedia}:{}), ...(editorial?{editorial}:{}),...(publicationBaseId?{publicationBaseId}:{}) };
   }
 
   renderSource(source: CatalogSource, now = new Date(), resolution?: PublicationResolutionContext) {
@@ -248,6 +252,7 @@ export class SiteCatalogService {
         connectionHours: publicDisplay.connectionHours,
         callbackWithinMinutes: publicDisplay.callbackWithinMinutes,
         publicDisplay,
+        ...(source.mediaPlacements ? {mediaPlacements: source.mediaPlacements} : {}),
         ...(cookieNotice ? { cookieNotice } : {}),
       },
       globalPages: resolvedGlobalPages,

@@ -1,10 +1,11 @@
 import {useEffect,useRef,useState} from 'react'
-import {Button as AriaButton,DropZone,FileTrigger,Text} from 'react-aria-components'
+import {DropZone,Text} from 'react-aria-components'
 import {requestJson} from '../lib/admin-api.mjs'
 import {SUPPORT_CROP_SLOTS,SUPPORT_FULL_CROP,supportCropValid,type SupportCrop,type SupportImage,type SupportImageSlot} from '../../../api/src/support-image-model'
-import {Button,buttonVariants} from './ui/button'
+import {Button} from './ui/button'
 import {Field,FieldLabel} from './ui/field'
 import {Input} from './ui/input'
+import {MediaPicker} from './MediaLibrary'
 const accepted=['image/jpeg','image/png','image/webp']
 interface Upload {id:string;src:string;width:number;height:number}
 interface Props {id:string;apiUrl:string;siteId:string;slot:SupportImageSlot;label:string;value:SupportImage;disabled?:boolean;onChange:(value:SupportImage)=>void;onBusyChange:(busy:boolean)=>void}
@@ -63,7 +64,11 @@ export function SupportImageField({id,apiUrl,siteId,slot,label,value,disabled=fa
   {previewError&&<Button type="button" variant="outline" onClick={()=>setPreviewRetry(n=>n+1)}>Повторить предпросмотр</Button>}
   <div id={id+'-src'} tabIndex={-1}><DropZone isDisabled={disabled||busy||cropOpen} className="rounded-lg border border-dashed border-input p-4 text-center outline-none data-[drop-target]:border-primary data-[drop-target]:bg-accent focus-visible:ring-2 focus-visible:ring-ring" getDropOperation={types=>accepted.some(t=>types.has(t))?'copy':'cancel'} onDrop={async event=>{const item=event.items.find(item=>item.kind==='file');if(item?.kind==='file')await upload(await item.getFile())}}>
    <Text slot="label" className="mb-2 block text-sm text-muted-foreground">JPEG, PNG или WebP, до 10 МБ</Text>
-   <FileTrigger acceptedFileTypes={accepted} onSelect={files=>{const f=files?.[0];if(f)void upload(f)}}><AriaButton className={buttonVariants({variant:'outline'})} isDisabled={disabled||busy||cropOpen}>Заменить изображение</AriaButton></FileTrigger>
+   <MediaPicker apiUrl={apiUrl} siteId={siteId} defaultPurpose="support" label="Изменить" disabled={disabled||busy||cropOpen} onSelect={item=>{
+     rollback.current=value;setDimensions(item);setRegion({...SUPPORT_FULL_CROP});setError('');setRetry(false)
+     onChange({...value,assetId:item.id,src:item.src,crop:{...SUPPORT_FULL_CROP}})
+     if(croppable)setCropOpen(true)
+   }}/>
   </DropZone></div>
   {busy&&<div role="status" className="flex items-center gap-3 text-sm">Обрабатываем изображение…{abort.current&&<Button type="button" variant="ghost" onClick={()=>{generation.current++;abort.current?.abort();setBusy(false)}}>Отменить загрузку</Button>}</div>}
   {error&&<p role="alert" className="text-sm text-destructive">{error}</p>}

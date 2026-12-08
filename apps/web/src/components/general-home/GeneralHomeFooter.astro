@@ -13,5 +13,5 @@ interface Props extends Pick<HomeShellOptions, 'routes' | 'addressPageSlug' | 's
 const { site, cities, city: routeCity, ...options } = Astro.props;
 const city = routeCity ?? publishedMoscow(cities) ?? undefined;
 ---
-<Fragment set:html={renderHomeFooter(site, { ...options, city, asset: publicAsset })} />
+<Fragment set:html={renderHomeFooter(site, { ...options, mediaPlacements: site.mediaPlacements, city, asset: publicAsset })} />
 <script is:inline set:html={prepareFooterScript}></script>

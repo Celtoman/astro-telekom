@@ -13,6 +13,9 @@ import { Alert, AlertDescription, AlertTitle } from "./ui/alert"
 // mounted afresh on navigation. Only display lists reuse session memory;
 // editorial reads remain fresh and preserve their optimistic revision checks.
 const screenLoaders = {
+  "media-library": () => import("./MediaLibraryApp").then(m => ({ default: m.MediaLibraryApp })),
+  "site-settings": () => import("./MediaLibraryApp").then(m => ({ default: (props: { apiUrl: string }) => <m.MediaLibraryApp {...props} mode="settings" /> })),
+  "template-images": () => import("./MediaLibraryApp").then(m => ({ default: (props: { apiUrl: string }) => <m.MediaLibraryApp {...props} mode="placements" /> })),
   integrations: () => import("./MetrikaApp").then(m => ({ default: m.MetrikaApp })),
   "news-categories": () => import("./NewsCategoriesApp").then(m => ({ default: m.NewsCategoriesApp })),
   "editorial-pages": () => import("./EditorialPagesApp").then(m => ({ default: m.EditorialPagesApp })),

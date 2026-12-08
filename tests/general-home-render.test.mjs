@@ -156,7 +156,7 @@ test('2g wraps only the trusted existing address form, escapes CMS text and disa
   const html = renderAddressEntry(data, { phone: '8-800-555-72-44', phoneHref: 'tel:+78005557244' }, trustedForm);
   assert.match(html, /data-fixture-existing-address/);
   assert.match(html, /data-callback-trigger/);
-  assert.match(html, /address-house.png/);
+  assert.match(html, /srcset="[^"]*address-house-320\.webp 320w[^"]*address-house-960\.webp 960w/);
   assert.doesNotMatch(html, /type="tel"|data-home-callback-form/);
   const preview = renderAddressEntry(data, { phone: '8-800-555-72-44', interactive: false });
   assert.match(preview, /Адрес подключения/);

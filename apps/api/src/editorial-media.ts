@@ -5,6 +5,10 @@ import type { MediaUse } from './news-types';
 
 export const EDITORIAL_MEDIA_MAX_BYTES = 10 * 1024 * 1024;
 export const EDITORIAL_MEDIA_MAX_PIXELS = 24_000_000;
+export type SiteImageProfile = 'logo' | 'cinema' | 'artwork';
+export const SITE_IMAGE_WIDTHS: Record<SiteImageProfile, number[]> = {
+  logo: [112, 224, 336, 448], cinema: [88, 176, 264], artwork: [320, 480, 720, 1080, 1600],
+};
 export type MediaVariant = { key: string; width: number; height: number; bytes: number; sha256: string; mimeType: 'image/webp' };
 export type MediaDerivatives = { body: MediaVariant[]; cover: MediaVariant[]; social: MediaVariant[]; crops?: Record<string, MediaVariant[]> };
 const decoderOptions = { limitInputPixels: EDITORIAL_MEDIA_MAX_PIXELS, failOn: 'warning' as const };
@@ -29,7 +33,7 @@ export async function inspectEditorialImage(input: Buffer, mimeType: string) {
   }
 }
 
-export async function renderEditorialImage(input: Buffer, kind: 'body' | 'cover' | 'social', requestedWidth: number, crop?: MediaUse['crop']) {
+export async function renderEditorialImage(input: Buffer, kind: 'body' | 'cover' | 'social', requestedWidth: number, crop?: MediaUse['crop'], profile?: SiteImageProfile) {
   if (!Number.isSafeInteger(requestedWidth) || requestedWidth < 1 || requestedWidth > 2560) throw new Error('Некорректная ширина изображения');
   const metadata = await sharp(input, decoderOptions).metadata();
   const rotated = [5,6,7,8].includes(metadata.orientation ?? 1);
@@ -46,7 +50,7 @@ export async function renderEditorialImage(input: Buffer, kind: 'body' | 'cover'
     if (unit < 1) throw new Error('Изображение слишком маленькое для кадрирования');
     pipeline = pipeline.resize({width:unit*horizontal,height:unit*vertical,fit:'cover',position:'centre',withoutEnlargement:true});
   }
-  const result = await pipeline.webp({quality:82,effort:4}).toBuffer({resolveWithObject:true});
+  const result = await pipeline.webp({quality:profile ? 94 : 82, lossless:profile === 'logo' || profile === 'cinema', alphaQuality:100, effort:4}).toBuffer({resolveWithObject:true});
   return {buffer:result.data,width:result.info.width,height:result.info.height};
 }
 
@@ -67,6 +71,6 @@ export function mediaReferences(content: unknown): Set<string> {
   };
   visit(content); return refs;
 }
-export function mediaCropKey(kind: 'body' | 'cover' | 'social', crop?: MediaUse['crop']) {
-  return mediaHash(JSON.stringify({kind,crop:crop?{x:crop.x,y:crop.y,width:crop.width,height:crop.height}:null}));
+export function mediaCropKey(kind: 'body' | 'cover' | 'social', crop?: MediaUse['crop'], profile?: SiteImageProfile) {
+  return mediaHash(JSON.stringify({kind,...(profile ? {profile} : {}),crop:crop?{x:crop.x,y:crop.y,width:crop.width,height:crop.height}:null}));
 }

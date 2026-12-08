@@ -523,6 +523,8 @@ model EditorialRevision {
 model MediaAsset {
   id          String   @id @default(cuid())
   siteId      String
+  filename    String   @default("Изображение")
+  purpose     String   @default("other")
   originalKey String
   sha256      String
   mimeType    String
@@ -536,6 +538,7 @@ model MediaAsset {
   site        Site     @relation(fields: [siteId], references: [id], onDelete: Cascade)
 
   @@unique([siteId, sha256])
+  @@index([siteId, ready, createdAt, id])
 }
 
 model EditorialPublicationItem {

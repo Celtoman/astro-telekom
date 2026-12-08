@@ -5,6 +5,7 @@ export const adminNavigation = [
   { id: "overview", label: "Обзор", href: "/", icon: "home" },
   { id: "publication", label: "Публикация сайта", href: "/publication", icon: "publication" },
   { id: "preview", label: "Предпросмотр", href: "/preview", icon: "preview" },
+  { id: "media-library", label: "Медиабиблиотека", href: "/media-library", icon: "catalog" },
   { id: "news", label: "Новости", href: "/news", icon: "news", children: [
     { id: "news", label: "Все новости", href: "/news", icon: "news" },
     { id: "news-categories", label: "Категории", href: "/news/categories", icon: "catalog" },
@@ -50,6 +51,7 @@ export const adminNavigation = [
     ],
   },
   { id: "audit", label: "История изменений", href: "/audit", icon: "audit" },
+  { id: "site-settings", label: "Настройки сайта", href: "/settings", icon: "variables" },
   { id: "trash", label: "Корзина", href: "/trash", icon: "trash" },
 ]
 

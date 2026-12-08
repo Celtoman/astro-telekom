@@ -1,5 +1,6 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import homeImageVariants from '../apps/web/src/data/home-image-variants.json' with { type: 'json' };
 
 const sources = [
   ['support','components/general-home/HomeBlockStyles.astro'],
@@ -62,6 +63,7 @@ const assetPaths = ['home-hero.png', 'domru-logo.png', 'map-pin.svg', 'chevron-d
   .map(name => `/images/figma/${name}`).concat(['/images/figma/hero1d-desktop-imglocationicon.svg', ...['desktop', 'tablet', 'mobile'].flatMap(device => [0, 1, 2].map(index => `/images/figma/hero1d-${device}-imgicon${index || ''}.svg`))]);
 assetPaths.push(...readdirSync(new URL('../apps/web/public/images/account/v1/', import.meta.url)).filter(name => /^[a-z0-9-]+\.(?:png|svg|webp|jpe?g)$/.test(name)).map(name => `/images/account/v1/${name}`));
 // Repository-owned static assets only; CMS never supplies imports or executable paths.
+assetPaths.push(...Object.values(homeImageVariants).flatMap(variants => variants.map(variant => variant.src)));
 assetPaths.push(...readdirSync(new URL('../apps/web/public/images/general-home/', import.meta.url)).filter(name => /^[a-z0-9-]+\.(?:png|svg)$/.test(name)).map(name => `/images/general-home/${name}`));
 assetPaths.push(...readdirSync(new URL('../apps/web/public/images/city-home/', import.meta.url)).filter(name => /^[a-z0-9-]+\.svg$/.test(name)).map(name => `/images/city-home/${name}`));
 assetPaths.push(...['available', 'alternatives', 'none', 'retry'].map(name => `/images/address-page/${name}.svg`));

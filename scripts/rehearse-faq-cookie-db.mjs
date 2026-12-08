@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { randomUUID } from 'node:crypto';
+import { rehearseMediaLibrary } from './rehearse-media-library.mjs';
 const require = createRequire(import.meta.url);
 const { PrismaService } = require('../apps/api/dist/prisma.service');
 const { FaqCookieService } = require('../apps/api/dist/faq-cookie.service');
@@ -169,6 +170,7 @@ try {
   assert.deepEqual(finalCatalog.metrika, changedLater.config);
   assert.equal(finalCatalog.editorial.articles[0].id, article.id);
   assert.deepEqual((await metrika.workspace(site.id)).published, changedLater);
+  await rehearseMediaLibrary(db,workflow,provider.id);
   console.log('Isolated FAQ, cookie, NEWS, SITE and Metrika releases, revision conflicts, retries, immutable catalogs and working drafts passed.');
 } finally {
   try { if (db) await db.onModuleDestroy(); }

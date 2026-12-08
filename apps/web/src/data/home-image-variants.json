@@ -1,0 +1,119 @@
+{
+  "/images/figma/domru-logo.png": [
+    {
+      "src": "/images/home-variants/domru-logo-112.webp",
+      "width": 112,
+      "height": 37
+    },
+    {
+      "src": "/images/home-variants/domru-logo-224.webp",
+      "width": 224,
+      "height": 74
+    },
+    {
+      "src": "/images/home-variants/domru-logo-336.webp",
+      "width": 336,
+      "height": 111
+    },
+    {
+      "src": "/images/home-variants/domru-logo-448.webp",
+      "width": 448,
+      "height": 148
+    }
+  ],
+  "/images/figma/home-hero.png": [
+    {
+      "src": "/images/home-variants/home-hero-480.webp",
+      "width": 480,
+      "height": 360
+    },
+    {
+      "src": "/images/home-variants/home-hero-720.webp",
+      "width": 720,
+      "height": 540
+    },
+    {
+      "src": "/images/home-variants/home-hero-1080.webp",
+      "width": 1080,
+      "height": 810
+    },
+    {
+      "src": "/images/home-variants/home-hero-1448.webp",
+      "width": 1448,
+      "height": 1086
+    }
+  ],
+  "/images/general-home/movix-devices.png": [
+    {
+      "src": "/images/home-variants/movix-devices-360.webp",
+      "width": 360,
+      "height": 225
+    },
+    {
+      "src": "/images/home-variants/movix-devices-720.webp",
+      "width": 720,
+      "height": 450
+    },
+    {
+      "src": "/images/home-variants/movix-devices-1080.webp",
+      "width": 1080,
+      "height": 676
+    },
+    {
+      "src": "/images/home-variants/movix-devices-1586.webp",
+      "width": 1586,
+      "height": 992
+    }
+  ],
+  "/images/general-home/address-house.png": [
+    {
+      "src": "/images/home-variants/address-house-320.webp",
+      "width": 320,
+      "height": 256
+    },
+    {
+      "src": "/images/home-variants/address-house-640.webp",
+      "width": 640,
+      "height": 512
+    },
+    {
+      "src": "/images/home-variants/address-house-960.webp",
+      "width": 960,
+      "height": 768
+    }
+  ],
+  "/images/general-home/cinema-kinopoisk.png": [
+    {
+      "src": "/images/home-variants/cinema-kinopoisk-88.webp",
+      "width": 88,
+      "height": 12
+    },
+    {
+      "src": "/images/home-variants/cinema-kinopoisk-176.webp",
+      "width": 176,
+      "height": 25
+    },
+    {
+      "src": "/images/home-variants/cinema-kinopoisk-264.webp",
+      "width": 264,
+      "height": 37
+    }
+  ],
+  "/images/general-home/cinema-start.png": [
+    {
+      "src": "/images/home-variants/cinema-start-88.webp",
+      "width": 88,
+      "height": 13
+    },
+    {
+      "src": "/images/home-variants/cinema-start-176.webp",
+      "width": 176,
+      "height": 27
+    },
+    {
+      "src": "/images/home-variants/cinema-start-264.webp",
+      "width": 264,
+      "height": 40
+    }
+  ]
+}

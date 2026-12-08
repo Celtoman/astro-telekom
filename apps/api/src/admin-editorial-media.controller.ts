@@ -18,7 +18,7 @@ export class AdminEditorialMediaController {
       if (!file) throw new BadRequestException('Выберите изображение для загрузки');
       const input = await file.toBuffer();
       if (file.file.truncated) throw new BadRequestException('Изображение больше 10 МБ');
-      return await this.media.upload(siteId,input,file.mimetype);
+      return await this.media.upload(siteId,input,file.mimetype,file.filename,'news');
     } catch (error) {
       if (error && typeof error === 'object' && 'code' in error && String(error.code).startsWith('FST_')) throw new BadRequestException('Загрузите один JPEG, PNG или WebP размером до 10 МБ');
       throw error;

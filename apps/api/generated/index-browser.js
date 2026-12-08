@@ -324,6 +324,8 @@ exports.Prisma.EditorialRevisionScalarFieldEnum = {
 exports.Prisma.MediaAssetScalarFieldEnum = {
   id: 'id',
   siteId: 'siteId',
+  filename: 'filename',
+  purpose: 'purpose',
   originalKey: 'originalKey',
   sha256: 'sha256',
   mimeType: 'mimeType',

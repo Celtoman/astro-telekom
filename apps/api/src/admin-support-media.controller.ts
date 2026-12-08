@@ -21,7 +21,7 @@ export class AdminSupportMediaController{
       if(!file)throw new BadRequestException('Выберите изображение для загрузки.');
       const input=await file.toBuffer();
       if(file.file.truncated)throw new BadRequestException('Изображение больше 10 МБ.');
-      const uploaded=await this.media.upload(siteId,input,file.mimetype);
+      const uploaded=await this.media.upload(siteId,input,file.mimetype,file.filename,'support');
       return this.response(siteId,await this.media.get(siteId,uploaded.id));
     }catch(e){
       if(e&&typeof e==='object'&&'code'in e&&String(e.code).startsWith('FST_'))throw new BadRequestException('Загрузите один JPEG, PNG или WebP размером до 10 МБ.');

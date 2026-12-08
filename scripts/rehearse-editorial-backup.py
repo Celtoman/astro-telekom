@@ -14,5 +14,5 @@ if not root.name.startswith('editorial-backup-fixture-') or root.parent != Path(
 manifest = backup.create_bundle(root / 'media', root / 'database.dump', root / 'bundle.tar.gz')
 restored = root / 'restored'; backup.verify_bundle(root / 'bundle.tar.gz', manifest, restored)
 proof = backup.verify_database(restored / 'database.dump', restored)
-assert proof['assets'] == 1 and proof['verifiedFiles'] > 1 and proof['verifiedEditorialReferences'] >= 2
+assert proof['assets'] == 1 and proof['verifiedFiles'] > 1 and proof['verifiedEditorialReferences'] >= 3
 print(json.dumps({'result': 'PASS', 'isolatedPostgresRestore': True, 'mediaReferences': proof['verifiedEditorialReferences'], 'assets': proof['assets'], 'verifiedFiles': proof['verifiedFiles'], 'sourceDatabaseChanged': False}))

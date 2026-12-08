@@ -19,6 +19,7 @@ import { parseRedTitle } from '../../../api/src/home-hero-model.ts'
 import { generalHomeCatalog, generalHomeBlock } from '../../../web/src/data/general-home.ts'
 import { renderProviderAbout, renderBenefits, renderConnectionSteps, renderMovix, renderMorePossibilities, renderConnectionHelp, renderCityDirectory, renderHomeFaq, renderAddressEntry } from '../../../web/src/lib/general-home-render.ts'
 import { renderHomeHeader, renderHomeFooter } from '../../../web/src/lib/general-home-shell.ts'
+import { placementImage } from '../../../web/src/lib/placement-image.ts'
 import { publishedMoscow } from '../../../web/src/lib/city-context.mjs'
 import { previewRouteLabel } from '../../../api/src/preview-route-labels.ts'
 export { previewRouteOptions } from '../../../api/src/preview-route-labels.ts'
@@ -58,7 +59,11 @@ function renderHero(catalog, data, city, variant) {
   const facts = variant === 'city' ? `<dl class="service-facts" aria-label="Параметры опубликованных доступных тарифов">${heroFacts(tariffsOf(city)).map(fact => `<div class="service-fact" data-hero-fact="${fact.id}"><dt><span class="fact-icon"><picture><source media="(min-width: 621px) and (max-width: 1100px)" srcset="${html(asset(catalog, `/images/figma/${fact.icon}.svg`))}">${image(catalog, `/images/figma/${fact.icon}-blue.svg`, '', 'width="22" height="22"')}</picture></span><span class="fact-label">${fact.label}</span></dt><dd>${html(fact.value)}</dd></div>`).join('')}</dl>` : ''
   const chips = ['Бесплатная проверка', 'Точные результаты', 'Поможем с подключением'].map((fallback, index) => ({ label: Array.isArray(data.chips) ? String(data.chips[index]) : fallback, icon: ['shield-check', 'check', 'headphones'][index] }))
   const address = city ? addressEntry(catalog, data) : `<div class="city-first-check">${button(text(data.addressPlaceholder, 'Введите ваш адрес'), 'address-choice')}${button(text(data.checkButtonText, 'Проверить'), 'check-choice')}</div>`
-  return wrap('hero', `<section class="home-hero" data-home-hero="${variant}" ${variant === 'city' ? 'data-block-type="hero" data-city-first-screen' : ''}><div class="hero-container"><div class="hero-card"><div class="hero-copy"><h1>${html(data.title)}</h1><p class="hero-body">${html(data.text)}</p>${facts}${address}${variant === 'general' ? `<ul class="info-chips">${chips.map(chip => `<li>${image(catalog, `/images/figma/${chip.icon}.svg`, '', 'width="20" height="20"')}<span>${html(chip.label)}</span></li>`).join('')}</ul>` : inactiveLink(text(data.tariffsCtaText, 'Посмотреть тарифы'), 'tariffs-cta')}</div><figure class="hero-media">${image(catalog, text(data.image, '/images/figma/home-hero.png'), text(data.imageAlt, 'Wi-Fi-роутер, ТВ-приставка и пульт для домашнего подключения'), 'width="1448" height="1086"')}</figure></div></div></section>`)
+  const hero = placementImage('cityHome.hero', text(data.image, '/images/figma/home-hero.png'), text(data.imageAlt, 'Wi-Fi-роутер, ТВ-приставка и пульт для домашнего подключения'), {
+    asset: path => asset(catalog, path), mediaPlacements: catalog.site.mediaPlacements,
+  })
+  const artwork = `<picture><source media="(min-width: 621px)" srcset="${html(hero.srcset ?? hero.src)}" sizes="(max-width: 1100px) min(656px, calc(100vw - 96px)), (max-width: 1300px) calc(40vw - 91.2px), min(544px, calc(100vw - 848px))"><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="1448" height="1086" alt="${html(hero.alt)}"></picture>`
+  return wrap('hero', `<section class="home-hero" data-home-hero="${variant}" ${variant === 'city' ? 'data-block-type="hero" data-city-first-screen' : ''}><div class="hero-container"><div class="hero-card"><div class="hero-copy"><h1>${html(data.title)}</h1><p class="hero-body">${html(data.text)}</p>${facts}${address}${variant === 'general' ? `<ul class="info-chips">${chips.map(chip => `<li>${image(catalog, `/images/figma/${chip.icon}.svg`, '', 'width="20" height="20"')}<span>${html(chip.label)}</span></li>`).join('')}</ul>` : inactiveLink(text(data.tariffsCtaText, 'Посмотреть тарифы'), 'tariffs-cta')}</div><figure class="hero-media">${artwork}</figure></div></div></section>`)
 }
 function renderHome(catalog) {
   if (catalog.generalHome) return renderFullGeneralHome(catalog)
@@ -68,7 +73,7 @@ function renderHome(catalog) {
 }
 function renderFullGeneralHome(catalog) {
   const home = generalHomeCatalog(catalog.generalHome)
-  const options = { interactive: false, asset: path => asset(catalog, path), phone: catalog.site.connectionPhone, callbackWithinMinutes: catalog.site.publicDisplay.callbackWithinMinutes }
+  const options = { interactive: false, asset: path => asset(catalog, path), mediaPlacements: catalog.site.mediaPlacements, placementScope: 'home', phone: catalog.site.connectionPhone, callbackWithinMinutes: catalog.site.publicDisplay.callbackWithinMinutes }
   const data = type => generalHomeBlock(home, type)
   const body = `<div data-home-block="home.hero">${renderHomeHero1d(catalog, data('home.hero'))}</div>` + wrap('generalhome', [
     renderAddressEntry(data('home.address_check'), options),
@@ -108,7 +113,7 @@ function renderCity(catalog, route) {
   const blocks = projectCityHomeBlocks(list(page.blocks)), hero = blocks.find(block => block.blockType === 'hero')
   if (!hero) throw new Error('HOME маршрута предпросмотра не содержит hero')
   if (page.content?.homeCompositionVersion === '3.0.0') {
-    const options = { interactive: false, asset: path => asset(catalog, path), phone: catalog.site.connectionPhone, callbackWithinMinutes: catalog.site.publicDisplay.callbackWithinMinutes };
+    const options = { interactive: false, asset: path => asset(catalog, path), mediaPlacements: catalog.site.mediaPlacements, placementScope: 'cityHome', phone: catalog.site.connectionPhone, callbackWithinMinutes: catalog.site.publicDisplay.callbackWithinMinutes };
     const tariffs = tariffsOf(city), collection = blocks.find(block => block.blockType === 'tariff_grid');
     const render = block => {
       const data = block.data;
@@ -230,6 +235,7 @@ export function buildPreviewDocument(catalog, routePath, publicStyles = '', asse
   const routes = list(catalog.routes)
   const shellOptions = {
     routes,
+    mediaPlacements: catalog.site.mediaPlacements,
     interactive: false,
     asset: path => asset(catalog, path),
     city: city || publishedMoscow(catalog.cities) || undefined,

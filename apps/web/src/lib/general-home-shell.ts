@@ -1,4 +1,4 @@
-import { homeHtml, type HomeRenderOptions } from './general-home-render.ts';
+import { renderPlacement, homeHtml, type HomeRenderOptions } from './general-home-render.ts';
 import { publicDisplayForCatalog, publicPhoneLabel, compactConnectionHours } from './public-display.ts';
 import type { SitePublicDisplay } from '../../../api/src/site-public-display-model.ts';
 import { cityCatalogPath, cityServicePath } from './city-context.mjs';
@@ -86,7 +86,7 @@ function supportLink(label: string, site: ShellSite, options: HomeShellOptions, 
 const callback = (options: HomeShellOptions) =>
   button('Заказать звонок', options, ' data-callback-trigger aria-haspopup="dialog" aria-controls="site-callback"', 'gh-callback');
 const brand = (options: HomeShellOptions) =>
-  link(image('/images/figma/domru-logo.png', options, 2071, 682), '/', options, ' aria-label="Дом.ру — главная"', 'gh-brand');
+  link(renderPlacement('logo', '/images/figma/domru-logo.png', '', 2071, 682, '(max-width: 620px) 109px, 150px', options, false), '/', options, ' aria-label="Дом.ру — главная"', 'gh-brand');
 
 function cityButton(options: HomeShellOptions, className: string) {
   const name = homeHtml(options.city?.name || 'Выберите город');

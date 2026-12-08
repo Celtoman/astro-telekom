@@ -530,7 +530,7 @@ export class PublicationWorkflowService {
       // before waiting and has already independently verified the same input.
       if (snapshot.state === 'ready') return { site: snapshot.site, catalog: snapshot.catalog };
       if (snapshot.state === 'waiting') return { site: snapshot.site, catalog: await snapshot.result };
-      const catalog = prepareWorkingPreviewCatalog(this.catalog.renderSource(snapshot.source, snapshot.now));
+      const catalog = prepareWorkingPreviewCatalog(this.catalog.renderSource(snapshot.source, snapshot.now), snapshot.source.site?.settings);
       if (owned.lease) this.workingPreviewReuse.finish(owned.lease, catalog);
       return { site: snapshot.site, catalog };
     } catch (error) {

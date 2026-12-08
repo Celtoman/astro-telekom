@@ -20,9 +20,13 @@ test('private media is site-scoped, deduplicated and immutable across contextual
  try{
   const service=new EditorialMediaService(db);
   const input=await sharp({create:{width:720,height:360,channels:3,background:'#aabbcc'}}).jpeg().toBuffer();
-  const uploaded=await service.upload('site-1',input,'image/jpeg');
+  const uploaded=await service.upload('site-1',input,'image/jpeg','Первый файл.jpg','news');
   assert.equal(uploaded.id,'asset-1');assert.equal(uploaded.originalKey,undefined);
-  assert.equal((await service.upload('site-1',input,'image/jpeg')).id,'asset-1');assert.equal(assets.length,1);
+  assert.equal((await service.upload('site-1',input,'image/jpeg','Второй файл.jpg','support')).id,'asset-1');assert.equal(assets.length,1);
+  assert.equal(assets[0].filename,'Первый файл.jpg');
+  assert.equal(assets[0].purpose,'news');
+  assert.deepEqual(await service.original('site-1','asset-1'),{buffer:input,mimeType:'image/jpeg'});
+  await assert.rejects(()=>service.original('other-site','asset-1'),/не найдено/i);
   await assert.rejects(()=>service.get('other-site','asset-1'),/не найдено/i);
   const old=structuredClone(assets[0].derivatives);
   await service.prepareUse('site-1',{assetId:'asset-1',alt:'Router',crop:{x:0,y:0,width:.5,height:1}},'cover');
@@ -32,6 +36,8 @@ test('private media is site-scoped, deduplicated and immutable across contextual
   assert.equal(mediaHash(await service.preview('site-1','asset-1','body')),largest.sha256);
   await writeFile(safeMediaPath(root,largest.key),Buffer.from('corrupted'));
   await assert.rejects(()=>service.preview('site-1','asset-1','body'),/сумма/i);
+  await writeFile(safeMediaPath(root,assets[0].originalKey),Buffer.alloc(input.length));
+  await assert.rejects(()=>service.original('site-1','asset-1'),/сумма/i);
  }finally{if(previous===undefined)delete process.env.EDITORIAL_MEDIA_ROOT;else process.env.EDITORIAL_MEDIA_ROOT=previous;await rm(root,{recursive:true,force:true});}
 });
 

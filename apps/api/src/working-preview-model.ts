@@ -3,10 +3,12 @@ import type { EditorialSource } from './editorial-publication-model';
 import { newsPage, relatedNews, type NewsRoute } from './news-projection';
 import { newsMediaUseKey, type MediaUse, type NewsBodyNode } from './news-types';
 import { isLegacyPublicRoute, type LegacyPublicRoute, type PublicRoute } from './public-route-policy';
+import { readSiteMediaPlacements } from './site-media-placements';
 
-export function prepareWorkingPreviewCatalog(catalog: Record<string, any>) {
+export function prepareWorkingPreviewCatalog(catalog: Record<string, any>, settings?: unknown) {
   const { site, routes, cities, globalPages, generalHome, homeHero, homeHeroVersion, supportMedia, editorial } = catalog;
-  return { site, routes, cities, globalPages, generalHome, homeHero, homeHeroVersion, supportMedia, editorial };
+  const placementIds = Object.fromEntries(Object.entries(readSiteMediaPlacements(settings)).map(([slot, use]) => [slot, use.assetId]));
+  return { site, routes, cities, globalPages, generalHome, homeHero, homeHeroVersion, supportMedia, editorial, placementIds };
 }
 
 function newsForRoute(editorial: EditorialSource, route: NewsRoute): EditorialSource {
@@ -69,8 +71,20 @@ export function workingPreviewPage(catalog: Record<string, any>, path: string) {
     .map((city: Record<string, any>) => legacy
       ? cityForRoute(city, route)
       : { id: city.id, slug: city.slug, name: city.name, status: city.status, region: city.region });
+  const media = catalog.site.mediaPlacements;
+  const cityHome = route.kind === 'CITY_HOME' ? cities.find((city: { slug: string }) => city.slug === route.citySlug)?.pages?.find((page: { type: string }) => page.type === 'HOME') : null;
+  const legacyHero = route.kind === 'HOME' && !catalog.generalHome && catalog.homeHeroVersion !== '2.0.0';
+  const slots = Object.keys(media ?? {}).filter(slot => {
+    if (slot === 'logo') return true;
+    if (slot === 'cityHome.hero') return route.kind === 'CITY_HOME' || legacyHero;
+    if (slot.startsWith('home.')) return route.kind === 'HOME' && !!catalog.generalHome;
+    return slot.startsWith('cityHome.movix.') && cityHome?.content?.homeCompositionVersion === '3.0.0'
+      && cityHome.blocks.some((block: { blockType: string }) => block.blockType === 'city.movix');
+  });
+  const placementIds = Object.fromEntries(slots.filter(slot => catalog.placementIds?.[slot]).map(slot => [slot, catalog.placementIds[slot]]));
   return {
-    site: catalog.site, routes: shellRoutes, cities,
+    site: media ? { ...catalog.site, mediaPlacements: Object.fromEntries(slots.map(slot => [slot, media[slot]])) } : catalog.site, routes: shellRoutes, cities,
+    ...(Object.keys(placementIds).length ? { previewPlacementIds: placementIds } : {}),
     globalPages: catalog.globalPages.filter((page: Record<string, any>) => page.type === route.pageType),
     ...(route.kind === 'HOME' ? { generalHome: catalog.generalHome, homeHero: catalog.homeHero, homeHeroVersion: catalog.homeHeroVersion } : {}),
     ...(route.kind === 'CITY_SUPPORT' && catalog.supportMedia ? { supportMedia: catalog.supportMedia } : {}),

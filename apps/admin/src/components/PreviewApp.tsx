@@ -4,6 +4,7 @@ import { AdminApiError, clearNavigationData, requestJson } from "../lib/admin-ap
 import { readPreviewWorkspace, type PreviewSite } from "../lib/preview-bootstrap"
 import type { PreviewRouteOption } from "../lib/preview-document.mjs"
 import { buildWorkingPreviewDocument } from "../lib/working-preview-document"
+import { privatePreviewVariants } from "../lib/working-preview-media.mjs"
 import { previewContentIssue } from "../lib/preview-content-issue.mjs"
 import publicPreviewStyles, { assets as publicPreviewAssets } from "virtual:preview-public-styles"
 import { AdminShell } from "./AdminShell"
@@ -193,15 +194,12 @@ export function PreviewApp({ apiUrl }: { apiUrl: string }) {
       .then(async (result) => {
         if (abort.signal.aborted) return
         const mediaAssets: Record<string, string> = {}
-        await Promise.all(Object.entries(result.catalog.supportMedia ?? {}).map(async ([key, raw]) => {
-          const last = (raw as Array<{ src: string; sha256: string }>).at(-1)
-          if (!last) return
-          const id = key.split("|")[0]
-          const response = await fetch(`${apiUrl.replace(/\/$/, "")}/admin/sites/${encodeURIComponent(selectedSiteId)}/support/media/${encodeURIComponent(id)}/file?variant=${encodeURIComponent(last.sha256)}`,
+        await Promise.all(privatePreviewVariants(result.catalog).map(async ({ id, src, sha256 }) => {
+          const response = await fetch(`${apiUrl.replace(/\/$/, "")}/admin/sites/${encodeURIComponent(selectedSiteId)}/support/media/${encodeURIComponent(id)}/file?variant=${encodeURIComponent(sha256)}`,
             { credentials: "include", signal: abort.signal })
-          if (!response.ok) throw new AdminApiError(response.status, "Не удалось загрузить изображение поддержки для предпросмотра.")
+          if (!response.ok) throw new AdminApiError(response.status, "Не удалось загрузить изображение для предпросмотра.")
           const blob = await response.blob()
-          mediaAssets[last.src] = await new Promise<string>((resolve, reject) => {
+          mediaAssets[src] = await new Promise<string>((resolve, reject) => {
             const reader = new FileReader()
             reader.onload = () => resolve(String(reader.result))
             reader.onerror = reject

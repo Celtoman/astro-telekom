@@ -1,3 +1,4 @@
+import { assertSiteMediaManifest, type PublishedSiteMedia } from '../../../api/src/site-media-manifest';
 import type { CookieNotice } from '../../../api/src/cookie-notice-model';
 import { globalPagePolicy, OPTIONAL_GLOBAL_PAGES } from '../../../api/src/public-route-policy';
 import { COOKIE_POLICY_SLUG } from '../../../api/src/global-page-paths';
@@ -49,6 +50,7 @@ export interface CityView {
 }
 
 export interface SiteView {
+  mediaPlacements?: PublishedSiteMedia;
   name: string;
   slug: string;
   domain?: string | null;
@@ -400,11 +402,13 @@ function normalizedCatalog(value: unknown): SiteCatalog {
   const supportPhone = String(payload.site.supportPhone || '').trim();
   if (!connectionPhone || !supportPhone) throw new Error('API не вернул обязательные телефоны сайта');
   const generalHome = generalHomeCatalog(payload.generalHome);
+  if (payload.site.mediaPlacements !== undefined) assertSiteMediaManifest(payload.site.mediaPlacements);
   const publicDisplay = publicDisplayForCatalog(payload.site, generalHome);
   return {
     ...(payload.tariffDetail ? { tariffDetail: tariffDetailContent(payload.tariffDetail) } : {}),
     ...(typeof payload.variableSources?.resolvedAt === 'string' ? { variableSources: payload.variableSources } : {}),
     site: {
+      ...(payload.site.mediaPlacements ? { mediaPlacements: payload.site.mediaPlacements } : {}),
       name: String(payload.site.name || 'Дом.ру'),
       slug: String(payload.site.slug || publicSiteSlug),
       domain: typeof payload.site.domain === 'string' ? payload.site.domain : null,

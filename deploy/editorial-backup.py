@@ -190,6 +190,8 @@ def verify_database(dump, restored):
         sql = 'SELECT COALESCE(json_agg(t),\'[]\') FROM (SELECT id,"siteId","originalKey","sha256","bytes","derivatives","ready" FROM "MediaAsset") t;'
         rows = json.loads(run(['docker', 'exec', name, 'psql', '-U', 'news_restore', '-d', 'news_restore', '-At', '-c', sql]))
         sql = '''SELECT COALESCE(json_agg(t),'[]') FROM (
+SELECT id AS "siteId",settings->'mediaPlacements' AS content FROM "Site" UNION ALL
+SELECT "siteId",catalog->'site'->'mediaPlacements' AS content FROM "SitePublication" UNION ALL
 SELECT "siteId",content FROM "NewsArticle" UNION ALL
 SELECT "siteId",content FROM "NewsCategory" UNION ALL
 SELECT "siteId",snapshot AS content FROM "EditorialRevision" UNION ALL

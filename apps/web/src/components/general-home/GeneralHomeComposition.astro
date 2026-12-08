@@ -28,7 +28,7 @@ const display = publicDisplayForCatalog(site, home);
 ---
 <div class="general-home-composition" data-general-home-composition data-home-composition-version={home.version}>
   <div data-home-block="home.hero"><GeneralHomeHero content={generalHomeBlock(home, 'home.hero')} {cities} /></div>
-  <HomeAddressEntry content={address} {phone} {phoneHref} callbackWithinMinutes={display.callbackWithinMinutes}>
+  <HomeAddressEntry mediaPlacements={site.mediaPlacements} content={address} {phone} {phoneHref} callbackWithinMinutes={display.callbackWithinMinutes}>
     <Fragment slot="address">
       {city ? <AddressForm {apiUrl} siteSlug={site.slug} pageSlug="" {city} {site} variant="home-entry" addressLabel={address.addressLabel} addressPlaceholder={address.addressPlaceholder} checkButtonText={address.checkButtonText} /> : <div class="address-check-root embedded home-entry"><section id="address-check" class="address-entry"><div class="address-form"><label for="home-address-without-city">{address.addressLabel}</label><div class="address-field"><img class="address-icon" src={publicAsset('/images/general-home/address-pin.svg')} width="20" height="20" alt="" /><input id="home-address-without-city" type="text" placeholder={address.addressPlaceholder} disabled /></div><button class="button" type="button" data-city-choice-trigger data-city-choice-anchor="address-check" aria-haspopup="dialog">{address.checkButtonText}</button><noscript><a href="/goroda-obsluzhivaniya">Выберите город для проверки адреса</a></noscript></div></section></div>}
     </Fragment>

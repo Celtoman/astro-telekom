@@ -3,8 +3,9 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { Prisma } from '../generated';
 import { PrismaService } from './prisma.service';
-import { inspectEditorialImage, mediaHash, mediaCropKey, renderEditorialImage, safeMediaPath, type MediaDerivatives, type MediaVariant } from './editorial-media';
+import { SITE_IMAGE_WIDTHS, type SiteImageProfile, inspectEditorialImage, mediaHash, mediaCropKey, renderEditorialImage, safeMediaPath, type MediaDerivatives, type MediaVariant } from './editorial-media';
 import type { MediaUse } from './news-types';
+import { mediaFilename, type MediaPurpose } from './media-library-model';
 
 const READY_ASSET_BATCH_SIZE = 256;
 
@@ -25,10 +26,10 @@ export class EditorialMediaService {
       if (mediaHash(await readFile(path)) !== mediaHash(buffer)) throw new ConflictException('Содержимое файла не совпало с контрольной суммой');
     }
   }
-  private async variants(siteId: string, input: Buffer, kind: 'body' | 'cover' | 'social', crop?: MediaUse['crop']) {
+  private async variants(siteId: string, input: Buffer, kind: 'body' | 'cover' | 'social', crop?: MediaUse['crop'], profile?: SiteImageProfile) {
     const variants: MediaVariant[] = [];
-    for (const width of kind === 'social' ? [1200] : [360,720,1360]) {
-      const image = await renderEditorialImage(input,kind,width,crop);
+    for (const width of profile ? SITE_IMAGE_WIDTHS[profile] : kind === 'social' ? [1200] : [360,720,1360]) {
+      const image = await renderEditorialImage(input,kind,width,crop,profile);
       if (variants.some(item => item.width === image.width && item.height === image.height)) continue;
       const sha256 = mediaHash(image.buffer), key = `${mediaHash(siteId)}/${sha256}.webp`;
       await this.persist(key,image.buffer);
@@ -36,7 +37,7 @@ export class EditorialMediaService {
     }
     return variants;
   }
-  async upload(siteId: string, input: Buffer, mimeType: string) {
+  async upload(siteId: string, input: Buffer, mimeType: string, filename?: string, purpose: MediaPurpose = 'other') {
     if (!await this.prisma.site.findUnique({where:{id:siteId},select:{id:true}})) throw new NotFoundException('Сайт не найден');
     let info: Awaited<ReturnType<typeof inspectEditorialImage>>;
     try { info = await inspectEditorialImage(input,mimeType); } catch (error) { throw new BadRequestException(error instanceof Error ? error.message : 'Не удалось обработать изображение'); }
@@ -48,7 +49,18 @@ export class EditorialMediaService {
     let derivatives: MediaDerivatives;
     try { derivatives = {body:await this.variants(siteId,input,'body'),cover:await this.variants(siteId,input,'cover'),social:await this.variants(siteId,input,'social')}; }
     catch { throw new BadRequestException('Не удалось подготовить изображение. Проверьте размер и повторите загрузку.'); }
-    const asset = await this.prisma.mediaAsset.upsert({where:{siteId_sha256:{siteId,sha256}},create:{siteId,sha256,originalKey,mimeType,bytes:input.length,width:info.width,height:info.height,derivatives:derivatives as unknown as Prisma.InputJsonValue,ready:true},update:{derivatives:derivatives as unknown as Prisma.InputJsonValue,ready:true}});
+    const data = {
+      filename: mediaFilename(filename, sha256, mimeType), purpose, originalKey, mimeType,
+      bytes:input.length, width:info.width, height:info.height,
+      derivatives:derivatives as unknown as Prisma.InputJsonValue, ready:true,
+    };
+    const asset = await this.prisma.mediaAsset.upsert({
+      where:{siteId_sha256:{siteId,sha256}}, create:{siteId,sha256,...data}, update:{},
+    });
+    if (!asset.ready) {
+      await this.prisma.mediaAsset.updateMany({where:{id:asset.id,siteId,ready:false},data});
+      return this.response(await this.get(siteId,asset.id));
+    }
     return this.response(asset);
   }
   response(asset: {id:string;siteId:string;width:number;height:number;mimeType:string;bytes:number;ready:boolean;derivatives:unknown}) {
@@ -61,6 +73,15 @@ export class EditorialMediaService {
     const asset = await this.prisma.mediaAsset.findFirst({where:{siteId,id,ready:true}});
     if (!asset) throw new NotFoundException('Изображение не найдено');
     return asset;
+  }
+
+  async original(siteId: string, id: string) {
+    const asset = await this.get(siteId, id);
+    const buffer = await readFile(safeMediaPath(this.root(), asset.originalKey));
+    if (buffer.length !== asset.bytes || mediaHash(buffer) !== asset.sha256) {
+      throw new ServiceUnavailableException('Контрольная сумма оригинала не совпала');
+    }
+    return {buffer, mimeType:asset.mimeType};
   }
 
   async readReadyDerivatives(siteId: string, assetIds: readonly string[]) {
@@ -87,16 +108,16 @@ export class EditorialMediaService {
     if (mediaHash(buffer) !== variant.sha256) throw new ServiceUnavailableException('Контрольная сумма изображения не совпала');
     return buffer;
   }
-  async prepareUse(siteId: string, use: MediaUse, kind: 'body'|'cover'|'social') {
+  async prepareUse(siteId: string, use: MediaUse, kind: 'body'|'cover'|'social', profile?: SiteImageProfile) {
     const asset = await this.get(siteId,use.assetId);
-    if (!use.crop) return asset;
-    const key = mediaCropKey(kind,use.crop);
+    if (!use.crop && !profile) return asset;
+    const key = mediaCropKey(kind,use.crop,profile);
     // A transaction avoids concurrent crops losing each other's immutable variants.
     if (!(asset.derivatives as MediaDerivatives).crops?.[key]) {
       const original = await readFile(safeMediaPath(this.root(),asset.originalKey));
       if (mediaHash(original) !== asset.sha256) throw new ServiceUnavailableException('Оригинал изображения повреждён');
       let variants: MediaVariant[];
-      try { variants = await this.variants(siteId,original,kind,use.crop); }
+      try { variants = await this.variants(siteId,original,kind,use.crop,profile); }
       catch { throw new BadRequestException('Не удалось применить кадрирование. Проверьте область изображения.'); }
       await this.prisma.$transaction(async tx => {
         await tx.$queryRaw`SELECT id FROM "MediaAsset" WHERE id=${asset.id} FOR UPDATE`;

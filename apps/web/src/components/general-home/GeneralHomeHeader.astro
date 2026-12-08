@@ -15,7 +15,7 @@ interface Props extends Pick<HomeShellOptions, 'routes' | 'localSections' | 'add
 const { site, cities, city: routeCity, ...options } = Astro.props;
 const city = routeCity ?? publishedMoscow(cities) ?? undefined;
 ---
-<Fragment set:html={renderHomeHeader(site, { ...options, city, routeCity: routeCity?.slug, asset: publicAsset })} />
+<Fragment set:html={renderHomeHeader(site, { ...options, mediaPlacements: site.mediaPlacements, city, routeCity: routeCity?.slug, asset: publicAsset })} />
 <script is:inline set:html={prepareHeaderScript}></script>
 <CityPicker {cities} current={city} />
 <HomeShellStyles />

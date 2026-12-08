@@ -1,4 +1,5 @@
 ---
+import { placementImage } from '../lib/placement-image';
 import { publicAsset } from '../data/public-asset';
 import AddressForm from './AddressForm.astro';
 import type { CityView, SiteView } from '../data/site';
@@ -14,6 +15,7 @@ const content = Astro.props.content ?? {};
 const addressPlaceholder = typeof content.addressPlaceholder === 'string' ? content.addressPlaceholder : 'Введите ваш адрес';
 const checkButtonText = typeof content.checkButtonText === 'string' ? content.checkButtonText : 'Проверить';
 const facts = heroFacts(tariffs);
+const hero = placementImage('cityHome.hero', typeof content.image === 'string' ? content.image : '/images/figma/home-hero.png', typeof content.imageAlt === 'string' ? content.imageAlt : 'Wi-Fi-роутер, ТВ-приставка и пульт для домашнего подключения', {asset: publicAsset, mediaPlacements: site.mediaPlacements});
 const chipDefaults = [
   { text: 'Бесплатная проверка', icon: 'shield-check' },
   { text: 'Точные результаты', icon: 'check' },
@@ -40,7 +42,10 @@ const chips = chipDefaults.map((chip, index) => ({ ...chip, text: Array.isArray(
       {variant === 'general' && <ul class="info-chips" aria-label="О проверке подключения">{chips.map((chip) => <li><img src={publicAsset(`/images/figma/${chip.icon}.svg`)} width="20" height="20" alt="" /><span>{chip.text}</span></li>)}</ul>}
       {variant === 'city' && <a class="tariffs-cta" href="#tariffs">{typeof content.tariffsCtaText === 'string' ? content.tariffsCtaText : 'Посмотреть тарифы'}</a>}
     </div>
-    <figure class="hero-media"><img src={publicAsset(typeof content.image === 'string' ? content.image : '/images/figma/home-hero.png')} width="1448" height="1086" alt={typeof content.imageAlt === 'string' ? content.imageAlt : 'Wi-Fi-роутер, ТВ-приставка и пульт для домашнего подключения'} loading="eager" decoding="async" fetchpriority="high" /></figure>
+    <figure class="hero-media"><picture>
+      <source media="(min-width: 621px)" srcset={hero.srcset ?? hero.src} sizes="(max-width: 1100px) min(656px, calc(100vw - 96px)), (max-width: 1300px) calc(40vw - 91.2px), min(544px, calc(100vw - 848px))" />
+      <img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" width="1448" height="1086" alt={hero.alt} loading="eager" decoding="async" fetchpriority="high" />
+    </picture></figure>
   </div></div>
 </section>
 <style>
