@@ -68,10 +68,11 @@ export function originalMediaFilename(value: string | undefined) {
     .pop()
     ?.replace(/[\u0000-\u001f\u007f]/g, '')
     .trim();
-  return name ? Array.from(name).slice(0, 180).join('') : null;
+  return name || null;
 }
 
 export function mediaFilename(value: string | undefined, hash: string, mimeType: string) {
-  return originalMediaFilename(value) ??
+  const name = originalMediaFilename(value);
+  return name ? Array.from(name).slice(0, 180).join('') :
     `Изображение ${hash.slice(0, 12)}.${mimeType === 'image/jpeg' ? 'jpg' : mimeType.slice(6)}`;
 }
