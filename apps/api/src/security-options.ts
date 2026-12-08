@@ -1,5 +1,6 @@
-import { ValidationPipe } from '@nestjs/common';
-import { normalizeIP } from '@fastify/rate-limit';
+import { HttpException, ValidationPipe } from '@nestjs/common';
+import { normalizeIP, type RateLimitPluginOptions } from '@fastify/rate-limit';
+import type IORedis from 'ioredis';
 
 function positiveInteger(value: string | undefined, fallback: number) {
   const parsed = Number(value);
@@ -36,6 +37,20 @@ export function rateLimitForPath(url: string) {
 
 export function rateLimitKeyForRequest(url: string, ip: string) {
   return `${normalizeIP(ip)}:${rateLimitBucketForPath(url)}`;
+}
+
+export function createRateLimitOptions(redis?: IORedis): RateLimitPluginOptions {
+  return {
+    global: true,
+    redis,
+    max: (request) => rateLimitForPath(request.url),
+    keyGenerator: (request) => rateLimitKeyForRequest(request.url, request.ip),
+    timeWindow: rateLimitWindow(),
+    skipOnError: false,
+    enableDraftSpec: true,
+    // Nest's exception filter does not recognize the plugin's default plain Error.
+    errorResponseBuilder: (_request, { statusCode }) => new HttpException('Превышен лимит запросов', statusCode),
+  };
 }
 
 export function createGlobalValidationPipe() {

@@ -2,6 +2,8 @@
 
 **Baseline: 1259/1259 passing.** Linux CI выполнил полный `pnpm check` 7 декабря 2026 года для `567a47ae4cd2670490b8fcd4f162898bf3b16b3f`. Падений и пропусков нет. [Прогон CI](https://github.com/Celtoman/astro-telekom/actions/runs/47794825257).
 
+8 декабря 2026 года, [#650](https://github.com/Celtoman/astro-telekom/issues/650). Полный локальный `pnpm check --test-concurrency=2` с `LEAD_DEDUP_POSTGRES=1` прошёл на Windows. Успешны 1 268 из 1 269 тестов. Один тест пропущен из-за отсутствия права на symlink. NestJS, Fastify и Redis подтвердили HTTP 429 с Retry-After, отдельный лимит логина, успешный ответ после истечения окна и блокировку запросов при недоступном Redis.
+
 7 декабря 2026 года, [#647](https://github.com/Celtoman/astro-telekom/issues/647). Полный локальный `pnpm check --test-concurrency=2` с `LEAD_DEDUP_POSTGRES=1` прошёл на Windows. Успешны 1 267 из 1 268 тестов. Один тест пропущен из-за отсутствия права на symlink. На PostgreSQL 18 подтверждены подавление параллельного дубля, один outbox при повторе того же ключа, изоляция независимых ключей, откат и повтор после HTTP 503. В локальном замере с 10 000 синтетических заявок приём после прогрева занял p50 110,6 мс и p95 189,0 мс по девяти запросам. Ответ при двухсекундном ожидании блокировки получен через 2,06 с.
 
 7 декабря 2026 года, [#672](https://github.com/Celtoman/astro-telekom/issues/672). Полный локальный `pnpm check --test-concurrency=2` на Windows с Node 24.22.3 завершился успешно. Из 1 260 тестов прошли 1 259. Один тест пропущен из-за отсутствия права на symlink в Windows.
@@ -284,7 +286,7 @@ OG-сценарий в `tests/web-build-data.test.mjs` дополнительн�
 
 | Файл | Что проверяет |
 | --- | --- |
-| `tests/rate-limit-request-target.test.cjs` | Реальный установленный Fastify/@fastify/rate-limit и raw TCP POST: origin/absolute targets делят строгие лимиты, excess 429 не достигает handler, buckets изолированы; dot/percent raw path сохраняется. |
+| `tests/rate-limit-request-target.test.cjs` | Реальный установленный Fastify/@fastify/rate-limit и raw TCP POST: origin/absolute targets делят строгие лимиты, excess 429 не достигает handler, buckets изолированы; dot/percent raw path сохраняется. Через NestJS и реальный Redis проверяются ответ `429` и `Retry-After`, отдельный лимит логина, возобновление после истечения окна и блокировка вызова обработчика при недоступном Redis. |
 | `tests/request-body-limits.test.cjs` | Интеграция Nest/Fastify проверяет `413` при превышении публичного лимита, в том числе при потоковой передаче, и отдельного лимита заявки. Проверяет раннюю аутентификацию импорта и совместимость большого JSON с cookie-сессией. |
 | `tests/xlsx-import-archive.test.cjs` | Проверяет лимит отдельной XML-части и общий лимит распаковки XLSX, а также проверку размеров листа по объявленному диапазону и координатам ячеек до табличного парсера. |
 | `tests/admin-navigation-performance.test.mjs` | Совпадающие одновременные GET объединяются, завершённые/после mutation/401 остаются свежими; Обычные ссылки и React Aria menu используют один dirty guard. Проверяются Back/Forward, отмена и подтверждение, позиции прокрутки, отдельные документы, прямой HTML каждого рабочего маршрута с тем же заголовком и резервный переход при смене версии. Preview сохраняет отдельную границу CSP. |

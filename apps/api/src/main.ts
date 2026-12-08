@@ -8,7 +8,7 @@ import { AdminTokenGuard } from './admin-token.guard';
 import { AppModule } from './module';
 import { ADMIN_CORS_METHODS } from './cors-options';
 import { configureRequestBodyLimits, PUBLIC_BODY_LIMIT } from './request-body-limits';
-import { createGlobalValidationPipe, rateLimitForPath, rateLimitKeyForRequest, rateLimitWindow } from './security-options';
+import { createGlobalValidationPipe, createRateLimitOptions } from './security-options';
 import { ServingPublicationInterceptor } from './serving-publication-context';
 
 async function bootstrap() {
@@ -26,15 +26,7 @@ async function bootstrap() {
     ? new IORedis(process.env.REDIS_URL, { connectTimeout: 1_000, maxRetriesPerRequest: 1, enableOfflineQueue: false })
     : undefined;
   rateLimitRedis?.on('error', () => undefined);
-  await app.register(fastifyRateLimit, {
-    global: true,
-    redis: rateLimitRedis,
-    max: (request) => rateLimitForPath(request.url),
-    keyGenerator: (request) => rateLimitKeyForRequest(request.url, request.ip),
-    timeWindow: rateLimitWindow(),
-    skipOnError: false,
-    enableDraftSpec: true,
-  });
+  await app.register(fastifyRateLimit, createRateLimitOptions(rateLimitRedis));
   if (rateLimitRedis) {
     app.getHttpAdapter().getInstance().addHook('onClose', async () => {
       await rateLimitRedis.quit();

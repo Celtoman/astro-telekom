@@ -148,9 +148,7 @@ test('API bootstrap registers the global validation pipe and patched Fastify rat
   const source = readFileSync(join(__dirname, '..', 'apps', 'api', 'src', 'main.ts'), 'utf8');
   const productionCompose = readFileSync(join(__dirname, '..', 'docker-compose.prod.yml'), 'utf8');
   assert.match(source, /useGlobalPipes\(createGlobalValidationPipe\(\)\)/);
-  assert.match(source, /register\(fastifyRateLimit/);
-  assert.match(source, /keyGenerator:\s*\(request\)\s*=>\s*rateLimitKeyForRequest\(request\.url, request\.ip\)/);
-  assert.match(source, /skipOnError:\s*false/);
+  assert.match(source, /register\(fastifyRateLimit,\s*createRateLimitOptions\(rateLimitRedis\)\)/);
   assert.match(source, /trustProxy:/);
   assert.match(productionCompose, /api:[\s\S]*?TRUST_PROXY:\s*["']true["']/);
 });

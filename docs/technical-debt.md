@@ -374,5 +374,5 @@
 | ID | Issue | Суть |
 | --- | --- | --- |
 | #625 | [#625](https://github.com/Celtoman/astro-telekom/issues/625) ✅ | Восстановление защищённой витрины после HTTP 503 |
-| #650 | [#650](https://github.com/Celtoman/astro-telekom/issues/650) 🟢 | Превышение Redis rate limit возвращает HTTP 500 вместо 429 |
+| #650 | [#650](https://github.com/Celtoman/astro-telekom/issues/650) ✅ | Исчерпание лимита возвращает HTTP 429 с Retry-After. Ошибка Redis блокирует запрос |
 | #651 | [#651](https://github.com/Celtoman/astro-telekom/issues/651) ✅ | Нехватка дискового места при подготовке CODE на Coolify |
