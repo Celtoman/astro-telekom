@@ -1,0 +1,1044 @@
+{
+  "catalogSha256": "5f817cd56af7d933522cdfdd4116d0109d67f0daea2385f70e7f567e8159e328",
+  "cities": 207,
+  "chromium": "145.0.7632.6",
+  "height": 844,
+  "cpuSlowdown": 4,
+  "latencyMs": 150,
+  "downloadBytesPerSec": 200000,
+  "uploadBytesPerSec": 93750,
+  "gzipLevel": 6,
+  "cache": "off",
+  "counter": "off",
+  "standBefore": {
+    "/": [
+      {
+        "lcpMs": 3576,
+        "fcpMs": 2036,
+        "cls": 0,
+        "element": "P"
+      },
+      {
+        "lcpMs": 3016,
+        "fcpMs": 2156,
+        "cls": 0,
+        "element": "P"
+      },
+      {
+        "lcpMs": 2372,
+        "fcpMs": 2372,
+        "cls": 0,
+        "element": "H1"
+      }
+    ],
+    "/kazan": [
+      {
+        "lcpMs": 2072,
+        "fcpMs": 2072,
+        "cls": 0,
+        "element": "P"
+      },
+      {
+        "lcpMs": 1884,
+        "fcpMs": 1884,
+        "cls": 0,
+        "element": "P"
+      },
+      {
+        "lcpMs": 2020,
+        "fcpMs": 2020,
+        "cls": 0,
+        "element": "P"
+      }
+    ]
+  },
+  "mobileTimings": {
+    "/": {
+      "before": {
+        "htmlBytes": 59768,
+        "cssBytes": 19569,
+        "nodes": 3250,
+        "runs": [
+          {
+            "lcpMs": 2868,
+            "fcpMs": 964,
+            "ttfbMs": 149.2,
+            "lastCssMs": 860.9,
+            "element": "P",
+            "cls": 0,
+            "parseHtmlMs": 186.45,
+            "layoutMs": 618.77,
+            "stylesMs": 212.99,
+            "parseHtmlMaxMs": 31.17,
+            "layoutMaxMs": 303.41,
+            "stylesMaxMs": 58.09
+          },
+          {
+            "lcpMs": 2756,
+            "fcpMs": 980,
+            "ttfbMs": 6.1,
+            "lastCssMs": 884.4,
+            "element": "P",
+            "cls": 0,
+            "parseHtmlMs": 137.12,
+            "layoutMs": 641.05,
+            "stylesMs": 183.46,
+            "parseHtmlMaxMs": 29.94,
+            "layoutMaxMs": 310.95,
+            "stylesMaxMs": 30.84
+          },
+          {
+            "lcpMs": 2096,
+            "fcpMs": 948,
+            "ttfbMs": 4.7,
+            "lastCssMs": 883.9,
+            "element": "P",
+            "cls": 0,
+            "parseHtmlMs": 119.29,
+            "layoutMs": 422.25,
+            "stylesMs": 134.9,
+            "parseHtmlMaxMs": 27.89,
+            "layoutMaxMs": 169.33,
+            "stylesMaxMs": 25.3
+          }
+        ],
+        "medianLcpMs": 2756
+      },
+      "after": {
+        "htmlBytes": 60183,
+        "cssBytes": 19569,
+        "nodes": 3250,
+        "runs": [
+          {
+            "lcpMs": 2240,
+            "fcpMs": 920,
+            "ttfbMs": 13.9,
+            "lastCssMs": 851,
+            "element": "P",
+            "cls": 0,
+            "parseHtmlMs": 138.53,
+            "layoutMs": 436.01,
+            "stylesMs": 160.96,
+            "parseHtmlMaxMs": 21.03,
+            "layoutMaxMs": 185.58,
+            "stylesMaxMs": 22.87
+          },
+          {
+            "lcpMs": 3052,
+            "fcpMs": 964,
+            "ttfbMs": 4.4,
+            "lastCssMs": 874.9,
+            "element": "P",
+            "cls": 0,
+            "parseHtmlMs": 133.4,
+            "layoutMs": 784.79,
+            "stylesMs": 211.85,
+            "parseHtmlMaxMs": 16.83,
+            "layoutMaxMs": 252.79,
+            "stylesMaxMs": 47.41
+          },
+          {
+            "lcpMs": 2076,
+            "fcpMs": 928,
+            "ttfbMs": 3.7,
+            "lastCssMs": 855.2,
+            "element": "P",
+            "cls": 0,
+            "parseHtmlMs": 123.9,
+            "layoutMs": 425.3,
+            "stylesMs": 123.07,
+            "parseHtmlMaxMs": 26.26,
+            "layoutMaxMs": 187.38,
+            "stylesMaxMs": 24.9
+          }
+        ],
+        "medianLcpMs": 2240
+      }
+    },
+    "/kazan": {
+      "before": {
+        "htmlBytes": 43000,
+        "cssBytes": 31907,
+        "nodes": 2678,
+        "runs": [
+          {
+            "lcpMs": 1232,
+            "fcpMs": 976,
+            "ttfbMs": 16.6,
+            "lastCssMs": 881.6,
+            "element": "P",
+            "cls": 0,
+            "parseHtmlMs": 69.39,
+            "layoutMs": 192.24,
+            "stylesMs": 54.01,
+            "parseHtmlMaxMs": 34.09,
+            "layoutMaxMs": 154.86,
+            "stylesMaxMs": 33.49,
+            "class": "hero-body"
+          },
+          {
+            "lcpMs": 1428,
+            "fcpMs": 968,
+            "ttfbMs": 4.2,
+            "lastCssMs": 883.3,
+            "element": "P",
+            "cls": 0,
+            "parseHtmlMs": 78.92,
+            "layoutMs": 364.43,
+            "stylesMs": 68.26,
+            "parseHtmlMaxMs": 19.87,
+            "layoutMaxMs": 332.39,
+            "stylesMaxMs": 42.78,
+            "class": "hero-body"
+          },
+          {
+            "lcpMs": 1200,
+            "fcpMs": 960,
+            "ttfbMs": 3.8,
+            "lastCssMs": 867.4,
+            "element": "P",
+            "cls": 0,
+            "parseHtmlMs": 78.46,
+            "layoutMs": 167.44,
+            "stylesMs": 56.8,
+            "parseHtmlMaxMs": 16.18,
+            "layoutMaxMs": 134.58,
+            "stylesMaxMs": 31.53,
+            "class": "hero-body"
+          }
+        ],
+        "medianLcpMs": 1232
+      },
+      "after": {
+        "htmlBytes": 43614,
+        "cssBytes": 31907,
+        "nodes": 2680,
+        "runs": [
+          {
+            "lcpMs": 1148,
+            "fcpMs": 980,
+            "ttfbMs": 10.9,
+            "lastCssMs": 883.5,
+            "element": "P",
+            "cls": 0,
+            "parseHtmlMs": 83.97,
+            "layoutMs": 147.47,
+            "stylesMs": 19.56,
+            "parseHtmlMaxMs": 21.06,
+            "layoutMaxMs": 103.62,
+            "stylesMaxMs": 8.83,
+            "class": "hero-body"
+          },
+          {
+            "lcpMs": 1196,
+            "fcpMs": 952,
+            "ttfbMs": 40.9,
+            "lastCssMs": 858.9,
+            "element": "P",
+            "cls": 0,
+            "parseHtmlMs": 83.58,
+            "layoutMs": 159.71,
+            "stylesMs": 64.54,
+            "parseHtmlMaxMs": 21.66,
+            "layoutMaxMs": 125.72,
+            "stylesMaxMs": 36.78,
+            "class": "hero-body"
+          },
+          {
+            "lcpMs": 1036,
+            "fcpMs": 940,
+            "ttfbMs": 4.8,
+            "lastCssMs": 868.9,
+            "element": "P",
+            "cls": 0,
+            "parseHtmlMs": 56.9,
+            "layoutMs": 77.62,
+            "stylesMs": 23.95,
+            "parseHtmlMaxMs": 14.01,
+            "layoutMaxMs": 53.38,
+            "stylesMaxMs": 14.62,
+            "class": "hero-body"
+          }
+        ],
+        "medianLcpMs": 1148
+      }
+    }
+  },
+  "diagnostic": {
+    "/": {
+      "after": {
+        "htmlBytes": 60183,
+        "cssBytes": 19569,
+        "nodes": 3250,
+        "runs": [
+          {
+            "lcpMs": 2240,
+            "fcpMs": 920,
+            "ttfbMs": 13.9,
+            "lastCssMs": 851,
+            "element": "P",
+            "cls": 0,
+            "parseHtmlMs": 138.53,
+            "layoutMs": 436.01,
+            "stylesMs": 160.96,
+            "parseHtmlMaxMs": 21.03,
+            "layoutMaxMs": 185.58,
+            "stylesMaxMs": 22.87
+          },
+          {
+            "lcpMs": 3052,
+            "fcpMs": 964,
+            "ttfbMs": 4.4,
+            "lastCssMs": 874.9,
+            "element": "P",
+            "cls": 0,
+            "parseHtmlMs": 133.4,
+            "layoutMs": 784.79,
+            "stylesMs": 211.85,
+            "parseHtmlMaxMs": 16.83,
+            "layoutMaxMs": 252.79,
+            "stylesMaxMs": 47.41
+          },
+          {
+            "lcpMs": 2076,
+            "fcpMs": 928,
+            "ttfbMs": 3.7,
+            "lastCssMs": 855.2,
+            "element": "P",
+            "cls": 0,
+            "parseHtmlMs": 123.9,
+            "layoutMs": 425.3,
+            "stylesMs": 123.07,
+            "parseHtmlMaxMs": 26.26,
+            "layoutMaxMs": 187.38,
+            "stylesMaxMs": 24.9
+          }
+        ],
+        "medianLcpMs": 2240
+      },
+      "picker": {
+        "htmlBytes": 50205,
+        "cssBytes": 19569,
+        "nodes": 2240,
+        "runs": [
+          {
+            "lcpMs": 2404,
+            "fcpMs": 928,
+            "ttfbMs": 12.6,
+            "lastCssMs": 837.9,
+            "element": "P",
+            "cls": 0,
+            "parseHtmlMs": 171.79,
+            "layoutMs": 461.74,
+            "stylesMs": 161.12,
+            "parseHtmlMaxMs": 52.31,
+            "layoutMaxMs": 159.02,
+            "stylesMaxMs": 20.38
+          },
+          {
+            "lcpMs": 2660,
+            "fcpMs": 976,
+            "ttfbMs": 4.1,
+            "lastCssMs": 855.5,
+            "element": "P",
+            "cls": 0,
+            "parseHtmlMs": 152.6,
+            "layoutMs": 609.48,
+            "stylesMs": 186.36,
+            "parseHtmlMaxMs": 27.86,
+            "layoutMaxMs": 204.48,
+            "stylesMaxMs": 24.64
+          },
+          {
+            "lcpMs": 2128,
+            "fcpMs": 896,
+            "ttfbMs": 3.8,
+            "lastCssMs": 827,
+            "element": "P",
+            "cls": 0,
+            "parseHtmlMs": 117.36,
+            "layoutMs": 457.36,
+            "stylesMs": 132.92,
+            "parseHtmlMaxMs": 14.61,
+            "layoutMaxMs": 191.38,
+            "stylesMaxMs": 25.12
+          }
+        ],
+        "medianLcpMs": 2404
+      },
+      "below-fold": {
+        "htmlBytes": 60183,
+        "cssBytes": 19628,
+        "nodes": 3250,
+        "runs": [
+          {
+            "lcpMs": 1992,
+            "fcpMs": 964,
+            "ttfbMs": 15.2,
+            "lastCssMs": 878.4,
+            "element": "P",
+            "cls": 0,
+            "parseHtmlMs": 138.63,
+            "layoutMs": 287.48,
+            "stylesMs": 109.81,
+            "parseHtmlMaxMs": 23.66,
+            "layoutMaxMs": 115.5,
+            "stylesMaxMs": 16.48
+          },
+          {
+            "lcpMs": 4628,
+            "fcpMs": 1124,
+            "ttfbMs": 14.3,
+            "lastCssMs": 910.5,
+            "element": "P",
+            "cls": 0,
+            "parseHtmlMs": 243.21,
+            "layoutMs": 1110.66,
+            "stylesMs": 266.45,
+            "parseHtmlMaxMs": 44.86,
+            "layoutMaxMs": 370.01,
+            "stylesMaxMs": 45.18
+          },
+          {
+            "lcpMs": 1812,
+            "fcpMs": 944,
+            "ttfbMs": 4.7,
+            "lastCssMs": 869.2,
+            "element": "P",
+            "cls": 0,
+            "parseHtmlMs": 125.9,
+            "layoutMs": 333.58,
+            "stylesMs": 84.53,
+            "parseHtmlMaxMs": 14.74,
+            "layoutMaxMs": 75.72,
+            "stylesMaxMs": 11.92
+          }
+        ],
+        "medianLcpMs": 1992
+      }
+    },
+    "/kazan": {
+      "after": {
+        "htmlBytes": 43614,
+        "cssBytes": 31907,
+        "nodes": 2680,
+        "runs": [
+          {
+            "lcpMs": 1148,
+            "fcpMs": 980,
+            "ttfbMs": 10.9,
+            "lastCssMs": 883.5,
+            "element": "P",
+            "cls": 0,
+            "parseHtmlMs": 83.97,
+            "layoutMs": 147.47,
+            "stylesMs": 19.56,
+            "parseHtmlMaxMs": 21.06,
+            "layoutMaxMs": 103.62,
+            "stylesMaxMs": 8.83,
+            "class": "hero-body"
+          },
+          {
+            "lcpMs": 1196,
+            "fcpMs": 952,
+            "ttfbMs": 40.9,
+            "lastCssMs": 858.9,
+            "element": "P",
+            "cls": 0,
+            "parseHtmlMs": 83.58,
+            "layoutMs": 159.71,
+            "stylesMs": 64.54,
+            "parseHtmlMaxMs": 21.66,
+            "layoutMaxMs": 125.72,
+            "stylesMaxMs": 36.78,
+            "class": "hero-body"
+          },
+          {
+            "lcpMs": 1036,
+            "fcpMs": 940,
+            "ttfbMs": 4.8,
+            "lastCssMs": 868.9,
+            "element": "P",
+            "cls": 0,
+            "parseHtmlMs": 56.9,
+            "layoutMs": 77.62,
+            "stylesMs": 23.95,
+            "parseHtmlMaxMs": 14.01,
+            "layoutMaxMs": 53.38,
+            "stylesMaxMs": 14.62,
+            "class": "hero-body"
+          }
+        ],
+        "medianLcpMs": 1148
+      },
+      "picker": {
+        "htmlBytes": 33570,
+        "cssBytes": 31907,
+        "nodes": 1670,
+        "runs": [
+          {
+            "lcpMs": 1184,
+            "fcpMs": 916,
+            "ttfbMs": 12.2,
+            "lastCssMs": 831.6,
+            "element": "P",
+            "cls": 0,
+            "parseHtmlMs": 69.56,
+            "layoutMs": 180.61,
+            "stylesMs": 76.64,
+            "parseHtmlMaxMs": 26.38,
+            "layoutMaxMs": 146.92,
+            "stylesMaxMs": 53.3,
+            "class": "hero-body"
+          },
+          {
+            "lcpMs": 1132,
+            "fcpMs": 904,
+            "ttfbMs": 3.6,
+            "lastCssMs": 825.3,
+            "element": "P",
+            "cls": 0,
+            "parseHtmlMs": 72.87,
+            "layoutMs": 153.69,
+            "stylesMs": 45.68,
+            "parseHtmlMaxMs": 23.88,
+            "layoutMaxMs": 120.91,
+            "stylesMaxMs": 24.9,
+            "class": "hero-body"
+          },
+          {
+            "lcpMs": 1304,
+            "fcpMs": 952,
+            "ttfbMs": 5,
+            "lastCssMs": 868.6,
+            "element": "P",
+            "cls": 0,
+            "parseHtmlMs": 79.61,
+            "layoutMs": 207.0,
+            "stylesMs": 53.43,
+            "parseHtmlMaxMs": 30.16,
+            "layoutMaxMs": 171.4,
+            "stylesMaxMs": 24.68,
+            "class": "hero-body"
+          }
+        ],
+        "medianLcpMs": 1184
+      },
+      "below-fold": {
+        "htmlBytes": 43614,
+        "cssBytes": 31966,
+        "nodes": 2680,
+        "runs": [
+          {
+            "lcpMs": 1108,
+            "fcpMs": 1012,
+            "ttfbMs": 11,
+            "lastCssMs": 912.2,
+            "element": "P",
+            "cls": 0,
+            "parseHtmlMs": 94.27,
+            "layoutMs": 95.43,
+            "stylesMs": 25.9,
+            "parseHtmlMaxMs": 40.63,
+            "layoutMaxMs": 54.03,
+            "stylesMaxMs": 17.2,
+            "class": "hero-body"
+          },
+          {
+            "lcpMs": 1756,
+            "fcpMs": 944,
+            "ttfbMs": 4.8,
+            "lastCssMs": 861.2,
+            "element": "P",
+            "cls": 0,
+            "parseHtmlMs": 69.76,
+            "layoutMs": 712.64,
+            "stylesMs": 100.5,
+            "parseHtmlMaxMs": 21.73,
+            "layoutMaxMs": 457.39,
+            "stylesMaxMs": 51.3,
+            "class": "hero-body"
+          },
+          {
+            "lcpMs": 1192,
+            "fcpMs": 968,
+            "ttfbMs": 5.9,
+            "lastCssMs": 879.9,
+            "element": "P",
+            "cls": 0,
+            "parseHtmlMs": 92.61,
+            "layoutMs": 190.7,
+            "stylesMs": 46.15,
+            "parseHtmlMaxMs": 39.93,
+            "layoutMaxMs": 156.22,
+            "stylesMaxMs": 25.49,
+            "class": "hero-body"
+          }
+        ],
+        "medianLcpMs": 1192
+      }
+    }
+  },
+  "network": {
+    "390": {
+      "dpr": 3,
+      "routes": {
+        "/": {
+          "before": {
+            "initialImageTransferBytes": 456877,
+            "scrolledImageTransferBytes": 2113019,
+            "scrolledImageBodyBytes": 2092319,
+            "scrolledCls": 0,
+            "overflowCssPx": 0,
+            "brokenImageCount": 0,
+            "fileTransferBytes": {
+              "domru-logo.png": 423011,
+              "movix-devices.png": 1298386,
+              "cinema-kinopoisk.png": 258458,
+              "cinema-start.png": 3890
+            },
+            "selected": [
+              "domru-logo.png|109|2071",
+              "movix-devices.png|310|1586",
+              "cinema-kinopoisk.png|80|2000",
+              "cinema-start.png|80|330"
+            ]
+          },
+          "after": {
+            "initialImageTransferBytes": 49280,
+            "scrolledImageTransferBytes": 299892,
+            "scrolledImageBodyBytes": 279192,
+            "scrolledCls": 0,
+            "overflowCssPx": 0,
+            "brokenImageCount": 0,
+            "fileTransferBytes": {
+              "domru-logo-336.webp": 15414,
+              "movix-devices-1080.webp": 140732,
+              "cinema-kinopoisk-264.webp": 10024,
+              "cinema-start-264.webp": 4448
+            },
+            "selected": [
+              "domru-logo-336.webp|109|108",
+              "movix-devices-1080.webp|310|310",
+              "cinema-kinopoisk-264.webp|80|88",
+              "cinema-start-264.webp|80|88"
+            ]
+          }
+        },
+        "/kazan": {
+          "before": {
+            "initialImageTransferBytes": 1789490,
+            "scrolledImageTransferBytes": 3392591,
+            "scrolledImageBodyBytes": 3374891,
+            "scrolledCls": 0,
+            "overflowCssPx": 0,
+            "brokenImageCount": 0,
+            "fileTransferBytes": {
+              "domru-logo.png": 423011,
+              "home-hero.png": 1336991,
+              "movix-devices.png": 1298386,
+              "cinema-kinopoisk.png": 258458,
+              "cinema-start.png": 3890
+            },
+            "selected": [
+              "domru-logo.png|109|2071",
+              "movix-devices.png|310|1586",
+              "cinema-kinopoisk.png|80|2000",
+              "cinema-start.png|80|330"
+            ]
+          },
+          "after": {
+            "initialImageTransferBytes": 44902,
+            "scrolledImageTransferBytes": 242473,
+            "scrolledImageBodyBytes": 225073,
+            "scrolledCls": 0,
+            "overflowCssPx": 0,
+            "brokenImageCount": 0,
+            "fileTransferBytes": {
+              "domru-logo-336.webp": 15414,
+              "movix-devices-1080.webp": 140732,
+              "cinema-kinopoisk-264.webp": 10024,
+              "cinema-start-264.webp": 4448
+            },
+            "selected": [
+              "domru-logo-336.webp|109|108",
+              "movix-devices-1080.webp|310|310",
+              "cinema-kinopoisk-264.webp|80|88",
+              "cinema-start-264.webp|80|88"
+            ]
+          }
+        }
+      }
+    },
+    "620": {
+      "dpr": 2,
+      "routes": {
+        "/": {
+          "before": {
+            "initialImageTransferBytes": 456877,
+            "scrolledImageTransferBytes": 2113019,
+            "scrolledImageBodyBytes": 2092319,
+            "scrolledCls": 0,
+            "overflowCssPx": 0,
+            "brokenImageCount": 0,
+            "fileTransferBytes": {
+              "domru-logo.png": 423011,
+              "movix-devices.png": 1298386,
+              "cinema-kinopoisk.png": 258458,
+              "cinema-start.png": 3890
+            },
+            "selected": [
+              "domru-logo.png|109|2071",
+              "movix-devices.png|540|1586",
+              "cinema-kinopoisk.png|80|2000",
+              "cinema-start.png|80|330"
+            ]
+          },
+          "after": {
+            "initialImageTransferBytes": 42864,
+            "scrolledImageTransferBytes": 286924,
+            "scrolledImageBodyBytes": 266824,
+            "scrolledCls": 0,
+            "overflowCssPx": 0,
+            "brokenImageCount": 0,
+            "fileTransferBytes": {
+              "domru-logo-224.webp": 8998,
+              "movix-devices-1080.webp": 140732,
+              "cinema-kinopoisk-176.webp": 6436,
+              "cinema-start-176.webp": 3110
+            },
+            "selected": [
+              "domru-logo-224.webp|109|109",
+              "movix-devices-1080.webp|540|540",
+              "cinema-kinopoisk-176.webp|80|88",
+              "cinema-start-176.webp|80|88"
+            ]
+          }
+        },
+        "/kazan": {
+          "before": {
+            "initialImageTransferBytes": 1789490,
+            "scrolledImageTransferBytes": 3392591,
+            "scrolledImageBodyBytes": 3374891,
+            "scrolledCls": 0,
+            "overflowCssPx": 0,
+            "brokenImageCount": 0,
+            "fileTransferBytes": {
+              "domru-logo.png": 423011,
+              "home-hero.png": 1336991,
+              "movix-devices.png": 1298386,
+              "cinema-kinopoisk.png": 258458,
+              "cinema-start.png": 3890
+            },
+            "selected": [
+              "domru-logo.png|109|2071",
+              "movix-devices.png|540|1586",
+              "cinema-kinopoisk.png|80|2000",
+              "cinema-start.png|80|330"
+            ]
+          },
+          "after": {
+            "initialImageTransferBytes": 38486,
+            "scrolledImageTransferBytes": 231814,
+            "scrolledImageBodyBytes": 214114,
+            "scrolledCls": 0,
+            "overflowCssPx": 0,
+            "brokenImageCount": 0,
+            "fileTransferBytes": {
+              "domru-logo-224.webp": 8998,
+              "movix-devices-1080.webp": 140732,
+              "cinema-kinopoisk-176.webp": 6436,
+              "cinema-start-176.webp": 3110
+            },
+            "selected": [
+              "domru-logo-224.webp|109|109",
+              "movix-devices-1080.webp|540|540",
+              "cinema-kinopoisk-176.webp|80|88",
+              "cinema-start-176.webp|80|88"
+            ]
+          }
+        }
+      }
+    },
+    "621": {
+      "dpr": 2,
+      "routes": {
+        "/": {
+          "before": {
+            "initialImageTransferBytes": 1431775,
+            "scrolledImageTransferBytes": 3088845,
+            "scrolledImageBodyBytes": 3067545,
+            "scrolledCls": 0,
+            "overflowCssPx": 0,
+            "brokenImageCount": 0,
+            "fileTransferBytes": {
+              "domru-logo.png": 423011,
+              "address-house.png": 974819,
+              "movix-devices.png": 1298386,
+              "cinema-kinopoisk.png": 258458,
+              "cinema-start.png": 3890
+            },
+            "selected": [
+              "domru-logo.png|146|2071",
+              "address-house.png|200|1402",
+              "movix-devices.png|525|1586",
+              "cinema-kinopoisk.png|80|2000",
+              "cinema-start.png|80|330",
+              "domru-logo.png|109|2071"
+            ]
+          },
+          "after": {
+            "initialImageTransferBytes": 92997,
+            "scrolledImageTransferBytes": 339611,
+            "scrolledImageBodyBytes": 318311,
+            "scrolledCls": 0,
+            "overflowCssPx": 0,
+            "brokenImageCount": 0,
+            "fileTransferBytes": {
+              "domru-logo-336.webp": 15414,
+              "address-house-640.webp": 43638,
+              "movix-devices-1080.webp": 140732,
+              "cinema-kinopoisk-176.webp": 6436,
+              "cinema-start-176.webp": 3110
+            },
+            "selected": [
+              "domru-logo-336.webp|146|150",
+              "address-house-640.webp|200|320",
+              "movix-devices-1080.webp|525|524",
+              "cinema-kinopoisk-176.webp|80|88",
+              "cinema-start-176.webp|80|88",
+              "domru-logo-336.webp|109|150"
+            ]
+          }
+        },
+        "/kazan": {
+          "before": {
+            "initialImageTransferBytes": 1787369,
+            "scrolledImageTransferBytes": 3396262,
+            "scrolledImageBodyBytes": 3377962,
+            "scrolledCls": 0,
+            "overflowCssPx": 0,
+            "brokenImageCount": 0,
+            "fileTransferBytes": {
+              "domru-logo.png": 423011,
+              "home-hero.png": 1336991,
+              "movix-devices.png": 1298386,
+              "cinema-kinopoisk.png": 258458,
+              "cinema-start.png": 3890
+            },
+            "selected": [
+              "domru-logo.png|146|2071",
+              "home-hero.png|525|1448",
+              "movix-devices.png|525|1586",
+              "cinema-kinopoisk.png|80|2000",
+              "cinema-start.png|80|330",
+              "domru-logo.png|109|2071"
+            ]
+          },
+          "after": {
+            "initialImageTransferBytes": 95645,
+            "scrolledImageTransferBytes": 294765,
+            "scrolledImageBodyBytes": 276165,
+            "scrolledCls": 0,
+            "overflowCssPx": 0,
+            "brokenImageCount": 0,
+            "fileTransferBytes": {
+              "domru-logo-336.webp": 15414,
+              "home-hero-1080.webp": 52864,
+              "movix-devices-1080.webp": 140732,
+              "cinema-kinopoisk-176.webp": 6436,
+              "cinema-start-176.webp": 3110
+            },
+            "selected": [
+              "domru-logo-336.webp|146|150",
+              "home-hero-1080.webp|525|524",
+              "movix-devices-1080.webp|525|524",
+              "cinema-kinopoisk-176.webp|80|88",
+              "cinema-start-176.webp|80|88",
+              "domru-logo-336.webp|109|150"
+            ]
+          }
+        }
+      }
+    },
+    "1440": {
+      "dpr": 1,
+      "routes": {
+        "/": {
+          "before": {
+            "initialImageTransferBytes": 1443026,
+            "scrolledImageTransferBytes": 3088944,
+            "scrolledImageBodyBytes": 3067644,
+            "scrolledCls": 0,
+            "overflowCssPx": 0,
+            "brokenImageCount": 0,
+            "fileTransferBytes": {
+              "domru-logo.png": 423011,
+              "address-house.png": 974819,
+              "movix-devices.png": 1298386,
+              "cinema-kinopoisk.png": 258458,
+              "cinema-start.png": 3890
+            },
+            "selected": [
+              "domru-logo.png|158|2071",
+              "address-house.png|320|1402",
+              "movix-devices.png|750|1586",
+              "movix-devices.svg|64|64",
+              "cinema-kinopoisk.png|88|2000",
+              "cinema-start.png|88|330",
+              "domru-logo.png|152|2071"
+            ]
+          },
+          "after": {
+            "initialImageTransferBytes": 73752,
+            "scrolledImageTransferBytes": 303612,
+            "scrolledImageBodyBytes": 282312,
+            "scrolledCls": 9.427933561523609e-08,
+            "overflowCssPx": 0,
+            "brokenImageCount": 0,
+            "fileTransferBytes": {
+              "domru-logo-224.webp": 8998,
+              "address-house-320.webp": 19558,
+              "movix-devices-1080.webp": 140732,
+              "cinema-kinopoisk-88.webp": 2328,
+              "cinema-start-88.webp": 1616
+            },
+            "selected": [
+              "domru-logo-224.webp|158|150",
+              "address-house-320.webp|320|320",
+              "movix-devices-1080.webp|750|750",
+              "movix-devices.svg|64|64",
+              "cinema-kinopoisk-88.webp|88|88",
+              "cinema-start-88.webp|88|88",
+              "domru-logo-224.webp|152|150"
+            ]
+          }
+        },
+        "/kazan": {
+          "before": {
+            "initialImageTransferBytes": 1787369,
+            "scrolledImageTransferBytes": 3398053,
+            "scrolledImageBodyBytes": 3379153,
+            "scrolledCls": 0,
+            "overflowCssPx": 0,
+            "brokenImageCount": 0,
+            "fileTransferBytes": {
+              "domru-logo.png": 423011,
+              "home-hero.png": 1336991,
+              "movix-devices.png": 1298386,
+              "cinema-kinopoisk.png": 258458,
+              "cinema-start.png": 3890
+            },
+            "selected": [
+              "domru-logo.png|158|2071",
+              "home-hero.png|544|1448",
+              "movix-devices.png|750|1586",
+              "movix-devices.svg|64|64",
+              "cinema-kinopoisk.png|88|2000",
+              "cinema-start.png|88|330",
+              "domru-logo.png|152|2071"
+            ]
+          },
+          "after": {
+            "initialImageTransferBytes": 65881,
+            "scrolledImageTransferBytes": 260507,
+            "scrolledImageBodyBytes": 241607,
+            "scrolledCls": 0,
+            "overflowCssPx": 0,
+            "brokenImageCount": 0,
+            "fileTransferBytes": {
+              "domru-logo-224.webp": 8998,
+              "home-hero-720.webp": 29516,
+              "movix-devices-1080.webp": 140732,
+              "cinema-kinopoisk-88.webp": 2328,
+              "cinema-start-88.webp": 1616
+            },
+            "selected": [
+              "domru-logo-224.webp|158|150",
+              "home-hero-720.webp|544|544",
+              "movix-devices-1080.webp|750|750",
+              "movix-devices.svg|64|64",
+              "cinema-kinopoisk-88.webp|88|88",
+              "cinema-start-88.webp|88|88",
+              "domru-logo-224.webp|152|150"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "quality": [
+    {
+      "asset": "domru-logo",
+      "variant": 224,
+      "compareWidth": 109,
+      "psnrWhiteDb": 41.75
+    },
+    {
+      "asset": "domru-logo",
+      "variant": 224,
+      "compareWidth": 224,
+      "psnrWhiteDb": 41.52
+    },
+    {
+      "asset": "home-hero",
+      "variant": 1080,
+      "compareWidth": 520,
+      "psnrWhiteDb": 47.3
+    },
+    {
+      "asset": "home-hero",
+      "variant": 1080,
+      "compareWidth": 1080,
+      "psnrWhiteDb": 44.9
+    },
+    {
+      "asset": "movix-devices",
+      "variant": 720,
+      "compareWidth": 310,
+      "psnrWhiteDb": 41.35
+    },
+    {
+      "asset": "movix-devices",
+      "variant": 720,
+      "compareWidth": 720,
+      "psnrWhiteDb": 37.5
+    },
+    {
+      "asset": "address-house",
+      "variant": 640,
+      "compareWidth": 240,
+      "psnrWhiteDb": 46.01
+    },
+    {
+      "asset": "address-house",
+      "variant": 640,
+      "compareWidth": 640,
+      "psnrWhiteDb": 43.49
+    },
+    {
+      "asset": "cinema-kinopoisk",
+      "variant": 176,
+      "compareWidth": 80,
+      "psnrWhiteDb": 32.28
+    },
+    {
+      "asset": "cinema-kinopoisk",
+      "variant": 176,
+      "compareWidth": 176,
+      "psnrWhiteDb": 29.43
+    },
+    {
+      "asset": "cinema-start",
+      "variant": 176,
+      "compareWidth": 80,
+      "psnrWhiteDb": 33.77
+    },
+    {
+      "asset": "cinema-start",
+      "variant": 176,
+      "compareWidth": 176,
+      "psnrWhiteDb": 31.48
+    }
+  ]
+}
