@@ -195,6 +195,10 @@ test('the new release snapshot serves the renamed cookie policy and omits covera
   assert.ok(home.match(/<footer[\s\S]*?<\/footer>/)?.[0].includes('href="/' + cookieSlug + '"'));
   const policy = await readFile(join(dist, cookieSlug, 'index.html'), 'utf8');
   assert.ok(policy.includes('rel="canonical" href="' + origin.href + cookieSlug + '"'));
+  const privacy = await readFile(join(dist, 'politika-konfidencialnosti/index.html'), 'utf8');
+  const stylesheets = html => Array.from(html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g), match => match[1]).sort();
+  assert.ok(stylesheets(policy).length > 0);
+  assert.deepEqual(stylesheets(policy), stylesheets(privacy));
   const consent = await readFile(join(dist, 'soglasie-na-obrabotku-personalnyh-dannyh/index.html'), 'utf8');
   assert.ok(consent.includes(origin.href + cookieSlug));
   const sitemap = await readFile(join(dist, 'sitemap-pages.xml'), 'utf8');

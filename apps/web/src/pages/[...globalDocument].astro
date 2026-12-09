@@ -1,0 +1,17 @@
+---
+import GlobalPage from '../components/GlobalPage.astro';
+import { loadSiteData } from '../data/site';
+
+export async function getStaticPaths() {
+  const { globalPages } = await loadSiteData();
+  return globalPages.flatMap(({ type, slug }) =>
+    type === 'COOKIE_POLICY' || type === 'COVERAGE'
+      ? [{ params: { globalDocument: slug }, props: { type } }]
+      : []
+  );
+}
+
+const { type } = Astro.props;
+---
+
+<GlobalPage {type} />
