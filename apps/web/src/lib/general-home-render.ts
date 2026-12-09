@@ -2,7 +2,7 @@ import type { GeneralHomeDataByType } from '../../../api/src/general-home-model.
 import { safeHomeUrl } from '../data/general-home.ts';
 import { callbackMinutesLabel, publicPhoneLabel } from './public-display.ts';
 
-import { placementImage, type ImagePlacementOptions } from './placement-image.ts';
+import { placementImage, staticImageVariants, type ImagePlacementOptions } from './placement-image.ts';
 import type { SiteMediaSlot } from '../../../api/src/site-media-placements.ts';
 
 export interface HomeRenderOptions extends ImagePlacementOptions { placementScope?: 'home' | 'cityHome'; interactive?: boolean; tariffHref?: string | null; movixAvailable?: boolean; callbackWithinMinutes?: number; firstFaqOpen?: boolean; faqPhoneLinks?: readonly string[]; faqAnswerRenderer?: (value:string)=>string }
@@ -11,6 +11,19 @@ export interface HomeDirectoryCity { id?: string; slug: string; name: string; re
 export interface HomeHelpRenderOptions extends HomeContactRenderOptions { apiUrl?: string; siteSlug?: string; callbackNote?: string }
 export const homeHtml = (value: unknown): string => String(value ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
 const resolveAsset = (path: string, options: HomeRenderOptions) => homeHtml((options.asset ?? (value => value))(safeHomeUrl(path)));
+/** Responsive attributes for known static sources or the exact editorial variants of this use. */
+export function renderImageSources(
+  path: string, sizes: string, asset: (src: string) => string = src => src,
+  originalWidth?: number, variants: readonly { src: string; width: number }[] | undefined = staticImageVariants(path),
+) {
+  if (!variants?.length) return '';
+  const candidates = variants.map(v => `${asset(v.src)} ${v.width}w`);
+  if (originalWidth && variants[variants.length - 1].width < originalWidth) {
+    candidates.push(`${asset(path)} ${originalWidth}w`);
+  }
+  return ` srcset="${homeHtml(candidates.join(', '))}" sizes="${homeHtml(sizes)}"`;
+}
+
 export function renderPlacement(slot: SiteMediaSlot, path: string, alt: string, width: number, height: number, sizes: string, options: HomeRenderOptions, lazy = true) {
   const img = placementImage(slot, safeHomeUrl(path), alt, options);
   const dimensions = options.mediaPlacements?.[slot] ? img.dimensions : undefined;

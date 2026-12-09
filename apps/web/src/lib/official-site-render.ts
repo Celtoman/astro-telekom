@@ -1,6 +1,6 @@
 import copy from './official-site-copy.json' with {type:'json'};
 import {OFFICIAL_SITE_ANCHORS, type OfficialSiteImageSlot, type OfficialSitePageContent} from '../../../api/src/official-site-page-model.ts';
-import {homeHtml as html, renderHomeFaq} from './general-home-render.ts';
+import {homeHtml as html, renderHomeFaq, renderImageSources} from './general-home-render.ts';
 import dimensions from './official-site-image-dimensions.json' with {type:'json'};
 import {publicPhoneLabel} from './public-display.ts';
 interface Node {n:string;t:string;text?:string;runs?:{s:string;b:boolean;u?:string}[];c?:Node[]}
@@ -15,7 +15,10 @@ function view(content:OfficialSitePageContent,options:OfficialSiteRenderOptions)
  const link=(s:string,u:string)=>options.interactive===false?`<a aria-disabled="true">${html(s)}</a>`:`<a href="${html(u)}"${u.startsWith('https:')?' target="_blank" rel="noopener"':''}>${html(s)}</a>`;
  const rich=(n:Node)=>n.runs?.map(r=>r.u?link(r.s,r.u==='https://tarify-dom.ru/lichnyy-kabinet-dom-ru'?'/lichnyy-kabinet-dom-ru':r.u):r.b?`<strong>${html(r.s)}</strong>`:html(r.s)).join('')??html(n.text||'');
  const p=(n:Node)=>`<p>${rich(n)}</p>`;
- const figure=(slot:OfficialSiteImageSlot,scroll=false)=>{const image=content.images[slot],size=dimensions[slot];return `<figure class="official-figure official-${slot==='hero'?'hero-figure':slot}"><div class="official-image-window"${scroll?` tabindex="0" role="region" aria-label="${html(image.alt)}" data-official-scroll="${slot}"`:''}><img data-official-image="${slot}" src="${html((options.asset??(p=>p))(image.src))}" width="${size.width}" height="${size.height}" alt="${html(image.alt)}" ${slot==='hero'?'fetchpriority="high"':'loading="lazy"'} decoding="async"></div>${slot==='hero'?'':`<figcaption>${html(image.caption||'')}</figcaption>`}</figure>`;};
+ const figure=(slot:OfficialSiteImageSlot,scroll=false)=>{const image=content.images[slot],size=dimensions[slot];
+  const sizes=slot==='hero'?'(max-width: 1100px) 100vw, min(46vw, 610px)':'auto, 100vw';
+  const sources=renderImageSources(image.src,sizes,options.asset,size.width);
+  return `<figure class="official-figure official-${slot==='hero'?'hero-figure':slot}"><div class="official-image-window"${scroll?` tabindex="0" role="region" aria-label="${html(image.alt)}" data-official-scroll="${slot}"`:''}><img data-official-image="${slot}" src="${html((options.asset??(p=>p))(image.src))}"${sources} width="${size.width}" height="${size.height}" alt="${html(image.alt)}" ${slot==='hero'?'fetchpriority="high"':'loading="lazy"'} decoding="async"></div>${slot==='hero'?'':`<figcaption>${html(image.caption||'')}</figcaption>`}</figure>`;};
  const section=(key:string,title:string,body:string,extra='')=>`<section class="home-block official-section ${extra}" data-official-block="${key}" aria-labelledby="official-${key}"><h2 id="official-${key}" tabindex="-1">${html(title)}</h2>${body}</section>`;
  const cards=(items:Node[][],key:string)=>`<div class="official-card-group official-${key}-cards"><p class="official-swipe-hint" aria-hidden="true">${items.length} ${items.length===3?'карточки':'карточек'} · Листайте →</p><div class="official-cards" tabindex="0" role="region" aria-label="${key==='services'?'Предложения провайдера':'Дополнительные услуги'}" data-official-scroll="${key}">${items.map(row=>`<article class="official-card">${row.map((n,i)=>row.length>1&&i===0?`<h3>${rich(n)}</h3>`:p(n)).join('')}</article>`).join('')}</div></div>`;
  return {link,rich,p,figure,section,cards};

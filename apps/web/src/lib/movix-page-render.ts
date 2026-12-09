@@ -1,6 +1,6 @@
 import { movixCatalogV1, movixComparisonGroups } from '../../../api/src/movix-catalog-v1.ts';
 import { movixModelKeys, type MovixModelKey, type MovixPageContent } from '../../../api/src/movix-page-model.ts';
-import { homeHtml, renderHomeFaq } from './general-home-render.ts';
+import { homeHtml, renderImageSources, renderHomeFaq } from './general-home-render.ts';
 
 export const movixAssetsV1 = '/images/movix/v1';
 const featureAssets = { voice: 'voice', android: 'android', parental: 'parental', ultraHd: 'ultra-hd', bluetooth: 'bluetooth' } as const;
@@ -28,8 +28,12 @@ interface Options { asset: (path: string) => string; interactive?: boolean; phon
 const e = homeHtml;
 const assetPath = (name: string) => `${movixAssetsV1}/${name}.webp`;
 const asset = (o: Options, name: string) => e(o.asset(assetPath(name)));
+// These illustrations use layout dimensions smaller than their source canvas.
+const sourceWidths: Record<string, number> = { 'about-devices': 1277, 'about-films': 1280, 'ultra-hd': 1280 };
 function image(o: Options, name: string, alt: string, width: number, height: number, eager = false) {
-  return `<img src="${asset(o, name)}" alt="${e(alt)}" width="${width}" height="${height}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+  const sizes = eager ? '(max-width: 1100px) calc(100vw - 32px), min(49vw, 700px)' : 'auto, (max-width: 620px) 100vw, 50vw';
+  const sources = renderImageSources(assetPath(name), sizes, o.asset, sourceWidths[name] ?? width);
+  return `<img src="${asset(o, name)}"${sources} alt="${e(alt)}" width="${width}" height="${height}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 }
 function actionLink(o: Options, id: string, label: string, primary = false) {
   return `<a class="${primary ? 'movix-primary' : 'movix-link'}" ${o.interactive === false ? 'aria-disabled="true"' : `href="#${id}"`}>${e(label)}${primary ? '' : icon(o, 'arrow', 16)}</a>`;

@@ -6,7 +6,7 @@ import type { SupportPageContent } from '../../../api/src/support-page-model.ts'
 
 import type { SitePublicDisplay } from '../../../api/src/site-public-display-model.ts';
 import assets from './support-asset-manifest.json' with { type: 'json' };
-import { homeHtml as html, renderHomeFaq } from './general-home-render.ts';
+import { homeHtml as html, renderHomeFaq, renderImageSources } from './general-home-render.ts';
 import { publicDisplayForCatalog, publicPhoneLabel } from './public-display.ts';
 import { renderBreadcrumbs } from './breadcrumb-render.ts';
 
@@ -27,12 +27,19 @@ function view(c: SupportPageContent, site: SupportSite, city: SupportCity, optio
   const inline = (value:string) => supportTextRuns(value).map(run=>{const label=run.bold?'<strong>'+text(run.text)+'</strong>':text(run.text);return run.target?'<a'+(options.interactive===false?' aria-disabled="true"':' href="'+html(href(targetHref(run.target)))+'"')+'>'+label+'</a>':label;}).join('');
   const rich = (path:string) => inline(supportValue(c,path) as string);
   const p = (path: string, cls='') => '<p' + (cls ? ' class="'+cls+'"' : '') + '>'+rich(path)+'</p>';
-  const icon = (key: keyof typeof assets, cls='') => { const a=assets[key]; return '<img'+(cls?' class="'+cls+'"':'')+' src="'+html(asset(a.src))+'" width="'+a.width+'" height="'+a.height+'" alt="" loading="lazy" decoding="async">'; };
+  const icon = (key: keyof typeof assets, cls='') => {
+    const a=assets[key];
+    // The approved static brand is byte-identical to the shared header logo.
+    const sources=key==='brand'?renderImageSources('/images/figma/domru-logo.png','155px',asset):'';
+    return '<img'+(cls?' class="'+cls+'"':'')+' src="'+html(asset(a.src))+'"'+sources+' width="'+a.width+'" height="'+a.height+'" alt="" loading="lazy" decoding="async">';
+  };
   const img = (slot: keyof typeof assets, image: SupportImage, cropped=false) => {
     const variants=image.assetId?options.media?.[newsMediaUseKey({assetId:image.assetId,alt:image.alt,...(cropped?{crop:image.crop}:{})},'body')]:undefined;
     if(image.assetId&&!variants?.length)throw new Error('Не найдено подготовленное изображение поддержки: '+slot);
     const a=variants?.at(-1)??assets[slot];
-    return '<img data-support-image="'+slot+'"'+(cropped?' data-support-repeat=""':'')+(cropped&&image.assetId?' class="support-prepared-crop"':'')+' src="'+html(asset(variants?.at(-1)?.src??image.src))+'" width="'+a.width+'" height="'+a.height+'" alt="'+html(image.alt)+'" loading="lazy" decoding="async">';
+    const source=variants?.at(-1)?.src??image.src;
+    const sources=renderImageSources(source,'auto, (max-width: 620px) 100vw, 50vw',asset,a.width,variants);
+    return '<img data-support-image="'+slot+'"'+(cropped?' data-support-repeat=""':'')+(cropped&&image.assetId?' class="support-prepared-crop"':'')+' src="'+html(asset(source))+'"'+sources+' width="'+a.width+'" height="'+a.height+'" alt="'+html(image.alt)+'" loading="lazy" decoding="async">';
   };
   const figure = (slot: keyof typeof assets, image: SupportImage, cls='', crop='') => '<figure class="support-figure '+cls+'"><div class="support-image-window '+crop+'">'+img(slot,image,slot!=='phone'&&SUPPORT_CROP_SLOTS.includes(slot as SupportImageSlot))+'</div><figcaption>'+text(image.caption)+'</figcaption></figure>';
   const h = (s:string,level=3) => '<h'+level+'>'+text(s)+'</h'+level+'>';

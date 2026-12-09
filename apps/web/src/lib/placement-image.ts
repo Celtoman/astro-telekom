@@ -5,6 +5,10 @@ import type { SiteMediaSlot } from '../../../api/src/site-media-placements.ts';
 interface Variant { src: string; width: number; height: number }
 const rasterVariants: Record<string, Variant[]> = defaults;
 
+export function staticImageVariants(path: string) {
+  return rasterVariants[path];
+}
+
 export interface ImagePlacementOptions {
   asset?: (src: string) => string;
   mediaPlacements?: PublishedSiteMedia;

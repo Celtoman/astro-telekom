@@ -1,7 +1,7 @@
 import copy from './account-copy.json' with { type: 'json' };
 import dimensions from './account-image-dimensions.json' with { type: 'json' };
 import { ACCOUNT_ANCHORS, ACCOUNT_STORES, type AccountImageSlot, type AccountPageContent } from '../../../api/src/account-page-model.ts';
-import { homeHtml as html, renderHomeFaq } from './general-home-render.ts';
+import { homeHtml as html, renderImageSources, renderHomeFaq } from './general-home-render.ts';
 import { publicPhoneLabel } from './public-display.ts';
 
 export interface AccountRenderOptions { asset?: (path: string) => string; interactive?: boolean; includeFaq?: boolean }
@@ -17,7 +17,8 @@ function view(content: AccountPageContent, site: AccountSite, options: AccountRe
   const linked = (value: string, phrase: string, href: string) => html(text(value)).replace(html(text(phrase)), link(text(phrase), href));
   const figure = (slot: AccountImageSlot, classes = '') => {
     const image = content.images[slot], size = dimensions[slot];
-    return `<figure class="account-figure account-image-${slot} ${classes}"><img data-account-image="${slot}" src="${html(asset(image.src))}" alt="${html(image.alt)}" width="${size.width}" height="${size.height}"${slot === 'heroLogin' ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">${image.caption ? `<figcaption>${html(image.caption)}</figcaption>` : ''}</figure>`;
+    const sources = renderImageSources(image.src, 'auto, 100vw', asset, size.width);
+    return `<figure class="account-figure account-image-${slot} ${classes}"><img data-account-image="${slot}" src="${html(asset(image.src))}"${sources} alt="${html(image.alt)}" width="${size.width}" height="${size.height}"${slot === 'heroLogin' ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">${image.caption ? `<figcaption>${html(image.caption)}</figcaption>` : ''}</figure>`;
   };
   const important = (value: string) => `<aside class="account-important"><div class="account-important-heading"><span><img src="${html(asset('/images/account/v1/important-bulb.png'))}" width="24" height="24" alt=""></span><strong>Важно</strong></div>${value.split(/\n\s*\n/).map(p).join('')}</aside>`;
   const section = (key: string, id: string, title: string, body: string) => `<section id="${id}" data-account-block="${key}" class="home-block account-section" aria-labelledby="account-${id}-title"><h2 id="account-${id}-title" tabindex="-1">${html(title)}</h2>${body}</section>`;

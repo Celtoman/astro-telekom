@@ -115,5 +115,243 @@
       "width": 264,
       "height": 40
     }
+  ],
+  "/images/movix/v1/hero.webp": [
+    {
+      "src": "/images/home-variants/movix-hero-360.webp",
+      "width": 360,
+      "height": 228
+    },
+    {
+      "src": "/images/home-variants/movix-hero-540.webp",
+      "width": 540,
+      "height": 343
+    },
+    {
+      "src": "/images/home-variants/movix-hero-700.webp",
+      "width": 700,
+      "height": 444
+    }
+  ],
+  "/images/movix/v1/ultra-hd.webp": [
+    {
+      "src": "/images/home-variants/movix-ultra-hd-400.webp",
+      "width": 400,
+      "height": 300
+    },
+    {
+      "src": "/images/home-variants/movix-ultra-hd-640.webp",
+      "width": 640,
+      "height": 480
+    },
+    {
+      "src": "/images/home-variants/movix-ultra-hd-900.webp",
+      "width": 900,
+      "height": 675
+    }
+  ],
+  "/images/movix/v1/about-devices.webp": [
+    {
+      "src": "/images/home-variants/movix-about-devices-420.webp",
+      "width": 420,
+      "height": 316
+    },
+    {
+      "src": "/images/home-variants/movix-about-devices-720.webp",
+      "width": 720,
+      "height": 541
+    },
+    {
+      "src": "/images/home-variants/movix-about-devices-1080.webp",
+      "width": 1080,
+      "height": 812
+    }
+  ],
+  "/images/movix/v1/about-films.webp": [
+    {
+      "src": "/images/home-variants/movix-about-films-420.webp",
+      "width": 420,
+      "height": 315
+    },
+    {
+      "src": "/images/home-variants/movix-about-films-720.webp",
+      "width": 720,
+      "height": 540
+    },
+    {
+      "src": "/images/home-variants/movix-about-films-1080.webp",
+      "width": 1080,
+      "height": 810
+    }
+  ],
+  "/images/official-site/v1/hero-16c4c3a2c8d854e0.png": [
+    {
+      "src": "/images/home-variants/official-site-hero-16c4c3a2c8d854e0-480.webp",
+      "width": 480,
+      "height": 360
+    },
+    {
+      "src": "/images/home-variants/official-site-hero-16c4c3a2c8d854e0-720.webp",
+      "width": 720,
+      "height": 540
+    },
+    {
+      "src": "/images/home-variants/official-site-hero-16c4c3a2c8d854e0-1200.webp",
+      "width": 1200,
+      "height": 900
+    },
+    {
+      "src": "/images/home-variants/official-site-hero-16c4c3a2c8d854e0-1448.webp",
+      "width": 1448,
+      "height": 1086
+    }
+  ],
+  "/images/official-site/v1/overview-c5da044f96e4e279.png": [
+    {
+      "src": "/images/home-variants/official-site-overview-c5da044f96e4e279-720.webp",
+      "width": 720,
+      "height": 393
+    },
+    {
+      "src": "/images/home-variants/official-site-overview-c5da044f96e4e279-1581.webp",
+      "width": 1581,
+      "height": 862
+    }
+  ],
+  "/images/support/v1/introduction-3928f4daecce4a9d1ce95787.png": [
+    {
+      "src": "/images/home-variants/support-introduction-3928f4daecce4a9d1ce95787-340.webp",
+      "width": 340,
+      "height": 265
+    },
+    {
+      "src": "/images/home-variants/support-introduction-3928f4daecce4a9d1ce95787-640.webp",
+      "width": 640,
+      "height": 500
+    },
+    {
+      "src": "/images/home-variants/support-introduction-3928f4daecce4a9d1ce95787-1020.webp",
+      "width": 1020,
+      "height": 796
+    },
+    {
+      "src": "/images/home-variants/support-introduction-3928f4daecce4a9d1ce95787-1168.webp",
+      "width": 1168,
+      "height": 912
+    }
+  ],
+  "/images/support/v1/callbackform-5d45af31654b989b701622b9.png": [
+    {
+      "src": "/images/home-variants/support-callbackform-5d45af31654b989b701622b9-768.webp",
+      "width": 768,
+      "height": 379
+    },
+    {
+      "src": "/images/home-variants/support-callbackform-5d45af31654b989b701622b9-1554.webp",
+      "width": 1554,
+      "height": 766
+    }
+  ],
+  "/images/support/v1/social-069c4ed1610673e35a9d7fbb.png": [
+    {
+      "src": "/images/home-variants/support-social-069c4ed1610673e35a9d7fbb-360.webp",
+      "width": 360,
+      "height": 158
+    },
+    {
+      "src": "/images/home-variants/support-social-069c4ed1610673e35a9d7fbb-640.webp",
+      "width": 640,
+      "height": 281
+    },
+    {
+      "src": "/images/home-variants/support-social-069c4ed1610673e35a9d7fbb-921.webp",
+      "width": 921,
+      "height": 405
+    }
+  ],
+  "/images/support/v1/business-734271a567ea7bc8a3fd98df.png": [
+    {
+      "src": "/images/home-variants/support-business-734271a567ea7bc8a3fd98df-420.webp",
+      "width": 420,
+      "height": 314
+    },
+    {
+      "src": "/images/home-variants/support-business-734271a567ea7bc8a3fd98df-840.webp",
+      "width": 840,
+      "height": 628
+    },
+    {
+      "src": "/images/home-variants/support-business-734271a567ea7bc8a3fd98df-1053.webp",
+      "width": 1053,
+      "height": 787
+    }
+  ],
+  "/images/account/v1/capabilities-overview-1e6afb354b5163bd.png": [
+    {
+      "src": "/images/home-variants/account-capabilities-overview-1e6afb354b5163bd-360.webp",
+      "width": 360,
+      "height": 206
+    },
+    {
+      "src": "/images/home-variants/account-capabilities-overview-1e6afb354b5163bd-640.webp",
+      "width": 640,
+      "height": 366
+    },
+    {
+      "src": "/images/home-variants/account-capabilities-overview-1e6afb354b5163bd-1520.webp",
+      "width": 1520,
+      "height": 870
+    }
+  ],
+  "/images/account/v1/interface-dashboard-f6a48fbd3d7e55aa.png": [
+    {
+      "src": "/images/home-variants/account-interface-dashboard-f6a48fbd3d7e55aa-360.webp",
+      "width": 360,
+      "height": 192
+    },
+    {
+      "src": "/images/home-variants/account-interface-dashboard-f6a48fbd3d7e55aa-720.webp",
+      "width": 720,
+      "height": 385
+    },
+    {
+      "src": "/images/home-variants/account-interface-dashboard-f6a48fbd3d7e55aa-1509.webp",
+      "width": 1509,
+      "height": 806
+    }
+  ],
+  "/images/routers/v1/delivery.webp": [
+    {
+      "src": "/images/home-variants/routers-delivery-420.webp",
+      "width": 420,
+      "height": 280
+    },
+    {
+      "src": "/images/home-variants/routers-delivery-720.webp",
+      "width": 720,
+      "height": 480
+    },
+    {
+      "src": "/images/home-variants/routers-delivery-1080.webp",
+      "width": 1080,
+      "height": 720
+    }
+  ],
+  "/images/routers/v1/mesh.webp": [
+    {
+      "src": "/images/home-variants/routers-mesh-420.webp",
+      "width": 420,
+      "height": 315
+    },
+    {
+      "src": "/images/home-variants/routers-mesh-720.webp",
+      "width": 720,
+      "height": 540
+    },
+    {
+      "src": "/images/home-variants/routers-mesh-1080.webp",
+      "width": 1080,
+      "height": 810
+    }
   ]
 }

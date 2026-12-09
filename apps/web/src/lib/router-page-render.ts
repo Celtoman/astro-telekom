@@ -2,13 +2,14 @@ import type { RouterPageContent } from '../../../api/src/router-page-model.ts';
 import {
   formatRouterPrice, routerAssetsV1, routerComparisonV1, routerInstallmentMonths, routerModelsV1, routerShortComparisonCount,
 } from '../data/router-catalog-v1.ts';
-import { homeHtml as html, renderConnectionHelp, renderHomeFaq, type HomeHelpRenderOptions } from './general-home-render.ts';
+import { homeHtml as html, renderImageSources, renderConnectionHelp, renderHomeFaq, type HomeHelpRenderOptions } from './general-home-render.ts';
 
 interface RouterRenderOptions { asset?: (path: string) => string; interactive?: boolean }
 
 function routerImage(options: RouterRenderOptions, name: string, width: number, height: number, alt = '', priority = false) {
   const path = routerAssetsV1 + '/' + name;
-  return '<img src="' + html(options.asset?.(path) ?? path) + '" width="' + width + '" height="' + height + '" alt="' + html(alt) + '"' +
+  const sources = renderImageSources(path, 'auto, (max-width: 620px) 100vw, 50vw', options.asset, width);
+  return '<img src="' + html(options.asset?.(path) ?? path) + '"' + sources + ' width="' + width + '" height="' + height + '" alt="' + html(alt) + '"' +
     (priority ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"') + '>';
 }
 
