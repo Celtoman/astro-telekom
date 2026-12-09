@@ -60,7 +60,7 @@ const settle = () => new Promise((resolve) => setImmediate(resolve));
 const submitted = (element) => element.dispatchEvent(new Event('submit', { cancelable: true }));
 const response = (payload) => ({ ok: true, json: async () => payload });
 
-test('address funnel reports only the actions and the current visible branch; lead retries share one receipt', async (t) => {
+async function fixture(t, routes = {}) {
   const document = new Element(),
     root = new Element(),
     window = new EventTarget();
@@ -94,7 +94,8 @@ test('address funnel reports only the actions and the current visible branch; le
   for (const selector of ['[data-lead-submit]', '[data-lead-submit-label]', '[data-lead-result]'])
     lead.add(selector);
   lead.dataset.consentVersion = 'fixture';
-  form.dataset = { apiUrl: 'https://fixture.invalid/api', siteSlug: 'fixture', citySlug: 'kazan' };
+  form.dataset = { apiUrl: 'https://fixture.invalid/api', siteSlug: 'fixture', citySlug: 'kazan', ...routes.pageContext };
+  if (routes.quoteContextId) root.dataset.quoteContextId = routes.quoteContextId;
   form.elements = {};
   document.querySelectorAll = (selector) => (selector === '[data-address-check-root]' ? [root] : []);
   document.createElement = () => new Element();
@@ -102,6 +103,7 @@ test('address funnel reports only the actions and the current visible branch; le
   document.body = new Element();
   const goals = [],
     leads = [],
+    addressRequests = [],
     checks = [];
   window.__siteMetrika = { counterId: 555, events: METRIKA_EVENT_IDS, pageType: 'CITY_HOME', path: '/kazan' };
   window.ym = (_id, _method, event, params) => goals.push({ event, params });
@@ -115,9 +117,15 @@ test('address funnel reports only the actions and the current visible branch; le
   async function fetch(url, options) {
     if (url.endsWith('/address-suggestions'))
       return response({ suggestions: [{ value: 'Казань 15', data: { house: '15' } }] });
-    if (url.endsWith('/address-checks')) return new Promise((resolve) => checks.push(resolve));
+    if (url.endsWith('/address-checks')) {
+      addressRequests.push(JSON.parse(options.body));
+      return new Promise((resolve) => checks.push(resolve));
+    }
+    if (url.endsWith('/quote') && routes.quote) return routes.quote(options);
+    if (url.endsWith('/decision-status') && routes.poll) return routes.poll(url, options);
     if (url.endsWith('/leads')) {
       leads.push(JSON.parse(options.body));
+      if (routes.lead) return routes.lead(leads.length);
       if (leads.length === 1) throw new DOMException('response lost', 'TimeoutError');
       if (leads.length === 2) return response({});
       return response({ id: 'private-receipt', subscriberMode: true });
@@ -172,6 +180,11 @@ test('address funnel reports only the actions and the current visible branch; le
     list.querySelectorAll('[role="option"]')[0].dispatchEvent(new Event('click'));
     submitted(form);
   };
+  return { selectAgain, form, lead, finish, addressRequests, input, dialog, phone, consent, names, expectEvents, checks, leads, goals, retry, panels, change, alternative, document, window };
+}
+
+test('address funnel reports only the actions and the current visible branch; lead retries share one receipt', async (t) => {
+  const { selectAgain, lead, finish, dialog, phone, consent, names, expectEvents, checks, leads, goals, retry, panels, change, alternative, document } = await fixture(t);
   selectAgain();
   expectEvents('address_input_started', 'address_check_started', 'address_input_started', 'address_check_started');
   await finish(0, 'TARGET_AVAILABLE');
@@ -234,4 +247,212 @@ test('address funnel reports only the actions and the current visible branch; le
   assert.equal(goals.at(-1).params.form, 'address');
   assert.equal(goals.at(-1).params.lead_kind, 'new_connection');
   assert.doesNotMatch(JSON.stringify(goals), /Казань|79991234567|private-(check|receipt)/);
+});
+
+function deferred() {
+  let resolve, reject;
+  const promise = new Promise((ok, fail) => { resolve = ok; reject = fail; });
+  return { promise, resolve, reject };
+}
+
+function submitPhone({ lead, phone, consent }) {
+  phone.value = '79991234567';
+  phone.dispatchEvent(new Event('input'));
+  consent.checked = true;
+  consent.dispatchEvent(new Event('change'));
+  submitted(lead);
+}
+
+for (const outcome of ['success', 'failure']) {
+  test('late lead ' + outcome + ' keeps the second address submission active', async (t) => {
+    const first = deferred(), second = deferred(), polls = [];
+    const view = await fixture(t, {
+      lead: (count) => count === 1 ? first.promise : second.promise,
+      poll: (url, options) => { polls.push([url, JSON.parse(options.body)]); return response({ complete: true }); },
+    });
+    const { lead, form, dialog, finish, selectAgain, phone, consent, leads, goals } = view;
+    await finish(0, 'TARGET_AVAILABLE', { checkId: 'check-a' });
+    submitPhone(view);
+    assert.equal(leads.length, 1);
+    dialog.close();
+    selectAgain();
+    await finish(1, 'TARGET_AVAILABLE', { checkId: 'check-b' });
+    submitPhone(view);
+    assert.equal(leads.length, 2);
+    assert.notEqual(leads[0].submissionKey, leads[1].submissionKey);
+    form.dataset.tariffSlug = 'second-tariff';
+    if (outcome === 'success') first.resolve(response({ id: 'receipt-a' }));
+    else first.reject(new Error('Ошибка первой заявки'));
+    await settle();
+    assert.equal(dialog.querySelector('[data-result-heading]').textContent, 'Дом.ру доступен');
+    assert.equal(lead.querySelector('[data-lead-result]').textContent, '');
+    assert.equal(phone.disabled, true);
+    assert.equal(consent.disabled, true);
+    assert.equal(lead.querySelector('[data-lead-submit]').disabled, true);
+    submitted(lead);
+    assert.equal(leads.length, 2);
+    if (outcome === 'success') {
+      assert.equal(goals.filter((g) => g.event === 'lead_created').at(-1).params.tariff_slug, undefined);
+      await new Promise((resolve) => setTimeout(resolve, 1010));
+      assert.deepEqual(polls, [['https://fixture.invalid/api/leads/receipt-a/decision-status', { submissionKey: leads[0].submissionKey }]]);
+    }
+    second.resolve(response({ id: 'receipt-b', subscriberMode: true }));
+    await settle();
+    assert.equal(dialog.querySelector('[data-result-heading]').textContent, 'Заявка отправлена');
+  });
+}
+
+test('address check and lead POST preserve their original page context and selected service', async (t) => {
+  const firstQuote = deferred();
+  let quotes = 0;
+  const view = await fixture(t, {
+    pageContext: { pageSlug: 'address-a', pageScope: 'CITY' },
+    quote: () => ++quotes === 1 ? firstQuote.promise : response({ selection: {}, fingerprint: 'quote-b' }),
+    lead: (count) => response({ id: 'service-type-' + count, subscriberMode: true }),
+  });
+  const { form, dialog, finish, selectAgain, leads, addressRequests } = view;
+  form.dataset.tariffSlug = 'tariff-a';
+  form.dataset.serviceType = 'INTERNET_TV';
+  await finish(0, 'TARGET_AVAILABLE', { checkId: 'check-a' });
+  submitPhone(view);
+  assert.equal(quotes, 1);
+  assert.equal(leads.length, 0);
+  form.dataset.serviceType = 'INTERNET';
+  form.dataset.pageSlug = 'address-b';
+  form.dataset.pageScope = 'GLOBAL';
+  firstQuote.resolve(response({ selection: {}, fingerprint: 'quote-a' }));
+  await settle();
+  assert.equal(leads.length, 1);
+  assert.equal(leads[0].serviceType, 'INTERNET_TV');
+
+  dialog.close();
+  form.dataset.tariffSlug = 'tariff-b';
+  selectAgain();
+  await finish(1, 'TARGET_AVAILABLE', { checkId: 'check-b' });
+  submitPhone(view);
+  await settle();
+  const pageContext = ({ pageSlug, pageScope }) => [pageSlug, pageScope];
+  const expectedPages = [['address-a', 'CITY'], ['address-b', 'GLOBAL']];
+  assert.deepEqual(addressRequests.map(pageContext), expectedPages);
+  assert.deepEqual(leads.map(pageContext), expectedPages);
+  assert.deepEqual(leads.map(({ addressCheckId, tariffSlug, serviceType }) => [addressCheckId, tariffSlug, serviceType]), [
+    ['check-a', 'tariff-a', 'INTERNET_TV'],
+    ['check-b', 'tariff-b', 'INTERNET'],
+  ]);
+});
+
+test('quote of a closed address form cannot submit the next checked address', async (t) => {
+  const quote = deferred();
+  let quoteSignal;
+  const view = await fixture(t, { quote: ({ signal }) => { quoteSignal = signal; return quote.promise; } });
+  const { form, dialog, finish, selectAgain, leads } = view;
+  form.dataset.tariffSlug = 'tariff-a';
+  await finish(0, 'TARGET_AVAILABLE', { checkId: 'check-a' });
+  submitPhone(view);
+  dialog.close();
+  assert.equal(quoteSignal.aborted, true);
+  form.dataset.tariffSlug = 'tariff-b';
+  selectAgain();
+  await finish(1, 'TARGET_AVAILABLE', { checkId: 'check-b' });
+  quote.resolve(response({ selection: {}, fingerprint: 'quote-a' }));
+  await settle();
+  assert.equal(leads.length, 0);
+  assert.equal(dialog.querySelector('[data-result-heading]').textContent, 'Дом.ру доступен');
+});
+
+for (const stage of ['headers', 'body']) {
+  test('address quote deadline during ' + stage + ' keeps the selection and allows retry', async (t) => {
+    const deadlines = [], requests = [];
+    let bodyStarted = false;
+    const nativeTimer = globalThis.setTimeout;
+    t.mock.method(globalThis, 'setTimeout', (callback, ms, ...args) => {
+      const timer = nativeTimer(callback, ms, ...args);
+      if (ms === 20000) deadlines.push({ ms, expire: callback, timer });
+      return timer;
+    });
+    const clear = t.mock.method(globalThis, 'clearTimeout');
+    const view = await fixture(t, {
+      quote: (options) => {
+        requests.push(options);
+        if (requests.length > 1) return response({ selection: {}, fingerprint: 'recovered' });
+        const pending = () => new Promise((_resolve, reject) => {
+          options.signal.addEventListener('abort', () => reject(options.signal.reason), { once: true });
+        });
+        if (stage === 'headers') return pending();
+        return { ok: true, json: () => { bodyStarted = true; return pending(); } };
+      },
+      lead: () => response({ id: 'recovered-receipt', subscriberMode: true }),
+    });
+    const { lead, form, dialog, finish, leads, phone, consent } = view;
+    await finish(0, 'TARGET_AVAILABLE', { checkId: 'original-check' });
+    form.dataset.tariffSlug = 'original-tariff';
+    submitPhone(view);
+    await settle();
+    assert.equal(bodyStarted, stage === 'body');
+    assert.equal(deadlines.length, 1);
+    assert.equal(deadlines[0].ms, 20000);
+    deadlines[0].expire();
+    await settle();
+    assert.equal(leads.length, 0);
+    assert.match(lead.querySelector('[data-lead-result]').textContent, /стоимость тарифа/);
+    assert.equal(lead.querySelector('[data-lead-submit]').disabled, false);
+    assert.equal(phone.disabled, false);
+    assert.equal(phone.value.replace(/\D/g, ''), '79991234567');
+    assert.equal(consent.checked, true);
+    assert.equal(form.dataset.tariffSlug, 'original-tariff');
+    assert.equal(dialog.open, true);
+    submitted(lead);
+    await settle();
+    assert.equal(requests.length, 2);
+    assert.ok(deadlines.every(({ timer }) => clear.mock.calls.some((call) => call.arguments[0] === timer)));
+    assert.equal(leads.length, 1);
+    assert.deepEqual(leads[0].configuration, { selection: {}, fingerprint: 'recovered' });
+    assert.equal(leads[0].tariffSlug, 'original-tariff');
+    assert.equal(leads[0].addressCheckId, 'original-check');
+  });
+}
+
+test('configuration change during address quote cancels preparation and retries with the new selection', async (t) => {
+  const view = await fixture(t, {
+    quoteContextId: 'tariff-selection',
+    quote: ({ signal }) => new Promise((_resolve, reject) => {
+      signal.addEventListener('abort', () => reject(signal.reason), { once: true });
+    }),
+    lead: () => response({ id: 'selection-receipt', subscriberMode: true }),
+  });
+  const { window, form, lead, finish, leads, phone, consent } = view;
+  await finish(0, 'TARGET_AVAILABLE', { checkId: 'same-address' });
+  form.dataset.tariffSlug = 'demo-tariff';
+  submitPhone(view);
+  const updated = (configuration) => window.dispatchEvent(new CustomEvent('tariff-quote-updated', {
+    detail: { dialogId: 'tariff-selection', tariffSlug: 'demo-tariff', configuration },
+  }));
+  updated(null);
+  await settle();
+  assert.equal(leads.length, 0);
+  assert.match(lead.querySelector('[data-lead-result]').textContent, /Настройки тарифа изменились/);
+  assert.equal(phone.disabled, false);
+  assert.equal(consent.checked, true);
+  const configuration = { selection: { router: 'BUYOUT' }, fingerprint: 'new-selection' };
+  updated(configuration);
+  submitted(lead);
+  await settle();
+  assert.deepEqual(leads[0].configuration, configuration);
+});
+
+test('timeout while reading lead receipt keeps unknown confirmation and retries the same key', async (t) => {
+  const view = await fixture(t, {
+    lead: (count) => count === 1
+      ? { ok: true, json: () => Promise.reject(new DOMException('late receipt', 'AbortError')) }
+      : response({ id: 'stable-receipt', subscriberMode: true }),
+  });
+  const { finish, lead, leads } = view;
+  await finish(0, 'TARGET_AVAILABLE');
+  submitPhone(view);
+  await settle();
+  assert.match(lead.querySelector('[data-lead-result]').textContent, /Подтверждение не получено/);
+  submitted(lead);
+  await settle();
+  assert.equal(leads.length, 2);
+  assert.equal(leads[0].submissionKey, leads[1].submissionKey);
 });

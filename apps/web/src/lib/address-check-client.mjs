@@ -1,3 +1,4 @@
+import { fetchTariffQuote } from './tariff-quote-request.mjs';
 import { formEpisode, trackGoal } from './metrika-events.mjs';
 import {
   createSubmissionKey,
@@ -110,7 +111,8 @@ function initializeRoot(root) {
   let suggestionTimer;
   let suggestionController;
   let checkController;
-  let leadSubmitting = false;
+  let leadSubmitting = null;
+  let preparingQuote = null;
   let submissionKey = null;
   const suggestionCache = new Map();
   const suggestionGate = createLatestRequestGate();
@@ -152,11 +154,18 @@ function initializeRoot(root) {
     addressInput.removeAttribute('aria-activedescendant');
   };
 
+  const invalidateLead = () => {
+    leadSubmitting?.abort();
+    preparingQuote = null;
+    leadSubmitting = null;
+    verifiedCheck = null;
+  };
+
   const invalidateChecks = () => {
     checkGate.invalidate();
     checkController?.abort();
     checkController = null;
-    verifiedCheck = null;
+    invalidateLead();
   };
 
   const clearResultPanels = () => {
@@ -206,6 +215,9 @@ function initializeRoot(root) {
 
   const onQuoteUpdated = (detail) => {
     if (!detail || !quoteContextId || detail.dialogId !== quoteContextId) return;
+    if (preparingQuote && detail.tariffSlug === form.dataset.tariffSlug) {
+      preparingQuote.abort(new Error('Настройки тарифа изменились. Проверьте стоимость и повторите отправку.'));
+    }
     quoteSeen = true;
     quoteTariffSlug = detail.tariffSlug;
     quoteConfiguration = detail.configuration;
@@ -230,7 +242,6 @@ function initializeRoot(root) {
 
   const resetLeadState = () => {
     episode.reset();
-    leadSubmitting = false;
     submissionKey = createSubmissionKey();
     if (leadContent) leadContent.hidden = false;
     if (leadSuccess) leadSuccess.hidden = true;
@@ -510,6 +521,7 @@ function initializeRoot(root) {
       addressInput.focus();
       return;
     }
+    invalidateLead();
     const requestVersion = checkGate.next();
     checkController?.abort();
     const controller = new AbortController();
@@ -602,6 +614,7 @@ function initializeRoot(root) {
     if (!resultDialog.open) restoreOpener();
   });
   resultDialog.addEventListener('close', () => {
+    if (!resultDialog.open) invalidateLead();
     if (!entryDialog?.open) restoreOpener();
   });
 
@@ -623,7 +636,7 @@ function initializeRoot(root) {
   consentInput?.addEventListener('change', updateLeadReady);
   leadForm?.addEventListener('submit', async (event) => {
     event.preventDefault();
-    if (!verifiedCheck || leadSubmitting || !phoneInput || !leadSubmit || !leadResult || !consentInput?.checked) return;
+    if (!resultDialog.open || !verifiedCheck || leadSubmitting || !phoneInput || !leadSubmit || !leadResult || !consentInput?.checked) return;
     const phone = normalizeRussianPhone(phoneInput.value);
     if (!phone) {
       setPhoneError(true);
@@ -631,7 +644,14 @@ function initializeRoot(root) {
       return;
     }
     setPhoneError(false);
-    leadSubmitting = true;
+    const controller = new AbortController();
+    leadSubmitting = controller;
+    const isCurrent = () => leadSubmitting === controller && resultDialog.open;
+    const check = verifiedCheck;
+    const key = submissionKey;
+    const { citySlug, pageSlug, pageScope, serviceType, tariffSlug } = form.dataset;
+    const { consentVersion } = leadForm.dataset;
+    const goalParams = trackingParams();
     leadSubmit.disabled = true;
     phoneInput.disabled = consentInput.disabled = true;
     if (leadSubmitLabel) leadSubmitLabel.textContent = 'Отправляем…';
@@ -643,40 +663,39 @@ function initializeRoot(root) {
       try { session = sessionForLead(sessionStorage, location.href, document.referrer); }
       catch { session = sessionForLead(null, location.href, document.referrer); }
       const { timeOnSiteSeconds, ...sessionContext } = session;
-      const selectedTariffSlug = form.dataset.tariffSlug || '';
+      const selectedTariffSlug = tariffSlug || '';
       let configuration = quoteTariffSlug === selectedTariffSlug ? quoteConfiguration : null;
       if (selectedTariffSlug && !configuration) {
         if ((quoteSeen && quoteTariffSlug === selectedTariffSlug) || (root.dataset.quoteContextId && selectedTariffSlug === parseSummary(form.dataset.tariffSummary)?.slug)) {
           throw new Error('Дождитесь пересчёта тарифа перед отправкой заявки.');
         }
-        const quoteResponse = await fetch(`${apiUrl}/public/sites/${encodeURIComponent(siteSlug)}/cities/${encodeURIComponent(form.dataset.citySlug)}/tariffs/${encodeURIComponent(selectedTariffSlug)}/quote`, {
-          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}',
-        });
-        if (!quoteResponse.ok) throw new Error('Не удалось проверить стоимость тарифа. Повторите попытку.');
-        const quote = await quoteResponse.json();
+        preparingQuote = controller;
+        const quote = await fetchTariffQuote(`${apiUrl}/public/sites/${encodeURIComponent(siteSlug)}/cities/${encodeURIComponent(citySlug)}/tariffs/${encodeURIComponent(selectedTariffSlug)}/quote`, {}, controller.signal);
+        if (preparingQuote === controller) preparingQuote = null;
         configuration = { selection: quote.selection, fingerprint: quote.fingerprint };
       }
+      if (!isCurrent()) return;
       const response = await fetch(`${apiUrl}/leads`, {
         method: 'POST',
         signal: AbortSignal.timeout(20000),
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           siteSlug,
-          citySlug: form.dataset.citySlug || undefined,
-          pageSlug: form.dataset.pageSlug || undefined,
-          pageScope: form.dataset.pageScope || undefined,
-          tariffSlug: form.dataset.tariffSlug || undefined,
+          citySlug: citySlug || undefined,
+          pageSlug: pageSlug || undefined,
+          pageScope: pageScope || undefined,
+          tariffSlug: tariffSlug || undefined,
           configuration: configuration || undefined,
           formName: 'address-result-dialog',
           reasonCode: 'new_connection',
           consentAccepted: true,
           phone,
-          submissionKey,
-          consentVersion: leadForm.dataset.consentVersion,
+          submissionKey: key,
+          consentVersion,
           session: sessionContext,
-          address: verifiedCheck.address,
-          serviceType: form.dataset.serviceType,
-          addressCheckId: verifiedCheck.id,
+          address: check.address,
+          serviceType,
+          addressCheckId: check.id,
           utm: sessionContext.lastTouch.utm,
           referrer: sessionContext.lastTouch.referrer,
           pageUrl: sessionContext.lastTouch.url,
@@ -685,16 +704,20 @@ function initializeRoot(root) {
           website: '',
         }),
       });
-      const lead = await response.json().catch(() => null);
+      const lead = await response.json().catch((error) => {
+        if (error?.name === 'TimeoutError' || error?.name === 'AbortError') throw error;
+        return null;
+      });
       if (!response.ok || typeof lead?.id !== 'string' || !lead.id.trim()) {
         const responseMessage = Array.isArray(lead?.message) ? lead.message[0] : lead?.message;
         throw new Error(typeof responseMessage === 'string' && responseMessage ? responseMessage : 'Не удалось сохранить заявку');
       }
-      episode.saved(lead.id, 'new_connection');
+      trackGoal('lead_created', { ...goalParams, form: 'address', lead_kind: 'new_connection' }, lead.id);
       if (lead?.subscriberMode) {
         try { localStorage.setItem(SUBSCRIBER_MODE_STORAGE_KEY, String(subscriberModeExpiresAt())); } catch { /* private browsing can disable localStorage */ }
         window.dispatchEvent(new Event(SUBSCRIBER_MODE_EVENT));
-      } else void watchSubscriberDecision(apiUrl, lead?.id, submissionKey);
+      } else void watchSubscriberDecision(apiUrl, lead.id, key);
+      if (!isCurrent()) return;
       phoneInput.disabled = true;
       consentInput.disabled = true;
       if (leadContent) leadContent.hidden = true;
@@ -703,14 +726,18 @@ function initializeRoot(root) {
       setResultIcon('success');
       resultDialog.querySelector('[data-lead-success-close]')?.focus();
     } catch (error) {
-      leadResult.textContent = error?.name === 'TimeoutError' ? 'Подтверждение не получено. Повторите отправку — повторная заявка не создастся.' : error instanceof Error ? error.message : 'Произошла ошибка. Попробуйте еще раз.';
+      if (!isCurrent()) return;
+      leadResult.textContent = ['TimeoutError', 'AbortError'].includes(error?.name) ? 'Подтверждение не получено. Повторите отправку — повторная заявка не создастся.' : error instanceof Error ? error.message : 'Произошла ошибка. Попробуйте еще раз.';
       leadResult.dataset.state = 'error';
       leadSubmit.disabled = false;
       if (leadSubmitLabel) leadSubmitLabel.textContent = 'Попробовать ещё раз';
     } finally {
-      leadSubmitting = false;
-      if (!leadSuccess || leadSuccess.hidden) { phoneInput.disabled = consentInput.disabled = false; updateLeadReady(); }
-      if (leadSpinner) leadSpinner.hidden = true;
+      if (preparingQuote === controller) preparingQuote = null;
+      if (isCurrent()) {
+        leadSubmitting = null;
+        if (!leadSuccess || leadSuccess.hidden) { phoneInput.disabled = consentInput.disabled = false; updateLeadReady(); }
+        if (leadSpinner) leadSpinner.hidden = true;
+      }
     }
   });
   resultDialog.querySelector('[data-lead-success-close]')?.addEventListener('click', () => resultDialog.close());

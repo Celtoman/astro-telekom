@@ -1,3 +1,4 @@
+import { fetchTariffQuote } from '../lib/tariff-quote-request.mjs';
 import { trackGoal } from '../lib/metrika-events.mjs';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { TariffDetailContent } from '../../../api/src/tariff-detail-content';
@@ -121,12 +122,7 @@ export default function TariffConfigurator(props: Props) {
     publishQuote(quoteContextId, tariffSlug, null);
     const getQuote = async () => {
       try {
-        const response = await fetch(`${apiUrl.replace(/\/$/, '')}/${path}`, {
-          method: 'POST', headers: { 'content-type': 'application/json' },
-          body: JSON.stringify(selection), signal: controller.signal,
-        });
-        if (!response.ok) throw new Error('Tariff quote request failed');
-        const next = await response.json() as Quote;
+        const next = await fetchTariffQuote(`${apiUrl.replace(/\/$/, '')}/${path}`, selection, controller.signal) as Quote;
         if (controller.signal.aborted || request !== generation.current) return;
         setQuote(next);
         setStatus('ready');

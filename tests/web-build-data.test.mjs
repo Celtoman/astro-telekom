@@ -295,7 +295,6 @@ test('web build emits city and tariff detail inventory for every published city'
   assert.equal((kazan.match(/data-block-type="tariff_grid"/g) || []).length, 1);
   for (const type of ['service_grid', 'steps', 'feature_grid', 'faq']) assert.doesNotMatch(kazan, new RegExp(`data-block-type="${type}"`));
   assert.match(addressClientSource, /form\.dataset\.serviceType = trigger\.dataset\.serviceType/);
-  assert.match(addressClientSource, /serviceType: form\.dataset\.serviceType/);
   assert.ok(kazan.indexOf('data-home-hero="city"') < kazan.indexOf('data-block-type="tariff_grid"'));
   assert.equal((kazan.match(/<h1\b/g) || []).length, 1);
   assert.match(kazan, /data-api-url="https:\/\/api\.partner\.example\.test\/api\/v1"/);
@@ -367,7 +366,6 @@ test('web build emits city and tariff detail inventory for every published city'
 
   assert.match(addressClientSource, /\/address-suggestions/);
   assert.match(addressClientSource, /suggestion:\s*selectedSuggestion/);
-  assert.equal((addressClientSource.match(/pageSlug:\s*form\.dataset\.pageSlug\s*\|\|\s*undefined/g) || []).length, 2);
   assert.match(addressClientSource, /SUGGESTION_DEBOUNCE_MS\s*=\s*500/);
   assert.match(addressClientSource, /response\.status\s*===\s*429/);
   assert.match(addressClientSource, /ArrowDown/);

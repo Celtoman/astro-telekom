@@ -1,4 +1,5 @@
 import { test } from 'node:test';
+import { fetchTariffQuote } from '../apps/web/src/lib/tariff-quote-request.mjs';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { readFile } from 'node:fs/promises';
@@ -213,5 +214,16 @@ test('tariff form sends only a settled server quote fingerprint with its selecte
   assert.match(addressClient, /quoteTariffSlug === selectedTariffSlug/);
   assert.match(addressClient, /Дождитесь пересчёта тарифа/);
   assert.match(addressClient, /configuration: configuration \|\| undefined/);
-  assert.match(addressClient, /body: '\{\}'/);
+  assert.match(addressClient, /fetchTariffQuote\([^\n]+, \{\}, controller\.signal\)/);
+  assert.match(widget, /fetchTariffQuote\([^\n]+, selection, controller\.signal\)/);
+});
+
+test('already cancelled quote starts neither a deadline nor an HTTP request', async (t) => {
+  const controller = new AbortController();
+  controller.abort();
+  const fetch = t.mock.method(globalThis, 'fetch', () => assert.fail('Unexpected request'));
+  const timer = t.mock.method(globalThis, 'setTimeout', () => assert.fail('Unexpected timer'));
+  await assert.rejects(fetchTariffQuote('https://fixture.invalid/quote', {}, controller.signal), { name: 'AbortError' });
+  assert.equal(fetch.mock.callCount(), 0);
+  assert.equal(timer.mock.callCount(), 0);
 });
