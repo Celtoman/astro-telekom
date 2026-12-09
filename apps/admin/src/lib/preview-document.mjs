@@ -7,8 +7,8 @@ import { renderMovixIntro, renderMovixBody } from '../../../web/src/lib/movix-pa
 import { renderRouterIntro, renderRouterPreviewBody } from '../../../web/src/lib/router-page-render.ts'
 import { renderAddressOnlyPreview } from '../../../web/src/lib/address-only-render.ts'
 import { renderAddressIntro, renderAddressResults, renderAddressTariffs } from '../../../web/src/lib/address-page-render.ts'
-import { renderTariffCollection, projectCityHomeBlocks, sortCollectionTariffs } from '../../../api/src/tariff-collection-model.ts'
-import { tariffView, publishedTariffFacts } from '../../../api/src/tariff-view.ts'
+import { renderTariffCardGrid, renderTariffCollection, projectCityHomeBlocks, sortCollectionTariffs } from '../../../api/src/tariff-collection-model.ts'
+import { selectRelatedTariffs, tariffView, publishedTariffFacts } from '../../../api/src/tariff-view.ts'
 import { renderCityComparison, renderRegionalCities, renderCityContacts, projectBenefitFacts } from '../../../web/src/lib/city-home-render.ts'
 import { publicDisplayForCatalog } from '../../../web/src/lib/public-display.ts'
 import { heroFacts } from '../../../web/src/data/hero-facts.ts'
@@ -92,12 +92,12 @@ function renderHomeHero1d(catalog, data) {
   const popular = ['Москва', 'Санкт-Петербург', 'Екатеринбург', 'Иркутск', 'Казань', 'Самара', 'Саратов'].map(name => list(catalog.cities).find(city => city.name === name)).filter(Boolean)
   return wrap('generalhero', `<section class="general-home-hero" data-general-home-hero data-home-hero="city-search"><div class="hero-container"><div class="hero-card"><div class="hero-copy"><h1>${parseRedTitle(data.title).map(part => part.red ? `<span class="title-red">${html(part.text)}</span>` : html(part.text)).join('')}</h1><p class="hero-body">${html(data.text)}</p><div class="city-form"><div class="city-search-row"><div class="city-field-stack"><div class="city-search-field">${image(catalog, '/images/figma/hero1d-desktop-imglocationicon.svg', '', 'width="24" height="24"')}<input type="search" disabled aria-label="Поиск города" placeholder="${html(data.cityPlaceholder)}"></div></div>${button(data.searchButtonText, 'search-button')}</div></div><div class="popular-cities">${[popular.slice(0,4),popular.slice(4)].map((row,index)=>`<div class="popular-row">${row.map(city => `<a class="popular-city" aria-disabled="true"><span class="chip-surface">${html(city.name)}</span></a>`).join('')}${index===1?inactiveLink(data.allCitiesText,'all-cities-link'):''}</div>`).join('')}</div></div><ol class="city-steps">${data.steps.map((step, index) => `<li><div class="icon-circle"><picture><source media="(max-width:620px)" srcset="${html(asset(catalog, `/images/figma/hero1d-mobile-imgicon${index || ''}.svg`))}"><source media="(max-width:1100px)" srcset="${html(asset(catalog, `/images/figma/hero1d-tablet-imgicon${index || ''}.svg`))}">${image(catalog, `/images/figma/hero1d-desktop-imgicon${index || ''}.svg`)}</picture></div><div class="step-copy"><span class="step-number">0${index + 1}</span><h2>${html(step.title)}</h2><p>${html(step.text)}</p></div></li>`).join('')}</ol></div></div></section>`)
 }
-function renderBlock(block, city) {
+function renderBlock(block, city, catalog) {
   const data = record(block.data), title = html(text(data.title)), items = list(data.items)
   const heading = label => `<div class="section-heading"><span class="section-kicker">${label}</span><h2>${title}</h2></div>`
   const cards = (className, kind) => items.map((item, index) => `<article class="card ${className}"><span class="feature-mark">${kind === 'service' ? '→' : String(index + 1).padStart(2, '0')}</span><h3>${html(item.title)}</h3><p>${html(item.text)}</p>${kind === 'service' && ['INTERNET', 'INTERNET_TV', 'TV'].includes(item.pageType) ? button('Проверить подключение', 'card-link link-button') : ''}</article>`).join('')
   if (block.blockType === 'tariff_grid') {
-    return wrap('collection', renderTariffCollection(data, tariffsOf(city), { interactive: false }))
+    return wrap('collection', renderTariffCollection(data, tariffsOf(city), { interactive: false, asset: path => asset(catalog, path) }))
   }
   if (block.blockType === 'service_grid') return items.length ? `<section class="section container" data-block-type="service_grid">${heading('Выберите услугу')}<div class="service-grid">${cards('service-card', 'service')}</div></section>` : ''
   if (block.blockType === 'feature_grid') return `<section class="section feature-section" data-block-type="feature_grid"><div class="container">${heading('Главное')}<div class="feature-grid feature-grid-count-${Math.min(items.length, 4)}">${cards('feature-card')}</div></div></section>`
@@ -133,7 +133,7 @@ function renderCity(catalog, route) {
     };
     return wrap('citycomposition', `<div class="city-home-composition" data-city-home-composition>${blocks.map(block => { const body = render(block); return body ? `<div data-city-block="${html(block.blockType)}">${body}</div>` : ''; }).join('')}</div>`);
   }
-  return renderHero(catalog, record(hero.data), city, 'city') + wrap('blocks', blocks.filter(block => block.blockType !== 'hero').map(block => renderBlock(block, city)).join(''))
+  return renderHero(catalog, record(hero.data), city, 'city') + wrap('blocks', blocks.filter(block => block.blockType !== 'hero').map(block => renderBlock(block, city, catalog)).join(''))
 }
 function renderTariff(catalog, route) {
   const city = cityBySlug(catalog, route.citySlug), tariff = tariffsOf(city).find(item => item.slug === route.tariffSlug)
@@ -141,7 +141,7 @@ function renderTariff(catalog, route) {
   const section = (id, label, title, content, soft = false) => `<section class="section ${soft ? 'soft-section' : 'container'}" data-tariff-block="${id}">${soft ? '<div class="container">' : ''}${label ? `<span class="section-kicker">${label}</span>` : ''}<h2>${title}</h2>${content}${soft ? '</div>' : ''}</section>`
   const equipment = tariff.equipment.map(item => `<article class="card" data-equipment-code="${html(item.code)}"><h3>${html(item.title)}</h3><ul class="option-list">${item.options.map(option => `<li><span>${html(option.label)}</span><strong>${html(option.amountLabel)}${option.months ? ` на ${option.months} ${monthWord(option.months)}` : ''}</strong></li>`).join('')}<li><span>Без оборудования</span><strong>${html(item.alternative)}</strong></li></ul></article>`).join('')
   const services = tariff.services.map(service => `<article class="card" data-service-code="${html(service.code)}"><h3>${html(service.title)}</h3><p>${html(service.statusLabel)}</p>${service.monthlyPriceLabel ? `<p><strong>${html(service.monthlyPriceLabel)}</strong></p>` : ''}${service.oneTimeCharges.length ? `<ul class="charge-list">${service.oneTimeCharges.map(item => `<li>${html(item.label)}: <strong>${html(item.amountLabel)}</strong></li>`).join('')}</ul>` : ''}</article>`).join('')
-  const related = tariffsOf(city).filter(item => item.slug !== tariff.slug).slice(0, 3)
+  const related = selectRelatedTariffs(tariff, tariffsOf(city))
   const faq = [
     ['Как узнать, доступен ли тариф по моему адресу?', 'Введите город, улицу и дом в форме выше. Техническая доступность проверяется для точного адреса.'],
     ['Какая стоимость будет после заявки?', 'На странице показаны опубликованные условия тарифа. Итоговую стоимость, оборудование и доступные опции подтвердит оператор перед подключением.'],
@@ -154,7 +154,7 @@ function renderTariff(catalog, route) {
     ${tariff.game || services ? section('services', 'Дополнительные возможности', 'Сервисы и игры', `<div class="cards">${tariff.game ? `<article class="card accent-card" data-game-code="${html(tariff.game.code)}"><span class="card-eyebrow">Игровое предложение</span><h3>${html(tariff.game.title)}</h3><p>${html(tariff.game.statusLabel)}</p></article>` : ''}${services}</div>`) : ''}
     ${tariff.pricing.currentAmount !== null ? `<section class="section container" data-tariff-block="configurator"><div class="tariff-configurator"><h2>Соберите свой тариф</h2><p>Дополнительное оборудование и услуги не выбраны по умолчанию.</p>${tariff.equipment.map(item => `<fieldset disabled><legend>${html(item.title)}</legend><select aria-label="${html(item.title)}"><option>У меня свой / не нужно</option>${item.options.map(option => `<option>${html(option.label)} — ${html(option.amountLabel)}</option>`).join('')}</select></fieldset>`).join('')}<p>Расчёт комплектации доступен на сайте. В предпросмотре интерактивные действия отключены.</p></div></section>` : ''}
     <section class="section address-section" data-tariff-block="address"><div class="container address-layout"><div><span class="section-kicker">Проверка подключения</span><h2>Доступен ли тариф по вашему адресу</h2><p>Введите точный адрес. Если подключение возможно, форма предложит оставить номер для оформления заявки.</p></div>${button('Проверить адрес', 'button address-button')}</div></section>
-    ${related.length ? section('related', 'Другие варианты', `Похожие тарифы в ${html(cityNameIn(city))}`, `<div class="cards related-cards">${related.map(item => `<article class="card"><span class="service-label">${html(item.service)}</span><h3>${html(item.name)}</h3><p>${html(item.speed)}</p>${item.cardFeature ? `<p>${html(item.cardFeature)}</p>` : ''}<div class="related-price">${html(item.price)}</div>${inactiveLink('Подробнее о тарифе →', 'card-link')}</article>`).join('')}</div>`) : ''}
+    ${related.length ? wrap('collection', `<section class="tariff-collection tariff-detail-width tariff-related" data-tariff-block="related"><div class="collection-container"><h2>Похожие тарифы в ${html(cityNameIn(city))}</h2>${renderTariffCardGrid({ connectButtonText: 'Подключить', detailsButtonText: 'Подробнее', initialCount: 3 }, related, { interactive: false, asset: path => asset(catalog, path) })}${inactiveLink(`Все тарифы в ${cityNameIn(city)}`, 'tariff-related-catalog')}</div></section>`) : ''}
     <section class="section soft-section" data-tariff-block="faq"><div class="container faq-layout"><div><span class="section-kicker">Вопросы и ответы</span><h2>О тарифе и подключении</h2></div><div class="faq-list">${faq.map(([question, answer]) => `<details><summary>${html(question)}</summary><p>${html(answer)}</p></details>`).join('')}</div></div></section></article>`)
 }
 function monthWord(count) { const last = count % 10; return count % 100 >= 11 && count % 100 <= 14 ? 'месяцев' : last === 1 ? 'месяц' : last >= 2 && last <= 4 ? 'месяца' : 'месяцев' }

@@ -31,7 +31,7 @@ const benefits = projectBenefitFacts(data('address.benefits'), display, { kind: 
     <AddressForm slot="address" {apiUrl} siteSlug={site.slug} pageSlug={page.slug} {city} {site} variant="home-entry" addressLabel={address.addressLabel} addressPlaceholder={address.addressPlaceholder} checkButtonText={address.checkButtonText} />
   </HomeAddressEntry></div>
   <div data-address-block="address.results" set:html={renderAddressResults(data('address.results'), { asset: publicAsset })} />
-  <div data-address-block="address.tariffs" set:html={renderAddressTariffs(data('address.tariffs'), city.tariffs, { interactive: true, citySlug: city.slug, cityName: city.name })} />
+  <div data-address-block="address.tariffs" set:html={renderAddressTariffs(data('address.tariffs'), city.tariffs, { interactive: true, asset: publicAsset, citySlug: city.slug, cityName: city.name })} />
   <div data-address-block="address.connection_steps"><HomeConnectionSteps content={data('address.connection_steps')} {phone} {phoneHref} /></div>
   <div data-address-block="address.benefits"><HomeBenefits content={benefits} /></div>
   <div data-address-block="address.help"><HomeConnectionHelp content={data('address.help')} {phone} {phoneHref} {apiUrl} siteSlug={site.slug} callbackWithinMinutes={display.callbackWithinMinutes} /></div>

@@ -4,7 +4,7 @@ import HomeFaq from './general-home/HomeFaq.astro';
 import TariffConfigurator from './TariffConfigurator';
 import TariffCollectionStyles from './TariffCollectionStyles.astro';
 import TariffDetailStyles from './TariffDetailStyles.astro';
-import { renderTariffCards } from '../../../api/src/tariff-collection-model';
+import { renderTariffCardGrid } from '../../../api/src/tariff-collection-model';
 import { defaultTariffDetailContent, resolveTariffDetailFaq, resolveTariffDetailText, type TariffDetailContent, type TariffDetailVariables } from '../../../api/src/tariff-detail-content';
 import { publicAsset } from '../data/public-asset';
 import { publicHtmlPath } from '../data/public-url';
@@ -37,14 +37,11 @@ const termsDetails = terms.length > 3 ? terms.slice(1).join('\n\n') : '';
 const game = tariff.game;
 const media = { lesta: ['lesta-crown', 'lesta-palette', 'lesta-anchor', 'lesta-calendar', 'lesta-coins'],
   warface: ['warface-coins', 'warface-lightning', 'warface-crosshair', 'warface-gift'] };
-const relatedCards = renderTariffCards({
+const relatedCards = renderTariffCardGrid({
   connectButtonText: texts.connectButton,
   detailsButtonText: texts.relatedDetailsButton,
   initialCount: 3,
-}, relatedTariffs.map(candidate => ({ ...candidate, price: withoutPeriod(candidate.price), pricing: {
-  ...candidate.pricing,
-  standardLabel: candidate.pricing.standardLabel && withoutPeriod(candidate.pricing.standardLabel),
-} })), { interactive: true, citySlug: city.slug, cityName: city.name });
+}, relatedTariffs, { interactive: true, citySlug: city.slug, cityName: city.name, asset: publicAsset });
 const oneTime = [{ code: 'connection', title: 'Подключение', amount: tariff.connectionAmount }];
 const mandatoryOnt = tariff.services.find(service => service.code === 'ont' && service.status === 'INCLUDED');
 if (mandatoryOnt) oneTime.push({ code: 'ont', title: mandatoryOnt.title, amount: mandatoryOnt.oneTimeCharges[0]?.amount ?? null });
@@ -184,7 +181,7 @@ const monthWord = (count: number) => monthLabels[months.select(count)] ?? 'ме�
     data-tariff-block="related" aria-labelledby="related-tariffs-title">
     <div class="collection-container">
       <h2 id="related-tariffs-title">{resolveTariffDetailText(texts.relatedTitle, variables)}</h2>
-      <div class="collection-grid" set:html={relatedCards} />
+      <Fragment set:html={relatedCards} />
       <a class="tariff-related-catalog" href={`${publicHtmlPath(city.slug)}#tariffs`}>{resolveTariffDetailText(texts.relatedCatalogButton, variables)}</a>
     </div>
   </section>}

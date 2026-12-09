@@ -1,6 +1,6 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { tariffCollectionDefaults, sortCollectionTariffs, renderTariffCollection, projectCityHomeBlocks } = require('../apps/api/dist/tariff-collection-model.js');
+const { tariffCollectionDefaults, sortCollectionTariffs, renderTariffCollection, renderTariffCardGrid, projectCityHomeBlocks } = require('../apps/api/dist/tariff-collection-model.js');
 const { validateTariffCollection } = require('../apps/api/dist/tariff-collection.js');
 
 test('collection keeps all tariffs, prioritizes sticky before current monthly price, and sorts a copy', () => {
@@ -68,6 +68,46 @@ test('collection HTML escapes catalog/editor content and preview cannot execute 
   assert.match(unknownTv, /Телевидение<\/span><strong>Условия уточняются/);
   assert.doesNotMatch(unknownTv, /null каналов|<strong> каналов/);
   assert.doesNotMatch(renderTariffCollection(tariffCollectionDefaults(), tariffs.slice(0, 6), { interactive: true }), /data-collection-more/);
+});
+
+test('shared cards list confirmed inclusions, installments and actual prices', () => {
+  const { tariffView } = require('../apps/api/dist/tariff-view.js');
+  const source = {
+    slug: 'package', name: 'Пакет', serviceType: 'INTERNET_TV', speed: 500,
+    standardPrice: 1200, promoPrice: 950, promoText: 'Акция', connectionFee: 1001,
+    attributes: {
+      card_subtitle: 'Пакет', card_feature: 'Старая особенность', tv_channels_total: 190,
+      online_cinemas: 'ivi,start,premier,kinopoisk', online_cinemas_selection_count: 2,
+      router_installment_price: 350, router_installment_months: 12, router_buyout_price: 5000,
+      tvbox_available: true, tvbox_installment_price: 482, tvbox_installment_months: 24,
+      srv_gaming_status: 'INCLUDED', game_code: 'warface', srv_staticip_status: 'INCLUDED',
+      srv_vkplaycloud_status: 'INCLUDED', srv_litres_status: 'OPTIONAL',
+      srv_ont_status: 'INCLUDED', ont_buyout_price: 500,
+    },
+  };
+  const rendered = (overrides = {}, attributes = {}) => renderTariffCardGrid(
+    tariffCollectionDefaults(), [tariffView({ ...source, ...overrides, attributes: { ...source.attributes, ...attributes } })],
+    { interactive: false },
+  );
+  const html = rendered();
+  const expectedOrder = ['Игровая опция Warface', '25 кредитов Warface в день', 'Подписки в тарифе',
+    'В стоимость входят 2 подписки на выбор', 'Статический IP', 'VK Play Cloud',
+    'Оборудование в рассрочку', '350 ₽/мес', 'на 12 месяцев', '482 ₽/мес', 'на 24 месяца',
+    '950 ₽/мес', 'Подключение — 1 001 ₽ разово'];
+  let last = -1;
+  for (const text of expectedOrder) {
+    const index = html.indexOf(text);
+    assert.ok(index > last, text);
+    last = index;
+  }
+  assert.match(html, /<h3>Пакет<\/h3><p>Пакет<\/p>/);
+  assert.equal((html.match(/data-cinema=/g) || []).length, 4);
+  assert.doesNotMatch(html, /₽\/мес\.|1 200 ₽|Акция|Старая особенность|ЛитРес|терминал|Выкуп/);
+  const fallback = rendered({ speed: null, connectionFee: 0 }, { online_cinemas_selection_count: 5, router_installment_price: null, router_installment_months: null });
+  assert.doesNotMatch(fallback, /<span>Интернет<\/span>|на выбор|350 ₽|Wi-Fi роутер/);
+  assert.equal((fallback.match(/Бесплатное подключение/g) || []).length, 1);
+  assert.doesNotMatch(rendered({ connectionFee: null }), /Подключение —|Бесплатное подключение/);
+  assert.match(rendered({}, { online_cinemas_selection_count: 1 }), /В стоимость входит 1 подписка на выбор/);
 });
 
 const { AdminPageTemplatesController } = require('../apps/api/dist/admin-page-templates.controller.js');

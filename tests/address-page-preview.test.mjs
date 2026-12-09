@@ -22,6 +22,11 @@ test('ADDRESS preview uses all shared renderers, bundles accepted assets and dis
   const plugin = previewPublicStylesPlugin(), watched = [];
   plugin.load.call({ addWatchFile: path => watched.push(path) }, plugin.resolveId('virtual:preview-public-styles'));
   for (const name of ['available','alternatives','none','retry']) assert.ok(watched.some(path => path.endsWith(`address-page/${name}.svg`) || path.endsWith(`address-page\\${name}.svg`)));
+  assert.ok(watched.some(path => /tariff-card[/\\]router\.svg$/.test(path)));
+  const detailRoute = catalog.routes.find(item => item.kind === 'CITY_TARIFF_DETAIL');
+  const detail = buildPreviewDocument(catalog, detailRoute.path, styles);
+  assert.match(detail, /preview-collection">\s*<section[^>]*tariff-related/);
+  assert.match(detail, /class="collection-grid"/);
   assert.deepEqual(catalog, before);
   for (const city of catalog.cities) city.pages.find(page => page.type === 'ADDRESS_CHECK').blocks.find(block => block.blockType === 'address.faq').data.items = [];
   const emptyFaq = buildPreviewDocument(catalog, route.path);

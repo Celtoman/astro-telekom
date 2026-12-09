@@ -1,6 +1,6 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { selectRelatedTariffs } = require('../apps/web/src/data/related-tariffs.ts');
+const { selectRelatedTariffs } = require('../apps/api/dist/tariff-view.js');
 const { defaultTariffDetailContent, tariffDetailContent, resolveTariffDetailFaq } = require('../apps/api/dist/tariff-detail-content.js');
 
 test('related tariffs prioritize game, speed and effective price within the published city and service set', () => {

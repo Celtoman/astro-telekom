@@ -2,8 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import TariffDetail from '../../components/TariffDetail.astro';
 import { loadSiteData, seoMeta, publicSiteSlug, type CityView, type SiteView } from '../../data/site';
-import type { TariffView } from '../../data/tariff-view';
-import { selectRelatedTariffs } from '../../data/related-tariffs';
+import { selectRelatedTariffs, type TariffView } from '../../data/tariff-view';
 
 interface Props {
   city: CityView;

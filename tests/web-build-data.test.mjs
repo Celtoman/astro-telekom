@@ -283,10 +283,11 @@ test('web build emits city and tariff detail inventory for every published city'
   assert.match(kazan, /data-address-check-root data-presentation="embedded"/);
   assert.match(kazan, /API Интернет 500/);
   assert.match(kazan, /API Интернет и ТВ 500/);
-  assert.match(kazan, /777 ₽\/мес\./);
-  assert.match(kazan, /999 ₽\/мес\./);
   const tariffSection = kazan.match(/<section[^>]*data-block-type="tariff_grid"[^>]*>[\s\S]*?<\/section>/)?.[0] || '';
   assert.match(tariffSection, /<h2[^>]*>Популярные тарифы<\/h2>/);
+  assert.match(tariffSection, /<strong>777 ₽\/мес<\/strong>/);
+  assert.match(tariffSection, /<strong>999 ₽\/мес<\/strong>/);
+  assert.doesNotMatch(tariffSection, /₽\/мес\.|Три месяца по специальной цене/);
   assert.doesNotMatch(tariffSection, /Все тарифы Дом\.ру/);
   assert.match(kazan, /Бесплатное подключение/);
   assert.match(kazan, /data-callback-trigger[^>]*data-callback-tariff-slug="api-internet-500"[^>]*>Подключить/);

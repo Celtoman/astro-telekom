@@ -27,7 +27,10 @@
   .address-results-note h3 { margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; overflow-wrap: anywhere; }
   .address-page-composition .address-popular { width: 100%; margin: 0; padding: 0; background: #fff; border-radius: 0; }
   .address-popular .collection-container { display: flex; flex-direction: column; gap: 32px; padding: 0; }
-  .address-popular .collection-grid { margin: 0; gap: 24px; }
+  .address-popular .collection-grid { margin-block-start: 0; }
+  @media (min-width: 621px) {
+    .address-popular .collection-grid { --card-gap: 24px; --card-row-gap: 24px; }
+  }
   .address-all-tariffs { align-self: flex-start; width: min(250px, 100%); text-align: center; padding: 14px 24px; border-radius: 14px; background: #eef8ff; color: #1769aa; font-size: 14px; line-height: 20px; font-weight: 600; text-decoration: none; }
   .address-page-composition :is(a,button,summary):focus-visible { outline: 3px solid #1769aa; outline-offset: 3px; }
   @media (max-width: 1100px) {
@@ -35,7 +38,6 @@
     .address-page-intro h1 { font-size: 40px; line-height: 43px; letter-spacing: -1.6px; font-weight: 700; }
     .address-results-grid { grid-template-columns: 1fr; gap: 16px; }
     .address-result-card { min-height: 0; }
-    .address-popular .collection-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 620px) {
 
@@ -48,8 +50,6 @@
     .address-result-heading h3 { font-size: 20px; line-height: 25px; }
     .address-results-note { gap: 12px; padding: 20px; }
     .address-popular .collection-container { gap: 24px; padding: 0; }
-    .address-popular .collection-grid { display: grid; grid-template-columns: minmax(0, 1fr); overflow: visible; }
-    .address-popular .collection-card { flex: none; width: auto; }
 
   }
 </style>

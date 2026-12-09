@@ -1,6 +1,6 @@
 import type { AddressPageDataByType } from '../../../api/src/address-page-model.ts';
 import { selectAddressPopularTariffs } from '../../../api/src/address-tariff-selection.ts';
-import { renderTariffCards } from '../../../api/src/tariff-collection-model.ts';
+import { renderTariffCardGrid } from '../../../api/src/tariff-collection-model.ts';
 import type { TariffView } from '../../../api/src/tariff-view.ts';
 import { homeHtml, type HomeRenderOptions } from './general-home-render.ts';
 
@@ -18,7 +18,7 @@ export function renderAddressResults(data: AddressPageDataByType['address.result
 export function renderAddressTariffs(data: AddressPageDataByType['address.tariffs'], tariffs: readonly TariffView[], options: HomeRenderOptions & { citySlug?: string; cityName?: string } = {}): string {
   const selected = selectAddressPopularTariffs(tariffs);
   if (!selected.length) return '';
-  const cards = renderTariffCards({ ...data, initialCount: 3 }, selected, { ...options, interactive: options.interactive !== false });
+  const cards = renderTariffCardGrid({ ...data, initialCount: 3 }, selected, { ...options, interactive: options.interactive !== false });
   const all = options.interactive === false ? 'aria-disabled="true"' : `href="/${homeHtml(options.citySlug)}#tariffs"`;
-  return `<section class="tariff-collection address-popular" data-collection-prepared="true" aria-labelledby="address-popular-title"><div class="collection-container"><div class="address-section-intro"><h2 id="address-popular-title">${homeHtml(data.title)}</h2><p>${homeHtml(data.intro)}</p></div><div class="collection-grid">${cards}</div><a class="address-all-tariffs" ${all}>${homeHtml(data.allTariffsLinkText)}</a></div></section>`;
+  return `<section class="tariff-collection address-popular" data-collection-prepared="true" aria-labelledby="address-popular-title"><div class="collection-container"><div class="address-section-intro"><h2 id="address-popular-title">${homeHtml(data.title)}</h2><p>${homeHtml(data.intro)}</p></div>${cards}<a class="address-all-tariffs" ${all}>${homeHtml(data.allTariffsLinkText)}</a></div></section>`;
 }

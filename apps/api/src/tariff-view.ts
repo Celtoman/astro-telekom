@@ -29,7 +29,7 @@ const gameLabels = {
 
 const publicAttributeKeys = new Set([
   'card_subtitle', 'badge_text', 'card_feature', 'opisanie_tarifa', 'is_sticky',
-  'tv_channels_total', 'tv_channels_hd', 'online_cinemas', 'router_buyout_price',
+  'tv_channels_total', 'tv_channels_hd', 'online_cinemas', 'online_cinemas_selection_count', 'router_buyout_price',
   'router_installment_months', 'router_installment_price', 'tvbox_buyout_price',
   'tvbox_installment_months', 'tvbox_installment_price', 'tvbox_available', 'ont_buyout_price',
   'cctv_buyout_price', 'cctv_connection_price', 'srv_video_status', 'srv_video_price',
@@ -68,7 +68,7 @@ export class TariffViewError extends Error {
 function attributeBlock(key: string): string {
   if (/^(router_|tvbox_)/.test(key)) return 'equipment';
   if (/^(srv_|game_|ont_|cctv_)/.test(key)) return 'services';
-  if (key === 'online_cinemas') return 'cinemas';
+  if (key.startsWith('online_cinemas')) return 'cinemas';
   if (key === 'opisanie_tarifa') return 'description';
   return 'hero';
 }
@@ -140,6 +140,7 @@ export interface TariffView {
   description: string | null;
   baseComponents: TariffBaseComponentView[];
   cinemas: Array<{ code: keyof typeof cinemaLabels; title: string }>;
+  cinemaSelectionCount?: number;
   equipment: TariffEquipmentView[];
   services: TariffServiceView[];
   game: { code: keyof typeof gameLabels; title: string; status: ServiceStatus; statusLabel: string } | null;
@@ -152,6 +153,22 @@ export function publishedTariffFacts(tariffs: readonly TariffView[]): TariffFact
   const values = (key: 'priceAmount' | 'speedMbps' | 'tvChannelsTotal') => available.map(tariff => tariff[key]).filter((value): value is number => value !== null && Number.isFinite(value));
   const prices = values('priceAmount'), speeds = values('speedMbps'), channels = values('tvChannelsTotal');
   return { minPrice: prices.length ? Math.min(...prices) : null, maxSpeed: speeds.length ? Math.max(...speeds) : null, maxChannels: channels.length ? Math.max(...channels) : null };
+}
+
+function distance(value: number | null, target: number | null): number {
+  if (target === null) return 0;
+  return value === null ? Number.MAX_SAFE_INTEGER : Math.abs(value - target);
+}
+
+export function selectRelatedTariffs(tariff: TariffView, cityTariffs: readonly TariffView[]): TariffView[] {
+  const gamePriority = (candidate: TariffView) => Number(candidate.game?.code !== tariff.game?.code);
+  return cityTariffs
+    .filter((candidate) => candidate.slug !== tariff.slug && candidate.availability && candidate.serviceType === tariff.serviceType)
+    .sort((left, right) =>
+      gamePriority(left) - gamePriority(right)
+      || distance(left.speedMbps, tariff.speedMbps) - distance(right.speedMbps, tariff.speedMbps)
+      || distance(left.priceAmount, tariff.priceAmount) - distance(right.priceAmount, tariff.priceAmount))
+    .slice(0, 3);
 }
 
 function requiredText(value: unknown, field: string): string {
@@ -367,6 +384,10 @@ export function tariffView(tariff: Record<string, unknown>): TariffView {
     throw new TariffViewError('Число HD-каналов должно быть положительным и не превышать общее число каналов', 'hero', 'attributes.tv_channels_hd');
   }
 
+  const tariffCinemas = cinemas(source);
+  const selectionCount = numberAttribute(source, 'online_cinemas_selection_count');
+  const confirmedSelectionCount = selectionCount !== null && Number.isInteger(selectionCount)
+    && selectionCount >= 1 && selectionCount <= tariffCinemas.length ? selectionCount : null;
   const tariffPricing = pricing(tariff.standardPrice, tariff.promoPrice);
   const tariffEquipment = [
     equipment(source, 'router', 'Wi-Fi-роутер', 'У меня свой роутер'),
@@ -401,7 +422,8 @@ export function tariffView(tariff: Record<string, unknown>): TariffView {
       { code: 'internet', title: 'Интернет', included: true, value: speedMbps === null ? 'Скорость уточняется' : `до ${speedMbps} Мбит/с` },
       { code: 'television', title: 'Телевидение', included: serviceType === 'INTERNET_TV', value: televisionValue },
     ],
-    cinemas: cinemas(source),
+    cinemas: tariffCinemas,
+    ...(confirmedSelectionCount === null ? {} : { cinemaSelectionCount: confirmedSelectionCount }),
     equipment: tariffEquipment,
     services: services(source),
     game: game(source),

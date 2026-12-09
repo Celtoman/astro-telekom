@@ -4,6 +4,7 @@ import { newsPage, relatedNews, type NewsRoute } from './news-projection';
 import { newsMediaUseKey, type MediaUse, type NewsBodyNode } from './news-types';
 import { isLegacyPublicRoute, type LegacyPublicRoute, type PublicRoute } from './public-route-policy';
 import { readSiteMediaPlacements } from './site-media-placements';
+import { selectRelatedTariffs, tariffView, type TariffView } from './tariff-view';
 
 export function prepareWorkingPreviewCatalog(catalog: Record<string, any>, settings?: unknown) {
   const { site, routes, cities, globalPages, generalHome, homeHero, homeHeroVersion, supportMedia, editorial } = catalog;
@@ -48,8 +49,11 @@ function cityForRoute(city: Record<string, any>, route: LegacyPublicRoute) {
   const profile = { id, slug, name, status, nameGenitive, namePrepositional, nameIn, region };
   if (route.citySlug !== slug) return profile;
   if (route.kind === 'CITY_TARIFF_DETAIL') {
-    const related = new Set(tariffs.filter((tariff: { slug: string; status?: string }) =>
-      (!tariff.status || tariff.status === 'PUBLISHED') && tariff.slug !== route.tariffSlug).slice(0, 3).map((tariff: { slug: string }) => tariff.slug));
+    const candidates = (tariffs as Array<Record<string, any>>)
+      .filter(tariff => !tariff.status || tariff.status === 'PUBLISHED')
+      .map(tariff => tariff.pricing ? tariff as TariffView : tariffView(tariff));
+    const selected = candidates.find(tariff => tariff.slug === route.tariffSlug);
+    const related = new Set(selected ? selectRelatedTariffs(selected, candidates).map(tariff => tariff.slug) : []);
     return { ...profile, tariffs: tariffs.filter((tariff: { slug: string }) => tariff.slug === route.tariffSlug || related.has(tariff.slug)) };
   }
   return {

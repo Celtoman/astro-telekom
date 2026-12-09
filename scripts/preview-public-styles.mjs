@@ -66,6 +66,7 @@ assetPaths.push(...readdirSync(new URL('../apps/web/public/images/account/v1/', 
 assetPaths.push(...Object.values(homeImageVariants).flatMap(variants => variants.map(variant => variant.src)));
 assetPaths.push(...readdirSync(new URL('../apps/web/public/images/general-home/', import.meta.url)).filter(name => /^[a-z0-9-]+\.(?:png|svg)$/.test(name)).map(name => `/images/general-home/${name}`));
 assetPaths.push(...readdirSync(new URL('../apps/web/public/images/city-home/', import.meta.url)).filter(name => /^[a-z0-9-]+\.svg$/.test(name)).map(name => `/images/city-home/${name}`));
+assetPaths.push(...readdirSync(new URL('../apps/web/public/images/tariff-card/', import.meta.url)).filter(name => /^[a-z0-9-]+\.svg$/.test(name)).map(name => `/images/tariff-card/${name}`));
 assetPaths.push(...['available', 'alternatives', 'none', 'retry'].map(name => `/images/address-page/${name}.svg`));
 assetPaths.push(...readdirSync(new URL('../apps/web/public/images/news/', import.meta.url)).filter(name => /^[a-z0-9-]+\.svg$/.test(name)).map(name => `/images/news/${name}`));
 assetPaths.push(...readdirSync(new URL('../apps/web/public/images/official-site/v1/', import.meta.url)).filter(name => /^[a-z0-9-]+\.png$/.test(name)).map(name => `/images/official-site/v1/${name}`));
