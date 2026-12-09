@@ -268,7 +268,7 @@ Apply тарифа трактует файл как полный snapshot про
 | POST | `/internal/lead-deliveries/:id` | Worker-only handler очереди. Защищен тем же guard. |
 | POST | `/internal/lead-deliveries/reconcile` | Минутная сверка разрешённых повторов PostgreSQL и очереди доставки. Доступ только по машинному токену. |
 | POST | `/internal/lead-decisions/:id` | Worker-only handler последовательного решения по сохраненной заявке. |
-| POST | `/internal/lead-decisions/reconcile` | Worker-only восстановление pending/due retry/истекшего lease. |
+| POST | `/internal/lead-decisions/reconcile` | Минутная сверка очереди проверок для ожидающих заявок, наступивших повторов и истёкших сроков выполнения. Доступ по машинному токену. За проход возвращает `scanned`, `created`, `reactivated`, `existing`, `errors` и `queued = created + reactivated`. [Порядок восстановления](worker.md#восстановление-проверки-заявки). |
 | POST | `/internal/lead-notifications/:id` | Worker-only обработчик persistent outbox; принимает attempt/maxAttempts/revision и сохраняет безопасный outcome. Защищен service token guard. |
 | POST | `/internal/pii-retention` | Worker-only bounded purge: требует service `x-admin-token` и валидный `PII_RETENTION_DAYS`, удаляет один batch просроченных лидов с cascade-данными, истекшие fallback tokens и осиротевшие старые AddressCheck; возвращает только cutoff и счетчики. |
 

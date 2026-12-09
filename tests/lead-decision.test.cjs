@@ -7,6 +7,7 @@ const { LeadDecisionService } = require('../apps/api/dist/lead-decision.service.
 function fixture(phoneResult = { kind: 'FINAL', qc: 0, normalizedPhone: '79001234567' }, overrides = {}) {
   const lead = {
     id: 'lead-1', phone: '79001234567', processingStatus: 'DECISION_PENDING', reasonRoute: 'SALES',
+    decisionAttemptNumber: null, decisionLeaseUntil: null,
     phoneCheckStatus: 'PENDING', phoneCheckQc: null, phoneCheckAttempt: null, phoneCheckNextAttemptAt: null,
     decisionLeaseUntil: null, decisionAttemptNumber: null, commentAnalysisOutcome: null,
     city: { subscriberProfileKey: 'kazan' },
@@ -20,8 +21,14 @@ function fixture(phoneResult = { kind: 'FINAL', qc: 0, normalizedPhone: '7900123
       findUnique: async () => ({ ...lead }),
       findFirst: async () => null,
       findMany: async () => [],
-      updateMany: async ({ data }) => { Object.assign(lead, data); return { count: 1 }; },
-      update: async ({ data }) => { Object.assign(lead, data); calls.updates.push(data); return { ...lead }; },
+      updateMany: async ({ where, data }) => {
+        if (Object.entries(where).some(([field, expected]) => {
+          return expected instanceof Date ? lead[field]?.getTime() !== expected.getTime() : lead[field] !== expected;
+        })) return { count: 0 };
+        Object.assign(lead, data);
+        calls.updates.push(data);
+        return { count: 1 };
+      },
     },
     leadDecisionEvent: { create: async ({ data }) => { calls.events.push(data); return data; } },
   };
@@ -100,7 +107,7 @@ test('reconciler resumes a manually requested phone check at the next global att
   f.prisma.lead.findMany = async () => [
     { id: 'manual', processingStatus: 'DECISION_PENDING', phoneCheckAttempt: 3 },
   ];
-  assert.deepEqual(await f.service.reconcilePending(), { scanned: 1, queued: 1 });
+  assert.deepEqual(await f.service.reconcilePending(), { scanned: 1, queued: 1, created: 1, reactivated: 0, existing: 0, errors: 0 });
   assert.deepEqual(f.calls.queued, [['manual', 4, 0]]);
 });
 
@@ -189,7 +196,7 @@ test('reconciler re-enqueues saved pending and due retry states after restart', 
       { id: 'stalled', processingStatus: 'DECISION_RUNNING', phoneCheckAttempt: 1, decisionAttemptNumber: 2 },
     ];
   };
-  assert.deepEqual(await f.service.reconcilePending(), { scanned: 3, queued: 3 });
+  assert.deepEqual(await f.service.reconcilePending(), { scanned: 3, queued: 3, created: 3, reactivated: 0, existing: 0, errors: 0 });
   assert.deepEqual(f.calls.queued, [['fresh', 1, 0], ['retry', 2, 0], ['stalled', 2, 0]]);
 });
 
@@ -206,4 +213,84 @@ test('worker-only decision route and recurring recovery are wired without browse
   assert.match(worker, /new Worker\(\s*'lead-decisions'/);
   assert.match(worker, /internal\/lead-decisions\/reconcile/);
   assert.match(worker, /lead-decision-reconcile-every-minute/);
+});
+
+
+test('retained failed decisions re-enter waiting once with a fresh BullMQ retry budget', async () => {
+  const f = fixture();
+  f.prisma.lead.findMany = async () => [f.lead];
+  let state = 'failed';
+  let retries = 0;
+  const job = {
+    data: { leadId: f.lead.id, attemptNumber: 1 },
+    getState: async () => state,
+    retry: async (from, options) => {
+      assert.deepEqual(options, { resetAttemptsMade: true, resetAttemptsStarted: true });
+      if (state !== from) throw new Error('left expected state');
+      state = 'waiting';
+      retries++;
+    },
+  };
+  f.service.queue = { getJob: async id => { assert.equal(id, 'lead-decision-lead-1-attempt-1'); return job; } };
+  const results = await Promise.all([f.service.reconcilePending(), f.service.reconcilePending()]);
+  assert.equal(retries, 1);
+  assert.equal(results.reduce((sum, result) => sum + result.queued, 0), 1);
+  assert.equal(results.reduce((sum, result) => sum + result.reactivated, 0), 1);
+  assert.equal(results.reduce((sum, result) => sum + result.existing, 0), 1);
+  assert.equal(results.reduce((sum, result) => sum + result.errors, 0), 0);
+});
+
+test('older live decisions do not block later pages of SQL recovery candidates', async () => {
+  const f = fixture();
+  const createdAt = new Date(0);
+  const observed = [];
+  f.prisma.lead.findMany = async query => {
+    observed.push(query);
+    const count = query.where.AND ? 1 : query.take;
+    return Array.from({ length: count }, (_,i) => ({
+      ...f.lead, createdAt, id: query.where.AND ? 'later' : 'row-' + String(i).padStart(3, '0'),
+    }));
+  };
+  const states = ['delayed','active','waiting'];
+  let reads = 0;
+  f.service.queue = { getJob: async () => ({ getState: async () => states[(reads++) % states.length] }) };
+  const first = await f.service.reconcilePending();
+  const second = await f.service.reconcilePending();
+  const third = await f.service.reconcilePending();
+  assert.deepEqual([first.scanned,second.scanned,third.scanned], [100,1,100]);
+  assert.deepEqual([first.existing,second.existing,third.existing], [100,1,100]);
+  assert.deepEqual(observed[0].orderBy, [{ createdAt: 'asc' }, { id: 'asc' }]);
+  assert.deepEqual(observed[1].where.AND, [{OR: [{ createdAt: { gt: createdAt } }, { createdAt, id: { gt: 'row-099' } }]}]);
+});
+
+test('a job from the previous attempt cannot start a now-due replacement decision', async () => {
+  const f = fixture(undefined, { processingStatus: 'PHONE_CHECK_RETRY', phoneCheckAttempt: 1, phoneCheckNextAttemptAt: new Date(0) });
+  assert.deepEqual(await f.service.process(f.lead.id, 1), { skipped: true, reason: 'stale_attempt' });
+  assert.equal(f.calls.phone, 0);
+  assert.equal(f.calls.updates.length, 0);
+});
+
+test('a concurrent SQL transition between lookup and claim protects the new number and deadline', async () => {
+  const f = fixture();
+  const read = f.prisma.lead.findUnique;
+  f.prisma.lead.findUnique = async () => {
+    const snapshot = await read();
+    Object.assign(f.lead, { processingStatus: 'PHONE_CHECK_RETRY', phoneCheckAttempt: 1, phoneCheckNextAttemptAt: new Date(Date.now() + 300_000) });
+    return snapshot;
+  };
+  assert.deepEqual(await f.service.process(f.lead.id, 1), { skipped: true, reason: 'already_claimed' });
+  assert.equal(f.lead.processingStatus, 'PHONE_CHECK_RETRY');
+  assert.equal(f.calls.phone, 0);
+});
+
+test('a late subscriber response cannot overwrite a decision held by a replacement lease', async () => {
+  const f = fixture();
+  f.service.contract.check = async () => {
+    f.lead.decisionLeaseUntil = new Date(f.lead.decisionLeaseUntil.getTime() + 1);
+    return { status: 'NOT_FOUND', active: false };
+  };
+  assert.deepEqual(await f.service.process(f.lead.id, 1), { skipped: true, reason: 'lease_lost' });
+  assert.equal(f.lead.processingStatus, 'DECISION_RUNNING');
+  assert.equal(f.calls.delivery, 0);
+  assert.equal(f.calls.events.filter(event => event.type === 'ROUTE_DECISION').length, 0);
 });
