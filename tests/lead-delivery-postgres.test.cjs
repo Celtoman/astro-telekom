@@ -40,7 +40,7 @@ async function fixtureDatabase(t) {
 
 async function makeAddressCheck(prisma) {
   const provider = await prisma.provider.create({ data: { name: 'Test provider', slug: 'fixture-provider' } });
-  const site = await prisma.site.create({ data: { providerId: provider.id, name: 'Test site', slug: 'fixture-site' } });
+  const site = await prisma.site.create({ data: { providerId: provider.id, name: 'Test site', slug: 'domru-site' } });
   const region = await prisma.region.create({ data: { siteId: site.id, name: 'Test region', slug: 'fixture-region' } });
   const city = await prisma.city.create({ data: { siteId: site.id, regionId: region.id, name: 'Test city', slug: 'fixture-city' } });
   const address = 'Test city, Test street 1';
