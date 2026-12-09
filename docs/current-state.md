@@ -64,6 +64,8 @@
 
 ## Проверки и окружение
 
+При потере подтверждения Tarifnik карточка заявки требует сверки внешнего обращения. Исход, автор и основание операторского решения сохраняются в истории. Повтор после отказа соединения либо проверенного отсутствия обращения привязан к номеру и сроку в PostgreSQL. [Обработка доставки](worker.md#доставка-заявок).
+
 Точный состав и числовой baseline тестов ведутся только в [TEST_COVERAGE.md](TEST_COVERAGE.md). Зелёный demo build доказывает сборку кода; наличие env — конфигурацию, а не фактическую работу внешнего сервиса. Browser E2E, HTTP smoke, SQL rehearsal и Figma-приёмка имеют разные границы доказательств.
 
 Локальные сбои и ограничения ресурсов описаны в GitHub. Прерывание репетиции публикации остаётся в [#517](https://github.com/Celtoman/astro-telekom/issues/517), отдельные нестабильные проверки Windows — в [#662](https://github.com/Celtoman/astro-telekom/issues/662) и [#663](https://github.com/Celtoman/astro-telekom/issues/663). История локальных инцидентов сохранена в [#455](https://github.com/Celtoman/astro-telekom/issues/455), [#496](https://github.com/Celtoman/astro-telekom/issues/496) и [#567](https://github.com/Celtoman/astro-telekom/issues/567).

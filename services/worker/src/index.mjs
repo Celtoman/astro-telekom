@@ -56,6 +56,11 @@ const leadDeliveryWorker = new Worker(
   'lead-deliveries',
   async (job) => {
     if (!adminToken) throw new Error('ADMIN_API_TOKEN is not configured');
+    const { leadId, attemptNumber } = job.data;
+    if (typeof leadId !== 'string' || !leadId || !Number.isSafeInteger(attemptNumber) || attemptNumber < 1
+      || job.id !== `lead-delivery-${leadId}-attempt-${attemptNumber}`) {
+      throw new Error('Delivery job identity does not match its payload');
+    }
     return jsonRequest(`${apiUrl}/internal/lead-deliveries/${encodeURIComponent(job.data.leadId)}`, {
       method: 'POST',
       headers: { 'x-admin-token': adminToken },
@@ -108,6 +113,13 @@ const maintenanceWorker = new Worker(
         body: '{}',
       });
     }
+    if (job.name === 'lead-delivery-reconcile') {
+      return jsonRequest(`${apiUrl}/internal/lead-deliveries/reconcile`, {
+        method: 'POST',
+        headers: { 'x-admin-token': adminToken },
+        body: '{}',
+      });
+    }
     if (job.name !== 'pii-retention') throw new Error(`Unsupported maintenance job: ${job.name}`);
     const totals = { leads: 0, addressChecks: 0, accessTokens: 0, detachedDuplicates: 0, batches: 0 };
     for (let batch = 0; batch < 100; batch += 1) {
@@ -126,6 +138,12 @@ const maintenanceWorker = new Worker(
     throw new Error('PII retention exceeded 100 batches; retrying the remaining backlog');
   },
   { connection, concurrency: 1 },
+);
+
+await maintenanceQueue.upsertJobScheduler(
+  'lead-delivery-reconcile-every-minute',
+  { pattern: '* * * * *', tz: 'UTC' },
+  { name: 'lead-delivery-reconcile', data: {}, opts: { attempts: 3, backoff: { type: 'exponential', delay: 30_000 }, removeOnComplete: 100, removeOnFail: 100 } },
 );
 
 await maintenanceQueue.upsertJobScheduler(

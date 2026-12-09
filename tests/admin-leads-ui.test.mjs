@@ -129,17 +129,23 @@ test('lead workspace offers a safe delivery retry for recoverable processing sta
   const source = readFileSync(join(adminRoot, 'components', 'LeadsApp.tsx'), 'utf8');
 
   assert.match(source, /\/retry-delivery/);
-  assert.match(source, /DELIVERY_QUEUE_ERROR/);
-  assert.match(source, /Повторить передачу/);
-  assert.match(source, /Проверьте результат резервного письма/);
-  assert.match(source, /confirmUnknownOutcome: true/);
-  assert.match(source, /window\.confirm/);
+  assert.match(source, /\/reconcile-delivery/);
+  assert.match(source, /expectedUpdatedAt: updatedAt/);
+  for (const outcome of ['FOUND', 'ABSENT', 'UNRESOLVED']) assert.ok(source.includes('value="' + outcome + '"'));
+  assert.match(source, /delivery-review-reason/);
+  assert.match(source, /delivery-external-id/);
+  assert.match(source, /event.actorId/);
+  assert.match(source, /disabled=\{!review.allowResend\}/);
+  assert.match(source, /Сверьте доставку с получателем/);
+  assert.doesNotMatch(source, /confirmUnknownOutcome|window\.confirm/);
 });
 
 test('lead journal makes processing problems visible before opening a card', () => {
   const source = readFileSync(join(adminRoot, 'components', 'LeadsApp.tsx'), 'utf8');
 
   assert.match(source, /Требуют внимания/);
+  assert.match(source, /params\.set\("needsAttention", "true"\)/);
+  assert.match(source, /\[apiUrl, currentCursor,[^\]]+needsAttention\]/);
   assert.match(source, /<TableHead>Обработка<\/TableHead>/);
   assert.match(source, /<StatusBadge kind="leadProcessingStatus" value=\{lead\.processingStatus\}/);
 });

@@ -39,162 +39,142 @@ test('unsupported status is rejected', async () => {
   await assert.rejects(f.controller.updateStatus('lead', { status: 'BOGUS' }, {}), error => error.getStatus() === 400);
 });
 
-test('delivery retry cannot bypass provider or subscriber routing decisions', async () => {
-  const blockedStatuses = [
-    'MANUAL_CHECK',
-    'MANUAL_CHECK_API',
-    'ADDRESS_CLARIFICATION',
-    'PROVIDER_NOT_AVAILABLE_NOT_SENT',
-    'NO_PROVIDERS_NOT_SENT',
-    'ACTIVE_SUBSCRIBER_NOT_SENT',
-    'DUPLICATE_SUPPRESSED',
-    'DELIVERED',
-    'DECISION_PENDING',
-    'DECISION_RUNNING',
-    'PHONE_CHECK_RETRY',
-    'PHONE_CHECK_FAILED',
-    'PHONE_INVALID_NOT_SENT',
-  ];
-  for (const processingStatus of blockedStatuses) {
-    let enqueued = 0;
-    const controller = new CrmLeadsController({
-      lead: {
-        findUnique: async () => ({ id: 'lead', processingStatus }),
-        update: async () => assert.fail(`updated blocked ${processingStatus}`),
-      },
-    }, { enqueueTracked: async () => { enqueued += 1; return { queued: true, processingStatus: 'PENDING' }; } });
-    await assert.rejects(controller.retryDelivery('lead'), error => error.getStatus() === 400);
-    assert.equal(enqueued, 0);
+const oldVersion = new Date('2026-01-01');
+const versionBody = { expectedUpdatedAt: oldVersion.toISOString() };
+const operator = { user: { id: 'operator' } };
+function attempt(channel, attemptNumber, overrides = {}) {
+  return { channel, attemptNumber, status: 'OUTCOME_UNKNOWN', error: null, createdAt: oldVersion, ...overrides };
+}
+function reconciliation(overrides = {}, claimCount = 1) {
+  const lead = { id: 'lead', phone: '79000000000', processingStatus: 'DELIVERY_API_OUTCOME_UNKNOWN',
+    updatedAt: oldVersion, deliveryNextAttempt: null, deliveryAttempts: [attempt('API', 2)], ...overrides };
+  const writes = [], events = [], jobs = [];
+  let committed = false;
+  const controller = new CrmLeadsController({ $transaction: async run => {
+    const result = await run({
+      lead: { findUnique: async () => ({ ...lead }), updateMany: async arg => {
+        assert.equal(arg.where.id, lead.id);
+        assert.equal(arg.where.updatedAt, lead.updatedAt);
+        assert.equal(arg.where.processingStatus, lead.processingStatus);
+        writes.push(arg);
+        if (claimCount) Object.assign(lead, arg.data);
+        return { count: claimCount };
+      } },
+      leadDecisionEvent: { create: async ({ data }) => events.push(data) },
+    });
+    committed = true;
+    return result;
+  } }, { enqueueTracked: async (...args) => {
+    assert.equal(committed, true);
+    jobs.push(args);
+    return { queued: true, processingStatus: 'PENDING' };
+  } });
+  const review = (outcome, extra = {}) => controller.reconcileDelivery('lead', { ...versionBody, reason: 'Ответ оператора получателя', outcome, ...extra }, operator);
+  const retry = body => controller.retryDelivery('lead', body);
+  return { lead, writes, events, jobs, review, retry };
+}
+
+test('orphan first submission never claims an external verification; queue-only history is safe', async () => {
+  for (const processingStatus of ['PENDING', 'DELIVERY_QUEUE_ERROR']) {
+    const f = reconciliation({ processingStatus, deliveryAttempts: [attempt('QUEUE', 8)] });
+    await assert.rejects(f.review('ABSENT'), error => error.getStatus() === 400);
+    const result = await f.retry(versionBody);
+    assert.deepEqual(f.jobs, [['lead', 1, 0, 1]]);
+    assert.equal(result.queued, true);
+    assert.equal(f.lead.deliveryRetryBasis, null);
+    assert.equal(f.lead.deliveryNextAttempt, null);
+    assert.equal(f.events.length, 0);
   }
-
-  let saved;
-  let enqueued = 0;
-  const retryable = new CrmLeadsController({
-    lead: {
-      findUnique: async () => ({ id: 'lead', processingStatus: 'DELIVERY_ERROR_EMAIL_FAILED' }),
-      update: async ({ data }) => { saved = data; },
-    },
-  }, { enqueueTracked: async () => { enqueued += 1; return { queued: true, processingStatus: 'PENDING' }; } });
-  assert.equal((await retryable.retryDelivery('lead')).processingStatus, 'PENDING');
-  assert.deepEqual(saved, { processingStatus: 'PENDING' });
-  assert.equal(enqueued, 1);
 });
 
-test('manual delivery retry cannot bypass a failed persisted phone check', async () => {
-  const controller = new CrmLeadsController({ lead: { findUnique: async () => ({
-    id: 'lead', processingStatus: 'DELIVERY_QUEUE_ERROR', phone: '79000000000',
-    phoneCheckStatus: 'REJECTED', phoneCheckQc: 1, phoneCheckNormalized: '79000000000', deliveryAttempts: [],
-  }) } }, { enqueueTracked: async () => assert.fail('phone check bypassed') });
-  await assert.rejects(controller.retryDelivery('lead'), /Телефон не прошёл проверку/);
+test('legacy pending, queue failure, all fallback outcomes and API ambiguity require explicit reconciliation', async () => {
+  for (const processingStatus of ['PENDING', 'DELIVERY_QUEUE_ERROR', 'DELIVERY_API_OUTCOME_UNKNOWN', 'DELIVERY_ERROR_EMAIL_SENT',
+    'DELIVERY_ERROR_EMAIL_FAILED', 'DELIVERY_EMAIL_OUTCOME_UNKNOWN']) {
+    const f = reconciliation({ processingStatus, deliveryAttempts: [attempt('API', 2, {status:'FAILED'}), attempt('EMAIL', 4)] });
+    await assert.rejects(f.retry({ ...versionBody, confirmUnknownOutcome: true }), error => error.getStatus() === 400);
+    await assert.rejects(f.review('ABSENT', { reason: '   ' }), error => error.getStatus() === 400);
+    await f.review('ABSENT');
+    assert.equal(f.lead.processingStatus, 'PENDING');
+    assert.equal(f.lead.deliveryNextAttempt, 5);
+    assert.equal(f.lead.deliveryNextRetryNumber, 1);
+    assert.equal(f.lead.deliveryRetryBasis, 'OPERATOR_VERIFIED_ABSENT');
+    assert.ok(f.lead.deliveryDueAt instanceof Date);
+    assert.deepEqual(f.jobs, [['lead', 5, 0, 1]]);
+    assert.equal(f.events[0].actorId, 'operator');
+    assert.equal(f.events[0].type, 'DELIVERY_RECONCILIATION');
+    assert.equal(f.events[0].outcome, 'ABSENT');
+    assert.equal(f.events[0].evidence.reason, 'Ответ оператора получателя');
+    assert.equal(f.events[0].evidence.previousStatus, processingStatus);
+    assert.equal(f.events[0].evidence.nextApiAttempt, 5);
+  }
 });
 
-test('delivery retry recovers an orphan pending lead with no attempts', async () => {
-  let requested;
-  const controller = new CrmLeadsController({
-    lead: {
-      findUnique: async () => ({ id: 'lead', processingStatus: 'PENDING', deliveryAttempts: [] }),
-      update: async () => assert.fail('orphan PENDING does not need a status reset'),
-    },
-  }, {
-    enqueueTracked: async (...args) => {
-      requested = args;
-      return { queued: true, processingStatus: 'PENDING' };
-    },
-  });
-
-  const result = await controller.retryDelivery('lead');
-
-  assert.deepEqual(requested, ['lead', 1, 0, 1]);
-  assert.equal(result.processingStatus, 'PENDING');
+test('unknown outcome with missing legacy history can explicitly authorize first external attempt', async () => {
+  const f = reconciliation({ deliveryAttempts: [] });
+  await f.review('ABSENT');
+  assert.equal(f.lead.deliveryRetryBasis, 'OPERATOR_VERIFIED_ABSENT');
+  assert.equal(f.events[0].attemptNumber, null);
+  assert.deepEqual(f.jobs, [['lead', 1, 0, 1]]);
 });
 
-test('delivery retry starts after the last persisted API attempt without losing a fresh retry budget', async () => {
-  let saved;
-  let requested;
-  const controller = new CrmLeadsController({
-    lead: {
-      findUnique: async () => ({
-        id: 'lead',
-        processingStatus: 'DELIVERY_ERROR_EMAIL_FAILED',
-        deliveryAttempts: [{ attemptNumber: 3, channel: 'API' }],
-      }),
-      update: async ({ data }) => { saved = data; },
-    },
-  }, {
-    enqueueTracked: async (...args) => {
-      requested = args;
-      return { queued: true, processingStatus: 'PENDING' };
-    },
-  });
-
-  const result = await controller.retryDelivery('lead');
-
-  assert.deepEqual(saved, { processingStatus: 'PENDING' });
-  assert.deepEqual(requested, ['lead', 4, 0, 1]);
-  assert.equal(result.processingStatus, 'PENDING');
+test('found receipt finalizes delivery and unresolved result pauses a legacy pending lead without another request', async () => {
+  const found = reconciliation();
+  await assert.rejects(found.review('FOUND'), error => error.getStatus() === 400);
+  await found.review('FOUND', { externalId: ' external-17 ' });
+  assert.equal(found.lead.processingStatus, 'DELIVERED');
+  assert.equal(found.lead.externalLeadId, 'external-17');
+  assert.equal(found.events[0].evidence.externalId, 'external-17');
+  assert.equal(found.events[0].attemptNumber, 2);
+  assert.equal(found.events[0].evidence.channel, 'API');
+  assert.equal(found.jobs.length, 0);
+  const pending = reconciliation({ processingStatus: 'PENDING', deliveryAttempts: [attempt('EMAIL', 1)] });
+  await pending.review('UNRESOLVED');
+  assert.equal(pending.lead.processingStatus, 'DELIVERY_EMAIL_OUTCOME_UNKNOWN');
+  assert.equal(pending.lead.deliveryDueAt, null);
+  assert.equal(pending.events[0].outcome, 'UNRESOLVED');
+  assert.equal(pending.jobs.length, 0);
 });
 
-test('uncertain email outcome requires explicit operator acknowledgement before another delivery', async () => {
-  let saved;
-  let requested;
-  const controller = new CrmLeadsController({
-    lead: {
-      findUnique: async () => ({
-        id: 'lead', processingStatus: 'DELIVERY_EMAIL_OUTCOME_UNKNOWN',
-        updatedAt: new Date('2026-01-01'),
-        deliveryAttempts: [{ attemptNumber: 3, channel: 'API' }],
-      }),
-      updateMany: async ({ data }) => { saved = data; return { count: 1 }; },
-    },
-  }, {
-    enqueueTracked: async (...args) => { requested = args; return { queued: true, processingStatus: 'PENDING' }; },
-  });
-
-  await assert.rejects(controller.retryDelivery('lead'), error => error.getStatus() === 400);
-  assert.equal(requested, undefined);
-  assert.equal((await controller.retryDelivery('lead', { confirmUnknownOutcome: true })).processingStatus, 'PENDING');
-  assert.equal(saved.processingStatus, 'PENDING');
-  assert.ok(saved.updatedAt instanceof Date);
-  assert.deepEqual(requested, ['lead', 4, 0, 1]);
+test('fresh in-flight work, pending authorized retries and unrelated routes cannot be taken over', async () => {
+  for (const overrides of [
+    { processingStatus: 'DELIVERY_EMAIL_OUTCOME_UNKNOWN', deliveryAttempts: [attempt('EMAIL', 1, { createdAt: new Date() })] },
+    { processingStatus: 'PENDING', deliveryNextAttempt: 3 },
+    ...['MANUAL_CHECK', 'MANUAL_CHECK_API', 'ADDRESS_CLARIFICATION', 'NON_SALES_NOT_SENT',
+      'PROVIDER_NOT_AVAILABLE_NOT_SENT', 'NO_PROVIDERS_NOT_SENT', 'ACTIVE_SUBSCRIBER_NOT_SENT', 'DUPLICATE_SUPPRESSED',
+      'DELIVERED', 'DECISION_PENDING', 'DECISION_RUNNING', 'PHONE_CHECK_RETRY', 'PHONE_CHECK_FAILED',
+      'PHONE_INVALID_NOT_SENT'].map(processingStatus => ({processingStatus})),
+  ]) {
+    const f = reconciliation(overrides);
+    await assert.rejects(f.retry(versionBody), error => error.getStatus() === 400);
+    await assert.rejects(f.review('ABSENT'), error => error.getStatus() === 400);
+    assert.equal(f.jobs.length + f.writes.length + f.events.length, 0);
+  }
 });
 
-test('uncertain Tarifnik outcome requires explicit acknowledgement and a fresh attempt', async () => {
-  let saved;
-  let requested;
-  const controller = new CrmLeadsController({
-    lead: {
-      findUnique: async () => ({
-        id: 'lead', processingStatus: 'DELIVERY_API_OUTCOME_UNKNOWN',
-        updatedAt: new Date('2026-01-01'), deliveryAttempts: [{ attemptNumber: 1, channel: 'API', status: 'OUTCOME_UNKNOWN' }],
-      }),
-      updateMany: async ({ data }) => { saved = data; return { count: 1 }; },
-    },
-  }, {
-    enqueueTracked: async (...args) => { requested = args; return { queued: true, processingStatus: 'PENDING' }; },
-  });
-
-  await assert.rejects(controller.retryDelivery('lead'), (error) => error.getStatus() === 400);
-  assert.equal(requested, undefined);
-  await controller.retryDelivery('lead', { confirmUnknownOutcome: true });
-  assert.equal(saved.processingStatus, 'PENDING');
-  assert.deepEqual(requested, ['lead', 2, 0, 1]);
+test('stale client version, missing version and a lost CAS do not authorize a retry or write audit evidence', async () => {
+  const stale = reconciliation();
+  await assert.rejects(stale.review('ABSENT', {expectedUpdatedAt:new Date().toISOString()}), error => error.getStatus() === 409);
+  await assert.rejects(stale.review('ABSENT', {expectedUpdatedAt:undefined}), error => error.getStatus() === 400);
+  const raced = reconciliation({}, 0);
+  await assert.rejects(raced.review('ABSENT'), error => error.getStatus() === 409);
+  assert.equal(raced.jobs.length + raced.events.length, 0);
+  await stale.review('UNRESOLVED');
+  await assert.rejects(stale.review('ABSENT'), error => error.getStatus() === 409);
+  assert.equal(stale.jobs.length, 0);
 });
 
-test('legacy pending lead after terminal API attempt needs the same explicit acknowledgement', async () => {
-  let enqueued = 0;
-  const controller = new CrmLeadsController({
-    lead: {
-      findUnique: async () => ({
-        id: 'lead', processingStatus: 'PENDING', updatedAt: new Date('2026-01-01'),
-        deliveryAttempts: [{ attemptNumber: 2, channel: 'API', status: 'FAILED', nextAttemptAt: null }],
-      }),
-      updateMany: async () => ({ count: 1 }),
-    },
-  }, { enqueueTracked: async () => { enqueued += 1; return { queued: true, processingStatus: 'PENDING' }; } });
-
-  await assert.rejects(controller.retryDelivery('lead'), error => error.getStatus() === 400);
-  await controller.retryDelivery('lead', { confirmUnknownOutcome: true });
-  assert.equal(enqueued, 1);
+test('failed phone verification and new or legacy 422 cannot authorize resubmission, including after unresolved review', async () => {
+  for (const error of ['TARIFNIK_PHONE_REJECTED_422', 'Tarifnik responded 422']) {
+    const f = reconciliation({ processingStatus: 'MANUAL_CHECK', deliveryAttempts: [attempt('API', 1, {status:'FAILED', error})] });
+    await assert.rejects(f.review('ABSENT'), error => error.getStatus() === 400);
+    await f.review('UNRESOLVED');
+    assert.equal(f.lead.processingStatus, 'MANUAL_CHECK');
+    await assert.rejects(f.review('ABSENT', {expectedUpdatedAt:f.lead.updatedAt.toISOString()}), error => error.getStatus() === 400);
+    assert.equal(f.jobs.length, 0);
+  }
+  const f = reconciliation({ phoneCheckStatus: 'REJECTED', phoneCheckQc: 1 });
+  await assert.rejects(f.review('ABSENT'), error => error.getStatus() === 400);
+  assert.equal(f.jobs.length, 0);
 });
 
 test('notification retry is delegated to the durable outbox service', async () => {

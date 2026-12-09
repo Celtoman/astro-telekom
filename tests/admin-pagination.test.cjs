@@ -61,7 +61,11 @@ test('lead journal returns a bounded cursor page and a minimal list DTO', async 
   const attentionFilter = prisma.calls.count.at(-1).where.OR;
   assert.ok(attentionFilter[0].processingStatus.in.includes('DELIVERY_EMAIL_OUTCOME_UNKNOWN'));
   assert.equal(attentionFilter[1].processingStatus, 'PENDING');
-  assert.deepEqual(attentionFilter[1].deliveryAttempts.some, { channel: 'API', status: 'FAILED', nextAttemptAt: null });
+  assert.equal(attentionFilter[1].deliveryNextAttempt, null);
+  assert.ok(attentionFilter[1].updatedAt.lt instanceof Date);
+  const attentionOnly = transactionPrisma('lead', [], [0, 0, 0, 0, 0]);
+  await new CrmLeadsController(attentionOnly.client).list({ needsAttention: 'true' });
+  assert.deepEqual(attentionOnly.calls.findMany[0].where.AND[0], attentionOnly.calls.count.at(-1).where);
 });
 
 test('lead journal filters by immutable reason snapshot and exposes the closed registry', async () => {

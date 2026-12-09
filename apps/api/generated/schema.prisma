@@ -867,6 +867,10 @@ model Lead {
   duplicateOfId              String?
   duplicateReason            String?
   deliveryKey                String?               @unique
+  deliveryNextAttempt        Int?
+  deliveryNextRetryNumber    Int?
+  deliveryDueAt              DateTime?
+  deliveryRetryBasis         String?
   externalLeadId             String?
   externalStatus             String?
   contractResult             Json?
@@ -894,6 +898,7 @@ model Lead {
   @@index([siteId, reasonCode, createdAt])
   @@index([phone, phoneCheckCheckedAt])
   @@index([processingStatus, phoneCheckNextAttemptAt])
+  @@index([processingStatus, deliveryDueAt, id])
   @@index([siteId, duplicateOfId])
   @@index([createdAt, id])
 }

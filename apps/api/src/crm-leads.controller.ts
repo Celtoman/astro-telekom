@@ -1,5 +1,5 @@
 import { BadRequestException, Body, ConflictException, Controller, Get, NotFoundException, Param, Patch, Post, Query, Req, UseGuards } from '@nestjs/common';
-import { IsIn, IsOptional } from 'class-validator';
+import { IsDateString, IsIn, IsOptional, IsString, MaxLength } from 'class-validator';
 import { Prisma } from '../generated';
 import { CursorPageQueryDto, decodeCursor, encodeCursor, pageSize, searchQuery } from './admin-pagination';
 import { AdminTokenGuard } from './admin-token.guard';
@@ -20,6 +20,10 @@ interface StatusBody {
 
 export class LeadListQueryDto extends CursorPageQueryDto {
   @IsOptional()
+  @IsIn(['true', 'false'])
+  needsAttention?: string;
+
+  @IsOptional()
   @IsIn(['NEW', 'IN_PROGRESS', 'CALL_LATER', 'CONNECTED', 'REJECTED'])
   status?: LeadStatus;
 
@@ -29,9 +33,58 @@ export class LeadListQueryDto extends CursorPageQueryDto {
 }
 
 export class RetryDeliveryBodyDto {
+  @IsDateString()
+  expectedUpdatedAt!: string;
+}
+
+export class ReconcileDeliveryBodyDto extends RetryDeliveryBodyDto {
+  @IsIn(['FOUND', 'ABSENT', 'UNRESOLVED'])
+  outcome!: 'FOUND' | 'ABSENT' | 'UNRESOLVED';
+
+  @IsString()
+  @MaxLength(1000)
+  reason!: string;
+
   @IsOptional()
-  @IsIn([true])
-  confirmUnknownOutcome?: true;
+  @IsString()
+  @MaxLength(200)
+  externalId?: string;
+}
+
+const reviewAttemptFields = { channel: true, attemptNumber: true, status: true, error: true, createdAt: true } as const;
+const reviewAgeMs = 2 * 60_000;
+const emailStates = ['DELIVERY_EMAIL_OUTCOME_UNKNOWN', 'DELIVERY_ERROR_EMAIL_SENT', 'DELIVERY_ERROR_EMAIL_FAILED'];
+const emptySchedule = { deliveryDueAt: null, deliveryNextAttempt: null, deliveryNextRetryNumber: null, deliveryRetryBasis: null };
+
+function deliveryReview(lead: {
+  processingStatus: string; updatedAt: Date; deliveryNextAttempt: number | null;
+  phoneCheckStatus: string | null; phoneCheckQc: number | null; phoneCheckNormalized: string | null; phone: string;
+  deliveryAttempts: { channel: string; attemptNumber: number; status: string; error: string | null; createdAt: Date }[];
+}) {
+  const attempts = lead.deliveryAttempts;
+  const last = (channel: string) => attempts.filter(a => a.channel === channel).sort((a, b) => b.attemptNumber - a.attemptNumber)[0];
+  const api = last('API');
+  const email = last('EMAIL');
+  const phoneOk = lead.phoneCheckStatus == null || (lead.phoneCheckStatus === 'PASSED' && lead.phoneCheckQc === 0 && lead.phoneCheckNormalized === lead.phone);
+  const invalidPayload = !!api?.error && (api.error === 'TARIFNIK_PHONE_REJECTED_422' || /Tarifnik responded 422\b/.test(api.error));
+  const allowResend = phoneOk && !invalidPayload && api?.status !== 'SUCCEEDED';
+  const emailReview = emailStates.includes(lead.processingStatus) || (email != null && (!api || email.attemptNumber >= api.attemptNumber));
+  const channel = emailReview ? 'EMAIL' : 'API';
+  const attemptNumber = (emailReview ? email?.attemptNumber : null) ?? api?.attemptNumber ?? null;
+  let mode: 'NONE' | 'ORPHAN' | 'WAIT' | 'RECONCILE' = 'NONE';
+  const pending = lead.processingStatus === 'PENDING';
+  const queueError = lead.processingStatus === 'DELIVERY_QUEUE_ERROR';
+  const unknown = lead.processingStatus === 'DELIVERY_API_OUTCOME_UNKNOWN' || lead.processingStatus === 'DELIVERY_EMAIL_OUTCOME_UNKNOWN';
+  const fresh = Date.now() - Math.max(lead.updatedAt.getTime(), api?.createdAt.getTime() ?? 0, email?.createdAt.getTime() ?? 0) < reviewAgeMs;
+  if (lead.deliveryNextAttempt != null && (pending || queueError)) {
+    // A durable retry already owns this attempt.
+    mode = 'NONE';
+  } else if ((pending || queueError) && !api && !email) {
+    mode = pending && fresh ? 'WAIT' : allowResend ? 'ORPHAN' : 'NONE';
+  } else if (pending || queueError || unknown || emailStates.includes(lead.processingStatus) || (lead.processingStatus === 'MANUAL_CHECK' && invalidPayload)) {
+    mode = (pending || unknown) && fresh ? 'WAIT' : 'RECONCILE';
+  }
+  return { mode, allowResend, invalidPayload, channel, attemptNumber, nextApiAttempt: Math.max(api?.attemptNumber ?? 0, email?.attemptNumber ?? 0) + 1 };
 }
 
 @Controller('crm/leads')
@@ -64,6 +117,14 @@ export class CrmLeadsController {
         ],
       });
     }
+    const attentionWhere: Prisma.LeadWhereInput = {
+      OR: [
+        { processingStatus: { in: ['MANUAL_CHECK', 'NON_SALES_NOT_SENT', 'ADDRESS_CLARIFICATION', 'MANUAL_CHECK_API', 'PHONE_CHECK_FAILED', 'PHONE_INVALID_NOT_SENT', 'DELIVERY_QUEUE_ERROR', 'DELIVERY_ERROR_EMAIL_SENT', 'DELIVERY_ERROR_EMAIL_FAILED', 'DELIVERY_API_OUTCOME_UNKNOWN', 'DELIVERY_EMAIL_OUTCOME_UNKNOWN'] } },
+        { processingStatus: 'PENDING', deliveryNextAttempt: null, updatedAt: { lt: new Date(Date.now() - reviewAgeMs) } },
+        { notification: { is: { OR: [{ status: 'FAILED' }, { errorCode: { not: null } }] } } },
+      ],
+    };
+    if (query.needsAttention === 'true') filters.push(attentionWhere);
     const filterWhere: Prisma.LeadWhereInput = filters.length ? { AND: [...filters] } : {};
     if (cursor) {
       filters.push({
@@ -74,13 +135,6 @@ export class CrmLeadsController {
       });
     }
     const where: Prisma.LeadWhereInput = filters.length ? { AND: filters } : {};
-    const attentionWhere: Prisma.LeadWhereInput = {
-      OR: [
-        { processingStatus: { in: ['MANUAL_CHECK', 'NON_SALES_NOT_SENT', 'ADDRESS_CLARIFICATION', 'MANUAL_CHECK_API', 'PHONE_CHECK_FAILED', 'PHONE_INVALID_NOT_SENT', 'DELIVERY_QUEUE_ERROR', 'DELIVERY_ERROR_EMAIL_SENT', 'DELIVERY_ERROR_EMAIL_FAILED', 'DELIVERY_API_OUTCOME_UNKNOWN', 'DELIVERY_EMAIL_OUTCOME_UNKNOWN'] } },
-        { processingStatus: 'PENDING', updatedAt: { lt: new Date(Date.now() - 2 * 60_000) }, deliveryAttempts: { some: { channel: 'API', status: 'FAILED', nextAttemptAt: null } } },
-        { notification: { is: { OR: [{ status: 'FAILED' }, { errorCode: { not: null } }] } } },
-      ],
-    };
     const [rows, total, allTotal, newTotal, pendingTotal, attentionTotal] = await this.prisma.$transaction([
       this.prisma.lead.findMany({
         where,
@@ -134,7 +188,7 @@ export class CrmLeadsController {
       where: { id },
       include: { site: true, city: true, page: true, tariff: true, addressCheck: true, history: true, decisionEvents: { orderBy: [{ createdAt: 'desc' }, { id: 'desc' }] }, deliveryAttempts: true, notification: true, activityEvents: true, duplicateOf: true },
     });
-    return { ...lead, commentAnalysisLatestVersion: LEAD_COMMENT_RULES_VERSION };
+    return { ...lead, deliveryReview: deliveryReview(lead), commentAnalysisLatestVersion: LEAD_COMMENT_RULES_VERSION };
   }
 
   @Post(':id/retry-phone-check')
@@ -198,41 +252,61 @@ export class CrmLeadsController {
   }
 
   @Post(':id/retry-delivery')
-  async retryDelivery(@Param('id') id: string, @Body() body: RetryDeliveryBodyDto = {}) {
-    const lead = await this.prisma.lead.findUnique({
-      where: { id },
-      include: { deliveryAttempts: { where: { channel: 'API' }, orderBy: { attemptNumber: 'desc' }, take: 1 } },
-    });
-    if (!lead) throw new NotFoundException('Заявка не найдена');
-    if (lead.phoneCheckStatus != null && (lead.phoneCheckStatus !== 'PASSED' || lead.phoneCheckQc !== 0 || lead.phoneCheckNormalized !== lead.phone)) {
-      throw new BadRequestException('Телефон не прошёл проверку для автоматической передачи');
-    }
-    const apiAttempts = lead.deliveryAttempts || [];
-    const isOrphanPending = lead.processingStatus === 'PENDING' && apiAttempts.length === 0;
-    const isRecoverableFailure = ['DELIVERY_QUEUE_ERROR', 'DELIVERY_ERROR_EMAIL_SENT', 'DELIVERY_ERROR_EMAIL_FAILED'].includes(lead.processingStatus);
-    const latestApi = apiAttempts[0];
-    const oldEnough = lead.updatedAt instanceof Date && Date.now() - lead.updatedAt.getTime() >= 2 * 60_000;
-    const isUnknownOutcome = ['DELIVERY_API_OUTCOME_UNKNOWN', 'DELIVERY_EMAIL_OUTCOME_UNKNOWN'].includes(lead.processingStatus)
-      || (lead.processingStatus === 'PENDING' && latestApi?.status === 'FAILED' && latestApi.nextAttemptAt === null);
-    if (!isOrphanPending && !isRecoverableFailure && !(isUnknownOutcome && oldEnough && body?.confirmUnknownOutcome === true)) {
-      throw new BadRequestException('Для этой заявки повторная передача не требуется');
-    }
-    if (isUnknownOutcome) {
-      const claimed = await this.prisma.lead.updateMany({
-        where: { id, processingStatus: lead.processingStatus, updatedAt: lead.updatedAt },
-        data: { processingStatus: 'PENDING', updatedAt: new Date() },
+  async retryDelivery(@Param('id') id: string, @Body() body: RetryDeliveryBodyDto) {
+    await this.prisma.$transaction(async tx => {
+      const lead = await tx.lead.findUnique({ where: { id }, include: { deliveryAttempts: { select: reviewAttemptFields } } });
+      if (!lead) throw new NotFoundException('Заявка не найдена');
+      this.checkReviewVersion(lead.updatedAt, body);
+      if (deliveryReview(lead).mode !== 'ORPHAN') throw new BadRequestException('Прямой повтор доступен только до первой передачи');
+      const claimed = await tx.lead.updateMany({
+        where: { id, processingStatus: lead.processingStatus, updatedAt: lead.updatedAt, deliveryNextAttempt: null,
+          deliveryAttempts: { none: { channel: { in: ['API', 'EMAIL'] } } } },
+        data: { processingStatus: 'PENDING', ...emptySchedule, updatedAt: new Date() },
       });
-      if (claimed.count !== 1) throw new ConflictException('Заявка уже изменена. Обновите карточку перед повтором.');
-    } else if (lead.processingStatus !== 'PENDING') {
-      await this.prisma.lead.update({ where: { id }, data: { processingStatus: 'PENDING' } });
-    }
-    const attemptNumber = (apiAttempts[0]?.attemptNumber || 0) + 1;
-    const result = await this.delivery.enqueueTracked(id, attemptNumber, 0, 1);
-    return {
-      id,
-      processingStatus: result.processingStatus,
-      message: result.queued ? 'Повторная передача поставлена в очередь' : 'Не удалось поставить повторную передачу в очередь',
-    };
+      if (!claimed.count) throw new ConflictException('Заявка уже изменена. Обновите карточку.');
+    });
+    return { id, ...await this.delivery.enqueueTracked(id, 1, 0, 1) };
+  }
+
+  private checkReviewVersion(current: Date, body?: RetryDeliveryBodyDto) {
+    if (!body?.expectedUpdatedAt || !Number.isFinite(Date.parse(body.expectedUpdatedAt))) throw new BadRequestException('Обновите карточку перед операцией');
+    if (Date.parse(body.expectedUpdatedAt) !== current.getTime()) throw new ConflictException('Заявка уже изменена. Обновите карточку.');
+  }
+
+  @Post(':id/reconcile-delivery')
+  async reconcileDelivery(@Param('id') id: string, @Body() body: ReconcileDeliveryBodyDto, @Req() request: { user?: { id: string } }) {
+    const reason = body?.reason?.trim();
+    const externalId = body?.externalId?.trim();
+    if (!reason || !['FOUND', 'ABSENT', 'UNRESOLVED'].includes(body.outcome)) throw new BadRequestException('Укажите результат и основание сверки');
+    if (body.outcome === 'FOUND' ? !externalId : externalId) throw new BadRequestException('Внешний номер нужен только для найденной заявки');
+    const result = await this.prisma.$transaction(async tx => {
+      const lead = await tx.lead.findUnique({ where: { id }, include: { deliveryAttempts: { select: reviewAttemptFields } } });
+      if (!lead) throw new NotFoundException('Заявка не найдена');
+      this.checkReviewVersion(lead.updatedAt, body);
+      const review = deliveryReview(lead);
+      if (review.mode !== 'RECONCILE') throw new BadRequestException('Для этой заявки сверка сейчас недоступна');
+      if (body.outcome === 'ABSENT' && !review.allowResend) throw new BadRequestException('Повторная передача запрещена. Проверьте данные заявки.');
+      const now = new Date(Math.max(Date.now(), lead.updatedAt.getTime() + 1));
+      const hold = review.channel === 'EMAIL' ? 'DELIVERY_EMAIL_OUTCOME_UNKNOWN' : 'DELIVERY_API_OUTCOME_UNKNOWN';
+      const status = body.outcome === 'FOUND' ? 'DELIVERED' : body.outcome === 'ABSENT' ? 'PENDING' :
+        lead.processingStatus === 'MANUAL_CHECK' ? 'MANUAL_CHECK' : hold;
+      const claimed = await tx.lead.updateMany({
+        where: { id, processingStatus: lead.processingStatus, updatedAt: lead.updatedAt },
+        data: { ...emptySchedule, processingStatus: status, updatedAt: now,
+          ...(body.outcome === 'FOUND' ? { externalLeadId: externalId, externalStatus: 'operator_verified' } : {}),
+          ...(body.outcome === 'ABSENT' ? { deliveryNextAttempt: review.nextApiAttempt, deliveryNextRetryNumber: 1,
+            deliveryDueAt: now, deliveryRetryBasis: 'OPERATOR_VERIFIED_ABSENT' } : {}) },
+      });
+      if (!claimed.count) throw new ConflictException('Результат изменён другим оператором. Обновите карточку.');
+      await tx.leadDecisionEvent.create({ data: {
+        leadId: id, type: 'DELIVERY_RECONCILIATION', outcome: body.outcome, actorId: request.user?.id || 'service:admin-token',
+        attemptNumber: review.attemptNumber, evidence: { reason, channel: review.channel, previousStatus: lead.processingStatus,
+          ...(externalId ? { externalId } : {}), ...(body.outcome === 'ABSENT' ? { nextApiAttempt: review.nextApiAttempt } : {}) },
+      } });
+      return { processingStatus: status, nextApiAttempt: review.nextApiAttempt };
+    });
+    if (body.outcome !== 'ABSENT') return { id, processingStatus: result.processingStatus, queued: false };
+    return { id, ...await this.delivery.enqueueTracked(id, result.nextApiAttempt, 0, 1) };
   }
 
   @Post(':id/retry-notification')

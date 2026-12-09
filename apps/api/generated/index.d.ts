@@ -40106,6 +40106,8 @@ export namespace Prisma {
     phoneCheckAttempt: number | null
     decisionAttemptNumber: number | null
     timeOnSiteSeconds: number | null
+    deliveryNextAttempt: number | null
+    deliveryNextRetryNumber: number | null
   }
 
   export type LeadSumAggregateOutputType = {
@@ -40115,6 +40117,8 @@ export namespace Prisma {
     phoneCheckAttempt: number | null
     decisionAttemptNumber: number | null
     timeOnSiteSeconds: number | null
+    deliveryNextAttempt: number | null
+    deliveryNextRetryNumber: number | null
   }
 
   export type LeadMinAggregateOutputType = {
@@ -40162,6 +40166,10 @@ export namespace Prisma {
     duplicateOfId: string | null
     duplicateReason: string | null
     deliveryKey: string | null
+    deliveryNextAttempt: number | null
+    deliveryNextRetryNumber: number | null
+    deliveryDueAt: Date | null
+    deliveryRetryBasis: string | null
     externalLeadId: string | null
     externalStatus: string | null
     status: $Enums.LeadStatus | null
@@ -40214,6 +40222,10 @@ export namespace Prisma {
     duplicateOfId: string | null
     duplicateReason: string | null
     deliveryKey: string | null
+    deliveryNextAttempt: number | null
+    deliveryNextRetryNumber: number | null
+    deliveryDueAt: Date | null
+    deliveryRetryBasis: string | null
     externalLeadId: string | null
     externalStatus: string | null
     status: $Enums.LeadStatus | null
@@ -40271,6 +40283,10 @@ export namespace Prisma {
     duplicateOfId: number
     duplicateReason: number
     deliveryKey: number
+    deliveryNextAttempt: number
+    deliveryNextRetryNumber: number
+    deliveryDueAt: number
+    deliveryRetryBasis: number
     externalLeadId: number
     externalStatus: number
     contractResult: number
@@ -40289,6 +40305,8 @@ export namespace Prisma {
     phoneCheckAttempt?: true
     decisionAttemptNumber?: true
     timeOnSiteSeconds?: true
+    deliveryNextAttempt?: true
+    deliveryNextRetryNumber?: true
   }
 
   export type LeadSumAggregateInputType = {
@@ -40298,6 +40316,8 @@ export namespace Prisma {
     phoneCheckAttempt?: true
     decisionAttemptNumber?: true
     timeOnSiteSeconds?: true
+    deliveryNextAttempt?: true
+    deliveryNextRetryNumber?: true
   }
 
   export type LeadMinAggregateInputType = {
@@ -40345,6 +40365,10 @@ export namespace Prisma {
     duplicateOfId?: true
     duplicateReason?: true
     deliveryKey?: true
+    deliveryNextAttempt?: true
+    deliveryNextRetryNumber?: true
+    deliveryDueAt?: true
+    deliveryRetryBasis?: true
     externalLeadId?: true
     externalStatus?: true
     status?: true
@@ -40397,6 +40421,10 @@ export namespace Prisma {
     duplicateOfId?: true
     duplicateReason?: true
     deliveryKey?: true
+    deliveryNextAttempt?: true
+    deliveryNextRetryNumber?: true
+    deliveryDueAt?: true
+    deliveryRetryBasis?: true
     externalLeadId?: true
     externalStatus?: true
     status?: true
@@ -40454,6 +40482,10 @@ export namespace Prisma {
     duplicateOfId?: true
     duplicateReason?: true
     deliveryKey?: true
+    deliveryNextAttempt?: true
+    deliveryNextRetryNumber?: true
+    deliveryDueAt?: true
+    deliveryRetryBasis?: true
     externalLeadId?: true
     externalStatus?: true
     contractResult?: true
@@ -40600,6 +40632,10 @@ export namespace Prisma {
     duplicateOfId: string | null
     duplicateReason: string | null
     deliveryKey: string | null
+    deliveryNextAttempt: number | null
+    deliveryNextRetryNumber: number | null
+    deliveryDueAt: Date | null
+    deliveryRetryBasis: string | null
     externalLeadId: string | null
     externalStatus: string | null
     contractResult: JsonValue | null
@@ -40678,6 +40714,10 @@ export namespace Prisma {
     duplicateOfId?: boolean
     duplicateReason?: boolean
     deliveryKey?: boolean
+    deliveryNextAttempt?: boolean
+    deliveryNextRetryNumber?: boolean
+    deliveryDueAt?: boolean
+    deliveryRetryBasis?: boolean
     externalLeadId?: boolean
     externalStatus?: boolean
     contractResult?: boolean
@@ -40751,6 +40791,10 @@ export namespace Prisma {
     duplicateOfId?: boolean
     duplicateReason?: boolean
     deliveryKey?: boolean
+    deliveryNextAttempt?: boolean
+    deliveryNextRetryNumber?: boolean
+    deliveryDueAt?: boolean
+    deliveryRetryBasis?: boolean
     externalLeadId?: boolean
     externalStatus?: boolean
     contractResult?: boolean
@@ -40816,6 +40860,10 @@ export namespace Prisma {
     duplicateOfId?: boolean
     duplicateReason?: boolean
     deliveryKey?: boolean
+    deliveryNextAttempt?: boolean
+    deliveryNextRetryNumber?: boolean
+    deliveryDueAt?: boolean
+    deliveryRetryBasis?: boolean
     externalLeadId?: boolean
     externalStatus?: boolean
     contractResult?: boolean
@@ -40881,6 +40929,10 @@ export namespace Prisma {
     duplicateOfId?: boolean
     duplicateReason?: boolean
     deliveryKey?: boolean
+    deliveryNextAttempt?: boolean
+    deliveryNextRetryNumber?: boolean
+    deliveryDueAt?: boolean
+    deliveryRetryBasis?: boolean
     externalLeadId?: boolean
     externalStatus?: boolean
     contractResult?: boolean
@@ -40890,7 +40942,7 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type LeadOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "siteId" | "cityId" | "pageId" | "tariffId" | "configurationSnapshot" | "reasonCode" | "reasonLabel" | "reasonRoute" | "reasonRegistryVersion" | "comment" | "commentAnalysisVersion" | "commentAnalysisOutcome" | "commentAnalysisCategory" | "commentAnalysisEvidence" | "commentAnalysisExplanation" | "phoneCheckStatus" | "phoneCheckQc" | "phoneCheckNormalized" | "phoneCheckCheckedAt" | "phoneCheckAttempt" | "phoneCheckSource" | "phoneCheckErrorCode" | "phoneCheckNextAttemptAt" | "decisionLeaseUntil" | "decisionAttemptNumber" | "addressCheckId" | "name" | "phone" | "submissionKey" | "consentVersion" | "consentAcceptedAt" | "email" | "address" | "objectType" | "serviceType" | "source" | "utm" | "referrer" | "pageUrl" | "formName" | "timeOnSiteSeconds" | "deviceType" | "viewedPages" | "attributionSnapshot" | "processingStatus" | "duplicateOfId" | "duplicateReason" | "deliveryKey" | "externalLeadId" | "externalStatus" | "contractResult" | "status" | "apiResult" | "createdAt" | "updatedAt", ExtArgs["result"]["lead"]>
+  export type LeadOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "siteId" | "cityId" | "pageId" | "tariffId" | "configurationSnapshot" | "reasonCode" | "reasonLabel" | "reasonRoute" | "reasonRegistryVersion" | "comment" | "commentAnalysisVersion" | "commentAnalysisOutcome" | "commentAnalysisCategory" | "commentAnalysisEvidence" | "commentAnalysisExplanation" | "phoneCheckStatus" | "phoneCheckQc" | "phoneCheckNormalized" | "phoneCheckCheckedAt" | "phoneCheckAttempt" | "phoneCheckSource" | "phoneCheckErrorCode" | "phoneCheckNextAttemptAt" | "decisionLeaseUntil" | "decisionAttemptNumber" | "addressCheckId" | "name" | "phone" | "submissionKey" | "consentVersion" | "consentAcceptedAt" | "email" | "address" | "objectType" | "serviceType" | "source" | "utm" | "referrer" | "pageUrl" | "formName" | "timeOnSiteSeconds" | "deviceType" | "viewedPages" | "attributionSnapshot" | "processingStatus" | "duplicateOfId" | "duplicateReason" | "deliveryKey" | "deliveryNextAttempt" | "deliveryNextRetryNumber" | "deliveryDueAt" | "deliveryRetryBasis" | "externalLeadId" | "externalStatus" | "contractResult" | "status" | "apiResult" | "createdAt" | "updatedAt", ExtArgs["result"]["lead"]>
   export type LeadInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     site?: boolean | SiteDefaultArgs<ExtArgs>
     city?: boolean | Lead$cityArgs<ExtArgs>
@@ -40991,6 +41043,10 @@ export namespace Prisma {
       duplicateOfId: string | null
       duplicateReason: string | null
       deliveryKey: string | null
+      deliveryNextAttempt: number | null
+      deliveryNextRetryNumber: number | null
+      deliveryDueAt: Date | null
+      deliveryRetryBasis: string | null
       externalLeadId: string | null
       externalStatus: string | null
       contractResult: Prisma.JsonValue | null
@@ -41483,6 +41539,10 @@ export namespace Prisma {
     readonly duplicateOfId: FieldRef<"Lead", 'String'>
     readonly duplicateReason: FieldRef<"Lead", 'String'>
     readonly deliveryKey: FieldRef<"Lead", 'String'>
+    readonly deliveryNextAttempt: FieldRef<"Lead", 'Int'>
+    readonly deliveryNextRetryNumber: FieldRef<"Lead", 'Int'>
+    readonly deliveryDueAt: FieldRef<"Lead", 'DateTime'>
+    readonly deliveryRetryBasis: FieldRef<"Lead", 'String'>
     readonly externalLeadId: FieldRef<"Lead", 'String'>
     readonly externalStatus: FieldRef<"Lead", 'String'>
     readonly contractResult: FieldRef<"Lead", 'Json'>
@@ -53147,6 +53207,10 @@ export namespace Prisma {
     duplicateOfId: 'duplicateOfId',
     duplicateReason: 'duplicateReason',
     deliveryKey: 'deliveryKey',
+    deliveryNextAttempt: 'deliveryNextAttempt',
+    deliveryNextRetryNumber: 'deliveryNextRetryNumber',
+    deliveryDueAt: 'deliveryDueAt',
+    deliveryRetryBasis: 'deliveryRetryBasis',
     externalLeadId: 'externalLeadId',
     externalStatus: 'externalStatus',
     contractResult: 'contractResult',
@@ -56550,6 +56614,10 @@ export namespace Prisma {
     duplicateOfId?: StringNullableFilter<"Lead"> | string | null
     duplicateReason?: StringNullableFilter<"Lead"> | string | null
     deliveryKey?: StringNullableFilter<"Lead"> | string | null
+    deliveryNextAttempt?: IntNullableFilter<"Lead"> | number | null
+    deliveryNextRetryNumber?: IntNullableFilter<"Lead"> | number | null
+    deliveryDueAt?: DateTimeNullableFilter<"Lead"> | Date | string | null
+    deliveryRetryBasis?: StringNullableFilter<"Lead"> | string | null
     externalLeadId?: StringNullableFilter<"Lead"> | string | null
     externalStatus?: StringNullableFilter<"Lead"> | string | null
     contractResult?: JsonNullableFilter<"Lead">
@@ -56622,6 +56690,10 @@ export namespace Prisma {
     duplicateOfId?: SortOrderInput | SortOrder
     duplicateReason?: SortOrderInput | SortOrder
     deliveryKey?: SortOrderInput | SortOrder
+    deliveryNextAttempt?: SortOrderInput | SortOrder
+    deliveryNextRetryNumber?: SortOrderInput | SortOrder
+    deliveryDueAt?: SortOrderInput | SortOrder
+    deliveryRetryBasis?: SortOrderInput | SortOrder
     externalLeadId?: SortOrderInput | SortOrder
     externalStatus?: SortOrderInput | SortOrder
     contractResult?: SortOrderInput | SortOrder
@@ -56697,6 +56769,10 @@ export namespace Prisma {
     processingStatus?: EnumLeadProcessingStatusFilter<"Lead"> | $Enums.LeadProcessingStatus
     duplicateOfId?: StringNullableFilter<"Lead"> | string | null
     duplicateReason?: StringNullableFilter<"Lead"> | string | null
+    deliveryNextAttempt?: IntNullableFilter<"Lead"> | number | null
+    deliveryNextRetryNumber?: IntNullableFilter<"Lead"> | number | null
+    deliveryDueAt?: DateTimeNullableFilter<"Lead"> | Date | string | null
+    deliveryRetryBasis?: StringNullableFilter<"Lead"> | string | null
     externalLeadId?: StringNullableFilter<"Lead"> | string | null
     externalStatus?: StringNullableFilter<"Lead"> | string | null
     contractResult?: JsonNullableFilter<"Lead">
@@ -56769,6 +56845,10 @@ export namespace Prisma {
     duplicateOfId?: SortOrderInput | SortOrder
     duplicateReason?: SortOrderInput | SortOrder
     deliveryKey?: SortOrderInput | SortOrder
+    deliveryNextAttempt?: SortOrderInput | SortOrder
+    deliveryNextRetryNumber?: SortOrderInput | SortOrder
+    deliveryDueAt?: SortOrderInput | SortOrder
+    deliveryRetryBasis?: SortOrderInput | SortOrder
     externalLeadId?: SortOrderInput | SortOrder
     externalStatus?: SortOrderInput | SortOrder
     contractResult?: SortOrderInput | SortOrder
@@ -56836,6 +56916,10 @@ export namespace Prisma {
     duplicateOfId?: StringNullableWithAggregatesFilter<"Lead"> | string | null
     duplicateReason?: StringNullableWithAggregatesFilter<"Lead"> | string | null
     deliveryKey?: StringNullableWithAggregatesFilter<"Lead"> | string | null
+    deliveryNextAttempt?: IntNullableWithAggregatesFilter<"Lead"> | number | null
+    deliveryNextRetryNumber?: IntNullableWithAggregatesFilter<"Lead"> | number | null
+    deliveryDueAt?: DateTimeNullableWithAggregatesFilter<"Lead"> | Date | string | null
+    deliveryRetryBasis?: StringNullableWithAggregatesFilter<"Lead"> | string | null
     externalLeadId?: StringNullableWithAggregatesFilter<"Lead"> | string | null
     externalStatus?: StringNullableWithAggregatesFilter<"Lead"> | string | null
     contractResult?: JsonNullableWithAggregatesFilter<"Lead">
@@ -60586,6 +60670,10 @@ export namespace Prisma {
     processingStatus?: $Enums.LeadProcessingStatus
     duplicateReason?: string | null
     deliveryKey?: string | null
+    deliveryNextAttempt?: number | null
+    deliveryNextRetryNumber?: number | null
+    deliveryDueAt?: Date | string | null
+    deliveryRetryBasis?: string | null
     externalLeadId?: string | null
     externalStatus?: string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -60658,6 +60746,10 @@ export namespace Prisma {
     duplicateOfId?: string | null
     duplicateReason?: string | null
     deliveryKey?: string | null
+    deliveryNextAttempt?: number | null
+    deliveryNextRetryNumber?: number | null
+    deliveryDueAt?: Date | string | null
+    deliveryRetryBasis?: string | null
     externalLeadId?: string | null
     externalStatus?: string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -60718,6 +60810,10 @@ export namespace Prisma {
     processingStatus?: EnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryNextAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryNextRetryNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryRetryBasis?: NullableStringFieldUpdateOperationsInput | string | null
     externalLeadId?: NullableStringFieldUpdateOperationsInput | string | null
     externalStatus?: NullableStringFieldUpdateOperationsInput | string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -60790,6 +60886,10 @@ export namespace Prisma {
     duplicateOfId?: NullableStringFieldUpdateOperationsInput | string | null
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryNextAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryNextRetryNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryRetryBasis?: NullableStringFieldUpdateOperationsInput | string | null
     externalLeadId?: NullableStringFieldUpdateOperationsInput | string | null
     externalStatus?: NullableStringFieldUpdateOperationsInput | string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -60856,6 +60956,10 @@ export namespace Prisma {
     duplicateOfId?: string | null
     duplicateReason?: string | null
     deliveryKey?: string | null
+    deliveryNextAttempt?: number | null
+    deliveryNextRetryNumber?: number | null
+    deliveryDueAt?: Date | string | null
+    deliveryRetryBasis?: string | null
     externalLeadId?: string | null
     externalStatus?: string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -60909,6 +61013,10 @@ export namespace Prisma {
     processingStatus?: EnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryNextAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryNextRetryNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryRetryBasis?: NullableStringFieldUpdateOperationsInput | string | null
     externalLeadId?: NullableStringFieldUpdateOperationsInput | string | null
     externalStatus?: NullableStringFieldUpdateOperationsInput | string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -60968,6 +61076,10 @@ export namespace Prisma {
     duplicateOfId?: NullableStringFieldUpdateOperationsInput | string | null
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryNextAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryNextRetryNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryRetryBasis?: NullableStringFieldUpdateOperationsInput | string | null
     externalLeadId?: NullableStringFieldUpdateOperationsInput | string | null
     externalStatus?: NullableStringFieldUpdateOperationsInput | string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -64354,6 +64466,10 @@ export namespace Prisma {
     duplicateOfId?: SortOrder
     duplicateReason?: SortOrder
     deliveryKey?: SortOrder
+    deliveryNextAttempt?: SortOrder
+    deliveryNextRetryNumber?: SortOrder
+    deliveryDueAt?: SortOrder
+    deliveryRetryBasis?: SortOrder
     externalLeadId?: SortOrder
     externalStatus?: SortOrder
     contractResult?: SortOrder
@@ -64370,6 +64486,8 @@ export namespace Prisma {
     phoneCheckAttempt?: SortOrder
     decisionAttemptNumber?: SortOrder
     timeOnSiteSeconds?: SortOrder
+    deliveryNextAttempt?: SortOrder
+    deliveryNextRetryNumber?: SortOrder
   }
 
   export type LeadMaxOrderByAggregateInput = {
@@ -64417,6 +64535,10 @@ export namespace Prisma {
     duplicateOfId?: SortOrder
     duplicateReason?: SortOrder
     deliveryKey?: SortOrder
+    deliveryNextAttempt?: SortOrder
+    deliveryNextRetryNumber?: SortOrder
+    deliveryDueAt?: SortOrder
+    deliveryRetryBasis?: SortOrder
     externalLeadId?: SortOrder
     externalStatus?: SortOrder
     status?: SortOrder
@@ -64469,6 +64591,10 @@ export namespace Prisma {
     duplicateOfId?: SortOrder
     duplicateReason?: SortOrder
     deliveryKey?: SortOrder
+    deliveryNextAttempt?: SortOrder
+    deliveryNextRetryNumber?: SortOrder
+    deliveryDueAt?: SortOrder
+    deliveryRetryBasis?: SortOrder
     externalLeadId?: SortOrder
     externalStatus?: SortOrder
     status?: SortOrder
@@ -64483,6 +64609,8 @@ export namespace Prisma {
     phoneCheckAttempt?: SortOrder
     decisionAttemptNumber?: SortOrder
     timeOnSiteSeconds?: SortOrder
+    deliveryNextAttempt?: SortOrder
+    deliveryNextRetryNumber?: SortOrder
   }
 
   export type EnumLeadPhoneCheckStatusNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -69941,6 +70069,10 @@ export namespace Prisma {
     processingStatus?: $Enums.LeadProcessingStatus
     duplicateReason?: string | null
     deliveryKey?: string | null
+    deliveryNextAttempt?: number | null
+    deliveryNextRetryNumber?: number | null
+    deliveryDueAt?: Date | string | null
+    deliveryRetryBasis?: string | null
     externalLeadId?: string | null
     externalStatus?: string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -70011,6 +70143,10 @@ export namespace Prisma {
     duplicateOfId?: string | null
     duplicateReason?: string | null
     deliveryKey?: string | null
+    deliveryNextAttempt?: number | null
+    deliveryNextRetryNumber?: number | null
+    deliveryDueAt?: Date | string | null
+    deliveryRetryBasis?: string | null
     externalLeadId?: string | null
     externalStatus?: string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -70926,6 +71062,10 @@ export namespace Prisma {
     duplicateOfId?: StringNullableFilter<"Lead"> | string | null
     duplicateReason?: StringNullableFilter<"Lead"> | string | null
     deliveryKey?: StringNullableFilter<"Lead"> | string | null
+    deliveryNextAttempt?: IntNullableFilter<"Lead"> | number | null
+    deliveryNextRetryNumber?: IntNullableFilter<"Lead"> | number | null
+    deliveryDueAt?: DateTimeNullableFilter<"Lead"> | Date | string | null
+    deliveryRetryBasis?: StringNullableFilter<"Lead"> | string | null
     externalLeadId?: StringNullableFilter<"Lead"> | string | null
     externalStatus?: StringNullableFilter<"Lead"> | string | null
     contractResult?: JsonNullableFilter<"Lead">
@@ -75886,6 +76026,10 @@ export namespace Prisma {
     processingStatus?: $Enums.LeadProcessingStatus
     duplicateReason?: string | null
     deliveryKey?: string | null
+    deliveryNextAttempt?: number | null
+    deliveryNextRetryNumber?: number | null
+    deliveryDueAt?: Date | string | null
+    deliveryRetryBasis?: string | null
     externalLeadId?: string | null
     externalStatus?: string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -75956,6 +76100,10 @@ export namespace Prisma {
     duplicateOfId?: string | null
     duplicateReason?: string | null
     deliveryKey?: string | null
+    deliveryNextAttempt?: number | null
+    deliveryNextRetryNumber?: number | null
+    deliveryDueAt?: Date | string | null
+    deliveryRetryBasis?: string | null
     externalLeadId?: string | null
     externalStatus?: string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -76475,6 +76623,10 @@ export namespace Prisma {
     processingStatus?: $Enums.LeadProcessingStatus
     duplicateReason?: string | null
     deliveryKey?: string | null
+    deliveryNextAttempt?: number | null
+    deliveryNextRetryNumber?: number | null
+    deliveryDueAt?: Date | string | null
+    deliveryRetryBasis?: string | null
     externalLeadId?: string | null
     externalStatus?: string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -76545,6 +76697,10 @@ export namespace Prisma {
     duplicateOfId?: string | null
     duplicateReason?: string | null
     deliveryKey?: string | null
+    deliveryNextAttempt?: number | null
+    deliveryNextRetryNumber?: number | null
+    deliveryDueAt?: Date | string | null
+    deliveryRetryBasis?: string | null
     externalLeadId?: string | null
     externalStatus?: string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -77426,6 +77582,10 @@ export namespace Prisma {
     processingStatus?: $Enums.LeadProcessingStatus
     duplicateReason?: string | null
     deliveryKey?: string | null
+    deliveryNextAttempt?: number | null
+    deliveryNextRetryNumber?: number | null
+    deliveryDueAt?: Date | string | null
+    deliveryRetryBasis?: string | null
     externalLeadId?: string | null
     externalStatus?: string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -77496,6 +77656,10 @@ export namespace Prisma {
     duplicateOfId?: string | null
     duplicateReason?: string | null
     deliveryKey?: string | null
+    deliveryNextAttempt?: number | null
+    deliveryNextRetryNumber?: number | null
+    deliveryDueAt?: Date | string | null
+    deliveryRetryBasis?: string | null
     externalLeadId?: string | null
     externalStatus?: string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -78552,6 +78716,10 @@ export namespace Prisma {
     processingStatus?: $Enums.LeadProcessingStatus
     duplicateReason?: string | null
     deliveryKey?: string | null
+    deliveryNextAttempt?: number | null
+    deliveryNextRetryNumber?: number | null
+    deliveryDueAt?: Date | string | null
+    deliveryRetryBasis?: string | null
     externalLeadId?: string | null
     externalStatus?: string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -78622,6 +78790,10 @@ export namespace Prisma {
     duplicateOfId?: string | null
     duplicateReason?: string | null
     deliveryKey?: string | null
+    deliveryNextAttempt?: number | null
+    deliveryNextRetryNumber?: number | null
+    deliveryDueAt?: Date | string | null
+    deliveryRetryBasis?: string | null
     externalLeadId?: string | null
     externalStatus?: string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -79323,6 +79495,10 @@ export namespace Prisma {
     processingStatus?: $Enums.LeadProcessingStatus
     duplicateReason?: string | null
     deliveryKey?: string | null
+    deliveryNextAttempt?: number | null
+    deliveryNextRetryNumber?: number | null
+    deliveryDueAt?: Date | string | null
+    deliveryRetryBasis?: string | null
     externalLeadId?: string | null
     externalStatus?: string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -79394,6 +79570,10 @@ export namespace Prisma {
     duplicateOfId?: string | null
     duplicateReason?: string | null
     deliveryKey?: string | null
+    deliveryNextAttempt?: number | null
+    deliveryNextRetryNumber?: number | null
+    deliveryDueAt?: Date | string | null
+    deliveryRetryBasis?: string | null
     externalLeadId?: string | null
     externalStatus?: string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -79458,6 +79638,10 @@ export namespace Prisma {
     processingStatus?: $Enums.LeadProcessingStatus
     duplicateReason?: string | null
     deliveryKey?: string | null
+    deliveryNextAttempt?: number | null
+    deliveryNextRetryNumber?: number | null
+    deliveryDueAt?: Date | string | null
+    deliveryRetryBasis?: string | null
     externalLeadId?: string | null
     externalStatus?: string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -79528,6 +79712,10 @@ export namespace Prisma {
     processingStatus?: $Enums.LeadProcessingStatus
     duplicateReason?: string | null
     deliveryKey?: string | null
+    deliveryNextAttempt?: number | null
+    deliveryNextRetryNumber?: number | null
+    deliveryDueAt?: Date | string | null
+    deliveryRetryBasis?: string | null
     externalLeadId?: string | null
     externalStatus?: string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -80081,6 +80269,10 @@ export namespace Prisma {
     processingStatus?: EnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryNextAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryNextRetryNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryRetryBasis?: NullableStringFieldUpdateOperationsInput | string | null
     externalLeadId?: NullableStringFieldUpdateOperationsInput | string | null
     externalStatus?: NullableStringFieldUpdateOperationsInput | string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -80152,6 +80344,10 @@ export namespace Prisma {
     duplicateOfId?: NullableStringFieldUpdateOperationsInput | string | null
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryNextAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryNextRetryNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryRetryBasis?: NullableStringFieldUpdateOperationsInput | string | null
     externalLeadId?: NullableStringFieldUpdateOperationsInput | string | null
     externalStatus?: NullableStringFieldUpdateOperationsInput | string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -80227,6 +80423,10 @@ export namespace Prisma {
     processingStatus?: $Enums.LeadProcessingStatus
     duplicateReason?: string | null
     deliveryKey?: string | null
+    deliveryNextAttempt?: number | null
+    deliveryNextRetryNumber?: number | null
+    deliveryDueAt?: Date | string | null
+    deliveryRetryBasis?: string | null
     externalLeadId?: string | null
     externalStatus?: string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -80298,6 +80498,10 @@ export namespace Prisma {
     duplicateOfId?: string | null
     duplicateReason?: string | null
     deliveryKey?: string | null
+    deliveryNextAttempt?: number | null
+    deliveryNextRetryNumber?: number | null
+    deliveryDueAt?: Date | string | null
+    deliveryRetryBasis?: string | null
     externalLeadId?: string | null
     externalStatus?: string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -80373,6 +80577,10 @@ export namespace Prisma {
     processingStatus?: EnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryNextAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryNextRetryNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryRetryBasis?: NullableStringFieldUpdateOperationsInput | string | null
     externalLeadId?: NullableStringFieldUpdateOperationsInput | string | null
     externalStatus?: NullableStringFieldUpdateOperationsInput | string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -80444,6 +80652,10 @@ export namespace Prisma {
     duplicateOfId?: NullableStringFieldUpdateOperationsInput | string | null
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryNextAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryNextRetryNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryRetryBasis?: NullableStringFieldUpdateOperationsInput | string | null
     externalLeadId?: NullableStringFieldUpdateOperationsInput | string | null
     externalStatus?: NullableStringFieldUpdateOperationsInput | string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -80503,6 +80715,10 @@ export namespace Prisma {
     processingStatus?: $Enums.LeadProcessingStatus
     duplicateReason?: string | null
     deliveryKey?: string | null
+    deliveryNextAttempt?: number | null
+    deliveryNextRetryNumber?: number | null
+    deliveryDueAt?: Date | string | null
+    deliveryRetryBasis?: string | null
     externalLeadId?: string | null
     externalStatus?: string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -80574,6 +80790,10 @@ export namespace Prisma {
     duplicateOfId?: string | null
     duplicateReason?: string | null
     deliveryKey?: string | null
+    deliveryNextAttempt?: number | null
+    deliveryNextRetryNumber?: number | null
+    deliveryDueAt?: Date | string | null
+    deliveryRetryBasis?: string | null
     externalLeadId?: string | null
     externalStatus?: string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -80649,6 +80869,10 @@ export namespace Prisma {
     processingStatus?: EnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryNextAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryNextRetryNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryRetryBasis?: NullableStringFieldUpdateOperationsInput | string | null
     externalLeadId?: NullableStringFieldUpdateOperationsInput | string | null
     externalStatus?: NullableStringFieldUpdateOperationsInput | string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -80720,6 +80944,10 @@ export namespace Prisma {
     duplicateOfId?: NullableStringFieldUpdateOperationsInput | string | null
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryNextAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryNextRetryNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryRetryBasis?: NullableStringFieldUpdateOperationsInput | string | null
     externalLeadId?: NullableStringFieldUpdateOperationsInput | string | null
     externalStatus?: NullableStringFieldUpdateOperationsInput | string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -80779,6 +81007,10 @@ export namespace Prisma {
     processingStatus?: $Enums.LeadProcessingStatus
     duplicateReason?: string | null
     deliveryKey?: string | null
+    deliveryNextAttempt?: number | null
+    deliveryNextRetryNumber?: number | null
+    deliveryDueAt?: Date | string | null
+    deliveryRetryBasis?: string | null
     externalLeadId?: string | null
     externalStatus?: string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -80850,6 +81082,10 @@ export namespace Prisma {
     duplicateOfId?: string | null
     duplicateReason?: string | null
     deliveryKey?: string | null
+    deliveryNextAttempt?: number | null
+    deliveryNextRetryNumber?: number | null
+    deliveryDueAt?: Date | string | null
+    deliveryRetryBasis?: string | null
     externalLeadId?: string | null
     externalStatus?: string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -80925,6 +81161,10 @@ export namespace Prisma {
     processingStatus?: EnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryNextAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryNextRetryNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryRetryBasis?: NullableStringFieldUpdateOperationsInput | string | null
     externalLeadId?: NullableStringFieldUpdateOperationsInput | string | null
     externalStatus?: NullableStringFieldUpdateOperationsInput | string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -80996,6 +81236,10 @@ export namespace Prisma {
     duplicateOfId?: NullableStringFieldUpdateOperationsInput | string | null
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryNextAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryNextRetryNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryRetryBasis?: NullableStringFieldUpdateOperationsInput | string | null
     externalLeadId?: NullableStringFieldUpdateOperationsInput | string | null
     externalStatus?: NullableStringFieldUpdateOperationsInput | string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -81055,6 +81299,10 @@ export namespace Prisma {
     processingStatus?: $Enums.LeadProcessingStatus
     duplicateReason?: string | null
     deliveryKey?: string | null
+    deliveryNextAttempt?: number | null
+    deliveryNextRetryNumber?: number | null
+    deliveryDueAt?: Date | string | null
+    deliveryRetryBasis?: string | null
     externalLeadId?: string | null
     externalStatus?: string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -81126,6 +81374,10 @@ export namespace Prisma {
     duplicateOfId?: string | null
     duplicateReason?: string | null
     deliveryKey?: string | null
+    deliveryNextAttempt?: number | null
+    deliveryNextRetryNumber?: number | null
+    deliveryDueAt?: Date | string | null
+    deliveryRetryBasis?: string | null
     externalLeadId?: string | null
     externalStatus?: string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -81201,6 +81453,10 @@ export namespace Prisma {
     processingStatus?: EnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryNextAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryNextRetryNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryRetryBasis?: NullableStringFieldUpdateOperationsInput | string | null
     externalLeadId?: NullableStringFieldUpdateOperationsInput | string | null
     externalStatus?: NullableStringFieldUpdateOperationsInput | string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -81272,6 +81528,10 @@ export namespace Prisma {
     duplicateOfId?: NullableStringFieldUpdateOperationsInput | string | null
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryNextAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryNextRetryNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryRetryBasis?: NullableStringFieldUpdateOperationsInput | string | null
     externalLeadId?: NullableStringFieldUpdateOperationsInput | string | null
     externalStatus?: NullableStringFieldUpdateOperationsInput | string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -81331,6 +81591,10 @@ export namespace Prisma {
     processingStatus?: $Enums.LeadProcessingStatus
     duplicateReason?: string | null
     deliveryKey?: string | null
+    deliveryNextAttempt?: number | null
+    deliveryNextRetryNumber?: number | null
+    deliveryDueAt?: Date | string | null
+    deliveryRetryBasis?: string | null
     externalLeadId?: string | null
     externalStatus?: string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -81402,6 +81666,10 @@ export namespace Prisma {
     duplicateOfId?: string | null
     duplicateReason?: string | null
     deliveryKey?: string | null
+    deliveryNextAttempt?: number | null
+    deliveryNextRetryNumber?: number | null
+    deliveryDueAt?: Date | string | null
+    deliveryRetryBasis?: string | null
     externalLeadId?: string | null
     externalStatus?: string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -81477,6 +81745,10 @@ export namespace Prisma {
     processingStatus?: EnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryNextAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryNextRetryNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryRetryBasis?: NullableStringFieldUpdateOperationsInput | string | null
     externalLeadId?: NullableStringFieldUpdateOperationsInput | string | null
     externalStatus?: NullableStringFieldUpdateOperationsInput | string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -81548,6 +81820,10 @@ export namespace Prisma {
     duplicateOfId?: NullableStringFieldUpdateOperationsInput | string | null
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryNextAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryNextRetryNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryRetryBasis?: NullableStringFieldUpdateOperationsInput | string | null
     externalLeadId?: NullableStringFieldUpdateOperationsInput | string | null
     externalStatus?: NullableStringFieldUpdateOperationsInput | string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -81871,6 +82147,10 @@ export namespace Prisma {
     processingStatus?: $Enums.LeadProcessingStatus
     duplicateReason?: string | null
     deliveryKey?: string | null
+    deliveryNextAttempt?: number | null
+    deliveryNextRetryNumber?: number | null
+    deliveryDueAt?: Date | string | null
+    deliveryRetryBasis?: string | null
     externalLeadId?: string | null
     externalStatus?: string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -81942,6 +82222,10 @@ export namespace Prisma {
     duplicateOfId?: string | null
     duplicateReason?: string | null
     deliveryKey?: string | null
+    deliveryNextAttempt?: number | null
+    deliveryNextRetryNumber?: number | null
+    deliveryDueAt?: Date | string | null
+    deliveryRetryBasis?: string | null
     externalLeadId?: string | null
     externalStatus?: string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -82017,6 +82301,10 @@ export namespace Prisma {
     processingStatus?: EnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryNextAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryNextRetryNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryRetryBasis?: NullableStringFieldUpdateOperationsInput | string | null
     externalLeadId?: NullableStringFieldUpdateOperationsInput | string | null
     externalStatus?: NullableStringFieldUpdateOperationsInput | string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -82088,6 +82376,10 @@ export namespace Prisma {
     duplicateOfId?: NullableStringFieldUpdateOperationsInput | string | null
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryNextAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryNextRetryNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryRetryBasis?: NullableStringFieldUpdateOperationsInput | string | null
     externalLeadId?: NullableStringFieldUpdateOperationsInput | string | null
     externalStatus?: NullableStringFieldUpdateOperationsInput | string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -83158,6 +83450,10 @@ export namespace Prisma {
     duplicateOfId?: string | null
     duplicateReason?: string | null
     deliveryKey?: string | null
+    deliveryNextAttempt?: number | null
+    deliveryNextRetryNumber?: number | null
+    deliveryDueAt?: Date | string | null
+    deliveryRetryBasis?: string | null
     externalLeadId?: string | null
     externalStatus?: string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -83625,6 +83921,10 @@ export namespace Prisma {
     processingStatus?: EnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryNextAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryNextRetryNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryRetryBasis?: NullableStringFieldUpdateOperationsInput | string | null
     externalLeadId?: NullableStringFieldUpdateOperationsInput | string | null
     externalStatus?: NullableStringFieldUpdateOperationsInput | string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -83695,6 +83995,10 @@ export namespace Prisma {
     duplicateOfId?: NullableStringFieldUpdateOperationsInput | string | null
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryNextAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryNextRetryNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryRetryBasis?: NullableStringFieldUpdateOperationsInput | string | null
     externalLeadId?: NullableStringFieldUpdateOperationsInput | string | null
     externalStatus?: NullableStringFieldUpdateOperationsInput | string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -83760,6 +84064,10 @@ export namespace Prisma {
     duplicateOfId?: NullableStringFieldUpdateOperationsInput | string | null
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryNextAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryNextRetryNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryRetryBasis?: NullableStringFieldUpdateOperationsInput | string | null
     externalLeadId?: NullableStringFieldUpdateOperationsInput | string | null
     externalStatus?: NullableStringFieldUpdateOperationsInput | string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -85091,6 +85399,10 @@ export namespace Prisma {
     duplicateOfId?: string | null
     duplicateReason?: string | null
     deliveryKey?: string | null
+    deliveryNextAttempt?: number | null
+    deliveryNextRetryNumber?: number | null
+    deliveryDueAt?: Date | string | null
+    deliveryRetryBasis?: string | null
     externalLeadId?: string | null
     externalStatus?: string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -85290,6 +85602,10 @@ export namespace Prisma {
     processingStatus?: EnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryNextAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryNextRetryNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryRetryBasis?: NullableStringFieldUpdateOperationsInput | string | null
     externalLeadId?: NullableStringFieldUpdateOperationsInput | string | null
     externalStatus?: NullableStringFieldUpdateOperationsInput | string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -85360,6 +85676,10 @@ export namespace Prisma {
     duplicateOfId?: NullableStringFieldUpdateOperationsInput | string | null
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryNextAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryNextRetryNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryRetryBasis?: NullableStringFieldUpdateOperationsInput | string | null
     externalLeadId?: NullableStringFieldUpdateOperationsInput | string | null
     externalStatus?: NullableStringFieldUpdateOperationsInput | string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -85425,6 +85745,10 @@ export namespace Prisma {
     duplicateOfId?: NullableStringFieldUpdateOperationsInput | string | null
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryNextAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryNextRetryNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryRetryBasis?: NullableStringFieldUpdateOperationsInput | string | null
     externalLeadId?: NullableStringFieldUpdateOperationsInput | string | null
     externalStatus?: NullableStringFieldUpdateOperationsInput | string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -85576,6 +85900,10 @@ export namespace Prisma {
     duplicateOfId?: string | null
     duplicateReason?: string | null
     deliveryKey?: string | null
+    deliveryNextAttempt?: number | null
+    deliveryNextRetryNumber?: number | null
+    deliveryDueAt?: Date | string | null
+    deliveryRetryBasis?: string | null
     externalLeadId?: string | null
     externalStatus?: string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -85671,6 +85999,10 @@ export namespace Prisma {
     processingStatus?: EnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryNextAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryNextRetryNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryRetryBasis?: NullableStringFieldUpdateOperationsInput | string | null
     externalLeadId?: NullableStringFieldUpdateOperationsInput | string | null
     externalStatus?: NullableStringFieldUpdateOperationsInput | string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -85741,6 +86073,10 @@ export namespace Prisma {
     duplicateOfId?: NullableStringFieldUpdateOperationsInput | string | null
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryNextAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryNextRetryNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryRetryBasis?: NullableStringFieldUpdateOperationsInput | string | null
     externalLeadId?: NullableStringFieldUpdateOperationsInput | string | null
     externalStatus?: NullableStringFieldUpdateOperationsInput | string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -85806,6 +86142,10 @@ export namespace Prisma {
     duplicateOfId?: NullableStringFieldUpdateOperationsInput | string | null
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryNextAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryNextRetryNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryRetryBasis?: NullableStringFieldUpdateOperationsInput | string | null
     externalLeadId?: NullableStringFieldUpdateOperationsInput | string | null
     externalStatus?: NullableStringFieldUpdateOperationsInput | string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -85996,6 +86336,10 @@ export namespace Prisma {
     duplicateOfId?: string | null
     duplicateReason?: string | null
     deliveryKey?: string | null
+    deliveryNextAttempt?: number | null
+    deliveryNextRetryNumber?: number | null
+    deliveryDueAt?: Date | string | null
+    deliveryRetryBasis?: string | null
     externalLeadId?: string | null
     externalStatus?: string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -86049,6 +86393,10 @@ export namespace Prisma {
     processingStatus?: EnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryNextAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryNextRetryNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryRetryBasis?: NullableStringFieldUpdateOperationsInput | string | null
     externalLeadId?: NullableStringFieldUpdateOperationsInput | string | null
     externalStatus?: NullableStringFieldUpdateOperationsInput | string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -86119,6 +86467,10 @@ export namespace Prisma {
     duplicateOfId?: NullableStringFieldUpdateOperationsInput | string | null
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryNextAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryNextRetryNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryRetryBasis?: NullableStringFieldUpdateOperationsInput | string | null
     externalLeadId?: NullableStringFieldUpdateOperationsInput | string | null
     externalStatus?: NullableStringFieldUpdateOperationsInput | string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -86184,6 +86536,10 @@ export namespace Prisma {
     duplicateOfId?: NullableStringFieldUpdateOperationsInput | string | null
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryNextAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryNextRetryNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryRetryBasis?: NullableStringFieldUpdateOperationsInput | string | null
     externalLeadId?: NullableStringFieldUpdateOperationsInput | string | null
     externalStatus?: NullableStringFieldUpdateOperationsInput | string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -86340,6 +86696,10 @@ export namespace Prisma {
     duplicateOfId?: string | null
     duplicateReason?: string | null
     deliveryKey?: string | null
+    deliveryNextAttempt?: number | null
+    deliveryNextRetryNumber?: number | null
+    deliveryDueAt?: Date | string | null
+    deliveryRetryBasis?: string | null
     externalLeadId?: string | null
     externalStatus?: string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -86393,6 +86753,10 @@ export namespace Prisma {
     processingStatus?: EnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryNextAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryNextRetryNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryRetryBasis?: NullableStringFieldUpdateOperationsInput | string | null
     externalLeadId?: NullableStringFieldUpdateOperationsInput | string | null
     externalStatus?: NullableStringFieldUpdateOperationsInput | string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -86463,6 +86827,10 @@ export namespace Prisma {
     duplicateOfId?: NullableStringFieldUpdateOperationsInput | string | null
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryNextAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryNextRetryNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryRetryBasis?: NullableStringFieldUpdateOperationsInput | string | null
     externalLeadId?: NullableStringFieldUpdateOperationsInput | string | null
     externalStatus?: NullableStringFieldUpdateOperationsInput | string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -86528,6 +86896,10 @@ export namespace Prisma {
     duplicateOfId?: NullableStringFieldUpdateOperationsInput | string | null
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryNextAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryNextRetryNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryRetryBasis?: NullableStringFieldUpdateOperationsInput | string | null
     externalLeadId?: NullableStringFieldUpdateOperationsInput | string | null
     externalStatus?: NullableStringFieldUpdateOperationsInput | string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -86634,6 +87006,10 @@ export namespace Prisma {
     processingStatus?: $Enums.LeadProcessingStatus
     duplicateReason?: string | null
     deliveryKey?: string | null
+    deliveryNextAttempt?: number | null
+    deliveryNextRetryNumber?: number | null
+    deliveryDueAt?: Date | string | null
+    deliveryRetryBasis?: string | null
     externalLeadId?: string | null
     externalStatus?: string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -86831,6 +87207,10 @@ export namespace Prisma {
     processingStatus?: EnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryNextAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryNextRetryNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryRetryBasis?: NullableStringFieldUpdateOperationsInput | string | null
     externalLeadId?: NullableStringFieldUpdateOperationsInput | string | null
     externalStatus?: NullableStringFieldUpdateOperationsInput | string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -86901,6 +87281,10 @@ export namespace Prisma {
     processingStatus?: EnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryNextAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryNextRetryNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryRetryBasis?: NullableStringFieldUpdateOperationsInput | string | null
     externalLeadId?: NullableStringFieldUpdateOperationsInput | string | null
     externalStatus?: NullableStringFieldUpdateOperationsInput | string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue
@@ -86966,6 +87350,10 @@ export namespace Prisma {
     processingStatus?: EnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryNextAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryNextRetryNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryRetryBasis?: NullableStringFieldUpdateOperationsInput | string | null
     externalLeadId?: NullableStringFieldUpdateOperationsInput | string | null
     externalStatus?: NullableStringFieldUpdateOperationsInput | string | null
     contractResult?: NullableJsonNullValueInput | InputJsonValue

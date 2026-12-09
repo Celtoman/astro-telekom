@@ -138,6 +138,7 @@ const registry = {
     none: entry("Канал не настроен", "Транспорт оповещений отсутствует.", "warning"),
   },
   externalLeadStatus: {
+    operator_verified: entry("Найдена при сверке", "Оператор подтвердил номер обращения у получателя.", "success"),
     created: entry("Создана в Tarifnik", "Tarifnik создал новую внешнюю заявку.", "success"),
     created_duplicate: entry("Принята как повторная", "Tarifnik распознал повторную заявку.", "warning"),
   },
