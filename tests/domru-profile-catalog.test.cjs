@@ -33,7 +33,7 @@ test('Dom.ru profile catalog recognizes the published names of Udmurtia and Chuv
     ['Удмуртия', 'Воткинск', 'Воткинск', '42'],
     ['Удмуртия', 'Сарапул', 'Ижевск', '32'],
     ['Чувашия', 'Чебоксары', 'Чебоксары', '39'],
-    ['Чувашия', 'Новочебоксарск', 'Новочебоксарск', '39'],
+    ['Чувашия', 'Новочебоксарск', 'Новочебоксарск', '149'],
   ]) {
     const profile = defaultDomruProfileCatalog.resolve({ city, region });
     assert.equal(profile?.city, expectedCity, city);
@@ -63,6 +63,18 @@ test('Dom.ru profile catalog does not extrapolate the approvals to another local
   assert.equal(defaultDomruProfileCatalog.resolve({ city: 'Неподтверждённый город', region: 'Тюменская область' }), null);
   assert.equal(defaultDomruProfileCatalog.resolve({ city: 'Кольцово', region: 'Неизвестный регион' }), null);
   assert.equal(defaultDomruProfileCatalog.resolve({ city: 'Заводоуковск' }), null);
+});
+
+test('regional fallbacks use the official Kursk profile and retain the Belgorod provider ID', () => {
+  const kursk = defaultDomruProfileCatalog.resolve({ city: 'Неподтверждённый город', region: 'Курская область' });
+  assert.equal(kursk.city, 'Курск');
+  assert.equal(kursk.providerId, '20');
+  assert.equal(kursk.fallbackUsed, true);
+  const belgorod = defaultDomruProfileCatalog.resolve({ city: 'Неподтверждённый город', region: 'Белгородская область' });
+  assert.equal(belgorod.city, 'Дмитриевка');
+  assert.equal(belgorod.providerId, '80');
+  assert.equal(belgorod.fallbackUsed, true);
+  assert.equal(defaultDomruProfileCatalog.resolveByKey(belgorod.key)?.providerId, '80');
 });
 
 test('Dom.ru location extraction follows city, federal region, settlement priority', () => {

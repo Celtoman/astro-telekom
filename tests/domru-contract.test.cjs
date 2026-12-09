@@ -1,6 +1,7 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { DomruContractService } = require('../apps/api/dist/domru-contract.service.js');
+const verifiedProviderIds = require('./fixtures/domru-provider-ids-2026-12-09.json');
 
 const contractVariables = [
   'DOMRU_CONTRACT_API_URL',
@@ -109,6 +110,24 @@ test('Dom.ru contract check rejects HTML and ambiguous JSON instead of reporting
       const result = await service.check('79270000000', kazanLocation);
       assert.equal(result.status, 'ERROR');
       assert.equal(result.active, null);
+    }
+  });
+});
+
+test('Dom.ru contract check sends the confirmed provider ID for every audited city', async () => {
+  assert.equal(verifiedProviderIds.length, 105);
+  await withEnvironment(kazanProfile, async () => {
+    const service = new DomruContractService();
+    for (const [city, region, host, providerId] of verifiedProviderIds) {
+      for (const [contacts, expectedStatus] of [[[], 'NOT_FOUND'], [[{ contact: 'masked' }], 'ACTIVE']]) {
+        let headers;
+        global.fetch = async (_, options) => { headers = options.headers; return Response.json({ contacts }); };
+        const result = await service.check('79000000000', { city, region });
+        assert.equal(result.status, expectedStatus, city);
+        assert.equal(headers.origin, 'https://' + host, city);
+        assert.equal(new URL(headers.referer).origin, 'https://' + host, city);
+        assert.equal(headers.providerid, providerId, city);
+      }
     }
   });
 });
