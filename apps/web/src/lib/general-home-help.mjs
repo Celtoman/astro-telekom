@@ -1,5 +1,6 @@
 import { formEpisode } from './metrika-events.mjs';
-import { createSubmissionKey, formatRussianPhone, normalizeRussianPhone, hasInvalidRussianMobilePrefix } from './address-check-flow.mjs';
+import { createSubmissionKey } from './address-check-flow.mjs';
+import { bindContactPhone, readLeadPhone } from './contact-phone.mjs';
 import { sessionForLead } from './session-attribution.mjs';
 import { cityContext } from './city-context.mjs';
 import { sendCallbackRequest } from './callback-request.mjs';
@@ -16,23 +17,18 @@ export function initializeConnectionHelp(root = document) {
     const episode = formEpisode('help', () => ({ placement: 'inline' }));
     phone.addEventListener('focus', () => episode.open());
     consent.addEventListener('change', () => episode.open());
-    const update = () => { submit.disabled = sending || !consent.checked || !normalizeRussianPhone(phone.value); };
+    const update = () => { submit.disabled = sending; };
     phone.disabled = consent.disabled = false;
-    phone.addEventListener('input', () => {
+    bindContactPhone(phone, phoneError, normalized => {
       episode.open();
-      phone.value = formatRussianPhone(phone.value);
-      episode.phone(normalizeRussianPhone(phone.value));
-      const invalid = hasInvalidRussianMobilePrefix(phone.value);
-      phoneError.hidden = !invalid; phone.setAttribute('aria-invalid', String(invalid));
-      if (submittedPhone && normalizeRussianPhone(phone.value) !== submittedPhone) { key = null; submittedPhone = null; error.hidden = true; label.textContent = defaultLabel; }
-      update();
+      episode.phone(normalized);
+      if (submittedPhone && normalized !== submittedPhone) { key = null; submittedPhone = null; error.hidden = true; label.textContent = defaultLabel; }
     });
-    phone.addEventListener('blur', () => { if (phone.value && !normalizeRussianPhone(phone.value)) { phoneError.hidden = false; phone.setAttribute('aria-invalid', 'true'); } });
-    consent.addEventListener('change', update);
     form.addEventListener('submit', async event => {
       event.preventDefault();
-      const normalized = normalizeRussianPhone(phone.value);
-      if (sending || !normalized || !consent.checked) return;
+      if (sending || form.hidden) return;
+      const normalized = readLeadPhone(phone, phoneError, consent);
+      if (!normalized) return;
       sending = true; update(); phone.disabled = consent.disabled = true;
       form.setAttribute('aria-busy', 'true'); form.dataset.state = 'Sending';
       label.textContent = 'Отправляем…'; error.hidden = true;

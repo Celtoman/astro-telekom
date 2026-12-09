@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {initializeCallbackDialog} from '../apps/web/src/lib/callback-client.mjs';
+import {bindContactPhone, readLeadPhone} from '../apps/web/src/lib/contact-phone.mjs';
 import {runInNewContext} from 'node:vm';
 import {metrikaBootstrap} from '../apps/web/src/lib/metrika-bootstrap.mjs';
 import {initializeMetrikaLinks} from '../apps/web/src/lib/metrika-links.mjs';
@@ -19,6 +20,48 @@ class Node extends EventTarget {
   close() { this.open = false; this.dispatchEvent(new Event('close')); }
 }
 const node = () => new Node();
+
+test('telephone editing keeps the selected digit, skips separators and bounds pasted input', () => {
+  const phone = node(), error = node(), consent = node();
+  phone.setSelectionRange = (start, end) => { phone.selectionStart = start; phone.selectionEnd = end; };
+  phone.focus = () => {};
+  bindContactPhone(phone, error, () => {});
+  const edit = (start, end, inputType, data) => {
+    phone.setSelectionRange(start, end);
+    const event = new Event('beforeinput', { cancelable: true });
+    Object.assign(event, { inputType, data });
+    assert.equal(phone.dispatchEvent(event), false);
+  };
+  const paste = (text) => {
+    phone.setSelectionRange(0, phone.value.length);
+    const event = new Event('paste', { cancelable: true });
+    event.clipboardData = { getData: () => text };
+    assert.equal(phone.dispatchEvent(event), false);
+  };
+  edit(0, 0, 'insertText', '8');
+  assert.equal(phone.value, '+7 (8');
+  assert.equal(error.textContent, 'После +7 номер должен начинаться с 9');
+  edit(4, 5, 'insertText', '9');
+  assert.equal(error.hidden, true);
+  assert.equal(readLeadPhone(phone, error, consent), null);
+  assert.equal(error.textContent, 'Введите все 10 цифр после +7');
+
+  for (const number of ['89123456789', '+7 (912) 345-67-89', '9123456789', '+7912345678999']) {
+    paste(number);
+    assert.equal(phone.value, '+7 (912) 345-67-89');
+    assert.equal(phone.selectionStart, 18);
+  }
+  edit(5, 5, 'insertText', '0');
+  assert.equal(phone.value, '+7 (912) 345-67-89');
+  edit(8, 8, 'deleteContentBackward');
+  assert.equal(phone.value, '+7 (913) 456-78-9');
+  assert.equal(phone.selectionStart, 6);
+  edit(7, 7, 'deleteContentForward');
+  assert.equal(phone.value, '+7 (913) 567-89');
+  edit(0, phone.value.length, 'deleteContentBackward');
+  assert.equal(phone.value, '');
+  assert.equal(error.hidden, true);
+});
 test('tariff and router callbacks keep the submission on error and restore the generic dialog on reopen', async t => {
   const previous = Object.fromEntries(['document','Element','location','fetch','window'].map(key=>[key,Object.getOwnPropertyDescriptor(globalThis,key)]));
   t.after(()=>{for(const [key,descriptor] of Object.entries(previous)){if(descriptor)Object.defineProperty(globalThis,key,descriptor);else delete globalThis[key];}});
@@ -59,7 +102,7 @@ test('tariff and router callbacks keep the submission on error and restore the g
   assert.deepEqual(goals, ['tariff_connect_click','lead_form_open','lead_phone_completed']);
   await send();assert.equal(requests.length,2);assert.equal(requests[0].submissionKey,requests[1].submissionKey);assert.equal(requests[0].phone,requests[1].phone);assert.equal(requests[0].citySlug,'kazan');assert.equal(requests[0].tariffSlug,'internet-500');assert.equal(requests[0].configuration,undefined);assert.equal(requests[0].reasonCode,'callback_consultation');assert.equal(requests[0].consentAccepted,true);assert.equal(requests[0].addressCheckId,undefined);assert.equal(success.hidden,false);
   assert.equal(goals.filter(id => id === 'lead_created').length, 1);
-  dialog.close();trigger.dataset={};open();assert.equal(context.hidden,true);assert.equal(context.textContent,'');assert.equal(label.textContent,'Заказать звонок');assert.equal(phone.value,'');assert.equal(consent.checked,false);assert.equal(submit.disabled,true);assert.equal(success.hidden,true);assert.equal(form.hidden,false);assert.equal(title.textContent,'Заказать звонок');
+  dialog.close();trigger.dataset={};open();assert.equal(context.hidden,true);assert.equal(context.textContent,'');assert.equal(label.textContent,'Заказать звонок');assert.equal(phone.value,'');assert.equal(consent.checked,false);assert.equal(submit.disabled,false);assert.equal(success.hidden,true);assert.equal(form.hidden,false);assert.equal(title.textContent,'Заказать звонок');
 
   dialog.close();
   trigger.dataset={callbackRouterName:'Wave Mesh Plus AX3000'};
@@ -76,7 +119,10 @@ test('tariff and router callbacks keep the submission on error and restore the g
   assert.equal(form.hidden,false);
   phone.value='+7 (999) 123-45-67';
   phone.dispatchEvent(new Event('input'));
-  assert.equal(submit.disabled,true);
+  assert.equal(submit.disabled,false);
+  await send();
+  assert.equal(requests.length, 2);
+  assert.equal(document.activeElement, consent);
   consent.checked=true;
   consent.dispatchEvent(new Event('change'));
   await send();

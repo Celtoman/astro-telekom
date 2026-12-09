@@ -366,11 +366,11 @@ test('web build emits city and tariff detail inventory for every published city'
 
   assert.match(addressClientSource, /\/address-suggestions/);
   assert.match(addressClientSource, /suggestion:\s*selectedSuggestion/);
-  assert.match(addressClientSource, /SUGGESTION_DEBOUNCE_MS\s*=\s*500/);
+  assert.match(addressClientSource, /SUGGESTION_DEBOUNCE_MS\s*=\s*250/);
   assert.match(addressClientSource, /response\.status\s*===\s*429/);
   assert.match(addressClientSource, /ArrowDown/);
   assert.match(addressClientSource, /createElement\('mark'\)/);
-  assert.match(addressClientSource, /items\.slice\(0,\s*5\)/);
+  assert.match(addressClientSource, /choices\.slice\(0,\s*5\)/);
   assert.match(addressClientSource, /credentials:\s*'include'/);
   assert.doesNotMatch(`${addressFormSource}${addressClientSource}`, /innerHTML/);
   assert.match(addressClientSource, /initializeSubscriberDecisionPolling\(apiUrl\)\.accepted\(lead\.id, key,/);

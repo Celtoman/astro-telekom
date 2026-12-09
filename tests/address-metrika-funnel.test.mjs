@@ -91,7 +91,7 @@ async function fixture(t, routes = {}) {
   const lead = dialog.add('[data-lead-form]'),
     phone = lead.add('[data-phone-input]'),
     consent = lead.add('[data-lead-consent]');
-  for (const selector of ['[data-lead-submit]', '[data-lead-submit-label]', '[data-lead-result]'])
+  for (const selector of ['[data-phone-error]', '[data-lead-submit]', '[data-lead-submit-label]', '[data-lead-result]'])
     lead.add(selector);
   lead.dataset.consentVersion = 'fixture';
   form.dataset = { apiUrl: 'https://fixture.invalid/api', siteSlug: 'fixture', citySlug: 'kazan', ...routes.pageContext };
@@ -117,7 +117,7 @@ async function fixture(t, routes = {}) {
   const records = {};
   async function fetch(url, options) {
     if (url.endsWith('/address-suggestions'))
-      return response({ suggestions: [{ value: 'Казань 15', data: { house: '15' } }] });
+      return response({ suggestions: routes.suggestions ?? [{ value: 'Казань 15', data: { house: '15' } }] });
     if (url.endsWith('/address-checks')) {
       addressRequests.push(JSON.parse(options.body));
       return new Promise((resolve) => checks.push(resolve));
@@ -181,8 +181,32 @@ async function fixture(t, routes = {}) {
     list.querySelectorAll('[role="option"]')[0].dispatchEvent(new Event('click'));
     submitted(form);
   };
-  return { selectAgain, form, lead, finish, addressRequests, input, dialog, phone, consent, names, expectEvents, checks, leads, goals, retry, panels, change, alternative, document, window };
+  return { selectAgain, form, lead, finish, addressRequests, input, list, dialog, phone, consent, names, expectEvents, checks, leads, goals, retry, panels, change, alternative, document, window };
 }
+
+test('a rejected house preserves the text and requires choosing another suggestion', async t => {
+  const { addressRequests, checks, dialog, finish, form, input, list } = await fixture(t, {
+    suggestions: ['15', '16'].map(house => ({ value: 'Казань ' + house, data: { house } })),
+  });
+  checks[0]({ ok: false, status: 422 });
+  await settle();
+  assert.equal(input.value, 'Казань 15');
+  assert.equal(input.getAttribute('aria-invalid'), 'true');
+  assert.equal(form.querySelector('[data-submit]').disabled, true);
+  assert.equal(dialog.open, undefined);
+  submitted(form);
+  assert.equal(addressRequests.length, 1);
+  input.value = 'Казань';
+  input.dispatchEvent(new Event('input'));
+  const options = list.querySelectorAll('[role="option"]');
+  assert.deepEqual(options.map(option => option.getAttribute('aria-label')), ['Казань 16']);
+  options[0].dispatchEvent(new Event('click'));
+  assert.equal(input.getAttribute('aria-invalid'), 'false');
+  submitted(form);
+  assert.equal(addressRequests[1].address, 'Казань 16');
+  await finish(1, 'NO_PROVIDERS');
+  assert.equal(dialog.querySelector('[data-result-heading]').textContent, 'Нет доступных провайдеров');
+});
 
 test('address funnel reports only the actions and the current visible branch; lead retries share one receipt', async (t) => {
   const { selectAgain, lead, finish, dialog, phone, consent, names, expectEvents, checks, leads, goals, retry, panels, change, alternative, document } = await fixture(t);

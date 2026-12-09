@@ -55,17 +55,17 @@ function ChargeList({ charges }: { charges: Charge[] }) {
   </dl>;
 }
 
-function PaymentBreakdown({ payments, texts, priorPrice }: { payments: Payments; texts: Texts; priorPrice: string | null }) {
+function PaymentBreakdown({ payments, texts, priorPrice, showTotals = true }: { payments: Payments; texts: Texts; priorPrice: string | null; showTotals?: boolean }) {
   return <>
     <div className="tariff-charge-group">
-      <div className="tariff-payment-label"><h3>{texts.monthlyTitle}</h3><strong>{rubles(payments.totals.monthly)}</strong></div>
+      <div className="tariff-payment-label"><h3>{texts.monthlyTitle}</h3>{showTotals && <strong>{rubles(payments.totals.monthly)}</strong>}</div>
       <ChargeList charges={payments.charges.monthly} />
       {priorPrice && <p className="tariff-payment-note">Без акции {priorPrice}</p>}
       {payments.charges.monthly.some(({ code }) => code === 'router' || code === 'tvbox')
         && <p className="tariff-payment-note">{texts.installmentNote}</p>}
     </div>
     <div className="tariff-charge-group">
-      <div className="tariff-payment-label"><h3>{texts.oneTimeTitle}</h3><strong>{oneTimeAmount(payments.totals)}</strong></div>
+      <div className="tariff-payment-label"><h3>{texts.oneTimeTitle}</h3>{showTotals && <strong>{oneTimeAmount(payments.totals)}</strong>}</div>
       <ChargeList charges={payments.charges.oneTime} />
     </div>
   </>;
@@ -80,6 +80,8 @@ export default function TariffConfigurator(props: Props) {
   const [fixed, setFixed] = useState(false);
   const panel = useRef<HTMLDivElement>(null);
   const paymentDialog = useRef<HTMLDialogElement>(null);
+  const paymentHeading = useRef<HTMLHeadingElement>(null);
+  const paymentOpener = useRef<HTMLButtonElement>(null);
   const generation = useRef(0);
   const changedOption = useRef<string | null>(null);
 
@@ -154,7 +156,7 @@ export default function TariffConfigurator(props: Props) {
         && start.getBoundingClientRect().top < view * 0.7
         && stop.getBoundingClientRect().top > view);
       setFixed(visible);
-      if (!media.matches) paymentDialog.current?.close();
+      if (!media.matches && paymentDialog.current?.open) paymentDialog.current.close();
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
     update();
@@ -176,6 +178,18 @@ export default function TariffConfigurator(props: Props) {
   // displayed amounts only after the server returns the matching quote.
   const payments = status === 'ready' && quote ? quote : baseline;
   const available = status === 'ready' || (selection === initialSelection && status === 'loading');
+  const openPayments = (opener: HTMLButtonElement) => {
+    if (!paymentDialog.current || paymentDialog.current.open) return;
+    paymentOpener.current = opener;
+    paymentDialog.current.showModal();
+    paymentHeading.current?.focus();
+  };
+  const restorePaymentFocus = () => {
+    if (document.querySelector('dialog[open]')) return;
+    const opener = paymentOpener.current;
+    if (opener?.getClientRects().length) opener.focus();
+    else if (opener) panel.current?.querySelector<HTMLElement>('#tariff-quote-title')?.focus();
+  };
   const connect = {
     'data-callback-trigger': '',
     'data-callback-tariff-slug': tariffSlug,
@@ -194,7 +208,7 @@ export default function TariffConfigurator(props: Props) {
   return <>
     <div className="tariff-quote-panel" ref={panel} data-tariff-quote-panel aria-labelledby="tariff-quote-title" aria-busy={status === 'loading'}>
       <div className="tariff-quote-heading">
-        <h2 id="tariff-quote-title">{texts.quoteTitle}</h2>
+        <h2 id="tariff-quote-title" tabIndex={-1}>{texts.quoteTitle}</h2>
         {available && <strong>{rubles(payments.totals.monthly)}/мес</strong>}
         {available && <p className="tariff-compact-one-time">{texts.oneTimeTitle}: {oneTimeAmount(payments.totals)}</p>}
       </div>
@@ -205,33 +219,42 @@ export default function TariffConfigurator(props: Props) {
         <a className="tariff-address-link" href="#address-check">{texts.addressButton}</a>
       </div>
       <button type="button" className="tariff-inline-payments tariff-link-button" aria-haspopup="dialog" aria-controls="tariff-payments"
-        onClick={() => paymentDialog.current?.showModal()}>{texts.paymentsTitle}</button>
+        onClick={event => openPayments(event.currentTarget)}>{texts.paymentsTitle}</button>
       <p className="tariff-payment-note">{texts.quoteNote}</p>
     </div>
     <div className="tariff-fixed-quote" data-tariff-fixed-quote hidden={!fixed}>
       <div>
         <button type="button" className="tariff-payments-trigger" aria-haspopup="dialog" aria-controls="tariff-payments"
-          onClick={() => paymentDialog.current?.showModal()}>
+          onClick={event => openPayments(event.currentTarget)}>
           {available && <><strong>{rubles(payments.totals.monthly)}/мес</strong><small>{oneTimeAmount(payments.totals)} разово</small></>}
           <span>{texts.paymentsTitle}</span>
         </button>
         <button type="button" className="button tariff-connect" {...connect}>{texts.connectButton}</button>
       </div>
     </div>
-    <dialog id="tariff-payments" className="tariff-payments-dialog" data-tariff-payments ref={paymentDialog} aria-labelledby="tariff-payments-title">
+    <dialog id="tariff-payments" className="tariff-payments-dialog" data-tariff-payments ref={paymentDialog} aria-labelledby="tariff-payments-title" onClose={restorePaymentFocus}>
       <div className="tariff-payments-header">
-        <h2 id="tariff-payments-title">{texts.paymentsTitle}</h2>
+        <h2 id="tariff-payments-title" ref={paymentHeading} tabIndex={-1}>{texts.paymentsTitle}</h2>
         <button type="button" className="tariff-payment-close" aria-label="Закрыть состав платежей" onClick={() => paymentDialog.current?.close()}>
           {props.closeIcon}
         </button>
       </div>
-      {feedback}
-      {available && <PaymentBreakdown { ...{ payments, texts, priorPrice } } />}
-      <div className="tariff-quote-actions">
-        <button type="button" className="button tariff-connect" {...connect}>{texts.connectButton}</button>
-        <a className="tariff-address-link" href="#address-check" onClick={() => paymentDialog.current?.close()}>{texts.addressButton}</a>
+      {available && <dl className="tariff-payment-totals">
+        <div><dt>В месяц</dt><dd>{rubles(payments.totals.monthly)}</dd></div>
+        <div><dt>Разово</dt><dd>{oneTimeAmount(payments.totals)}</dd></div>
+      </dl>}
+      <div className="tariff-payments-scroll">
+        {feedback}
+        {available && <PaymentBreakdown {...{ payments, texts, priorPrice }} showTotals={false} />}
+        <div className="tariff-quote-actions">
+          <button type="button" className="button tariff-connect" {...connect}>{texts.connectButton}</button>
+          <a className="tariff-address-link" href="#address-check" onClick={() => {
+            paymentOpener.current = null;
+            paymentDialog.current?.close();
+          }}>{texts.addressButton}</a>
+        </div>
+        <p className="tariff-payment-note">{texts.quoteNote}</p>
       </div>
-      <p className="tariff-payment-note">{texts.quoteNote}</p>
     </dialog>
   </>;
 }

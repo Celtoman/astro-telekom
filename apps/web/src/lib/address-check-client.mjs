@@ -1,18 +1,16 @@
 import { fetchTariffQuote } from './tariff-quote-request.mjs';
 import { formEpisode, trackGoal } from './metrika-events.mjs';
+import { bindContactPhone, readLeadPhone } from './contact-phone.mjs';
 import {
   createSubmissionKey,
   createLatestRequestGate,
-  formatRussianPhone,
-  hasInvalidRussianMobilePrefix,
   hasHouseNumber,
-  normalizeRussianPhone,
   readAddressCheckResponse,
 } from './address-check-flow.mjs';
 import { initializeSubscriberDecisionPolling } from './subscriber-decision-polling.mjs';
 import { sessionForLead } from './session-attribution.mjs';
 
-const SUGGESTION_DEBOUNCE_MS = 500;
+const SUGGESTION_DEBOUNCE_MS = 250;
 const SUGGESTION_CACHE_LIMIT = 20;
 
 function parseSummary(value) {
@@ -80,7 +78,10 @@ function initializeRoot(root) {
   let quoteConfiguration = null;
   let activeQuote = null;
   let selectedSuggestion = null;
+  let rejectedAddress = null;
   let verifiedCheck = null;
+  let leadContext;
+  let submittedPhone;
   let opener = null;
   let activeSuggestionIndex = -1;
   let suggestionTimer;
@@ -97,11 +98,15 @@ function initializeRoot(root) {
   const consentInput = leadForm?.querySelector('[data-lead-consent]');
   const resultIcon = resultDialog.querySelector('[data-result-icon]');
   const updateLeadReady = () => {
-    if (leadSubmit) leadSubmit.disabled = leadSubmitting || !consentInput?.checked || !normalizeRussianPhone(phoneInput?.value || '');
+    if (leadSubmit) leadSubmit.disabled = Boolean(leadSubmitting);
     const consentHint = root.querySelector('[data-consent-hint]');
     if (consentHint) consentHint.hidden = !!consentInput?.checked;
   };
-  const setResultIcon = mode => { resultIcon.querySelector('img').src = resultIcon.dataset[`icon${mode[0].toUpperCase()}${mode.slice(1)}`]; resultIcon.classList.toggle('flow-icon-success', ['available','success'].includes(mode)); resultIcon.classList.toggle('flow-icon-error', mode === 'unavailable'); };
+  const setResultIcon = (mode) => {
+    resultIcon.querySelector('img').src = resultIcon.dataset[`icon${mode[0].toUpperCase()}${mode.slice(1)}`];
+    resultIcon.classList.toggle('flow-icon-success', ['available', 'success'].includes(mode));
+    resultIcon.classList.toggle('flow-icon-error', mode === 'unavailable');
+  };
   const phoneError = leadForm?.querySelector('[data-phone-error]');
   const leadSubmit = leadForm?.querySelector('[data-lead-submit]');
   const leadSubmitLabel = leadForm?.querySelector('[data-lead-submit-label]');
@@ -112,8 +117,10 @@ function initializeRoot(root) {
 
   const setAddressHint = (message, state = '') => {
     addressHint.textContent = message;
-    if (state) addressHint.dataset.state = state;
-    else delete addressHint.dataset.state;
+    const hint = addressHint.parentElement ?? addressHint;
+    if (state) hint.dataset.state = state;
+    else delete hint.dataset.state;
+    addressInput.setAttribute('aria-invalid', String(state === 'error'));
   };
 
   const setConfirmed = (confirmed) => {
@@ -129,6 +136,13 @@ function initializeRoot(root) {
     addressInput.removeAttribute('aria-activedescendant');
   };
 
+  const dismissSuggestions = () => {
+    clearTimeout(suggestionTimer);
+    suggestionController?.abort();
+    suggestionGate.invalidate();
+    clearSuggestions();
+  };
+
   const invalidateLead = () => {
     leadSubmitting?.abort();
     preparingQuote = null;
@@ -140,6 +154,7 @@ function initializeRoot(root) {
     checkGate.invalidate();
     checkController?.abort();
     checkController = null;
+    submitButton.textContent = submitButton.dataset.submitLabel || 'Проверить адрес';
     invalidateLead();
   };
 
@@ -206,26 +221,24 @@ function initializeRoot(root) {
   window.addEventListener('tariff-quote-updated', (event) => onQuoteUpdated(event.detail));
   onQuoteUpdated(window.__tariffQuoteCache?.[quoteContextId]);
 
-  const phoneFormatError = 'Введите мобильный номер в формате +7 (9XX) XXX-XX-XX';
-  const phonePrefixError = 'После +7 мобильный номер должен начинаться с 9';
-  const setPhoneError = (invalid, message = phoneFormatError) => {
-    if (!phoneInput || !phoneError) return;
-    phoneInput.setAttribute('aria-invalid', String(invalid));
-    if (invalid) phoneError.textContent = message;
-    phoneError.hidden = !invalid;
-  };
+  const refreshPhone = phoneInput && phoneError ? bindContactPhone(phoneInput, phoneError, normalized => {
+    episode.open();
+    episode.phone(normalized);
+    if (leadSubmitLabel?.textContent === 'Попробовать ещё раз') leadSubmitLabel.textContent = 'Оставить заявку';
+  }) : null;
 
-  const resetLeadState = () => {
+  const resetLeadState = (check) => {
     episode.reset();
-    submissionKey = createSubmissionKey();
+    const context = JSON.stringify([check.citySlug, form.dataset.tariffSlug, check.address]);
+    if (consentInput && context !== leadContext) consentInput.checked = false;
+    leadContext = context;
+    submissionKey = null;
+    submittedPhone = null;
     if (leadContent) leadContent.hidden = false;
     if (leadSuccess) leadSuccess.hidden = true;
-    if (phoneInput) {
-      phoneInput.disabled = false;
-      phoneInput.value = '+7 ';
-    }
-    if (consentInput) { consentInput.disabled = false; consentInput.checked = false; }
-    setPhoneError(false);
+    if (phoneInput) phoneInput.disabled = false;
+    if (consentInput) consentInput.disabled = false;
+    refreshPhone?.();
     updateLeadReady();
     if (leadSubmitLabel) leadSubmitLabel.textContent = 'Оставить заявку';
     if (leadSpinner) leadSpinner.hidden = true;
@@ -244,7 +257,7 @@ function initializeRoot(root) {
     panel.hidden = false;
     if (check.outcome === 'TARGET_AVAILABLE') {
       verifiedCheck = { id: check.checkId, address: check.address };
-      resetLeadState();
+      resetLeadState(check);
       populateTariff();
       resultHeading.textContent = 'Дом.ру доступен';
       setResultIcon('available');
@@ -259,8 +272,8 @@ function initializeRoot(root) {
       resultHeading.textContent = 'Дом.ру по адресу не найден';
       setResultIcon('alternatives');
     } else {
-      resultHeading.textContent = 'Доступных предложений пока нет';
-      setResultIcon('unavailable');
+      resultHeading.textContent = 'Нет доступных провайдеров';
+      setResultIcon('noProviders');
     }
     showResultDialog();
     trackGoal('address_check_completed', { ...trackingParams(), form: entryDialog ? 'address_dialog' : 'address_inline', outcome: check.outcome });
@@ -334,7 +347,14 @@ function initializeRoot(root) {
 
   const selectSuggestion = (suggestion) => {
     addressInput.value = suggestion.value;
-    clearSuggestions();
+    dismissSuggestions();
+    if (suggestion.value === rejectedAddress) {
+      selectedSuggestion = null;
+      setConfirmed(false);
+      setAddressHint('Этот дом не удалось проверить. Выберите другой адрес из подсказок.', 'error');
+      addressInput.focus();
+      return;
+    }
     if (!hasHouseNumber(suggestion)) {
       selectedSuggestion = null;
       setConfirmed(false);
@@ -355,12 +375,33 @@ function initializeRoot(root) {
     options.forEach((option, index) => option.setAttribute('aria-selected', String(index === activeSuggestionIndex)));
     const activeOption = options[activeSuggestionIndex];
     addressInput.setAttribute('aria-activedescendant', activeOption.id);
-    activeOption.scrollIntoView({ block: 'nearest' });
+    const listBox = suggestionList.getBoundingClientRect?.();
+    const optionBox = activeOption.getBoundingClientRect?.();
+    if (!listBox || !optionBox) return;
+    if (optionBox.top < listBox.top) suggestionList.scrollTop -= listBox.top - optionBox.top;
+    else if (optionBox.bottom > listBox.bottom) suggestionList.scrollTop += optionBox.bottom - listBox.bottom;
   };
+
+  const fitSuggestions = () => {
+    if (entryDialog || suggestionList.hidden || !suggestionList.style) return;
+    const viewport = window.visualViewport;
+    const top = viewport?.offsetTop ?? 0;
+    const bottom = top + (viewport?.height ?? window.innerHeight);
+    const field = addressInput.getBoundingClientRect();
+    const below = bottom - field.bottom - 14;
+    const above = field.top - top - 14;
+    const useAbove = below < 160 && above > below;
+    suggestionList.toggleAttribute('data-above', useAbove);
+    suggestionList.style.setProperty('--suggestions-height', `${Math.max(48, Math.min(300, useAbove ? above : below))}px`);
+  };
+  window.visualViewport?.addEventListener('resize', fitSuggestions);
+  window.visualViewport?.addEventListener('scroll', fitSuggestions);
+  window.addEventListener('scroll', fitSuggestions, { passive: true });
 
   const renderSuggestions = (items, query) => {
     clearSuggestions();
-    if (!Array.isArray(items) || items.length === 0) {
+    const choices = items.filter(suggestion => typeof suggestion?.value === 'string' && suggestion.value !== rejectedAddress);
+    if (choices.length === 0) {
       setAddressHint('Подходящий адрес не найден. Уточните город, улицу и дом.');
       return;
     }
@@ -369,8 +410,7 @@ function initializeRoot(root) {
     title.textContent = 'Выберите адрес';
     title.setAttribute('role', 'presentation');
     suggestionList.append(title);
-    for (const [index, suggestion] of items.slice(0, 5).entries()) {
-      if (!suggestion || typeof suggestion.value !== 'string') continue;
+    for (const [index, suggestion] of choices.slice(0, 5).entries()) {
       const option = document.createElement('button');
       option.type = 'button';
       option.className = 'address-option';
@@ -390,13 +430,17 @@ function initializeRoot(root) {
         appendHighlightedText(secondary, parts.secondary, query);
         option.append(secondary);
       }
-      option.addEventListener('pointerenter', () => setActiveSuggestion(index));
+      option.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') setActiveSuggestion(index); });
+      option.addEventListener('mousedown', event => event.preventDefault());
       option.addEventListener('click', () => selectSuggestion(suggestion));
       suggestionList.append(option);
     }
     suggestionList.hidden = suggestionList.querySelectorAll('[role="option"]').length === 0;
     addressInput.setAttribute('aria-expanded', String(!suggestionList.hidden));
-    if (!suggestionList.hidden) setAddressHint('Выберите подходящий адрес из списка.');
+    if (!suggestionList.hidden) {
+      setAddressHint('Выберите подходящий адрес из списка.');
+      fitSuggestions();
+    }
   };
 
   const cacheSuggestions = (key, items) => {
@@ -414,8 +458,7 @@ function initializeRoot(root) {
     selectedSuggestion = null;
     invalidateChecks();
     setConfirmed(false);
-    clearTimeout(suggestionTimer);
-    suggestionController?.abort();
+    dismissSuggestions();
     const requestVersion = suggestionGate.next();
     const query = addressInput.value.trim();
     if (query.length < 3) {
@@ -467,6 +510,10 @@ function initializeRoot(root) {
   });
 
   addressInput.addEventListener('keydown', (event) => {
+    if (event.key === 'Tab') {
+      dismissSuggestions();
+      return;
+    }
     if (suggestionList.hidden) return;
     const options = suggestionList.querySelectorAll('[role="option"]');
     if (event.key === 'ArrowDown') {
@@ -474,19 +521,19 @@ function initializeRoot(root) {
       setActiveSuggestion(activeSuggestionIndex + 1);
     } else if (event.key === 'ArrowUp') {
       event.preventDefault();
-      setActiveSuggestion(activeSuggestionIndex - 1);
+      setActiveSuggestion(activeSuggestionIndex < 0 ? options.length - 1 : activeSuggestionIndex - 1);
     } else if (event.key === 'Enter' && activeSuggestionIndex >= 0) {
       event.preventDefault();
       options[activeSuggestionIndex]?.click();
     } else if (event.key === 'Escape') {
       event.preventDefault();
-      clearSuggestions();
+      dismissSuggestions();
       setAddressHint('Продолжите ввод или выберите адрес из подсказок.');
     }
   });
 
   document.addEventListener('pointerdown', (event) => {
-    if (event.target instanceof Node && !root.contains(event.target)) clearSuggestions();
+    if (event.target instanceof Node && event.target !== addressInput && !suggestionList.contains(event.target)) dismissSuggestions();
   });
 
   const checkAddress = async () => {
@@ -523,7 +570,13 @@ function initializeRoot(root) {
         }),
       });
       if (response.status === 422) {
-        if (checkGate.isCurrent(requestVersion)) returnToAddress('Выберите адрес с номером дома.');
+        if (checkGate.isCurrent(requestVersion)) {
+          rejectedAddress = selectedSuggestion.value;
+          selectedSuggestion = null;
+          setConfirmed(false);
+          dismissSuggestions();
+          returnToAddress('Этот дом не удалось проверить. Выберите другой адрес из подсказок.');
+        }
         return;
       }
       if (!response.ok) throw new Error('Не удалось выполнить проверку. Попробуйте еще раз.');
@@ -538,7 +591,7 @@ function initializeRoot(root) {
       renderTechnicalError(error instanceof Error ? error.message : undefined);
     } finally {
       if (checkGate.isCurrent(requestVersion)) {
-        submitButton.disabled = false;
+        submitButton.disabled = !selectedSuggestion;
         submitButton.textContent = submitButton.dataset.submitLabel || 'Проверить адрес';
       }
       if (checkController === controller) checkController = null;
@@ -547,6 +600,7 @@ function initializeRoot(root) {
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
+    if (!entryDialog) opener = submitButton;
     void checkAddress();
   });
 
@@ -559,8 +613,9 @@ function initializeRoot(root) {
       if (nextCitySlug !== form.dataset.citySlug) {
         form.dataset.citySlug = nextCitySlug;
         selectedSuggestion = null;
+        rejectedAddress = null;
         invalidateChecks();
-        clearSuggestions();
+        dismissSuggestions();
         addressInput.value = '';
         setConfirmed(false);
         setAddressHint('Начните вводить город и адрес, затем выберите подходящий вариант.');
@@ -586,44 +641,34 @@ function initializeRoot(root) {
 
   const restoreOpener = () => opener?.focus();
   entryDialog?.addEventListener('close', () => {
-    if (!resultDialog.open) restoreOpener();
+    if (!entryDialog.open && !resultDialog.open) {
+      dismissSuggestions();
+      invalidateChecks();
+      setConfirmed(Boolean(selectedSuggestion));
+      restoreOpener();
+    }
   });
   resultDialog.addEventListener('close', () => {
     if (!resultDialog.open) invalidateLead();
-    if (!entryDialog?.open) restoreOpener();
+    if (!entryDialog?.open && !resultDialog.open && document.activeElement !== addressInput) restoreOpener();
   });
 
   phoneInput?.addEventListener('focus', () => episode.open());
   consentInput?.addEventListener('change', () => episode.open());
-  phoneInput?.addEventListener('input', () => {
-    episode.open();
-    episode.phone(normalizeRussianPhone(phoneInput.value));
-    phoneInput.value = formatRussianPhone(phoneInput.value);
-    const invalidPrefix = hasInvalidRussianMobilePrefix(phoneInput.value);
-    setPhoneError(invalidPrefix, phonePrefixError);
-    updateLeadReady();
-    if (leadSubmitLabel?.textContent === 'Попробовать ещё раз') leadSubmitLabel.textContent = 'Оставить заявку';
-  });
-  phoneInput?.addEventListener('blur', () => {
-    if (phoneInput.value && !normalizeRussianPhone(phoneInput.value)) setPhoneError(true);
-  });
 
   consentInput?.addEventListener('change', updateLeadReady);
   leadForm?.addEventListener('submit', async (event) => {
     event.preventDefault();
-    if (!resultDialog.open || !verifiedCheck || leadSubmitting || !phoneInput || !leadSubmit || !leadResult || !consentInput?.checked) return;
-    const phone = normalizeRussianPhone(phoneInput.value);
-    if (!phone) {
-      setPhoneError(true);
-      phoneInput.focus();
-      return;
-    }
-    setPhoneError(false);
+    if (!resultDialog.open || !verifiedCheck || leadSubmitting || !phoneInput || !leadSubmit || !leadResult || (leadSuccess && !leadSuccess.hidden)) return;
+    const phone = readLeadPhone(phoneInput, phoneError, consentInput);
+    if (!phone) return;
     const controller = new AbortController();
     leadSubmitting = controller;
     const isCurrent = () => leadSubmitting === controller && resultDialog.open;
     const check = verifiedCheck;
-    const key = submissionKey;
+    if (submittedPhone !== phone) submissionKey = null;
+    submittedPhone = phone;
+    const key = submissionKey ||= createSubmissionKey();
     const { citySlug, pageSlug, pageScope, serviceType, tariffSlug } = form.dataset;
     const { consentVersion } = leadForm.dataset;
     const goalParams = trackingParams();
@@ -690,6 +735,8 @@ function initializeRoot(root) {
       trackGoal('lead_created', { ...goalParams, form: 'address', lead_kind: 'new_connection' }, lead.id);
       initializeSubscriberDecisionPolling(apiUrl).accepted(lead.id, key, lead.subscriberMode === true);
       if (!isCurrent()) return;
+      phoneInput.value = '';
+      consentInput.checked = false;
       phoneInput.disabled = true;
       consentInput.disabled = true;
       if (leadContent) leadContent.hidden = true;

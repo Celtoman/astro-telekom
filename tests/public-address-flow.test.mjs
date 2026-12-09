@@ -170,8 +170,9 @@ test('address component exposes one accessible autocomplete and separates busine
   assert.match(addressForm, /data-phone-input/);
   assert.doesNotMatch(addressForm, /data-lead-comment/);
   assert.match(addressForm, /data-lead-consent/);
-  assert.match(addressForm, /value="\+7 "/);
-  assert.match(addressForm, /Введите мобильный номер в формате \+7 \(9XX\) XXX-XX-XX/);
+  assert.match(addressForm, /role="combobox"/);
+  assert.match(addressForm, /placeholder="\+7 \(___\) ___-__-__"/);
+  assert.match(addressForm, /По этому адресу пока нет доступных провайдеров/);
   assert.match(addressForm, /href="\/politika-konfidencialnosti"/);
   assert.match(addressForm, /href="\/soglasie-na-obrabotku-personalnyh-dannyh"/);
   assert.match(addressForm, /data-lead-success/);
@@ -185,9 +186,8 @@ test('address component exposes one accessible autocomplete and separates busine
   assert.match(addressClient, /trigger\.dataset\.citySlug/);
   assert.match(addressClient, /form\.dataset\.citySlug.*query\.replace/);
   assert.match(addressClient, /leadSubmitting/);
-  assert.match(addressClient, /hasInvalidRussianMobilePrefix/);
-  assert.match(addressClient, /После \+7 мобильный номер должен начинаться с 9/);
-  assert.match(addressClient, /phoneInput\.value = '\+7 '/);
+  assert.match(addressClient, /bindContactPhone\(phoneInput/);
+  assert.match(addressClient, /readLeadPhone\(phoneInput/);
   assert.match(addressClient, /submissionKey/);
   assert.match(addressClient, /reasonCode:\s*'new_connection'/);
   assert.match(addressClient, /consentAccepted:\s*true/);

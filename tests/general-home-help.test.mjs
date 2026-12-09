@@ -31,8 +31,12 @@ test('embedded consultation preserves consent and phone through failure, blocks 
     return { ok: true, json: async () => ({ id: 'fixture-receipt' }) };
   } });
   const settle = () => new Promise(resolve => setImmediate(resolve));
-  initializeConnectionHelp(document); assert.equal(submit.disabled, true); assert.equal(consent.checked, false);
-  phone.value = '+7 (800) 123-45-67'; phone.dispatchEvent(new Event('input')); assert.equal(submit.disabled, true); assert.equal(phoneError.hidden, false);
+  initializeConnectionHelp(document); assert.equal(submit.disabled, false); assert.equal(consent.checked, false);
+  phone.value = '9123'; phone.dispatchEvent(new Event('input')); assert.equal(phoneError.hidden, true);
+  form.dispatchEvent(new Event('submit', { cancelable: true }));
+  assert.equal(requests.length, 0); assert.equal(document.activeElement, phone);
+  assert.equal(phoneError.textContent, 'Введите все 10 цифр после +7');
+  phone.value = '+7 (800) 123-45-67'; phone.dispatchEvent(new Event('input')); assert.equal(phoneError.hidden, false);
   phone.value = '+7 (999) 123-45-67'; phone.dispatchEvent(new Event('input')); consent.checked = true; consent.dispatchEvent(new Event('change')); assert.equal(submit.disabled, false);
   form.dispatchEvent(new Event('submit', { cancelable: true })); form.dispatchEvent(new Event('submit', { cancelable: true }));
   assert.equal(requests.length, 1); assert.equal(phone.disabled, true); assert.equal(success.hidden, true);

@@ -119,15 +119,16 @@
   .movix-page .address-only-heading p { margin-top: 0; }
   .movix-page .address-only-reassurance { font-size: 14px; line-height: 20px; }
   .movix-page #home-faq-title { padding-left: 16px; }
-  .movix-detail { box-sizing: border-box; padding: 24px; width: min(720px, calc(100% - 32px)); max-height: calc(100dvh - 32px); margin: auto; border: 0; border-radius: 24px; color: var(--movix-ink); }
+  .movix-detail { box-sizing: border-box; padding: 24px; width: min(720px, calc(100% - 32px)); max-width: none; max-height: calc(100dvh - 32px); margin: auto; border: 0; border-radius: 24px; color: var(--movix-ink); }
   .movix-detail[open] { display: flex; flex-direction: column; gap: 12px; }
   .movix-detail::backdrop { background: #17253445; }
+  body:has(.movix-detail[open]) { overflow: hidden; }
   .movix-detail header, .movix-detail footer { display: flex; align-items: center; gap: 16px; justify-content: space-between; flex-shrink: 0; }
   .movix-detail header p { color: var(--movix-text); margin-top: 4px; }
   .movix-detail footer { border-top: 1px solid var(--movix-border); padding-top: 12px; }
   .movix-detail footer button { flex: 1; }
   .movix-close { min-width: 44px; min-height: 44px; border: 0; border-radius: 12px; background: var(--movix-blue); color: var(--movix-ink); font: inherit; font-size: 28px; cursor: pointer; }
-  .movix-detail-body { min-height: 0; overflow: auto; display: grid; gap: 24px; grid-template-columns: minmax(0, 280px) minmax(0, 1fr); border-top: 1px solid var(--movix-border); padding-block: 12px; }
+  .movix-detail-body { min-height: 0; overflow: auto; overscroll-behavior: contain; display: grid; gap: 24px; grid-template-columns: minmax(0, 280px) minmax(0, 1fr); border-top: 1px solid var(--movix-border); padding-block: 12px; }
   .movix-detail-body p { font-size: 14px; line-height: 1.4; margin-top: 8px; }
   .movix-detail-body h4 { margin-top: 12px; }
   .movix-detail-gallery figure > img { width: 100%; height: auto; aspect-ratio: 11 / 7; object-fit: contain; background: var(--movix-blue); border-radius: 12px; }
@@ -241,7 +242,8 @@
     .movix-page #home-faq-title { padding-left: 4px; }
     .movix-detail { padding: 16px; border-radius: 18px; }
     .movix-detail-body { grid-template-columns: 1fr; gap: 16px; }
-    .movix-detail footer { display: grid; }
+    .movix-detail footer { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .movix-detail footer .movix-primary { width: 100%; min-height: 48px; }
   }
   @media (max-width: 350px) {
     .movix-model-grid, .movix-categories { grid-auto-columns: calc(100% - 20px); }

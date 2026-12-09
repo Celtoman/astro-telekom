@@ -1,5 +1,6 @@
 import { formEpisode, goalPlacement, trackGoal } from './metrika-events.mjs';
-import { createSubmissionKey, formatRussianPhone, normalizeRussianPhone, hasInvalidRussianMobilePrefix } from './address-check-flow.mjs';
+import { createSubmissionKey } from './address-check-flow.mjs';
+import { bindContactPhone, readLeadPhone } from './contact-phone.mjs';
 import { sessionForLead } from './session-attribution.mjs';
 import { sendCallbackRequest } from './callback-request.mjs';
 export function initializeCallbackDialog() {
@@ -14,12 +15,22 @@ export function initializeCallbackDialog() {
   const context = form.querySelector('[data-callback-context]'), intro = form.querySelector('[data-callback-intro]');
   const successCopy = dialog.querySelector('[data-callback-success-copy]');
   const defaultIntro = intro.textContent, defaultPlaceholder = question.placeholder, defaultSuccessCopy = successCopy.textContent;
+  const questionGroup = form.querySelector('[data-callback-question]');
+  const questionToggle = form.querySelector('[data-callback-question-toggle]');
   let sending = false, key = null, opener = null, mode = 'new', done = false;
+  let orderContext = JSON.stringify([null, '', null, dialog.dataset.citySlug]);
+  const showQuestion = (expanded) => {
+    if (!questionGroup || !questionToggle) return;
+    questionGroup.hidden = !expanded;
+    questionToggle.hidden = expanded;
+  };
+  questionToggle?.addEventListener('click', () => { showQuestion(true); question.focus(); });
   let selectedTariff = null, selectedRouter = '', selectedMovix = null, submittedSignature = null;
   let placement = 'page';
   const params = () => ({ tariff_slug: selectedTariff?.slug, placement });
   const episode = formEpisode('callback', params);
-  const update = () => { submit.disabled = sending || !consent.checked || !normalizeRussianPhone(phone.value); };
+  const update = () => { submit.disabled = sending; };
+  const refreshPhone = bindContactPhone(phone, phoneError, normalized => episode.phone(normalized));
   const switchMode = (next) => {
     mode = next;
     for (const button of audience.querySelectorAll('button')) button.setAttribute('aria-pressed', String(button.dataset.callbackMode === next));
@@ -47,7 +58,9 @@ export function initializeCallbackDialog() {
       : menu ? document.querySelector('[data-menu-trigger]') : target;
     menu?.close();
     const router = target.dataset.callbackRouterName || '';
-    if (done || router !== selectedRouter || movix?.key !== selectedMovix?.key) {
+    const nextOrderContext = JSON.stringify([movix?.key, router, target.dataset.callbackTariffSlug, target.dataset.callbackCitySlug || dialog.dataset.citySlug]);
+    const changedOrder = nextOrderContext !== orderContext;
+    if (changedOrder || done) {
       error.hidden = true;
       label.textContent = movix ? 'Отправить заявку' : router ? 'Оставить заявку' : 'Заказать звонок';
     }
@@ -56,6 +69,15 @@ export function initializeCallbackDialog() {
       phone.setAttribute('aria-invalid', 'false'); spinner.hidden = true;
       dialog.querySelector('[data-callback-success]').hidden = true;
     }
+    if (changedOrder) {
+      key = null;
+      submittedSignature = null;
+      question.value = '';
+      consent.checked = false;
+    }
+    orderContext = nextOrderContext;
+    showQuestion(Boolean(question.value));
+    refreshPhone();
     selectedRouter = router;
     selectedMovix = movix;
     if (movix) dialog.dataset.movixCallback = '';
@@ -88,13 +110,11 @@ export function initializeCallbackDialog() {
     phone.focus();
   });
   for (const button of audience.querySelectorAll('button')) button.addEventListener('click', () => { if (!sending && !selectedRouter && !selectedMovix) switchMode(button.dataset.callbackMode); });
-  phone.addEventListener('input', () => { phone.value = formatRussianPhone(phone.value); episode.phone(normalizeRussianPhone(phone.value)); const invalid = hasInvalidRussianMobilePrefix(phone.value); phoneError.hidden = !invalid; phone.setAttribute('aria-invalid', String(invalid)); update(); });
-  phone.addEventListener('blur', () => { if (phone.value && !normalizeRussianPhone(phone.value)) { phoneError.hidden = false; phone.setAttribute('aria-invalid', 'true'); } });
-  consent.addEventListener('change', update);
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
-    const normalized = normalizeRussianPhone(phone.value);
-    if (sending || mode !== 'new' || !normalized || !consent.checked) return;
+    if (sending || mode !== 'new' || done) return;
+    const normalized = readLeadPhone(phone, phoneError, consent);
+    if (!normalized) return;
     sending = true; update(); phone.disabled = question.disabled = consent.disabled = true;
     for (const button of audience.querySelectorAll('button')) button.disabled = true;
     label.textContent = 'Отправляем…'; spinner.hidden = false; error.hidden = true;
@@ -115,7 +135,7 @@ export function initializeCallbackDialog() {
     } catch (failure) { error.hidden = false; error.textContent = failure.name === 'TimeoutError' ? 'Подтверждение не получено. Повторите отправку — повторная заявка не создастся.' : failure.message || 'Не удалось отправить заявку. Повторите попытку.'; label.textContent = 'Попробовать ещё раз'; }
     finally { sending = false; phone.disabled = question.disabled = consent.disabled = false; for (const button of audience.querySelectorAll('button')) button.disabled = false; spinner.hidden = true; update(); if (!done) error.focus(); }
   });
-  dialog.addEventListener('close', () => opener?.focus());
+  dialog.addEventListener('close', () => { if (!dialog.open) opener?.focus(); });
   update();
   if (new URL(location.href).searchParams.get('callback') === '1') { opener = document.querySelector('[data-callback-trigger]'); dialog.showModal(); episode.open(); phone.focus(); }
 }

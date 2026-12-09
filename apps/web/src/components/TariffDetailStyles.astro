@@ -125,12 +125,22 @@
     .tariff-payments-trigger small, .tariff-payments-trigger span { font-size: 13px; line-height: 17px; }
     .tariff-payments-trigger small { color: var(--tariff-muted); }
     .tariff-payments-trigger span { font-weight: 600; color: var(--tariff-link); }
+    .tariff-quote-panel > .tariff-charge-group { display: none; }
+    .tariff-compact-one-time { display: block; color: var(--tariff-muted); font-size: 14px; }
+    .tariff-inline-payments { display: block; min-height: 44px; }
     .tariff-payments-dialog[open] {
-      display: grid; align-content: start; gap: 14px; position: fixed; inset: auto 0 0;
-      width: min(100%, 720px); max-width: 100%; max-height: calc(100dvh - 24px);
-      margin: 0 auto; padding: 20px 20px calc(20px + env(safe-area-inset-bottom, 0px));
-      overflow: auto; overscroll-behavior: contain; border: 0; border-radius: 24px 24px 0 0; background: #fff;
+      display: flex; flex-direction: column; gap: 14px; position: fixed; inset: 0 0 0 auto;
+      width: min(418px, 100%); max-width: 100%; height: 100dvh; max-height: 100dvh;
+      margin: 0; padding: 20px 20px max(20px, env(safe-area-inset-bottom, 0px));
+      overflow: hidden; border: 0; border-radius: 24px 0 0 24px; background: #fff;
     }
+    .tariff-payments-header, .tariff-payment-totals { flex-shrink: 0; }
+    .tariff-payment-totals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; }
+    .tariff-payment-totals div { padding: 10px 12px; border-radius: 12px; background: #eef8ff; }
+    .tariff-payment-totals dt { color: var(--tariff-muted); font-size: 14px; }
+    .tariff-payment-totals dd { margin: 4px 0 0; font-weight: 700; }
+    .tariff-payments-scroll { display: flex; flex-direction: column; gap: 14px; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+    .tariff-payments-scroll > * { flex-shrink: 0; }
     .tariff-payments-dialog::backdrop { background: rgb(24 32 42 / 45%); }
     body:has(.tariff-payments-dialog[open]) { overflow: hidden; }
     .tariff-payments-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
@@ -151,9 +161,7 @@
     .tariff-fact dd strong { font-size: 24px; }
     .tariff-fact dd.tariff-fact-note { font-size: 12px; line-height: 16px; }
     .tariff-game, .tariff-surface, .tariff-quote-panel { gap: 16px; padding: 16px; border-radius: 20px; }
-    .tariff-quote-panel > .tariff-charge-group { display: none; }
-    .tariff-compact-one-time { display: block; color: var(--tariff-muted); font-size: 14px; }
-    .tariff-inline-payments { display: block; min-height: 44px; }
+    .tariff-payments-dialog[open] { inset: auto 0 0; width: 100%; height: auto; max-height: calc(100dvh - 16px); border-radius: 24px 24px 0 0; }
     .tariff-game ul { grid-template-columns: minmax(0, 1fr); gap: 8px; }
     .tariff-game li { gap: 10px; padding: 12px; font-size: 14px; line-height: 20px; }
     .tariff-equipment-options { grid-template-columns: minmax(0, 1fr); gap: 8px; }
