@@ -1,0 +1,290 @@
+[
+  {
+    "route": "/",
+    "metric": "FCP",
+    "baseline": 916,
+    "candidate": 924,
+    "beforeRange": [
+      904,
+      932
+    ],
+    "afterRange": [
+      900,
+      1008
+    ],
+    "pairedMs": [
+      4,
+      -4,
+      0,
+      0,
+      8,
+      76,
+      48
+    ],
+    "medianPaired": 4
+  },
+  {
+    "route": "/",
+    "metric": "H1",
+    "baseline": 984,
+    "candidate": 1020,
+    "beforeRange": [
+      972,
+      1060
+    ],
+    "afterRange": [
+      960,
+      1148
+    ],
+    "pairedMs": [
+      12,
+      12,
+      -8,
+      -16,
+      48,
+      116,
+      4
+    ],
+    "medianPaired": 12
+  },
+  {
+    "route": "/",
+    "metric": "cookiePaint",
+    "baseline": 1736,
+    "candidate": 1468,
+    "beforeRange": [
+      1716,
+      1892
+    ],
+    "afterRange": [
+      1372,
+      1520
+    ],
+    "pairedMs": [
+      -404,
+      -212,
+      -348,
+      -348,
+      -248,
+      -412,
+      -376
+    ],
+    "medianPaired": -348
+  },
+  {
+    "route": "/",
+    "metric": "LCP",
+    "baseline": 1736,
+    "candidate": 1468,
+    "beforeRange": [
+      1716,
+      1892
+    ],
+    "afterRange": [
+      1372,
+      1520
+    ],
+    "pairedMs": [
+      -404,
+      -212,
+      -348,
+      -348,
+      -248,
+      -412,
+      -376
+    ],
+    "medianPaired": -348
+  },
+  {
+    "route": "/",
+    "metric": "Layout before LCP",
+    "baseline": 253.76,
+    "candidate": 256.37,
+    "beforeRange": [
+      226.46,
+      361.67
+    ],
+    "afterRange": [
+      242.53,
+      328.88
+    ],
+    "pairedMs": [
+      -7.4,
+      102.4,
+      -2.1,
+      26.9,
+      13.9,
+      -68.4,
+      -106.9
+    ],
+    "medianPaired": -2.1
+  },
+  {
+    "route": "/",
+    "metric": "Layout to read",
+    "baseline": 261.45,
+    "candidate": 269.33,
+    "beforeRange": [
+      232.58,
+      370.53
+    ],
+    "afterRange": [
+      257.6,
+      339.15
+    ],
+    "pairedMs": [
+      -4.5,
+      106.6,
+      0.3,
+      33.9,
+      22.4,
+      -65.1,
+      -101.2
+    ],
+    "medianPaired": 0.3
+  },
+  {
+    "route": "/kazan",
+    "metric": "FCP",
+    "baseline": 956,
+    "candidate": 1028,
+    "beforeRange": [
+      904,
+      1088
+    ],
+    "afterRange": [
+      904,
+      1228
+    ],
+    "pairedMs": [
+      -8,
+      56,
+      192,
+      -48,
+      72,
+      140,
+      228
+    ],
+    "medianPaired": 72
+  },
+  {
+    "route": "/kazan",
+    "metric": "H1",
+    "baseline": 1220,
+    "candidate": 1244,
+    "beforeRange": [
+      1032,
+      1340
+    ],
+    "afterRange": [
+      1080,
+      1376
+    ],
+    "pairedMs": [
+      -128,
+      -68,
+      120,
+      96,
+      -96,
+      24,
+      156
+    ],
+    "medianPaired": 24
+  },
+  {
+    "route": "/kazan",
+    "metric": "cookiePaint",
+    "baseline": 1932,
+    "candidate": 1668,
+    "beforeRange": [
+      1808,
+      2356
+    ],
+    "afterRange": [
+      1564,
+      1728
+    ],
+    "pairedMs": [
+      -208,
+      -204,
+      -204,
+      -140,
+      -616,
+      -528,
+      -712
+    ],
+    "medianPaired": -208
+  },
+  {
+    "route": "/kazan",
+    "metric": "LCP",
+    "baseline": 1220,
+    "candidate": 1244,
+    "beforeRange": [
+      1032,
+      1340
+    ],
+    "afterRange": [
+      1080,
+      1376
+    ],
+    "pairedMs": [
+      -128,
+      -68,
+      120,
+      96,
+      -96,
+      24,
+      156
+    ],
+    "medianPaired": 24
+  },
+  {
+    "route": "/kazan",
+    "metric": "Layout before LCP",
+    "baseline": 182.71,
+    "candidate": 166.49,
+    "beforeRange": [
+      77.72,
+      268.66
+    ],
+    "afterRange": [
+      70.42,
+      193.45
+    ],
+    "pairedMs": [
+      -67.1,
+      -26.6,
+      -47.5,
+      78.2,
+      -102.2,
+      -100.5,
+      10.7
+    ],
+    "medianPaired": -47.5
+  },
+  {
+    "route": "/kazan",
+    "metric": "Layout to read",
+    "baseline": 389.65,
+    "candidate": 417.84,
+    "beforeRange": [
+      366.62,
+      522.48
+    ],
+    "afterRange": [
+      351.09,
+      449.09
+    ],
+    "pairedMs": [
+      -20.9,
+      -18.9,
+      -5.3,
+      53.2,
+      -148.6,
+      -15.5,
+      79.0
+    ],
+    "medianPaired": -15.5
+  }
+]

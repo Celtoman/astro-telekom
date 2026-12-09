@@ -1,23 +1,26 @@
 ---
+import { createHash } from 'node:crypto';
 import type { CookieNotice } from '../../../api/src/cookie-notice-model';
 import type { PageView } from '../data/site';
 import { publicAsset } from '../data/public-asset';
+import { cookieNoticeScript } from '../lib/cookie-notice-client.mjs';
 interface Props { notice?: CookieNotice; pages: PageView[]; scope: string }
 const { notice, pages, scope } = Astro.props as Props;
-const links = notice?.links.map(link => ({ ...link, page: pages.find(page => page.type === link.document) }));
+const links = (notice?.links ?? []).map(link => ({ ...link, page: pages.find(page => page.type === link.document) }));
+const enabled = notice?.enabled && links.every(link => link.page);
+if (enabled) Astro.csp.insertScriptHash(`sha256-${createHash('sha256').update(cookieNoticeScript).digest('base64')}`);
 ---
-{notice?.enabled && links?.every(link => link.page) && <aside class="cookie-notice" data-cookie-notice={scope} hidden aria-label="Уведомление о cookie">
-  <span class="cookie-notice-icon"><img src={publicAsset('/images/figma/cookie-notice.svg')} width="32" height="32" alt="" /></span>
-  <div class="cookie-notice-copy">
-    <p>{notice.message}</p>
-    <div class="cookie-notice-links">{links.map(link => <a href={'/' + link.page!.slug}>{link.label}</a>)}</div>
-  </div>
-  <button type="button" data-close-cookie>{notice.button}</button>
-</aside>}
-<script>
-  import { initializeCookieNotice } from '../lib/cookie-notice-client.mjs';
-  initializeCookieNotice(document, window);
-</script>
+{enabled && <>
+  <aside class="cookie-notice" data-cookie-notice={scope} hidden aria-label="Уведомление о cookie">
+    <span class="cookie-notice-icon"><img src={publicAsset('/images/figma/cookie-notice.svg')} width="32" height="32" alt="" /></span>
+    <div class="cookie-notice-copy">
+      <p>{notice.message}</p>
+      <div class="cookie-notice-links">{links.map(link => <a href={'/' + link.page!.slug}>{link.label}</a>)}</div>
+    </div>
+    <button type="button" data-close-cookie>{notice.button}</button>
+  </aside>
+  <script is:inline set:html={cookieNoticeScript}></script>
+</>}
 <style>
   .cookie-notice {
     position: fixed; z-index: 40; inset: auto 16px max(24px, env(safe-area-inset-bottom)) 16px; width: min(960px, calc(100% - 32px)); margin-inline: auto;

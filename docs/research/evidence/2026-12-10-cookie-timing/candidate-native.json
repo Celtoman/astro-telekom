@@ -1,0 +1,38 @@
+[
+  {
+    "mode": "before",
+    "width": 390,
+    "realStorageEvent": true,
+    "desktopOrMobileTabOrder": true,
+    "restoredDocument": true,
+    "notRestored": null,
+    "backCorrectState": true
+  },
+  {
+    "mode": "before",
+    "width": 1440,
+    "realStorageEvent": true,
+    "desktopOrMobileTabOrder": true,
+    "restoredDocument": true,
+    "notRestored": null,
+    "backCorrectState": true
+  },
+  {
+    "mode": "candidate",
+    "width": 390,
+    "realStorageEvent": true,
+    "desktopOrMobileTabOrder": true,
+    "restoredDocument": true,
+    "notRestored": null,
+    "backCorrectState": true
+  },
+  {
+    "mode": "candidate",
+    "width": 1440,
+    "realStorageEvent": true,
+    "desktopOrMobileTabOrder": true,
+    "restoredDocument": true,
+    "notRestored": null,
+    "backCorrectState": true
+  }
+]

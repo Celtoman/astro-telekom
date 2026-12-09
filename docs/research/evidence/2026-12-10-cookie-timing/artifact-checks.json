@@ -1,0 +1,46 @@
+[
+  {
+    "mode": "base",
+    "route": "/",
+    "htmlBytes": 387746,
+    "htmlGzip": 60423,
+    "scriptBytes": 702,
+    "scriptType": "module",
+    "hashPresent": true,
+    "hiddenSSR": true,
+    "allCookieScripts": 1
+  },
+  {
+    "mode": "base",
+    "route": "/kazan",
+    "htmlBytes": 308116,
+    "htmlGzip": 44361,
+    "scriptBytes": 702,
+    "scriptType": "module",
+    "hashPresent": true,
+    "hiddenSSR": true,
+    "allCookieScripts": 1
+  },
+  {
+    "mode": "after",
+    "route": "/",
+    "htmlBytes": 388308,
+    "htmlGzip": 60638,
+    "scriptBytes": 1278,
+    "scriptType": "classic",
+    "hashPresent": true,
+    "hiddenSSR": true,
+    "allCookieScripts": 1
+  },
+  {
+    "mode": "after",
+    "route": "/kazan",
+    "htmlBytes": 308678,
+    "htmlGzip": 44572,
+    "scriptBytes": 1278,
+    "scriptType": "classic",
+    "hashPresent": true,
+    "hiddenSSR": true,
+    "allCookieScripts": 1
+  }
+]
