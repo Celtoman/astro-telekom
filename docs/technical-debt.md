@@ -12,6 +12,12 @@
 | --- | --- | --- |
 | #710 | [#710](https://github.com/Celtoman/astro-telekom/issues/710) 🟢 | Стили витрины меняют размеры заголовков и сетку сводки в локальной админке. |
 
+## Локальные проверки выпуска, 9 декабря 2026
+
+| ID | Issue | Суть |
+| --- | --- | --- |
+| #711 | [#711](https://github.com/Celtoman/astro-telekom/issues/711) 🟢 | В Windows-тесте реального Node/Caddy превышен срок ожидания автоматической пересборки. |
+
 ## Быстродействие админки, 20 ноября 2026
 
 [План #644](https://github.com/Celtoman/astro-telekom/issues/644) связывает полный набор проблем. [Первый пакет и проверки](research/2026-11-20-admin-performance-first-package.md).
