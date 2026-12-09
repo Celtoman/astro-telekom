@@ -18,3 +18,36 @@ const { content, site, apiUrl } = Astro.props;
   <div data-speed-test-block="faq"><HomeFaq content={speedTestFaq(content)} phoneLinks={[site.connectionPhone, site.supportPhone]} /></div>
 </div>
 <HomeBlockStyles /><SpeedTestStyles />
+<script>
+  const widget = document.querySelector<HTMLElement>('[data-speed-test-widget]');
+  const start = widget?.querySelector<HTMLButtonElement>('[data-speed-test-start]');
+  const status = widget?.querySelector('[data-speed-test-status]');
+  const frame = widget?.querySelector('#speed-test-frame');
+  const iframeTemplate = widget?.querySelector<HTMLTemplateElement>('[data-speed-test-frame]')?.content.querySelector('iframe');
+  if (widget && start && status && frame && iframeTemplate) {
+    start.hidden = false;
+    start.addEventListener('click', () => {
+      if (start.getAttribute('aria-disabled') === 'true') return;
+      const iframe = document.importNode(iframeTemplate);
+      start.setAttribute('aria-disabled', 'true');
+      status.textContent = 'Загружаем измеритель…';
+      frame.setAttribute('aria-busy', 'true');
+      const finish = (message: string) => {
+        window.clearTimeout(timeout);
+        frame.removeAttribute('aria-busy');
+        start.removeAttribute('aria-disabled');
+        start.textContent = 'Загрузить снова';
+        status.textContent = message;
+      };
+      const timeout = window.setTimeout(() => {
+        iframe.remove();
+        finish('Время загрузки истекло.');
+      }, 12000);
+      iframe.addEventListener('load', () => {
+        if (iframe.isConnected) finish('Тест не открылся?');
+      }, { once: true });
+      widget.classList.add('speed-test-widget-active');
+      frame.replaceChildren(iframe);
+    });
+  }
+</script>

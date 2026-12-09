@@ -1,0 +1,134 @@
+[
+  {
+    "origin": "http://127.0.0.1:4932",
+    "tag": "candidate-fixture",
+    "round": 1,
+    "browser": "HeadlessChrome/145.0.7632.6",
+    "lighthouse": "13.7.0",
+    "config": {
+      "method": "simulate",
+      "throttling": {
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.5600000000002,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4
+      },
+      "screen": {
+        "mobile": true,
+        "width": 412,
+        "height": 823,
+        "deviceScaleFactor": 1.75,
+        "disabled": false
+      }
+    },
+    "time": "2026-12-09T21:21:47.342Z",
+    "score": 95,
+    "fcp": 2406.976,
+    "lcp": 2406.976,
+    "tbt": 0,
+    "cls": 0,
+    "bytes": 433243,
+    "external": [],
+    "document": [
+      {
+        "url": [
+          "127.0.0.1",
+          "/proverit-skorost-interneta"
+        ],
+        "bytes": 91692,
+        "status": 200
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "origin": "http://127.0.0.1:4932",
+    "tag": "candidate-fixture",
+    "round": 2,
+    "browser": "HeadlessChrome/145.0.7632.6",
+    "lighthouse": "13.7.0",
+    "config": {
+      "method": "simulate",
+      "throttling": {
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.5600000000002,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4
+      },
+      "screen": {
+        "mobile": true,
+        "width": 412,
+        "height": 823,
+        "deviceScaleFactor": 1.75,
+        "disabled": false
+      }
+    },
+    "time": "2026-12-09T21:21:58.590Z",
+    "score": 95,
+    "fcp": 2411.0460000000003,
+    "lcp": 2411.0460000000003,
+    "tbt": 0,
+    "cls": 0,
+    "bytes": 433243,
+    "external": [],
+    "document": [
+      {
+        "url": [
+          "127.0.0.1",
+          "/proverit-skorost-interneta"
+        ],
+        "bytes": 91692,
+        "status": 200
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "origin": "http://127.0.0.1:4932",
+    "tag": "candidate-fixture",
+    "round": 3,
+    "browser": "HeadlessChrome/145.0.7632.6",
+    "lighthouse": "13.7.0",
+    "config": {
+      "method": "simulate",
+      "throttling": {
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.5600000000002,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4
+      },
+      "screen": {
+        "mobile": true,
+        "width": 412,
+        "height": 823,
+        "deviceScaleFactor": 1.75,
+        "disabled": false
+      }
+    },
+    "time": "2026-12-09T21:22:08.815Z",
+    "score": 95,
+    "fcp": 2409.768,
+    "lcp": 2409.768,
+    "tbt": 0,
+    "cls": 0,
+    "bytes": 433243,
+    "external": [],
+    "document": [
+      {
+        "url": [
+          "127.0.0.1",
+          "/proverit-skorost-interneta"
+        ],
+        "bytes": 91692,
+        "status": 200
+      }
+    ],
+    "warnings": []
+  }
+]

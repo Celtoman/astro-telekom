@@ -20,16 +20,16 @@ test('SPEED_TEST shared renderer preserves the complete editable copy and accept
   assert.match(output, /Ежедневно 08:00–20:00/);
   assert.match(output, /href="tel:\+78002507777"/);
 });
-test('SPEED_TEST executes only the fixed manual widget in runtime and escapes untrusted copy', () => {
+test('SPEED_TEST keeps the fixed widget inert until launch and escapes untrusted copy', () => {
   const modified = structuredClone(content); modified.hero.h1 = '<img src=x onerror=alert(1)>'; modified.tasks.items.video.body = 'Текст <script>alert(1)</script> & результат';
   const output = renderSpeedTestIntro(modified) + renderSpeedTestBody(modified, site);
   assert.match(output, /&lt;img src=x onerror=alert\(1\)&gt;/);
   assert.match(output, /&lt;script&gt;alert\(1\)&lt;\/script&gt; &amp; результат/);
   assert.equal((output.match(/<iframe /g) || []).length, 1);
-  assert.match(output, /src="https:\/\/openspeedtest.com\/speedtest"/);
+  assert.match(output, /<template data-speed-test-frame><iframe src="https:\/\/openspeedtest.com\/speedtest\?Run"/);
   assert.match(output, /<iframe\b[^>]* sandbox="allow-scripts allow-same-origin"/);
-  assert.match(output, /title="[^"]+" loading="eager"/);
-  assert.doesNotMatch(output, /\?Run|<script|onload=|Provided by|fallback|postMessage|setTimeout|Повторить тест/);
+  assert.match(output, /data-speed-test-start[^>]*>Начать измерение/);
+  assert.doesNotMatch(output, /<script|onload=|Provided by|postMessage|loading="eager"/);
 });
 test('SPEED_TEST preview is inert and retains all explanations and FAQ answers', () => {
   const page = { type: 'SPEED_TEST', slug: 'proverit-skorost-interneta', content, status: 'PUBLISHED' };

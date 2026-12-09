@@ -1,0 +1,2114 @@
+[
+  {
+    "width": 320,
+    "before": {
+      "frames": 0,
+      "tmpl": "https://openspeedtest.com/speedtest?Run",
+      "startText": "Начать измерение",
+      "csp": "default-src 'self';base-uri 'none';object-src 'none';form-action 'self';connect-src 'self' http://localhost:4932;img-src 'self' data:;font-src 'self' data:;manifest-src 'self';frame-src https://openspeedtest.com;child-src 'none'; script-src 'self' 'sha256-LcK85eJXfk8PwujaHAatNIYbGi9JkLpQ3q/9EUpSAFM=' 'sha256-n3JvPFLs8YKDv1RKg4SiGz0CzxxIv/mBEE2lyKbHWAY=' 'sha256-L4GdaPdLF4heD2QCpEmoeqrdUpxlQ5N6YlyfsDBtcyE=' 'sha256-lbvLrx8bmpGImRms2N9eAJdnJcAFyIv5/+569vZabXE=' 'sha256-EsVM+zojwONxi05DNJuA+Ddy4s5NP/E6W6vm6kRwcZg=' 'sha256-wy3aeEtYjCVyGQ7ZVfCV52LUMTvLR3V7F2pB9zdV6v8=' 'sha256-xIb/Pa7FUshAu4ihwjchYcQpyCI8eS8kt40GpOAYCz8=' 'sha256-1BvDVWLr3QCC20uHhUDi27eDFVJpk1uMQJGIWKUks2I=' 'sha256-kmZE/W8I1iuTnl1b3yqzv9/DQZenPngd3NjSKMQl7y0=' 'sha256-Y8t0ntteBwH+PqGKUyjWW3CAk+BNJKSoQc0xZ68FjhM=' 'sha256-0O7iB6zr9x0r6X6eWYITC9V5q+yWCGAoFvcysBGbY9Q=' 'sha256-UIrFqcaitjA3OKa9mHKajg3N+0Y7tW9+y0o3QmMFeZQ=' 'sha256-At4sXbunobuxXv56+YxR7rwL4c3n8ubyPDiI7CIowSo=' 'sha256-lepSzT69kwYZwMTPcJuu+NhLB89R0wdeD163qvQAtgM=' 'sha256-Cdof0fDXTh1udY4PTwIm0ra5bHULsso9BUFo3tvCNvQ=' 'sha256-njeKJg3VoSBOhRcCH3rFHcAVRdbrqAzmf5L2fJ5Y2mc=' 'sha256-mUDAeqQsuxLked80KUKURidSkSpK9o5F1Wl3k9ryl14=' 'sha256-lcXEApSfWXw5SpYHR4WWw5ulNZQU10j/VxBtiqO3oVA=' 'sha256-+yHVZ1g2hh/czCC6kNCSypsBMIHfCHarQ6/D8X9A+dc='; style-src 'self' 'sha256-eknu/t6gl67IqLXgort9bprZ7M5rmTU4x7f3VcEXfTM=' 'sha256-8ZvYOuvTfcgc+R97WPAzH2wBpEDaijNn/N7vriBJJco=' 'sha256-vv9IoKo7BSLbWcUHr3tNmfNVmm5L/9Cfn2H6LMk7/ow=';",
+      "timing": {
+        "lcp": {
+          "t": 2640,
+          "node": "H2"
+        },
+        "shifts": [],
+        "long": [
+          {
+            "t": 2163.9000000003725,
+            "ms": 314
+          },
+          {
+            "t": 2646.9000000003725,
+            "ms": 61
+          },
+          {
+            "t": 2907.199999999255,
+            "ms": 53
+          }
+        ],
+        "violations": [],
+        "phase": "before"
+      },
+      "fcp": 2152,
+      "thirdParty": [],
+      "geometry": {
+        "shell": {
+          "w": 288,
+          "h": 440,
+          "docY": 224
+        },
+        "next": {
+          "w": 288,
+          "h": 471,
+          "docY": 688
+        },
+        "iframe": null,
+        "bodyOverflow": 0,
+        "areaBusy": null,
+        "buttonLocked": null
+      }
+    },
+    "keyboardFocus": true,
+    "loading": {
+      "shell": {
+        "w": 288,
+        "h": 440,
+        "docY": 224
+      },
+      "next": {
+        "w": 288,
+        "h": 471,
+        "docY": 688
+      },
+      "iframe": {
+        "w": 288,
+        "h": 364,
+        "docY": 224
+      },
+      "bodyOverflow": 0,
+      "areaBusy": "true",
+      "buttonLocked": "true"
+    },
+    "ready": {
+      "shell": {
+        "w": 288,
+        "h": 440,
+        "docY": 224
+      },
+      "next": {
+        "w": 288,
+        "h": 471,
+        "docY": 688
+      },
+      "iframe": {
+        "w": 288,
+        "h": 364,
+        "docY": 224
+      },
+      "bodyOverflow": 0,
+      "areaBusy": null,
+      "buttonLocked": null
+    },
+    "requests": [
+      {
+        "host": "127.0.0.1",
+        "path": "/proverit-skorost-interneta",
+        "widget": false,
+        "kind": "document",
+        "method": "GET",
+        "t": 13649.109
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/geist-latin-wght-normal.BgDaEnEv.woff2",
+        "widget": false,
+        "kind": "font",
+        "method": "GET",
+        "t": 13649.312
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/geist-cyrillic-wght-normal.BEAKL7Jp.woff2",
+        "widget": false,
+        "kind": "font",
+        "method": "GET",
+        "t": 13649.328
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/index.BTxYT8rn.css",
+        "widget": false,
+        "kind": "stylesheet",
+        "method": "GET",
+        "t": 13649.328
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/HomeFaq.CA92T2UE.css",
+        "widget": false,
+        "kind": "stylesheet",
+        "method": "GET",
+        "t": 13649.328
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/AddressForm.BENUqCD5.css",
+        "widget": false,
+        "kind": "stylesheet",
+        "method": "GET",
+        "t": 13649.343
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/BaseLayout.BQVeIfnz.css",
+        "widget": false,
+        "kind": "stylesheet",
+        "method": "GET",
+        "t": 13649.343
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/TariffCollectionStyles.BaCWMF6g.css",
+        "widget": false,
+        "kind": "stylesheet",
+        "method": "GET",
+        "t": 13649.343
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/HomeConnectionSteps.D81fEL2D.css",
+        "widget": false,
+        "kind": "stylesheet",
+        "method": "GET",
+        "t": 13649.343
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/HomeMovix.CEzRojzi.css",
+        "widget": false,
+        "kind": "stylesheet",
+        "method": "GET",
+        "t": 13649.343
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/navigation/pin.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13649.343
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/navigation/chevron.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13649.343
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/navigation/search.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13649.343
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/navigation/support.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13649.359
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/home-variants/domru-logo-336.webp",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13649.359
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/navigation/arrow.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13649.359
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/navigation/information-faq.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13649.359
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/navigation/information-speed.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13649.359
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/navigation/information-account.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13649.359
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/navigation/phone.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13649.375
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/navigation/mobile-phone.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13649.375
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/navigation/mobile-menu.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13649.375
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/navigation/mobile-close.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13649.406
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/navigation/mobile-chevron-right.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13649.406
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/figma/search-clear.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13649.406
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/GeneralHomeHeader.astro_astro_type_script_index_0_lang.C12dUfPw.js",
+        "widget": false,
+        "kind": "script",
+        "method": "GET",
+        "t": 13649.437
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/general-home/address-pin.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13649.437
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/figma/status-available.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13649.453
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/figma/close.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13649.453
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/AddressForm.astro_astro_type_script_index_0_lang.Dm4k3swo.js",
+        "widget": false,
+        "kind": "script",
+        "method": "GET",
+        "t": 13649.5
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/general-home/address-shield.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13649.5
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/figma/phone-incoming.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13650.328
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/CallbackDialog.astro_astro_type_script_index_0_lang.BmmagO2L.js",
+        "widget": false,
+        "kind": "script",
+        "method": "GET",
+        "t": 13650.406
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.CtZd9n1s.js",
+        "widget": false,
+        "kind": "script",
+        "method": "GET",
+        "t": 13650.75
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/figma/city-pin.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13651.265
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/figma/city-search.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13651.265
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/speed-test/v1/network.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13651.734
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/speed-test/v1/wifi.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13651.734
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/city-context.C45vIdnf.js",
+        "widget": false,
+        "kind": "script",
+        "method": "GET",
+        "t": 13651.734
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/city-search.BIiRvX0o.js",
+        "widget": false,
+        "kind": "script",
+        "method": "GET",
+        "t": 13651.734
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/tariff-quote-request.CgbktH9f.js",
+        "widget": false,
+        "kind": "script",
+        "method": "GET",
+        "t": 13651.75
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/metrika-events.BOaxhNq1.js",
+        "widget": false,
+        "kind": "script",
+        "method": "GET",
+        "t": 13651.75
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/contact-phone.Syx9y3Am.js",
+        "widget": false,
+        "kind": "script",
+        "method": "GET",
+        "t": 13651.75
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/subscriber-decision-polling.CL74TL6z.js",
+        "widget": false,
+        "kind": "script",
+        "method": "GET",
+        "t": 13651.75
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/session-attribution.Dl00ZBQ9.js",
+        "widget": false,
+        "kind": "script",
+        "method": "GET",
+        "t": 13651.75
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/callback-request.Btmb-phP.js",
+        "widget": false,
+        "kind": "script",
+        "method": "GET",
+        "t": 13651.812
+      },
+      {
+        "host": "openspeedtest.com",
+        "path": "/speedtest",
+        "widget": true,
+        "kind": "document",
+        "method": "GET",
+        "t": 13653.843
+      },
+      {
+        "host": "openspeedtest.com",
+        "path": "/speedtest",
+        "widget": true,
+        "kind": "document",
+        "method": "GET",
+        "t": 13666.64
+      },
+      {
+        "host": "openspeedtest.com",
+        "path": "/speedtest",
+        "widget": true,
+        "kind": "document",
+        "method": "GET",
+        "t": 13667.015
+      }
+    ],
+    "failures": [
+      {
+        "host": "openspeedtest.com",
+        "path": "/speedtest",
+        "reason": "net::ERR_ABORTED"
+      }
+    ],
+    "shifts": [
+      {
+        "t": 4701.9000000003725,
+        "val": 0.2023539453291705,
+        "input": true,
+        "nodes": [
+          "speed-test-widget-controls"
+        ]
+      },
+      {
+        "t": 16822.400000000373,
+        "val": 0.00039312667231475036,
+        "input": false,
+        "nodes": [
+          "speed-test-start"
+        ]
+      },
+      {
+        "t": 17852.599999999627,
+        "val": 0.0002559717473565845,
+        "input": true,
+        "nodes": [
+          ""
+        ]
+      },
+      {
+        "t": 17929.599999999627,
+        "val": 0.0002559717473565845,
+        "input": true,
+        "nodes": [
+          ""
+        ]
+      },
+      {
+        "t": 17992.299999998882,
+        "val": 0.0002559717473565845,
+        "input": true,
+        "nodes": [
+          ""
+        ]
+      }
+    ],
+    "cspViolations": [],
+    "afterTimeout": {
+      "shell": {
+        "w": 288,
+        "h": 440,
+        "docY": 224
+      },
+      "next": {
+        "w": 288,
+        "h": 471,
+        "docY": 688
+      },
+      "iframe": null,
+      "bodyOverflow": 0,
+      "areaBusy": null,
+      "buttonLocked": null
+    }
+  },
+  {
+    "width": 390,
+    "before": {
+      "frames": 0,
+      "tmpl": "https://openspeedtest.com/speedtest?Run",
+      "startText": "Начать измерение",
+      "csp": "default-src 'self';base-uri 'none';object-src 'none';form-action 'self';connect-src 'self' http://localhost:4932;img-src 'self' data:;font-src 'self' data:;manifest-src 'self';frame-src https://openspeedtest.com;child-src 'none'; script-src 'self' 'sha256-LcK85eJXfk8PwujaHAatNIYbGi9JkLpQ3q/9EUpSAFM=' 'sha256-n3JvPFLs8YKDv1RKg4SiGz0CzxxIv/mBEE2lyKbHWAY=' 'sha256-L4GdaPdLF4heD2QCpEmoeqrdUpxlQ5N6YlyfsDBtcyE=' 'sha256-lbvLrx8bmpGImRms2N9eAJdnJcAFyIv5/+569vZabXE=' 'sha256-EsVM+zojwONxi05DNJuA+Ddy4s5NP/E6W6vm6kRwcZg=' 'sha256-wy3aeEtYjCVyGQ7ZVfCV52LUMTvLR3V7F2pB9zdV6v8=' 'sha256-xIb/Pa7FUshAu4ihwjchYcQpyCI8eS8kt40GpOAYCz8=' 'sha256-1BvDVWLr3QCC20uHhUDi27eDFVJpk1uMQJGIWKUks2I=' 'sha256-kmZE/W8I1iuTnl1b3yqzv9/DQZenPngd3NjSKMQl7y0=' 'sha256-Y8t0ntteBwH+PqGKUyjWW3CAk+BNJKSoQc0xZ68FjhM=' 'sha256-0O7iB6zr9x0r6X6eWYITC9V5q+yWCGAoFvcysBGbY9Q=' 'sha256-UIrFqcaitjA3OKa9mHKajg3N+0Y7tW9+y0o3QmMFeZQ=' 'sha256-At4sXbunobuxXv56+YxR7rwL4c3n8ubyPDiI7CIowSo=' 'sha256-lepSzT69kwYZwMTPcJuu+NhLB89R0wdeD163qvQAtgM=' 'sha256-Cdof0fDXTh1udY4PTwIm0ra5bHULsso9BUFo3tvCNvQ=' 'sha256-njeKJg3VoSBOhRcCH3rFHcAVRdbrqAzmf5L2fJ5Y2mc=' 'sha256-mUDAeqQsuxLked80KUKURidSkSpK9o5F1Wl3k9ryl14=' 'sha256-lcXEApSfWXw5SpYHR4WWw5ulNZQU10j/VxBtiqO3oVA=' 'sha256-+yHVZ1g2hh/czCC6kNCSypsBMIHfCHarQ6/D8X9A+dc='; style-src 'self' 'sha256-eknu/t6gl67IqLXgort9bprZ7M5rmTU4x7f3VcEXfTM=' 'sha256-8ZvYOuvTfcgc+R97WPAzH2wBpEDaijNn/N7vriBJJco=' 'sha256-vv9IoKo7BSLbWcUHr3tNmfNVmm5L/9Cfn2H6LMk7/ow=';",
+      "timing": {
+        "lcp": {
+          "t": 2340,
+          "node": "P"
+        },
+        "shifts": [],
+        "long": [
+          {
+            "t": 2154.800000000745,
+            "ms": 158
+          },
+          {
+            "t": 2372.9000000003725,
+            "ms": 70
+          }
+        ],
+        "violations": [],
+        "phase": "before"
+      },
+      "fcp": 2140,
+      "thirdParty": [],
+      "geometry": {
+        "shell": {
+          "w": 358,
+          "h": 440,
+          "docY": 224
+        },
+        "next": {
+          "w": 358,
+          "h": 418,
+          "docY": 688
+        },
+        "iframe": null,
+        "bodyOverflow": 0,
+        "areaBusy": null,
+        "buttonLocked": null
+      }
+    },
+    "keyboardFocus": true,
+    "loading": {
+      "shell": {
+        "w": 358,
+        "h": 440,
+        "docY": 224
+      },
+      "next": {
+        "w": 358,
+        "h": 418,
+        "docY": 688
+      },
+      "iframe": {
+        "w": 358,
+        "h": 364,
+        "docY": 224
+      },
+      "bodyOverflow": 0,
+      "areaBusy": "true",
+      "buttonLocked": "true"
+    },
+    "ready": {
+      "shell": {
+        "w": 358,
+        "h": 440,
+        "docY": 224
+      },
+      "next": {
+        "w": 358,
+        "h": 418,
+        "docY": 688
+      },
+      "iframe": {
+        "w": 358,
+        "h": 364,
+        "docY": 224
+      },
+      "bodyOverflow": 0,
+      "areaBusy": null,
+      "buttonLocked": null
+    },
+    "requests": [
+      {
+        "host": "127.0.0.1",
+        "path": "/proverit-skorost-interneta",
+        "widget": false,
+        "kind": "document",
+        "method": "GET",
+        "t": 13667.75
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/geist-latin-wght-normal.BgDaEnEv.woff2",
+        "widget": false,
+        "kind": "font",
+        "method": "GET",
+        "t": 13667.968
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/geist-cyrillic-wght-normal.BEAKL7Jp.woff2",
+        "widget": false,
+        "kind": "font",
+        "method": "GET",
+        "t": 13667.968
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/index.BTxYT8rn.css",
+        "widget": false,
+        "kind": "stylesheet",
+        "method": "GET",
+        "t": 13667.984
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/HomeFaq.CA92T2UE.css",
+        "widget": false,
+        "kind": "stylesheet",
+        "method": "GET",
+        "t": 13667.984
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/AddressForm.BENUqCD5.css",
+        "widget": false,
+        "kind": "stylesheet",
+        "method": "GET",
+        "t": 13667.984
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/BaseLayout.BQVeIfnz.css",
+        "widget": false,
+        "kind": "stylesheet",
+        "method": "GET",
+        "t": 13667.984
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/TariffCollectionStyles.BaCWMF6g.css",
+        "widget": false,
+        "kind": "stylesheet",
+        "method": "GET",
+        "t": 13667.984
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/HomeConnectionSteps.D81fEL2D.css",
+        "widget": false,
+        "kind": "stylesheet",
+        "method": "GET",
+        "t": 13667.984
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/HomeMovix.CEzRojzi.css",
+        "widget": false,
+        "kind": "stylesheet",
+        "method": "GET",
+        "t": 13668.0
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/navigation/pin.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13668.0
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/navigation/chevron.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13668.0
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/navigation/search.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13668.0
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/navigation/support.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13668.0
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/home-variants/domru-logo-336.webp",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13668.0
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/navigation/arrow.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13668.015
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/navigation/information-faq.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13668.015
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/navigation/information-speed.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13668.015
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/navigation/information-account.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13668.015
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/navigation/phone.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13668.015
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/navigation/mobile-phone.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13668.015
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/navigation/mobile-menu.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13668.015
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/navigation/mobile-close.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13668.015
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/navigation/mobile-chevron-right.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13668.031
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/figma/search-clear.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13668.046
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/GeneralHomeHeader.astro_astro_type_script_index_0_lang.C12dUfPw.js",
+        "widget": false,
+        "kind": "script",
+        "method": "GET",
+        "t": 13668.062
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/general-home/address-pin.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13668.078
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/figma/status-available.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13668.093
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/figma/close.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13668.093
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/AddressForm.astro_astro_type_script_index_0_lang.Dm4k3swo.js",
+        "widget": false,
+        "kind": "script",
+        "method": "GET",
+        "t": 13668.125
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/general-home/address-shield.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13668.125
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/figma/phone-incoming.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13668.953
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/CallbackDialog.astro_astro_type_script_index_0_lang.BmmagO2L.js",
+        "widget": false,
+        "kind": "script",
+        "method": "GET",
+        "t": 13669.015
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.CtZd9n1s.js",
+        "widget": false,
+        "kind": "script",
+        "method": "GET",
+        "t": 13669.359
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/figma/city-pin.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13669.906
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/figma/city-search.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13669.906
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/speed-test/v1/network.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13670.078
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/speed-test/v1/wifi.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13670.14
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/city-context.C45vIdnf.js",
+        "widget": false,
+        "kind": "script",
+        "method": "GET",
+        "t": 13670.265
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/city-search.BIiRvX0o.js",
+        "widget": false,
+        "kind": "script",
+        "method": "GET",
+        "t": 13670.265
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/tariff-quote-request.CgbktH9f.js",
+        "widget": false,
+        "kind": "script",
+        "method": "GET",
+        "t": 13670.265
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/metrika-events.BOaxhNq1.js",
+        "widget": false,
+        "kind": "script",
+        "method": "GET",
+        "t": 13670.265
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/contact-phone.Syx9y3Am.js",
+        "widget": false,
+        "kind": "script",
+        "method": "GET",
+        "t": 13670.265
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/subscriber-decision-polling.CL74TL6z.js",
+        "widget": false,
+        "kind": "script",
+        "method": "GET",
+        "t": 13670.265
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/session-attribution.Dl00ZBQ9.js",
+        "widget": false,
+        "kind": "script",
+        "method": "GET",
+        "t": 13670.265
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/callback-request.Btmb-phP.js",
+        "widget": false,
+        "kind": "script",
+        "method": "GET",
+        "t": 13670.265
+      },
+      {
+        "host": "openspeedtest.com",
+        "path": "/speedtest",
+        "widget": true,
+        "kind": "document",
+        "method": "GET",
+        "t": 13672.437
+      },
+      {
+        "host": "openspeedtest.com",
+        "path": "/speedtest",
+        "widget": true,
+        "kind": "document",
+        "method": "GET",
+        "t": 13673.312
+      }
+    ],
+    "failures": [],
+    "shifts": [
+      {
+        "t": 4715,
+        "val": 0.20638949409641894,
+        "input": true,
+        "nodes": [
+          "speed-test-widget-controls"
+        ]
+      },
+      {
+        "t": 5486.10000000149,
+        "val": 0.000991514772055135,
+        "input": true,
+        "nodes": [
+          "speed-test-start",
+          ""
+        ]
+      },
+      {
+        "t": 5558.10000000149,
+        "val": 0.0002100281003951463,
+        "input": true,
+        "nodes": [
+          ""
+        ]
+      },
+      {
+        "t": 5620.800000000745,
+        "val": 0.0002100281003951463,
+        "input": true,
+        "nodes": [
+          ""
+        ]
+      }
+    ],
+    "cspViolations": []
+  },
+  {
+    "width": 621,
+    "before": {
+      "frames": 0,
+      "tmpl": "https://openspeedtest.com/speedtest?Run",
+      "startText": "Начать измерение",
+      "csp": "default-src 'self';base-uri 'none';object-src 'none';form-action 'self';connect-src 'self' http://localhost:4932;img-src 'self' data:;font-src 'self' data:;manifest-src 'self';frame-src https://openspeedtest.com;child-src 'none'; script-src 'self' 'sha256-LcK85eJXfk8PwujaHAatNIYbGi9JkLpQ3q/9EUpSAFM=' 'sha256-n3JvPFLs8YKDv1RKg4SiGz0CzxxIv/mBEE2lyKbHWAY=' 'sha256-L4GdaPdLF4heD2QCpEmoeqrdUpxlQ5N6YlyfsDBtcyE=' 'sha256-lbvLrx8bmpGImRms2N9eAJdnJcAFyIv5/+569vZabXE=' 'sha256-EsVM+zojwONxi05DNJuA+Ddy4s5NP/E6W6vm6kRwcZg=' 'sha256-wy3aeEtYjCVyGQ7ZVfCV52LUMTvLR3V7F2pB9zdV6v8=' 'sha256-xIb/Pa7FUshAu4ihwjchYcQpyCI8eS8kt40GpOAYCz8=' 'sha256-1BvDVWLr3QCC20uHhUDi27eDFVJpk1uMQJGIWKUks2I=' 'sha256-kmZE/W8I1iuTnl1b3yqzv9/DQZenPngd3NjSKMQl7y0=' 'sha256-Y8t0ntteBwH+PqGKUyjWW3CAk+BNJKSoQc0xZ68FjhM=' 'sha256-0O7iB6zr9x0r6X6eWYITC9V5q+yWCGAoFvcysBGbY9Q=' 'sha256-UIrFqcaitjA3OKa9mHKajg3N+0Y7tW9+y0o3QmMFeZQ=' 'sha256-At4sXbunobuxXv56+YxR7rwL4c3n8ubyPDiI7CIowSo=' 'sha256-lepSzT69kwYZwMTPcJuu+NhLB89R0wdeD163qvQAtgM=' 'sha256-Cdof0fDXTh1udY4PTwIm0ra5bHULsso9BUFo3tvCNvQ=' 'sha256-njeKJg3VoSBOhRcCH3rFHcAVRdbrqAzmf5L2fJ5Y2mc=' 'sha256-mUDAeqQsuxLked80KUKURidSkSpK9o5F1Wl3k9ryl14=' 'sha256-lcXEApSfWXw5SpYHR4WWw5ulNZQU10j/VxBtiqO3oVA=' 'sha256-+yHVZ1g2hh/czCC6kNCSypsBMIHfCHarQ6/D8X9A+dc='; style-src 'self' 'sha256-eknu/t6gl67IqLXgort9bprZ7M5rmTU4x7f3VcEXfTM=' 'sha256-8ZvYOuvTfcgc+R97WPAzH2wBpEDaijNn/N7vriBJJco=' 'sha256-vv9IoKo7BSLbWcUHr3tNmfNVmm5L/9Cfn2H6LMk7/ow=';",
+      "timing": {
+        "lcp": {
+          "t": 2752,
+          "node": "H1"
+        },
+        "shifts": [],
+        "long": [
+          {
+            "t": 2052.0999999996275,
+            "ms": 103
+          },
+          {
+            "t": 2261.4000000003725,
+            "ms": 314
+          },
+          {
+            "t": 2758.2000000011176,
+            "ms": 198
+          },
+          {
+            "t": 3182.5,
+            "ms": 53
+          }
+        ],
+        "violations": [],
+        "phase": "before"
+      },
+      "fcp": 2212,
+      "thirdParty": [],
+      "geometry": {
+        "shell": {
+          "w": 573,
+          "h": 440,
+          "docY": 307
+        },
+        "next": {
+          "w": 573,
+          "h": 414,
+          "docY": 771
+        },
+        "iframe": null,
+        "bodyOverflow": 0,
+        "areaBusy": null,
+        "buttonLocked": null
+      }
+    },
+    "keyboardFocus": true,
+    "loading": {
+      "shell": {
+        "w": 573,
+        "h": 440,
+        "docY": 307
+      },
+      "next": {
+        "w": 573,
+        "h": 414,
+        "docY": 771
+      },
+      "iframe": {
+        "w": 573,
+        "h": 364,
+        "docY": 307
+      },
+      "bodyOverflow": 0,
+      "areaBusy": "true",
+      "buttonLocked": "true"
+    },
+    "ready": {
+      "shell": {
+        "w": 573,
+        "h": 440,
+        "docY": 307
+      },
+      "next": {
+        "w": 573,
+        "h": 414,
+        "docY": 771
+      },
+      "iframe": {
+        "w": 573,
+        "h": 364,
+        "docY": 307
+      },
+      "bodyOverflow": 0,
+      "areaBusy": null,
+      "buttonLocked": null
+    },
+    "requests": [
+      {
+        "host": "127.0.0.1",
+        "path": "/proverit-skorost-interneta",
+        "widget": false,
+        "kind": "document",
+        "method": "GET",
+        "t": 13673.984
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/geist-latin-wght-normal.BgDaEnEv.woff2",
+        "widget": false,
+        "kind": "font",
+        "method": "GET",
+        "t": 13674.187
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/geist-cyrillic-wght-normal.BEAKL7Jp.woff2",
+        "widget": false,
+        "kind": "font",
+        "method": "GET",
+        "t": 13674.187
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/index.BTxYT8rn.css",
+        "widget": false,
+        "kind": "stylesheet",
+        "method": "GET",
+        "t": 13674.203
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/HomeFaq.CA92T2UE.css",
+        "widget": false,
+        "kind": "stylesheet",
+        "method": "GET",
+        "t": 13674.203
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/AddressForm.BENUqCD5.css",
+        "widget": false,
+        "kind": "stylesheet",
+        "method": "GET",
+        "t": 13674.218
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/BaseLayout.BQVeIfnz.css",
+        "widget": false,
+        "kind": "stylesheet",
+        "method": "GET",
+        "t": 13674.218
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/TariffCollectionStyles.BaCWMF6g.css",
+        "widget": false,
+        "kind": "stylesheet",
+        "method": "GET",
+        "t": 13674.218
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/HomeConnectionSteps.D81fEL2D.css",
+        "widget": false,
+        "kind": "stylesheet",
+        "method": "GET",
+        "t": 13674.218
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/HomeMovix.CEzRojzi.css",
+        "widget": false,
+        "kind": "stylesheet",
+        "method": "GET",
+        "t": 13674.218
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/navigation/pin.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13674.234
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/navigation/chevron.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13674.234
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/navigation/search.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13674.234
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/navigation/support.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13674.234
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/home-variants/domru-logo-336.webp",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13674.234
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/navigation/arrow.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13674.234
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/navigation/information-faq.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13674.234
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/navigation/information-speed.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13674.25
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/navigation/information-account.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13674.25
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/navigation/phone.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13674.25
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/navigation/mobile-phone.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13674.25
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/navigation/mobile-menu.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13674.25
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/navigation/mobile-close.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13674.25
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/navigation/mobile-chevron-right.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13674.25
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/GeneralHomeHeader.astro_astro_type_script_index_0_lang.C12dUfPw.js",
+        "widget": false,
+        "kind": "script",
+        "method": "GET",
+        "t": 13674.296
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/general-home/address-pin.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13674.312
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/figma/status-available.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13674.312
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/figma/close.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13674.312
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/AddressForm.astro_astro_type_script_index_0_lang.Dm4k3swo.js",
+        "widget": false,
+        "kind": "script",
+        "method": "GET",
+        "t": 13674.359
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/general-home/address-shield.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13674.359
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/figma/phone-incoming.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13675.171
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/CallbackDialog.astro_astro_type_script_index_0_lang.BmmagO2L.js",
+        "widget": false,
+        "kind": "script",
+        "method": "GET",
+        "t": 13675.234
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.CtZd9n1s.js",
+        "widget": false,
+        "kind": "script",
+        "method": "GET",
+        "t": 13675.578
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/figma/city-pin.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13676.218
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/figma/city-search.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13676.218
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/figma/search-clear.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13676.218
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/home-variants/address-house-640.webp",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13676.718
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/speed-test/v1/network.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13676.718
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/speed-test/v1/wifi.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13676.718
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/speed-test/v1/pause.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13676.718
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/city-context.C45vIdnf.js",
+        "widget": false,
+        "kind": "script",
+        "method": "GET",
+        "t": 13676.718
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/city-search.BIiRvX0o.js",
+        "widget": false,
+        "kind": "script",
+        "method": "GET",
+        "t": 13676.718
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/tariff-quote-request.CgbktH9f.js",
+        "widget": false,
+        "kind": "script",
+        "method": "GET",
+        "t": 13676.718
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/metrika-events.BOaxhNq1.js",
+        "widget": false,
+        "kind": "script",
+        "method": "GET",
+        "t": 13676.718
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/contact-phone.Syx9y3Am.js",
+        "widget": false,
+        "kind": "script",
+        "method": "GET",
+        "t": 13676.734
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/subscriber-decision-polling.CL74TL6z.js",
+        "widget": false,
+        "kind": "script",
+        "method": "GET",
+        "t": 13676.734
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/session-attribution.Dl00ZBQ9.js",
+        "widget": false,
+        "kind": "script",
+        "method": "GET",
+        "t": 13676.734
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/callback-request.Btmb-phP.js",
+        "widget": false,
+        "kind": "script",
+        "method": "GET",
+        "t": 13676.953
+      },
+      {
+        "host": "openspeedtest.com",
+        "path": "/speedtest",
+        "widget": true,
+        "kind": "document",
+        "method": "GET",
+        "t": 13678.984
+      },
+      {
+        "host": "openspeedtest.com",
+        "path": "/speedtest",
+        "widget": true,
+        "kind": "document",
+        "method": "GET",
+        "t": 13680.0
+      }
+    ],
+    "failures": [],
+    "shifts": [
+      {
+        "t": 5003.700000001118,
+        "val": 0.2074589562956069,
+        "input": true,
+        "nodes": [
+          "speed-test-widget-controls"
+        ]
+      },
+      {
+        "t": 5903.4000000003725,
+        "val": 0.0006201882361798469,
+        "input": false,
+        "nodes": [
+          "speed-test-start",
+          ""
+        ]
+      },
+      {
+        "t": 6009.800000000745,
+        "val": 0.00013190170556216915,
+        "input": true,
+        "nodes": [
+          ""
+        ]
+      },
+      {
+        "t": 6055.700000001118,
+        "val": 0.00013190170556216915,
+        "input": true,
+        "nodes": [
+          ""
+        ]
+      }
+    ],
+    "cspViolations": []
+  },
+  {
+    "width": 1440,
+    "before": {
+      "frames": 0,
+      "tmpl": "https://openspeedtest.com/speedtest?Run",
+      "startText": "Начать измерение",
+      "csp": "default-src 'self';base-uri 'none';object-src 'none';form-action 'self';connect-src 'self' http://localhost:4932;img-src 'self' data:;font-src 'self' data:;manifest-src 'self';frame-src https://openspeedtest.com;child-src 'none'; script-src 'self' 'sha256-LcK85eJXfk8PwujaHAatNIYbGi9JkLpQ3q/9EUpSAFM=' 'sha256-n3JvPFLs8YKDv1RKg4SiGz0CzxxIv/mBEE2lyKbHWAY=' 'sha256-L4GdaPdLF4heD2QCpEmoeqrdUpxlQ5N6YlyfsDBtcyE=' 'sha256-lbvLrx8bmpGImRms2N9eAJdnJcAFyIv5/+569vZabXE=' 'sha256-EsVM+zojwONxi05DNJuA+Ddy4s5NP/E6W6vm6kRwcZg=' 'sha256-wy3aeEtYjCVyGQ7ZVfCV52LUMTvLR3V7F2pB9zdV6v8=' 'sha256-xIb/Pa7FUshAu4ihwjchYcQpyCI8eS8kt40GpOAYCz8=' 'sha256-1BvDVWLr3QCC20uHhUDi27eDFVJpk1uMQJGIWKUks2I=' 'sha256-kmZE/W8I1iuTnl1b3yqzv9/DQZenPngd3NjSKMQl7y0=' 'sha256-Y8t0ntteBwH+PqGKUyjWW3CAk+BNJKSoQc0xZ68FjhM=' 'sha256-0O7iB6zr9x0r6X6eWYITC9V5q+yWCGAoFvcysBGbY9Q=' 'sha256-UIrFqcaitjA3OKa9mHKajg3N+0Y7tW9+y0o3QmMFeZQ=' 'sha256-At4sXbunobuxXv56+YxR7rwL4c3n8ubyPDiI7CIowSo=' 'sha256-lepSzT69kwYZwMTPcJuu+NhLB89R0wdeD163qvQAtgM=' 'sha256-Cdof0fDXTh1udY4PTwIm0ra5bHULsso9BUFo3tvCNvQ=' 'sha256-njeKJg3VoSBOhRcCH3rFHcAVRdbrqAzmf5L2fJ5Y2mc=' 'sha256-mUDAeqQsuxLked80KUKURidSkSpK9o5F1Wl3k9ryl14=' 'sha256-lcXEApSfWXw5SpYHR4WWw5ulNZQU10j/VxBtiqO3oVA=' 'sha256-+yHVZ1g2hh/czCC6kNCSypsBMIHfCHarQ6/D8X9A+dc='; style-src 'self' 'sha256-eknu/t6gl67IqLXgort9bprZ7M5rmTU4x7f3VcEXfTM=' 'sha256-8ZvYOuvTfcgc+R97WPAzH2wBpEDaijNn/N7vriBJJco=' 'sha256-vv9IoKo7BSLbWcUHr3tNmfNVmm5L/9Cfn2H6LMk7/ow=';",
+      "timing": {
+        "lcp": {
+          "t": 2728,
+          "node": "H1"
+        },
+        "shifts": [],
+        "long": [
+          {
+            "t": 2010.3999999985099,
+            "ms": 56
+          },
+          {
+            "t": 2138.39999999851,
+            "ms": 411
+          }
+        ],
+        "violations": [],
+        "phase": "before"
+      },
+      "fcp": 2140,
+      "thirdParty": [],
+      "geometry": {
+        "shell": {
+          "w": 1360,
+          "h": 680,
+          "docY": 227
+        },
+        "next": {
+          "w": 1360,
+          "h": 336,
+          "docY": 931
+        },
+        "iframe": null,
+        "bodyOverflow": 0,
+        "areaBusy": null,
+        "buttonLocked": null
+      }
+    },
+    "keyboardFocus": true,
+    "loading": {
+      "shell": {
+        "w": 1360,
+        "h": 680,
+        "docY": 227
+      },
+      "next": {
+        "w": 1360,
+        "h": 336,
+        "docY": 931
+      },
+      "iframe": {
+        "w": 1360,
+        "h": 604,
+        "docY": 227
+      },
+      "bodyOverflow": 0,
+      "areaBusy": "true",
+      "buttonLocked": "true"
+    },
+    "ready": {
+      "shell": {
+        "w": 1360,
+        "h": 680,
+        "docY": 227
+      },
+      "next": {
+        "w": 1360,
+        "h": 336,
+        "docY": 931
+      },
+      "iframe": {
+        "w": 1360,
+        "h": 604,
+        "docY": 227
+      },
+      "bodyOverflow": 0,
+      "areaBusy": null,
+      "buttonLocked": null
+    },
+    "requests": [
+      {
+        "host": "127.0.0.1",
+        "path": "/proverit-skorost-interneta",
+        "widget": false,
+        "kind": "document",
+        "method": "GET",
+        "t": 13680.796
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/geist-latin-wght-normal.BgDaEnEv.woff2",
+        "widget": false,
+        "kind": "font",
+        "method": "GET",
+        "t": 13681.0
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/geist-cyrillic-wght-normal.BEAKL7Jp.woff2",
+        "widget": false,
+        "kind": "font",
+        "method": "GET",
+        "t": 13681.0
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/index.BTxYT8rn.css",
+        "widget": false,
+        "kind": "stylesheet",
+        "method": "GET",
+        "t": 13681.031
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/HomeFaq.CA92T2UE.css",
+        "widget": false,
+        "kind": "stylesheet",
+        "method": "GET",
+        "t": 13681.031
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/AddressForm.BENUqCD5.css",
+        "widget": false,
+        "kind": "stylesheet",
+        "method": "GET",
+        "t": 13681.046
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/BaseLayout.BQVeIfnz.css",
+        "widget": false,
+        "kind": "stylesheet",
+        "method": "GET",
+        "t": 13681.046
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/TariffCollectionStyles.BaCWMF6g.css",
+        "widget": false,
+        "kind": "stylesheet",
+        "method": "GET",
+        "t": 13681.046
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/HomeConnectionSteps.D81fEL2D.css",
+        "widget": false,
+        "kind": "stylesheet",
+        "method": "GET",
+        "t": 13681.046
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/HomeMovix.CEzRojzi.css",
+        "widget": false,
+        "kind": "stylesheet",
+        "method": "GET",
+        "t": 13681.046
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/navigation/pin.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13681.046
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/navigation/chevron.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13681.046
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/navigation/search.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13681.046
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/navigation/support.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13681.046
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/home-variants/domru-logo-224.webp",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13681.062
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/navigation/arrow.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13681.062
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/navigation/information-faq.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13681.062
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/navigation/information-speed.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13681.062
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/navigation/information-account.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13681.062
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/navigation/phone.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13681.078
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/navigation/mobile-phone.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13681.078
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/navigation/mobile-menu.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13681.078
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/navigation/mobile-close.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13681.093
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/navigation/mobile-chevron-right.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13681.093
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/figma/search-clear.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13681.109
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/GeneralHomeHeader.astro_astro_type_script_index_0_lang.C12dUfPw.js",
+        "widget": false,
+        "kind": "script",
+        "method": "GET",
+        "t": 13681.125
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/general-home/address-pin.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13681.14
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/figma/status-available.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13681.14
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/figma/close.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13681.156
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/AddressForm.astro_astro_type_script_index_0_lang.Dm4k3swo.js",
+        "widget": false,
+        "kind": "script",
+        "method": "GET",
+        "t": 13681.218
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/general-home/address-shield.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13681.218
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/figma/phone-incoming.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13682.031
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/CallbackDialog.astro_astro_type_script_index_0_lang.BmmagO2L.js",
+        "widget": false,
+        "kind": "script",
+        "method": "GET",
+        "t": 13682.109
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/BaseLayout.astro_astro_type_script_index_0_lang.CtZd9n1s.js",
+        "widget": false,
+        "kind": "script",
+        "method": "GET",
+        "t": 13682.453
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/figma/city-pin.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13682.937
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/figma/city-search.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13682.937
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/home-variants/address-house-320.webp",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13683.515
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/speed-test/v1/network.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13683.515
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/speed-test/v1/wifi.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13683.531
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/speed-test/v1/pause.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13683.531
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/images/speed-test/v1/devices.svg",
+        "widget": false,
+        "kind": "image",
+        "method": "GET",
+        "t": 13683.531
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/city-context.C45vIdnf.js",
+        "widget": false,
+        "kind": "script",
+        "method": "GET",
+        "t": 13683.531
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/city-search.BIiRvX0o.js",
+        "widget": false,
+        "kind": "script",
+        "method": "GET",
+        "t": 13683.531
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/tariff-quote-request.CgbktH9f.js",
+        "widget": false,
+        "kind": "script",
+        "method": "GET",
+        "t": 13683.531
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/metrika-events.BOaxhNq1.js",
+        "widget": false,
+        "kind": "script",
+        "method": "GET",
+        "t": 13683.531
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/contact-phone.Syx9y3Am.js",
+        "widget": false,
+        "kind": "script",
+        "method": "GET",
+        "t": 13683.531
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/subscriber-decision-polling.CL74TL6z.js",
+        "widget": false,
+        "kind": "script",
+        "method": "GET",
+        "t": 13683.531
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/session-attribution.Dl00ZBQ9.js",
+        "widget": false,
+        "kind": "script",
+        "method": "GET",
+        "t": 13683.531
+      },
+      {
+        "host": "127.0.0.1",
+        "path": "/_astro/callback-request.Btmb-phP.js",
+        "widget": false,
+        "kind": "script",
+        "method": "GET",
+        "t": 13683.531
+      },
+      {
+        "host": "openspeedtest.com",
+        "path": "/speedtest",
+        "widget": true,
+        "kind": "document",
+        "method": "GET",
+        "t": 13685.781
+      },
+      {
+        "host": "openspeedtest.com",
+        "path": "/speedtest",
+        "widget": true,
+        "kind": "document",
+        "method": "GET",
+        "t": 13686.687
+      }
+    ],
+    "failures": [],
+    "shifts": [
+      {
+        "t": 4996.199999999255,
+        "val": 0.28959668100169683,
+        "input": true,
+        "nodes": [
+          "speed-test-widget-controls"
+        ]
+      },
+      {
+        "t": 5784.699999999255,
+        "val": 1.2800883928767334e-05,
+        "input": true,
+        "nodes": [
+          "speed-test-start"
+        ]
+      }
+    ],
+    "cspViolations": []
+  }
+]
