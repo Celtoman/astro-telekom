@@ -17,6 +17,8 @@ const { ACCOUNT_PAGE_SLUG } = require('../apps/api/dist/account-page-model.js');
 const suffix = randomUUID().slice(0, 8);
 const name = `astro-publication-runtime-${suffix}`;
 const image = `astro-publication-runtime:fixture-${suffix}`;
+const volume = `${name}-publication`;
+let volumeCreated = false;
 const temporary = fileURLToPath(new URL('../.codex-tmp/', import.meta.url));
 await mkdir(temporary, { recursive: true });
 const root = await mkdtemp(join(temporary, 'publication-runtime-'));
@@ -25,7 +27,7 @@ const token = 'runtime-fixture-machine-token-'.repeat(2);
 const rotatedToken = 'rotated-runtime-fixture-machine-token-'.repeat(2);
 const commit = 'c'.repeat(40);
 // This is a fixture observation budget, not a production activation timeout.
-// Docker Desktop bind-mounted builds compete with other rehearsals on Windows.
+// Docker Desktop builds compete with other rehearsals on Windows.
 // Record elapsed time so a delayed automatic completion is distinguishable from
 // a manual retry. Keep the Linux/CI budget unchanged and every integrity check.
 const codeWaitMs = process.platform === 'win32' ? 240000 : 120000;
@@ -94,9 +96,13 @@ syncBuiltinESMExports();
   const legacyDigest = htmlInventoryDigest(await artifactInventory(oldSource));
   const user = process.platform === 'linux' ? ['--user', `${process.getuid()}:${process.getgid()}`]
     : process.argv.includes('--non-root') ? ['--user', '1001:1001'] : [];
-  docker(['run', '--rm', '--name', `${name}-link`, ...user, '-v', `${resolve(root)}:/publication`, image,
-    'node', '-e', "require('node:fs').symlinkSync('releases/legacy-current', '/publication/current')"]);
-  const start = (upstreamPort, testMode = true) => docker(['run', '-d', '--name', name, ...user, '--add-host', 'host.docker.internal:host-gateway', '-v', `${resolve(root)}:/publication`,
+  // Match the deployed volume. Only the small legacy seed crosses the host filesystem.
+  docker(['volume', 'create', volume]);
+  volumeCreated = true;
+  docker(['run', '--rm', '--name', `${name}-link`, '-v', `${resolve(root)}:/seed:ro`, '-v', `${volume}:/publication`, image,
+    'sh', '-ec', 'cp -R /seed/. /publication/ && ln -s releases/legacy-current /publication/current && chown -R "$1" /publication',
+    'seed', user[1] || '0:0']);
+  const start = (upstreamPort, testMode = true) => docker(['run', '-d', '--name', name, ...user, '--add-host', 'host.docker.internal:host-gateway', '-v', `${volume}:/publication`,
     '-p', '127.0.0.1::80', '-p', '127.0.0.1::8081', '-e', `ADMIN_API_TOKEN=${currentToken}`,
     '-e', 'PUBLICATION_LEGACY_PUBLICATION_ID=publication-a', '-e', 'PUBLICATION_LEGACY_SITE_ID=site-1', '-e', 'PUBLICATION_LEGACY_SITE_REVISION=7',
     '-e', `PUBLICATION_LEGACY_CATALOG_DIGEST=${sha(catalog)}`, '-e', `PUBLICATION_LEGACY_HTML_DIGEST=${legacyDigest}`,
@@ -113,9 +119,17 @@ syncBuiltinESMExports();
   const port = service => Number(docker(['port', name, service]).match(/:(\d+)\s*$/)[1]);
   let publicUrl = `http://127.0.0.1:${port('80/tcp')}`; let privateUrl = `http://127.0.0.1:${port('8081/tcp')}`;
   const request = async (path, body) => {
-    const response = await fetch(`${privateUrl}${path}`, { method: body ? 'POST' : 'GET',
-      headers: { 'x-admin-token': currentToken, 'content-type': 'application/json' }, ...(body ? { body: JSON.stringify(body) } : {}), signal: AbortSignal.timeout(120000) });
-    return { status: response.status, body: await response.json() };
+    const method = body ? 'POST' : 'GET';
+    const started = Date.now();
+    try {
+      const response = await fetch(`${privateUrl}${path}`, {
+        method, headers: { 'x-admin-token': currentToken, 'content-type': 'application/json' },
+        ...(body ? { body: JSON.stringify(body) } : {}), signal: AbortSignal.timeout(120000),
+      });
+      return { status: response.status, body: await response.json() };
+    } catch (cause) {
+      throw new Error(`${method} ${path} failed after ${Date.now() - started}ms: ${cause.message}`, { cause });
+    }
   };
   diagnosticRequest = request;
   await until(async () => (await request('/active')).status === 200, 'Runtime did not become ready');
@@ -138,7 +152,9 @@ syncBuiltinESMExports();
   assert.equal((await fetch(`${publicUrl}/${ACCOUNT_PAGE_SLUG}`)).status, 404, 'CODE added ACCOUNT to an old snapshot');
   assert.ok(providerReads >= 4); const beforeCms = providerReads;
   assert.equal((await fetch(`${publicUrl}/old.js`)).status, 200, 'CODE dropped a legacy unversioned asset');
+  const cmsStart = Date.now();
   const published = await request('/publish', job);
+  console.log(`Runtime timing CMS B: ${Date.now() - cmsStart}ms`);
   assert.equal(published.status, 200, JSON.stringify(published.body)); assert.equal(published.body.publicationId, 'publication-b');
   assert.equal(providerReads, beforeCms, 'CMS publication consulted the deployment provider');
   const html = await fetch(`${publicUrl}/kazan`).then(response => response.text()); assert.ok(html.includes(candidate.catalog.seoByPath['/kazan'].title));
@@ -226,12 +242,11 @@ finally {
   docker(['rm', '-f', name], true); docker(['rm', '-f', `${name}-link`], true);
   try {
     if (await realpath(root) !== safeRoot || !safeRoot.startsWith(`${await realpath(temporary)}${process.platform === 'win32' ? '\\' : '/'}`)) throw new Error('Unsafe runtime fixture cleanup');
-    // Remove the Linux symlink with the filesystem that created it. Windows
-    // cannot unlink the reparse point exposed by a Docker bind mount.
-    docker(['run', '--rm', '--name', `${name}-cleanup`, '-v', `${resolve(root)}:/publication`, image,
-      'node', '-e', "const fs=require('node:fs'); try { fs.unlinkSync('/publication/current'); } catch(e) { if(e.code!=='ENOENT') throw e; }"]);
     await rm(root, { recursive: true, force: true });
   } catch (error) { failures.push(error); }
-  docker(['rm', '-f', `${name}-cleanup`], true); docker(['image', 'rm', image], true);
+  if (volumeCreated) {
+    try { docker(['volume', 'rm', volume]); } catch (error) { failures.push(error); }
+  }
+  docker(['image', 'rm', image], true);
   if (!originalError && failures.length) throw new AggregateError(failures, 'Runtime fixture cleanup failed');
 }
