@@ -113,6 +113,13 @@ test('lead detail explains phone check without rendering the provider response',
   assert.equal(statusPresentation('phoneCheckStatus', 'REJECTED').known, true);
 });
 
+test('lead detail displays the saved explanation for an inconclusive subscriber check', () => {
+  const source = readFileSync(join(adminRoot, 'components', 'LeadsApp.tsx'), 'utf8');
+  assert.match(source, /contractStatus === "ERROR" \|\| contractStatus === "NOT_CONFIGURED"/);
+  assert.match(source, /const contractMessage = lead\.contractResult\?\.message/);
+  assert.match(source, /label="Статус проверки"[^\n]+description=\{contractExplanation\}/);
+});
+
 test('lead detail exposes decision history and only safe manual phone and comment retries', () => {
   const source = readFileSync(join(adminRoot, 'components', 'LeadsApp.tsx'), 'utf8');
   assert.match(source, /История решений/);

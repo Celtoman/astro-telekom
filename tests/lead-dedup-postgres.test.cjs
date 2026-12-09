@@ -167,6 +167,44 @@ test('concurrent lead submissions on PostgreSQL', {
     });
   }
 
+  await t.test('a consultation and a sales submission retain their independent routes and stable replay keys', async () => {
+    const { siteId, body } = await makeScenario(probe, provider.id, 'dedup-callback');
+    const jobs = [];
+    const notifications = [];
+    const controller = leadController(first, jobs, notifications);
+    const callback = { siteSlug: body.siteSlug, reasonCode: 'callback_consultation', consentVersion: body.consentVersion, consentAccepted: true };
+    const phone = '79000000018';
+    const consultation = await submit(controller, callback, phone);
+    const saleKey = randomUUID();
+    const saleBody = { ...body, reasonCode: undefined };
+    const sale = await submit(controller, saleBody, phone, saleKey);
+    assert.deepEqual(await submit(controller, saleBody, phone, saleKey), sale);
+    const load = id => probe.lead.findUniqueOrThrow({ where: { id } });
+    assert.equal((await load(consultation.id)).processingStatus, 'MANUAL_CHECK');
+    const salesRow = await load(sale.id);
+    assert.equal(salesRow.processingStatus, 'DECISION_PENDING');
+    assert.equal(salesRow.duplicateOfId, null);
+    assert.equal(salesRow.reasonCode, null);
+
+    await probe.lead.update({ where: { id: consultation.id }, data: { createdAt: new Date(Date.now() - 3_600_000) } });
+    const nextCallback = await load((await submit(controller, callback, phone)).id);
+    assert.equal(nextCallback.processingStatus, 'MANUAL_CHECK');
+    assert.equal(nextCallback.duplicateOfId, sale.id);
+    const originalCheck = await probe.addressCheck.findUniqueOrThrow({ where: { id: body.addressCheckId } });
+    const address = 'Fixture city, Other street 2';
+    const otherCheck = await probe.addressCheck.create({ data: {
+      siteId, cityId: originalCheck.cityId, objectType: 'apartment', status: 'AVAILABLE', address,
+      response: { ...originalCheck.response, suggestion: { value: address, unrestricted_value: address, data: { house: '2' } } },
+    } });
+    const secondSale = await load((await submit(controller, { ...body, addressCheckId: otherCheck.id }, phone)).id);
+    assert.equal(secondSale.processingStatus, 'DUPLICATE_SUPPRESSED');
+    assert.equal(secondSale.duplicateOfId, sale.id);
+    assert.equal(secondSale.duplicateReason, 'phone_24h');
+    assert.deepEqual(jobs, [sale.id]);
+    assert.equal(notifications.length, 4);
+    assert.equal(await probe.leadNotification.count({ where: { lead: { siteId } } }), 4);
+  });
+
   await t.test('same submission key and replay return one lead and outbox', async () => {
     const { siteId, body } = await makeScenario(probe, provider.id, 'dedup-replay');
     const key = randomUUID();

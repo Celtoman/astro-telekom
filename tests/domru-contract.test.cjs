@@ -113,16 +113,17 @@ test('Dom.ru contract check rejects HTML and ambiguous JSON instead of reporting
   });
 });
 
-test('Dom.ru contract check refuses a missing endpoint or unknown location without calling fetch', async () => {
-  for (const [configuration, location] of [
-    [{}, kazanLocation],
-    [kazanProfile, { city: 'Неизвестный город', region: 'Неизвестный регион' }],
+test('Dom.ru contract check distinguishes a missing endpoint from a missing profile without calling fetch', async () => {
+  for (const [configuration, location, message] of [
+    [{}, kazanLocation, 'Не настроен адрес API проверки договора Дом.ру'],
+    [kazanProfile, { city: 'Бердск', region: 'Новосибирская область' }, 'Для адреса заявки не найден профиль проверки договора Дом.ру'],
   ]) {
     await withEnvironment(configuration, async () => {
       global.fetch = async () => assert.fail('fetch must not be called');
       const result = await new DomruContractService().check('79270000000', location);
       assert.equal(result.status, 'NOT_CONFIGURED');
       assert.equal(result.active, null);
+      assert.equal(result.message, message);
     });
   }
 });

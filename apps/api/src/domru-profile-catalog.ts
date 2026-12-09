@@ -43,10 +43,13 @@ export function normalizeDomruLocality(value: unknown): string {
 
 export function normalizeDomruRegion(value: unknown): string {
   const typeWords = new Set(['республика', 'респ', 'область', 'обл', 'край', 'автономный', 'автономная', 'округ', 'ао', 'город']);
-  return normalizeDomruLocality(value)
+  const region = normalizeDomruLocality(value)
     .split(/\s+/u)
     .filter((part) => part && part !== '-' && !typeWords.has(part))
     .join(' ');
+  if (region === 'удмуртия') return 'удмуртская';
+  if (region === 'чувашия') return 'чувашская';
+  return region;
 }
 
 function isFederalRegion(region: string): boolean {

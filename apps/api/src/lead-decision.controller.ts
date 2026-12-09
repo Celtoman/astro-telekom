@@ -1,4 +1,4 @@
-import { Body, Controller, Param, Post, UseGuards } from '@nestjs/common';
+import { BadRequestException, Body, Controller, Param, Post, UseGuards } from '@nestjs/common';
 import { AdminTokenGuard, MachineOnly } from './admin-token.guard';
 import { LeadDecisionService } from './lead-decision.service';
 
@@ -15,7 +15,10 @@ export class LeadDecisionController {
 
   @Post(':id')
   process(@Param('id') id: string, @Body() body: { attemptNumber?: number }) {
-    const attemptNumber = Number(body?.attemptNumber);
-    return this.decisions.process(id, Number.isInteger(attemptNumber) && attemptNumber >= 1 && attemptNumber <= 3 ? attemptNumber : 1);
+    const attemptNumber = body?.attemptNumber === undefined ? 1 : body.attemptNumber;
+    if (!Number.isSafeInteger(attemptNumber) || attemptNumber < 1) {
+      throw new BadRequestException('Некорректный номер попытки проверки');
+    }
+    return this.decisions.process(id, attemptNumber);
   }
 }

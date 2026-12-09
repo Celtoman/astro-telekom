@@ -26,7 +26,9 @@ function fixture(check, recentLeads = [], enqueueNotification = async () => true
     const rows = where.id?.in
       ? recentLeads.filter(candidate => where.id.in.includes(candidate.id))
       : recentLeads.filter(candidate => (candidate.siteId === undefined || candidate.siteId === where.siteId)
-        && (!candidate.createdAt || candidate.createdAt >= where.createdAt.gte));
+        && (!candidate.createdAt || candidate.createdAt >= where.createdAt.gte)
+        && (!where.OR || where.OR.some(({ reasonCode }) => reasonCode === null
+          ? candidate.reasonCode == null : candidate.reasonCode != null && candidate.reasonCode !== reasonCode.not)));
     if (!where.id?.in) {
       assert.equal(where.siteId, 'site');
       assert.ok(where.createdAt.gte instanceof Date);
@@ -451,6 +453,24 @@ test('lead with the same normalized phone within 24 hours is suppressed as dupli
   assert.equal(f.decisionEvents()[0]?.evidence.duplicate, true);
   assert.equal(f.contractChecks(), 0);
   assert.equal(f.deliveryEnqueues(), 0);
+});
+
+test('a prior callback permits a new sales decision, but any matching non-callback still suppresses it', async () => {
+  const callback = { id: 'consultation', phone: base.phone, reasonCode: 'callback_consultation' };
+  const sales = { ...base, addressCheckId: 'check', reasonCode: 'new_connection' };
+  const first = fixture(targetCheck(), [callback]);
+  await first.create(sales);
+  assert.equal(first.saved().processingStatus, 'DECISION_PENDING');
+  assert.equal(first.saved().duplicateOfId, undefined);
+  assert.equal(first.decisionEnqueues(), 1);
+  for (const reasonCode of [null, 'new_connection', 'billing']) {
+    const older = { id: 'older', phone: base.phone, address: 'Another address', reasonCode };
+    const f = fixture(targetCheck(), [callback, older]);
+    await f.create(sales);
+    assert.equal(f.saved().duplicateOfId, older.id);
+    assert.equal(f.saved().processingStatus, 'DUPLICATE_SUPPRESSED');
+    assert.equal(f.decisionEnqueues(), 0);
+  }
 });
 
 test('lead with the same verified apartment within 24 hours is suppressed as duplicate', async () => {

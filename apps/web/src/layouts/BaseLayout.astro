@@ -128,6 +128,7 @@ if (metrikaBootstrap) Astro.csp.insertScriptHash(scriptHash(metrikaBootstrap));
     <LegalDocuments />
     <CookieNotice notice={catalog.site.cookieNotice} pages={catalog.globalPages} scope={site.slug} />
     <script>
+      import { initializeSubscriberDecisionPolling } from '../lib/subscriber-decision-polling.mjs';
       import { SUBSCRIBER_MODE_EVENT } from '../lib/subscriber-mode.mjs';
       import { applySubscriberPhone } from '../lib/public-shell-state.mjs';
       import { recordSessionPage } from '../lib/session-attribution.mjs';
@@ -135,6 +136,8 @@ if (metrikaBootstrap) Astro.csp.insertScriptHash(scriptHash(metrikaBootstrap));
       import { initializeMetrikaLinks } from '../lib/metrika-links.mjs';
       try { recordSessionPage(sessionStorage, location.href, document.referrer); } catch { /* Storage may be unavailable. */ }
       window.addEventListener(SUBSCRIBER_MODE_EVENT, () => applySubscriberPhone(document));
+      const apiUrl = document.querySelector<HTMLElement>('[data-callback-dialog]')?.dataset.apiUrl;
+      if (apiUrl) initializeSubscriberDecisionPolling(apiUrl);
       initializeMetrikaLinks();
     </script>
   </body>

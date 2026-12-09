@@ -101,6 +101,7 @@ async function fixture(t, routes = {}) {
   document.createElement = () => new Element();
   document.createTextNode = (text) => ({ textContent: text });
   document.body = new Element();
+  document.hidden = false;
   const goals = [],
     leads = [],
     addressRequests = [],
@@ -455,4 +456,37 @@ test('timeout while reading lead receipt keeps unknown confirmation and retries 
   await settle();
   assert.equal(leads.length, 2);
   assert.equal(leads[0].submissionKey, leads[1].submissionKey);
+});
+
+test('receipt is shown immediately while subscriber detection recovers after a transient error and 30 seconds', async (t) => {
+  let polls = 0, activations = 0;
+  const view = await fixture(t, {
+    lead: () => response({ id: 'later-active' }),
+    poll: (_url, options) => {
+      polls++;
+      assert.equal(JSON.parse(options.body).submissionKey, view.leads[0].submissionKey);
+      if (polls === 1) return { ok: false, status: 503 };
+      return response({ complete: polls === 31, subscriberMode: polls === 31 });
+    },
+  });
+  await view.finish(0, 'TARGET_AVAILABLE');
+  view.window.addEventListener('domru:subscriber-mode', () => activations++);
+  t.mock.timers.enable({ apis: ['Date', 'setTimeout'], now: Date.now() });
+  submitPhone(view);
+  await settle();
+  assert.equal(view.dialog.querySelector('[data-result-heading]').textContent, 'Заявка отправлена');
+  assert.equal(polls, 0);
+  for (let second = 0; second < 30; second++) {
+    t.mock.timers.tick(1000);
+    await settle();
+  }
+  assert.equal(polls, 30);
+  t.mock.timers.tick(59_999);
+  await settle();
+  assert.equal(polls, 30);
+  t.mock.timers.tick(1);
+  await settle();
+  assert.equal(polls, 31);
+  assert.equal(activations, 1);
+  assert.equal(view.leads.length, 1);
 });

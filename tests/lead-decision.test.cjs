@@ -3,6 +3,8 @@ const assert = require('node:assert/strict');
 const { readFileSync } = require('node:fs');
 const { join } = require('node:path');
 const { LeadDecisionService } = require('../apps/api/dist/lead-decision.service.js');
+const { LeadDecisionController } = require('../apps/api/dist/lead-decision.controller.js');
+const { CrmLeadsController } = require('../apps/api/dist/crm-leads.controller.js');
 
 function fixture(phoneResult = { kind: 'FINAL', qc: 0, normalizedPhone: '79001234567' }, overrides = {}) {
   const lead = {
@@ -109,6 +111,42 @@ test('reconciler resumes a manually requested phone check at the next global att
   ];
   assert.deepEqual(await f.service.reconcilePending(), { scanned: 1, queued: 1, created: 1, reactivated: 0, existing: 0, errors: 0 });
   assert.deepEqual(f.calls.queued, [['manual', 4, 0]]);
+});
+
+test('one CRM click authorizes exactly one phone check through the worker controller after exhaustion', async () => {
+  const f = fixture(call => call === 1 ? { kind: 'TECHNICAL_ERROR', errorCode: 'TRANSPORT' }
+    : { kind: 'FINAL', qc: 0, normalizedPhone: '79001234567' },
+    { processingStatus: 'PHONE_CHECK_FAILED', phoneCheckStatus: 'FAILED', phoneCheckAttempt: 3 });
+  const crm = new CrmLeadsController(f.prisma, null, null, null, f.service);
+  const worker = new LeadDecisionController(f.service);
+  const click = () => crm.retryPhoneCheck(f.lead.id, { user: { id: 'operator' } });
+  const clicks = await Promise.allSettled([click(), click()]);
+  assert.equal(clicks.filter(result => result.status === 'fulfilled').length, 1);
+  assert.deepEqual(f.calls.queued, [[f.lead.id, 4, 0]]);
+  assert.equal((await worker.process(f.lead.id, { attemptNumber: 3 })).reason, 'stale_attempt');
+  assert.equal((await worker.process(f.lead.id, { attemptNumber: 4 })).status, 'PHONE_CHECK_FAILED');
+  assert.equal(f.calls.phone, 1);
+  assert.equal(f.lead.phoneCheckNextAttemptAt, null);
+  assert.equal(f.calls.queued.length, 1);
+
+  assert.equal((await click()).attemptNumber, 5);
+  assert.equal((await worker.process(f.lead.id, { attemptNumber: 4 })).reason, 'stale_attempt');
+  assert.equal((await worker.process(f.lead.id, { attemptNumber: 5 })).status, 'PENDING');
+  assert.equal((await worker.process(f.lead.id, { attemptNumber: 5 })).skipped, true);
+  assert.equal(f.calls.phone, 2);
+  assert.equal(f.calls.contract, 1);
+  assert.equal(f.calls.delivery, 1);
+  assert.deepEqual(f.calls.events.filter(event => event.type === 'MANUAL_PHONE_RETRY').map(event => event.attemptNumber), [4, 5]);
+});
+
+test('only an omitted worker attempt defaults to the first phone check', async () => {
+  const calls = [];
+  const worker = new LeadDecisionController({ process: (id, attempt) => calls.push(attempt) });
+  worker.process('lead', {});
+  for (const invalid of [null, 0, -1, 1.5, 'invalid', true, Number.MAX_SAFE_INTEGER + 1]) {
+    await assert.rejects(async () => worker.process('lead', { attemptNumber: invalid }), error => error.getStatus() === 400);
+  }
+  assert.deepEqual(calls, [1]);
 });
 
 test('non-sales and manual reasons short-circuit before DaData Phone', async () => {

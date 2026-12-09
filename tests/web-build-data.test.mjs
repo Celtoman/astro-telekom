@@ -373,7 +373,7 @@ test('web build emits city and tariff detail inventory for every published city'
   assert.match(addressClientSource, /items\.slice\(0,\s*5\)/);
   assert.match(addressClientSource, /credentials:\s*'include'/);
   assert.doesNotMatch(`${addressFormSource}${addressClientSource}`, /innerHTML/);
-  assert.match(addressClientSource, /SUBSCRIBER_MODE_STORAGE_KEY/);
+  assert.match(addressClientSource, /initializeSubscriberDecisionPolling\(apiUrl\)\.accepted\(lead\.id, key,/);
 
   const sitemapLocations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
   assert.deepEqual(sitemapLocations, [

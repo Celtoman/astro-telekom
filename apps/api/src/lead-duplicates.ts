@@ -48,10 +48,14 @@ export async function lockLeadDuplicateKeys(tx: Prisma.TransactionClient, input:
 /** Keep the historical JavaScript normalization and the site's newest matching lead. */
 export async function findRecentLeadDuplicate(
   tx: Pick<Prisma.TransactionClient, 'lead'>,
-  input: LeadDuplicateIdentity & { cutoff: Date },
+  input: LeadDuplicateIdentity & { cutoff: Date; isSales: boolean },
 ): Promise<Duplicate | null> {
   const { siteId, cutoff, phone } = input;
-  const where = { siteId, createdAt: { gte: cutoff } };
+  const where: Prisma.LeadWhereInput = { siteId, createdAt: { gte: cutoff } };
+  if (input.isSales) {
+    // Historical leads may have no reason code and still count as duplicates.
+    where.OR = [{ reasonCode: null }, { reasonCode: { not: 'callback_consultation' } }];
+  }
   const address = addressIdentity(input);
   const phoneMatch = (rows: Array<{ id: string; phone: string }>): Duplicate | null => {
     const match = rows.find(row => normalizePhone(row.phone) === phone);

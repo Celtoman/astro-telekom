@@ -222,7 +222,7 @@ export class PublicLeadsController {
         await lockLeadDuplicateKeys(tx, duplicateIdentity);
         // Read after acquiring the locks, so a preceding submission's commit is visible.
         const cutoff = new Date(Date.now() - 24 * 60 * 60 * 1000);
-        const duplicate = await findRecentLeadDuplicate(tx, { ...duplicateIdentity, cutoff });
+        const duplicate = await findRecentLeadDuplicate(tx, { ...duplicateIdentity, cutoff, isSales });
         const duplicateReason = duplicate?.reason;
 
         let processingStatus: LeadProcessingStatus = 'DECISION_PENDING';

@@ -27,6 +27,29 @@ test('Dom.ru profile catalog uses only an explicit fallback for an unknown local
   assert.equal(defaultDomruProfileCatalog.resolve({ settlement: 'Неизвестный поселок', region: 'Неизвестный регион' }), null);
 });
 
+test('Dom.ru profile catalog recognizes the published names of Udmurtia and Chuvashia', () => {
+  for (const [region, city, expectedCity, providerId] of [
+    ['Удмуртия', 'Ижевск', 'Ижевск', '32'],
+    ['Удмуртия', 'Воткинск', 'Воткинск', '42'],
+    ['Удмуртия', 'Сарапул', 'Ижевск', '32'],
+    ['Чувашия', 'Чебоксары', 'Чебоксары', '39'],
+    ['Чувашия', 'Новочебоксарск', 'Новочебоксарск', '39'],
+  ]) {
+    const profile = defaultDomruProfileCatalog.resolve({ city, region });
+    assert.equal(profile?.city, expectedCity, city);
+    assert.equal(profile.providerId, providerId);
+    assert.equal(profile.fallbackUsed, city !== expectedCity);
+    assert.equal(defaultDomruProfileCatalog.resolveByKey(profile.key)?.providerId, providerId);
+  }
+});
+
+test('Dom.ru profile catalog leaves cities without a permitted regional profile unresolved', () => {
+  for (const city of ['Бердск', 'Искитим', 'Кольцово', 'Обь']) {
+    assert.equal(defaultDomruProfileCatalog.resolve({ city, region: 'Новосибирская область' }), null);
+  }
+  assert.equal(defaultDomruProfileCatalog.resolve({ city: 'Заводоуковск', region: 'Тюменская область' }), null);
+});
+
 test('Dom.ru location extraction follows city, federal region, settlement priority', () => {
   assert.deepEqual(extractDomruLocation({ city: 'Казань', settlement: 'Лишнее', region: 'Татарстан' }), {
     locality: 'Казань', region: 'Татарстан', source: 'city',

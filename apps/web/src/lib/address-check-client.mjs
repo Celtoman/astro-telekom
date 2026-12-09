@@ -9,36 +9,11 @@ import {
   normalizeRussianPhone,
   readAddressCheckResponse,
 } from './address-check-flow.mjs';
-import {
-  SUBSCRIBER_MODE_EVENT,
-  SUBSCRIBER_MODE_STORAGE_KEY,
-  subscriberModeExpiresAt,
-} from './subscriber-mode.mjs';
+import { initializeSubscriberDecisionPolling } from './subscriber-decision-polling.mjs';
 import { sessionForLead } from './session-attribution.mjs';
 
 const SUGGESTION_DEBOUNCE_MS = 500;
 const SUGGESTION_CACHE_LIMIT = 20;
-
-async function watchSubscriberDecision(apiUrl, leadId, submissionKey) {
-  if (!leadId || !submissionKey) return;
-  for (let attempt = 0; attempt < 30; attempt += 1) {
-    await new Promise((resolve) => setTimeout(resolve, 1000));
-    try {
-      const response = await fetch(`${apiUrl}/leads/${encodeURIComponent(leadId)}/decision-status`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ submissionKey }),
-      });
-      if (!response.ok) return;
-      const decision = await response.json();
-      if (decision.subscriberMode) {
-        try { localStorage.setItem(SUBSCRIBER_MODE_STORAGE_KEY, String(subscriberModeExpiresAt())); } catch { /* private browsing can disable localStorage */ }
-        window.dispatchEvent(new Event(SUBSCRIBER_MODE_EVENT));
-      }
-      if (decision.complete) return;
-    } catch { return; }
-  }
-}
 
 function parseSummary(value) {
   if (!value) return null;
@@ -713,10 +688,7 @@ function initializeRoot(root) {
         throw new Error(typeof responseMessage === 'string' && responseMessage ? responseMessage : 'Не удалось сохранить заявку');
       }
       trackGoal('lead_created', { ...goalParams, form: 'address', lead_kind: 'new_connection' }, lead.id);
-      if (lead?.subscriberMode) {
-        try { localStorage.setItem(SUBSCRIBER_MODE_STORAGE_KEY, String(subscriberModeExpiresAt())); } catch { /* private browsing can disable localStorage */ }
-        window.dispatchEvent(new Event(SUBSCRIBER_MODE_EVENT));
-      } else void watchSubscriberDecision(apiUrl, lead.id, key);
+      initializeSubscriberDecisionPolling(apiUrl).accepted(lead.id, key, lead.subscriberMode === true);
       if (!isCurrent()) return;
       phoneInput.disabled = true;
       consentInput.disabled = true;

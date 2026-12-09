@@ -45,11 +45,14 @@ export class DomruContractService {
 
   async check(phone: string, location: DomruAddressLocation, profileKey?: string | null): Promise<ContractCheckResult> {
     const endpoint = readEndpoint();
+    if (!endpoint) {
+      return { status: 'NOT_CONFIGURED', active: null, message: 'Не настроен адрес API проверки договора Дом.ру' };
+    }
     const profile = profileKey
       ? defaultDomruProfileCatalog.resolveByKey(profileKey)
       : defaultDomruProfileCatalog.resolve(location);
-    if (!endpoint || !profile) {
-      return { status: 'NOT_CONFIGURED', active: null, message: 'Профиль API проверки договора для города не настроен' };
+    if (!profile) {
+      return { status: 'NOT_CONFIGURED', active: null, message: 'Для адреса заявки не найден профиль проверки договора Дом.ру' };
     }
     const normalizedPhone = normalizePhone(phone);
     if (!/^79\d{9}$/u.test(normalizedPhone)) {
@@ -89,7 +92,7 @@ export class DomruContractService {
     } catch (error) {
       const reason = error instanceof Error ? error.message : 'unknown error';
       this.logger.error(`Dom.ru contract check failed: ${reason}`);
-      return { status: 'ERROR', active: null, message: 'Проверка договора временно недоступна' };
+      return { status: 'ERROR', active: null, message: 'Дом.ру не подтвердил результат проверки договора' };
     }
   }
 }
