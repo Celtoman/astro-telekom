@@ -15,24 +15,12 @@ const { content, site } = Astro.props;
 <FaqStyles />
 <script>
   const topics = document.querySelector<HTMLDetailsElement>('[data-faq-topics]');
-  const mobile = matchMedia('(max-width: 620px)');
-  function updateTopics() {
-    if (!topics) return;
-    topics.open = !mobile.matches;
-    const summary = topics.querySelector('summary');
-    if (summary) summary.tabIndex = mobile.matches ? 0 : -1;
-  }
-  updateTopics();
-  mobile.addEventListener('change', updateTopics);
-  topics?.querySelector('summary')?.addEventListener('click', event => {
-    if (!mobile.matches) event.preventDefault();
-  });
-  topics?.querySelector('ul')?.addEventListener('click', event => {
-    if (!mobile.matches || !(event.target instanceof Element)) return;
+  topics?.addEventListener('click', event => {
+    if (!(event.target instanceof Element)) return;
     const href = event.target.closest('a')?.getAttribute('href');
     if (!href) return;
     const target = document.getElementById(href.slice(1));
-    if (topics) topics.open = false;
+    topics.open = false;
     target?.focus({ preventScroll: true });
   });
   function showQuestion() {

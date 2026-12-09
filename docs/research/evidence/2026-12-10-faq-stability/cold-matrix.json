@@ -1,0 +1,1267 @@
+{
+  "documents": {
+    "baseline": "3bea6a133e65e057482bf263c5bb4bcdd25681901a8f8768f92fbec1dd5422b4",
+    "candidate": "c3a50208d1461f6cb4be08da49d81f7554af07466282b5f3352aad1bebf24366"
+  },
+  "results": [
+    {
+      "variant": "baseline",
+      "round": 1,
+      "width": 390,
+      "dpr": 3,
+      "cold": {
+        "s": [
+          {
+            "ms": 1460.5,
+            "value": 0.1238617083036009,
+            "input": false,
+            "lastInputMs": 870,
+            "phase": "cold",
+            "nodes": [
+              "faq-topics",
+              "faq-permalink"
+            ]
+          }
+        ],
+        "m": [
+          {
+            "t": 1447.800000000745,
+            "attribute": "open",
+            "opened": false,
+            "phase": "cold"
+          }
+        ],
+        "frames": [
+          {
+            "t": 893.9,
+            "linkCount": 5,
+            "disclosureVisible": true,
+            "navHeight": 281,
+            "topicsTop": 644,
+            "width": 390
+          },
+          {
+            "t": 1060.6,
+            "linkCount": 5,
+            "disclosureVisible": true,
+            "navHeight": 281,
+            "topicsTop": 644,
+            "width": 390
+          },
+          {
+            "t": 1110.6,
+            "linkCount": 5,
+            "disclosureVisible": true,
+            "navHeight": 281,
+            "topicsTop": 644,
+            "width": 390
+          }
+        ],
+        "fcp": 888,
+        "stable": {
+          "linkCount": 0,
+          "disclosureVisible": true,
+          "navHeight": 56,
+          "topicsTop": 419,
+          "width": 390
+        },
+        "groups": [
+          [
+            "group-connection",
+            "Подключение"
+          ],
+          [
+            "group-plans",
+            "Тарифы и услуги"
+          ],
+          [
+            "group-equipment",
+            "Оборудование и ТВ"
+          ],
+          [
+            "group-account",
+            "Оплата и личный кабинет"
+          ],
+          [
+            "group-support",
+            "Неполадки и поддержка"
+          ]
+        ],
+        "questions": [
+          [
+            "question-connection-1",
+            "Как узнать, можно ли подключить Дом.ру по моему адресу?"
+          ],
+          [
+            "question-connection-2",
+            "Что делать, если моего адреса нет в списке?"
+          ],
+          [
+            "question-connection-3",
+            "Как подготовиться к подключению?"
+          ],
+          [
+            "question-plans-1",
+            "Где посмотреть тарифы для моего города?"
+          ],
+          [
+            "question-plans-2",
+            "Можно ли выбрать интернет без телевидения?"
+          ],
+          [
+            "question-plans-3",
+            "На что обратить внимание при выборе тарифа?"
+          ],
+          [
+            "question-equipment-1",
+            "Как понять, подойдёт ли мой роутер?"
+          ],
+          [
+            "question-equipment-2",
+            "Нужна ли приставка для просмотра телевидения?"
+          ],
+          [
+            "question-equipment-3",
+            "Где узнать состав ТВ-пакета?"
+          ],
+          [
+            "question-account-1",
+            "Как войти в личный кабинет?"
+          ],
+          [
+            "question-account-2",
+            "Где проверить баланс и способы оплаты?"
+          ],
+          [
+            "question-account-3",
+            "К кому обратиться с вопросом по списанию?"
+          ],
+          [
+            "question-support-1",
+            "Что проверить, если интернет не работает?"
+          ],
+          [
+            "question-support-2",
+            "Как проверить скорость интернета?"
+          ],
+          [
+            "question-support-3",
+            "Куда обращаться действующему абоненту?"
+          ]
+        ],
+        "sources": [
+          "http://127.0.0.1:59604",
+          "http://127.0.0.1:59604",
+          "http://127.0.0.1:59604",
+          "http://127.0.0.1:59604",
+          "http://127.0.0.1:59604",
+          "http://127.0.0.1:59604",
+          "http://127.0.0.1:59604",
+          "http://127.0.0.1:59604"
+        ],
+        "outside": [],
+        "frameBeforeFcp": null,
+        "frameAfterFcp": {
+          "t": 893.9,
+          "linkCount": 5,
+          "disclosureVisible": true,
+          "navHeight": 281,
+          "topicsTop": 644,
+          "width": 390
+        },
+        "cls": 0.1238617
+      },
+      "missing": []
+    },
+    {
+      "variant": "candidate",
+      "round": 1,
+      "width": 390,
+      "dpr": 3,
+      "cold": {
+        "s": [],
+        "m": [],
+        "frames": [
+          {
+            "t": 874.4,
+            "linkCount": 0,
+            "disclosureVisible": true,
+            "navHeight": 56,
+            "topicsTop": 419,
+            "width": 390
+          },
+          {
+            "t": 1007.7,
+            "linkCount": 0,
+            "disclosureVisible": true,
+            "navHeight": 56,
+            "topicsTop": 419,
+            "width": 390
+          },
+          {
+            "t": 1141,
+            "linkCount": 0,
+            "disclosureVisible": true,
+            "navHeight": 56,
+            "topicsTop": 419,
+            "width": 390
+          }
+        ],
+        "fcp": 872,
+        "stable": {
+          "linkCount": 0,
+          "disclosureVisible": true,
+          "navHeight": 56,
+          "topicsTop": 419,
+          "width": 390
+        },
+        "groups": [
+          [
+            "group-connection",
+            "Подключение"
+          ],
+          [
+            "group-plans",
+            "Тарифы и услуги"
+          ],
+          [
+            "group-equipment",
+            "Оборудование и ТВ"
+          ],
+          [
+            "group-account",
+            "Оплата и личный кабинет"
+          ],
+          [
+            "group-support",
+            "Неполадки и поддержка"
+          ]
+        ],
+        "questions": [
+          [
+            "question-connection-1",
+            "Как узнать, можно ли подключить Дом.ру по моему адресу?"
+          ],
+          [
+            "question-connection-2",
+            "Что делать, если моего адреса нет в списке?"
+          ],
+          [
+            "question-connection-3",
+            "Как подготовиться к подключению?"
+          ],
+          [
+            "question-plans-1",
+            "Где посмотреть тарифы для моего города?"
+          ],
+          [
+            "question-plans-2",
+            "Можно ли выбрать интернет без телевидения?"
+          ],
+          [
+            "question-plans-3",
+            "На что обратить внимание при выборе тарифа?"
+          ],
+          [
+            "question-equipment-1",
+            "Как понять, подойдёт ли мой роутер?"
+          ],
+          [
+            "question-equipment-2",
+            "Нужна ли приставка для просмотра телевидения?"
+          ],
+          [
+            "question-equipment-3",
+            "Где узнать состав ТВ-пакета?"
+          ],
+          [
+            "question-account-1",
+            "Как войти в личный кабинет?"
+          ],
+          [
+            "question-account-2",
+            "Где проверить баланс и способы оплаты?"
+          ],
+          [
+            "question-account-3",
+            "К кому обратиться с вопросом по списанию?"
+          ],
+          [
+            "question-support-1",
+            "Что проверить, если интернет не работает?"
+          ],
+          [
+            "question-support-2",
+            "Как проверить скорость интернета?"
+          ],
+          [
+            "question-support-3",
+            "Куда обращаться действующему абоненту?"
+          ]
+        ],
+        "sources": [
+          "http://127.0.0.1:52259",
+          "http://127.0.0.1:52259",
+          "http://127.0.0.1:52259",
+          "http://127.0.0.1:52259",
+          "http://127.0.0.1:52259",
+          "http://127.0.0.1:52259",
+          "http://127.0.0.1:52259",
+          "http://127.0.0.1:52259"
+        ],
+        "outside": [],
+        "frameBeforeFcp": null,
+        "frameAfterFcp": {
+          "t": 874.4,
+          "linkCount": 0,
+          "disclosureVisible": true,
+          "navHeight": 56,
+          "topicsTop": 419,
+          "width": 390
+        },
+        "cls": 0
+      },
+      "missing": []
+    },
+    {
+      "variant": "baseline",
+      "round": 1,
+      "width": 620,
+      "dpr": 2,
+      "cold": {
+        "s": [
+          {
+            "ms": 1540.4000000003725,
+            "value": 0.1350310808382561,
+            "input": false,
+            "lastInputMs": 886.5,
+            "phase": "cold",
+            "nodes": [
+              "faq-topics"
+            ]
+          }
+        ],
+        "m": [
+          {
+            "t": 1516.4000000003725,
+            "attribute": "open",
+            "opened": false,
+            "phase": "cold"
+          }
+        ],
+        "frames": [
+          {
+            "t": 909.6,
+            "linkCount": 5,
+            "disclosureVisible": true,
+            "navHeight": 281,
+            "topicsTop": 620,
+            "width": 620
+          },
+          {
+            "t": 1126.2,
+            "linkCount": 5,
+            "disclosureVisible": true,
+            "navHeight": 281,
+            "topicsTop": 620,
+            "width": 620
+          },
+          {
+            "t": 1259.6,
+            "linkCount": 5,
+            "disclosureVisible": true,
+            "navHeight": 281,
+            "topicsTop": 620,
+            "width": 620
+          }
+        ],
+        "fcp": 912,
+        "stable": {
+          "linkCount": 0,
+          "disclosureVisible": true,
+          "navHeight": 56,
+          "topicsTop": 395,
+          "width": 620
+        },
+        "groups": [
+          [
+            "group-connection",
+            "Подключение"
+          ],
+          [
+            "group-plans",
+            "Тарифы и услуги"
+          ],
+          [
+            "group-equipment",
+            "Оборудование и ТВ"
+          ],
+          [
+            "group-account",
+            "Оплата и личный кабинет"
+          ],
+          [
+            "group-support",
+            "Неполадки и поддержка"
+          ]
+        ],
+        "questions": [
+          [
+            "question-connection-1",
+            "Как узнать, можно ли подключить Дом.ру по моему адресу?"
+          ],
+          [
+            "question-connection-2",
+            "Что делать, если моего адреса нет в списке?"
+          ],
+          [
+            "question-connection-3",
+            "Как подготовиться к подключению?"
+          ],
+          [
+            "question-plans-1",
+            "Где посмотреть тарифы для моего города?"
+          ],
+          [
+            "question-plans-2",
+            "Можно ли выбрать интернет без телевидения?"
+          ],
+          [
+            "question-plans-3",
+            "На что обратить внимание при выборе тарифа?"
+          ],
+          [
+            "question-equipment-1",
+            "Как понять, подойдёт ли мой роутер?"
+          ],
+          [
+            "question-equipment-2",
+            "Нужна ли приставка для просмотра телевидения?"
+          ],
+          [
+            "question-equipment-3",
+            "Где узнать состав ТВ-пакета?"
+          ],
+          [
+            "question-account-1",
+            "Как войти в личный кабинет?"
+          ],
+          [
+            "question-account-2",
+            "Где проверить баланс и способы оплаты?"
+          ],
+          [
+            "question-account-3",
+            "К кому обратиться с вопросом по списанию?"
+          ],
+          [
+            "question-support-1",
+            "Что проверить, если интернет не работает?"
+          ],
+          [
+            "question-support-2",
+            "Как проверить скорость интернета?"
+          ],
+          [
+            "question-support-3",
+            "Куда обращаться действующему абоненту?"
+          ]
+        ],
+        "sources": [
+          "http://127.0.0.1:59604",
+          "http://127.0.0.1:59604",
+          "http://127.0.0.1:59604",
+          "http://127.0.0.1:59604",
+          "http://127.0.0.1:59604",
+          "http://127.0.0.1:59604",
+          "http://127.0.0.1:59604",
+          "http://127.0.0.1:59604"
+        ],
+        "outside": [],
+        "frameBeforeFcp": {
+          "t": 909.6,
+          "linkCount": 5,
+          "disclosureVisible": true,
+          "navHeight": 281,
+          "topicsTop": 620,
+          "width": 620
+        },
+        "frameAfterFcp": {
+          "t": 1126.2,
+          "linkCount": 5,
+          "disclosureVisible": true,
+          "navHeight": 281,
+          "topicsTop": 620,
+          "width": 620
+        },
+        "cls": 0.1350311
+      },
+      "missing": []
+    },
+    {
+      "variant": "candidate",
+      "round": 1,
+      "width": 620,
+      "dpr": 2,
+      "cold": {
+        "s": [],
+        "m": [],
+        "frames": [
+          {
+            "t": 889.3,
+            "linkCount": 0,
+            "disclosureVisible": true,
+            "navHeight": 56,
+            "topicsTop": 395,
+            "width": 620
+          },
+          {
+            "t": 1039.3,
+            "linkCount": 0,
+            "disclosureVisible": true,
+            "navHeight": 56,
+            "topicsTop": 395,
+            "width": 620
+          },
+          {
+            "t": 1172.6,
+            "linkCount": 0,
+            "disclosureVisible": true,
+            "navHeight": 56,
+            "topicsTop": 395,
+            "width": 620
+          }
+        ],
+        "fcp": 892,
+        "stable": {
+          "linkCount": 0,
+          "disclosureVisible": true,
+          "navHeight": 56,
+          "topicsTop": 395,
+          "width": 620
+        },
+        "groups": [
+          [
+            "group-connection",
+            "Подключение"
+          ],
+          [
+            "group-plans",
+            "Тарифы и услуги"
+          ],
+          [
+            "group-equipment",
+            "Оборудование и ТВ"
+          ],
+          [
+            "group-account",
+            "Оплата и личный кабинет"
+          ],
+          [
+            "group-support",
+            "Неполадки и поддержка"
+          ]
+        ],
+        "questions": [
+          [
+            "question-connection-1",
+            "Как узнать, можно ли подключить Дом.ру по моему адресу?"
+          ],
+          [
+            "question-connection-2",
+            "Что делать, если моего адреса нет в списке?"
+          ],
+          [
+            "question-connection-3",
+            "Как подготовиться к подключению?"
+          ],
+          [
+            "question-plans-1",
+            "Где посмотреть тарифы для моего города?"
+          ],
+          [
+            "question-plans-2",
+            "Можно ли выбрать интернет без телевидения?"
+          ],
+          [
+            "question-plans-3",
+            "На что обратить внимание при выборе тарифа?"
+          ],
+          [
+            "question-equipment-1",
+            "Как понять, подойдёт ли мой роутер?"
+          ],
+          [
+            "question-equipment-2",
+            "Нужна ли приставка для просмотра телевидения?"
+          ],
+          [
+            "question-equipment-3",
+            "Где узнать состав ТВ-пакета?"
+          ],
+          [
+            "question-account-1",
+            "Как войти в личный кабинет?"
+          ],
+          [
+            "question-account-2",
+            "Где проверить баланс и способы оплаты?"
+          ],
+          [
+            "question-account-3",
+            "К кому обратиться с вопросом по списанию?"
+          ],
+          [
+            "question-support-1",
+            "Что проверить, если интернет не работает?"
+          ],
+          [
+            "question-support-2",
+            "Как проверить скорость интернета?"
+          ],
+          [
+            "question-support-3",
+            "Куда обращаться действующему абоненту?"
+          ]
+        ],
+        "sources": [
+          "http://127.0.0.1:52259",
+          "http://127.0.0.1:52259",
+          "http://127.0.0.1:52259",
+          "http://127.0.0.1:52259",
+          "http://127.0.0.1:52259",
+          "http://127.0.0.1:52259",
+          "http://127.0.0.1:52259",
+          "http://127.0.0.1:52259"
+        ],
+        "outside": [],
+        "frameBeforeFcp": {
+          "t": 889.3,
+          "linkCount": 0,
+          "disclosureVisible": true,
+          "navHeight": 56,
+          "topicsTop": 395,
+          "width": 620
+        },
+        "frameAfterFcp": {
+          "t": 1039.3,
+          "linkCount": 0,
+          "disclosureVisible": true,
+          "navHeight": 56,
+          "topicsTop": 395,
+          "width": 620
+        },
+        "cls": 0
+      },
+      "missing": []
+    },
+    {
+      "variant": "baseline",
+      "round": 1,
+      "width": 621,
+      "dpr": 2,
+      "cold": {
+        "s": [],
+        "m": [
+          {
+            "t": 1724,
+            "attribute": "open",
+            "opened": true,
+            "phase": "cold"
+          }
+        ],
+        "frames": [
+          {
+            "t": 1105.2,
+            "linkCount": 5,
+            "disclosureVisible": true,
+            "navHeight": 166,
+            "topicsTop": 578,
+            "width": 621
+          },
+          {
+            "t": 1255.3,
+            "linkCount": 5,
+            "disclosureVisible": true,
+            "navHeight": 166,
+            "topicsTop": 578,
+            "width": 621
+          }
+        ],
+        "fcp": 952,
+        "stable": {
+          "linkCount": 5,
+          "disclosureVisible": true,
+          "navHeight": 166,
+          "topicsTop": 578,
+          "width": 621
+        },
+        "groups": [
+          [
+            "group-connection",
+            "Подключение"
+          ],
+          [
+            "group-plans",
+            "Тарифы и услуги"
+          ],
+          [
+            "group-equipment",
+            "Оборудование и ТВ"
+          ],
+          [
+            "group-account",
+            "Оплата и личный кабинет"
+          ],
+          [
+            "group-support",
+            "Неполадки и поддержка"
+          ]
+        ],
+        "questions": [
+          [
+            "question-connection-1",
+            "Как узнать, можно ли подключить Дом.ру по моему адресу?"
+          ],
+          [
+            "question-connection-2",
+            "Что делать, если моего адреса нет в списке?"
+          ],
+          [
+            "question-connection-3",
+            "Как подготовиться к подключению?"
+          ],
+          [
+            "question-plans-1",
+            "Где посмотреть тарифы для моего города?"
+          ],
+          [
+            "question-plans-2",
+            "Можно ли выбрать интернет без телевидения?"
+          ],
+          [
+            "question-plans-3",
+            "На что обратить внимание при выборе тарифа?"
+          ],
+          [
+            "question-equipment-1",
+            "Как понять, подойдёт ли мой роутер?"
+          ],
+          [
+            "question-equipment-2",
+            "Нужна ли приставка для просмотра телевидения?"
+          ],
+          [
+            "question-equipment-3",
+            "Где узнать состав ТВ-пакета?"
+          ],
+          [
+            "question-account-1",
+            "Как войти в личный кабинет?"
+          ],
+          [
+            "question-account-2",
+            "Где проверить баланс и способы оплаты?"
+          ],
+          [
+            "question-account-3",
+            "К кому обратиться с вопросом по списанию?"
+          ],
+          [
+            "question-support-1",
+            "Что проверить, если интернет не работает?"
+          ],
+          [
+            "question-support-2",
+            "Как проверить скорость интернета?"
+          ],
+          [
+            "question-support-3",
+            "Куда обращаться действующему абоненту?"
+          ]
+        ],
+        "sources": [
+          "http://127.0.0.1:59604",
+          "http://127.0.0.1:59604",
+          "http://127.0.0.1:59604",
+          "http://127.0.0.1:59604",
+          "http://127.0.0.1:59604",
+          "http://127.0.0.1:59604",
+          "http://127.0.0.1:59604",
+          "http://127.0.0.1:59604"
+        ],
+        "outside": [],
+        "frameBeforeFcp": null,
+        "frameAfterFcp": {
+          "t": 1105.2,
+          "linkCount": 5,
+          "disclosureVisible": true,
+          "navHeight": 166,
+          "topicsTop": 578,
+          "width": 621
+        },
+        "cls": 0
+      },
+      "missing": []
+    },
+    {
+      "variant": "candidate",
+      "round": 1,
+      "width": 621,
+      "dpr": 2,
+      "cold": {
+        "s": [],
+        "m": [],
+        "frames": [
+          {
+            "t": 963.7,
+            "linkCount": 5,
+            "disclosureVisible": false,
+            "navHeight": 166,
+            "topicsTop": 578,
+            "width": 621
+          },
+          {
+            "t": 1196.9,
+            "linkCount": 5,
+            "disclosureVisible": false,
+            "navHeight": 166,
+            "topicsTop": 578,
+            "width": 621
+          },
+          {
+            "t": 1347,
+            "linkCount": 5,
+            "disclosureVisible": false,
+            "navHeight": 166,
+            "topicsTop": 578,
+            "width": 621
+          }
+        ],
+        "fcp": 952,
+        "stable": {
+          "linkCount": 5,
+          "disclosureVisible": false,
+          "navHeight": 166,
+          "topicsTop": 578,
+          "width": 621
+        },
+        "groups": [
+          [
+            "group-connection",
+            "Подключение"
+          ],
+          [
+            "group-plans",
+            "Тарифы и услуги"
+          ],
+          [
+            "group-equipment",
+            "Оборудование и ТВ"
+          ],
+          [
+            "group-account",
+            "Оплата и личный кабинет"
+          ],
+          [
+            "group-support",
+            "Неполадки и поддержка"
+          ]
+        ],
+        "questions": [
+          [
+            "question-connection-1",
+            "Как узнать, можно ли подключить Дом.ру по моему адресу?"
+          ],
+          [
+            "question-connection-2",
+            "Что делать, если моего адреса нет в списке?"
+          ],
+          [
+            "question-connection-3",
+            "Как подготовиться к подключению?"
+          ],
+          [
+            "question-plans-1",
+            "Где посмотреть тарифы для моего города?"
+          ],
+          [
+            "question-plans-2",
+            "Можно ли выбрать интернет без телевидения?"
+          ],
+          [
+            "question-plans-3",
+            "На что обратить внимание при выборе тарифа?"
+          ],
+          [
+            "question-equipment-1",
+            "Как понять, подойдёт ли мой роутер?"
+          ],
+          [
+            "question-equipment-2",
+            "Нужна ли приставка для просмотра телевидения?"
+          ],
+          [
+            "question-equipment-3",
+            "Где узнать состав ТВ-пакета?"
+          ],
+          [
+            "question-account-1",
+            "Как войти в личный кабинет?"
+          ],
+          [
+            "question-account-2",
+            "Где проверить баланс и способы оплаты?"
+          ],
+          [
+            "question-account-3",
+            "К кому обратиться с вопросом по списанию?"
+          ],
+          [
+            "question-support-1",
+            "Что проверить, если интернет не работает?"
+          ],
+          [
+            "question-support-2",
+            "Как проверить скорость интернета?"
+          ],
+          [
+            "question-support-3",
+            "Куда обращаться действующему абоненту?"
+          ]
+        ],
+        "sources": [
+          "http://127.0.0.1:52259",
+          "http://127.0.0.1:52259",
+          "http://127.0.0.1:52259",
+          "http://127.0.0.1:52259",
+          "http://127.0.0.1:52259",
+          "http://127.0.0.1:52259",
+          "http://127.0.0.1:52259",
+          "http://127.0.0.1:52259"
+        ],
+        "outside": [],
+        "frameBeforeFcp": null,
+        "frameAfterFcp": {
+          "t": 963.7,
+          "linkCount": 5,
+          "disclosureVisible": false,
+          "navHeight": 166,
+          "topicsTop": 578,
+          "width": 621
+        },
+        "cls": 0
+      },
+      "missing": []
+    },
+    {
+      "variant": "baseline",
+      "round": 1,
+      "width": 1440,
+      "dpr": 1,
+      "cold": {
+        "s": [],
+        "m": [
+          {
+            "t": 1732,
+            "attribute": "open",
+            "opened": true,
+            "phase": "cold"
+          }
+        ],
+        "frames": [
+          {
+            "t": 940.9,
+            "linkCount": 5,
+            "disclosureVisible": true,
+            "navHeight": 256,
+            "topicsTop": 327,
+            "width": 1440
+          },
+          {
+            "t": 1140.9,
+            "linkCount": 5,
+            "disclosureVisible": true,
+            "navHeight": 256,
+            "topicsTop": 327,
+            "width": 1440
+          },
+          {
+            "t": 1324.2,
+            "linkCount": 5,
+            "disclosureVisible": true,
+            "navHeight": 256,
+            "topicsTop": 327,
+            "width": 1440
+          }
+        ],
+        "fcp": 936,
+        "stable": {
+          "linkCount": 5,
+          "disclosureVisible": true,
+          "navHeight": 256,
+          "topicsTop": 327,
+          "width": 1440
+        },
+        "groups": [
+          [
+            "group-connection",
+            "Подключение"
+          ],
+          [
+            "group-plans",
+            "Тарифы и услуги"
+          ],
+          [
+            "group-equipment",
+            "Оборудование и ТВ"
+          ],
+          [
+            "group-account",
+            "Оплата и личный кабинет"
+          ],
+          [
+            "group-support",
+            "Неполадки и поддержка"
+          ]
+        ],
+        "questions": [
+          [
+            "question-connection-1",
+            "Как узнать, можно ли подключить Дом.ру по моему адресу?"
+          ],
+          [
+            "question-connection-2",
+            "Что делать, если моего адреса нет в списке?"
+          ],
+          [
+            "question-connection-3",
+            "Как подготовиться к подключению?"
+          ],
+          [
+            "question-plans-1",
+            "Где посмотреть тарифы для моего города?"
+          ],
+          [
+            "question-plans-2",
+            "Можно ли выбрать интернет без телевидения?"
+          ],
+          [
+            "question-plans-3",
+            "На что обратить внимание при выборе тарифа?"
+          ],
+          [
+            "question-equipment-1",
+            "Как понять, подойдёт ли мой роутер?"
+          ],
+          [
+            "question-equipment-2",
+            "Нужна ли приставка для просмотра телевидения?"
+          ],
+          [
+            "question-equipment-3",
+            "Где узнать состав ТВ-пакета?"
+          ],
+          [
+            "question-account-1",
+            "Как войти в личный кабинет?"
+          ],
+          [
+            "question-account-2",
+            "Где проверить баланс и способы оплаты?"
+          ],
+          [
+            "question-account-3",
+            "К кому обратиться с вопросом по списанию?"
+          ],
+          [
+            "question-support-1",
+            "Что проверить, если интернет не работает?"
+          ],
+          [
+            "question-support-2",
+            "Как проверить скорость интернета?"
+          ],
+          [
+            "question-support-3",
+            "Куда обращаться действующему абоненту?"
+          ]
+        ],
+        "sources": [
+          "http://127.0.0.1:59604",
+          "http://127.0.0.1:59604",
+          "http://127.0.0.1:59604",
+          "http://127.0.0.1:59604",
+          "http://127.0.0.1:59604",
+          "http://127.0.0.1:59604",
+          "http://127.0.0.1:59604",
+          "http://127.0.0.1:59604"
+        ],
+        "outside": [],
+        "frameBeforeFcp": null,
+        "frameAfterFcp": {
+          "t": 940.9,
+          "linkCount": 5,
+          "disclosureVisible": true,
+          "navHeight": 256,
+          "topicsTop": 327,
+          "width": 1440
+        },
+        "cls": 0
+      },
+      "missing": []
+    },
+    {
+      "variant": "candidate",
+      "round": 1,
+      "width": 1440,
+      "dpr": 1,
+      "cold": {
+        "s": [],
+        "m": [],
+        "frames": [
+          {
+            "t": 959,
+            "linkCount": 5,
+            "disclosureVisible": false,
+            "navHeight": 256,
+            "topicsTop": 327,
+            "width": 1440
+          },
+          {
+            "t": 1175.6,
+            "linkCount": 5,
+            "disclosureVisible": false,
+            "navHeight": 256,
+            "topicsTop": 327,
+            "width": 1440
+          }
+        ],
+        "fcp": 944,
+        "stable": {
+          "linkCount": 5,
+          "disclosureVisible": false,
+          "navHeight": 256,
+          "topicsTop": 327,
+          "width": 1440
+        },
+        "groups": [
+          [
+            "group-connection",
+            "Подключение"
+          ],
+          [
+            "group-plans",
+            "Тарифы и услуги"
+          ],
+          [
+            "group-equipment",
+            "Оборудование и ТВ"
+          ],
+          [
+            "group-account",
+            "Оплата и личный кабинет"
+          ],
+          [
+            "group-support",
+            "Неполадки и поддержка"
+          ]
+        ],
+        "questions": [
+          [
+            "question-connection-1",
+            "Как узнать, можно ли подключить Дом.ру по моему адресу?"
+          ],
+          [
+            "question-connection-2",
+            "Что делать, если моего адреса нет в списке?"
+          ],
+          [
+            "question-connection-3",
+            "Как подготовиться к подключению?"
+          ],
+          [
+            "question-plans-1",
+            "Где посмотреть тарифы для моего города?"
+          ],
+          [
+            "question-plans-2",
+            "Можно ли выбрать интернет без телевидения?"
+          ],
+          [
+            "question-plans-3",
+            "На что обратить внимание при выборе тарифа?"
+          ],
+          [
+            "question-equipment-1",
+            "Как понять, подойдёт ли мой роутер?"
+          ],
+          [
+            "question-equipment-2",
+            "Нужна ли приставка для просмотра телевидения?"
+          ],
+          [
+            "question-equipment-3",
+            "Где узнать состав ТВ-пакета?"
+          ],
+          [
+            "question-account-1",
+            "Как войти в личный кабинет?"
+          ],
+          [
+            "question-account-2",
+            "Где проверить баланс и способы оплаты?"
+          ],
+          [
+            "question-account-3",
+            "К кому обратиться с вопросом по списанию?"
+          ],
+          [
+            "question-support-1",
+            "Что проверить, если интернет не работает?"
+          ],
+          [
+            "question-support-2",
+            "Как проверить скорость интернета?"
+          ],
+          [
+            "question-support-3",
+            "Куда обращаться действующему абоненту?"
+          ]
+        ],
+        "sources": [
+          "http://127.0.0.1:52259",
+          "http://127.0.0.1:52259",
+          "http://127.0.0.1:52259",
+          "http://127.0.0.1:52259",
+          "http://127.0.0.1:52259",
+          "http://127.0.0.1:52259",
+          "http://127.0.0.1:52259",
+          "http://127.0.0.1:52259"
+        ],
+        "outside": [],
+        "frameBeforeFcp": null,
+        "frameAfterFcp": {
+          "t": 959,
+          "linkCount": 5,
+          "disclosureVisible": false,
+          "navHeight": 256,
+          "topicsTop": 327,
+          "width": 1440
+        },
+        "cls": 0
+      },
+      "missing": []
+    }
+  ],
+  "setup": {
+    "latencyMs": 150,
+    "downloadBytesPerSec": 200000,
+    "uploadBytesPerSec": 93750,
+    "cpuSlowdown": 4,
+    "cache": "disabled",
+    "height": 844
+  },
+  "browser": "145.0.7632.6",
+  "failures": []
+}

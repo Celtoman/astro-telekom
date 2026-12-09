@@ -1,0 +1,1812 @@
+{
+  "documents": {
+    "baseline": "3bea6a133e65e057482bf263c5bb4bcdd25681901a8f8768f92fbec1dd5422b4",
+    "candidate": "c3a50208d1461f6cb4be08da49d81f7554af07466282b5f3352aad1bebf24366"
+  },
+  "results": [
+    {
+      "variant": "baseline",
+      "round": 1,
+      "width": 390,
+      "dpr": 3,
+      "cold": {
+        "s": [
+          {
+            "ms": 1429.8999999985099,
+            "value": 0.1238617083036009,
+            "input": true,
+            "phase": "cold",
+            "nodes": [
+              "faq-topics",
+              "faq-permalink"
+            ]
+          }
+        ],
+        "m": [
+          {
+            "t": 1423.0999999996275,
+            "attribute": "open",
+            "opened": false,
+            "phase": "cold"
+          }
+        ],
+        "frames": [
+          {
+            "t": 989.3,
+            "linkCount": 5,
+            "disclosureVisible": true,
+            "navHeight": 281,
+            "topicsTop": 644,
+            "width": 390
+          },
+          {
+            "t": 1072.6,
+            "linkCount": 5,
+            "disclosureVisible": true,
+            "navHeight": 281,
+            "topicsTop": 644,
+            "width": 390
+          },
+          {
+            "t": 1139.2,
+            "linkCount": 5,
+            "disclosureVisible": true,
+            "navHeight": 281,
+            "topicsTop": 644,
+            "width": 390
+          },
+          {
+            "t": 1172.6,
+            "linkCount": 5,
+            "disclosureVisible": true,
+            "navHeight": 281,
+            "topicsTop": 644,
+            "width": 390
+          },
+          {
+            "t": 1189.3,
+            "linkCount": 5,
+            "disclosureVisible": true,
+            "navHeight": 281,
+            "topicsTop": 644,
+            "width": 390
+          },
+          {
+            "t": 1205.8,
+            "linkCount": 5,
+            "disclosureVisible": true,
+            "navHeight": 281,
+            "topicsTop": 644,
+            "width": 390
+          }
+        ],
+        "fcp": 1004,
+        "stable": {
+          "linkCount": 0,
+          "disclosureVisible": true,
+          "navHeight": 56,
+          "topicsTop": 419,
+          "width": 390
+        },
+        "groups": [
+          [
+            "group-connection",
+            "Подключение"
+          ],
+          [
+            "group-plans",
+            "Тарифы и услуги"
+          ],
+          [
+            "group-equipment",
+            "Оборудование и ТВ"
+          ],
+          [
+            "group-account",
+            "Оплата и личный кабинет"
+          ],
+          [
+            "group-support",
+            "Неполадки и поддержка"
+          ]
+        ],
+        "questions": [
+          [
+            "question-connection-1",
+            "Как узнать, можно ли подключить Дом.ру по моему адресу?"
+          ],
+          [
+            "question-connection-2",
+            "Что делать, если моего адреса нет в списке?"
+          ],
+          [
+            "question-connection-3",
+            "Как подготовиться к подключению?"
+          ],
+          [
+            "question-plans-1",
+            "Где посмотреть тарифы для моего города?"
+          ],
+          [
+            "question-plans-2",
+            "Можно ли выбрать интернет без телевидения?"
+          ],
+          [
+            "question-plans-3",
+            "На что обратить внимание при выборе тарифа?"
+          ],
+          [
+            "question-equipment-1",
+            "Как понять, подойдёт ли мой роутер?"
+          ],
+          [
+            "question-equipment-2",
+            "Нужна ли приставка для просмотра телевидения?"
+          ],
+          [
+            "question-equipment-3",
+            "Где узнать состав ТВ-пакета?"
+          ],
+          [
+            "question-account-1",
+            "Как войти в личный кабинет?"
+          ],
+          [
+            "question-account-2",
+            "Где проверить баланс и способы оплаты?"
+          ],
+          [
+            "question-account-3",
+            "К кому обратиться с вопросом по списанию?"
+          ],
+          [
+            "question-support-1",
+            "Что проверить, если интернет не работает?"
+          ],
+          [
+            "question-support-2",
+            "Как проверить скорость интернета?"
+          ],
+          [
+            "question-support-3",
+            "Куда обращаться действующему абоненту?"
+          ]
+        ],
+        "sources": [
+          "http://127.0.0.1:57072",
+          "http://127.0.0.1:57072",
+          "http://127.0.0.1:57072",
+          "http://127.0.0.1:57072",
+          "http://127.0.0.1:57072",
+          "http://127.0.0.1:57072",
+          "http://127.0.0.1:57072",
+          "http://127.0.0.1:57072"
+        ],
+        "outside": [],
+        "frameBeforeFcp": {
+          "t": 989.3,
+          "linkCount": 5,
+          "disclosureVisible": true,
+          "navHeight": 281,
+          "topicsTop": 644,
+          "width": 390
+        },
+        "frameAfterFcp": {
+          "t": 1072.6,
+          "linkCount": 5,
+          "disclosureVisible": true,
+          "navHeight": 281,
+          "topicsTop": 644,
+          "width": 390
+        },
+        "cls": 0
+      },
+      "missing": [],
+      "scriptless": {
+        "visibleLinks": 5,
+        "navHeight": 281,
+        "mobileNativeWorks": true
+      },
+      "functional": {
+        "opensWithTap": true,
+        "closesWithTap": true,
+        "tapShifts": [
+          {
+            "ms": 3643.39999999851,
+            "value": 0.1238617083036009,
+            "input": true,
+            "phase": "tap",
+            "nodes": [
+              "faq-topics",
+              "faq-permalink"
+            ]
+          },
+          {
+            "ms": 3808.5999999996275,
+            "value": 0.1238617083036009,
+            "input": true,
+            "phase": "tap",
+            "nodes": [
+              "faq-topics",
+              "faq-permalink"
+            ]
+          }
+        ],
+        "tapClsWithoutRecentInput": 0,
+        "triggerByTab": true,
+        "opensWithEnter": true,
+        "closesWithSpace": true,
+        "navByTab": true,
+        "anchorTarget": true,
+        "focusOnTarget": true,
+        "closedAfterChoice": true,
+        "interactiveShifts": [
+          {
+            "ms": 4058.5,
+            "value": 0.1238617083036009,
+            "input": true,
+            "phase": "keyboard",
+            "nodes": [
+              "faq-topics",
+              "faq-permalink"
+            ]
+          },
+          {
+            "ms": 4114.0999999996275,
+            "value": 0.1238617083036009,
+            "input": true,
+            "phase": "keyboard",
+            "nodes": [
+              "faq-topics",
+              "faq-permalink"
+            ]
+          },
+          {
+            "ms": 4154.299999998882,
+            "value": 0.1238617083036009,
+            "input": true,
+            "phase": "keyboard",
+            "nodes": [
+              "faq-topics",
+              "faq-permalink"
+            ]
+          },
+          {
+            "ms": 4291.799999998882,
+            "value": 0.21079993797222746,
+            "input": true,
+            "phase": "keyboard",
+            "nodes": [
+              "faq-topics"
+            ]
+          }
+        ],
+        "keyClsWithoutRecentInput": 0,
+        "questionKeyboardOpen": true,
+        "questionKeyboardClose": true,
+        "resize": [
+          {
+            "linkCount": 5,
+            "disclosureVisible": true,
+            "navHeight": 166,
+            "topicsTop": 578,
+            "width": 621
+          },
+          {
+            "linkCount": 0,
+            "disclosureVisible": true,
+            "navHeight": 56,
+            "topicsTop": 395,
+            "width": 620
+          }
+        ],
+        "directHashOpens": true,
+        "directHashInViewport": true,
+        "deepLinkMissing": []
+      }
+    },
+    {
+      "variant": "candidate",
+      "round": 1,
+      "width": 390,
+      "dpr": 3,
+      "cold": {
+        "s": [],
+        "m": [],
+        "frames": [
+          {
+            "t": 862.6,
+            "linkCount": 0,
+            "disclosureVisible": true,
+            "navHeight": 56,
+            "topicsTop": 419,
+            "width": 390
+          },
+          {
+            "t": 1112.5,
+            "linkCount": 0,
+            "disclosureVisible": true,
+            "navHeight": 56,
+            "topicsTop": 419,
+            "width": 390
+          },
+          {
+            "t": 1145.9,
+            "linkCount": 0,
+            "disclosureVisible": true,
+            "navHeight": 56,
+            "topicsTop": 419,
+            "width": 390
+          }
+        ],
+        "fcp": 860,
+        "stable": {
+          "linkCount": 0,
+          "disclosureVisible": true,
+          "navHeight": 56,
+          "topicsTop": 419,
+          "width": 390
+        },
+        "groups": [
+          [
+            "group-connection",
+            "Подключение"
+          ],
+          [
+            "group-plans",
+            "Тарифы и услуги"
+          ],
+          [
+            "group-equipment",
+            "Оборудование и ТВ"
+          ],
+          [
+            "group-account",
+            "Оплата и личный кабинет"
+          ],
+          [
+            "group-support",
+            "Неполадки и поддержка"
+          ]
+        ],
+        "questions": [
+          [
+            "question-connection-1",
+            "Как узнать, можно ли подключить Дом.ру по моему адресу?"
+          ],
+          [
+            "question-connection-2",
+            "Что делать, если моего адреса нет в списке?"
+          ],
+          [
+            "question-connection-3",
+            "Как подготовиться к подключению?"
+          ],
+          [
+            "question-plans-1",
+            "Где посмотреть тарифы для моего города?"
+          ],
+          [
+            "question-plans-2",
+            "Можно ли выбрать интернет без телевидения?"
+          ],
+          [
+            "question-plans-3",
+            "На что обратить внимание при выборе тарифа?"
+          ],
+          [
+            "question-equipment-1",
+            "Как понять, подойдёт ли мой роутер?"
+          ],
+          [
+            "question-equipment-2",
+            "Нужна ли приставка для просмотра телевидения?"
+          ],
+          [
+            "question-equipment-3",
+            "Где узнать состав ТВ-пакета?"
+          ],
+          [
+            "question-account-1",
+            "Как войти в личный кабинет?"
+          ],
+          [
+            "question-account-2",
+            "Где проверить баланс и способы оплаты?"
+          ],
+          [
+            "question-account-3",
+            "К кому обратиться с вопросом по списанию?"
+          ],
+          [
+            "question-support-1",
+            "Что проверить, если интернет не работает?"
+          ],
+          [
+            "question-support-2",
+            "Как проверить скорость интернета?"
+          ],
+          [
+            "question-support-3",
+            "Куда обращаться действующему абоненту?"
+          ]
+        ],
+        "sources": [
+          "http://127.0.0.1:57073",
+          "http://127.0.0.1:57073",
+          "http://127.0.0.1:57073",
+          "http://127.0.0.1:57073",
+          "http://127.0.0.1:57073",
+          "http://127.0.0.1:57073",
+          "http://127.0.0.1:57073",
+          "http://127.0.0.1:57073"
+        ],
+        "outside": [],
+        "frameBeforeFcp": null,
+        "frameAfterFcp": {
+          "t": 862.6,
+          "linkCount": 0,
+          "disclosureVisible": true,
+          "navHeight": 56,
+          "topicsTop": 419,
+          "width": 390
+        },
+        "cls": 0
+      },
+      "missing": [],
+      "scriptless": {
+        "visibleLinks": 0,
+        "navHeight": 56,
+        "mobileNativeWorks": true
+      },
+      "functional": {
+        "opensWithTap": true,
+        "closesWithTap": true,
+        "tapShifts": [
+          {
+            "ms": 3694.39999999851,
+            "value": 0.1238617083036009,
+            "input": true,
+            "phase": "tap",
+            "nodes": [
+              "faq-topics",
+              "faq-permalink"
+            ]
+          },
+          {
+            "ms": 3890.7999999988824,
+            "value": 0.1238617083036009,
+            "input": true,
+            "phase": "tap",
+            "nodes": [
+              "faq-topics",
+              "faq-permalink"
+            ]
+          }
+        ],
+        "tapClsWithoutRecentInput": 0,
+        "triggerByTab": true,
+        "opensWithEnter": true,
+        "closesWithSpace": true,
+        "navByTab": true,
+        "anchorTarget": true,
+        "focusOnTarget": true,
+        "closedAfterChoice": true,
+        "interactiveShifts": [
+          {
+            "ms": 4142.5999999996275,
+            "value": 0.1238617083036009,
+            "input": true,
+            "phase": "keyboard",
+            "nodes": [
+              "faq-topics",
+              "faq-permalink"
+            ]
+          },
+          {
+            "ms": 4213.199999999255,
+            "value": 0.1238617083036009,
+            "input": true,
+            "phase": "keyboard",
+            "nodes": [
+              "faq-topics",
+              "faq-permalink"
+            ]
+          },
+          {
+            "ms": 4267.199999999255,
+            "value": 0.1238617083036009,
+            "input": true,
+            "phase": "keyboard",
+            "nodes": [
+              "faq-topics",
+              "faq-permalink"
+            ]
+          },
+          {
+            "ms": 4396.5999999996275,
+            "value": 0.21079993797222746,
+            "input": true,
+            "phase": "keyboard",
+            "nodes": [
+              "faq-topics"
+            ]
+          }
+        ],
+        "keyClsWithoutRecentInput": 0,
+        "questionKeyboardOpen": true,
+        "questionKeyboardClose": true,
+        "resize": [
+          {
+            "linkCount": 5,
+            "disclosureVisible": false,
+            "navHeight": 166,
+            "topicsTop": 578,
+            "width": 621
+          },
+          {
+            "linkCount": 0,
+            "disclosureVisible": true,
+            "navHeight": 56,
+            "topicsTop": 395,
+            "width": 620
+          }
+        ],
+        "directHashOpens": true,
+        "directHashInViewport": true,
+        "deepLinkMissing": []
+      }
+    },
+    {
+      "variant": "baseline",
+      "round": 1,
+      "width": 620,
+      "dpr": 2,
+      "cold": {
+        "s": [
+          {
+            "ms": 1402.300000000745,
+            "value": 0.1350310808382561,
+            "input": true,
+            "phase": "cold",
+            "nodes": [
+              "faq-topics"
+            ]
+          }
+        ],
+        "m": [
+          {
+            "t": 1386.800000000745,
+            "attribute": "open",
+            "opened": false,
+            "phase": "cold"
+          }
+        ],
+        "frames": [
+          {
+            "t": 983,
+            "linkCount": 5,
+            "disclosureVisible": true,
+            "navHeight": 281,
+            "topicsTop": 620,
+            "width": 620
+          },
+          {
+            "t": 1116.3,
+            "linkCount": 5,
+            "disclosureVisible": true,
+            "navHeight": 281,
+            "topicsTop": 620,
+            "width": 620
+          },
+          {
+            "t": 1133,
+            "linkCount": 5,
+            "disclosureVisible": true,
+            "navHeight": 281,
+            "topicsTop": 620,
+            "width": 620
+          }
+        ],
+        "fcp": 920,
+        "stable": {
+          "linkCount": 0,
+          "disclosureVisible": true,
+          "navHeight": 56,
+          "topicsTop": 395,
+          "width": 620
+        },
+        "groups": [
+          [
+            "group-connection",
+            "Подключение"
+          ],
+          [
+            "group-plans",
+            "Тарифы и услуги"
+          ],
+          [
+            "group-equipment",
+            "Оборудование и ТВ"
+          ],
+          [
+            "group-account",
+            "Оплата и личный кабинет"
+          ],
+          [
+            "group-support",
+            "Неполадки и поддержка"
+          ]
+        ],
+        "questions": [
+          [
+            "question-connection-1",
+            "Как узнать, можно ли подключить Дом.ру по моему адресу?"
+          ],
+          [
+            "question-connection-2",
+            "Что делать, если моего адреса нет в списке?"
+          ],
+          [
+            "question-connection-3",
+            "Как подготовиться к подключению?"
+          ],
+          [
+            "question-plans-1",
+            "Где посмотреть тарифы для моего города?"
+          ],
+          [
+            "question-plans-2",
+            "Можно ли выбрать интернет без телевидения?"
+          ],
+          [
+            "question-plans-3",
+            "На что обратить внимание при выборе тарифа?"
+          ],
+          [
+            "question-equipment-1",
+            "Как понять, подойдёт ли мой роутер?"
+          ],
+          [
+            "question-equipment-2",
+            "Нужна ли приставка для просмотра телевидения?"
+          ],
+          [
+            "question-equipment-3",
+            "Где узнать состав ТВ-пакета?"
+          ],
+          [
+            "question-account-1",
+            "Как войти в личный кабинет?"
+          ],
+          [
+            "question-account-2",
+            "Где проверить баланс и способы оплаты?"
+          ],
+          [
+            "question-account-3",
+            "К кому обратиться с вопросом по списанию?"
+          ],
+          [
+            "question-support-1",
+            "Что проверить, если интернет не работает?"
+          ],
+          [
+            "question-support-2",
+            "Как проверить скорость интернета?"
+          ],
+          [
+            "question-support-3",
+            "Куда обращаться действующему абоненту?"
+          ]
+        ],
+        "sources": [
+          "http://127.0.0.1:57072",
+          "http://127.0.0.1:57072",
+          "http://127.0.0.1:57072",
+          "http://127.0.0.1:57072",
+          "http://127.0.0.1:57072",
+          "http://127.0.0.1:57072",
+          "http://127.0.0.1:57072",
+          "http://127.0.0.1:57072"
+        ],
+        "outside": [],
+        "frameBeforeFcp": null,
+        "frameAfterFcp": {
+          "t": 983,
+          "linkCount": 5,
+          "disclosureVisible": true,
+          "navHeight": 281,
+          "topicsTop": 620,
+          "width": 620
+        },
+        "cls": 0
+      },
+      "missing": [],
+      "scriptless": {
+        "visibleLinks": 5,
+        "navHeight": 281,
+        "mobileNativeWorks": true
+      },
+      "functional": {
+        "opensWithTap": true,
+        "closesWithTap": true,
+        "tapShifts": [
+          {
+            "ms": 3280.199999999255,
+            "value": 0.1350310808382561,
+            "input": true,
+            "phase": "tap",
+            "nodes": [
+              "faq-topics"
+            ]
+          },
+          {
+            "ms": 3455.0999999996275,
+            "value": 0.1350310808382561,
+            "input": true,
+            "phase": "tap",
+            "nodes": [
+              "faq-topics"
+            ]
+          }
+        ],
+        "tapClsWithoutRecentInput": 0,
+        "triggerByTab": true,
+        "opensWithEnter": true,
+        "closesWithSpace": true,
+        "navByTab": true,
+        "anchorTarget": true,
+        "focusOnTarget": true,
+        "closedAfterChoice": true,
+        "interactiveShifts": [
+          {
+            "ms": 3640,
+            "value": 0.1350310808382561,
+            "input": true,
+            "phase": "keyboard",
+            "nodes": [
+              "faq-topics"
+            ]
+          },
+          {
+            "ms": 3704.9000000003725,
+            "value": 0.1350310808382561,
+            "input": true,
+            "phase": "keyboard",
+            "nodes": [
+              "faq-topics"
+            ]
+          },
+          {
+            "ms": 3747.5,
+            "value": 0.1350310808382561,
+            "input": true,
+            "phase": "keyboard",
+            "nodes": [
+              "faq-topics"
+            ]
+          },
+          {
+            "ms": 3837.800000000745,
+            "value": 0.21684855497695543,
+            "input": true,
+            "phase": "keyboard",
+            "nodes": [
+              "faq-topics"
+            ]
+          }
+        ],
+        "keyClsWithoutRecentInput": 0,
+        "questionKeyboardOpen": true,
+        "questionKeyboardClose": true,
+        "resize": [
+          {
+            "linkCount": 5,
+            "disclosureVisible": true,
+            "navHeight": 166,
+            "topicsTop": 578,
+            "width": 621
+          },
+          {
+            "linkCount": 0,
+            "disclosureVisible": true,
+            "navHeight": 56,
+            "topicsTop": 395,
+            "width": 620
+          }
+        ],
+        "directHashOpens": true,
+        "directHashInViewport": true,
+        "deepLinkMissing": []
+      }
+    },
+    {
+      "variant": "candidate",
+      "round": 1,
+      "width": 620,
+      "dpr": 2,
+      "cold": {
+        "s": [],
+        "m": [],
+        "frames": [
+          {
+            "t": 959.8,
+            "linkCount": 0,
+            "disclosureVisible": true,
+            "navHeight": 56,
+            "topicsTop": 395,
+            "width": 620
+          },
+          {
+            "t": 1159.7,
+            "linkCount": 0,
+            "disclosureVisible": true,
+            "navHeight": 56,
+            "topicsTop": 395,
+            "width": 620
+          }
+        ],
+        "fcp": 944,
+        "stable": {
+          "linkCount": 0,
+          "disclosureVisible": true,
+          "navHeight": 56,
+          "topicsTop": 395,
+          "width": 620
+        },
+        "groups": [
+          [
+            "group-connection",
+            "Подключение"
+          ],
+          [
+            "group-plans",
+            "Тарифы и услуги"
+          ],
+          [
+            "group-equipment",
+            "Оборудование и ТВ"
+          ],
+          [
+            "group-account",
+            "Оплата и личный кабинет"
+          ],
+          [
+            "group-support",
+            "Неполадки и поддержка"
+          ]
+        ],
+        "questions": [
+          [
+            "question-connection-1",
+            "Как узнать, можно ли подключить Дом.ру по моему адресу?"
+          ],
+          [
+            "question-connection-2",
+            "Что делать, если моего адреса нет в списке?"
+          ],
+          [
+            "question-connection-3",
+            "Как подготовиться к подключению?"
+          ],
+          [
+            "question-plans-1",
+            "Где посмотреть тарифы для моего города?"
+          ],
+          [
+            "question-plans-2",
+            "Можно ли выбрать интернет без телевидения?"
+          ],
+          [
+            "question-plans-3",
+            "На что обратить внимание при выборе тарифа?"
+          ],
+          [
+            "question-equipment-1",
+            "Как понять, подойдёт ли мой роутер?"
+          ],
+          [
+            "question-equipment-2",
+            "Нужна ли приставка для просмотра телевидения?"
+          ],
+          [
+            "question-equipment-3",
+            "Где узнать состав ТВ-пакета?"
+          ],
+          [
+            "question-account-1",
+            "Как войти в личный кабинет?"
+          ],
+          [
+            "question-account-2",
+            "Где проверить баланс и способы оплаты?"
+          ],
+          [
+            "question-account-3",
+            "К кому обратиться с вопросом по списанию?"
+          ],
+          [
+            "question-support-1",
+            "Что проверить, если интернет не работает?"
+          ],
+          [
+            "question-support-2",
+            "Как проверить скорость интернета?"
+          ],
+          [
+            "question-support-3",
+            "Куда обращаться действующему абоненту?"
+          ]
+        ],
+        "sources": [
+          "http://127.0.0.1:57073",
+          "http://127.0.0.1:57073",
+          "http://127.0.0.1:57073",
+          "http://127.0.0.1:57073",
+          "http://127.0.0.1:57073",
+          "http://127.0.0.1:57073",
+          "http://127.0.0.1:57073",
+          "http://127.0.0.1:57073"
+        ],
+        "outside": [],
+        "frameBeforeFcp": null,
+        "frameAfterFcp": {
+          "t": 959.8,
+          "linkCount": 0,
+          "disclosureVisible": true,
+          "navHeight": 56,
+          "topicsTop": 395,
+          "width": 620
+        },
+        "cls": 0
+      },
+      "missing": [],
+      "scriptless": {
+        "visibleLinks": 0,
+        "navHeight": 56,
+        "mobileNativeWorks": true
+      },
+      "functional": {
+        "opensWithTap": true,
+        "closesWithTap": true,
+        "tapShifts": [
+          {
+            "ms": 3128.89999999851,
+            "value": 0.1350310808382561,
+            "input": true,
+            "phase": "tap",
+            "nodes": [
+              "faq-topics"
+            ]
+          },
+          {
+            "ms": 3262.5,
+            "value": 0.1350310808382561,
+            "input": true,
+            "phase": "tap",
+            "nodes": [
+              "faq-topics"
+            ]
+          }
+        ],
+        "tapClsWithoutRecentInput": 0,
+        "triggerByTab": true,
+        "opensWithEnter": true,
+        "closesWithSpace": true,
+        "navByTab": true,
+        "anchorTarget": true,
+        "focusOnTarget": true,
+        "closedAfterChoice": true,
+        "interactiveShifts": [
+          {
+            "ms": 3413.39999999851,
+            "value": 0.1350310808382561,
+            "input": true,
+            "phase": "keyboard",
+            "nodes": [
+              "faq-topics"
+            ]
+          },
+          {
+            "ms": 3459,
+            "value": 0.1350310808382561,
+            "input": true,
+            "phase": "keyboard",
+            "nodes": [
+              "faq-topics"
+            ]
+          },
+          {
+            "ms": 3496.5999999996275,
+            "value": 0.1350310808382561,
+            "input": true,
+            "phase": "keyboard",
+            "nodes": [
+              "faq-topics"
+            ]
+          },
+          {
+            "ms": 3579.89999999851,
+            "value": 0.21684855497695543,
+            "input": true,
+            "phase": "keyboard",
+            "nodes": [
+              "faq-topics"
+            ]
+          }
+        ],
+        "keyClsWithoutRecentInput": 0,
+        "questionKeyboardOpen": true,
+        "questionKeyboardClose": true,
+        "resize": [
+          {
+            "linkCount": 5,
+            "disclosureVisible": false,
+            "navHeight": 166,
+            "topicsTop": 578,
+            "width": 621
+          },
+          {
+            "linkCount": 0,
+            "disclosureVisible": true,
+            "navHeight": 56,
+            "topicsTop": 395,
+            "width": 620
+          }
+        ],
+        "directHashOpens": true,
+        "directHashInViewport": true,
+        "deepLinkMissing": []
+      }
+    },
+    {
+      "variant": "baseline",
+      "round": 1,
+      "width": 621,
+      "dpr": 2,
+      "cold": {
+        "s": [],
+        "m": [
+          {
+            "t": 1636.5999999996275,
+            "attribute": "open",
+            "opened": true,
+            "phase": "cold"
+          }
+        ],
+        "frames": [
+          {
+            "t": 993.2,
+            "linkCount": 5,
+            "disclosureVisible": true,
+            "navHeight": 166,
+            "topicsTop": 578,
+            "width": 621
+          },
+          {
+            "t": 1209.9,
+            "linkCount": 5,
+            "disclosureVisible": true,
+            "navHeight": 166,
+            "topicsTop": 578,
+            "width": 621
+          },
+          {
+            "t": 1309.8,
+            "linkCount": 5,
+            "disclosureVisible": true,
+            "navHeight": 166,
+            "topicsTop": 578,
+            "width": 621
+          }
+        ],
+        "fcp": 980,
+        "stable": {
+          "linkCount": 5,
+          "disclosureVisible": true,
+          "navHeight": 166,
+          "topicsTop": 578,
+          "width": 621
+        },
+        "groups": [
+          [
+            "group-connection",
+            "Подключение"
+          ],
+          [
+            "group-plans",
+            "Тарифы и услуги"
+          ],
+          [
+            "group-equipment",
+            "Оборудование и ТВ"
+          ],
+          [
+            "group-account",
+            "Оплата и личный кабинет"
+          ],
+          [
+            "group-support",
+            "Неполадки и поддержка"
+          ]
+        ],
+        "questions": [
+          [
+            "question-connection-1",
+            "Как узнать, можно ли подключить Дом.ру по моему адресу?"
+          ],
+          [
+            "question-connection-2",
+            "Что делать, если моего адреса нет в списке?"
+          ],
+          [
+            "question-connection-3",
+            "Как подготовиться к подключению?"
+          ],
+          [
+            "question-plans-1",
+            "Где посмотреть тарифы для моего города?"
+          ],
+          [
+            "question-plans-2",
+            "Можно ли выбрать интернет без телевидения?"
+          ],
+          [
+            "question-plans-3",
+            "На что обратить внимание при выборе тарифа?"
+          ],
+          [
+            "question-equipment-1",
+            "Как понять, подойдёт ли мой роутер?"
+          ],
+          [
+            "question-equipment-2",
+            "Нужна ли приставка для просмотра телевидения?"
+          ],
+          [
+            "question-equipment-3",
+            "Где узнать состав ТВ-пакета?"
+          ],
+          [
+            "question-account-1",
+            "Как войти в личный кабинет?"
+          ],
+          [
+            "question-account-2",
+            "Где проверить баланс и способы оплаты?"
+          ],
+          [
+            "question-account-3",
+            "К кому обратиться с вопросом по списанию?"
+          ],
+          [
+            "question-support-1",
+            "Что проверить, если интернет не работает?"
+          ],
+          [
+            "question-support-2",
+            "Как проверить скорость интернета?"
+          ],
+          [
+            "question-support-3",
+            "Куда обращаться действующему абоненту?"
+          ]
+        ],
+        "sources": [
+          "http://127.0.0.1:57072",
+          "http://127.0.0.1:57072",
+          "http://127.0.0.1:57072",
+          "http://127.0.0.1:57072",
+          "http://127.0.0.1:57072",
+          "http://127.0.0.1:57072",
+          "http://127.0.0.1:57072",
+          "http://127.0.0.1:57072"
+        ],
+        "outside": [],
+        "frameBeforeFcp": null,
+        "frameAfterFcp": {
+          "t": 993.2,
+          "linkCount": 5,
+          "disclosureVisible": true,
+          "navHeight": 166,
+          "topicsTop": 578,
+          "width": 621
+        },
+        "cls": 0
+      },
+      "missing": [],
+      "scriptless": {
+        "visibleLinks": 5,
+        "navHeight": 166,
+        "mobileNativeWorks": null
+      },
+      "functional": {
+        "navByTab": true,
+        "anchorTarget": true,
+        "focusOnTarget": true,
+        "interactiveShifts": [],
+        "keyClsWithoutRecentInput": 0,
+        "questionKeyboardOpen": true,
+        "questionKeyboardClose": true,
+        "resize": [
+          {
+            "linkCount": 0,
+            "disclosureVisible": true,
+            "navHeight": 56,
+            "topicsTop": 395,
+            "width": 620
+          },
+          {
+            "linkCount": 5,
+            "disclosureVisible": true,
+            "navHeight": 166,
+            "topicsTop": 578,
+            "width": 621
+          }
+        ],
+        "directHashOpens": true,
+        "directHashInViewport": true,
+        "deepLinkMissing": []
+      }
+    },
+    {
+      "variant": "candidate",
+      "round": 1,
+      "width": 621,
+      "dpr": 2,
+      "cold": {
+        "s": [],
+        "m": [],
+        "frames": [
+          {
+            "t": 962.2,
+            "linkCount": 5,
+            "disclosureVisible": false,
+            "navHeight": 166,
+            "topicsTop": 578,
+            "width": 621
+          },
+          {
+            "t": 1178.8,
+            "linkCount": 5,
+            "disclosureVisible": false,
+            "navHeight": 166,
+            "topicsTop": 578,
+            "width": 621
+          },
+          {
+            "t": 1345.5,
+            "linkCount": 5,
+            "disclosureVisible": false,
+            "navHeight": 166,
+            "topicsTop": 578,
+            "width": 621
+          }
+        ],
+        "fcp": 952,
+        "stable": {
+          "linkCount": 5,
+          "disclosureVisible": false,
+          "navHeight": 166,
+          "topicsTop": 578,
+          "width": 621
+        },
+        "groups": [
+          [
+            "group-connection",
+            "Подключение"
+          ],
+          [
+            "group-plans",
+            "Тарифы и услуги"
+          ],
+          [
+            "group-equipment",
+            "Оборудование и ТВ"
+          ],
+          [
+            "group-account",
+            "Оплата и личный кабинет"
+          ],
+          [
+            "group-support",
+            "Неполадки и поддержка"
+          ]
+        ],
+        "questions": [
+          [
+            "question-connection-1",
+            "Как узнать, можно ли подключить Дом.ру по моему адресу?"
+          ],
+          [
+            "question-connection-2",
+            "Что делать, если моего адреса нет в списке?"
+          ],
+          [
+            "question-connection-3",
+            "Как подготовиться к подключению?"
+          ],
+          [
+            "question-plans-1",
+            "Где посмотреть тарифы для моего города?"
+          ],
+          [
+            "question-plans-2",
+            "Можно ли выбрать интернет без телевидения?"
+          ],
+          [
+            "question-plans-3",
+            "На что обратить внимание при выборе тарифа?"
+          ],
+          [
+            "question-equipment-1",
+            "Как понять, подойдёт ли мой роутер?"
+          ],
+          [
+            "question-equipment-2",
+            "Нужна ли приставка для просмотра телевидения?"
+          ],
+          [
+            "question-equipment-3",
+            "Где узнать состав ТВ-пакета?"
+          ],
+          [
+            "question-account-1",
+            "Как войти в личный кабинет?"
+          ],
+          [
+            "question-account-2",
+            "Где проверить баланс и способы оплаты?"
+          ],
+          [
+            "question-account-3",
+            "К кому обратиться с вопросом по списанию?"
+          ],
+          [
+            "question-support-1",
+            "Что проверить, если интернет не работает?"
+          ],
+          [
+            "question-support-2",
+            "Как проверить скорость интернета?"
+          ],
+          [
+            "question-support-3",
+            "Куда обращаться действующему абоненту?"
+          ]
+        ],
+        "sources": [
+          "http://127.0.0.1:57073",
+          "http://127.0.0.1:57073",
+          "http://127.0.0.1:57073",
+          "http://127.0.0.1:57073",
+          "http://127.0.0.1:57073",
+          "http://127.0.0.1:57073",
+          "http://127.0.0.1:57073",
+          "http://127.0.0.1:57073"
+        ],
+        "outside": [],
+        "frameBeforeFcp": null,
+        "frameAfterFcp": {
+          "t": 962.2,
+          "linkCount": 5,
+          "disclosureVisible": false,
+          "navHeight": 166,
+          "topicsTop": 578,
+          "width": 621
+        },
+        "cls": 0
+      },
+      "missing": [],
+      "scriptless": {
+        "visibleLinks": 5,
+        "navHeight": 166,
+        "mobileNativeWorks": null
+      },
+      "functional": {
+        "navByTab": true,
+        "anchorTarget": true,
+        "focusOnTarget": true,
+        "interactiveShifts": [],
+        "keyClsWithoutRecentInput": 0,
+        "questionKeyboardOpen": true,
+        "questionKeyboardClose": true,
+        "resize": [
+          {
+            "linkCount": 0,
+            "disclosureVisible": true,
+            "navHeight": 56,
+            "topicsTop": 395,
+            "width": 620
+          },
+          {
+            "linkCount": 5,
+            "disclosureVisible": false,
+            "navHeight": 166,
+            "topicsTop": 578,
+            "width": 621
+          }
+        ],
+        "directHashOpens": true,
+        "directHashInViewport": true,
+        "deepLinkMissing": []
+      }
+    },
+    {
+      "variant": "baseline",
+      "round": 1,
+      "width": 1440,
+      "dpr": 1,
+      "cold": {
+        "s": [],
+        "m": [
+          {
+            "t": 1609,
+            "attribute": "open",
+            "opened": true,
+            "phase": "cold"
+          }
+        ],
+        "frames": [
+          {
+            "t": 1037.9,
+            "linkCount": 5,
+            "disclosureVisible": true,
+            "navHeight": 256,
+            "topicsTop": 327,
+            "width": 1440
+          },
+          {
+            "t": 1171.2,
+            "linkCount": 5,
+            "disclosureVisible": true,
+            "navHeight": 256,
+            "topicsTop": 327,
+            "width": 1440
+          }
+        ],
+        "fcp": 956,
+        "stable": {
+          "linkCount": 5,
+          "disclosureVisible": true,
+          "navHeight": 256,
+          "topicsTop": 327,
+          "width": 1440
+        },
+        "groups": [
+          [
+            "group-connection",
+            "Подключение"
+          ],
+          [
+            "group-plans",
+            "Тарифы и услуги"
+          ],
+          [
+            "group-equipment",
+            "Оборудование и ТВ"
+          ],
+          [
+            "group-account",
+            "Оплата и личный кабинет"
+          ],
+          [
+            "group-support",
+            "Неполадки и поддержка"
+          ]
+        ],
+        "questions": [
+          [
+            "question-connection-1",
+            "Как узнать, можно ли подключить Дом.ру по моему адресу?"
+          ],
+          [
+            "question-connection-2",
+            "Что делать, если моего адреса нет в списке?"
+          ],
+          [
+            "question-connection-3",
+            "Как подготовиться к подключению?"
+          ],
+          [
+            "question-plans-1",
+            "Где посмотреть тарифы для моего города?"
+          ],
+          [
+            "question-plans-2",
+            "Можно ли выбрать интернет без телевидения?"
+          ],
+          [
+            "question-plans-3",
+            "На что обратить внимание при выборе тарифа?"
+          ],
+          [
+            "question-equipment-1",
+            "Как понять, подойдёт ли мой роутер?"
+          ],
+          [
+            "question-equipment-2",
+            "Нужна ли приставка для просмотра телевидения?"
+          ],
+          [
+            "question-equipment-3",
+            "Где узнать состав ТВ-пакета?"
+          ],
+          [
+            "question-account-1",
+            "Как войти в личный кабинет?"
+          ],
+          [
+            "question-account-2",
+            "Где проверить баланс и способы оплаты?"
+          ],
+          [
+            "question-account-3",
+            "К кому обратиться с вопросом по списанию?"
+          ],
+          [
+            "question-support-1",
+            "Что проверить, если интернет не работает?"
+          ],
+          [
+            "question-support-2",
+            "Как проверить скорость интернета?"
+          ],
+          [
+            "question-support-3",
+            "Куда обращаться действующему абоненту?"
+          ]
+        ],
+        "sources": [
+          "http://127.0.0.1:57072",
+          "http://127.0.0.1:57072",
+          "http://127.0.0.1:57072",
+          "http://127.0.0.1:57072",
+          "http://127.0.0.1:57072",
+          "http://127.0.0.1:57072",
+          "http://127.0.0.1:57072",
+          "http://127.0.0.1:57072"
+        ],
+        "outside": [],
+        "frameBeforeFcp": null,
+        "frameAfterFcp": {
+          "t": 1037.9,
+          "linkCount": 5,
+          "disclosureVisible": true,
+          "navHeight": 256,
+          "topicsTop": 327,
+          "width": 1440
+        },
+        "cls": 0
+      },
+      "missing": [],
+      "scriptless": {
+        "visibleLinks": 5,
+        "navHeight": 256,
+        "mobileNativeWorks": null
+      },
+      "functional": {
+        "navByTab": true,
+        "anchorTarget": true,
+        "focusOnTarget": true,
+        "interactiveShifts": [],
+        "keyClsWithoutRecentInput": 0,
+        "questionKeyboardOpen": true,
+        "questionKeyboardClose": true,
+        "resize": [
+          {
+            "linkCount": 0,
+            "disclosureVisible": true,
+            "navHeight": 56,
+            "topicsTop": 395,
+            "width": 620
+          },
+          {
+            "linkCount": 5,
+            "disclosureVisible": true,
+            "navHeight": 166,
+            "topicsTop": 578,
+            "width": 621
+          }
+        ],
+        "directHashOpens": true,
+        "directHashInViewport": true,
+        "deepLinkMissing": []
+      }
+    },
+    {
+      "variant": "candidate",
+      "round": 1,
+      "width": 1440,
+      "dpr": 1,
+      "cold": {
+        "s": [],
+        "m": [],
+        "frames": [
+          {
+            "t": 970.9,
+            "linkCount": 5,
+            "disclosureVisible": false,
+            "navHeight": 256,
+            "topicsTop": 327,
+            "width": 1440
+          },
+          {
+            "t": 1154.3,
+            "linkCount": 5,
+            "disclosureVisible": false,
+            "navHeight": 256,
+            "topicsTop": 327,
+            "width": 1440
+          },
+          {
+            "t": 1287.5,
+            "linkCount": 5,
+            "disclosureVisible": false,
+            "navHeight": 256,
+            "topicsTop": 327,
+            "width": 1440
+          }
+        ],
+        "fcp": 968,
+        "stable": {
+          "linkCount": 5,
+          "disclosureVisible": false,
+          "navHeight": 256,
+          "topicsTop": 327,
+          "width": 1440
+        },
+        "groups": [
+          [
+            "group-connection",
+            "Подключение"
+          ],
+          [
+            "group-plans",
+            "Тарифы и услуги"
+          ],
+          [
+            "group-equipment",
+            "Оборудование и ТВ"
+          ],
+          [
+            "group-account",
+            "Оплата и личный кабинет"
+          ],
+          [
+            "group-support",
+            "Неполадки и поддержка"
+          ]
+        ],
+        "questions": [
+          [
+            "question-connection-1",
+            "Как узнать, можно ли подключить Дом.ру по моему адресу?"
+          ],
+          [
+            "question-connection-2",
+            "Что делать, если моего адреса нет в списке?"
+          ],
+          [
+            "question-connection-3",
+            "Как подготовиться к подключению?"
+          ],
+          [
+            "question-plans-1",
+            "Где посмотреть тарифы для моего города?"
+          ],
+          [
+            "question-plans-2",
+            "Можно ли выбрать интернет без телевидения?"
+          ],
+          [
+            "question-plans-3",
+            "На что обратить внимание при выборе тарифа?"
+          ],
+          [
+            "question-equipment-1",
+            "Как понять, подойдёт ли мой роутер?"
+          ],
+          [
+            "question-equipment-2",
+            "Нужна ли приставка для просмотра телевидения?"
+          ],
+          [
+            "question-equipment-3",
+            "Где узнать состав ТВ-пакета?"
+          ],
+          [
+            "question-account-1",
+            "Как войти в личный кабинет?"
+          ],
+          [
+            "question-account-2",
+            "Где проверить баланс и способы оплаты?"
+          ],
+          [
+            "question-account-3",
+            "К кому обратиться с вопросом по списанию?"
+          ],
+          [
+            "question-support-1",
+            "Что проверить, если интернет не работает?"
+          ],
+          [
+            "question-support-2",
+            "Как проверить скорость интернета?"
+          ],
+          [
+            "question-support-3",
+            "Куда обращаться действующему абоненту?"
+          ]
+        ],
+        "sources": [
+          "http://127.0.0.1:57073",
+          "http://127.0.0.1:57073",
+          "http://127.0.0.1:57073",
+          "http://127.0.0.1:57073",
+          "http://127.0.0.1:57073",
+          "http://127.0.0.1:57073",
+          "http://127.0.0.1:57073",
+          "http://127.0.0.1:57073"
+        ],
+        "outside": [],
+        "frameBeforeFcp": null,
+        "frameAfterFcp": {
+          "t": 970.9,
+          "linkCount": 5,
+          "disclosureVisible": false,
+          "navHeight": 256,
+          "topicsTop": 327,
+          "width": 1440
+        },
+        "cls": 0
+      },
+      "missing": [],
+      "scriptless": {
+        "visibleLinks": 5,
+        "navHeight": 256,
+        "mobileNativeWorks": null
+      },
+      "functional": {
+        "navByTab": true,
+        "anchorTarget": true,
+        "focusOnTarget": true,
+        "interactiveShifts": [],
+        "keyClsWithoutRecentInput": 0,
+        "questionKeyboardOpen": true,
+        "questionKeyboardClose": true,
+        "resize": [
+          {
+            "linkCount": 0,
+            "disclosureVisible": true,
+            "navHeight": 56,
+            "topicsTop": 395,
+            "width": 620
+          },
+          {
+            "linkCount": 5,
+            "disclosureVisible": false,
+            "navHeight": 166,
+            "topicsTop": 578,
+            "width": 621
+          }
+        ],
+        "directHashOpens": true,
+        "directHashInViewport": true,
+        "deepLinkMissing": []
+      }
+    }
+  ],
+  "setup": {
+    "latencyMs": 150,
+    "downloadBytesPerSec": 200000,
+    "uploadBytesPerSec": 93750,
+    "cpuSlowdown": 4,
+    "cache": "disabled",
+    "height": 844
+  },
+  "browser": "145.0.7632.6",
+  "failures": []
+}

@@ -47,7 +47,13 @@ export function renderFaqPage(content: FaqPageContent, site: Parameters<typeof r
   </section>`).join('');
   return `<div class="faq-page" data-faq-page>
     <header class="faq-intro">${breadcrumbs}<h1>${escape(content.h1)}</h1><p>${escape(content.intro)}</p></header>
-    <div class="faq-grid"><nav class="faq-index" aria-label="Темы вопросов"><details data-faq-topics open><summary>Темы вопросов ${indicator}</summary><ul>${navigation}</ul></details></nav><div class="faq-topics">${sections}</div></div>
+    <div class="faq-grid">
+      <nav class="faq-index" aria-label="Темы вопросов">
+        <details class="faq-index-mobile" data-faq-topics><summary>Темы вопросов ${indicator}</summary><ul>${navigation}</ul></details>
+        <div class="faq-index-wide"><p>Темы вопросов</p><ul>${navigation}</ul></div>
+      </nav>
+      <div class="faq-topics">${sections}</div>
+    </div>
     ${renderCityContacts(content.contacts, site, options)}
   </div>`;
 }

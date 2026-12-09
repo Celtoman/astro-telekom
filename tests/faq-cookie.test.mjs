@@ -131,6 +131,14 @@ test('Astro builds FAQ, Schema and the shared cookie notice from the selected sn
   const schema = JSON.parse(rawSchema.childNodes[0].value);
   assert.equal(schema['@graph'][0].mainEntity.length, 15);
   assert.equal(nodes.filter(node => node.tagName === 'details' && attr(node, 'class') === 'faq-question').length, 15);
+  const mobileIndex = nodes.find(node => node.tagName === 'details' && attr(node, 'data-faq-topics') !== undefined);
+  assert.ok(mobileIndex);
+  assert.equal(attr(mobileIndex, 'open'), undefined);
+  const wideIndex = nodes.find(node => attr(node, 'class') === 'faq-index-wide');
+  const topicLinks = index => index.childNodes.find(node => node.tagName === 'ul').childNodes
+    .filter(node => node.tagName === 'li').map(node => attr(node.childNodes.find(child => child.tagName === 'a'), 'href'));
+  assert.ok(topicLinks(mobileIndex).length > 0);
+  assert.deepEqual(topicLinks(mobileIndex), topicLinks(wideIndex));
   assert.match(faq, /data-cookie-notice/);
   assert.match(faq, /\/politika-obrabotki-faylov-kuki/);
   assert.match(await readFile(join(fixture.dist, 'sitemap-pages.xml'), 'utf8'), /<loc>https:\/\/partner.example.test\/faq<\/loc>/);
