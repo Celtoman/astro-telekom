@@ -96,7 +96,7 @@ export class DomruProfileCatalog {
   private readonly byLocality = new Map<string, ParsedProfile[]>();
   private readonly fallbackByRegion = new Map<string, ParsedProfile>();
 
-  constructor(source: string) {
+  constructor(source: string, private readonly localityProfileKeys: ReadonlyMap<string, string> = new Map()) {
     const lines = source.replace(/^\uFEFF/u, '').split(/\r?\n/u).filter((line) => line.trim());
     if (lines.shift()?.trim().toLowerCase() !== 'city;region;origin;providerid;referer;fallback') {
       throw new Error('Dom.ru profile catalog has an invalid header');
@@ -148,8 +148,12 @@ export class DomruProfileCatalog {
     const localityKey = normalizeDomruLocality(location.locality);
     const regionKey = normalizeDomruRegion(location.region);
     if (regionKey) {
-      const exact = this.byLocation.get(`${regionKey}|${localityKey}`);
+      const key = `${regionKey}|${localityKey}`;
+      const exact = this.byLocation.get(key);
       if (exact) return publicProfile(exact, false);
+      const localityProfileKey = this.localityProfileKeys.get(key);
+      const localityProfile = localityProfileKey ? this.byLocation.get(localityProfileKey) : undefined;
+      if (localityProfile) return publicProfile(localityProfile, true);
     }
     const localityProfiles = this.byLocality.get(localityKey) || [];
     const signatures = new Set(localityProfiles.map(profileSignature));
@@ -172,5 +176,15 @@ export class DomruProfileCatalog {
   }
 }
 
+// Profiles approved for these localities in #699. Other cities use the published catalog.
+const novosibirsk = profileKey('Новосибирская область', 'Новосибирск');
+const tyumen = profileKey('Тюменская область', 'Тюмень');
+const localityProfiles = new Map([
+  [profileKey('Новосибирская область', 'Бердск'), novosibirsk],
+  [profileKey('Новосибирская область', 'Искитим'), novosibirsk],
+  [profileKey('Новосибирская область', 'Кольцово'), novosibirsk],
+  [profileKey('Новосибирская область', 'Обь'), novosibirsk],
+  [profileKey('Тюменская область', 'Заводоуковск'), tyumen],
+]);
 const catalogPath = join(__dirname, 'assets', 'domru-city-profiles.csv');
-export const defaultDomruProfileCatalog = new DomruProfileCatalog(readFileSync(catalogPath, 'utf8'));
+export const defaultDomruProfileCatalog = new DomruProfileCatalog(readFileSync(catalogPath, 'utf8'), localityProfiles);

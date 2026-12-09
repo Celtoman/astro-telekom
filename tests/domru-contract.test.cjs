@@ -113,10 +113,27 @@ test('Dom.ru contract check rejects HTML and ambiguous JSON instead of reporting
   });
 });
 
+test('Dom.ru contract check sends the approved profile of the supported locality', async () => {
+  await withEnvironment(kazanProfile, async () => {
+    for (const [location, origin, providerId] of [
+      [{ city: 'Бердск', region: 'Новосибирская область' }, 'https://nsk.dom.ru', '24'],
+      [{ city: 'Заводоуковск', region: 'Тюменская область' }, 'https://tmn.dom.ru', '50'],
+    ]) {
+      let headers;
+      global.fetch = async (_, options) => { headers = options.headers; return Response.json({ contacts: [] }); };
+      const result = await new DomruContractService().check('79270000000', location);
+      assert.equal(result.status, 'NOT_FOUND');
+      assert.equal(headers.origin, origin);
+      assert.equal(headers.providerid, providerId);
+      assert.equal(headers.referer, origin + '/');
+    }
+  });
+});
+
 test('Dom.ru contract check distinguishes a missing endpoint from a missing profile without calling fetch', async () => {
   for (const [configuration, location, message] of [
     [{}, kazanLocation, 'Не настроен адрес API проверки договора Дом.ру'],
-    [kazanProfile, { city: 'Бердск', region: 'Новосибирская область' }, 'Для адреса заявки не найден профиль проверки договора Дом.ру'],
+    [kazanProfile, { city: 'Неподтверждённый город', region: 'Новосибирская область' }, 'Для адреса заявки не найден профиль проверки договора Дом.ру'],
   ]) {
     await withEnvironment(configuration, async () => {
       global.fetch = async () => assert.fail('fetch must not be called');

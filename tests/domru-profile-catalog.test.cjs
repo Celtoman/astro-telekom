@@ -43,11 +43,26 @@ test('Dom.ru profile catalog recognizes the published names of Udmurtia and Chuv
   }
 });
 
-test('Dom.ru profile catalog leaves cities without a permitted regional profile unresolved', () => {
-  for (const city of ['Бердск', 'Искитим', 'Кольцово', 'Обь']) {
-    assert.equal(defaultDomruProfileCatalog.resolve({ city, region: 'Новосибирская область' }), null);
+test('Dom.ru profile catalog selects approved profiles for the five additional localities', () => {
+  for (const [region, cities, profileCity, providerId] of [
+    ['Новосибирская область', ['Бердск', 'Искитим', 'Кольцово', 'Обь'], 'Новосибирск', '24'],
+    ['Тюменская область', ['Заводоуковск'], 'Тюмень', '50'],
+  ]) {
+    for (const city of cities) {
+      const profile = defaultDomruProfileCatalog.resolve({ city, region });
+      assert.equal(profile?.city, profileCity, city);
+      assert.equal(profile.providerId, providerId);
+      assert.equal(profile.fallbackUsed, true);
+    }
   }
-  assert.equal(defaultDomruProfileCatalog.resolve({ city: 'Заводоуковск', region: 'Тюменская область' }), null);
+  assert.equal(defaultDomruProfileCatalog.resolve({ settlement: 'Кольцово', region: 'Новосибирская' })?.providerId, '24');
+});
+
+test('Dom.ru profile catalog does not extrapolate the approvals to another locality or region', () => {
+  assert.equal(defaultDomruProfileCatalog.resolve({ city: 'Неподтверждённый город', region: 'Новосибирская область' }), null);
+  assert.equal(defaultDomruProfileCatalog.resolve({ city: 'Неподтверждённый город', region: 'Тюменская область' }), null);
+  assert.equal(defaultDomruProfileCatalog.resolve({ city: 'Кольцово', region: 'Неизвестный регион' }), null);
+  assert.equal(defaultDomruProfileCatalog.resolve({ city: 'Заводоуковск' }), null);
 });
 
 test('Dom.ru location extraction follows city, federal region, settlement priority', () => {
