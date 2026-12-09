@@ -133,6 +133,7 @@ export class LeadDeliveryService implements OnModuleDestroy {
         processingStatus: 'PENDING', deliveryDueAt: { lte: now }, deliveryNextAttempt: { gt: 0 },
         OR: [
           { deliveryRetryBasis: 'OPERATOR_VERIFIED_ABSENT', deliveryNextRetryNumber: 1 },
+          { deliveryRetryBasis: 'MANUAL_FIRST_SEND', deliveryNextAttempt: 1, deliveryNextRetryNumber: 1 },
           { deliveryRetryBasis: 'PRE_CONNECT_FAILURE', deliveryNextRetryNumber: { in: [2, 3] } },
         ],
         ...(cursor ? { AND: [{ OR: [
@@ -187,12 +188,13 @@ export class LeadDeliveryService implements OnModuleDestroy {
       pending.deliveryAttempts = { none: externalChannels };
     } else {
       const due = lead.deliveryDueAt;
+      const manualFirst = !previous && !!lead.duplicateReviewStartedAt && lead.deliveryRetryBasis === 'MANUAL_FIRST_SEND' && lead.deliveryNextRetryNumber === 1;
       const verified = lead.deliveryRetryBasis === 'OPERATOR_VERIFIED_ABSENT' && lead.deliveryNextRetryNumber === 1;
       const recoverable = lead.deliveryRetryBasis === 'PRE_CONNECT_FAILURE' && previous?.channel === 'API'
         && previous.status === 'FAILED' && previous.error === 'TARIFNIK_CONNECT_REFUSED'
         && previous.nextAttemptAt?.getTime() === due?.getTime()
         && (lead.deliveryNextRetryNumber === 2 || lead.deliveryNextRetryNumber === 3);
-      if (!due || lead.deliveryNextAttempt !== (previous?.attemptNumber ?? 0) + 1 || !(verified || recoverable)) {
+      if (!due || lead.deliveryNextAttempt !== (previous?.attemptNumber ?? 0) + 1 || !(manualFirst || verified || recoverable)) {
         const status = previous?.channel === 'EMAIL' ? 'DELIVERY_EMAIL_OUTCOME_UNKNOWN' : 'DELIVERY_API_OUTCOME_UNKNOWN';
         await this.prisma.lead.updateMany({ where: pending, data: { processingStatus: status, ...emptyIntent } });
         return { skipped: true, reason: 'delivery_requires_verification' };
@@ -276,7 +278,7 @@ export class LeadDeliveryService implements OnModuleDestroy {
         let attemptData: Prisma.LeadDeliveryAttemptUpdateInput;
         switch (outcome.kind) {
           case 'accepted':
-            leadData = { processingStatus: 'DELIVERED', externalLeadId: outcome.id, externalStatus: outcome.status };
+            leadData = { processingStatus: 'DELIVERED', externalLeadId: outcome.id, externalStatus: outcome.status, deliveryConfirmedAt: new Date() };
             attemptData = { status: 'SUCCEEDED', response: outcome.response };
             break;
           case 'unknown':

@@ -43,6 +43,7 @@ export function AdminShell({ apiUrl, user, active, children, initialSites }: {
 export function AdminShellLayout({ apiUrl, user, active, children, initialSites }: {
   apiUrl: string; user: Administrator | null; active: AdminSection; children: ReactNode; initialSites?: InitialSiteSummary[]
 }) {
+  const journal = active === "leads"
   const activeGroup = activeNavigationGroup(adminNavigation, active)
   const [sidebarExpanded, setSidebarExpanded] = useState(true)
   const [expandedGroups, setExpandedGroups] = useState<Set<string>>(() => new Set(activeGroup ? [activeGroup] : []))
@@ -81,7 +82,7 @@ export function AdminShellLayout({ apiUrl, user, active, children, initialSites 
       })) return
 
       event.preventDefault()
-      if (window.matchMedia("(max-width: 1023px)").matches) {
+      if (journal || window.matchMedia("(max-width: 1023px)").matches) {
         setMobileOpen((current) => !current)
       } else {
         setSidebarExpanded((current) => {
@@ -94,7 +95,7 @@ export function AdminShellLayout({ apiUrl, user, active, children, initialSites 
 
     window.addEventListener("keydown", handleKeyDown)
     return () => window.removeEventListener("keydown", handleKeyDown)
-  }, [])
+  }, [journal])
 
   function setDesktopSidebarExpanded(expanded: boolean) {
     setSidebarExpanded(expanded)
@@ -125,8 +126,8 @@ export function AdminShellLayout({ apiUrl, user, active, children, initialSites 
   return (
     <>
       <a href="#admin-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-background focus:p-3 focus:ring-3 focus:ring-ring">Перейти к содержимому</a>
-      <div className="min-h-screen bg-muted/30 lg:flex">
-        <aside className={cn("hidden shrink-0 flex-col border-r bg-background transition-[width] duration-200 lg:flex", sidebarExpanded ? "w-60" : "w-12")}>
+      <div data-lead-surface={journal || undefined} className="min-h-screen bg-muted/30 text-foreground lg:flex">
+        {!journal && <aside className={cn("hidden shrink-0 flex-col border-r bg-background transition-[width] duration-200 lg:flex", sidebarExpanded ? "w-60" : "w-12")}>
           <div className={cn("flex items-center gap-2 p-2", !sidebarExpanded && "flex-col")}>
             <a href="/" className={cn("flex min-w-0 items-center gap-3 rounded-lg outline-none focus-visible:ring-3 focus-visible:ring-ring/50", !sidebarExpanded && "justify-center")} aria-label="Дом.ру — обзор админки">
               <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary font-heading font-semibold text-primary-foreground">д</span>
@@ -139,28 +140,28 @@ export function AdminShellLayout({ apiUrl, user, active, children, initialSites 
           <div className="flex-1 overflow-y-auto p-2">
             <AdminNavigation active={active} collapsed={!sidebarExpanded} expandedGroups={expandedGroups} onGroupOpenChange={setGroupOpen} />
           </div>
-        </aside>
+        </aside>}
 
         <div className="min-w-0 flex-1">
           <header className="flex min-h-16 flex-wrap items-center gap-2 border-b bg-background px-4 py-2 sm:gap-4 sm:px-6">
             <div className="flex min-w-0 flex-1 items-center gap-3">
-                <Button className="min-h-11 min-w-11 lg:hidden" size="icon" variant="outline" aria-label="Открыть меню" title="Открыть меню (Ctrl+B)" onClick={() => setMobileOpen(true)}>
+                <Button className={cn("min-h-11 min-w-11", !journal && "lg:hidden")} size="icon" variant={journal ? "ghost" : "outline"} aria-label="Открыть меню" title="Открыть меню (Ctrl+B)" onClick={() => setMobileOpen(true)}>
                   <Menu />
                 </Button>
-              <div className="min-w-0"><p className="text-sm font-medium">Администратор</p><p className="truncate text-xs text-muted-foreground">{user?.email ?? "Проверяем доступ…"}</p></div>
+              {journal ? <div className="flex items-center gap-3"><a href="/" className="text-xl font-bold tracking-tight">Дом.ру</a><span className="hidden border-l pl-3 text-sm text-muted-foreground sm:block">Администрирование</span></div> : <div className="min-w-0"><p className="text-sm font-medium">Администратор</p><p className="truncate text-xs text-muted-foreground">{user?.email ?? "Проверяем доступ…"}</p></div>}
             </div>
-            <div className="order-3 flex w-full flex-wrap items-center gap-2 sm:order-none sm:w-auto">
+            {!journal && <div className="order-3 flex w-full flex-wrap items-center gap-2 sm:order-none sm:w-auto">
               {user ? <PublicationIndicator key={`${user.id}:${publicationScope(active)}`} apiUrl={apiUrl} editorial={publicationScope(active)==='editorial'} initialSites={initialSites} /> : null}
               <Button asChild variant={['news','news-categories','pages-news','pages-not-found'].includes(active)?'outline':'default'} className="min-h-11"><a href={active === "publication" ? "#publication-launch" : "/publication"}><CloudUpload data-icon="inline-start" />{['news','news-categories','pages-news','pages-not-found'].includes(active)?'Публикация других разделов':'Опубликовать изменения'}</a></Button>
-            </div>
+            </div>}
             <Button variant="outline" onClick={() => void logout()}><LogOut data-icon="inline-start" /><span className="hidden sm:inline">Выйти</span><span className="sr-only sm:hidden">Выйти</span></Button>
           </header>
           <main id="admin-content" tabIndex={-1}>{children}</main>
         </div>
       </div>
 
-      <ModalOverlay isDismissable isOpen={mobileOpen} onOpenChange={setMobileOpen} className="fixed inset-0 bg-foreground/35 backdrop-blur-xs lg:hidden">
-        <Modal className="fixed inset-y-0 left-0 w-72 max-w-[85vw] border-r bg-background p-2 shadow-xl lg:hidden">
+      <ModalOverlay isDismissable isOpen={mobileOpen} onOpenChange={setMobileOpen} data-lead-surface={journal || undefined} className={cn("fixed inset-0 z-50 bg-black/35 backdrop-blur-xs", !journal && "lg:hidden")}>
+        <Modal className={cn("fixed inset-y-0 left-0 w-72 max-w-[85vw] border-r bg-background p-2 text-foreground shadow-xl", !journal && "lg:hidden")}>
         <Dialog className="flex h-full flex-col outline-none">
           <Heading slot="title" className="sr-only">Навигация админки</Heading>
           <Text slot="description" className="sr-only">Выберите раздел административного интерфейса.</Text>

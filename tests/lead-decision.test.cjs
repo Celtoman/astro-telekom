@@ -332,3 +332,11 @@ test('a late subscriber response cannot overwrite a decision held by a replaceme
   assert.equal(f.calls.delivery, 0);
   assert.equal(f.calls.events.filter(event => event.type === 'ROUTE_DECISION').length, 0);
 });
+
+test('a manually admitted duplicate waits after a negative subscriber check', async () => {
+  const f = fixture(undefined, { duplicateReviewStartedAt: new Date() });
+  assert.equal((await f.service.process('lead-1', 1)).status, 'AWAITING_MANUAL_SEND');
+  assert.equal(f.calls.delivery, 0);
+  assert.equal((await f.service.process('lead-1', 1)).skipped, true);
+  assert.equal(f.calls.contract, 1);
+});

@@ -1,7 +1,9 @@
-import { useCallback, useEffect, useState, type ReactNode } from "react"
-import { CircleAlert, Inbox, RefreshCw, Save, Search } from "lucide-react"
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
+import { Ban, CheckCircle2, CircleAlert, Download, Inbox, RefreshCw, Search, SlidersHorizontal, TriangleAlert, X } from "lucide-react"
+import { Dialog, Heading, Modal, ModalOverlay } from "react-aria-components"
+import { outcomeLabels, outcomeReasonLabels, stageLabels, deliveryLabels } from "../../../api/src/lead-journal-labels"
 import { AdminApiError, requestJson, requestSession } from "../lib/admin-api.mjs"
-import { sourcePresentation, statusOptions, statusPresentation, type StatusKind } from "../lib/status-presentation.mjs"
+import { statusPresentation, type StatusKind } from "../lib/status-presentation.mjs"
 import { AdminShell } from "./AdminShell"
 import { FilterResetButton } from "./FilterResetButton"
 import { ServerPagination } from "./ServerPagination"
@@ -10,7 +12,7 @@ import { StatusBadge } from "./StatusBadge"
 import { Alert, AlertDescription, AlertTitle } from "./ui/alert"
 import { Button } from "./ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "./ui/card"
-import { Field, FieldDescription, FieldGroup, FieldLabel } from "./ui/field"
+import { Field, FieldLabel } from "./ui/field"
 import { Input } from "./ui/input"
 import { Skeleton } from "./ui/skeleton"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "./ui/table"
@@ -55,9 +57,7 @@ interface AttributionSnapshot {
 }
 interface LeadSummary {
   id: string
-  name?: string
   phone: string
-  email?: string
   address?: string
   source?: string
   reasonCode?: string | null
@@ -86,8 +86,14 @@ interface LeadSummary {
 }
 interface LeadDetail extends LeadSummary {
   attributionSnapshot?: AttributionSnapshot | null
-  site: { id: string; name: string; slug: string }
-  addressCheck?: { status: string }
+  actions: {canSend:boolean;canRecheck:boolean;canResolve:boolean;requiresBasis:boolean;restriction:string|null}
+  subscriberCheck: {status:string;message?:string|null;checkedAt:string|null;contactCount?:number|null;contracts?:{maskedId:string;addresses:string[]}[]}
+  sourceLead: {id:string; phone:string; address:string|null; updatedAt:string; createdAt:string; processingStatus:string;externalLeadId:string|null}|null
+  reviewResolution:string|null
+  reviewResolvedAt:string|null
+  addressCheck?: { status: string; address: string; createdAt: string }
+  consentVersion?: string | null
+  consentAcceptedAt?: string | null
   contractResult?: Record<string, unknown>
   apiResult?: Record<string, unknown>
   configurationSnapshot?: ConfigurationSnapshot | null
@@ -119,9 +125,9 @@ const reviewLabels: Record<ReviewOutcome, string> = {
 }
 
 interface LeadPage {
-  items: LeadSummary[]
+  items: {id:string; phone:string;address:string|null;createdAt:string;processingStatus:string;outcome:string;outcomeReason:string;delivery:string;notificationFailed:boolean;externalLeadId:string|null;reviewResolution:string|null}[]
   pageInfo: { limit: number; total: number; hasNextPage: boolean; nextCursor: string | null }
-  summary: { total: number; new: number; pending: number; attention: number }
+  periodSummary:{received:number; counts:Record<string,number>; byReason:Record<string,number>;notificationFailed:number}
 }
 
 type ScreenState =
@@ -135,24 +141,39 @@ type DetailState =
   | { status: "error"; message: string }
   | { status: "ready"; lead: LeadDetail }
 
-const leadStatusOptions = statusOptions("leadStatus", ["NEW", "IN_PROGRESS", "CALL_LATER", "CONNECTED", "REJECTED"])
+const metrics = [
+  { key: "", label: "Поступило", icon: Inbox, tone: "bg-slate-100 text-slate-600" },
+  { key: "accepted", label: "Принял Tarifnik", icon: CheckCircle2, tone: "bg-emerald-50 text-emerald-700" },
+  { key: "blocked", label: "Заблокировано", icon: Ban, tone: "bg-rose-50 text-rose-700" },
+  { key: "review", label: "Требуют проверки", icon: TriangleAlert, tone: "bg-amber-50 text-amber-700" },
+] as const
 
-const dateFormatter = new Intl.DateTimeFormat("ru-RU", { dateStyle: "short", timeStyle: "short" })
-
-function recordText(record: Record<string, unknown> | undefined, key: string) {
-  const value = record?.[key]
-  if (typeof value === "string" || typeof value === "number") return String(value)
-  if (typeof value === "boolean") return value ? "Да" : "Нет"
-  return "—"
+function phoneLabel(phone: string) {
+  const match = phone.replace(/\D/g, "").match(/^[78](\d{3})(\d{3})(\d{2})(\d{2})$/)
+  return match ? `+7 (${match[1]}) ${match[2]}-${match[3]}-${match[4]}` : phone
 }
+
+function JournalStatus({ tone, children }: { tone: string; children: ReactNode }) {
+  const colors: Record<string, string> = {
+    accepted: "bg-emerald-50 text-emerald-800", review: "bg-amber-50 text-amber-900",
+    processing: "bg-blue-50 text-blue-800", blocked: "bg-rose-50 text-rose-900",
+  }
+  return <span className={`inline-flex max-w-full items-baseline gap-1.5 rounded-md px-2 py-1 text-[12px] leading-4 font-medium ${colors[tone] || "bg-muted text-secondary-foreground"}`}>
+    <span aria-hidden="true" className="size-1.5 shrink-0 self-center rounded-full bg-current" />{children}
+  </span>
+}
+
+function moscowDay(offset=0) {
+  return new Date(Date.now()+3*3600000-offset*86400000).toISOString().slice(0,10)
+}
+const selectClass="h-10 min-w-0 max-w-full rounded-md border border-input bg-background px-2 text-sm"
+const blockedReasons=["duplicate_phone","duplicate_address","duplicate_unknown","subscriber","invalid_phone","no_coverage","non_sales"]
+
+const dateFormatter = new Intl.DateTimeFormat("ru-RU", { dateStyle: "short", timeStyle: "short", timeZone:"Europe/Moscow" })
 
 function presentationText(kind: StatusKind, value: unknown, fallback = "Неизвестный статус") {
   const presentation = statusPresentation(kind, value)
   return presentation.known ? presentation.label : fallback
-}
-
-function sourcePresentationText(value: unknown) {
-  return typeof value === "string" && value ? sourcePresentation(value).label : ""
 }
 
 function reasonRouteExplanation(route: string | null | undefined, version: number | null | undefined) {
@@ -164,6 +185,7 @@ function reasonRouteExplanation(route: string | null | undefined, version: numbe
 }
 
 function decisionEventTitle(event: LeadDecisionEvent) {
+  if(event.type==="MANUAL_REVIEW") return ({recheck:"Повторная проверка дубля",send:"Ручная отправка в Tarifnik",resolve:"Завершено без передачи"} as Record<string,string>)[event.outcome]||"Ручной разбор"
   if (event.type === "DELIVERY_RECONCILIATION") return "Сверка доставки · " + (reviewLabels[event.outcome as ReviewOutcome] ?? "Результат не распознан")
   if (event.type === "PHONE_CHECK") return `Проверка телефона · попытка ${event.attemptNumber ?? "—"}`
   if (event.type === "SUBSCRIBER_CHECK") return "Проверка действующего абонента"
@@ -174,6 +196,7 @@ function decisionEventTitle(event: LeadDecisionEvent) {
 }
 
 function decisionEventExplanation(event: LeadDecisionEvent) {
+  if(event.type==="MANUAL_REVIEW")return typeof event.evidence?.reason==="string" ? event.evidence.reason : "Решение владельца"
   const evidence = event.evidence || {}
   if (event.type === "DELIVERY_RECONCILIATION") {
     const parts = [presentationText("deliveryChannel", evidence.channel, "Канал не указан")]
@@ -221,8 +244,24 @@ export function LeadsApp({ apiUrl }: { apiUrl: string }) {
   const [selectedLeadId, setSelectedLeadId] = useState("")
   const [search, setSearch] = useState("")
   const [searchQuery, setSearchQuery] = useState("")
-  const [statusFilter, setStatusFilter] = useState<"ALL" | LeadStatus>("ALL")
-  const [needsAttention, setNeedsAttention] = useState(false)
+  const [quick, setQuick] = useState({ outcome: "", reason: "", failed: false })
+  const [period, setPeriod] = useState(() => ({ from: moscowDay(6), to: moscowDay() }))
+  const [dates, setDates] = useState(period)
+  const [stage, setStage] = useState("")
+  const [delivery, setDelivery] = useState("")
+  const [filtersOpen, setFiltersOpen] = useState(false)
+  const [summaryOpen, setSummaryOpen] = useState(true)
+  const [sort, setSort] = useState("desc")
+  const [tab, setTab] = useState("Обработка")
+  const [sourceReturn, setSourceReturn] = useState("")
+  const [exporting, setExporting] = useState(false)
+  const [basis, setBasis] = useState("")
+  const [intent, setIntent] = useState("")
+  const detailVersion = useRef(0)
+  const dirty = useRef(false)
+  const journalHeading = useRef<HTMLHeadingElement>(null)
+  const opener = useRef<HTMLElement | null>(null)
+
   const [reasonFilter, setReasonFilter] = useState("ALL")
   const [leadPage, setLeadPage] = useState<LeadPage | null>(null)
   const [cursorStack, setCursorStack] = useState([""])
@@ -230,9 +269,7 @@ export function LeadsApp({ apiUrl }: { apiUrl: string }) {
   const [listRevision, setListRevision] = useState(0)
   const [listBusy, setListBusy] = useState(true)
   const [listError, setListError] = useState<string | null>(null)
-  const [nextStatus, setNextStatus] = useState<LeadStatus>("NEW")
-  const [comment, setComment] = useState("")
-  const [busy, setBusy] = useState<"status" | "retryDelivery" | "retryNotification" | "retryPhone" | "reanalyzeComment" | null>(null)
+  const [busy, setBusy] = useState<string | null>(null)
   const [actionError, setActionError] = useState<string | null>(null)
 
   const handleError = useCallback((caught: unknown, fallback: string) => {
@@ -257,7 +294,9 @@ export function LeadsApp({ apiUrl }: { apiUrl: string }) {
     }
   }, [apiUrl, handleError])
 
-  useEffect(() => { void loadWorkspace() }, [loadWorkspace])
+  useEffect(() => {
+    void loadWorkspace()
+  }, [loadWorkspace])
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
@@ -270,199 +309,743 @@ export function LeadsApp({ apiUrl }: { apiUrl: string }) {
   function resetFilters() {
     setSearch("")
     setSearchQuery("")
-    setStatusFilter("ALL")
+    setQuick({ outcome: "", reason: "", failed: false })
+    setStage("")
+    setDelivery("")
     setReasonFilter("ALL")
-    setNeedsAttention(false)
+
     setCursorStack([""])
   }
 
   const currentCursor = cursorStack[cursorStack.length - 1]
+  const query = new URLSearchParams({ ...period, sort })
+  if (searchQuery) query.set("q", searchQuery)
+  if (stage) query.set("stage", stage)
+  if (delivery) query.set("delivery", delivery)
+  if (reasonFilter !== "ALL") query.set("reasonCode", reasonFilter)
+  if (quick.outcome) query.set("outcome", quick.outcome)
+  if (quick.reason) query.set("outcomeReason", quick.reason)
+  if (quick.failed) query.set("notificationFailed", "true")
+  const filterString = query.toString()
   useEffect(() => {
     let active = true
-    const params = new URLSearchParams({ limit: String(pageSize) })
-    if (searchQuery) params.set("q", searchQuery)
-    if (statusFilter !== "ALL") params.set("status", statusFilter)
-    if (reasonFilter !== "ALL") params.set("reasonCode", reasonFilter)
-    if (needsAttention) params.set("needsAttention", "true")
+    const params = new URLSearchParams(filterString)
+    params.set("limit", String(pageSize))
     if (currentCursor) params.set("cursor", currentCursor)
     setListBusy(true)
     setListError(null)
     void requestJson<LeadPage>(apiUrl, `/crm/leads?${params.toString()}`)
-      .then((page) => { if (active) setLeadPage(page) })
+      .then((page) => {
+        if (active) {
+          setLeadPage(page)
+          if (currentCursor && !page.items.length) setCursorStack([""])
+        }
+      })
       .catch((caught: unknown) => {
         if (!active) return
         const message = handleError(caught, "Журнал заявок не загружен")
         if (message) setListError(message)
       })
-      .finally(() => { if (active) setListBusy(false) })
-    return () => { active = false }
-  }, [apiUrl, currentCursor, handleError, listRevision, pageSize, searchQuery, statusFilter, reasonFilter, needsAttention])
+      .finally(() => {
+        if (active) setListBusy(false)
+      })
+    return () => {
+      active = false
+    }
+  }, [apiUrl, currentCursor, handleError, listRevision, pageSize, filterString])
 
+  // Keep the result of an asynchronous check visible while its card is open.
+  const processingLead = detail.status === "ready" &&
+    ["DECISION_PENDING", "DECISION_RUNNING", "PHONE_CHECK_RETRY", "PENDING"].includes(detail.lead.processingStatus)
+    ? detail.lead : null
+  useEffect(() => {
+    if (!processingLead || busy) return
+    const version = detailVersion.current
+    let cancelled = false
+    let timer: number
+    const current = () => !cancelled && detailVersion.current === version
+    async function refresh(id: string) {
+      try {
+        if (!dirty.current && document.visibilityState === "visible") {
+          const updated = await requestJson<LeadDetail>(apiUrl, "/crm/leads/" + encodeURIComponent(id) + "/journal")
+          if (current() && !dirty.current && updated.updatedAt !== processingLead?.updatedAt) {
+            setDetail({ status: "ready", lead: updated })
+            setListRevision((v) => v + 1)
+            return
+          }
+        }
+      } catch (error) {
+        if (current() && error instanceof AdminApiError && error.status === 401) handleError(error, "Требуется вход")
+      }
+      if (current()) timer = window.setTimeout(() => void refresh(id), 5000)
+    }
+    timer = window.setTimeout(() => void refresh(processingLead.id), 5000)
+    return () => { cancelled = true; window.clearTimeout(timer) }
+  }, [apiUrl, busy, handleError, processingLead])
+
+  function activate(outcome = "", reason = "", failed = false) {
+    setQuick({ outcome, reason, failed })
+    setCursorStack([""])
+  }
+  function selectPeriod(from: string, to: string) {
+    setPeriod({ from, to })
+    setDates({ from, to })
+    setCursorStack([""])
+  }
+  function canLeave() {
+    return !busy && (!dirty.current || window.confirm("Отменить несохранённый ввод?"))
+  }
   async function loadDetail(id: string) {
+    const version = ++detailVersion.current
     setSelectedLeadId(id)
     setDetail({ status: "loading" })
     setActionError(null)
+    setTab("Обработка")
+    dirty.current = false
+    setBasis("")
+    setIntent("")
     try {
-      const lead = await requestJson<LeadDetail>(apiUrl, `/crm/leads/${encodeURIComponent(id)}`)
-      setDetail({ status: "ready", lead })
-      setNextStatus(lead.status)
-      setComment("")
-    } catch (caught: unknown) {
-      const message = handleError(caught, "Карточка не загружена")
+      const lead = await requestJson<LeadDetail>(apiUrl, "/crm/leads/" + encodeURIComponent(id) + "/journal")
+      if (version === detailVersion.current) setDetail({ status: "ready", lead })
+    } catch (error) {
+      if (version !== detailVersion.current) return
+      const message = handleError(error, "Карточка не загружена")
       if (message) setDetail({ status: "error", message })
     }
   }
-
-  async function updateStatus() {
-    if (detail.status !== "ready" || nextStatus === detail.lead.status) return
-    setBusy("status")
+  function closeDetail() {
+    if (!canLeave()) return
+    detailVersion.current++
+    dirty.current = false
+    setSelectedLeadId("")
+    setSourceReturn("")
+    setDetail({ status: "idle" })
+    requestAnimationFrame(() =>
+      (opener.current?.isConnected ? opener.current : journalHeading.current)?.focus({ preventScroll: true }),
+    )
+  }
+  async function command(path: string, body: Record<string, unknown> = {}) {
+    if (detail.status !== "ready" || busy) return
+    const { id, updatedAt, sourceLead } = detail.lead
+    setBusy(path)
     setActionError(null)
     try {
-      await requestJson(apiUrl, `/crm/leads/${encodeURIComponent(selectedLeadId)}/status`, {
-        method: "PATCH",
-        body: { status: nextStatus, comment: comment.trim() || undefined },
+      await requestJson(apiUrl, "/crm/leads/" + encodeURIComponent(id) + "/" + path, {
+        method: "POST",
+        body: {
+          ...(path.startsWith("duplicate-review/") ||
+          path === "review/resolve" ||
+          path === "retry-delivery" ||
+          path === "reconcile-delivery"
+            ? { expectedUpdatedAt: updatedAt }
+            : {}),
+          ...(sourceLead && path.startsWith("duplicate-review/")
+            ? { expectedSourceUpdatedAt: sourceLead.updatedAt }
+            : {}),
+          ...body,
+        },
       })
-      const lead = await requestJson<LeadDetail>(apiUrl, `/crm/leads/${encodeURIComponent(selectedLeadId)}`)
-      setListRevision((value) => value + 1)
-      setDetail({ status: "ready", lead })
-      setNextStatus(lead.status)
-      setComment("")
-    } catch (caught: unknown) {
-      const message = handleError(caught, "Статус не изменен")
-      if (message) setActionError(message)
+      setListRevision((v) => v + 1)
+      await loadDetail(id)
+    } catch (error) {
+      if (error instanceof AdminApiError && error.status === 409) {
+        await loadDetail(id)
+        setListRevision((v) => v + 1)
+      }
+      setActionError(handleError(error, "Не удалось выполнить действие"))
     } finally {
       setBusy(null)
     }
   }
-
-  async function retryDelivery(review?: ReviewInput) {
-    if (detail.status !== "ready") return
-    const { id, updatedAt } = detail.lead
-    setBusy("retryDelivery")
+  async function download() {
+    setExporting(true)
     setActionError(null)
     try {
-      const path = "/crm/leads/" + encodeURIComponent(id)
-      await requestJson(apiUrl, path + (review ? "/reconcile-delivery" : "/retry-delivery"), {
-        method: "POST", body: { expectedUpdatedAt: updatedAt, ...review },
+      const response = await fetch(apiUrl.replace(/\/$/, "") + "/crm/leads/export", {
+        method: "POST",
+        credentials: "include",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(Object.fromEntries(new URLSearchParams(filterString))),
       })
-      const lead = await requestJson<LeadDetail>(apiUrl, path)
-      setListRevision((value) => value + 1)
-      setDetail(previous => previous.status === "ready" && previous.lead.id === id ? { status: "ready", lead } : previous)
-    } catch (caught: unknown) {
-      const message = handleError(caught, "Не удалось сохранить решение по доставке")
-      if (message) setActionError(message)
+      if (response.status === 401) {
+        window.location.replace("/login")
+        return
+      }
+      if (!response.ok) throw new Error("Не удалось сформировать XLSX")
+      const url = URL.createObjectURL(await response.blob()),
+        link = document.createElement("a")
+      link.href = url
+      link.download = "Заявки_" + period.from + "_" + period.to + ".xlsx"
+      link.click()
+      window.setTimeout(() => URL.revokeObjectURL(url), 20000)
+    } catch (error) {
+      setActionError(handleError(error, "Ошибка выгрузки"))
     } finally {
-      setBusy(null)
+      setExporting(false)
     }
   }
-
-  async function retryNotification() {
-    if (detail.status !== "ready") return
-    setBusy("retryNotification")
-    setActionError(null)
-    try {
-      await requestJson(apiUrl, `/crm/leads/${encodeURIComponent(selectedLeadId)}/retry-notification`, { method: "POST" })
-      const lead = await requestJson<LeadDetail>(apiUrl, `/crm/leads/${encodeURIComponent(selectedLeadId)}`)
-      setListRevision((value) => value + 1)
-      setDetail({ status: "ready", lead })
-    } catch (caught: unknown) {
-      const message = handleError(caught, "Повторное оповещение не запущено")
-      if (message) setActionError(message)
-    } finally {
-      setBusy(null)
-    }
-  }
-
-  async function retryPhoneCheck() {
-    if (detail.status !== "ready" || detail.lead.processingStatus !== "PHONE_CHECK_FAILED") return
-    setBusy("retryPhone")
-    setActionError(null)
-    try {
-      await requestJson(apiUrl, `/crm/leads/${encodeURIComponent(selectedLeadId)}/retry-phone-check`, { method: "POST" })
-      await loadDetail(selectedLeadId)
-      setListRevision((value) => value + 1)
-    } catch (caught: unknown) {
-      const message = handleError(caught, "Повторная проверка телефона не запущена")
-      if (message) setActionError(message)
-    } finally {
-      setBusy(null)
-    }
-  }
-
-  async function reanalyzeComment() {
-    if (detail.status !== "ready" || !detail.lead.comment) return
-    setBusy("reanalyzeComment")
-    setActionError(null)
-    try {
-      await requestJson(apiUrl, `/crm/leads/${encodeURIComponent(selectedLeadId)}/reanalyze-comment`, { method: "POST" })
-      await loadDetail(selectedLeadId)
-    } catch (caught: unknown) {
-      const message = handleError(caught, "Повторный анализ комментария не выполнен")
-      if (message) setActionError(message)
-    } finally {
-      setBusy(null)
-    }
-  }
-
   if (state.status === "loading" || (!leadPage && listBusy)) {
-    return <div className="mx-auto flex min-h-screen max-w-7xl flex-col gap-6 p-8" aria-busy="true"><Skeleton className="h-10 w-72" /><Skeleton className="h-64 w-full" /></div>
+    return (
+      <div className="mx-auto flex min-h-screen w-full flex-col gap-6 p-8" aria-busy="true">
+        <Skeleton className="h-10 w-72" />
+        <Skeleton className="h-64 w-full" />
+      </div>
+    )
   }
   if (state.status === "error" || !leadPage) {
     const message = state.status === "error" ? state.message : listError || "Журнал заявок не загружен"
-    return <div className="flex min-h-screen items-center justify-center bg-muted/30 p-6"><Card className="w-full max-w-lg"><CardHeader><CardTitle>Заявки недоступны</CardTitle><CardDescription>Не удалось загрузить рабочий журнал.</CardDescription></CardHeader><CardContent className="flex flex-col gap-4"><Alert variant="destructive"><CircleAlert /><AlertTitle>Ошибка API</AlertTitle><AlertDescription>{message}</AlertDescription></Alert><Button onClick={() => { void loadWorkspace(); setListRevision((value) => value + 1) }}>Повторить</Button></CardContent></Card></div>
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-muted/30 p-6">
+        <Card className="w-full max-w-lg">
+          <CardHeader>
+            <CardTitle>Заявки недоступны</CardTitle>
+            <CardDescription>Не удалось загрузить рабочий журнал.</CardDescription>
+          </CardHeader>
+          <CardContent className="flex flex-col gap-4">
+            <Alert variant="destructive">
+              <CircleAlert />
+              <AlertTitle>Ошибка API</AlertTitle>
+              <AlertDescription>{message}</AlertDescription>
+            </Alert>
+            <Button
+              onClick={() => {
+                void loadWorkspace()
+                setListRevision((value) => value + 1)
+              }}
+            >
+              Повторить
+            </Button>
+          </CardContent>
+        </Card>
+      </div>
+    )
   }
 
-  const newCount = leadPage.summary.new
-  const pendingCount = leadPage.summary.pending
-  const attentionCount = leadPage.summary.attention
-
+  const extraFilters = Number(!!stage) + Number(!!delivery) + Number(reasonFilter !== "ALL")
+  const summary = leadPage.periodSummary
+  const lead = detail.status === "ready" ? detail.lead : null
+  const actionButton = (label: string, path: string, needsBasis: boolean) => (
+    <Button
+      variant={path === "review/resolve" ? "outline" : "default"}
+      disabled={!!busy}
+      onClick={() => {
+        if (needsBasis) {
+          setIntent(path)
+          setBasis(
+            path === "review/resolve" && lead?.processingStatus === "AWAITING_MANUAL_SEND" ? "Подтверждён дубль" : "",
+          )
+          dirty.current = true
+        } else void command(path)
+      }}
+    >
+      {label}
+    </Button>
+  )
   return (
     <AdminShell apiUrl={apiUrl} user={state.user} active="leads">
-      <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 p-6 lg:p-8">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div><h1 className="font-heading text-2xl font-semibold">Заявки</h1><p className="mt-1 text-sm text-muted-foreground">Рабочий журнал обращений и доставки в кол-центр.</p></div>
-          <Button variant="outline" disabled={busy !== null || listBusy} onClick={() => { setListRevision((value) => value + 1); if (selectedLeadId) void loadDetail(selectedLeadId) }}><RefreshCw data-icon="inline-start" />Обновить</Button>
-        </div>
-
-        {actionError ? <Alert variant="destructive"><CircleAlert /><AlertTitle>Операция не выполнена</AlertTitle><AlertDescription>{actionError}</AlertDescription></Alert> : null}
-
-        <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Состояние журнала заявок">
-          <Card size="sm"><CardHeader><CardDescription>Всего заявок</CardDescription><CardTitle>{leadPage.summary.total.toLocaleString("ru-RU")}</CardTitle></CardHeader></Card>
-          <Card size="sm"><CardHeader><CardDescription>Новые</CardDescription><CardTitle>{newCount.toLocaleString("ru-RU")}</CardTitle></CardHeader></Card>
-          <Card size="sm"><CardHeader><CardDescription>Ожидают передачи</CardDescription><CardTitle>{pendingCount.toLocaleString("ru-RU")}</CardTitle></CardHeader></Card>
-          <Card size="sm"><CardHeader><CardDescription>Требуют внимания</CardDescription><CardTitle>{attentionCount.toLocaleString("ru-RU")}</CardTitle><Button size="sm" variant="outline" aria-pressed={needsAttention} onClick={() => { setNeedsAttention(!needsAttention); setCursorStack([""]) }}>{needsAttention ? "Снять фильтр внимания" : "Показать требующие внимания"}</Button></CardHeader></Card>
+      <div className="flex w-full min-w-0 flex-col gap-5 min-h-[calc(100dvh-4rem)] bg-[#f6f7f9] px-3 py-4 sm:px-7 sm:py-7 lg:px-10 lg:py-8">
+        <header className="flex flex-wrap items-center justify-between gap-3">
+          <h1 ref={journalHeading} tabIndex={-1} className="font-heading text-3xl font-bold tracking-tight sm:text-4xl">
+            Заявки
+          </h1>
+          <div className="flex gap-2">
+            <Button variant="ghost" size="icon" aria-label="Обновить журнал" title="Обновить журнал" disabled={listBusy} onClick={() => setListRevision((v) => v + 1)}>
+              <RefreshCw />
+            </Button>
+            <Button
+              variant="outline"
+              disabled={exporting || listBusy || !!listError || !leadPage.pageInfo.total}
+              onClick={() => void download()}
+            >
+              <Download data-icon="inline-start" />{exporting ? "Формируем XLSX…" : "Скачать XLSX · " + leadPage.pageInfo.total}
+            </Button>
+          </div>
+        </header>
+        {actionError && !selectedLeadId && (
+          <Alert variant="destructive">
+            <AlertDescription>{actionError}</AlertDescription>
+          </Alert>
+        )}
+        <section aria-label="Сводка за период" className="space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-base font-semibold">Сводка за период</h2>
+            <button type="button" className="text-xs text-muted-foreground underline-offset-2 hover:underline sm:hidden" aria-controls="journal-summary" aria-expanded={summaryOpen} onClick={() => setSummaryOpen(!summaryOpen)}>{summaryOpen ? "Свернуть" : "Развернуть"}</button>
+            <div className="flex max-w-full flex-wrap items-center gap-0.5 rounded-lg border bg-card p-0.5">
+            {(
+              [
+                ["Сегодня", 0, 0],
+                ["Вчера", 1, 1],
+                ["7 дней", 6, 0],
+                ["30 дней", 29, 0],
+              ] as const
+            ).map(([label, start, end]) => (
+              <Button
+                key={label}
+                size="sm"
+                variant="ghost"
+                className="h-8 px-2.5 text-xs aria-pressed:bg-secondary aria-pressed:font-semibold sm:text-sm"
+                aria-pressed={period.from === moscowDay(start) && period.to === moscowDay(end)}
+                onClick={() => selectPeriod(moscowDay(start), moscowDay(end))}
+              >
+                {label}
+              </Button>
+            ))}
+            <details className="relative">
+              <summary className="cursor-pointer rounded-md px-2 py-1.5 text-xs sm:text-sm">Свои даты</summary>
+              <form
+                className="absolute right-0 z-20 mt-2 grid w-64 gap-3 rounded-lg border bg-card p-3 shadow-lg"
+                onSubmit={(e) => {
+                  e.preventDefault()
+                  selectPeriod(dates.from, dates.to)
+                  e.currentTarget.closest("details")?.removeAttribute("open")
+                }}
+              >
+                <Field>
+                  <FieldLabel>
+                    С
+                    <Input
+                      type="date"
+                      required
+                      max={dates.to}
+                      value={dates.from}
+                      onChange={(e) => setDates({ ...dates, from: e.target.value })}
+                    />
+                  </FieldLabel>
+                </Field>
+                <Field>
+                  <FieldLabel>
+                    По
+                    <Input
+                      type="date"
+                      required
+                      min={dates.from}
+                      value={dates.to}
+                      onChange={(e) => setDates({ ...dates, to: e.target.value })}
+                    />
+                  </FieldLabel>
+                </Field>
+                <Button type="submit">Применить</Button>
+              </form>
+            </details>
+            </div>
+          </div>
+          <p className="text-sm text-muted-foreground">
+            {period.from.split("-").reverse().join(".")} — {period.to.split("-").reverse().join(".")} · по дате
+            поступления, МСК
+          </p>
+          <div id="journal-summary" className={summaryOpen ? "space-y-3" : "hidden space-y-3 sm:block"}>
+          <div className="grid grid-cols-2 gap-2 md:grid-cols-4 lg:gap-3">
+            {metrics.map(({ key, label, icon: Icon, tone }) => (
+              <Card key={key} className={`relative min-w-0 gap-0 border py-0 ring-0 ${quick.outcome === key && !quick.failed ? "border-primary bg-slate-50 ring-1 ring-primary" : ""}`}>
+                <button type="button" className="flex w-full flex-1 flex-col items-start gap-1 rounded-lg px-3 py-2 pr-7 text-left hover:bg-accent/40 focus-visible:outline-ring sm:px-4 sm:py-3 sm:pr-12"
+                  aria-pressed={quick.outcome === key && !quick.failed} onClick={() => activate(key)}>
+                  <span className="text-xs leading-4 font-semibold sm:text-sm">{label}</span>
+                  <strong className="text-2xl leading-tight tabular-nums sm:text-3xl">{key ? summary.counts[key] : summary.received}</strong>
+                  <span className={`absolute top-3 right-2 grid size-6 place-items-center rounded-lg sm:right-4 sm:size-8 ${tone}`}><Icon className="size-3.5 sm:size-4" /></span>
+                </button>
+                {key === "accepted" && <div className={`flex-wrap gap-x-2 px-3 pb-2 text-[11px] text-muted-foreground sm:flex sm:px-4 ${quick.outcome === "accepted" ? "flex" : "hidden"}`}>
+                  {["created", "created_duplicate", "operator_verified"].map((r, i) => <button key={r} className="hover:underline aria-pressed:font-bold" aria-pressed={quick.reason === r} onClick={() => activate("accepted", r)}>
+                    {["Новые", "Повторные", "Сверка"][i]} {summary.byReason[r]}</button>)}
+                </div>}
+                {key === "review" && summary.byReason.awaiting_send > 0 && <button className="px-3 pb-2 text-left text-xs text-primary underline-offset-2 hover:underline aria-pressed:underline sm:px-4" aria-pressed={quick.reason === "awaiting_send"} onClick={() => activate("review", "awaiting_send")}>
+                  Ожидает решения об отправке · {summary.byReason.awaiting_send}
+                </button>}
+              </Card>
+            ))}
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-sm text-muted-foreground">Причины блокировки</span>
+            {blockedReasons
+              .filter((r) => summary.byReason[r] > 0)
+              .map((r) => (
+                <Button
+                  key={r}
+                  variant="outline"
+                  size="sm"
+                  className="h-7 px-2 text-xs aria-pressed:bg-secondary aria-pressed:ring-1 aria-pressed:ring-primary"
+                  aria-pressed={quick.reason === r}
+                  onClick={() => activate("blocked", r)}
+                >
+                  {outcomeReasonLabels[r]} · {summary.byReason[r]}
+                </Button>
+              ))}
+            {!summary.counts.blocked && <span className="text-sm">За период блокировок нет</span>}
+          </div>
+          <div className="flex flex-wrap justify-between gap-1">
+            {["processing", "resolved"].map((k) => (
+              <Button key={k} variant="link" size="sm" className="h-7 px-1 text-xs aria-pressed:underline" aria-pressed={quick.outcome === k} onClick={() => activate(k)}>
+                {outcomeLabels[k]} · {summary.counts[k]}
+              </Button>
+            ))}
+            <Button variant="link" size="sm" className="h-7 px-1 text-xs aria-pressed:underline" aria-pressed={quick.failed} onClick={() => activate("", "", true)}>
+              Сбой оповещения · {summary.notificationFailed}
+            </Button>
+          </div>
+          </div>
         </section>
-
-        <div className="grid min-w-0 gap-6 xl:grid-cols-[minmax(0,1.6fr)_minmax(22rem,1fr)]">
-          <Card className="min-w-0">
-            <CardHeader><CardTitle>Журнал</CardTitle><CardDescription>{leadPage.pageInfo.total.toLocaleString("ru-RU")} заявок соответствует фильтру.</CardDescription></CardHeader>
-            <CardContent className="flex min-w-0 flex-col gap-4">
-              <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-[minmax(0,1fr)_12rem_12rem_auto]">
-                <Field><FieldLabel htmlFor="lead-search" className="sr-only">Поиск заявки</FieldLabel><div className="relative"><Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" aria-hidden="true" /><Input id="lead-search" className="pl-9" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Телефон, адрес, имя или ID" /></div></Field>
-                <Field><FieldLabel htmlFor="lead-status-filter" className="sr-only">Фильтр по статусу</FieldLabel><select id="lead-status-filter" className="h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50" value={statusFilter} onChange={(event) => { setStatusFilter(event.target.value as "ALL" | LeadStatus); setCursorStack([""]) }}><option value="ALL">Все статусы</option>{leadStatusOptions.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}</select></Field>
-                <Field><FieldLabel htmlFor="lead-reason-filter" className="sr-only">Фильтр по причине обращения</FieldLabel><select id="lead-reason-filter" className="h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50" value={reasonFilter} onChange={(event) => { setReasonFilter(event.target.value); setCursorStack([""]) }}><option value="ALL">Все причины</option>{state.reasons.map(({ code, label }) => <option key={code} value={code}>{label}</option>)}<option value="NONE">Без причины</option></select></Field>
-                <FilterResetButton active={Boolean(search || searchQuery || statusFilter !== "ALL" || reasonFilter !== "ALL" || needsAttention)} onReset={resetFilters} />
+        <Card className="min-w-0 gap-0 border py-0 ring-0">
+          <h2 className="sr-only">Журнал заявок</h2>
+          <CardContent className="px-0">
+            <div className="flex flex-wrap items-center gap-2 border-b p-3 sm:px-4">
+              <div className="relative min-w-0 flex-1 sm:min-w-52">
+                <Search aria-hidden="true" className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+                <Input id="lead-search" aria-label="Поиск заявки" className="h-10 w-full pl-9" value={search}
+                  onChange={(e) => setSearch(e.target.value)} placeholder="Телефон, адрес, № заявки или Tarifnik" />
               </div>
-              {listError ? <Alert variant="destructive"><CircleAlert /><AlertTitle>Журнал не обновлен</AlertTitle><AlertDescription>{listError}</AlertDescription></Alert> : null}
-              <div aria-busy={listBusy} className="min-w-0 overflow-x-auto">
-                {leadPage.items.length ? <Table><TableHeader><TableRow><TableHead>Создана</TableHead><TableHead>Контакт</TableHead><TableHead>Адрес подключения</TableHead><TableHead>Причина</TableHead><TableHead>Статус</TableHead><TableHead>Обработка</TableHead><TableHead>Оповещение</TableHead><TableHead><span className="sr-only">Действие</span></TableHead></TableRow></TableHeader><TableBody>{leadPage.items.map((lead) => <TableRow key={lead.id} data-state={selectedLeadId === lead.id ? "selected" : undefined}><TableCell className="whitespace-nowrap">{dateFormatter.format(new Date(lead.createdAt))}</TableCell><TableCell><div className="font-medium">{lead.phone}</div><div className="text-xs text-muted-foreground">{lead.name || sourcePresentationText(lead.source) || "Имя не указано"}</div></TableCell><TableCell><div className="max-w-64 truncate font-medium">{lead.address || "Адрес не указан"}</div><div className="text-xs text-muted-foreground">Город страницы: {(lead.city?.name || "Не выбран — уточнить при звонке")}</div></TableCell><TableCell>{lead.reasonLabel || "Не указана"}</TableCell><TableCell><StatusBadge kind="leadStatus" value={lead.status} /></TableCell><TableCell><StatusBadge kind="leadProcessingStatus" value={lead.processingStatus} /></TableCell><TableCell><StatusBadge kind="leadNotificationStatus" value={lead.notification?.status || "PENDING"} /></TableCell><TableCell><Button variant="ghost" size="sm" onClick={() => void loadDetail(lead.id)}>Открыть</Button></TableCell></TableRow>)}</TableBody></Table> : <div className="flex min-h-40 flex-col items-center justify-center gap-2 rounded-lg border border-dashed p-8 text-center"><Inbox className="text-muted-foreground" aria-hidden="true" /><p className="font-medium">Заявки не найдены</p><p className="text-sm text-muted-foreground">Измените поиск или фильтр либо дождитесь первого обращения.</p></div>}
-              </div>
-              <ServerPagination
-                page={cursorStack.length}
-                pageSize={pageSize}
-                itemCount={leadPage.items.length}
-                total={leadPage.pageInfo.total}
-                hasNextPage={leadPage.pageInfo.hasNextPage}
-                busy={listBusy}
-                onPageSizeChange={(value) => { setPageSize(value); setCursorStack([""]) }}
-                onPrevious={() => setCursorStack((current) => current.length > 1 ? current.slice(0, -1) : current)}
-                onNext={() => setCursorStack((current) => leadPage.pageInfo.nextCursor ? [...current, leadPage.pageInfo.nextCursor] : current)}
+              <Button size="icon" variant="outline" aria-label="Фильтры журнала" aria-controls="journal-filters" aria-expanded={filtersOpen}
+                className="relative size-10 md:hidden" onClick={() => setFiltersOpen(!filtersOpen)}>
+                <SlidersHorizontal />{extraFilters > 0 && <span className="absolute -top-1 -right-1 rounded-full bg-primary px-1 text-[10px] text-primary-foreground">{extraFilters}</span>}
+              </Button>
+              <div id="journal-filters" className={filtersOpen ? "grid w-full grid-cols-2 gap-2 md:contents" : "hidden md:contents"}>
+              {(
+                [
+                  [stage, setStage, stageLabels, "Все этапы"],
+                  [delivery, setDelivery, deliveryLabels, "Вся доставка"],
+                ] as const
+              ).map(([value, setValue, labels, title]) => (
+                <select
+                  key={title}
+                  aria-label={title}
+                  className={selectClass + " md:max-w-36 lg:max-w-44"}
+                  value={value}
+                  onChange={(e) => {
+                    setValue(e.target.value)
+                    setCursorStack([""])
+                  }}
+                >
+                  <option value="">{title}</option>
+                  {Object.entries(labels).map(([k, v]) => (
+                    <option key={k} value={k}>
+                      {v}
+                    </option>
+                  ))}
+                </select>
+              ))}
+              <select
+                aria-label="Причина обращения"
+                className={selectClass + " md:max-w-36 lg:max-w-44"}
+                value={reasonFilter}
+                onChange={(e) => {
+                  setReasonFilter(e.target.value)
+                  setCursorStack([""])
+                }}
+              >
+                <option value="ALL">Причина обращения</option>
+                {state.reasons.map((r) => (
+                  <option key={r.code} value={r.code}>
+                    {r.label}
+                  </option>
+                ))}
+                <option value="NONE">Без причины</option>
+              </select>
+              <FilterResetButton
+                active={!!(search || stage || delivery || reasonFilter !== "ALL" || quick.outcome || quick.failed)}
+                onReset={resetFilters}
               />
-            </CardContent>
-          </Card>
+              </div>
+              <span className="text-xs text-muted-foreground sm:ml-auto" aria-live="polite">Найдено: {leadPage.pageInfo.total}</span>
+            </div>
+            {(quick.outcome || quick.failed) && (
+              <Button size="sm" className="mx-3 my-2" variant="secondary" onClick={() => activate()}>
+                {quick.failed ? "Сбой оповещения" : outcomeReasonLabels[quick.reason] || outcomeLabels[quick.outcome]} ×
+              </Button>
+            )}
+            {listError && (
+              <Alert variant="destructive">
+                <AlertDescription>{listError}</AlertDescription>
+              </Alert>
+            )}
+            <div aria-busy={listBusy}>
+              {leadPage.items.length ? (
+                <Table className="w-full table-fixed text-sm [&_td]:px-2 [&_td]:py-3 [&_th]:px-2 sm:[&_td]:px-4 sm:[&_th]:px-4">
+                  <TableHeader className="bg-muted/55">
+                    <TableRow>
+                      <TableHead className="hidden w-[13%] sm:table-cell" aria-sort={sort === "desc" ? "descending" : "ascending"}>
+                        <button
+                          onClick={() => {
+                            setSort(sort === "desc" ? "asc" : "desc")
+                            setCursorStack([""])
+                          }}
+                        >
+                          Поступила {sort === "desc" ? "↓" : "↑"}
+                        </button>
+                      </TableHead>
+                      <TableHead className="w-[36%] sm:w-[24%] md:w-[20%]">Телефон</TableHead>
+                      <TableHead className="hidden w-[23%] md:table-cell">Адрес подключения</TableHead>
+                      <TableHead>Проверки</TableHead>
+                      <TableHead>Доставка<span className="hidden sm:inline"> в Tarifnik</span></TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {leadPage.items.map((item) => (
+                      <TableRow key={item.id}>
+                        <TableCell className="hidden sm:table-cell">
+                          <strong className="block font-medium tabular-nums">{new Date(item.createdAt).toLocaleTimeString("ru-RU", {timeZone:"Europe/Moscow",hour:"2-digit",minute:"2-digit"})}</strong>
+                          <small className="text-muted-foreground">{new Date(item.createdAt).toLocaleDateString("ru-RU", {timeZone:"Europe/Moscow"})}</small>
+                        </TableCell>
+                        <TableCell>
+                          <button
+                            className="min-h-8 max-w-full text-left text-[12px] leading-4 font-semibold whitespace-normal text-primary tabular-nums underline-offset-2 hover:underline sm:text-sm"
+                            onClick={(e) => {
+                              opener.current = e.currentTarget
+                              void loadDetail(item.id)
+                            }}
+                          >
+                            {phoneLabel(item.phone)}
+                          </button>
+                          <small className="block text-xs leading-4 whitespace-normal text-muted-foreground md:hidden">{item.address}</small>
+                        </TableCell>
+                        <TableCell className="hidden whitespace-normal md:table-cell">
+                          {item.address || "Не указан"}
+                        </TableCell>
+                        <TableCell className="whitespace-normal">
+                          <JournalStatus tone={item.processingStatus === "AWAITING_MANUAL_SEND" ? "accepted" : item.outcome}>
+                            {item.processingStatus === "AWAITING_MANUAL_SEND" || item.outcome === "accepted" ? "Пройдены" :
+                              ({ blocked: "Остановлена", review: "Нужна проверка", processing: "В процессе", resolved: "Разобрано" } as Record<string,string>)[item.outcome]}
+                          </JournalStatus>
+                          {item.outcome === "blocked" || item.outcome === "review" ? <small className="mt-1 block leading-4 text-muted-foreground">{outcomeReasonLabels[item.outcomeReason]}</small> : null}
+                        </TableCell>
+                        <TableCell className="whitespace-normal">
+                          <JournalStatus tone={item.delivery === "accepted" ? "accepted" : item.delivery === "unknown" || item.outcomeReason === "awaiting_send" ? "review" : "neutral"}>
+                            {item.outcome === "resolved" ? "Без передачи" : item.outcomeReason === "awaiting_send" ? "Ожидает решения" : deliveryLabels[item.delivery]}
+                          </JournalStatus>
+                          <small className="block text-muted-foreground">
+                            {item.reviewResolution || [item.externalLeadId,item.outcome==="accepted"?outcomeReasonLabels[item.outcomeReason]:""].filter(Boolean).join(" · ")}
+                          </small>
+                          {item.notificationFailed && <small className="block">Сбой оповещения</small>}
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              ) : (
+                <p className="p-6 text-center">
+                  {summary.received ? "По выбранным условиям заявок нет." : "За выбранный период заявок нет."}
+                </p>
+              )}
+            </div>
+            <div className="px-3 pb-3 sm:px-4"><ServerPagination
+              showRange
+              page={cursorStack.length}
+              pageSize={pageSize}
+              itemCount={leadPage.items.length}
+              total={leadPage.pageInfo.total}
+              hasNextPage={leadPage.pageInfo.hasNextPage}
+              busy={listBusy}
+              onPageSizeChange={(value) => {
+                setPageSize(value)
+                setCursorStack([""])
+              }}
+              onPrevious={() => setCursorStack((current) => (current.length > 1 ? current.slice(0, -1) : current))}
+              onNext={() =>
+                setCursorStack((current) =>
+                  leadPage.pageInfo.nextCursor ? [...current, leadPage.pageInfo.nextCursor] : current,
+                )
+              }
+            /></div>
+          </CardContent>
+        </Card>
 
-          <LeadDetailCard detail={detail} nextStatus={nextStatus} setNextStatus={setNextStatus} comment={comment} setComment={setComment} busy={busy !== null} deliveryRetryBusy={busy === "retryDelivery"} notificationRetryBusy={busy === "retryNotification"} phoneRetryBusy={busy === "retryPhone"} commentRetryBusy={busy === "reanalyzeComment"} onSave={updateStatus} onRetryDelivery={retryDelivery} onRetryNotification={retryNotification} onRetryPhoneCheck={retryPhoneCheck} onReanalyzeComment={reanalyzeComment} />
-        </div>
+        {selectedLeadId && (
+          <ModalOverlay
+            isOpen
+            isDismissable={!busy}
+            isKeyboardDismissDisabled={!!busy}
+            onOpenChange={(open) => {
+              if (!open) closeDetail()
+            }}
+            data-lead-surface="true" className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/45 text-foreground sm:p-5"
+          >
+            <Modal className="flex h-dvh w-full flex-col overflow-hidden bg-background sm:h-auto sm:max-h-[92dvh] sm:max-w-[820px] sm:rounded-xl sm:border sm:shadow-xl">
+              <Dialog className="flex h-full min-h-0 flex-col outline-none">
+                <header className="flex items-start justify-between gap-3 border-b p-4">
+                  <div className="min-w-0">
+                    <p title={selectedLeadId} className="truncate text-xs text-muted-foreground">Заявка № {selectedLeadId}</p>
+                    <Heading slot="title" className="text-xl font-semibold">
+                      {lead ? phoneLabel(lead.phone) : "Карточка заявки"}
+                    </Heading>
+                    <p className="text-sm">{lead ? lead.address || "Адрес подключения не указан" : "Загружаем данные…"}</p>
+                  </div>
+                  <Button aria-label="Закрыть" size="icon" variant="ghost" disabled={!!busy} onClick={closeDetail}>
+                    <X />
+                  </Button>
+                </header>
+                <nav aria-label="Разделы заявки" className="flex shrink-0 gap-1 overflow-x-auto border-b px-3 py-1.5 sm:px-6">
+                  {["Обработка", "Обращение", "Сессия", "История"].map((t) => (
+                    <Button
+                      key={t}
+                      variant={tab === t ? "secondary" : "ghost"}
+                      size="sm"
+                      aria-pressed={tab === t}
+                      onClick={() => {
+                        if (t !== tab && canLeave()) {
+                          dirty.current = false
+                          setIntent("")
+                          setTab(t)
+                        }
+                      }}
+                    >
+                      {t}
+                    </Button>
+                  ))}
+                </nav>
+                <div
+                  className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-3 sm:p-6"
+                  onChangeCapture={() => {
+                    dirty.current = true
+                  }}
+                >
+                  {actionError && (
+                    <Alert variant="destructive">
+                      <AlertDescription>{actionError}</AlertDescription>
+                    </Alert>
+                  )}
+                  {sourceReturn && (
+                    <Button
+                      variant="ghost"
+                      disabled={!!busy}
+                      onClick={() => {
+                        if (canLeave()) {
+                          void loadDetail(sourceReturn)
+                          setSourceReturn("")
+                        }
+                      }}
+                    >
+                      ← К дублю № {sourceReturn}
+                    </Button>
+                  )}
+                  {lead && tab === "Обработка" && (
+                    <section className={`mb-4 grid gap-2 rounded-xl border p-4 ${lead.processingStatus === "DUPLICATE_SUPPRESSED" || lead.processingStatus === "AWAITING_MANUAL_SEND" ? "border-amber-200 bg-amber-50/60" : "border-slate-200 bg-slate-50"}`}>
+                      <h2 className="font-semibold">
+                        {lead.reviewResolvedAt
+                          ? "Разобрано без передачи"
+                          : lead.processingStatus === "AWAITING_MANUAL_SEND"
+                            ? "Проверки пройдены · ожидает вашего решения"
+                            : presentationText("leadProcessingStatus", lead.processingStatus)}
+                      </h2>
+                      {lead.reviewResolvedAt && (
+                        <p>
+                          {lead.reviewResolution} · {dateFormatter.format(new Date(lead.reviewResolvedAt))}
+                        </p>
+                      )}
+                      {lead.duplicateReason && (
+                        <p>
+                          {lead.duplicateReason === "phone_24h"
+                            ? "Совпал телефон за 24 часа"
+                            : lead.duplicateReason === "address_24h"
+                              ? "Совпал адрес за 24 часа"
+                              : "Локальный дубль"}
+                        </p>
+                      )}
+                      {lead.sourceLead && (
+                        <div className="rounded-lg border bg-card p-3 text-sm">
+                          <p className="mb-1 text-xs font-medium text-muted-foreground">Исходная заявка · {dateFormatter.format(new Date(lead.sourceLead.createdAt))}</p>
+                          <p>
+                            {phoneLabel(lead.sourceLead.phone)} · {lead.sourceLead.address || "Адрес не указан"}
+                          </p>
+                          <p>
+                            {presentationText("leadProcessingStatus", lead.sourceLead.processingStatus)}{" "}
+                            {lead.sourceLead.externalLeadId && "· № " + lead.sourceLead.externalLeadId}
+                          </p>
+                          <Button
+                            variant="link"
+                            disabled={!!busy}
+                            onClick={() => {
+                              if (canLeave()) {
+                                setSourceReturn(lead.id)
+                                void loadDetail(lead.sourceLead!.id)
+                              }
+                            }}
+                          >
+                            Открыть исходную заявку
+                          </Button>
+                        </div>
+                      )}
+                      {lead.actions.restriction && <p className="text-sm">{lead.actions.restriction}</p>}
+                      {!intent ? (
+                        <div className="flex flex-wrap gap-2">
+                          {lead.actions.canRecheck &&
+                            actionButton("Проверить заново", "duplicate-review/recheck", lead.actions.requiresBasis)}
+                          {lead.actions.canSend &&
+                            actionButton("Отправить в Tarifnik", "duplicate-review/send", lead.actions.requiresBasis)}
+                          {lead.actions.canResolve && actionButton("Завершить без передачи", "review/resolve", true)}
+                        </div>
+                      ) : (
+                        <form
+                          className="space-y-2"
+                          onSubmit={(e) => {
+                            e.preventDefault()
+                            if (basis.trim()) void command(intent, { reason: basis.trim() })
+                          }}
+                        >
+                          <Field>
+                            <FieldLabel htmlFor="journal-basis">Основание решения</FieldLabel>
+                            <Input
+                              autoFocus
+                              id="journal-basis"
+                              required
+                              maxLength={1000}
+                              value={basis}
+                              onChange={(e) => setBasis(e.target.value)}
+                            />
+                          </Field>
+                          <Button disabled={!!busy || !basis.trim()} type="submit">
+                            {intent === "review/resolve"
+                              ? "Сохранить решение"
+                              : intent === "duplicate-review/send"
+                                ? "Отправить в Tarifnik"
+                                : "Запустить проверку"}
+                          </Button>{" "}
+                          <Button
+                            type="button"
+                            variant="outline"
+                            disabled={!!busy}
+                            onClick={() => {
+                              dirty.current = false
+                              setIntent("")
+                            }}
+                          >
+                            Отмена
+                          </Button>
+                        </form>
+                      )}
+                    </section>
+                  )}
+                  <LeadDetailCard
+                    tab={tab}
+                    detail={detail}
+                    busy={!!busy}
+                    deliveryRetryBusy={busy === "retry-delivery" || busy === "reconcile-delivery"}
+                    notificationRetryBusy={busy === "retry-notification"}
+                    phoneRetryBusy={busy === "retry-phone-check"}
+                    commentRetryBusy={busy === "reanalyze-comment"}
+                    onRetryDelivery={(review) =>
+                      command(review ? "reconcile-delivery" : "retry-delivery", review ? { ...review } : {})
+                    }
+                    onRetryNotification={() => command("retry-notification")}
+                    onRetryPhoneCheck={() => command("retry-phone-check")}
+                    onReanalyzeComment={() => command("reanalyze-comment")}
+                  />
+                  {lead && (
+                    <Button
+                      className="mt-4"
+                      variant="outline"
+                      disabled={!!busy}
+                      onClick={() => {
+                        if (canLeave()) {
+                          void loadDetail(lead.id)
+                          setListRevision((v) => v + 1)
+                        }
+                      }}
+                    >
+                      Обновить карточку
+                    </Button>
+                  )}
+                </div>
+              </Dialog>
+            </Modal>
+          </ModalOverlay>
+        )}
       </div>
     </AdminShell>
   )
@@ -522,18 +1105,14 @@ function DeliveryReviewForm({ review, busy, saving, onSave }: {
   </form>
 }
 
-function LeadDetailCard({ detail, nextStatus, setNextStatus, comment, setComment, busy, deliveryRetryBusy, notificationRetryBusy, phoneRetryBusy, commentRetryBusy, onSave, onRetryDelivery, onRetryNotification, onRetryPhoneCheck, onReanalyzeComment }: {
-  detail: DetailState
-  nextStatus: LeadStatus
-  setNextStatus: (status: LeadStatus) => void
-  comment: string
-  setComment: (comment: string) => void
+function LeadDetailCard({ tab, detail, busy, deliveryRetryBusy, notificationRetryBusy, phoneRetryBusy, commentRetryBusy, onRetryDelivery, onRetryNotification, onRetryPhoneCheck, onReanalyzeComment }: {
+  tab:string
+  detail:DetailState
   busy: boolean
   deliveryRetryBusy: boolean
   notificationRetryBusy: boolean
   phoneRetryBusy: boolean
   commentRetryBusy: boolean
-  onSave: () => Promise<void>
   onRetryDelivery: (review?: ReviewInput) => Promise<void>
   onRetryNotification: () => Promise<void>
   onRetryPhoneCheck: () => Promise<void>
@@ -549,12 +1128,8 @@ function LeadDetailCard({ detail, nextStatus, setNextStatus, comment, setComment
   const movix = readMovixCallbackInterest(lead.attributionSnapshot)
   const commentEvidence = Array.isArray(lead.commentAnalysisEvidence) ? lead.commentAnalysisEvidence.filter(isCommentEvidence) : []
   const rubles = (amount: number) => `${new Intl.NumberFormat("ru-RU").format(amount)} ₽`
-  const addressStatus = lead.addressCheck?.status || recordText(lead.apiResult, "status")
-  const contractStatus = recordText(lead.contractResult, "status")
-  const contractMessage = lead.contractResult?.message
-  const contractExplanation = (contractStatus === "ERROR" || contractStatus === "NOT_CONFIGURED") && typeof contractMessage === "string"
-    ? contractMessage
-    : undefined
+  const addressStatus = lead.addressCheck?.status
+  const contractStatus=lead.subscriberCheck.status
   const canRetryPhoneCheck = lead.processingStatus === "PHONE_CHECK_FAILED" && lead.phoneCheckStatus === "FAILED" && lead.phoneCheckQc == null
   const canReanalyzeComment = Boolean(lead.comment) && (lead.commentAnalysisVersion ?? 0) < lead.commentAnalysisLatestVersion
   const canRetryNotification = lead.notification?.status === "FAILED"
@@ -562,33 +1137,40 @@ function LeadDetailCard({ detail, nextStatus, setNextStatus, comment, setComment
     ? `${lead.externalLeadId} · ${presentationText("externalLeadStatus", lead.externalStatus, "Статус Tarifnik не распознан")}`
     : "Внешний номер не подтверждён"
   const processingPresentation = statusPresentation("leadProcessingStatus", lead.processingStatus)
-  return <Card>
-    <CardHeader><div className="flex flex-wrap items-start justify-between gap-3"><div><CardTitle>{lead.name || lead.phone}</CardTitle><CardDescription>{lead.phone} · {dateFormatter.format(new Date(lead.createdAt))}</CardDescription></div><StatusBadge kind="leadStatus" value={lead.status} /></div></CardHeader>
-    <CardContent className="flex flex-col gap-6">
-      <section className="flex flex-col gap-2"><h2 className="font-heading text-sm font-medium">Контакт и контекст</h2><dl className="grid gap-2 text-sm"><DetailRow label="Email" value={lead.email} /><DetailRow label="Город страницы" value={(interest?.cityName || lead.city?.name || "Не выбран — уточнить при звонке")} /><DetailRow label="Адрес подключения" value={lead.address} /><DetailRow label="Страница" value={lead.pageUrl || lead.page?.slug} /><DetailRow label="Тариф" value={interest?.tariffName || configuration?.tariff.name || lead.tariff?.name} />{movix && <DetailRow label="Модель приставки" value={movix.modelName} />}<DetailRow label="Причина обращения" value={lead.reasonLabel || "Не указана"} description={reasonRouteExplanation(lead.reasonRoute, lead.reasonRegistryVersion)} /><DetailRow label="Источник" value={lead.source ? <SourceLabel value={lead.source} /> : undefined} /><DetailRow label="Форма" value={lead.formName} /></dl></section>
-      <section className="flex flex-col gap-2"><h2 className="font-heading text-sm font-medium">Атрибуция сессии</h2>{lead.attributionSnapshot ? <><dl className="grid gap-2 text-sm"><DetailRow label="Первый переход" value={lead.attributionSnapshot.firstTouch.url} /><DetailRow label="Первый referrer" value={lead.attributionSnapshot.firstTouch.referrer} /><DetailRow label="Текущая страница" value={lead.attributionSnapshot.lastTouch.url} /><DetailRow label="Текущий referrer" value={lead.attributionSnapshot.lastTouch.referrer} /><DetailRow label="Начало сессии" value={lead.attributionSnapshot.sessionStartedAt} /><DetailRow label="Отправка" value={lead.attributionSnapshot.submittedAt} /><DetailRow label="Время на сайте" value={`${lead.attributionSnapshot.timeOnSiteSeconds} с`} /><DetailRow label="Страниц" value={String(lead.attributionSnapshot.viewedPages.length)} /><DetailRow label="Устройство" value={lead.attributionSnapshot.deviceType} /></dl><details className="rounded-md border p-3 text-sm"><summary className="cursor-pointer font-medium">Технические данные и маршрут</summary><dl className="mt-3 grid gap-2"><DetailRow label="IP" value={lead.attributionSnapshot.ipAddress} /><DetailRow label="User-Agent" value={lead.attributionSnapshot.userAgent} /><DetailRow label="Первый UTM" value={Object.entries(lead.attributionSnapshot.firstTouch.utm).map(([key, value]) => `${key}=${value}`).join(' · ')} /><DetailRow label="Текущий UTM" value={Object.entries(lead.attributionSnapshot.lastTouch.utm).map(([key, value]) => `${key}=${value}`).join(' · ')} /><DetailRow label="Переходы" value={lead.attributionSnapshot.viewedPages.join(' → ')} /></dl></details></> : <p className="text-sm text-muted-foreground">Для исторической заявки снимок сессии не собирался.</p>}</section>
+  return <Card className="gap-0 rounded-none bg-transparent py-0 ring-0">
+    <CardContent className="flex flex-col gap-5 px-0">
+      {tab==="Обработка"&&<>
+      <section className="flex flex-col gap-3"><h2 className="font-heading text-sm font-medium">Проверки и доставка</h2><dl className="grid gap-2 text-sm"><DetailRow label="Обработка" value={<StatusBadge kind="leadProcessingStatus" value={lead.processingStatus} />} description={processingPresentation.description} /><DetailRow label="Проверка адреса" value={presentationText("addressCheckStatus", addressStatus, "Результат проверки адреса отсутствует")} />{lead.addressCheck?.address && <DetailRow label="Проверенный адрес" value={lead.addressCheck.address} />}<DetailRow label="Статус договора" value={presentationText("contractStatus", contractStatus, "Результат проверки договора отсутствует")} /><DetailRow label="Внешняя заявка" value={externalLead} /></dl><DeliveryReviewForm key={lead.id + lead.updatedAt} review={lead.deliveryReview} busy={busy} saving={deliveryRetryBusy} onSave={onRetryDelivery} />{lead.duplicateOf ? <Alert><CircleAlert /><AlertTitle>Повторная заявка {lead.duplicateOf.id}</AlertTitle><AlertDescription>{statusPresentation("duplicateReason", lead.duplicateReason).description}</AlertDescription></Alert> : null}</section>
+      <details className="rounded-md border p-3"><summary className="cursor-pointer font-medium">Проверка телефона · {presentationText("phoneCheckStatus",lead.phoneCheckStatus,"Нет данных")}</summary><div className="mt-3 space-y-3"><dl className="grid gap-2 text-sm"><DetailRow label="Статус" value={lead.phoneCheckStatus ? <StatusBadge kind="phoneCheckStatus" value={lead.phoneCheckStatus} /> : "Для исторической заявки не проводилась"} /><DetailRow label="Телефон из формы" value={lead.phone} /><DetailRow label="Телефон после проверки" value={lead.phoneCheckNormalized} /><DetailRow label="Код качества DaData" value={lead.phoneCheckQc == null ? undefined : String(lead.phoneCheckQc)} /><DetailRow label="Попытка" value={lead.phoneCheckAttempt == null ? undefined : String(lead.phoneCheckAttempt)} /><DetailRow label="Результат получен" value={lead.phoneCheckCheckedAt ? dateFormatter.format(new Date(lead.phoneCheckCheckedAt)) : undefined} /><DetailRow label="Источник" value={lead.phoneCheckSource === "CACHE" ? "Результат предыдущей проверки за 24 часа" : lead.phoneCheckSource === "API" ? "DaData Phone" : undefined} /><DetailRow label="Следующая попытка" value={lead.phoneCheckNextAttemptAt ? dateFormatter.format(new Date(lead.phoneCheckNextAttemptAt)) : undefined} /><DetailRow label="Технический код" value={lead.phoneCheckErrorCode} /></dl>{canRetryPhoneCheck ? <Button variant="outline" disabled={busy} onClick={() => void onRetryPhoneCheck()}><RefreshCw data-icon="inline-start" />{phoneRetryBusy ? "Ставим в очередь…" : "Повторить проверку телефона"}</Button> : null}</div></details>
+      <section><h2 className="font-heading text-sm font-medium">Проверка абонента и решение</h2><dl className="mt-2 grid gap-2 text-sm"><DetailRow label="Ответ Дом.ру" description={lead.subscriberCheck.message||undefined} value={presentationText("contractStatus",contractStatus,"Сохранённого результата нет")}/>{lead.subscriberCheck.checkedAt&&<DetailRow label="Проверено, МСК" value={dateFormatter.format(new Date(lead.subscriberCheck.checkedAt))}/>} {lead.subscriberCheck.contactCount!=null&&<DetailRow label="Контактных записей" value={String(lead.subscriberCheck.contactCount)}/>}</dl>{lead.subscriberCheck.contracts?.map((c,i)=><dl key={i} className="mt-2 grid gap-2 rounded-md border p-3 text-sm"><DetailRow label="Договор" value={c.maskedId}/><DetailRow label="Адрес по данным Дом.ру" value={c.addresses.join(" · ")||"Не получен"}/><DetailRow label="Адрес из заявки" value={lead.address}/></dl>)}</section>
+      <details className="rounded-md border p-3" open={lead.notification?.status==="FAILED"}><summary className="cursor-pointer font-medium">Оповещение оператора · {presentationText("leadNotificationStatus",lead.notification?.status,"Нет данных")}</summary><div className="mt-3 space-y-3"><dl className="grid gap-2 text-sm"><DetailRow label="Статус" value={lead.notification ? <StatusBadge kind="leadNotificationStatus" value={lead.notification.status} /> : "Нет записи"} /><DetailRow label="Канал" value={presentationText("notificationTransport", lead.notification?.transport, "Еще не выбран")} /><DetailRow label="Попытки" value={lead.notification ? `${lead.notification.attempts} из ${lead.notification.maxAttempts}` : "—"} /></dl>{canRetryNotification ? <Button variant="outline" disabled={busy} onClick={() => void onRetryNotification()}><RefreshCw data-icon="inline-start" />{notificationRetryBusy ? "Ставим в очередь…" : "Повторить оповещение"}</Button> : null}{lead.notification?.errorCode ? <details className="text-sm"><summary className="cursor-pointer text-muted-foreground">Техническая информация</summary><p className="mt-1 break-words text-destructive">Код: {lead.notification.errorCode}{lead.notification.httpStatus ? ` · HTTP ${lead.notification.httpStatus}` : ""}</p></details> : null}</div></details>
+      <Timeline title="Попытки передачи" empty="Попыток передачи еще не было.">{lead.deliveryAttempts.toSorted((a, b) => b.createdAt.localeCompare(a.createdAt)).map(item => <DeliveryAttemptRow key={item.id} item={item} />)}</Timeline>
+      </>}
+      {tab==="Обращение"&&<>
+      <section className="flex flex-col gap-2"><h2 className="font-heading text-sm font-medium">Контакт и контекст</h2><dl className="grid gap-2 text-sm"><DetailRow label="Город страницы" value={(interest?.cityName || lead.city?.name || "Не указан")} /><DetailRow label="Адрес подключения" value={lead.address} /><DetailRow label="Страница" value={lead.pageUrl || lead.page?.slug} /><DetailRow label="Тариф" value={interest?.tariffName || configuration?.tariff.name || lead.tariff?.name} />{movix && <DetailRow label="Модель приставки" value={movix.modelName} />}<DetailRow label="Причина обращения" value={lead.reasonLabel || "Не указана"} description={reasonRouteExplanation(lead.reasonRoute, lead.reasonRegistryVersion)} /><DetailRow label="Источник" value={lead.source ? <SourceLabel value={lead.source} /> : undefined} /><DetailRow label="Форма" value={lead.formName} /></dl></section>
+      {(lead.consentVersion || lead.consentAcceptedAt) && <details className="rounded-md border p-3">
+        <summary className="cursor-pointer font-medium">Согласие при отправке</summary>
+        <dl className="mt-2 grid gap-2 text-sm"><DetailRow label="Версия" value={lead.consentVersion} />
+          <DetailRow label="Принято, МСК" value={lead.consentAcceptedAt ? dateFormatter.format(new Date(lead.consentAcceptedAt)) : undefined} /></dl>
+      </details>}
       {lead.comment ? <section className="flex flex-col gap-3"><h2 className="font-heading text-sm font-medium">Комментарий пользователя</h2><p className="whitespace-pre-wrap break-words text-sm">{lead.comment}</p>{lead.commentAnalysisVersion ? <Alert><CircleAlert /><AlertTitle>{lead.commentAnalysisOutcome === "MANUAL_REVIEW" ? "Нужна ручная проверка" : lead.commentAnalysisOutcome === "WARNING" ? "Есть предупреждение" : "Анализ комментария"}</AlertTitle><AlertDescription>{lead.commentAnalysisExplanation || "Результат анализа сохранён."} Структурированная причина: {lead.reasonLabel || "не указана"}. Правила v{lead.commentAnalysisVersion}.</AlertDescription></Alert> : null}{commentEvidence.length ? <ul className="space-y-2 text-sm">{commentEvidence.map((item, index) => <li className="rounded-md border p-2" key={`${item.start}-${item.end}-${index}`}><span className="font-medium">{commentCategoryLabels[item.category] || "Неизвестная категория"}</span><span className="block break-words text-muted-foreground">Найденный фрагмент: «{item.fragment}»</span></li>)}</ul> : <p className="text-sm text-muted-foreground">Значимых фрагментов не найдено.</p>}</section> : null}
       {canReanalyzeComment ? <section className="flex flex-col gap-2"><h2 className="font-heading text-sm font-medium">Новая версия анализа</h2><p className="text-sm text-muted-foreground">Правила v{lead.commentAnalysisLatestVersion} доступны для явного повторного анализа. Исходная причина и текущий маршрут не изменятся автоматически.</p><Button variant="outline" disabled={busy} onClick={() => void onReanalyzeComment()}><RefreshCw data-icon="inline-start" />{commentRetryBusy ? "Анализируем…" : "Повторно проанализировать комментарий"}</Button></section> : null}
       {configuration ? <section className="flex flex-col gap-2"><h2 className="font-heading text-sm font-medium">Комплектация при отправке</h2><p className="text-xs text-muted-foreground">Неизменяемый снимок условий заявки{configuration.capturedAt ? ` · ${dateFormatter.format(new Date(configuration.capturedAt))}` : ""}.</p><dl className="grid gap-2 text-sm"><DetailRow label="Тариф" value={configuration.tariff.name} /><DetailRow label="ID тарифа" value={configuration.tariff.id} /></dl>{configuration.components.length ? <ul className="list-disc pl-5 text-sm">{configuration.components.map((item) => <li key={item.code}>{item.title} ({item.code}){item.methodTitle ? ` — ${item.methodTitle}` : ""}</li>)}</ul> : <p className="text-sm text-muted-foreground">Дополнительные опции не выбраны.</p>}<h3 className="text-sm font-medium">Ежемесячно</h3><ul className="list-disc pl-5 text-sm">{configuration.charges.monthly.map((item) => <li key={item.code}>{item.title}: {rubles(item.amount)}</li>)}</ul><strong className="text-sm">{rubles(configuration.totals.monthly)}/мес.</strong><h3 className="text-sm font-medium">Разовые платежи</h3><ul className="list-disc pl-5 text-sm">{configuration.charges.oneTime.map((item) => <li key={item.code}>{item.title}: {item.amount === null ? "стоимость уточняется" : rubles(item.amount)}</li>)}</ul><strong className="text-sm">{configuration.totals.oneTime === null ? `Известная часть: ${rubles(configuration.totals.knownOneTime)}; полная сумма уточняется` : rubles(configuration.totals.oneTime)}</strong></section> : null}
-      <section className="flex flex-col gap-3"><h2 className="font-heading text-sm font-medium">Проверки и доставка</h2><dl className="grid gap-2 text-sm"><DetailRow label="Обработка" value={<StatusBadge kind="leadProcessingStatus" value={lead.processingStatus} />} description={processingPresentation.description} /><DetailRow label="Проверка адреса" value={presentationText("addressCheckStatus", addressStatus, "Результат проверки адреса отсутствует")} /><DetailRow label="Статус договора" value={presentationText("contractStatus", contractStatus, "Результат проверки договора отсутствует")} /><DetailRow label="Внешняя заявка" value={externalLead} /></dl><DeliveryReviewForm key={lead.id + lead.updatedAt} review={lead.deliveryReview} busy={busy} saving={deliveryRetryBusy} onSave={onRetryDelivery} />{lead.duplicateOf ? <Alert><CircleAlert /><AlertTitle>Повторная заявка {lead.duplicateOf.id}</AlertTitle><AlertDescription>{statusPresentation("duplicateReason", lead.duplicateReason).description}</AlertDescription></Alert> : null}</section>
-      <section className="flex flex-col gap-2"><h2 className="font-heading text-sm font-medium">Проверка телефона</h2><dl className="grid gap-2 text-sm"><DetailRow label="Статус" value={lead.phoneCheckStatus ? <StatusBadge kind="phoneCheckStatus" value={lead.phoneCheckStatus} /> : "Для исторической заявки не проводилась"} /><DetailRow label="Код качества DaData" value={lead.phoneCheckQc == null ? undefined : String(lead.phoneCheckQc)} /><DetailRow label="Попытка" value={lead.phoneCheckAttempt == null ? undefined : String(lead.phoneCheckAttempt)} /><DetailRow label="Результат получен" value={lead.phoneCheckCheckedAt ? dateFormatter.format(new Date(lead.phoneCheckCheckedAt)) : undefined} /><DetailRow label="Источник" value={lead.phoneCheckSource === "CACHE" ? "Результат предыдущей проверки за 24 часа" : lead.phoneCheckSource === "API" ? "DaData Phone" : undefined} /><DetailRow label="Следующая попытка" value={lead.phoneCheckNextAttemptAt ? dateFormatter.format(new Date(lead.phoneCheckNextAttemptAt)) : undefined} /><DetailRow label="Технический код" value={lead.phoneCheckErrorCode} /></dl>{canRetryPhoneCheck ? <Button variant="outline" disabled={busy} onClick={() => void onRetryPhoneCheck()}><RefreshCw data-icon="inline-start" />{phoneRetryBusy ? "Ставим в очередь…" : "Повторить проверку телефона"}</Button> : null}</section>
-      <section className="flex flex-col gap-2"><h2 className="font-heading text-sm font-medium">Проверка абонента и решение</h2><dl className="grid gap-2 text-sm"><DetailRow label="Статус проверки" value={presentationText("contractStatus", contractStatus, "Проверка не проводилась")} description={contractExplanation} /><DetailRow label="Действующий абонент" value={recordText(lead.contractResult, "active")} /><DetailRow label="Итоговый маршрут" value={processingPresentation.label} description={processingPresentation.description} /></dl></section>
-      <section className="flex flex-col gap-3"><h2 className="font-heading text-sm font-medium">Оповещение оператора</h2><dl className="grid gap-2 text-sm"><DetailRow label="Статус" value={lead.notification ? <StatusBadge kind="leadNotificationStatus" value={lead.notification.status} /> : "Нет записи"} /><DetailRow label="Канал" value={presentationText("notificationTransport", lead.notification?.transport, "Еще не выбран")} /><DetailRow label="Попытки" value={lead.notification ? `${lead.notification.attempts} из ${lead.notification.maxAttempts}` : "—"} /></dl>{canRetryNotification ? <Button variant="outline" disabled={busy} onClick={() => void onRetryNotification()}><RefreshCw data-icon="inline-start" />{notificationRetryBusy ? "Ставим в очередь…" : "Повторить оповещение"}</Button> : null}{lead.notification?.errorCode ? <details className="text-sm"><summary className="cursor-pointer text-muted-foreground">Техническая информация</summary><p className="mt-1 break-words text-destructive">Код: {lead.notification.errorCode}{lead.notification.httpStatus ? ` · HTTP ${lead.notification.httpStatus}` : ""}</p></details> : null}</section>
-      <FieldGroup>
-        <Field><FieldLabel htmlFor="lead-next-status">Новый статус</FieldLabel><select id="lead-next-status" className="h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50" value={nextStatus} disabled={busy} onChange={(event) => setNextStatus(event.target.value as LeadStatus)}>{leadStatusOptions.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}</select></Field>
-        <Field><FieldLabel htmlFor="lead-status-comment">Комментарий к истории</FieldLabel><Input id="lead-status-comment" value={comment} maxLength={5000} disabled={busy} onChange={(event) => setComment(event.target.value)} placeholder="Необязательно" /><FieldDescription>Комментарий сохранится вместе с переходом статуса.</FieldDescription></Field>
-        <Button disabled={busy || nextStatus === lead.status} onClick={() => void onSave()}><Save data-icon="inline-start" />{busy ? "Сохраняем…" : "Сохранить статус"}</Button>
-      </FieldGroup>
+      </>}
+      {tab==="Сессия"&&<>
+      <section className="flex flex-col gap-2"><h2 className="font-heading text-sm font-medium">Атрибуция сессии</h2>{lead.attributionSnapshot ? <><dl className="grid gap-2 text-sm"><DetailRow label="Первый переход" value={lead.attributionSnapshot.firstTouch.url} /><DetailRow label="Первый referrer" value={lead.attributionSnapshot.firstTouch.referrer} /><DetailRow label="Текущая страница" value={lead.attributionSnapshot.lastTouch.url} /><DetailRow label="Текущий referrer" value={lead.attributionSnapshot.lastTouch.referrer} /><DetailRow label="Начало сессии" value={lead.attributionSnapshot.sessionStartedAt} /><DetailRow label="Отправка" value={lead.attributionSnapshot.submittedAt} /><DetailRow label="Время на сайте" value={`${lead.attributionSnapshot.timeOnSiteSeconds} с`} /><DetailRow label="Страниц" value={String(lead.attributionSnapshot.viewedPages.length)} /><DetailRow label="Устройство" value={lead.attributionSnapshot.deviceType} /></dl><details className="rounded-md border p-3 text-sm"><summary className="cursor-pointer font-medium">Технические данные и маршрут</summary><dl className="mt-3 grid gap-2"><DetailRow label="IP" value={lead.attributionSnapshot.ipAddress} /><DetailRow label="User-Agent" value={lead.attributionSnapshot.userAgent} /><DetailRow label="Первый UTM" value={Object.entries(lead.attributionSnapshot.firstTouch.utm).map(([key, value]) => `${key}=${value}`).join(' · ')} /><DetailRow label="Текущий UTM" value={Object.entries(lead.attributionSnapshot.lastTouch.utm).map(([key, value]) => `${key}=${value}`).join(' · ')} /><DetailRow label="Переходы" value={lead.attributionSnapshot.viewedPages.join(' → ')} /></dl></details></> : <p className="text-sm text-muted-foreground">Для исторической заявки снимок сессии не собирался.</p>}</section>
+      <Timeline title="Активность до формы" empty="События не передавались.">{lead.activityEvents.toSorted((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 12).map((item) => <li className="flex items-center justify-between gap-3 rounded-md border p-3" key={item.id}><span className="text-sm font-medium">{item.type}</span><time className="text-xs text-muted-foreground">{dateFormatter.format(new Date(item.createdAt))}</time></li>)}</Timeline>
+      </>}
+      {tab==="История"&&<>
       <Timeline title="История статусов" empty="Переходов статуса еще не было.">{lead.history.toSorted((a, b) => b.createdAt.localeCompare(a.createdAt)).map((item) => <li className="rounded-md border p-3" key={item.id}><div className="flex flex-wrap items-center justify-between gap-2"><span className="text-sm font-medium">{item.fromStatus ? `${presentationText("leadStatus", item.fromStatus)} → ` : ""}{presentationText("leadStatus", item.toStatus)}</span><time className="text-xs text-muted-foreground">{dateFormatter.format(new Date(item.createdAt))}</time></div>{item.comment ? <p className="mt-1 text-sm text-muted-foreground">{item.comment}</p> : null}</li>)}</Timeline>
       <Timeline title="История решений" empty="Для исторической заявки событий решения нет.">{lead.decisionEvents.toSorted((a, b) => b.createdAt.localeCompare(a.createdAt)).map((event) => <li className="rounded-md border p-3" key={event.id}><div className="flex flex-wrap items-center justify-between gap-2"><span className="text-sm font-medium">{decisionEventTitle(event)}</span><time className="text-xs text-muted-foreground">{dateFormatter.format(new Date(event.createdAt))}</time></div><p className="mt-1 text-sm text-muted-foreground">{decisionEventExplanation(event)}</p>{event.actorId ? <p className="mt-1 text-xs text-muted-foreground">Инициатор: {event.actorId}</p> : null}</li>)}</Timeline>
-      <Timeline title="Попытки передачи" empty="Попыток передачи еще не было.">{lead.deliveryAttempts.toSorted((a, b) => b.createdAt.localeCompare(a.createdAt)).map(item => <DeliveryAttemptRow key={item.id} item={item} />)}</Timeline>
-      <Timeline title="Активность до формы" empty="События не передавались.">{lead.activityEvents.toSorted((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 12).map((item) => <li className="flex items-center justify-between gap-3 rounded-md border p-3" key={item.id}><span className="text-sm font-medium">{item.type}</span><time className="text-xs text-muted-foreground">{dateFormatter.format(new Date(item.createdAt))}</time></li>)}</Timeline>
+      </>}
     </CardContent>
   </Card>
 }
 
 function DetailRow({ label, value, description }: { label: string; value?: ReactNode; description?: string }) {
-  return <div className="grid grid-cols-[8rem_minmax(0,1fr)] gap-3"><dt className="text-muted-foreground">{label}</dt><dd className="min-w-0 break-words"><span className="font-medium">{value || "—"}</span>{description ? <span className="mt-0.5 block text-xs text-muted-foreground">{description}</span> : null}</dd></div>
+  return <div className="grid grid-cols-[minmax(6rem,36%)_1fr] gap-3 border-b border-border/60 py-1.5 last:border-0 sm:grid-cols-[12rem_minmax(0,1fr)]"><dt className="text-muted-foreground">{label}</dt><dd className="min-w-0 break-words"><span className="font-medium">{value || "—"}</span>{description ? <span className="mt-0.5 block text-xs text-muted-foreground">{description}</span> : null}</dd></div>
 }
 
 function Timeline({ title, empty, children }: { title: string; empty: string; children: React.ReactNode[] }) {

@@ -82,6 +82,7 @@ enum AddressCheckStatus {
 }
 
 enum LeadProcessingStatus {
+  AWAITING_MANUAL_SEND
   DECISION_PENDING
   DECISION_RUNNING
   PHONE_CHECK_RETRY
@@ -864,6 +865,11 @@ model Lead {
   viewedPages                Json?
   attributionSnapshot        Json?
   processingStatus           LeadProcessingStatus  @default(PENDING)
+  duplicateReviewStartedAt   DateTime?
+  duplicateReviewBasis       String?
+  reviewResolvedAt           DateTime?
+  reviewResolution           String?
+  deliveryConfirmedAt        DateTime?
   duplicateOfId              String?
   duplicateReason            String?
   deliveryKey                String?               @unique
@@ -899,6 +905,7 @@ model Lead {
   @@index([phone, phoneCheckCheckedAt])
   @@index([processingStatus, phoneCheckNextAttemptAt])
   @@index([processingStatus, deliveryDueAt, id])
+  @@index([siteId, createdAt, id])
   @@index([siteId, duplicateOfId])
   @@index([createdAt, id])
 }

@@ -95,12 +95,19 @@ export function readPreviewPublicStyles() {
 export function previewPublicStylesPlugin() {
   const id = 'virtual:preview-public-styles';
   const resolved = `\0${id}`;
+  let devServer;
   return {
     name: 'preview-public-styles',
+    configureServer(server) { devServer = server; },
     resolveId(source) { if (source === id) return resolved; },
     load(source) {
       if (source !== resolved) return;
-      for (const [, path] of sources) this.addWatchFile(path);
+      // Astro dev collects styles from SSR module dependencies. Watch the public
+      // components as files only: their styles belong inside the preview iframe.
+      for (const [, path] of sources) {
+        if (devServer) devServer.watcher.add(path);
+        else this.addWatchFile(path);
+      }
       const imports = assetPaths.map((path, index) => {
         const file = fileURLToPath(new URL(`../apps/web/public${path}`, import.meta.url));
         this.addWatchFile(file);

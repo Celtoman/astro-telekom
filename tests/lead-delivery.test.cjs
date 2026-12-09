@@ -502,6 +502,7 @@ test('reconciliation selects only due permitted PENDING intents and submits the 
     assert.deepEqual(query.where.deliveryNextAttempt, { gt: 0 });
     assert.deepEqual(query.where.OR, [
       { deliveryRetryBasis: 'OPERATOR_VERIFIED_ABSENT', deliveryNextRetryNumber: 1 },
+    { deliveryRetryBasis: 'MANUAL_FIRST_SEND', deliveryNextAttempt: 1, deliveryNextRetryNumber: 1 },
       { deliveryRetryBasis: 'PRE_CONNECT_FAILURE', deliveryNextRetryNumber: { in: [2,3] } },
     ]);
     assert.ok(query.take > 0 && query.take <= 100);

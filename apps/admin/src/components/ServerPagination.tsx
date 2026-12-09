@@ -7,6 +7,7 @@ interface ServerPaginationProps {
   itemCount: number
   total: number
   hasNextPage: boolean
+  showRange?: boolean
   busy?: boolean
   onPageSizeChange: (pageSize: number) => void
   onPrevious: () => void
@@ -19,15 +20,20 @@ export function ServerPagination({
   itemCount,
   total,
   hasNextPage,
+  showRange = false,
   busy = false,
   onPageSizeChange,
   onPrevious,
   onNext,
 }: ServerPaginationProps) {
+  const offset = (page - 1) * pageSize
+  const shown = showRange && itemCount > 0
+    ? `${(offset + 1).toLocaleString("ru-RU")}–${(offset + itemCount).toLocaleString("ru-RU")}`
+    : itemCount.toLocaleString("ru-RU")
   return (
     <nav className="flex flex-col gap-3 border-t pt-4 text-sm sm:flex-row sm:items-center sm:justify-between" aria-label="Пагинация таблицы">
       <div className="flex flex-wrap items-center gap-3 text-muted-foreground">
-        <span>Показано {itemCount.toLocaleString("ru-RU")} из {total.toLocaleString("ru-RU")}</span>
+        <span>Показано {shown} из {total.toLocaleString("ru-RU")}</span>
         <label className="flex items-center gap-2">
           <span>Строк на странице</span>
           <select

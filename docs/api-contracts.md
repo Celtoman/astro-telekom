@@ -256,6 +256,12 @@ Apply тарифа трактует файл как полный snapshot про
 | Method | Route | Поведение |
 | --- | --- | --- |
 | GET | `/crm/leads` | Cursor-страница минимального list DTO заявок; поддерживает `limit`, `cursor`, поиск `q`, фильтр `needsAttention=true` и фильтры `status` и `reasonCode` (включая `NONE` для исторических записей). Тяжелые relations доступны только в detail endpoint. |
+| GET | `/crm/leads?from=YYYY-MM-DD&to=YYYY-MM-DD` | Журнал domru-site. Обе даты поступления включительно по Москве. Возвращает `periodSummary` по всему периоду, `items` и `pageInfo.total` по текущим фильтрам. Быстрые фильтры `outcome` (accepted/blocked/review/processing/resolved), `outcomeReason` и `notificationFailed`. Дополнительные условия `stage`, `delivery`, `reasonCode`, `q`. Порядок `sort=asc/desc` по дате и ID. |
+| GET | `/crm/leads/:id/journal` | Карточка, результаты проверок, время подтверждения доставки при наличии, нормализованный сохранённый результат Дом.ру, связанная заявка и доступные действия. |
+| POST | `/crm/leads/:id/duplicate-review/recheck` | Повтор штатных проверок локального дубля. Если исходную заявку принял Tarifnik, требуется основание. При неопределённом исходе первой передачи требуется сверка. Успех переводит дубль в ожидание отдельного решения. |
+| POST | `/crm/leads/:id/duplicate-review/send` | Регистрирует разрешение на первую отправку проверенного дубля. Повтор того же запроса не создаёт вторую передачу. |
+| POST | `/crm/leads/:id/review/resolve` | Завершает разбор без передачи. Обязательное основание сохраняется вместе с датой решения и записью истории. Три команды проверяют `expectedUpdatedAt`, а при переданной версии исходной заявки также `expectedSourceUpdatedAt`. Устаревшие данные дают HTTP 409. |
+| POST | `/crm/leads/export` | Принимает JSON с периодом и фильтрами журнала. Возвращает XLSX со всеми совпадениями и листом сводки за период. |
 | GET | `/crm/leads/reasons` | Закрытый справочник причин обращения с русской подписью, версией и маршрутом; чтение требует admin-сессию. |
 | GET | `/crm/leads/:id` | Детальная карточка с адресной проверкой, delivery attempts, notification evidence, activity, решением о доступной сверке `deliveryReview`, append-only `decisionEvents` и текущей `commentAnalysisLatestVersion`. |
 | PATCH | `/crm/leads/:id/status` | Изменяет операторский status и добавляет history с optimistic concurrency. |

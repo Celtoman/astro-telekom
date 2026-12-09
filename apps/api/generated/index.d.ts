@@ -304,6 +304,7 @@ export type AddressCheckStatus = (typeof AddressCheckStatus)[keyof typeof Addres
 
 
 export const LeadProcessingStatus: {
+  AWAITING_MANUAL_SEND: 'AWAITING_MANUAL_SEND',
   DECISION_PENDING: 'DECISION_PENDING',
   DECISION_RUNNING: 'DECISION_RUNNING',
   PHONE_CHECK_RETRY: 'PHONE_CHECK_RETRY',
@@ -40163,6 +40164,11 @@ export namespace Prisma {
     timeOnSiteSeconds: number | null
     deviceType: string | null
     processingStatus: $Enums.LeadProcessingStatus | null
+    duplicateReviewStartedAt: Date | null
+    duplicateReviewBasis: string | null
+    reviewResolvedAt: Date | null
+    reviewResolution: string | null
+    deliveryConfirmedAt: Date | null
     duplicateOfId: string | null
     duplicateReason: string | null
     deliveryKey: string | null
@@ -40219,6 +40225,11 @@ export namespace Prisma {
     timeOnSiteSeconds: number | null
     deviceType: string | null
     processingStatus: $Enums.LeadProcessingStatus | null
+    duplicateReviewStartedAt: Date | null
+    duplicateReviewBasis: string | null
+    reviewResolvedAt: Date | null
+    reviewResolution: string | null
+    deliveryConfirmedAt: Date | null
     duplicateOfId: string | null
     duplicateReason: string | null
     deliveryKey: string | null
@@ -40280,6 +40291,11 @@ export namespace Prisma {
     viewedPages: number
     attributionSnapshot: number
     processingStatus: number
+    duplicateReviewStartedAt: number
+    duplicateReviewBasis: number
+    reviewResolvedAt: number
+    reviewResolution: number
+    deliveryConfirmedAt: number
     duplicateOfId: number
     duplicateReason: number
     deliveryKey: number
@@ -40362,6 +40378,11 @@ export namespace Prisma {
     timeOnSiteSeconds?: true
     deviceType?: true
     processingStatus?: true
+    duplicateReviewStartedAt?: true
+    duplicateReviewBasis?: true
+    reviewResolvedAt?: true
+    reviewResolution?: true
+    deliveryConfirmedAt?: true
     duplicateOfId?: true
     duplicateReason?: true
     deliveryKey?: true
@@ -40418,6 +40439,11 @@ export namespace Prisma {
     timeOnSiteSeconds?: true
     deviceType?: true
     processingStatus?: true
+    duplicateReviewStartedAt?: true
+    duplicateReviewBasis?: true
+    reviewResolvedAt?: true
+    reviewResolution?: true
+    deliveryConfirmedAt?: true
     duplicateOfId?: true
     duplicateReason?: true
     deliveryKey?: true
@@ -40479,6 +40505,11 @@ export namespace Prisma {
     viewedPages?: true
     attributionSnapshot?: true
     processingStatus?: true
+    duplicateReviewStartedAt?: true
+    duplicateReviewBasis?: true
+    reviewResolvedAt?: true
+    reviewResolution?: true
+    deliveryConfirmedAt?: true
     duplicateOfId?: true
     duplicateReason?: true
     deliveryKey?: true
@@ -40629,6 +40660,11 @@ export namespace Prisma {
     viewedPages: JsonValue | null
     attributionSnapshot: JsonValue | null
     processingStatus: $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt: Date | null
+    duplicateReviewBasis: string | null
+    reviewResolvedAt: Date | null
+    reviewResolution: string | null
+    deliveryConfirmedAt: Date | null
     duplicateOfId: string | null
     duplicateReason: string | null
     deliveryKey: string | null
@@ -40711,6 +40747,11 @@ export namespace Prisma {
     viewedPages?: boolean
     attributionSnapshot?: boolean
     processingStatus?: boolean
+    duplicateReviewStartedAt?: boolean
+    duplicateReviewBasis?: boolean
+    reviewResolvedAt?: boolean
+    reviewResolution?: boolean
+    deliveryConfirmedAt?: boolean
     duplicateOfId?: boolean
     duplicateReason?: boolean
     deliveryKey?: boolean
@@ -40788,6 +40829,11 @@ export namespace Prisma {
     viewedPages?: boolean
     attributionSnapshot?: boolean
     processingStatus?: boolean
+    duplicateReviewStartedAt?: boolean
+    duplicateReviewBasis?: boolean
+    reviewResolvedAt?: boolean
+    reviewResolution?: boolean
+    deliveryConfirmedAt?: boolean
     duplicateOfId?: boolean
     duplicateReason?: boolean
     deliveryKey?: boolean
@@ -40857,6 +40903,11 @@ export namespace Prisma {
     viewedPages?: boolean
     attributionSnapshot?: boolean
     processingStatus?: boolean
+    duplicateReviewStartedAt?: boolean
+    duplicateReviewBasis?: boolean
+    reviewResolvedAt?: boolean
+    reviewResolution?: boolean
+    deliveryConfirmedAt?: boolean
     duplicateOfId?: boolean
     duplicateReason?: boolean
     deliveryKey?: boolean
@@ -40926,6 +40977,11 @@ export namespace Prisma {
     viewedPages?: boolean
     attributionSnapshot?: boolean
     processingStatus?: boolean
+    duplicateReviewStartedAt?: boolean
+    duplicateReviewBasis?: boolean
+    reviewResolvedAt?: boolean
+    reviewResolution?: boolean
+    deliveryConfirmedAt?: boolean
     duplicateOfId?: boolean
     duplicateReason?: boolean
     deliveryKey?: boolean
@@ -40942,7 +40998,7 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type LeadOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "siteId" | "cityId" | "pageId" | "tariffId" | "configurationSnapshot" | "reasonCode" | "reasonLabel" | "reasonRoute" | "reasonRegistryVersion" | "comment" | "commentAnalysisVersion" | "commentAnalysisOutcome" | "commentAnalysisCategory" | "commentAnalysisEvidence" | "commentAnalysisExplanation" | "phoneCheckStatus" | "phoneCheckQc" | "phoneCheckNormalized" | "phoneCheckCheckedAt" | "phoneCheckAttempt" | "phoneCheckSource" | "phoneCheckErrorCode" | "phoneCheckNextAttemptAt" | "decisionLeaseUntil" | "decisionAttemptNumber" | "addressCheckId" | "name" | "phone" | "submissionKey" | "consentVersion" | "consentAcceptedAt" | "email" | "address" | "objectType" | "serviceType" | "source" | "utm" | "referrer" | "pageUrl" | "formName" | "timeOnSiteSeconds" | "deviceType" | "viewedPages" | "attributionSnapshot" | "processingStatus" | "duplicateOfId" | "duplicateReason" | "deliveryKey" | "deliveryNextAttempt" | "deliveryNextRetryNumber" | "deliveryDueAt" | "deliveryRetryBasis" | "externalLeadId" | "externalStatus" | "contractResult" | "status" | "apiResult" | "createdAt" | "updatedAt", ExtArgs["result"]["lead"]>
+  export type LeadOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "siteId" | "cityId" | "pageId" | "tariffId" | "configurationSnapshot" | "reasonCode" | "reasonLabel" | "reasonRoute" | "reasonRegistryVersion" | "comment" | "commentAnalysisVersion" | "commentAnalysisOutcome" | "commentAnalysisCategory" | "commentAnalysisEvidence" | "commentAnalysisExplanation" | "phoneCheckStatus" | "phoneCheckQc" | "phoneCheckNormalized" | "phoneCheckCheckedAt" | "phoneCheckAttempt" | "phoneCheckSource" | "phoneCheckErrorCode" | "phoneCheckNextAttemptAt" | "decisionLeaseUntil" | "decisionAttemptNumber" | "addressCheckId" | "name" | "phone" | "submissionKey" | "consentVersion" | "consentAcceptedAt" | "email" | "address" | "objectType" | "serviceType" | "source" | "utm" | "referrer" | "pageUrl" | "formName" | "timeOnSiteSeconds" | "deviceType" | "viewedPages" | "attributionSnapshot" | "processingStatus" | "duplicateReviewStartedAt" | "duplicateReviewBasis" | "reviewResolvedAt" | "reviewResolution" | "deliveryConfirmedAt" | "duplicateOfId" | "duplicateReason" | "deliveryKey" | "deliveryNextAttempt" | "deliveryNextRetryNumber" | "deliveryDueAt" | "deliveryRetryBasis" | "externalLeadId" | "externalStatus" | "contractResult" | "status" | "apiResult" | "createdAt" | "updatedAt", ExtArgs["result"]["lead"]>
   export type LeadInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     site?: boolean | SiteDefaultArgs<ExtArgs>
     city?: boolean | Lead$cityArgs<ExtArgs>
@@ -41040,6 +41096,11 @@ export namespace Prisma {
       viewedPages: Prisma.JsonValue | null
       attributionSnapshot: Prisma.JsonValue | null
       processingStatus: $Enums.LeadProcessingStatus
+      duplicateReviewStartedAt: Date | null
+      duplicateReviewBasis: string | null
+      reviewResolvedAt: Date | null
+      reviewResolution: string | null
+      deliveryConfirmedAt: Date | null
       duplicateOfId: string | null
       duplicateReason: string | null
       deliveryKey: string | null
@@ -41536,6 +41597,11 @@ export namespace Prisma {
     readonly viewedPages: FieldRef<"Lead", 'Json'>
     readonly attributionSnapshot: FieldRef<"Lead", 'Json'>
     readonly processingStatus: FieldRef<"Lead", 'LeadProcessingStatus'>
+    readonly duplicateReviewStartedAt: FieldRef<"Lead", 'DateTime'>
+    readonly duplicateReviewBasis: FieldRef<"Lead", 'String'>
+    readonly reviewResolvedAt: FieldRef<"Lead", 'DateTime'>
+    readonly reviewResolution: FieldRef<"Lead", 'String'>
+    readonly deliveryConfirmedAt: FieldRef<"Lead", 'DateTime'>
     readonly duplicateOfId: FieldRef<"Lead", 'String'>
     readonly duplicateReason: FieldRef<"Lead", 'String'>
     readonly deliveryKey: FieldRef<"Lead", 'String'>
@@ -53204,6 +53270,11 @@ export namespace Prisma {
     viewedPages: 'viewedPages',
     attributionSnapshot: 'attributionSnapshot',
     processingStatus: 'processingStatus',
+    duplicateReviewStartedAt: 'duplicateReviewStartedAt',
+    duplicateReviewBasis: 'duplicateReviewBasis',
+    reviewResolvedAt: 'reviewResolvedAt',
+    reviewResolution: 'reviewResolution',
+    deliveryConfirmedAt: 'deliveryConfirmedAt',
     duplicateOfId: 'duplicateOfId',
     duplicateReason: 'duplicateReason',
     deliveryKey: 'deliveryKey',
@@ -56611,6 +56682,11 @@ export namespace Prisma {
     viewedPages?: JsonNullableFilter<"Lead">
     attributionSnapshot?: JsonNullableFilter<"Lead">
     processingStatus?: EnumLeadProcessingStatusFilter<"Lead"> | $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: DateTimeNullableFilter<"Lead"> | Date | string | null
+    duplicateReviewBasis?: StringNullableFilter<"Lead"> | string | null
+    reviewResolvedAt?: DateTimeNullableFilter<"Lead"> | Date | string | null
+    reviewResolution?: StringNullableFilter<"Lead"> | string | null
+    deliveryConfirmedAt?: DateTimeNullableFilter<"Lead"> | Date | string | null
     duplicateOfId?: StringNullableFilter<"Lead"> | string | null
     duplicateReason?: StringNullableFilter<"Lead"> | string | null
     deliveryKey?: StringNullableFilter<"Lead"> | string | null
@@ -56687,6 +56763,11 @@ export namespace Prisma {
     viewedPages?: SortOrderInput | SortOrder
     attributionSnapshot?: SortOrderInput | SortOrder
     processingStatus?: SortOrder
+    duplicateReviewStartedAt?: SortOrderInput | SortOrder
+    duplicateReviewBasis?: SortOrderInput | SortOrder
+    reviewResolvedAt?: SortOrderInput | SortOrder
+    reviewResolution?: SortOrderInput | SortOrder
+    deliveryConfirmedAt?: SortOrderInput | SortOrder
     duplicateOfId?: SortOrderInput | SortOrder
     duplicateReason?: SortOrderInput | SortOrder
     deliveryKey?: SortOrderInput | SortOrder
@@ -56767,6 +56848,11 @@ export namespace Prisma {
     viewedPages?: JsonNullableFilter<"Lead">
     attributionSnapshot?: JsonNullableFilter<"Lead">
     processingStatus?: EnumLeadProcessingStatusFilter<"Lead"> | $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: DateTimeNullableFilter<"Lead"> | Date | string | null
+    duplicateReviewBasis?: StringNullableFilter<"Lead"> | string | null
+    reviewResolvedAt?: DateTimeNullableFilter<"Lead"> | Date | string | null
+    reviewResolution?: StringNullableFilter<"Lead"> | string | null
+    deliveryConfirmedAt?: DateTimeNullableFilter<"Lead"> | Date | string | null
     duplicateOfId?: StringNullableFilter<"Lead"> | string | null
     duplicateReason?: StringNullableFilter<"Lead"> | string | null
     deliveryNextAttempt?: IntNullableFilter<"Lead"> | number | null
@@ -56842,6 +56928,11 @@ export namespace Prisma {
     viewedPages?: SortOrderInput | SortOrder
     attributionSnapshot?: SortOrderInput | SortOrder
     processingStatus?: SortOrder
+    duplicateReviewStartedAt?: SortOrderInput | SortOrder
+    duplicateReviewBasis?: SortOrderInput | SortOrder
+    reviewResolvedAt?: SortOrderInput | SortOrder
+    reviewResolution?: SortOrderInput | SortOrder
+    deliveryConfirmedAt?: SortOrderInput | SortOrder
     duplicateOfId?: SortOrderInput | SortOrder
     duplicateReason?: SortOrderInput | SortOrder
     deliveryKey?: SortOrderInput | SortOrder
@@ -56913,6 +57004,11 @@ export namespace Prisma {
     viewedPages?: JsonNullableWithAggregatesFilter<"Lead">
     attributionSnapshot?: JsonNullableWithAggregatesFilter<"Lead">
     processingStatus?: EnumLeadProcessingStatusWithAggregatesFilter<"Lead"> | $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: DateTimeNullableWithAggregatesFilter<"Lead"> | Date | string | null
+    duplicateReviewBasis?: StringNullableWithAggregatesFilter<"Lead"> | string | null
+    reviewResolvedAt?: DateTimeNullableWithAggregatesFilter<"Lead"> | Date | string | null
+    reviewResolution?: StringNullableWithAggregatesFilter<"Lead"> | string | null
+    deliveryConfirmedAt?: DateTimeNullableWithAggregatesFilter<"Lead"> | Date | string | null
     duplicateOfId?: StringNullableWithAggregatesFilter<"Lead"> | string | null
     duplicateReason?: StringNullableWithAggregatesFilter<"Lead"> | string | null
     deliveryKey?: StringNullableWithAggregatesFilter<"Lead"> | string | null
@@ -60668,6 +60764,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: Date | string | null
+    duplicateReviewBasis?: string | null
+    reviewResolvedAt?: Date | string | null
+    reviewResolution?: string | null
+    deliveryConfirmedAt?: Date | string | null
     duplicateReason?: string | null
     deliveryKey?: string | null
     deliveryNextAttempt?: number | null
@@ -60743,6 +60844,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: Date | string | null
+    duplicateReviewBasis?: string | null
+    reviewResolvedAt?: Date | string | null
+    reviewResolution?: string | null
+    deliveryConfirmedAt?: Date | string | null
     duplicateOfId?: string | null
     duplicateReason?: string | null
     deliveryKey?: string | null
@@ -60808,6 +60914,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: EnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    duplicateReviewBasis?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewResolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewResolution?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryNextAttempt?: NullableIntFieldUpdateOperationsInput | number | null
@@ -60883,6 +60994,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: EnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    duplicateReviewBasis?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewResolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewResolution?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     duplicateOfId?: NullableStringFieldUpdateOperationsInput | string | null
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
@@ -60953,6 +61069,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: Date | string | null
+    duplicateReviewBasis?: string | null
+    reviewResolvedAt?: Date | string | null
+    reviewResolution?: string | null
+    deliveryConfirmedAt?: Date | string | null
     duplicateOfId?: string | null
     duplicateReason?: string | null
     deliveryKey?: string | null
@@ -61011,6 +61132,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: EnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    duplicateReviewBasis?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewResolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewResolution?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryNextAttempt?: NullableIntFieldUpdateOperationsInput | number | null
@@ -61073,6 +61199,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: EnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    duplicateReviewBasis?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewResolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewResolution?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     duplicateOfId?: NullableStringFieldUpdateOperationsInput | string | null
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
@@ -64463,6 +64594,11 @@ export namespace Prisma {
     viewedPages?: SortOrder
     attributionSnapshot?: SortOrder
     processingStatus?: SortOrder
+    duplicateReviewStartedAt?: SortOrder
+    duplicateReviewBasis?: SortOrder
+    reviewResolvedAt?: SortOrder
+    reviewResolution?: SortOrder
+    deliveryConfirmedAt?: SortOrder
     duplicateOfId?: SortOrder
     duplicateReason?: SortOrder
     deliveryKey?: SortOrder
@@ -64532,6 +64668,11 @@ export namespace Prisma {
     timeOnSiteSeconds?: SortOrder
     deviceType?: SortOrder
     processingStatus?: SortOrder
+    duplicateReviewStartedAt?: SortOrder
+    duplicateReviewBasis?: SortOrder
+    reviewResolvedAt?: SortOrder
+    reviewResolution?: SortOrder
+    deliveryConfirmedAt?: SortOrder
     duplicateOfId?: SortOrder
     duplicateReason?: SortOrder
     deliveryKey?: SortOrder
@@ -64588,6 +64729,11 @@ export namespace Prisma {
     timeOnSiteSeconds?: SortOrder
     deviceType?: SortOrder
     processingStatus?: SortOrder
+    duplicateReviewStartedAt?: SortOrder
+    duplicateReviewBasis?: SortOrder
+    reviewResolvedAt?: SortOrder
+    reviewResolution?: SortOrder
+    deliveryConfirmedAt?: SortOrder
     duplicateOfId?: SortOrder
     duplicateReason?: SortOrder
     deliveryKey?: SortOrder
@@ -70067,6 +70213,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: Date | string | null
+    duplicateReviewBasis?: string | null
+    reviewResolvedAt?: Date | string | null
+    reviewResolution?: string | null
+    deliveryConfirmedAt?: Date | string | null
     duplicateReason?: string | null
     deliveryKey?: string | null
     deliveryNextAttempt?: number | null
@@ -70140,6 +70291,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: Date | string | null
+    duplicateReviewBasis?: string | null
+    reviewResolvedAt?: Date | string | null
+    reviewResolution?: string | null
+    deliveryConfirmedAt?: Date | string | null
     duplicateOfId?: string | null
     duplicateReason?: string | null
     deliveryKey?: string | null
@@ -71059,6 +71215,11 @@ export namespace Prisma {
     viewedPages?: JsonNullableFilter<"Lead">
     attributionSnapshot?: JsonNullableFilter<"Lead">
     processingStatus?: EnumLeadProcessingStatusFilter<"Lead"> | $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: DateTimeNullableFilter<"Lead"> | Date | string | null
+    duplicateReviewBasis?: StringNullableFilter<"Lead"> | string | null
+    reviewResolvedAt?: DateTimeNullableFilter<"Lead"> | Date | string | null
+    reviewResolution?: StringNullableFilter<"Lead"> | string | null
+    deliveryConfirmedAt?: DateTimeNullableFilter<"Lead"> | Date | string | null
     duplicateOfId?: StringNullableFilter<"Lead"> | string | null
     duplicateReason?: StringNullableFilter<"Lead"> | string | null
     deliveryKey?: StringNullableFilter<"Lead"> | string | null
@@ -76024,6 +76185,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: Date | string | null
+    duplicateReviewBasis?: string | null
+    reviewResolvedAt?: Date | string | null
+    reviewResolution?: string | null
+    deliveryConfirmedAt?: Date | string | null
     duplicateReason?: string | null
     deliveryKey?: string | null
     deliveryNextAttempt?: number | null
@@ -76097,6 +76263,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: Date | string | null
+    duplicateReviewBasis?: string | null
+    reviewResolvedAt?: Date | string | null
+    reviewResolution?: string | null
+    deliveryConfirmedAt?: Date | string | null
     duplicateOfId?: string | null
     duplicateReason?: string | null
     deliveryKey?: string | null
@@ -76621,6 +76792,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: Date | string | null
+    duplicateReviewBasis?: string | null
+    reviewResolvedAt?: Date | string | null
+    reviewResolution?: string | null
+    deliveryConfirmedAt?: Date | string | null
     duplicateReason?: string | null
     deliveryKey?: string | null
     deliveryNextAttempt?: number | null
@@ -76694,6 +76870,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: Date | string | null
+    duplicateReviewBasis?: string | null
+    reviewResolvedAt?: Date | string | null
+    reviewResolution?: string | null
+    deliveryConfirmedAt?: Date | string | null
     duplicateOfId?: string | null
     duplicateReason?: string | null
     deliveryKey?: string | null
@@ -77580,6 +77761,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: Date | string | null
+    duplicateReviewBasis?: string | null
+    reviewResolvedAt?: Date | string | null
+    reviewResolution?: string | null
+    deliveryConfirmedAt?: Date | string | null
     duplicateReason?: string | null
     deliveryKey?: string | null
     deliveryNextAttempt?: number | null
@@ -77653,6 +77839,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: Date | string | null
+    duplicateReviewBasis?: string | null
+    reviewResolvedAt?: Date | string | null
+    reviewResolution?: string | null
+    deliveryConfirmedAt?: Date | string | null
     duplicateOfId?: string | null
     duplicateReason?: string | null
     deliveryKey?: string | null
@@ -78714,6 +78905,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: Date | string | null
+    duplicateReviewBasis?: string | null
+    reviewResolvedAt?: Date | string | null
+    reviewResolution?: string | null
+    deliveryConfirmedAt?: Date | string | null
     duplicateReason?: string | null
     deliveryKey?: string | null
     deliveryNextAttempt?: number | null
@@ -78787,6 +78983,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: Date | string | null
+    duplicateReviewBasis?: string | null
+    reviewResolvedAt?: Date | string | null
+    reviewResolution?: string | null
+    deliveryConfirmedAt?: Date | string | null
     duplicateOfId?: string | null
     duplicateReason?: string | null
     deliveryKey?: string | null
@@ -79493,6 +79694,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: Date | string | null
+    duplicateReviewBasis?: string | null
+    reviewResolvedAt?: Date | string | null
+    reviewResolution?: string | null
+    deliveryConfirmedAt?: Date | string | null
     duplicateReason?: string | null
     deliveryKey?: string | null
     deliveryNextAttempt?: number | null
@@ -79567,6 +79773,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: Date | string | null
+    duplicateReviewBasis?: string | null
+    reviewResolvedAt?: Date | string | null
+    reviewResolution?: string | null
+    deliveryConfirmedAt?: Date | string | null
     duplicateOfId?: string | null
     duplicateReason?: string | null
     deliveryKey?: string | null
@@ -79636,6 +79847,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: Date | string | null
+    duplicateReviewBasis?: string | null
+    reviewResolvedAt?: Date | string | null
+    reviewResolution?: string | null
+    deliveryConfirmedAt?: Date | string | null
     duplicateReason?: string | null
     deliveryKey?: string | null
     deliveryNextAttempt?: number | null
@@ -79710,6 +79926,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: Date | string | null
+    duplicateReviewBasis?: string | null
+    reviewResolvedAt?: Date | string | null
+    reviewResolution?: string | null
+    deliveryConfirmedAt?: Date | string | null
     duplicateReason?: string | null
     deliveryKey?: string | null
     deliveryNextAttempt?: number | null
@@ -80267,6 +80488,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: EnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    duplicateReviewBasis?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewResolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewResolution?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryNextAttempt?: NullableIntFieldUpdateOperationsInput | number | null
@@ -80341,6 +80567,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: EnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    duplicateReviewBasis?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewResolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewResolution?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     duplicateOfId?: NullableStringFieldUpdateOperationsInput | string | null
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
@@ -80421,6 +80652,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: Date | string | null
+    duplicateReviewBasis?: string | null
+    reviewResolvedAt?: Date | string | null
+    reviewResolution?: string | null
+    deliveryConfirmedAt?: Date | string | null
     duplicateReason?: string | null
     deliveryKey?: string | null
     deliveryNextAttempt?: number | null
@@ -80495,6 +80731,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: Date | string | null
+    duplicateReviewBasis?: string | null
+    reviewResolvedAt?: Date | string | null
+    reviewResolution?: string | null
+    deliveryConfirmedAt?: Date | string | null
     duplicateOfId?: string | null
     duplicateReason?: string | null
     deliveryKey?: string | null
@@ -80575,6 +80816,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: EnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    duplicateReviewBasis?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewResolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewResolution?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryNextAttempt?: NullableIntFieldUpdateOperationsInput | number | null
@@ -80649,6 +80895,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: EnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    duplicateReviewBasis?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewResolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewResolution?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     duplicateOfId?: NullableStringFieldUpdateOperationsInput | string | null
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
@@ -80713,6 +80964,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: Date | string | null
+    duplicateReviewBasis?: string | null
+    reviewResolvedAt?: Date | string | null
+    reviewResolution?: string | null
+    deliveryConfirmedAt?: Date | string | null
     duplicateReason?: string | null
     deliveryKey?: string | null
     deliveryNextAttempt?: number | null
@@ -80787,6 +81043,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: Date | string | null
+    duplicateReviewBasis?: string | null
+    reviewResolvedAt?: Date | string | null
+    reviewResolution?: string | null
+    deliveryConfirmedAt?: Date | string | null
     duplicateOfId?: string | null
     duplicateReason?: string | null
     deliveryKey?: string | null
@@ -80867,6 +81128,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: EnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    duplicateReviewBasis?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewResolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewResolution?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryNextAttempt?: NullableIntFieldUpdateOperationsInput | number | null
@@ -80941,6 +81207,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: EnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    duplicateReviewBasis?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewResolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewResolution?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     duplicateOfId?: NullableStringFieldUpdateOperationsInput | string | null
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
@@ -81005,6 +81276,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: Date | string | null
+    duplicateReviewBasis?: string | null
+    reviewResolvedAt?: Date | string | null
+    reviewResolution?: string | null
+    deliveryConfirmedAt?: Date | string | null
     duplicateReason?: string | null
     deliveryKey?: string | null
     deliveryNextAttempt?: number | null
@@ -81079,6 +81355,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: Date | string | null
+    duplicateReviewBasis?: string | null
+    reviewResolvedAt?: Date | string | null
+    reviewResolution?: string | null
+    deliveryConfirmedAt?: Date | string | null
     duplicateOfId?: string | null
     duplicateReason?: string | null
     deliveryKey?: string | null
@@ -81159,6 +81440,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: EnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    duplicateReviewBasis?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewResolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewResolution?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryNextAttempt?: NullableIntFieldUpdateOperationsInput | number | null
@@ -81233,6 +81519,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: EnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    duplicateReviewBasis?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewResolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewResolution?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     duplicateOfId?: NullableStringFieldUpdateOperationsInput | string | null
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
@@ -81297,6 +81588,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: Date | string | null
+    duplicateReviewBasis?: string | null
+    reviewResolvedAt?: Date | string | null
+    reviewResolution?: string | null
+    deliveryConfirmedAt?: Date | string | null
     duplicateReason?: string | null
     deliveryKey?: string | null
     deliveryNextAttempt?: number | null
@@ -81371,6 +81667,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: Date | string | null
+    duplicateReviewBasis?: string | null
+    reviewResolvedAt?: Date | string | null
+    reviewResolution?: string | null
+    deliveryConfirmedAt?: Date | string | null
     duplicateOfId?: string | null
     duplicateReason?: string | null
     deliveryKey?: string | null
@@ -81451,6 +81752,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: EnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    duplicateReviewBasis?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewResolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewResolution?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryNextAttempt?: NullableIntFieldUpdateOperationsInput | number | null
@@ -81525,6 +81831,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: EnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    duplicateReviewBasis?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewResolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewResolution?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     duplicateOfId?: NullableStringFieldUpdateOperationsInput | string | null
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
@@ -81589,6 +81900,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: Date | string | null
+    duplicateReviewBasis?: string | null
+    reviewResolvedAt?: Date | string | null
+    reviewResolution?: string | null
+    deliveryConfirmedAt?: Date | string | null
     duplicateReason?: string | null
     deliveryKey?: string | null
     deliveryNextAttempt?: number | null
@@ -81663,6 +81979,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: Date | string | null
+    duplicateReviewBasis?: string | null
+    reviewResolvedAt?: Date | string | null
+    reviewResolution?: string | null
+    deliveryConfirmedAt?: Date | string | null
     duplicateOfId?: string | null
     duplicateReason?: string | null
     deliveryKey?: string | null
@@ -81743,6 +82064,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: EnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    duplicateReviewBasis?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewResolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewResolution?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryNextAttempt?: NullableIntFieldUpdateOperationsInput | number | null
@@ -81817,6 +82143,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: EnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    duplicateReviewBasis?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewResolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewResolution?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     duplicateOfId?: NullableStringFieldUpdateOperationsInput | string | null
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
@@ -82145,6 +82476,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: Date | string | null
+    duplicateReviewBasis?: string | null
+    reviewResolvedAt?: Date | string | null
+    reviewResolution?: string | null
+    deliveryConfirmedAt?: Date | string | null
     duplicateReason?: string | null
     deliveryKey?: string | null
     deliveryNextAttempt?: number | null
@@ -82219,6 +82555,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: Date | string | null
+    duplicateReviewBasis?: string | null
+    reviewResolvedAt?: Date | string | null
+    reviewResolution?: string | null
+    deliveryConfirmedAt?: Date | string | null
     duplicateOfId?: string | null
     duplicateReason?: string | null
     deliveryKey?: string | null
@@ -82299,6 +82640,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: EnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    duplicateReviewBasis?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewResolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewResolution?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryNextAttempt?: NullableIntFieldUpdateOperationsInput | number | null
@@ -82373,6 +82719,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: EnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    duplicateReviewBasis?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewResolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewResolution?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     duplicateOfId?: NullableStringFieldUpdateOperationsInput | string | null
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
@@ -83447,6 +83798,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: Date | string | null
+    duplicateReviewBasis?: string | null
+    reviewResolvedAt?: Date | string | null
+    reviewResolution?: string | null
+    deliveryConfirmedAt?: Date | string | null
     duplicateOfId?: string | null
     duplicateReason?: string | null
     deliveryKey?: string | null
@@ -83919,6 +84275,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: EnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    duplicateReviewBasis?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewResolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewResolution?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryNextAttempt?: NullableIntFieldUpdateOperationsInput | number | null
@@ -83992,6 +84353,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: EnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    duplicateReviewBasis?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewResolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewResolution?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     duplicateOfId?: NullableStringFieldUpdateOperationsInput | string | null
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
@@ -84061,6 +84427,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: EnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    duplicateReviewBasis?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewResolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewResolution?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     duplicateOfId?: NullableStringFieldUpdateOperationsInput | string | null
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
@@ -85396,6 +85767,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: Date | string | null
+    duplicateReviewBasis?: string | null
+    reviewResolvedAt?: Date | string | null
+    reviewResolution?: string | null
+    deliveryConfirmedAt?: Date | string | null
     duplicateOfId?: string | null
     duplicateReason?: string | null
     deliveryKey?: string | null
@@ -85600,6 +85976,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: EnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    duplicateReviewBasis?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewResolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewResolution?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryNextAttempt?: NullableIntFieldUpdateOperationsInput | number | null
@@ -85673,6 +86054,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: EnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    duplicateReviewBasis?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewResolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewResolution?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     duplicateOfId?: NullableStringFieldUpdateOperationsInput | string | null
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
@@ -85742,6 +86128,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: EnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    duplicateReviewBasis?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewResolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewResolution?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     duplicateOfId?: NullableStringFieldUpdateOperationsInput | string | null
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
@@ -85897,6 +86288,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: Date | string | null
+    duplicateReviewBasis?: string | null
+    reviewResolvedAt?: Date | string | null
+    reviewResolution?: string | null
+    deliveryConfirmedAt?: Date | string | null
     duplicateOfId?: string | null
     duplicateReason?: string | null
     deliveryKey?: string | null
@@ -85997,6 +86393,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: EnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    duplicateReviewBasis?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewResolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewResolution?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryNextAttempt?: NullableIntFieldUpdateOperationsInput | number | null
@@ -86070,6 +86471,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: EnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    duplicateReviewBasis?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewResolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewResolution?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     duplicateOfId?: NullableStringFieldUpdateOperationsInput | string | null
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
@@ -86139,6 +86545,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: EnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    duplicateReviewBasis?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewResolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewResolution?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     duplicateOfId?: NullableStringFieldUpdateOperationsInput | string | null
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
@@ -86333,6 +86744,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: Date | string | null
+    duplicateReviewBasis?: string | null
+    reviewResolvedAt?: Date | string | null
+    reviewResolution?: string | null
+    deliveryConfirmedAt?: Date | string | null
     duplicateOfId?: string | null
     duplicateReason?: string | null
     deliveryKey?: string | null
@@ -86391,6 +86807,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: EnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    duplicateReviewBasis?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewResolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewResolution?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryNextAttempt?: NullableIntFieldUpdateOperationsInput | number | null
@@ -86464,6 +86885,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: EnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    duplicateReviewBasis?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewResolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewResolution?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     duplicateOfId?: NullableStringFieldUpdateOperationsInput | string | null
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
@@ -86533,6 +86959,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: EnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    duplicateReviewBasis?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewResolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewResolution?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     duplicateOfId?: NullableStringFieldUpdateOperationsInput | string | null
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
@@ -86693,6 +87124,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: Date | string | null
+    duplicateReviewBasis?: string | null
+    reviewResolvedAt?: Date | string | null
+    reviewResolution?: string | null
+    deliveryConfirmedAt?: Date | string | null
     duplicateOfId?: string | null
     duplicateReason?: string | null
     deliveryKey?: string | null
@@ -86751,6 +87187,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: EnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    duplicateReviewBasis?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewResolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewResolution?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryNextAttempt?: NullableIntFieldUpdateOperationsInput | number | null
@@ -86824,6 +87265,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: EnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    duplicateReviewBasis?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewResolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewResolution?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     duplicateOfId?: NullableStringFieldUpdateOperationsInput | string | null
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
@@ -86893,6 +87339,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: EnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    duplicateReviewBasis?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewResolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewResolution?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     duplicateOfId?: NullableStringFieldUpdateOperationsInput | string | null
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
@@ -87004,6 +87455,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: Date | string | null
+    duplicateReviewBasis?: string | null
+    reviewResolvedAt?: Date | string | null
+    reviewResolution?: string | null
+    deliveryConfirmedAt?: Date | string | null
     duplicateReason?: string | null
     deliveryKey?: string | null
     deliveryNextAttempt?: number | null
@@ -87205,6 +87661,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: EnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    duplicateReviewBasis?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewResolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewResolution?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryNextAttempt?: NullableIntFieldUpdateOperationsInput | number | null
@@ -87279,6 +87740,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: EnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    duplicateReviewBasis?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewResolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewResolution?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryNextAttempt?: NullableIntFieldUpdateOperationsInput | number | null
@@ -87348,6 +87814,11 @@ export namespace Prisma {
     viewedPages?: NullableJsonNullValueInput | InputJsonValue
     attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
     processingStatus?: EnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    duplicateReviewBasis?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewResolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewResolution?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
     deliveryNextAttempt?: NullableIntFieldUpdateOperationsInput | number | null

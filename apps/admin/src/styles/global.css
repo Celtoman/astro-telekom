@@ -80,6 +80,31 @@
   }
 }
 
+/* The approved journal and its portalled dialogs share the light admin palette. */
+[data-lead-surface="true"] {
+  color-scheme: light;
+  --background: #fff;
+  --foreground: #192633;
+  --card: #fff;
+  --card-foreground: #192633;
+  --primary: #2e465d;
+  --primary-foreground: #fff;
+  --secondary: #eef2f6;
+  --secondary-foreground: #2c4054;
+  --muted: #edf1f5;
+  --muted-foreground: #566575;
+  --accent: #eaf0f6;
+  --accent-foreground: #263d52;
+  --border: #dce1e6;
+  --input: #cdd4db;
+  --ring: #526e89;
+  --success: #22684c;
+  --warning: #88460c;
+  --destructive: #983d3a;
+  --info: #28578c;
+  --neutral: #475569;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

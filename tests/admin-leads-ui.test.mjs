@@ -16,15 +16,17 @@ test('leads route mounts the authenticated React workspace and is linked from th
   assert.deepEqual({ href: leadNavigation?.href, label: leadNavigation?.label }, { href: '/leads', label: 'Заявки' });
 });
 
-test('lead workspace uses real list, detail and status endpoints without unsafe browser credentials', () => {
+test('lead workspace uses real journal and manual review endpoints without unsafe browser credentials', () => {
   const componentPath = join(adminRoot, 'components', 'LeadsApp.tsx');
   assert.equal(existsSync(componentPath), true, 'lead workspace must exist');
   const source = readFileSync(componentPath, 'utf8');
 
   assert.ok(source.includes('/crm/leads'));
-  assert.match(source, /\/crm\/leads\/\$\{encodeURIComponent\(selectedLeadId\)\}/);
-  assert.match(source, /\/status/);
-  assert.match(source, /method:\s*["']PATCH["']/);
+  assert.match(source, /encodeURIComponent\(id\).*\/journal/);
+  assert.match(source, /duplicate-review\/recheck/);
+  assert.match(source, /duplicate-review\/send/);
+  assert.match(source, /review\/resolve/);
+  assert.doesNotMatch(source, /lead-next-status/);
   assert.doesNotMatch(source, /x-admin-token|Authorization|sessionStorage|localStorage|dangerouslySetInnerHTML|\.innerHTML/);
   assert.match(source, /URLSearchParams/);
   assert.match(source, /nextCursor/);
@@ -62,7 +64,7 @@ test('lead detail renders the stored tariff snapshot before the mutable tariff r
   assert.match(source, /configuration\.totals\.oneTime === null/);
 });
 
-test('lead workspace exposes every supported operator status and an optional history comment', () => {
+test('lead workspace retains historical operator status changes and comments', () => {
   const source = readFileSync(join(adminRoot, 'components', 'LeadsApp.tsx'), 'utf8');
   for (const status of ['NEW', 'IN_PROGRESS', 'CALL_LATER', 'CONNECTED', 'REJECTED']) {
     assert.ok(source.includes(status), `missing supported status ${status}`);
@@ -115,17 +117,17 @@ test('lead detail explains phone check without rendering the provider response',
 
 test('lead detail displays the saved explanation for an inconclusive subscriber check', () => {
   const source = readFileSync(join(adminRoot, 'components', 'LeadsApp.tsx'), 'utf8');
-  assert.match(source, /contractStatus === "ERROR" \|\| contractStatus === "NOT_CONFIGURED"/);
-  assert.match(source, /const contractMessage = lead\.contractResult\?\.message/);
-  assert.match(source, /label="Статус проверки"[^\n]+description=\{contractExplanation\}/);
+  assert.match(source, /lead\.subscriberCheck\.message/);
+  assert.match(source, /Адрес по данным Дом.ру/);
+  assert.match(source, /c\.maskedId/);
 });
 
 test('lead detail exposes decision history and only safe manual phone and comment retries', () => {
   const source = readFileSync(join(adminRoot, 'components', 'LeadsApp.tsx'), 'utf8');
   assert.match(source, /История решений/);
   assert.match(source, /decisionEvents/);
-  assert.match(source, /\/retry-phone-check/);
-  assert.match(source, /\/reanalyze-comment/);
+  assert.match(source, /"retry-phone-check"/);
+  assert.match(source, /"reanalyze-comment"/);
   assert.match(source, /PHONE_CHECK_FAILED/);
   assert.match(source, /Повторить проверку телефона/);
   assert.match(source, /Повторно проанализировать комментарий/);
@@ -135,26 +137,27 @@ test('lead detail exposes decision history and only safe manual phone and commen
 test('lead workspace offers a safe delivery retry for recoverable processing states', () => {
   const source = readFileSync(join(adminRoot, 'components', 'LeadsApp.tsx'), 'utf8');
 
-  assert.match(source, /\/retry-delivery/);
-  assert.match(source, /\/reconcile-delivery/);
-  assert.match(source, /expectedUpdatedAt: updatedAt/);
+  assert.match(source, /"retry-delivery"/);
+  assert.match(source, /"reconcile-delivery"/);
+  assert.match(source, /expectedUpdatedAt:\s*updatedAt/);
   for (const outcome of ['FOUND', 'ABSENT', 'UNRESOLVED']) assert.ok(source.includes('value="' + outcome + '"'));
   assert.match(source, /delivery-review-reason/);
   assert.match(source, /delivery-external-id/);
   assert.match(source, /event.actorId/);
   assert.match(source, /disabled=\{!review.allowResend\}/);
   assert.match(source, /Сверьте доставку с получателем/);
-  assert.doesNotMatch(source, /confirmUnknownOutcome|window\.confirm/);
+  assert.doesNotMatch(source, /confirmUnknownOutcome/);
 });
 
 test('lead journal makes processing problems visible before opening a card', () => {
   const source = readFileSync(join(adminRoot, 'components', 'LeadsApp.tsx'), 'utf8');
 
-  assert.match(source, /Требуют внимания/);
-  assert.match(source, /params\.set\("needsAttention", "true"\)/);
-  assert.match(source, /\[apiUrl, currentCursor,[^\]]+needsAttention\]/);
-  assert.match(source, /<TableHead>Обработка<\/TableHead>/);
-  assert.match(source, /<StatusBadge kind="leadProcessingStatus" value=\{lead\.processingStatus\}/);
+  assert.match(source, /summary\.counts/);
+  assert.match(source, /Ожидает решения об отправке/);
+  assert.match(source, /"notificationFailed"/);
+  assert.match(source, /aria-pressed/);
+  assert.doesNotMatch(source, /scrollIntoView/);
+  assert.match(source, /<TableHead>Проверки<\/TableHead>/);
 });
 
 test('lead workspace exposes notification status, safe technical details and manual retry', () => {
@@ -163,6 +166,6 @@ test('lead workspace exposes notification status, safe technical details and man
   assert.match(source, /notification/);
   assert.match(source, /Оповещение оператора/);
   assert.match(source, /Повторить оповещение/);
-  assert.match(source, /\/retry-notification/);
+  assert.match(source, /"retry-notification"/);
   assert.match(source, /Техническая информация/);
 });

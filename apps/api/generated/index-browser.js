@@ -576,6 +576,11 @@ exports.Prisma.LeadScalarFieldEnum = {
   viewedPages: 'viewedPages',
   attributionSnapshot: 'attributionSnapshot',
   processingStatus: 'processingStatus',
+  duplicateReviewStartedAt: 'duplicateReviewStartedAt',
+  duplicateReviewBasis: 'duplicateReviewBasis',
+  reviewResolvedAt: 'reviewResolvedAt',
+  reviewResolution: 'reviewResolution',
+  deliveryConfirmedAt: 'deliveryConfirmedAt',
   duplicateOfId: 'duplicateOfId',
   duplicateReason: 'duplicateReason',
   deliveryKey: 'deliveryKey',
@@ -896,6 +901,7 @@ exports.LeadPhoneCheckStatus = exports.$Enums.LeadPhoneCheckStatus = {
 };
 
 exports.LeadProcessingStatus = exports.$Enums.LeadProcessingStatus = {
+  AWAITING_MANUAL_SEND: 'AWAITING_MANUAL_SEND',
   DECISION_PENDING: 'DECISION_PENDING',
   DECISION_RUNNING: 'DECISION_RUNNING',
   PHONE_CHECK_RETRY: 'PHONE_CHECK_RETRY',

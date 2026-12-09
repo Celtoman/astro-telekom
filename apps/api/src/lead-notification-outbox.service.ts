@@ -234,7 +234,7 @@ export class LeadNotificationOutboxService implements OnModuleInit, OnModuleDest
   }
 
   async retryForLead(leadId: string) {
-    const current = await this.prisma.leadNotification.findUnique({ where: { leadId } });
+    const current = await this.prisma.leadNotification.findUnique({ where: { leadId, lead: { site: { slug: 'domru-site' } } } });
     if (!current) throw new NotFoundException('Оповещение для заявки не найдено');
     if (current.status !== 'FAILED') throw new BadRequestException('Для этого оповещения повторная отправка не требуется');
     const reset = await this.prisma.leadNotification.updateMany({

@@ -269,7 +269,7 @@ export class LeadDecisionService implements OnModuleDestroy {
     const processingStatus = contractResult.status === 'ACTIVE'
       ? 'ACTIVE_SUBSCRIBER_NOT_SENT'
       : contractResult.status === 'NOT_FOUND' && contractResult.active === false
-        ? 'PENDING'
+        ? (lead.duplicateReviewStartedAt ? 'AWAITING_MANUAL_SEND' : 'PENDING')
         : 'MANUAL_CHECK_API';
     const routed = await this.prisma.$transaction(async (tx) => {
       const updated = await tx.lead.updateMany({ where: lease, data: {

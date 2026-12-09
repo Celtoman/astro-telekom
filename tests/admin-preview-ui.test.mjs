@@ -5,6 +5,16 @@ import { buildPreviewDocument, previewRouteOptions } from '../apps/admin/src/lib
 import { adminNavigation } from '../apps/admin/src/lib/admin-navigation.mjs';
 import { readPreviewPublicStyles, previewPublicStylesPlugin } from '../scripts/preview-public-styles.mjs';
 
+test('public Astro component styles are watched without becoming admin page styles in development', () => {
+  const plugin = previewPublicStylesPlugin();
+  const watched = [], dependencies = [];
+  plugin.configureServer({ watcher: { add: path => watched.push(path) } });
+  const result = plugin.load.call({ addWatchFile: path => dependencies.push(path) }, plugin.resolveId('virtual:preview-public-styles'));
+  assert.ok(watched.some(path => path.endsWith('BaseLayout.astro')));
+  assert.equal(dependencies.some(path => path.endsWith('.astro')), false);
+  assert.ok(result.includes('export default'));
+});
+
 test('editorial preview bundles every thematic news fallback as a local asset', async () => {
   const plugin=previewPublicStylesPlugin(),watched=[];
   const module=plugin.load.call({addWatchFile:path=>watched.push(path)},plugin.resolveId('virtual:preview-public-styles'));
