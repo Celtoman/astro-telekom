@@ -1,0 +1,30 @@
+{
+  "browser": "Chrome/158.0.8127.107",
+  "events": [
+    {
+      "ms": 43,
+      "event": "request",
+      "host": "openspeedtest.com",
+      "path": "/speedtest",
+      "widgetQuery": true,
+      "method": "GET",
+      "kind": "document"
+    }
+  ],
+  "samples": [],
+  "certificates": [],
+  "errors": [
+    {
+      "host": "openspeedtest.com",
+      "path": "/speedtest",
+      "widgetQuery": true,
+      "error": "net::ERR_SSL_PROTOCOL_ERROR"
+    }
+  ],
+  "before": {
+    "iframes": 0,
+    "externalCount": 0
+  },
+  "clicked": true,
+  "status": "Тест не открылся?"
+}

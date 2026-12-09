@@ -1,0 +1,2357 @@
+[
+  {
+    "route": "/official-site-domru",
+    "variant": "baseline",
+    "round": 1,
+    "events": {
+      "heroParsed": 1257.0999999996275,
+      "noticeParsed": 1471.0999999996275,
+      "noticeVisible": 2046,
+      "dcl": 2048.800000000745
+    },
+    "lcp": [
+      {
+        "ms": 1236,
+        "text": "8-800-555-72-44",
+        "tag": "SPAN"
+      },
+      {
+        "ms": 1476,
+        "text": "Официальный сайт Дом ру — это современный и технологичн",
+        "tag": "P"
+      }
+    ],
+    "elements": {
+      "hero": 1476,
+      "notice": 2104
+    },
+    "cls": 0,
+    "read": 9292.599999999627,
+    "htmlEnd": 696.1999999992549,
+    "cssEnd": 1178,
+    "fcp": 1236,
+    "y": 0,
+    "docH": 11432,
+    "navBytes": 38642,
+    "lcpMs": 1476,
+    "mainThread": {
+      "Layout": 167.49,
+      "UpdateLayoutTree": 36.08,
+      "ParseHTML": 44.78,
+      "EvaluateScript": 12.61,
+      "RunTask": 0
+    },
+    "fullThread": {
+      "Layout": 199.09,
+      "UpdateLayoutTree": 78.45,
+      "ParseHTML": 46.88
+    },
+    "missing": [],
+    "mode": "baseline"
+  },
+  {
+    "route": "/official-site-domru",
+    "variant": "candidate",
+    "round": 1,
+    "events": {
+      "heroParsed": 854.7999999988824,
+      "noticeParsed": 1124.0999999996275,
+      "noticeVisible": 1126.5999999996275,
+      "dcl": 1641.4000000003725
+    },
+    "lcp": [
+      {
+        "ms": 964,
+        "text": "Официальный сайт Дом ру — это современный и технологичн",
+        "tag": "P"
+      }
+    ],
+    "elements": {
+      "hero": 964,
+      "notice": 1168
+    },
+    "cls": 0,
+    "read": 3127.4000000003725,
+    "htmlEnd": 428,
+    "cssEnd": 811.0999999996275,
+    "fcp": 848,
+    "y": 0,
+    "docH": 11432,
+    "navBytes": 39102,
+    "lcpMs": 964,
+    "mainThread": {
+      "Layout": 68.75,
+      "UpdateLayoutTree": 32.04,
+      "ParseHTML": 34.22,
+      "EvaluateScript": 10.21,
+      "RunTask": 0
+    },
+    "fullThread": {
+      "Layout": 186.31,
+      "UpdateLayoutTree": 64.52,
+      "ParseHTML": 41.77
+    },
+    "missing": [],
+    "mode": "candidate"
+  },
+  {
+    "route": "/official-site-domru",
+    "variant": "candidate",
+    "round": 2,
+    "events": {
+      "heroParsed": 904,
+      "noticeParsed": 1008.5,
+      "noticeVisible": 1170.699999999255,
+      "dcl": 1912.5
+    },
+    "lcp": [
+      {
+        "ms": 888,
+        "text": "8-800-555-72-44",
+        "tag": "SPAN"
+      },
+      {
+        "ms": 1008,
+        "text": "Официальный сайт Дом ру — это современный и технологичн",
+        "tag": "P"
+      }
+    ],
+    "elements": {
+      "hero": 1008,
+      "notice": 1216
+    },
+    "cls": 0,
+    "read": 3326.300000000745,
+    "htmlEnd": 441.30000000074506,
+    "cssEnd": 837.9000000003725,
+    "fcp": 888,
+    "y": 0,
+    "docH": 11432,
+    "navBytes": 39102,
+    "lcpMs": 1008,
+    "mainThread": {
+      "Layout": 83.97,
+      "UpdateLayoutTree": 21.95,
+      "ParseHTML": 44.85,
+      "EvaluateScript": 10.9,
+      "RunTask": 0
+    },
+    "fullThread": {
+      "Layout": 189.35,
+      "UpdateLayoutTree": 61.67,
+      "ParseHTML": 49.54
+    },
+    "missing": [],
+    "mode": "candidate"
+  },
+  {
+    "route": "/official-site-domru",
+    "variant": "baseline",
+    "round": 2,
+    "events": {
+      "heroParsed": 969.4000000003725,
+      "noticeParsed": 1164.2999999988824,
+      "noticeVisible": 1643,
+      "dcl": 1646.5
+    },
+    "lcp": [
+      {
+        "ms": 1172,
+        "text": "Официальный сайт Дом ру — это современный и технологичн",
+        "tag": "P"
+      }
+    ],
+    "elements": {
+      "hero": 1172,
+      "notice": 1672
+    },
+    "cls": 0,
+    "read": 9047.799999998882,
+    "htmlEnd": 383,
+    "cssEnd": 921.9000000003725,
+    "fcp": 972,
+    "y": 0,
+    "docH": 11432,
+    "navBytes": 38642,
+    "lcpMs": 1172,
+    "mainThread": {
+      "Layout": 133.31,
+      "UpdateLayoutTree": 26.86,
+      "ParseHTML": 62.2,
+      "EvaluateScript": 13.19,
+      "RunTask": 0
+    },
+    "fullThread": {
+      "Layout": 150.04,
+      "UpdateLayoutTree": 53.83,
+      "ParseHTML": 64.82
+    },
+    "missing": [],
+    "mode": "baseline"
+  },
+  {
+    "route": "/official-site-domru",
+    "variant": "baseline",
+    "round": 3,
+    "events": {
+      "heroParsed": 889.9000000003725,
+      "noticeParsed": 1124.9000000003725,
+      "noticeVisible": 1574.199999999255,
+      "dcl": 1581.7999999988824
+    },
+    "lcp": [
+      {
+        "ms": 1124,
+        "text": "Официальный сайт Дом ру — это современный и технологичн",
+        "tag": "P"
+      }
+    ],
+    "elements": {
+      "hero": 1124,
+      "notice": 1636
+    },
+    "cls": 0,
+    "read": 8952.599999999627,
+    "htmlEnd": 391.5,
+    "cssEnd": 833.7999999988824,
+    "fcp": 880,
+    "y": 0,
+    "docH": 11432,
+    "navBytes": 38642,
+    "lcpMs": 1124,
+    "mainThread": {
+      "Layout": 169.11,
+      "UpdateLayoutTree": 38.18,
+      "ParseHTML": 41.08,
+      "EvaluateScript": 10.41,
+      "RunTask": 0
+    },
+    "fullThread": {
+      "Layout": 186.38,
+      "UpdateLayoutTree": 87.76,
+      "ParseHTML": 45.0
+    },
+    "missing": [],
+    "mode": "baseline"
+  },
+  {
+    "route": "/official-site-domru",
+    "variant": "candidate",
+    "round": 3,
+    "events": {
+      "heroParsed": 871.4000000003725,
+      "noticeParsed": 976.1000000014901,
+      "noticeVisible": 977.8000000007451,
+      "dcl": 1588.9000000003725
+    },
+    "lcp": [
+      {
+        "ms": 1000,
+        "text": "Официальный сайт Дом ру — это современный и технологичн",
+        "tag": "P"
+      }
+    ],
+    "elements": {
+      "hero": 1000,
+      "notice": 1108
+    },
+    "cls": 0,
+    "read": 2869.800000000745,
+    "htmlEnd": 522,
+    "cssEnd": 830,
+    "fcp": 868,
+    "y": 0,
+    "docH": 11432,
+    "navBytes": 39102,
+    "lcpMs": 1000,
+    "mainThread": {
+      "Layout": 96.51,
+      "UpdateLayoutTree": 24.04,
+      "ParseHTML": 35.5,
+      "EvaluateScript": 11.46,
+      "RunTask": 0
+    },
+    "fullThread": {
+      "Layout": 167.31,
+      "UpdateLayoutTree": 48.08,
+      "ParseHTML": 38.13
+    },
+    "missing": [],
+    "mode": "candidate"
+  },
+  {
+    "route": "/official-site-domru",
+    "variant": "candidate",
+    "round": 4,
+    "events": {
+      "heroParsed": 950.9000000003725,
+      "noticeParsed": 1228.2000000011176,
+      "noticeVisible": 1228.9000000003725,
+      "dcl": 1765.7000000011176
+    },
+    "lcp": [
+      {
+        "ms": 1092,
+        "text": "Официальный сайт Дом ру — это современный и технологичн",
+        "tag": "P"
+      }
+    ],
+    "elements": {
+      "hero": 1092,
+      "notice": 1260
+    },
+    "cls": 0,
+    "read": 3111,
+    "htmlEnd": 448.09999999962747,
+    "cssEnd": 872.0999999996275,
+    "fcp": 924,
+    "y": 0,
+    "docH": 11432,
+    "navBytes": 39102,
+    "lcpMs": 1092,
+    "mainThread": {
+      "Layout": 105.97,
+      "UpdateLayoutTree": 36.18,
+      "ParseHTML": 52.7,
+      "EvaluateScript": 15.74,
+      "RunTask": 0
+    },
+    "fullThread": {
+      "Layout": 213.61,
+      "UpdateLayoutTree": 69.24,
+      "ParseHTML": 57.63
+    },
+    "missing": [],
+    "mode": "candidate"
+  },
+  {
+    "route": "/official-site-domru",
+    "variant": "baseline",
+    "round": 4,
+    "events": {
+      "heroParsed": 903.1000000014901,
+      "noticeParsed": 1265.5,
+      "noticeVisible": 1672.2000000011176,
+      "dcl": 1676
+    },
+    "lcp": [
+      {
+        "ms": 884,
+        "text": "8-800-555-72-44",
+        "tag": "SPAN"
+      },
+      {
+        "ms": 1048,
+        "text": "Официальный сайт Дом ру — это современный и технологичн",
+        "tag": "P"
+      }
+    ],
+    "elements": {
+      "hero": 1048,
+      "notice": 1728
+    },
+    "cls": 0,
+    "read": 8889.700000001118,
+    "htmlEnd": 364.5,
+    "cssEnd": 836.3000000007451,
+    "fcp": 884,
+    "y": 0,
+    "docH": 11432,
+    "navBytes": 38642,
+    "lcpMs": 1048,
+    "mainThread": {
+      "Layout": 110.82,
+      "UpdateLayoutTree": 32.02,
+      "ParseHTML": 44.27,
+      "EvaluateScript": 8.18,
+      "RunTask": 0
+    },
+    "fullThread": {
+      "Layout": 245.6,
+      "UpdateLayoutTree": 81.12,
+      "ParseHTML": 54.4
+    },
+    "missing": [],
+    "mode": "baseline"
+  },
+  {
+    "route": "/official-site-domru",
+    "variant": "baseline",
+    "round": 5,
+    "events": {
+      "heroParsed": 893.1999999992549,
+      "noticeParsed": 1098.0999999996275,
+      "noticeVisible": 1536.5999999996275,
+      "dcl": 1540
+    },
+    "lcp": [
+      {
+        "ms": 1100,
+        "text": "Официальный сайт Дом ру — это современный и технологичн",
+        "tag": "P"
+      }
+    ],
+    "elements": {
+      "hero": 1100,
+      "notice": 1572
+    },
+    "cls": 0,
+    "read": 8957.5,
+    "htmlEnd": 368.09999999962747,
+    "cssEnd": 849.3000000007451,
+    "fcp": 896,
+    "y": 0,
+    "docH": 11432,
+    "navBytes": 38642,
+    "lcpMs": 1100,
+    "mainThread": {
+      "Layout": 134.86,
+      "UpdateLayoutTree": 23.94,
+      "ParseHTML": 52.4,
+      "EvaluateScript": 17.97,
+      "RunTask": 0
+    },
+    "fullThread": {
+      "Layout": 153.12,
+      "UpdateLayoutTree": 60.59,
+      "ParseHTML": 54.03
+    },
+    "missing": [],
+    "mode": "baseline"
+  },
+  {
+    "route": "/official-site-domru",
+    "variant": "candidate",
+    "round": 5,
+    "events": {
+      "heroParsed": 860.0999999996275,
+      "noticeParsed": 958.3999999985099,
+      "noticeVisible": 959.5999999996275,
+      "dcl": 1645
+    },
+    "lcp": [
+      {
+        "ms": 980,
+        "text": "Официальный сайт Дом ру — это современный и технологичн",
+        "tag": "P"
+      }
+    ],
+    "elements": {
+      "hero": 980,
+      "notice": 1180
+    },
+    "cls": 0,
+    "read": 2827.5,
+    "htmlEnd": 420,
+    "cssEnd": 820.2999999988824,
+    "fcp": 856,
+    "y": 0,
+    "docH": 11432,
+    "navBytes": 39102,
+    "lcpMs": 980,
+    "mainThread": {
+      "Layout": 92.5,
+      "UpdateLayoutTree": 18.76,
+      "ParseHTML": 36.69,
+      "EvaluateScript": 15.31,
+      "RunTask": 0
+    },
+    "fullThread": {
+      "Layout": 233.9,
+      "UpdateLayoutTree": 59.92,
+      "ParseHTML": 39.04
+    },
+    "missing": [],
+    "mode": "candidate"
+  },
+  {
+    "route": "/kazan/tehpodderzhka",
+    "variant": "baseline",
+    "round": 1,
+    "events": {
+      "heroParsed": 683.6999999992549,
+      "noticeParsed": 714.1999999992549,
+      "noticeVisible": 1713.5999999996275,
+      "dcl": 1717.0999999996275
+    },
+    "lcp": [
+      {
+        "ms": 1240,
+        "text": "Техническая поддержка Дом.ру в Казани",
+        "tag": "H1"
+      },
+      {
+        "ms": 1736,
+        "text": "Сайт использует cookie и сервисы аналитики. Они помогаю",
+        "tag": "P"
+      }
+    ],
+    "elements": {
+      "hero": 1240,
+      "notice": 1736
+    },
+    "cls": 0,
+    "read": 7695,
+    "htmlEnd": 433.2999999988824,
+    "cssEnd": 645.6999999992549,
+    "fcp": 1240,
+    "y": 0,
+    "docH": 15760,
+    "navBytes": 41491,
+    "lcpMs": 1736,
+    "mainThread": {
+      "Layout": 466.57,
+      "UpdateLayoutTree": 70.84,
+      "ParseHTML": 90.43,
+      "EvaluateScript": 26.43,
+      "RunTask": 0
+    },
+    "fullThread": {
+      "Layout": 468.6,
+      "UpdateLayoutTree": 73.3,
+      "ParseHTML": 90.73
+    },
+    "missing": [],
+    "mode": "baseline"
+  },
+  {
+    "route": "/kazan/tehpodderzhka",
+    "variant": "candidate",
+    "round": 1,
+    "events": {
+      "heroParsed": 769.4000000003725,
+      "noticeParsed": 787.2000000011176,
+      "noticeVisible": 800.9000000003725,
+      "dcl": 1437
+    },
+    "lcp": [
+      {
+        "ms": 1252,
+        "text": "Сайт использует cookie и сервисы аналитики. Они помогаю",
+        "tag": "P"
+      }
+    ],
+    "elements": {
+      "notice": 1252,
+      "hero": 1252
+    },
+    "cls": 0,
+    "read": 2590.5,
+    "htmlEnd": 511.2000000011176,
+    "cssEnd": 736.4000000003725,
+    "fcp": 1252,
+    "y": 0,
+    "docH": 15712,
+    "navBytes": 41995,
+    "lcpMs": 1252,
+    "mainThread": {
+      "Layout": 320.56,
+      "UpdateLayoutTree": 70.3,
+      "ParseHTML": 76.3,
+      "EvaluateScript": 22.79,
+      "RunTask": 0
+    },
+    "fullThread": {
+      "Layout": 335.8,
+      "UpdateLayoutTree": 93.96,
+      "ParseHTML": 78.73
+    },
+    "missing": [],
+    "mode": "candidate"
+  },
+  {
+    "route": "/kazan/tehpodderzhka",
+    "variant": "candidate",
+    "round": 2,
+    "events": {
+      "heroParsed": 708.6999999992549,
+      "noticeParsed": 732,
+      "noticeVisible": 733.6999999992549,
+      "dcl": 1183.5999999996275
+    },
+    "lcp": [
+      {
+        "ms": 1096,
+        "text": "Сайт использует cookie и сервисы аналитики. Они помогаю",
+        "tag": "P"
+      }
+    ],
+    "elements": {
+      "notice": 1096,
+      "hero": 1096
+    },
+    "cls": 0,
+    "read": 2796.800000000745,
+    "htmlEnd": 491.80000000074506,
+    "cssEnd": 685.5,
+    "fcp": 1096,
+    "y": 0,
+    "docH": 15712,
+    "navBytes": 41995,
+    "lcpMs": 1096,
+    "mainThread": {
+      "Layout": 212.6,
+      "UpdateLayoutTree": 38.32,
+      "ParseHTML": 41.65,
+      "EvaluateScript": 14.56,
+      "RunTask": 0
+    },
+    "fullThread": {
+      "Layout": 224.41,
+      "UpdateLayoutTree": 60.96,
+      "ParseHTML": 44.12
+    },
+    "missing": [],
+    "mode": "candidate"
+  },
+  {
+    "route": "/kazan/tehpodderzhka",
+    "variant": "baseline",
+    "round": 2,
+    "events": {
+      "heroParsed": 672.6999999992549,
+      "noticeParsed": 685.7999999988824,
+      "noticeVisible": 1507.9000000003725,
+      "dcl": 1511.5
+    },
+    "lcp": [
+      {
+        "ms": 1268,
+        "text": "Техническая поддержка Дом.ру в Казани",
+        "tag": "H1"
+      },
+      {
+        "ms": 1540,
+        "text": "Сайт использует cookie и сервисы аналитики. Они помогаю",
+        "tag": "P"
+      }
+    ],
+    "elements": {
+      "hero": 1268,
+      "notice": 1540
+    },
+    "cls": 0,
+    "read": 7846,
+    "htmlEnd": 432.90000000037253,
+    "cssEnd": 646.1999999992549,
+    "fcp": 1268,
+    "y": 0,
+    "docH": 15760,
+    "navBytes": 41491,
+    "lcpMs": 1540,
+    "mainThread": {
+      "Layout": 459.31,
+      "UpdateLayoutTree": 55.96,
+      "ParseHTML": 40.27,
+      "EvaluateScript": 13.49,
+      "RunTask": 0
+    },
+    "fullThread": {
+      "Layout": 465.49,
+      "UpdateLayoutTree": 71.16,
+      "ParseHTML": 42.36
+    },
+    "missing": [],
+    "mode": "baseline"
+  },
+  {
+    "route": "/kazan/tehpodderzhka",
+    "variant": "baseline",
+    "round": 3,
+    "events": {
+      "heroParsed": 673.4000000003725,
+      "noticeParsed": 692.5,
+      "noticeVisible": 1350.300000000745,
+      "dcl": 1352.699999999255
+    },
+    "lcp": [
+      {
+        "ms": 1064,
+        "text": "Техническая поддержка Дом.ру в Казани",
+        "tag": "H1"
+      },
+      {
+        "ms": 1376,
+        "text": "Сайт использует cookie и сервисы аналитики. Они помогаю",
+        "tag": "P"
+      }
+    ],
+    "elements": {
+      "hero": 1064,
+      "notice": 1376
+    },
+    "cls": 0,
+    "read": 7708.0999999996275,
+    "htmlEnd": 434.19999999925494,
+    "cssEnd": 635.9000000003725,
+    "fcp": 1064,
+    "y": 0,
+    "docH": 15760,
+    "navBytes": 41491,
+    "lcpMs": 1376,
+    "mainThread": {
+      "Layout": 298.97,
+      "UpdateLayoutTree": 29.01,
+      "ParseHTML": 47.27,
+      "EvaluateScript": 19.1,
+      "RunTask": 0
+    },
+    "fullThread": {
+      "Layout": 309.89,
+      "UpdateLayoutTree": 38.71,
+      "ParseHTML": 49.14
+    },
+    "missing": [],
+    "mode": "baseline"
+  },
+  {
+    "route": "/kazan/tehpodderzhka",
+    "variant": "candidate",
+    "round": 3,
+    "events": {
+      "heroParsed": 698.3000000007451,
+      "noticeParsed": 720.0999999996275,
+      "noticeVisible": 721.7000000011176,
+      "dcl": 1430.2000000011176
+    },
+    "lcp": [
+      {
+        "ms": 1208,
+        "text": "Сайт использует cookie и сервисы аналитики. Они помогаю",
+        "tag": "P"
+      }
+    ],
+    "elements": {
+      "notice": 1208,
+      "hero": 1208
+    },
+    "cls": 0,
+    "read": 2815.0999999996275,
+    "htmlEnd": 491.40000000037253,
+    "cssEnd": 667.2000000011176,
+    "fcp": 1208,
+    "y": 0,
+    "docH": 15760,
+    "navBytes": 41995,
+    "lcpMs": 1208,
+    "mainThread": {
+      "Layout": 336.03,
+      "UpdateLayoutTree": 32.22,
+      "ParseHTML": 60.71,
+      "EvaluateScript": 11.09,
+      "RunTask": 0
+    },
+    "fullThread": {
+      "Layout": 434.66,
+      "UpdateLayoutTree": 49.27,
+      "ParseHTML": 63.68
+    },
+    "missing": [],
+    "mode": "candidate"
+  },
+  {
+    "route": "/kazan/tehpodderzhka",
+    "variant": "candidate",
+    "round": 4,
+    "events": {
+      "heroParsed": 738.8000000007451,
+      "noticeParsed": 758,
+      "noticeVisible": 760,
+      "dcl": 1263.4000000003725
+    },
+    "lcp": [
+      {
+        "ms": 1136,
+        "text": "Сайт использует cookie и сервисы аналитики. Они помогаю",
+        "tag": "P"
+      }
+    ],
+    "elements": {
+      "notice": 1136,
+      "hero": 1136
+    },
+    "cls": 0,
+    "read": 2708.9000000003725,
+    "htmlEnd": 486,
+    "cssEnd": 712.5999999996275,
+    "fcp": 1136,
+    "y": 0,
+    "docH": 15712,
+    "navBytes": 41995,
+    "lcpMs": 1136,
+    "mainThread": {
+      "Layout": 224.47,
+      "UpdateLayoutTree": 55.15,
+      "ParseHTML": 53.13,
+      "EvaluateScript": 20.73,
+      "RunTask": 0
+    },
+    "fullThread": {
+      "Layout": 236.18,
+      "UpdateLayoutTree": 71.01,
+      "ParseHTML": 55.28
+    },
+    "missing": [],
+    "mode": "candidate"
+  },
+  {
+    "route": "/kazan/tehpodderzhka",
+    "variant": "baseline",
+    "round": 4,
+    "events": {
+      "heroParsed": 732.4000000003725,
+      "noticeParsed": 764.0999999996275,
+      "noticeVisible": 1190.699999999255,
+      "dcl": 1193
+    },
+    "lcp": [
+      {
+        "ms": 1092,
+        "text": "Техническая поддержка Дом.ру в Казани",
+        "tag": "H1"
+      },
+      {
+        "ms": 1212,
+        "text": "Сайт использует cookie и сервисы аналитики. Они помогаю",
+        "tag": "P"
+      }
+    ],
+    "elements": {
+      "hero": 1092,
+      "notice": 1212
+    },
+    "cls": 0,
+    "read": 7762.5999999996275,
+    "htmlEnd": 506,
+    "cssEnd": 683.4000000003725,
+    "fcp": 1092,
+    "y": 0,
+    "docH": 15712,
+    "navBytes": 41491,
+    "lcpMs": 1212,
+    "mainThread": {
+      "Layout": 205.27,
+      "UpdateLayoutTree": 40.5,
+      "ParseHTML": 57.52,
+      "EvaluateScript": 14.29,
+      "RunTask": 0
+    },
+    "fullThread": {
+      "Layout": 213.89,
+      "UpdateLayoutTree": 54.13,
+      "ParseHTML": 62.63
+    },
+    "missing": [],
+    "mode": "baseline"
+  },
+  {
+    "route": "/kazan/tehpodderzhka",
+    "variant": "baseline",
+    "round": 5,
+    "events": {
+      "heroParsed": 736.5,
+      "noticeParsed": 755.9000000003725,
+      "noticeVisible": 1189.300000000745,
+      "dcl": 1193
+    },
+    "lcp": [
+      {
+        "ms": 1048,
+        "text": "Техническая поддержка Дом.ру в Казани",
+        "tag": "H1"
+      },
+      {
+        "ms": 1220,
+        "text": "Сайт использует cookie и сервисы аналитики. Они помогаю",
+        "tag": "P"
+      }
+    ],
+    "elements": {
+      "hero": 1048,
+      "notice": 1220
+    },
+    "cls": 0,
+    "read": 2589.699999999255,
+    "htmlEnd": 472.90000000037253,
+    "cssEnd": 689.0999999996275,
+    "fcp": 1048,
+    "y": 0,
+    "docH": 15712,
+    "navBytes": 41491,
+    "lcpMs": 1220,
+    "mainThread": {
+      "Layout": 180.29,
+      "UpdateLayoutTree": 40.17,
+      "ParseHTML": 59.17,
+      "EvaluateScript": 16.88,
+      "RunTask": 0
+    },
+    "fullThread": {
+      "Layout": 197.1,
+      "UpdateLayoutTree": 50.72,
+      "ParseHTML": 60.87
+    },
+    "missing": [],
+    "mode": "baseline"
+  },
+  {
+    "route": "/kazan/tehpodderzhka",
+    "variant": "candidate",
+    "round": 5,
+    "events": {
+      "heroParsed": 743.5999999996275,
+      "noticeParsed": 774.4000000003725,
+      "noticeVisible": 777.1999999992549,
+      "dcl": 1597.300000000745
+    },
+    "lcp": [
+      {
+        "ms": 1204,
+        "text": "Сайт использует cookie и сервисы аналитики. Они помогаю",
+        "tag": "P"
+      }
+    ],
+    "elements": {
+      "hero": 1204,
+      "notice": 1204
+    },
+    "cls": 0,
+    "read": 5733.800000000745,
+    "htmlEnd": 550.5,
+    "cssEnd": 688.1999999992549,
+    "fcp": 1204,
+    "y": 0,
+    "docH": 15712,
+    "navBytes": 41995,
+    "lcpMs": 1204,
+    "mainThread": {
+      "Layout": 297.78,
+      "UpdateLayoutTree": 43.4,
+      "ParseHTML": 72.52,
+      "EvaluateScript": 21.77,
+      "RunTask": 0
+    },
+    "fullThread": {
+      "Layout": 307.98,
+      "UpdateLayoutTree": 57.71,
+      "ParseHTML": 74.7
+    },
+    "missing": [],
+    "mode": "candidate"
+  },
+  {
+    "route": "/lichnyy-kabinet-dom-ru",
+    "variant": "baseline",
+    "round": 1,
+    "events": {
+      "heroParsed": 956.6999999992549,
+      "noticeParsed": 1489.9000000003725,
+      "noticeVisible": 1851.4000000003725,
+      "dcl": 1858.4000000003725
+    },
+    "lcp": [
+      {
+        "ms": 1384,
+        "text": "",
+        "tag": "IMG"
+      }
+    ],
+    "elements": {
+      "hero": 1236,
+      "notice": 1908
+    },
+    "cls": 0,
+    "read": 2873.5,
+    "htmlEnd": 478.09999999962747,
+    "cssEnd": 891.6999999992549,
+    "fcp": 936,
+    "y": 0,
+    "docH": 17891,
+    "navBytes": 42557,
+    "lcpMs": 1384,
+    "mainThread": {
+      "Layout": 217.57,
+      "UpdateLayoutTree": 48.97,
+      "ParseHTML": 56.74,
+      "EvaluateScript": 15.52,
+      "RunTask": 0
+    },
+    "fullThread": {
+      "Layout": 274.3,
+      "UpdateLayoutTree": 114.97,
+      "ParseHTML": 76.04
+    },
+    "missing": [],
+    "mode": "baseline"
+  },
+  {
+    "route": "/lichnyy-kabinet-dom-ru",
+    "variant": "candidate",
+    "round": 1,
+    "events": {
+      "heroParsed": 931,
+      "noticeParsed": 1221,
+      "noticeVisible": 1222.2000000011176,
+      "dcl": 1658.7000000011176
+    },
+    "lcp": [
+      {
+        "ms": 888,
+        "text": "8-800-250-77-77",
+        "tag": "SPAN"
+      },
+      {
+        "ms": 1272,
+        "text": "",
+        "tag": "IMG"
+      }
+    ],
+    "elements": {
+      "hero": 1216,
+      "notice": 1272
+    },
+    "cls": 0,
+    "read": 2887.300000000745,
+    "htmlEnd": 492.80000000074506,
+    "cssEnd": 831.7000000011176,
+    "fcp": 888,
+    "y": 0,
+    "docH": 17891,
+    "navBytes": 42955,
+    "lcpMs": 1272,
+    "mainThread": {
+      "Layout": 191.91,
+      "UpdateLayoutTree": 58.57,
+      "ParseHTML": 66.64,
+      "EvaluateScript": 17.15,
+      "RunTask": 0
+    },
+    "fullThread": {
+      "Layout": 197.69,
+      "UpdateLayoutTree": 81.34,
+      "ParseHTML": 67.95
+    },
+    "missing": [],
+    "mode": "candidate"
+  },
+  {
+    "route": "/lichnyy-kabinet-dom-ru",
+    "variant": "candidate",
+    "round": 2,
+    "events": {
+      "heroParsed": 893.4000000003725,
+      "noticeParsed": 1246.5,
+      "noticeVisible": 1247.9000000003725,
+      "dcl": 1667.199999999255
+    },
+    "lcp": [
+      {
+        "ms": 1252,
+        "text": "",
+        "tag": "IMG"
+      }
+    ],
+    "elements": {
+      "hero": 1168,
+      "notice": 1272
+    },
+    "cls": 0,
+    "read": 2843.0999999996275,
+    "htmlEnd": 440.19999999925494,
+    "cssEnd": 837.4000000003725,
+    "fcp": 876,
+    "y": 0,
+    "docH": 17891,
+    "navBytes": 42955,
+    "lcpMs": 1252,
+    "mainThread": {
+      "Layout": 199.64,
+      "UpdateLayoutTree": 57.1,
+      "ParseHTML": 62.61,
+      "EvaluateScript": 16.45,
+      "RunTask": 0
+    },
+    "fullThread": {
+      "Layout": 210.1,
+      "UpdateLayoutTree": 74.06,
+      "ParseHTML": 63.67
+    },
+    "missing": [],
+    "mode": "candidate"
+  },
+  {
+    "route": "/lichnyy-kabinet-dom-ru",
+    "variant": "baseline",
+    "round": 2,
+    "events": {
+      "heroParsed": 923.5999999996275,
+      "noticeParsed": 1038.199999999255,
+      "noticeVisible": 1714.699999999255,
+      "dcl": 1718.5
+    },
+    "lcp": [
+      {
+        "ms": 1256,
+        "text": "",
+        "tag": "IMG"
+      }
+    ],
+    "elements": {
+      "hero": 1040,
+      "notice": 1752
+    },
+    "cls": 0,
+    "read": 3039.0999999996275,
+    "htmlEnd": 495.40000000037253,
+    "cssEnd": 876,
+    "fcp": 920,
+    "y": 0,
+    "docH": 17891,
+    "navBytes": 42557,
+    "lcpMs": 1256,
+    "mainThread": {
+      "Layout": 233.14,
+      "UpdateLayoutTree": 41.65,
+      "ParseHTML": 40.63,
+      "EvaluateScript": 19.95,
+      "RunTask": 0
+    },
+    "fullThread": {
+      "Layout": 242.17,
+      "UpdateLayoutTree": 87.46,
+      "ParseHTML": 43.32
+    },
+    "missing": [],
+    "mode": "baseline"
+  },
+  {
+    "route": "/lichnyy-kabinet-dom-ru",
+    "variant": "baseline",
+    "round": 3,
+    "events": {
+      "heroParsed": 943.3000000007451,
+      "noticeParsed": 1071,
+      "noticeVisible": 1595.7000000011176,
+      "dcl": 1601.4000000003725
+    },
+    "lcp": [
+      {
+        "ms": 1240,
+        "text": "",
+        "tag": "IMG"
+      }
+    ],
+    "elements": {
+      "hero": 1080,
+      "notice": 1620
+    },
+    "cls": 0,
+    "read": 2870.4000000003725,
+    "htmlEnd": 439.09999999962747,
+    "cssEnd": 869.9000000003725,
+    "fcp": 928,
+    "y": 0,
+    "docH": 17891,
+    "navBytes": 42557,
+    "lcpMs": 1240,
+    "mainThread": {
+      "Layout": 195.3,
+      "UpdateLayoutTree": 55.98,
+      "ParseHTML": 44.08,
+      "EvaluateScript": 7.3,
+      "RunTask": 0
+    },
+    "fullThread": {
+      "Layout": 208.31,
+      "UpdateLayoutTree": 90.88,
+      "ParseHTML": 45.77
+    },
+    "missing": [],
+    "mode": "baseline"
+  },
+  {
+    "route": "/lichnyy-kabinet-dom-ru",
+    "variant": "candidate",
+    "round": 3,
+    "events": {
+      "heroParsed": 861.6999999992549,
+      "noticeParsed": 1191.9000000003725,
+      "noticeVisible": 1193.199999999255,
+      "dcl": 1637.0999999996275
+    },
+    "lcp": [
+      {
+        "ms": 1232,
+        "text": "",
+        "tag": "IMG"
+      }
+    ],
+    "elements": {
+      "hero": 976,
+      "notice": 1232
+    },
+    "cls": 0,
+    "read": 2931.5999999996275,
+    "htmlEnd": 455.09999999962747,
+    "cssEnd": 825.0999999996275,
+    "fcp": 860,
+    "y": 0,
+    "docH": 17891,
+    "navBytes": 42955,
+    "lcpMs": 1232,
+    "mainThread": {
+      "Layout": 188.03,
+      "UpdateLayoutTree": 35.79,
+      "ParseHTML": 59.95,
+      "EvaluateScript": 30.27,
+      "RunTask": 0
+    },
+    "fullThread": {
+      "Layout": 197.18,
+      "UpdateLayoutTree": 53.86,
+      "ParseHTML": 61.07
+    },
+    "missing": [],
+    "mode": "candidate"
+  },
+  {
+    "route": "/lichnyy-kabinet-dom-ru",
+    "variant": "candidate",
+    "round": 4,
+    "events": {
+      "heroParsed": 889.7999999988824,
+      "noticeParsed": 992.7999999988824,
+      "noticeVisible": 1203.2999999988824,
+      "dcl": 1781.7999999988824
+    },
+    "lcp": [
+      {
+        "ms": 872,
+        "text": "8-800-250-77-77",
+        "tag": "SPAN"
+      },
+      {
+        "ms": 1240,
+        "text": "",
+        "tag": "IMG"
+      }
+    ],
+    "elements": {
+      "hero": 992,
+      "notice": 1240
+    },
+    "cls": 0,
+    "read": 2927,
+    "htmlEnd": 515.3999999985099,
+    "cssEnd": 827.7999999988824,
+    "fcp": 872,
+    "y": 0,
+    "docH": 17891,
+    "navBytes": 42955,
+    "lcpMs": 1240,
+    "mainThread": {
+      "Layout": 193.09,
+      "UpdateLayoutTree": 64.39,
+      "ParseHTML": 45.93,
+      "EvaluateScript": 12.06,
+      "RunTask": 0
+    },
+    "fullThread": {
+      "Layout": 197.75,
+      "UpdateLayoutTree": 77.47,
+      "ParseHTML": 47.78
+    },
+    "missing": [],
+    "mode": "candidate"
+  },
+  {
+    "route": "/lichnyy-kabinet-dom-ru",
+    "variant": "baseline",
+    "round": 4,
+    "events": {
+      "heroParsed": 899.7000000011176,
+      "noticeParsed": 981.2000000011176,
+      "noticeVisible": 1633.5999999996275,
+      "dcl": 1637.5
+    },
+    "lcp": [
+      {
+        "ms": 1184,
+        "text": "",
+        "tag": "IMG"
+      }
+    ],
+    "elements": {
+      "hero": 1000,
+      "notice": 1660
+    },
+    "cls": 0,
+    "read": 2891.5999999996275,
+    "htmlEnd": 397.80000000074506,
+    "cssEnd": 861,
+    "fcp": 896,
+    "y": 0,
+    "docH": 17891,
+    "navBytes": 42557,
+    "lcpMs": 1184,
+    "mainThread": {
+      "Layout": 188.09,
+      "UpdateLayoutTree": 33.08,
+      "ParseHTML": 32.11,
+      "EvaluateScript": 7.39,
+      "RunTask": 0
+    },
+    "fullThread": {
+      "Layout": 196.43,
+      "UpdateLayoutTree": 73.07,
+      "ParseHTML": 33.85
+    },
+    "missing": [],
+    "mode": "baseline"
+  },
+  {
+    "route": "/lichnyy-kabinet-dom-ru",
+    "variant": "baseline",
+    "round": 5,
+    "events": {
+      "heroParsed": 994,
+      "noticeParsed": 1377.800000000745,
+      "noticeVisible": 1842.5,
+      "dcl": 1846.300000000745
+    },
+    "lcp": [
+      {
+        "ms": 1132,
+        "text": "",
+        "tag": "IMG"
+      }
+    ],
+    "elements": {
+      "hero": 1132,
+      "notice": 1880
+    },
+    "cls": 0,
+    "read": 2886.5,
+    "htmlEnd": 517,
+    "cssEnd": 903.9000000003725,
+    "fcp": 964,
+    "y": 0,
+    "docH": 17891,
+    "navBytes": 42557,
+    "lcpMs": 1132,
+    "mainThread": {
+      "Layout": 117.85,
+      "UpdateLayoutTree": 27.38,
+      "ParseHTML": 44.31,
+      "EvaluateScript": 27.15,
+      "RunTask": 0
+    },
+    "fullThread": {
+      "Layout": 257.83,
+      "UpdateLayoutTree": 86.62,
+      "ParseHTML": 66.06
+    },
+    "missing": [],
+    "mode": "baseline"
+  },
+  {
+    "route": "/lichnyy-kabinet-dom-ru",
+    "variant": "candidate",
+    "round": 5,
+    "events": {
+      "heroParsed": 917.0999999996275,
+      "noticeParsed": 1373.199999999255,
+      "noticeVisible": 1375.5999999996275,
+      "dcl": 1797.4000000003725
+    },
+    "lcp": [
+      {
+        "ms": 1344,
+        "text": "",
+        "tag": "IMG"
+      }
+    ],
+    "elements": {
+      "hero": 1076,
+      "notice": 1412
+    },
+    "cls": 0,
+    "read": 2826.300000000745,
+    "htmlEnd": 460.5,
+    "cssEnd": 833.1999999992549,
+    "fcp": 892,
+    "y": 0,
+    "docH": 17891,
+    "navBytes": 42955,
+    "lcpMs": 1344,
+    "mainThread": {
+      "Layout": 307.28,
+      "UpdateLayoutTree": 51.0,
+      "ParseHTML": 54.07,
+      "EvaluateScript": 13.85,
+      "RunTask": 0
+    },
+    "fullThread": {
+      "Layout": 320.8,
+      "UpdateLayoutTree": 77.6,
+      "ParseHTML": 65.56
+    },
+    "missing": [],
+    "mode": "candidate"
+  },
+  {
+    "route": "/wifi-router",
+    "variant": "baseline",
+    "round": 1,
+    "events": {
+      "heroParsed": 943.8000000007451,
+      "noticeParsed": 1404.5999999996275,
+      "noticeVisible": 1940.7000000011176,
+      "dcl": 1946.5
+    },
+    "lcp": [
+      {
+        "ms": 1640,
+        "text": "",
+        "tag": "IMG"
+      }
+    ],
+    "elements": {
+      "hero": 1256,
+      "notice": 2008
+    },
+    "cls": 0,
+    "read": 3571,
+    "htmlEnd": 362.5,
+    "cssEnd": 900.0999999996275,
+    "fcp": 960,
+    "y": 0,
+    "docH": 9269,
+    "navBytes": 36348,
+    "lcpMs": 1640,
+    "mainThread": {
+      "Layout": 340.21,
+      "UpdateLayoutTree": 38.39,
+      "ParseHTML": 64.72,
+      "EvaluateScript": 14.88,
+      "RunTask": 0
+    },
+    "fullThread": {
+      "Layout": 353.04,
+      "UpdateLayoutTree": 88.11,
+      "ParseHTML": 67.27
+    },
+    "missing": [],
+    "mode": "baseline"
+  },
+  {
+    "route": "/wifi-router",
+    "variant": "candidate",
+    "round": 1,
+    "events": {
+      "heroParsed": 926.6999999992549,
+      "noticeParsed": 1614.5999999996275,
+      "noticeVisible": 1615.5999999996275,
+      "dcl": 1933.5
+    },
+    "lcp": [
+      {
+        "ms": 1640,
+        "text": "",
+        "tag": "IMG"
+      }
+    ],
+    "elements": {
+      "hero": 1368,
+      "notice": 1672
+    },
+    "cls": 0,
+    "read": 2854.2999999988824,
+    "htmlEnd": 353.2999999988824,
+    "cssEnd": 855.6999999992549,
+    "fcp": 896,
+    "y": 0,
+    "docH": 9269,
+    "navBytes": 36723,
+    "lcpMs": 1640,
+    "mainThread": {
+      "Layout": 475.11,
+      "UpdateLayoutTree": 74.16,
+      "ParseHTML": 80.71,
+      "EvaluateScript": 15.7,
+      "RunTask": 0
+    },
+    "fullThread": {
+      "Layout": 483.63,
+      "UpdateLayoutTree": 119.18,
+      "ParseHTML": 81.91
+    },
+    "missing": [],
+    "mode": "candidate"
+  },
+  {
+    "route": "/wifi-router",
+    "variant": "candidate",
+    "round": 2,
+    "events": {
+      "heroParsed": 889.4000000003725,
+      "noticeParsed": 1675.5999999996275,
+      "noticeVisible": 1679.300000000745,
+      "dcl": 2230.5999999996275
+    },
+    "lcp": [
+      {
+        "ms": 1912,
+        "text": "",
+        "tag": "IMG"
+      }
+    ],
+    "elements": {
+      "hero": 1256,
+      "notice": 1912
+    },
+    "cls": 0,
+    "read": 3741,
+    "htmlEnd": 344.90000000037253,
+    "cssEnd": 810.9000000003725,
+    "fcp": 868,
+    "y": 0,
+    "docH": 9269,
+    "navBytes": 36723,
+    "lcpMs": 1912,
+    "mainThread": {
+      "Layout": 608.27,
+      "UpdateLayoutTree": 108.1,
+      "ParseHTML": 69.1,
+      "EvaluateScript": 16.52,
+      "RunTask": 0
+    },
+    "fullThread": {
+      "Layout": 614.08,
+      "UpdateLayoutTree": 163.98,
+      "ParseHTML": 71.04
+    },
+    "missing": [],
+    "mode": "candidate"
+  },
+  {
+    "route": "/wifi-router",
+    "variant": "baseline",
+    "round": 2,
+    "events": {
+      "heroParsed": 1000.7000000011176,
+      "noticeParsed": 1957.0999999996275,
+      "noticeVisible": 2167.800000000745,
+      "dcl": 2172.2000000011176
+    },
+    "lcp": [
+      {
+        "ms": 960,
+        "text": "8-800-555-72-44",
+        "tag": "SPAN"
+      },
+      {
+        "ms": 1592,
+        "text": "",
+        "tag": "IMG"
+      }
+    ],
+    "elements": {
+      "hero": 1456,
+      "notice": 2224
+    },
+    "cls": 0,
+    "read": 3602.300000000745,
+    "htmlEnd": 351.59999999962747,
+    "cssEnd": 873.9000000003725,
+    "fcp": 960,
+    "y": 0,
+    "docH": 9269,
+    "navBytes": 36348,
+    "lcpMs": 1592,
+    "mainThread": {
+      "Layout": 438.11,
+      "UpdateLayoutTree": 55.5,
+      "ParseHTML": 97.14,
+      "EvaluateScript": 30.3,
+      "RunTask": 0
+    },
+    "fullThread": {
+      "Layout": 621.47,
+      "UpdateLayoutTree": 148.57,
+      "ParseHTML": 121.45
+    },
+    "missing": [],
+    "mode": "baseline"
+  },
+  {
+    "route": "/wifi-router",
+    "variant": "baseline",
+    "round": 3,
+    "events": {
+      "heroParsed": 1057.0999999996275,
+      "noticeParsed": 2078.5,
+      "noticeVisible": 2403.9000000003725,
+      "dcl": 2412.5
+    },
+    "lcp": [
+      {
+        "ms": 980,
+        "text": "8-800-555-72-44",
+        "tag": "SPAN"
+      },
+      {
+        "ms": 1692,
+        "text": "",
+        "tag": "IMG"
+      }
+    ],
+    "elements": {
+      "hero": 1520,
+      "notice": 2452
+    },
+    "cls": 0,
+    "read": 3619.5,
+    "htmlEnd": 388.90000000037253,
+    "cssEnd": 882.7999999988824,
+    "fcp": 980,
+    "y": 0,
+    "docH": 9269,
+    "navBytes": 36348,
+    "lcpMs": 1692,
+    "mainThread": {
+      "Layout": 455.72,
+      "UpdateLayoutTree": 67.74,
+      "ParseHTML": 80.56,
+      "EvaluateScript": 29.86,
+      "RunTask": 0
+    },
+    "fullThread": {
+      "Layout": 719.4,
+      "UpdateLayoutTree": 151.19,
+      "ParseHTML": 109.94
+    },
+    "missing": [],
+    "mode": "baseline"
+  },
+  {
+    "route": "/wifi-router",
+    "variant": "candidate",
+    "round": 3,
+    "events": {
+      "heroParsed": 996.1999999992549,
+      "noticeParsed": 1981.7999999988824,
+      "noticeVisible": 1985.199999999255,
+      "dcl": 2187.7999999988824
+    },
+    "lcp": [
+      {
+        "ms": 924,
+        "text": "8-800-555-72-44",
+        "tag": "SPAN"
+      },
+      {
+        "ms": 1760,
+        "text": "",
+        "tag": "IMG"
+      }
+    ],
+    "elements": {
+      "hero": 1452,
+      "notice": 2028
+    },
+    "cls": 0,
+    "read": 2887.7999999988824,
+    "htmlEnd": 366.09999999962747,
+    "cssEnd": 854.3999999985099,
+    "fcp": 924,
+    "y": 0,
+    "docH": 9269,
+    "navBytes": 36723,
+    "lcpMs": 1760,
+    "mainThread": {
+      "Layout": 537.97,
+      "UpdateLayoutTree": 89.24,
+      "ParseHTML": 73.41,
+      "EvaluateScript": 17.59,
+      "RunTask": 0
+    },
+    "fullThread": {
+      "Layout": 631.94,
+      "UpdateLayoutTree": 140.3,
+      "ParseHTML": 98.57
+    },
+    "missing": [],
+    "mode": "candidate"
+  },
+  {
+    "route": "/wifi-router",
+    "variant": "candidate",
+    "round": 4,
+    "events": {
+      "heroParsed": 847.9000000003725,
+      "noticeParsed": 1592.5999999996275,
+      "noticeVisible": 1594.5999999996275,
+      "dcl": 1998.300000000745
+    },
+    "lcp": [
+      {
+        "ms": 824,
+        "text": "8-800-555-72-44",
+        "tag": "SPAN"
+      },
+      {
+        "ms": 1788,
+        "text": "",
+        "tag": "IMG"
+      }
+    ],
+    "elements": {
+      "hero": 1188,
+      "notice": 1788
+    },
+    "cls": 0,
+    "read": 2838.9000000003725,
+    "htmlEnd": 354.90000000037253,
+    "cssEnd": 782.8000000007451,
+    "fcp": 824,
+    "y": 0,
+    "docH": 9269,
+    "navBytes": 36723,
+    "lcpMs": 1788,
+    "mainThread": {
+      "Layout": 559.05,
+      "UpdateLayoutTree": 104.41,
+      "ParseHTML": 66.73,
+      "EvaluateScript": 22.57,
+      "RunTask": 0
+    },
+    "fullThread": {
+      "Layout": 564.46,
+      "UpdateLayoutTree": 128.2,
+      "ParseHTML": 69.0
+    },
+    "missing": [],
+    "mode": "candidate"
+  },
+  {
+    "route": "/wifi-router",
+    "variant": "baseline",
+    "round": 4,
+    "events": {
+      "heroParsed": 874,
+      "noticeParsed": 1898.9000000003725,
+      "noticeVisible": 2068.199999999255,
+      "dcl": 2081
+    },
+    "lcp": [
+      {
+        "ms": 1784,
+        "text": "",
+        "tag": "IMG"
+      }
+    ],
+    "elements": {
+      "hero": 1260,
+      "notice": 2140
+    },
+    "cls": 0,
+    "read": 3533.699999999255,
+    "htmlEnd": 378,
+    "cssEnd": 822.9000000003725,
+    "fcp": 868,
+    "y": 0,
+    "docH": 9269,
+    "navBytes": 36348,
+    "lcpMs": 1784,
+    "mainThread": {
+      "Layout": 566.62,
+      "UpdateLayoutTree": 64.86,
+      "ParseHTML": 56.91,
+      "EvaluateScript": 9.92,
+      "RunTask": 0
+    },
+    "fullThread": {
+      "Layout": 634.39,
+      "UpdateLayoutTree": 111.04,
+      "ParseHTML": 81.98
+    },
+    "missing": [],
+    "mode": "baseline"
+  },
+  {
+    "route": "/wifi-router",
+    "variant": "baseline",
+    "round": 5,
+    "events": {
+      "heroParsed": 990.9000000003725,
+      "noticeParsed": 1856.300000000745,
+      "noticeVisible": 2095.9000000003725,
+      "dcl": 2111.800000000745
+    },
+    "lcp": [
+      {
+        "ms": 1688,
+        "text": "",
+        "tag": "IMG"
+      }
+    ],
+    "elements": {
+      "hero": 1240,
+      "notice": 2184
+    },
+    "cls": 0,
+    "read": 3616,
+    "htmlEnd": 368.6000000014901,
+    "cssEnd": 833,
+    "fcp": 960,
+    "y": 0,
+    "docH": 9269,
+    "navBytes": 36348,
+    "lcpMs": 1688,
+    "mainThread": {
+      "Layout": 503.84,
+      "UpdateLayoutTree": 81.95,
+      "ParseHTML": 57.97,
+      "EvaluateScript": 21.13,
+      "RunTask": 0
+    },
+    "fullThread": {
+      "Layout": 599.46,
+      "UpdateLayoutTree": 167.63,
+      "ParseHTML": 81.44
+    },
+    "missing": [],
+    "mode": "baseline"
+  },
+  {
+    "route": "/wifi-router",
+    "variant": "candidate",
+    "round": 5,
+    "events": {
+      "heroParsed": 939.3000000007451,
+      "noticeParsed": 1616.7000000011176,
+      "noticeVisible": 1620.800000000745,
+      "dcl": 2126.7000000011176
+    },
+    "lcp": [
+      {
+        "ms": 1808,
+        "text": "",
+        "tag": "IMG"
+      }
+    ],
+    "elements": {
+      "hero": 1280,
+      "notice": 1808
+    },
+    "cls": 0,
+    "read": 3733.300000000745,
+    "htmlEnd": 384,
+    "cssEnd": 827,
+    "fcp": 916,
+    "y": 0,
+    "docH": 9269,
+    "navBytes": 36723,
+    "lcpMs": 1808,
+    "mainThread": {
+      "Layout": 606.5,
+      "UpdateLayoutTree": 83.85,
+      "ParseHTML": 60.15,
+      "EvaluateScript": 17.34,
+      "RunTask": 0
+    },
+    "fullThread": {
+      "Layout": 612.72,
+      "UpdateLayoutTree": 115.66,
+      "ParseHTML": 61.33
+    },
+    "missing": [],
+    "mode": "candidate"
+  },
+  {
+    "route": "/kazan/proverka-podklyucheniya-k-domru-po-adresu",
+    "variant": "baseline",
+    "round": 1,
+    "events": {
+      "heroParsed": 705.9000000003725,
+      "noticeParsed": 1700.5,
+      "noticeVisible": 2114.9000000003725,
+      "dcl": 2121.10000000149
+    },
+    "lcp": [
+      {
+        "ms": 1368,
+        "text": "Проверка подключения Дом.ру в Казани",
+        "tag": "H1"
+      },
+      {
+        "ms": 2156,
+        "text": "Сайт использует cookie и сервисы аналитики. Они помогаю",
+        "tag": "P"
+      }
+    ],
+    "elements": {
+      "hero": 1368,
+      "notice": 2156
+    },
+    "cls": 0,
+    "read": 2817,
+    "htmlEnd": 375.2000000011176,
+    "cssEnd": 654,
+    "fcp": 1368,
+    "y": 0,
+    "docH": 7165,
+    "navBytes": 36967,
+    "lcpMs": 2156,
+    "mainThread": {
+      "Layout": 598.58,
+      "UpdateLayoutTree": 96.63,
+      "ParseHTML": 116.27,
+      "EvaluateScript": 30.55,
+      "RunTask": 0
+    },
+    "fullThread": {
+      "Layout": 598.58,
+      "UpdateLayoutTree": 96.63,
+      "ParseHTML": 116.27
+    },
+    "missing": [],
+    "mode": "baseline"
+  },
+  {
+    "route": "/kazan/proverka-podklyucheniya-k-domru-po-adresu",
+    "variant": "candidate",
+    "round": 1,
+    "events": {
+      "heroParsed": 730.8000000007451,
+      "noticeParsed": 1660.0999999996275,
+      "noticeVisible": 1661.5,
+      "dcl": 2057.9000000003725
+    },
+    "lcp": [
+      {
+        "ms": 1424,
+        "text": "Проверка подключения Дом.ру в Казани",
+        "tag": "H1"
+      },
+      {
+        "ms": 1720,
+        "text": "Сайт использует cookie и сервисы аналитики. Они помогаю",
+        "tag": "P"
+      }
+    ],
+    "elements": {
+      "hero": 1424,
+      "notice": 1720
+    },
+    "cls": 0,
+    "read": 2749.5999999996275,
+    "htmlEnd": 365.30000000074506,
+    "cssEnd": 676.5999999996275,
+    "fcp": 1424,
+    "y": 0,
+    "docH": 7165,
+    "navBytes": 37232,
+    "lcpMs": 1720,
+    "mainThread": {
+      "Layout": 587.71,
+      "UpdateLayoutTree": 83.8,
+      "ParseHTML": 106.48,
+      "EvaluateScript": 25.72,
+      "RunTask": 0
+    },
+    "fullThread": {
+      "Layout": 591.29,
+      "UpdateLayoutTree": 95.97,
+      "ParseHTML": 107.38
+    },
+    "missing": [],
+    "mode": "candidate"
+  },
+  {
+    "route": "/kazan/proverka-podklyucheniya-k-domru-po-adresu",
+    "variant": "candidate",
+    "round": 2,
+    "events": {
+      "heroParsed": 692.2000000011176,
+      "noticeParsed": 708.2000000011176,
+      "noticeVisible": 709.1000000014901,
+      "dcl": 1543.300000000745
+    },
+    "lcp": [
+      {
+        "ms": 952,
+        "text": "Сайт использует cookie и сервисы аналитики. Они помогаю",
+        "tag": "P"
+      }
+    ],
+    "elements": {
+      "hero": 952,
+      "notice": 952
+    },
+    "cls": 0,
+    "read": 2785.60000000149,
+    "htmlEnd": 347.5,
+    "cssEnd": 670.2000000011176,
+    "fcp": 952,
+    "y": 0,
+    "docH": 7165,
+    "navBytes": 37232,
+    "lcpMs": 952,
+    "mainThread": {
+      "Layout": 159.12,
+      "UpdateLayoutTree": 19.11,
+      "ParseHTML": 41.46,
+      "EvaluateScript": 14.91,
+      "RunTask": 0
+    },
+    "fullThread": {
+      "Layout": 189.2,
+      "UpdateLayoutTree": 46.95,
+      "ParseHTML": 44.92
+    },
+    "missing": [],
+    "mode": "candidate"
+  },
+  {
+    "route": "/kazan/proverka-podklyucheniya-k-domru-po-adresu",
+    "variant": "baseline",
+    "round": 2,
+    "events": {
+      "heroParsed": 704.6999999992549,
+      "noticeParsed": 730.1999999992549,
+      "noticeVisible": 1577.0999999996275,
+      "dcl": 1583
+    },
+    "lcp": [
+      {
+        "ms": 1092,
+        "text": "Проверка подключения Дом.ру в Казани",
+        "tag": "H1"
+      },
+      {
+        "ms": 1612,
+        "text": "Сайт использует cookie и сервисы аналитики. Они помогаю",
+        "tag": "P"
+      }
+    ],
+    "elements": {
+      "hero": 1092,
+      "notice": 1612
+    },
+    "cls": 0,
+    "read": 2613.89999999851,
+    "htmlEnd": 351.3999999985099,
+    "cssEnd": 674.2999999988824,
+    "fcp": 1092,
+    "y": 0,
+    "docH": 7165,
+    "navBytes": 36967,
+    "lcpMs": 1612,
+    "mainThread": {
+      "Layout": 280.24,
+      "UpdateLayoutTree": 65.83,
+      "ParseHTML": 60.87,
+      "EvaluateScript": 16.86,
+      "RunTask": 0
+    },
+    "fullThread": {
+      "Layout": 291.13,
+      "UpdateLayoutTree": 77.39,
+      "ParseHTML": 62.58
+    },
+    "missing": [],
+    "mode": "baseline"
+  },
+  {
+    "route": "/kazan/proverka-podklyucheniya-k-domru-po-adresu",
+    "variant": "baseline",
+    "round": 3,
+    "events": {
+      "heroParsed": 680.2999999988824,
+      "noticeParsed": 699,
+      "noticeVisible": 1417.9000000003725,
+      "dcl": 1427.7999999988824
+    },
+    "lcp": [
+      {
+        "ms": 1072,
+        "text": "Проверка подключения Дом.ру в Казани",
+        "tag": "H1"
+      },
+      {
+        "ms": 1464,
+        "text": "Сайт использует cookie и сервисы аналитики. Они помогаю",
+        "tag": "P"
+      }
+    ],
+    "elements": {
+      "hero": 1072,
+      "notice": 1464
+    },
+    "cls": 0,
+    "read": 2689.9000000003725,
+    "htmlEnd": 378.40000000037253,
+    "cssEnd": 655.4000000003725,
+    "fcp": 1072,
+    "y": 0,
+    "docH": 7165,
+    "navBytes": 36967,
+    "lcpMs": 1464,
+    "mainThread": {
+      "Layout": 256.81,
+      "UpdateLayoutTree": 53.59,
+      "ParseHTML": 48.23,
+      "EvaluateScript": 16.45,
+      "RunTask": 0
+    },
+    "fullThread": {
+      "Layout": 264.63,
+      "UpdateLayoutTree": 61.75,
+      "ParseHTML": 50.62
+    },
+    "missing": [],
+    "mode": "baseline"
+  },
+  {
+    "route": "/kazan/proverka-podklyucheniya-k-domru-po-adresu",
+    "variant": "candidate",
+    "round": 3,
+    "events": {
+      "heroParsed": 770.0999999996275,
+      "noticeParsed": 1209.800000000745,
+      "noticeVisible": 1211,
+      "dcl": 1565.2000000011176
+    },
+    "lcp": [
+      {
+        "ms": 892,
+        "text": "Проверка подключения Дом.ру в Казани",
+        "tag": "H1"
+      },
+      {
+        "ms": 1248,
+        "text": "Сайт использует cookie и сервисы аналитики. Они помогаю",
+        "tag": "P"
+      }
+    ],
+    "elements": {
+      "hero": 892,
+      "notice": 1248
+    },
+    "cls": 0,
+    "read": 2579,
+    "htmlEnd": 346.7000000011176,
+    "cssEnd": 677.8000000007451,
+    "fcp": 760,
+    "y": 0,
+    "docH": 7165,
+    "navBytes": 37232,
+    "lcpMs": 1248,
+    "mainThread": {
+      "Layout": 323.73,
+      "UpdateLayoutTree": 58.41,
+      "ParseHTML": 67.77,
+      "EvaluateScript": 22.5,
+      "RunTask": 0
+    },
+    "fullThread": {
+      "Layout": 347.28,
+      "UpdateLayoutTree": 73.4,
+      "ParseHTML": 69.27
+    },
+    "missing": [],
+    "mode": "candidate"
+  },
+  {
+    "route": "/kazan/proverka-podklyucheniya-k-domru-po-adresu",
+    "variant": "candidate",
+    "round": 4,
+    "events": {
+      "heroParsed": 710.2999999988824,
+      "noticeParsed": 745.8999999985099,
+      "noticeVisible": 749.5999999996275,
+      "dcl": 1931.2999999988824
+    },
+    "lcp": [
+      {
+        "ms": 1248,
+        "text": "Сайт использует cookie и сервисы аналитики. Они помогаю",
+        "tag": "P"
+      }
+    ],
+    "elements": {
+      "hero": 1248,
+      "notice": 1248
+    },
+    "cls": 0,
+    "read": 2675.699999999255,
+    "htmlEnd": 369.2999999988824,
+    "cssEnd": 662.3999999985099,
+    "fcp": 1248,
+    "y": 0,
+    "docH": 7165,
+    "navBytes": 37232,
+    "lcpMs": 1248,
+    "mainThread": {
+      "Layout": 369.11,
+      "UpdateLayoutTree": 64.35,
+      "ParseHTML": 80.66,
+      "EvaluateScript": 17.53,
+      "RunTask": 0
+    },
+    "fullThread": {
+      "Layout": 441.67,
+      "UpdateLayoutTree": 99.58,
+      "ParseHTML": 85.3
+    },
+    "missing": [],
+    "mode": "candidate"
+  },
+  {
+    "route": "/kazan/proverka-podklyucheniya-k-domru-po-adresu",
+    "variant": "baseline",
+    "round": 4,
+    "events": {
+      "heroParsed": 681.4000000003725,
+      "noticeParsed": 694.6999999992549,
+      "noticeVisible": 1789.199999999255,
+      "dcl": 1797.5999999996275
+    },
+    "lcp": [
+      {
+        "ms": 1132,
+        "text": "Проверка подключения Дом.ру в Казани",
+        "tag": "H1"
+      },
+      {
+        "ms": 1820,
+        "text": "Сайт использует cookie и сервисы аналитики. Они помогаю",
+        "tag": "P"
+      }
+    ],
+    "elements": {
+      "hero": 1132,
+      "notice": 1820
+    },
+    "cls": 0,
+    "read": 2561.9000000003725,
+    "htmlEnd": 350.2999999988824,
+    "cssEnd": 663.9000000003725,
+    "fcp": 1132,
+    "y": 0,
+    "docH": 7165,
+    "navBytes": 36967,
+    "lcpMs": 1820,
+    "mainThread": {
+      "Layout": 362.61,
+      "UpdateLayoutTree": 64.43,
+      "ParseHTML": 72.58,
+      "EvaluateScript": 11.29,
+      "RunTask": 0
+    },
+    "fullThread": {
+      "Layout": 376.17,
+      "UpdateLayoutTree": 70.93,
+      "ParseHTML": 73.56
+    },
+    "missing": [],
+    "mode": "baseline"
+  },
+  {
+    "route": "/kazan/proverka-podklyucheniya-k-domru-po-adresu",
+    "variant": "baseline",
+    "round": 5,
+    "events": {
+      "heroParsed": 690.5999999996275,
+      "noticeParsed": 719.5,
+      "noticeVisible": 1914.800000000745,
+      "dcl": 1923.5999999996275
+    },
+    "lcp": [
+      {
+        "ms": 1300,
+        "text": "Проверка подключения Дом.ру в Казани",
+        "tag": "H1"
+      },
+      {
+        "ms": 1968,
+        "text": "Сайт использует cookie и сервисы аналитики. Они помогаю",
+        "tag": "P"
+      }
+    ],
+    "elements": {
+      "hero": 1300,
+      "notice": 1968
+    },
+    "cls": 0,
+    "read": 2642,
+    "htmlEnd": 391.90000000037253,
+    "cssEnd": 652.5,
+    "fcp": 1300,
+    "y": 0,
+    "docH": 7165,
+    "navBytes": 36967,
+    "lcpMs": 1968,
+    "mainThread": {
+      "Layout": 431.45,
+      "UpdateLayoutTree": 77.84,
+      "ParseHTML": 55.51,
+      "EvaluateScript": 27.8,
+      "RunTask": 0
+    },
+    "fullThread": {
+      "Layout": 435.44,
+      "UpdateLayoutTree": 80.49,
+      "ParseHTML": 56.02
+    },
+    "missing": [],
+    "mode": "baseline"
+  },
+  {
+    "route": "/kazan/proverka-podklyucheniya-k-domru-po-adresu",
+    "variant": "candidate",
+    "round": 5,
+    "events": {
+      "heroParsed": 696.5999999996275,
+      "noticeParsed": 724,
+      "noticeVisible": 725.0999999996275,
+      "dcl": 1632.3999999985099
+    },
+    "lcp": [
+      {
+        "ms": 1344,
+        "text": "Сайт использует cookie и сервисы аналитики. Они помогаю",
+        "tag": "P"
+      }
+    ],
+    "elements": {
+      "hero": 1344,
+      "notice": 1344
+    },
+    "cls": 0,
+    "read": 2658.89999999851,
+    "htmlEnd": 356.5,
+    "cssEnd": 656.2999999988824,
+    "fcp": 1344,
+    "y": 0,
+    "docH": 7165,
+    "navBytes": 37232,
+    "lcpMs": 1344,
+    "mainThread": {
+      "Layout": 387.51,
+      "UpdateLayoutTree": 84.32,
+      "ParseHTML": 75.73,
+      "EvaluateScript": 17.7,
+      "RunTask": 0
+    },
+    "fullThread": {
+      "Layout": 429.48,
+      "UpdateLayoutTree": 99.35,
+      "ParseHTML": 77.47
+    },
+    "missing": [],
+    "mode": "candidate"
+  }
+]

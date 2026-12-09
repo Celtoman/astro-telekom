@@ -1,0 +1,887 @@
+[
+  {
+    "origin": "http://127.0.0.1:59498",
+    "tag": "baseline",
+    "round": 1,
+    "browser": "HeadlessChrome/145.0.7632.6",
+    "lighthouse": "13.7.0",
+    "config": {
+      "method": "simulate",
+      "throttling": {
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.5600000000002,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4
+      },
+      "screen": {
+        "mobile": true,
+        "width": 412,
+        "height": 823,
+        "deviceScaleFactor": 1.75,
+        "disabled": false
+      }
+    },
+    "time": "2026-12-09T21:29:44.830Z",
+    "score": 75,
+    "fcp": 1449.8249999999998,
+    "lcp": 2449.650000000001,
+    "tbt": 976.4999999999995,
+    "cls": 0,
+    "bytes": 566038,
+    "external": [
+      {
+        "url": [
+          "openspeedtest.com",
+          "/speedtest"
+        ],
+        "bytes": 2135,
+        "status": 200
+      },
+      {
+        "url": [
+          "open.cachefly.net",
+          "/assets/css/widget-app.css"
+        ],
+        "bytes": 1786,
+        "status": 200
+      },
+      {
+        "url": [
+          "open.cachefly.net",
+          "/assets/js/app-2.5.4.1.js"
+        ],
+        "bytes": 8025,
+        "status": 200
+      },
+      {
+        "url": [
+          "open.cachefly.net",
+          "/assets/js/app-darkmode.js"
+        ],
+        "bytes": 1130,
+        "status": 200
+      },
+      {
+        "url": [
+          "openspeedtest.com",
+          "/assets/images/app-widget.svg"
+        ],
+        "bytes": 9023,
+        "status": 200
+      },
+      {
+        "url": [
+          "open.cachefly.net",
+          "/assets/fonts/roboto-v30-latin-500.woff2"
+        ],
+        "bytes": 16318,
+        "status": 200
+      },
+      {
+        "url": [
+          "www.googletagmanager.com",
+          "/gtm.js"
+        ],
+        "bytes": 137160,
+        "status": 200
+      },
+      {
+        "url": [
+          "www.googletagmanager.com",
+          "/gtag/js"
+        ],
+        "bytes": 177927,
+        "status": 200
+      },
+      {
+        "url": [
+          "www.google-analytics.com",
+          "/analytics.js"
+        ],
+        "bytes": 21409,
+        "status": 200
+      }
+    ],
+    "document": [
+      {
+        "url": [
+          "127.0.0.1",
+          "/proverit-skorost-interneta"
+        ],
+        "bytes": 38243,
+        "status": 200
+      },
+      {
+        "url": [
+          "openspeedtest.com",
+          "/speedtest"
+        ],
+        "bytes": 2135,
+        "status": 200
+      },
+      {
+        "url": [
+          "openspeedtest.com",
+          "/assets/images/app-widget.svg"
+        ],
+        "bytes": 9023,
+        "status": 200
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "origin": "http://127.0.0.1:55786",
+    "tag": "candidate",
+    "round": 1,
+    "browser": "HeadlessChrome/145.0.7632.6",
+    "lighthouse": "13.7.0",
+    "config": {
+      "method": "simulate",
+      "throttling": {
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.5600000000002,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4
+      },
+      "screen": {
+        "mobile": true,
+        "width": 412,
+        "height": 823,
+        "deviceScaleFactor": 1.75,
+        "disabled": false
+      }
+    },
+    "time": "2026-12-09T21:30:04.278Z",
+    "score": 98,
+    "fcp": 1445.063,
+    "lcp": 2167.5945,
+    "tbt": 0,
+    "cls": 0,
+    "bytes": 190109,
+    "external": [],
+    "document": [
+      {
+        "url": [
+          "127.0.0.1",
+          "/proverit-skorost-interneta"
+        ],
+        "bytes": 39073,
+        "status": 200
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "origin": "http://127.0.0.1:55786",
+    "tag": "candidate",
+    "round": 2,
+    "browser": "HeadlessChrome/145.0.7632.6",
+    "lighthouse": "13.7.0",
+    "config": {
+      "method": "simulate",
+      "throttling": {
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.5600000000002,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4
+      },
+      "screen": {
+        "mobile": true,
+        "width": 412,
+        "height": 823,
+        "deviceScaleFactor": 1.75,
+        "disabled": false
+      }
+    },
+    "time": "2026-12-09T21:30:17.819Z",
+    "score": 99,
+    "fcp": 1567.567,
+    "lcp": 2126.3505,
+    "tbt": 0,
+    "cls": 0,
+    "bytes": 190109,
+    "external": [],
+    "document": [
+      {
+        "url": [
+          "127.0.0.1",
+          "/proverit-skorost-interneta"
+        ],
+        "bytes": 39073,
+        "status": 200
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "origin": "http://127.0.0.1:59498",
+    "tag": "baseline",
+    "round": 2,
+    "browser": "HeadlessChrome/145.0.7632.6",
+    "lighthouse": "13.7.0",
+    "config": {
+      "method": "simulate",
+      "throttling": {
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.5600000000002,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4
+      },
+      "screen": {
+        "mobile": true,
+        "width": 412,
+        "height": 823,
+        "deviceScaleFactor": 1.75,
+        "disabled": false
+      }
+    },
+    "time": "2026-12-09T21:30:32.461Z",
+    "score": 72,
+    "fcp": 1617.482,
+    "lcp": 2752.446,
+    "tbt": 1042.259,
+    "cls": 0,
+    "bytes": 566038,
+    "external": [
+      {
+        "url": [
+          "openspeedtest.com",
+          "/speedtest"
+        ],
+        "bytes": 2135,
+        "status": 200
+      },
+      {
+        "url": [
+          "open.cachefly.net",
+          "/assets/css/widget-app.css"
+        ],
+        "bytes": 1786,
+        "status": 200
+      },
+      {
+        "url": [
+          "open.cachefly.net",
+          "/assets/js/app-2.5.4.1.js"
+        ],
+        "bytes": 8025,
+        "status": 200
+      },
+      {
+        "url": [
+          "open.cachefly.net",
+          "/assets/js/app-darkmode.js"
+        ],
+        "bytes": 1130,
+        "status": 200
+      },
+      {
+        "url": [
+          "openspeedtest.com",
+          "/assets/images/app-widget.svg"
+        ],
+        "bytes": 9023,
+        "status": 200
+      },
+      {
+        "url": [
+          "open.cachefly.net",
+          "/assets/fonts/roboto-v30-latin-500.woff2"
+        ],
+        "bytes": 16318,
+        "status": 200
+      },
+      {
+        "url": [
+          "www.googletagmanager.com",
+          "/gtm.js"
+        ],
+        "bytes": 137160,
+        "status": 200
+      },
+      {
+        "url": [
+          "www.googletagmanager.com",
+          "/gtag/js"
+        ],
+        "bytes": 177927,
+        "status": 200
+      },
+      {
+        "url": [
+          "www.google-analytics.com",
+          "/analytics.js"
+        ],
+        "bytes": 21409,
+        "status": 200
+      }
+    ],
+    "document": [
+      {
+        "url": [
+          "127.0.0.1",
+          "/proverit-skorost-interneta"
+        ],
+        "bytes": 38243,
+        "status": 200
+      },
+      {
+        "url": [
+          "openspeedtest.com",
+          "/speedtest"
+        ],
+        "bytes": 2135,
+        "status": 200
+      },
+      {
+        "url": [
+          "openspeedtest.com",
+          "/assets/images/app-widget.svg"
+        ],
+        "bytes": 9023,
+        "status": 200
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "origin": "http://127.0.0.1:59498",
+    "tag": "baseline",
+    "round": 3,
+    "browser": "HeadlessChrome/145.0.7632.6",
+    "lighthouse": "13.7.0",
+    "config": {
+      "method": "simulate",
+      "throttling": {
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.5600000000002,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4
+      },
+      "screen": {
+        "mobile": true,
+        "width": 412,
+        "height": 823,
+        "deviceScaleFactor": 1.75,
+        "disabled": false
+      }
+    },
+    "time": "2026-12-09T21:30:50.516Z",
+    "score": 78,
+    "fcp": 1497.362,
+    "lcp": 2392.0860000000002,
+    "tbt": 815.319,
+    "cls": 0,
+    "bytes": 566015,
+    "external": [
+      {
+        "url": [
+          "openspeedtest.com",
+          "/speedtest"
+        ],
+        "bytes": 2135,
+        "status": 200
+      },
+      {
+        "url": [
+          "open.cachefly.net",
+          "/assets/css/widget-app.css"
+        ],
+        "bytes": 1786,
+        "status": 200
+      },
+      {
+        "url": [
+          "open.cachefly.net",
+          "/assets/js/app-2.5.4.1.js"
+        ],
+        "bytes": 8024,
+        "status": 200
+      },
+      {
+        "url": [
+          "open.cachefly.net",
+          "/assets/js/app-darkmode.js"
+        ],
+        "bytes": 1131,
+        "status": 200
+      },
+      {
+        "url": [
+          "openspeedtest.com",
+          "/assets/images/app-widget.svg"
+        ],
+        "bytes": 9023,
+        "status": 200
+      },
+      {
+        "url": [
+          "open.cachefly.net",
+          "/assets/fonts/roboto-v30-latin-500.woff2"
+        ],
+        "bytes": 16318,
+        "status": 200
+      },
+      {
+        "url": [
+          "www.googletagmanager.com",
+          "/gtm.js"
+        ],
+        "bytes": 137160,
+        "status": 200
+      },
+      {
+        "url": [
+          "www.googletagmanager.com",
+          "/gtag/js"
+        ],
+        "bytes": 177904,
+        "status": 200
+      },
+      {
+        "url": [
+          "www.google-analytics.com",
+          "/analytics.js"
+        ],
+        "bytes": 21409,
+        "status": 200
+      }
+    ],
+    "document": [
+      {
+        "url": [
+          "127.0.0.1",
+          "/proverit-skorost-interneta"
+        ],
+        "bytes": 38243,
+        "status": 200
+      },
+      {
+        "url": [
+          "openspeedtest.com",
+          "/speedtest"
+        ],
+        "bytes": 2135,
+        "status": 200
+      },
+      {
+        "url": [
+          "openspeedtest.com",
+          "/assets/images/app-widget.svg"
+        ],
+        "bytes": 9023,
+        "status": 200
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "origin": "http://127.0.0.1:55786",
+    "tag": "candidate",
+    "round": 3,
+    "browser": "HeadlessChrome/145.0.7632.6",
+    "lighthouse": "13.7.0",
+    "config": {
+      "method": "simulate",
+      "throttling": {
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.5600000000002,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4
+      },
+      "screen": {
+        "mobile": true,
+        "width": 412,
+        "height": 823,
+        "deviceScaleFactor": 1.75,
+        "disabled": false
+      }
+    },
+    "time": "2026-12-09T21:31:06.178Z",
+    "score": 99,
+    "fcp": 1380.293,
+    "lcp": 2070.4394999999995,
+    "tbt": 0,
+    "cls": 0,
+    "bytes": 190109,
+    "external": [],
+    "document": [
+      {
+        "url": [
+          "127.0.0.1",
+          "/proverit-skorost-interneta"
+        ],
+        "bytes": 39073,
+        "status": 200
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "origin": "http://127.0.0.1:55786",
+    "tag": "candidate",
+    "round": 4,
+    "browser": "HeadlessChrome/145.0.7632.6",
+    "lighthouse": "13.7.0",
+    "config": {
+      "method": "simulate",
+      "throttling": {
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.5600000000002,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4
+      },
+      "screen": {
+        "mobile": true,
+        "width": 412,
+        "height": 823,
+        "deviceScaleFactor": 1.75,
+        "disabled": false
+      }
+    },
+    "time": "2026-12-09T21:31:17.285Z",
+    "score": 98,
+    "fcp": 1474.132,
+    "lcp": 2211.198,
+    "tbt": 0,
+    "cls": 0,
+    "bytes": 190109,
+    "external": [],
+    "document": [
+      {
+        "url": [
+          "127.0.0.1",
+          "/proverit-skorost-interneta"
+        ],
+        "bytes": 39073,
+        "status": 200
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "origin": "http://127.0.0.1:59498",
+    "tag": "baseline",
+    "round": 4,
+    "browser": "HeadlessChrome/145.0.7632.6",
+    "lighthouse": "13.7.0",
+    "config": {
+      "method": "simulate",
+      "throttling": {
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.5600000000002,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4
+      },
+      "screen": {
+        "mobile": true,
+        "width": 412,
+        "height": 823,
+        "deviceScaleFactor": 1.75,
+        "disabled": false
+      }
+    },
+    "time": "2026-12-09T21:31:29.324Z",
+    "score": 80,
+    "fcp": 1453.438,
+    "lcp": 2260.3140000000003,
+    "tbt": 735.5,
+    "cls": 0,
+    "bytes": 566038,
+    "external": [
+      {
+        "url": [
+          "openspeedtest.com",
+          "/speedtest"
+        ],
+        "bytes": 2135,
+        "status": 200
+      },
+      {
+        "url": [
+          "open.cachefly.net",
+          "/assets/css/widget-app.css"
+        ],
+        "bytes": 1786,
+        "status": 200
+      },
+      {
+        "url": [
+          "open.cachefly.net",
+          "/assets/js/app-2.5.4.1.js"
+        ],
+        "bytes": 8025,
+        "status": 200
+      },
+      {
+        "url": [
+          "open.cachefly.net",
+          "/assets/js/app-darkmode.js"
+        ],
+        "bytes": 1130,
+        "status": 200
+      },
+      {
+        "url": [
+          "openspeedtest.com",
+          "/assets/images/app-widget.svg"
+        ],
+        "bytes": 9023,
+        "status": 200
+      },
+      {
+        "url": [
+          "open.cachefly.net",
+          "/assets/fonts/roboto-v30-latin-500.woff2"
+        ],
+        "bytes": 16318,
+        "status": 200
+      },
+      {
+        "url": [
+          "www.googletagmanager.com",
+          "/gtm.js"
+        ],
+        "bytes": 137160,
+        "status": 200
+      },
+      {
+        "url": [
+          "www.googletagmanager.com",
+          "/gtag/js"
+        ],
+        "bytes": 177927,
+        "status": 200
+      },
+      {
+        "url": [
+          "www.google-analytics.com",
+          "/analytics.js"
+        ],
+        "bytes": 21409,
+        "status": 200
+      }
+    ],
+    "document": [
+      {
+        "url": [
+          "127.0.0.1",
+          "/proverit-skorost-interneta"
+        ],
+        "bytes": 38243,
+        "status": 200
+      },
+      {
+        "url": [
+          "openspeedtest.com",
+          "/speedtest"
+        ],
+        "bytes": 2135,
+        "status": 200
+      },
+      {
+        "url": [
+          "openspeedtest.com",
+          "/assets/images/app-widget.svg"
+        ],
+        "bytes": 9023,
+        "status": 200
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "origin": "http://127.0.0.1:59498",
+    "tag": "baseline",
+    "round": 5,
+    "browser": "HeadlessChrome/145.0.7632.6",
+    "lighthouse": "13.7.0",
+    "config": {
+      "method": "simulate",
+      "throttling": {
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.5600000000002,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4
+      },
+      "screen": {
+        "mobile": true,
+        "width": 412,
+        "height": 823,
+        "deviceScaleFactor": 1.75,
+        "disabled": false
+      }
+    },
+    "time": "2026-12-09T21:31:46.006Z",
+    "score": 75,
+    "fcp": 1560.456,
+    "lcp": 2783.9820000000004,
+    "tbt": 813.5000000000007,
+    "cls": 0,
+    "bytes": 566035,
+    "external": [
+      {
+        "url": [
+          "openspeedtest.com",
+          "/speedtest"
+        ],
+        "bytes": 2135,
+        "status": 200
+      },
+      {
+        "url": [
+          "open.cachefly.net",
+          "/assets/css/widget-app.css"
+        ],
+        "bytes": 1786,
+        "status": 200
+      },
+      {
+        "url": [
+          "open.cachefly.net",
+          "/assets/js/app-2.5.4.1.js"
+        ],
+        "bytes": 8025,
+        "status": 200
+      },
+      {
+        "url": [
+          "open.cachefly.net",
+          "/assets/js/app-darkmode.js"
+        ],
+        "bytes": 1130,
+        "status": 200
+      },
+      {
+        "url": [
+          "openspeedtest.com",
+          "/assets/images/app-widget.svg"
+        ],
+        "bytes": 9023,
+        "status": 200
+      },
+      {
+        "url": [
+          "open.cachefly.net",
+          "/assets/fonts/roboto-v30-latin-500.woff2"
+        ],
+        "bytes": 16318,
+        "status": 200
+      },
+      {
+        "url": [
+          "www.googletagmanager.com",
+          "/gtm.js"
+        ],
+        "bytes": 137160,
+        "status": 200
+      },
+      {
+        "url": [
+          "www.googletagmanager.com",
+          "/gtag/js"
+        ],
+        "bytes": 177924,
+        "status": 200
+      },
+      {
+        "url": [
+          "www.google-analytics.com",
+          "/analytics.js"
+        ],
+        "bytes": 21409,
+        "status": 200
+      }
+    ],
+    "document": [
+      {
+        "url": [
+          "127.0.0.1",
+          "/proverit-skorost-interneta"
+        ],
+        "bytes": 38243,
+        "status": 200
+      },
+      {
+        "url": [
+          "openspeedtest.com",
+          "/speedtest"
+        ],
+        "bytes": 2135,
+        "status": 200
+      },
+      {
+        "url": [
+          "openspeedtest.com",
+          "/assets/images/app-widget.svg"
+        ],
+        "bytes": 9023,
+        "status": 200
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "origin": "http://127.0.0.1:55786",
+    "tag": "candidate",
+    "round": 5,
+    "browser": "HeadlessChrome/145.0.7632.6",
+    "lighthouse": "13.7.0",
+    "config": {
+      "method": "simulate",
+      "throttling": {
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.5600000000002,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4
+      },
+      "screen": {
+        "mobile": true,
+        "width": 412,
+        "height": 823,
+        "deviceScaleFactor": 1.75,
+        "disabled": false
+      }
+    },
+    "time": "2026-12-09T21:32:03.236Z",
+    "score": 99,
+    "fcp": 1482.7220000000002,
+    "lcp": 2074.0829999999996,
+    "tbt": 0,
+    "cls": 0,
+    "bytes": 190109,
+    "external": [],
+    "document": [
+      {
+        "url": [
+          "127.0.0.1",
+          "/proverit-skorost-interneta"
+        ],
+        "bytes": 39073,
+        "status": 200
+      }
+    ],
+    "warnings": []
+  }
+]

@@ -1,0 +1,542 @@
+{
+  "functional": {
+    "mobileVisible": 12,
+    "afterResize": 18,
+    "expandedAll": 207,
+    "noJsAll": 207,
+    "searchOutsideFirst": true,
+    "focusOnExpansion": "/bataysk"
+  },
+  "runs": [
+    {
+      "variant": "baseline",
+      "round": 1,
+      "events": {
+        "heroParsed": 949.9000000003725,
+        "noticeParsed": 1277,
+        "noticeVisible": 1278.7000000011176,
+        "dcl": 1658.5999999996275
+      },
+      "lcp": [
+        {
+          "ms": 924,
+          "text": "8-800-555-72-44",
+          "tag": "SPAN"
+        },
+        {
+          "ms": 1008,
+          "text": "Домашний интернет и ТВ Дом.ру в вашем городе",
+          "tag": "H1"
+        },
+        {
+          "ms": 1312,
+          "text": "Сайт использует cookie и сервисы аналитики. Они помогаю",
+          "tag": "P"
+        }
+      ],
+      "elements": {
+        "hero": 1008,
+        "notice": 1312
+      },
+      "cls": 0,
+      "read": 2980.0999999996275,
+      "htmlEnd": 785.4000000003725,
+      "cssEnd": 884.5,
+      "fcp": 924,
+      "y": 0,
+      "docH": 12919,
+      "navBytes": 60638,
+      "lcpMs": 1312,
+      "mainThread": {
+        "Layout": 205.44,
+        "UpdateLayoutTree": 40.89,
+        "ParseHTML": 71.64,
+        "EvaluateScript": 18.54,
+        "RunTask": 0
+      },
+      "fullThread": {
+        "Layout": 221.61,
+        "UpdateLayoutTree": 69.46,
+        "ParseHTML": 74.56
+      },
+      "missing": [],
+      "mode": "baseline"
+    },
+    {
+      "variant": "candidate",
+      "round": 1,
+      "events": {
+        "heroParsed": 939.9000000003725,
+        "noticeParsed": 1409.9000000003725,
+        "noticeVisible": 1415,
+        "dcl": 1726.4000000003725
+      },
+      "lcp": [
+        {
+          "ms": 916,
+          "text": "8-800-555-72-44",
+          "tag": "SPAN"
+        },
+        {
+          "ms": 1044,
+          "text": "Домашний интернет и ТВ Дом.ру в вашем городе",
+          "tag": "H1"
+        },
+        {
+          "ms": 1448,
+          "text": "Сайт использует cookie и сервисы аналитики. Они помогаю",
+          "tag": "P"
+        }
+      ],
+      "elements": {
+        "hero": 1044,
+        "notice": 1448
+      },
+      "cls": 0,
+      "read": 3135,
+      "htmlEnd": 795.9000000003725,
+      "cssEnd": 858.9000000003725,
+      "fcp": 916,
+      "y": 0,
+      "docH": 12919,
+      "navBytes": 60707,
+      "lcpMs": 1448,
+      "mainThread": {
+        "Layout": 299.84,
+        "UpdateLayoutTree": 52.85,
+        "ParseHTML": 85.59,
+        "EvaluateScript": 20.65,
+        "RunTask": 0
+      },
+      "fullThread": {
+        "Layout": 311.03,
+        "UpdateLayoutTree": 84.63,
+        "ParseHTML": 87.7
+      },
+      "missing": [],
+      "mode": "candidate"
+    },
+    {
+      "variant": "candidate",
+      "round": 2,
+      "events": {
+        "heroParsed": 949.3999999985099,
+        "noticeParsed": 1418.0999999996275,
+        "noticeVisible": 1419.2999999988824,
+        "dcl": 1915.0999999996275
+      },
+      "lcp": [
+        {
+          "ms": 912,
+          "text": "8-800-555-72-44",
+          "tag": "SPAN"
+        },
+        {
+          "ms": 1008,
+          "text": "Домашний интернет и ТВ Дом.ру в вашем городе",
+          "tag": "H1"
+        },
+        {
+          "ms": 1472,
+          "text": "Сайт использует cookie и сервисы аналитики. Они помогаю",
+          "tag": "P"
+        }
+      ],
+      "elements": {
+        "hero": 1008,
+        "notice": 1472
+      },
+      "cls": 0,
+      "read": 3152.5,
+      "htmlEnd": 812.5999999996275,
+      "cssEnd": 857.8999999985099,
+      "fcp": 912,
+      "y": 0,
+      "docH": 12919,
+      "navBytes": 60707,
+      "lcpMs": 1472,
+      "mainThread": {
+        "Layout": 287.02,
+        "UpdateLayoutTree": 62.13,
+        "ParseHTML": 103.98,
+        "EvaluateScript": 28.92,
+        "RunTask": 0
+      },
+      "fullThread": {
+        "Layout": 296.33,
+        "UpdateLayoutTree": 89.45,
+        "ParseHTML": 106.81
+      },
+      "missing": [],
+      "mode": "candidate"
+    },
+    {
+      "variant": "baseline",
+      "round": 2,
+      "events": {
+        "heroParsed": 938.5,
+        "noticeParsed": 1508.4000000003725,
+        "noticeVisible": 1510,
+        "dcl": 1907.2999999988824
+      },
+      "lcp": [
+        {
+          "ms": 912,
+          "text": "8-800-555-72-44",
+          "tag": "SPAN"
+        },
+        {
+          "ms": 1060,
+          "text": "Домашний интернет и ТВ Дом.ру в вашем городе",
+          "tag": "H1"
+        },
+        {
+          "ms": 1536,
+          "text": "Сайт использует cookie и сервисы аналитики. Они помогаю",
+          "tag": "P"
+        }
+      ],
+      "elements": {
+        "hero": 1060,
+        "notice": 1536
+      },
+      "cls": 0,
+      "read": 2940.5,
+      "htmlEnd": 787.2999999988824,
+      "cssEnd": 865.5999999996275,
+      "fcp": 912,
+      "y": 0,
+      "docH": 12919,
+      "navBytes": 60638,
+      "lcpMs": 1536,
+      "mainThread": {
+        "Layout": 331.79,
+        "UpdateLayoutTree": 66.92,
+        "ParseHTML": 80.47,
+        "EvaluateScript": 13.52,
+        "RunTask": 0
+      },
+      "fullThread": {
+        "Layout": 339.72,
+        "UpdateLayoutTree": 91.93,
+        "ParseHTML": 82.18
+      },
+      "missing": [],
+      "mode": "baseline"
+    },
+    {
+      "variant": "baseline",
+      "round": 3,
+      "events": {
+        "heroParsed": 960.3000000007451,
+        "noticeParsed": 1451.5,
+        "noticeVisible": 1454.7000000011176,
+        "dcl": 1753.300000000745
+      },
+      "lcp": [
+        {
+          "ms": 1004,
+          "text": "Домашний интернет и ТВ Дом.ру в вашем городе",
+          "tag": "H1"
+        },
+        {
+          "ms": 1492,
+          "text": "Сайт использует cookie и сервисы аналитики. Они помогаю",
+          "tag": "P"
+        }
+      ],
+      "elements": {
+        "hero": 1004,
+        "notice": 1492
+      },
+      "cls": 0,
+      "read": 2996.5,
+      "htmlEnd": 785.1000000014901,
+      "cssEnd": 893.7000000011176,
+      "fcp": 952,
+      "y": 0,
+      "docH": 12919,
+      "navBytes": 60638,
+      "lcpMs": 1492,
+      "mainThread": {
+        "Layout": 300.96,
+        "UpdateLayoutTree": 70.09,
+        "ParseHTML": 73.47,
+        "EvaluateScript": 12.96,
+        "RunTask": 0
+      },
+      "fullThread": {
+        "Layout": 311.07,
+        "UpdateLayoutTree": 97.99,
+        "ParseHTML": 76.28
+      },
+      "missing": [],
+      "mode": "baseline"
+    },
+    {
+      "variant": "candidate",
+      "round": 3,
+      "events": {
+        "heroParsed": 975.1000000014901,
+        "noticeParsed": 1471.6000000014901,
+        "noticeVisible": 1472.9000000003725,
+        "dcl": 1684.2000000011176
+      },
+      "lcp": [
+        {
+          "ms": 952,
+          "text": "8-800-555-72-44",
+          "tag": "SPAN"
+        },
+        {
+          "ms": 1036,
+          "text": "Домашний интернет и ТВ Дом.ру в вашем городе",
+          "tag": "H1"
+        },
+        {
+          "ms": 1500,
+          "text": "Сайт использует cookie и сервисы аналитики. Они помогаю",
+          "tag": "P"
+        }
+      ],
+      "elements": {
+        "hero": 1036,
+        "notice": 1500
+      },
+      "cls": 0,
+      "read": 2891.2000000011176,
+      "htmlEnd": 823.9000000003725,
+      "cssEnd": 902.1000000014901,
+      "fcp": 952,
+      "y": 0,
+      "docH": 12919,
+      "navBytes": 60707,
+      "lcpMs": 1500,
+      "mainThread": {
+        "Layout": 268.59,
+        "UpdateLayoutTree": 57.98,
+        "ParseHTML": 100.18,
+        "EvaluateScript": 19.45,
+        "RunTask": 0
+      },
+      "fullThread": {
+        "Layout": 279.63,
+        "UpdateLayoutTree": 82.49,
+        "ParseHTML": 102.58
+      },
+      "missing": [],
+      "mode": "candidate"
+    },
+    {
+      "variant": "candidate",
+      "round": 4,
+      "events": {
+        "heroParsed": 935,
+        "noticeParsed": 1322.5999999996275,
+        "noticeVisible": 1323.9000000003725,
+        "dcl": 1638.7999999988824
+      },
+      "lcp": [
+        {
+          "ms": 1020,
+          "text": "Домашний интернет и ТВ Дом.ру в вашем городе",
+          "tag": "H1"
+        },
+        {
+          "ms": 1356,
+          "text": "Сайт использует cookie и сервисы аналитики. Они помогаю",
+          "tag": "P"
+        }
+      ],
+      "elements": {
+        "hero": 1020,
+        "notice": 1356
+      },
+      "cls": 0,
+      "read": 3001.5,
+      "htmlEnd": 818.0999999996275,
+      "cssEnd": 868.6999999992549,
+      "fcp": 936,
+      "y": 0,
+      "docH": 12919,
+      "navBytes": 60707,
+      "lcpMs": 1356,
+      "mainThread": {
+        "Layout": 229.92,
+        "UpdateLayoutTree": 53.96,
+        "ParseHTML": 87.29,
+        "EvaluateScript": 10.54,
+        "RunTask": 0
+      },
+      "fullThread": {
+        "Layout": 242.62,
+        "UpdateLayoutTree": 72.59,
+        "ParseHTML": 89.03
+      },
+      "missing": [],
+      "mode": "candidate"
+    },
+    {
+      "variant": "baseline",
+      "round": 4,
+      "events": {
+        "heroParsed": 930.7000000011176,
+        "noticeParsed": 1251.9000000003725,
+        "noticeVisible": 1253.7000000011176,
+        "dcl": 1882.800000000745
+      },
+      "lcp": [
+        {
+          "ms": 916,
+          "text": "8-800-555-72-44",
+          "tag": "SPAN"
+        },
+        {
+          "ms": 1040,
+          "text": "Домашний интернет и ТВ Дом.ру в вашем городе",
+          "tag": "H1"
+        },
+        {
+          "ms": 1332,
+          "text": "Сайт использует cookie и сервисы аналитики. Они помогаю",
+          "tag": "P"
+        }
+      ],
+      "elements": {
+        "hero": 1040,
+        "notice": 1332
+      },
+      "cls": 0,
+      "read": 3228,
+      "htmlEnd": 822,
+      "cssEnd": 867.8000000007451,
+      "fcp": 916,
+      "y": 0,
+      "docH": 12919,
+      "navBytes": 60638,
+      "lcpMs": 1332,
+      "mainThread": {
+        "Layout": 238.84,
+        "UpdateLayoutTree": 59.02,
+        "ParseHTML": 64.55,
+        "EvaluateScript": 11.05,
+        "RunTask": 0
+      },
+      "fullThread": {
+        "Layout": 255.65,
+        "UpdateLayoutTree": 83.05,
+        "ParseHTML": 66.83
+      },
+      "missing": [],
+      "mode": "baseline"
+    },
+    {
+      "variant": "baseline",
+      "round": 5,
+      "events": {
+        "heroParsed": 956.1000000014901,
+        "noticeParsed": 1332.4000000003725,
+        "noticeVisible": 1333.7000000011176,
+        "dcl": 1698.7000000011176
+      },
+      "lcp": [
+        {
+          "ms": 936,
+          "text": "8-800-555-72-44",
+          "tag": "SPAN"
+        },
+        {
+          "ms": 1000,
+          "text": "Домашний интернет и ТВ Дом.ру в вашем городе",
+          "tag": "H1"
+        },
+        {
+          "ms": 1400,
+          "text": "Сайт использует cookie и сервисы аналитики. Они помогаю",
+          "tag": "P"
+        }
+      ],
+      "elements": {
+        "hero": 1000,
+        "notice": 1400
+      },
+      "cls": 0,
+      "read": 2955.7000000011176,
+      "htmlEnd": 818.8000000007451,
+      "cssEnd": 893.5,
+      "fcp": 936,
+      "y": 0,
+      "docH": 12919,
+      "navBytes": 60638,
+      "lcpMs": 1400,
+      "mainThread": {
+        "Layout": 225.02,
+        "UpdateLayoutTree": 55.51,
+        "ParseHTML": 76.12,
+        "EvaluateScript": 13.22,
+        "RunTask": 0
+      },
+      "fullThread": {
+        "Layout": 234.72,
+        "UpdateLayoutTree": 88.85,
+        "ParseHTML": 78.0
+      },
+      "missing": [],
+      "mode": "baseline"
+    },
+    {
+      "variant": "candidate",
+      "round": 5,
+      "events": {
+        "heroParsed": 932.2000000011176,
+        "noticeParsed": 1285.2000000011176,
+        "noticeVisible": 1286.5999999996275,
+        "dcl": 1680.4000000003725
+      },
+      "lcp": [
+        {
+          "ms": 932,
+          "text": "8-800-555-72-44",
+          "tag": "SPAN"
+        },
+        {
+          "ms": 980,
+          "text": "Домашний интернет и ТВ Дом.ру в вашем городе",
+          "tag": "H1"
+        },
+        {
+          "ms": 1380,
+          "text": "Сайт использует cookie и сервисы аналитики. Они помогаю",
+          "tag": "P"
+        }
+      ],
+      "elements": {
+        "hero": 980,
+        "notice": 1380
+      },
+      "cls": 0,
+      "read": 3226.9000000003725,
+      "htmlEnd": 817.7000000011176,
+      "cssEnd": 895.8000000007451,
+      "fcp": 932,
+      "y": 0,
+      "docH": 12919,
+      "navBytes": 60707,
+      "lcpMs": 1380,
+      "mainThread": {
+        "Layout": 219.06,
+        "UpdateLayoutTree": 50.34,
+        "ParseHTML": 63.44,
+        "EvaluateScript": 13.89,
+        "RunTask": 0
+      },
+      "fullThread": {
+        "Layout": 236.92,
+        "UpdateLayoutTree": 93.79,
+        "ParseHTML": 67.02
+      },
+      "missing": [],
+      "mode": "candidate"
+    }
+  ]
+}

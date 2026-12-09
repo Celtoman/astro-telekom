@@ -1,0 +1,28 @@
+{
+  "files": 4453,
+  "changedPages": 4017,
+  "pagesPerOriginal": {
+    "/images/account/v1/interface-dashboard-f6a48fbd3d7e55aa.png": 1,
+    "/images/general-home/address-house.png": 4017,
+    "/images/account/v1/capabilities-overview-1e6afb354b5163bd.png": 1,
+    "/images/movix/v1/about-devices.webp": 1,
+    "/images/movix/v1/hero.webp": 1,
+    "/images/movix/v1/ultra-hd.webp": 1,
+    "/images/movix/v1/about-films.webp": 1,
+    "/images/official-site/v1/hero-16c4c3a2c8d854e0.png": 1,
+    "/images/official-site/v1/overview-c5da044f96e4e279.png": 1,
+    "/images/routers/v1/delivery.webp": 1,
+    "/images/routers/v1/mesh.webp": 1,
+    "/images/support/v1/callbackform-5d45af31654b989b701622b9.png": 207,
+    "/images/support/v1/brand-6513a291f1b65495c13e0b7d.png": 207,
+    "/images/support/v1/social-069c4ed1610673e35a9d7fbb.png": 207,
+    "/images/support/v1/business-734271a567ea7bc8a3fd98df.png": 207,
+    "/images/support/v1/introduction-3928f4daecce4a9d1ce95787.png": 207
+  },
+  "routeImageChanges": [],
+  "beforeExistingSrcsetAltered": {},
+  "mainChanges": {
+    "index.html": [],
+    "kazan\\index.html": []
+  }
+}
