@@ -44,7 +44,7 @@ test('SPEED_TEST real Astro fixtures preserve optional routing, final CSP isolat
     }
     assert.equal((html.match(/<iframe\b/g) || []).length, 1);
     assert.equal((html.match(/<h1\b/g) || []).length, 1);
-    assert.match(html, /<template data-speed-test-frame><iframe src="https:\/\/openspeedtest.com\/speedtest\?Run"/);
+    assert.match(html, /<iframe\b[^>]* src="https:\/\/openspeedtest.com\/speedtest"[^>]* loading="eager"/);
     assert.match(html, /<iframe\b[^>]* sandbox="allow-scripts allow-same-origin"/);
     assert.match(html, /data-page-scope="GLOBAL"/);
     assert.match(html, /data-page-slug="proverit-skorost-interneta"/);
@@ -54,7 +54,7 @@ test('SPEED_TEST real Astro fixtures preserve optional routing, final CSP isolat
     const positions = markers.map(marker => html.indexOf(marker));
     assert.ok(positions.every((position, i) => position >= 0 && (!i || position > positions[i - 1])), 'shared shell and accepted 11-block order');
     assert.match(await readFile(join(next.dist, 'sitemap-pages.xml'), 'utf8'), /\/proverit-skorost-interneta/);
-    assert.doesNotMatch(html, /figma\.com\/api\/mcp|openspeedtest\.ru|data-speed-test-fallback/);
+    assert.doesNotMatch(html, /figma\.com\/api\/mcp|openspeedtest\.ru|\?Run|data-speed-test-frame|data-speed-test-start|data-speed-test-fallback|data-speed-test-retry/);
     const manifest = JSON.parse(await readFile(new URL('../docs/research/evidence/2026-11-14-speedtest-copy-update/runtime-asset-manifest.json', import.meta.url), 'utf8'));
     assert.equal(manifest.length, 23);
     for (const asset of manifest) {

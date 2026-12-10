@@ -14,15 +14,6 @@
   .speed-test-hero { display:flex; flex-direction:column; gap:24px; min-width:0; }
   .speed-test-widget { display:block; width:100%; min-width:0; height:auto; min-height:440px; aspect-ratio:2 / 1; border:0; background:#fff; }
   .speed-test-widget-preview { background:#eef8ff; border-radius:24px; }
-  .speed-test-widget-shell { position:relative; display:grid; grid-template-rows:minmax(0,1fr) auto; }
-  .speed-test-widget-controls { position:absolute; inset:0; z-index:1; display:grid; place-content:center; justify-items:center; gap:4px; padding:8px; text-align:center; }
-  .speed-test-start { min-height:44px; padding:0 20px; border:0; border-radius:12px; background:#e0231e; color:#fff; font:inherit; font-weight:700; cursor:pointer; }
-  .speed-test-start[aria-disabled='true'] { cursor:wait; }
-  .speed-test-start:focus-visible { outline:3px solid #1769aa; outline-offset:3px; }
-  .speed-test-widget-active .speed-test-widget-controls { position:relative; grid-row:2; min-height:76px; padding-block:4px; }
-  .speed-test-widget-controls p { font-size:14px; line-height:18px; }
-  .speed-test-frame { grid-row:1; min-height:0; }
-  .speed-test-frame iframe { width:100%; height:100%; display:block; border:0; }
   .speed-test-section { display:flex; flex-direction:column; gap:32px; padding-inline:48px; min-width:0; }
   .speed-test-section-heading { display:flex; flex-direction:column; gap:12px; min-width:0; }
   .speed-test-section-preparation, .speed-test-section-tasks, .speed-test-section-diagnosis { background:#eaf7ff; border-radius:24px; padding-block:48px; }
