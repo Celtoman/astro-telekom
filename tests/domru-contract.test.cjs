@@ -1,5 +1,6 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
+const { defaultDomruProfileCatalog, profileKey } = require('../apps/api/dist/domru-profile-catalog.js');
 const { DomruContractService } = require('../apps/api/dist/domru-contract.service.js');
 const verifiedProviderIds = require('./fixtures/domru-provider-ids-2026-12-09.json');
 
@@ -114,43 +115,56 @@ test('Dom.ru contract check rejects HTML and ambiguous JSON instead of reporting
   });
 });
 
-test('Dom.ru contract check sends the confirmed provider ID for every audited city', async () => {
-  assert.equal(verifiedProviderIds.length, 531);
+const bryanskLocalityIds = new Map([
+  ['Выгоничи', '255'], ['Городец', '206'], ['Житня', '212'], ['Сельцо', '233'],
+]);
+const saintPetersburgLocalities = new Set([
+  'Санкт-Петербург', 'Колпино', 'Комарово', 'Красное Село', 'Кронштадт', 'Ломоносов',
+  'Металлострой', 'Павловск', 'Парголово', 'Петергоф', 'Пушкин', 'Сестрорецк',
+  'Солнечное', 'Стрельна', 'Тярлево', 'Шушары',
+]);
+
+function addressFromOfficialEntry(officialName, region) {
+  const [city, qualifier] = officialName.split(', ');
+  if (qualifier === 'с. Лопатино') return { settlement: 'Южный город (с Лопатино)', area: 'Волжский', region };
+  if (city === 'Южный город') return { settlement: 'Южный город (п Придорожный)', area_with_type: qualifier, region };
+  if (qualifier) return { settlement: city, area_with_type: qualifier, region };
+  if (city === 'Москва') return { city, region: 'Москва' };
+  if (region === 'Ленинградская область' && saintPetersburgLocalities.has(city)) return { city, region: 'Санкт-Петербург' };
+  return { city, region };
+}
+
+test('Dom.ru contract check sends the official domains and IDs for the entire catalog', async () => {
+  assert.equal(verifiedProviderIds.length, 555);
+  assert.equal(new Set(verifiedProviderIds.map(([, region]) => region)).size, 39);
+  const routes = new Set();
+  const duplicateIds = new Map();
   await withEnvironment(kazanProfile, async () => {
     const service = new DomruContractService();
     for (const [city, region, host, providerId] of verifiedProviderIds) {
+      const row = `${region} / ${city}`;
+      const key = profileKey(region, city);
+      if (region === 'Брянская область' && providerId === '2' && bryanskLocalityIds.has(city)) {
+        duplicateIds.set(city, providerId);
+        assert.equal(defaultDomruProfileCatalog.resolveByKey(key)?.providerId, bryanskLocalityIds.get(city), row);
+        continue;
+      }
+      routes.add(key);
+      const address = addressFromOfficialEntry(city, region);
       for (const [contacts, expectedStatus] of [[[], 'NOT_FOUND'], [[{ contact: 'masked' }], 'ACTIVE']]) {
         let headers;
         global.fetch = async (_, options) => { headers = options.headers; return Response.json({ contacts }); };
-        const result = await service.check('79000000000', { city, region });
-        assert.equal(result.status, expectedStatus, city);
-        assert.equal(headers.origin, 'https://' + host, city);
-        assert.equal(new URL(headers.referer).origin, 'https://' + host, city);
-        assert.equal(headers.providerid, providerId, city);
+        const result = await service.check('79000000000', address);
+        assert.equal(result.status, expectedStatus, row);
+        assert.equal(headers.origin, 'https://' + host, row);
+        assert.equal(headers.referer, 'https://' + host + '/', row);
+        assert.equal(headers.providerid, providerId, row);
       }
     }
   });
-});
-
-test('Dom.ru checks Saint Petersburg draft cities with their explicitly selected profiles', async () => {
-  await withEnvironment(kazanProfile, async () => {
-    const service = new DomruContractService();
-    for (const [city, profileLocality, providerId] of [
-      ['Красное Село', 'красное село', '536'],
-      ['Пушкин', 'пушкин', '545'],
-      ['Сестрорецк', 'сестрорецк', '537'],
-    ]) {
-      global.fetch = async (_, { headers }) => {
-        assert.equal(headers.origin, 'https://interzet.dom.ru');
-        assert.equal(headers.referer, 'https://interzet.dom.ru/');
-        assert.equal(headers.providerid, providerId);
-        return Response.json({ contacts: [] });
-      };
-      const location = { city, region: 'Санкт-Петербург' };
-      assert.equal((await service.check('79000000000', location)).status, 'NOT_FOUND');
-      assert.equal((await service.check('79000000000', location, `ленинградская|${profileLocality}`)).status, 'NOT_FOUND');
-    }
-  });
+  assert.equal(duplicateIds.size, 4);
+  assert.equal(routes.size, 551);
+  assert.deepEqual(new Set(defaultDomruProfileCatalog.options().map(({ key }) => key)), routes);
 });
 
 test('Dom.ru contract check sends the approved profile of the supported locality', async () => {

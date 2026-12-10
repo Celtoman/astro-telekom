@@ -5,6 +5,10 @@ export interface DomruAddressLocation {
   city?: unknown;
   settlement?: unknown;
   region?: unknown;
+  area?: unknown;
+  area_with_type?: unknown;
+  city_district?: unknown;
+  city_district_with_type?: unknown;
 }
 
 export interface ExtractedDomruLocation {
@@ -23,8 +27,12 @@ export interface DomruContractProfile {
   fallbackUsed: boolean;
 }
 
-interface ParsedProfile extends Omit<DomruContractProfile, 'fallbackUsed' | 'key'> {
-  fallback: string;
+type ParsedProfile = Omit<DomruContractProfile, 'fallbackUsed' | 'key'>;
+
+interface AddressProfile {
+  profile: ParsedProfile;
+  district?: string;
+  parentLocality?: string;
 }
 
 function text(value: unknown): string {
@@ -49,6 +57,7 @@ export function normalizeDomruRegion(value: unknown): string {
     .join(' ');
   if (region === 'удмуртия') return 'удмуртская';
   if (region === 'чувашия') return 'чувашская';
+  if (region === 'спб') return 'санкт-петербург';
   return region;
 }
 
@@ -68,15 +77,11 @@ export function extractDomruLocation(data: DomruAddressLocation): ExtractedDomru
   return null;
 }
 
-function profileSignature(profile: ParsedProfile): string {
-  return `${profile.origin}|${profile.providerId}|${profile.referer}`;
-}
-
 function publicProfile(profile: ParsedProfile, fallbackUsed: boolean): DomruContractProfile {
   return {
     key: profileKey(profile.region, profile.city),
     city: profile.city,
-    region: profile.region,
+    region: addressRegion(profile),
     origin: profile.origin,
     providerId: profile.providerId,
     referer: profile.referer,
@@ -88,24 +93,40 @@ export function profileKey(region: unknown, locality: unknown): string {
   return `${normalizeDomruRegion(region)}|${normalizeDomruLocality(locality)}`;
 }
 
+function normalizeDistrict(value: unknown): string {
+  return normalizeDomruLocality(value)
+    .replace(/^(?:район|р-н)\s+/u, '')
+    .replace(/\s+(?:район|р-н)$/u, '');
+}
+
+// Dom.ru groups these locations with the surrounding oblast in its menu.
+const federalCities = new Set(['москва', 'санкт-петербург']);
+const saintPetersburgLocalities = new Set([
+  'Санкт-Петербург', 'Колпино', 'Комарово', 'Красное Село', 'Кронштадт', 'Ломоносов',
+  'Металлострой', 'Павловск', 'Парголово', 'Петергоф', 'Пушкин', 'Сестрорецк',
+  'Солнечное', 'Стрельна', 'Тярлево', 'Шушары',
+]);
+
+function addressRegion(profile: ParsedProfile): string {
+  if (profile.city === 'Москва' && profile.region === 'Московская область') return 'Москва';
+  if (profile.region === 'Ленинградская область' && saintPetersburgLocalities.has(profile.city)) return 'Санкт-Петербург';
+  return profile.region;
+}
+
 export class DomruProfileCatalog {
-  readonly rowCount: number;
   readonly profileCount: number;
-  readonly fallbackCount: number;
-  private readonly byLocation = new Map<string, ParsedProfile>();
-  private readonly byLocality = new Map<string, ParsedProfile[]>();
-  private readonly fallbackByRegion = new Map<string, ParsedProfile>();
+  private readonly byKey = new Map<string, ParsedProfile>();
+  private readonly byAddress = new Map<string, AddressProfile[]>();
 
   constructor(source: string, private readonly localityProfileKeys: ReadonlyMap<string, string> = new Map()) {
     const lines = source.replace(/^\uFEFF/u, '').split(/\r?\n/u).filter((line) => line.trim());
-    if (lines.shift()?.trim().toLowerCase() !== 'city;region;origin;providerid;referer;fallback') {
+    if (lines.shift()?.trim().toLowerCase() !== 'city;region;origin;providerid;referer') {
       throw new Error('Dom.ru profile catalog has an invalid header');
     }
-    this.rowCount = lines.length;
     for (const [index, line] of lines.entries()) {
       const columns = line.split(';').map((column) => column.trim());
-      if (columns.length !== 6) throw new Error(`Dom.ru profile catalog row ${index + 2} has an invalid column count`);
-      const [city, region, origin, providerId, referer, fallback] = columns;
+      if (columns.length !== 5) throw new Error(`Dom.ru profile catalog row ${index + 2} has an invalid column count`);
+      const [city, region, origin, providerId, referer] = columns;
       if (!city || !region || !origin || !providerId || !referer) {
         throw new Error(`Dom.ru profile catalog row ${index + 2} is incomplete`);
       }
@@ -114,69 +135,75 @@ export class DomruProfileCatalog {
       } catch {
         throw new Error(`Dom.ru profile catalog row ${index + 2} has an invalid URL`);
       }
-      const profile: ParsedProfile = { city, region, origin, providerId, referer, fallback };
-      const localityKey = normalizeDomruLocality(city);
-      const regionKey = normalizeDomruRegion(region);
-      const locationKey = `${regionKey}|${localityKey}`;
-      const existing = this.byLocation.get(locationKey);
-      if (existing) {
-        if (profileSignature(existing) !== profileSignature(profile)) {
-          throw new Error(`Dom.ru profile catalog has conflicting duplicate ${city}, ${region}`);
-        }
-      } else {
-        this.byLocation.set(locationKey, profile);
-        const localityProfiles = this.byLocality.get(localityKey) || [];
-        localityProfiles.push(profile);
-        this.byLocality.set(localityKey, localityProfiles);
+      const profile: ParsedProfile = { city, region, origin, providerId, referer };
+      const key = profileKey(region, city);
+      if (this.byKey.has(key)) throw new Error(`Dom.ru profile catalog has duplicate ${city}, ${region}`);
+      this.byKey.set(key, profile);
+
+      const [locality, qualifier] = city.split(',').map((part) => part.trim());
+      const candidate: AddressProfile = { profile };
+      if (qualifier?.endsWith('р-н')) candidate.district = normalizeDistrict(qualifier);
+      else if (qualifier?.startsWith('с. ')) candidate.parentLocality = normalizeDomruLocality(qualifier.slice(3));
+      else if (qualifier) throw new Error(`Dom.ru profile catalog has an unknown qualifier for ${city}, ${region}`);
+      // DaData distinguishes the two microdistricts within Volzhsky District by their parent localities.
+      if (city === 'Южный город, Волжский р-н' && region === 'Самарская область') {
+        candidate.parentLocality = 'придорожный';
       }
-      if (fallback) {
-        const fallbackKey = normalizeDomruRegion(fallback);
-        const existingFallback = this.fallbackByRegion.get(fallbackKey);
-        if (existingFallback && profileSignature(existingFallback) !== profileSignature(profile)) {
-          throw new Error(`Dom.ru profile catalog has conflicting fallback ${fallback}`);
-        }
-        this.fallbackByRegion.set(fallbackKey, profile);
-      }
+
+      const addressKey = profileKey(addressRegion(profile), locality);
+      const candidates = this.byAddress.get(addressKey) ?? [];
+      candidates.push(candidate);
+      this.byAddress.set(addressKey, candidates);
     }
-    this.profileCount = this.byLocation.size;
-    this.fallbackCount = this.fallbackByRegion.size;
+    this.profileCount = this.byKey.size;
   }
 
   resolve(data: DomruAddressLocation): DomruContractProfile | null {
-    const location = extractDomruLocation(data);
-    if (!location) return null;
-    const localityKey = normalizeDomruLocality(location.locality);
-    const regionKey = normalizeDomruRegion(location.region);
-    if (regionKey) {
-      const key = `${regionKey}|${localityKey}`;
-      const exact = this.byLocation.get(key);
-      if (exact) return publicProfile(exact, false);
-      const localityProfileKey = this.localityProfileKeys.get(key);
-      const localityProfile = localityProfileKey ? this.byLocation.get(localityProfileKey) : undefined;
-      if (localityProfile) return publicProfile(localityProfile, true);
+    const region = normalizeDomruRegion(data.region);
+    const city = text(data.city);
+    const settlement = text(data.settlement);
+    const locality = settlement || city || (federalCities.has(region) ? region : '');
+    if (!region || !locality) return null;
+    const key = profileKey(region, locality);
+    // DaData includes a parent locality in parentheses for some named settlements.
+    const settlementWithParent = /^(.*?)\s+\(([^()]+)\)$/u.exec(settlement);
+    const candidates = this.byAddress.get(key)
+      ?? (settlementWithParent
+        ? this.byAddress.get(profileKey(region, settlementWithParent[1]))?.filter(({ parentLocality }) => parentLocality)
+        : undefined);
+    if (candidates?.length) {
+      const parent = normalizeDomruLocality(settlementWithParent?.[2] ?? (settlement ? city : ''));
+      const districts = [data.area, data.area_with_type, data.city_district, data.city_district_with_type].map(normalizeDistrict);
+      const matches = candidates.filter(({ district, parentLocality }) =>
+        (!district || districts.includes(district)) && (!parentLocality || parentLocality === parent),
+      );
+      return matches.length === 1 ? publicProfile(matches[0].profile, false) : null;
     }
-    const localityProfiles = this.byLocality.get(localityKey) || [];
-    const signatures = new Set(localityProfiles.map(profileSignature));
-    if ((!regionKey && signatures.size === 1) || (regionKey && localityProfiles.length === 1 && normalizeDomruRegion(localityProfiles[0].region) === regionKey)) {
-      return publicProfile(localityProfiles[0], false);
-    }
-    const fallback = regionKey ? this.fallbackByRegion.get(regionKey) : undefined;
-    return fallback ? publicProfile(fallback, true) : null;
+
+    const mappedKey = this.localityProfileKeys.get(key);
+    const mapped = mappedKey ? this.byKey.get(mappedKey) : undefined;
+    return mapped ? publicProfile(mapped, true) : null;
   }
 
   resolveByKey(key: string): DomruContractProfile | null {
-    const profile = this.byLocation.get(key);
-    return profile ? publicProfile(profile, false) : null;
+    const profile = this.byKey.get(key);
+    if (profile) return publicProfile(profile, false);
+    // Keep saved keys for the federal cities readable after switching to the official labels.
+    const candidates = this.byAddress.get(key);
+    if (candidates?.length === 1 && !candidates[0].district && !candidates[0].parentLocality) {
+      return publicProfile(candidates[0].profile, false);
+    }
+    return null;
   }
 
   options(): Array<{ key: string; city: string; region: string }> {
-    return [...this.byLocation.values()]
-      .map((profile) => ({ key: profileKey(profile.region, profile.city), city: profile.city, region: profile.region }))
+    return [...this.byKey.values()]
+      .map((profile) => ({ key: profileKey(profile.region, profile.city), city: profile.city, region: addressRegion(profile) }))
       .sort((left, right) => left.region.localeCompare(right.region, 'ru') || left.city.localeCompare(right.city, 'ru'));
   }
 }
 
-// Explicit locality mappings approved in #699 and #718.
+// Explicit address pairs approved in #699.
 const novosibirsk = profileKey('Новосибирская область', 'Новосибирск');
 const tyumen = profileKey('Тюменская область', 'Тюмень');
 const localityProfiles = new Map([
@@ -185,10 +212,6 @@ const localityProfiles = new Map([
   [profileKey('Новосибирская область', 'Кольцово'), novosibirsk],
   [profileKey('Новосибирская область', 'Обь'), novosibirsk],
   [profileKey('Тюменская область', 'Заводоуковск'), tyumen],
-  // Dom.ru groups these Saint Petersburg localities under Leningrad Oblast.
-  [profileKey('Санкт-Петербург', 'Красное Село'), profileKey('Ленинградская область', 'Красное Село')],
-  [profileKey('Санкт-Петербург', 'Пушкин'), profileKey('Ленинградская область', 'Пушкин')],
-  [profileKey('Санкт-Петербург', 'Сестрорецк'), profileKey('Ленинградская область', 'Сестрорецк')],
 ]);
 const catalogPath = join(__dirname, 'assets', 'domru-city-profiles.csv');
 export const defaultDomruProfileCatalog = new DomruProfileCatalog(readFileSync(catalogPath, 'utf8'), localityProfiles);

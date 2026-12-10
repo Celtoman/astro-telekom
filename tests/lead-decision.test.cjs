@@ -16,7 +16,7 @@ function fixture(phoneResult = { kind: 'FINAL', qc: 0, normalizedPhone: '7900123
     addressCheck: { response: { integration: 'tarifnik', suggestion: { value: 'Казань, 1', unrestricted_value: 'Казань, 1', data: { city: 'Казань', house: '1' } }, providers: { 8: 'Дом.ру' }, targetProviderId: '8', hasAnyProvider: true, hasTargetProvider: true } },
     ...overrides,
   };
-  const calls = { phone: 0, contract: 0, delivery: 0, queued: [], updates: [], events: [] };
+  const calls = { phone: 0, contract: 0, delivery: 0, queued: [], updates: [], events: [], contractArgs: [] };
   const prisma = {
     $transaction: async (callback) => callback(prisma),
     lead: {
@@ -35,7 +35,7 @@ function fixture(phoneResult = { kind: 'FINAL', qc: 0, normalizedPhone: '7900123
     leadDecisionEvent: { create: async ({ data }) => { calls.events.push(data); return data; } },
   };
   const dadata = { cleanPhone: async () => { calls.phone += 1; return typeof phoneResult === 'function' ? phoneResult(calls.phone) : phoneResult; } };
-  const contract = { check: async () => { calls.contract += 1; return { status: 'NOT_FOUND', active: false }; } };
+  const contract = { check: async (...args) => { calls.contract += 1; calls.contractArgs.push(args); return { status: 'NOT_FOUND', active: false }; } };
   const delivery = { enqueueTracked: async () => { calls.delivery += 1; return { queued: true }; } };
   const service = new LeadDecisionService(prisma, dadata, contract, delivery);
   service.enqueue = async (...args) => { calls.queued.push(args); };
@@ -54,6 +54,14 @@ test('qc=0 is saved before subscriber check and only then delivery is enqueued',
   assert.equal(f.lead.phoneCheckNormalized, '79001234567');
   assert.equal(f.lead.processingStatus, 'PENDING');
   assert.equal(f.calls.updates.findIndex((item) => item.phoneCheckQc === 0) < f.calls.updates.findIndex((item) => item.contractResult), true);
+});
+
+test('subscriber check receives the normalized actual address without a source city profile', async () => {
+  const f = fixture(undefined, { city: { name: 'Казань', subscriberProfileKey: 'татарстан|казань' } });
+  const address = { city: 'Самара', region: 'Самарская', house: '1' };
+  f.lead.addressCheck.response.suggestion.data = address;
+  assert.equal((await f.service.process(f.lead.id, 1)).status, 'PENDING');
+  assert.deepEqual(f.calls.contractArgs, [[f.lead.phone, address]]);
 });
 
 test('every defined nonzero qc is final and never checks subscriber or delivery', async () => {

@@ -43,14 +43,12 @@ function readEndpoint(): string | null {
 export class DomruContractService {
   private readonly logger = new Logger(DomruContractService.name);
 
-  async check(phone: string, location: DomruAddressLocation, profileKey?: string | null): Promise<ContractCheckResult> {
+  async check(phone: string, location: DomruAddressLocation): Promise<ContractCheckResult> {
     const endpoint = readEndpoint();
     if (!endpoint) {
       return { status: 'NOT_CONFIGURED', active: null, message: 'Не настроен адрес API проверки договора Дом.ру' };
     }
-    const profile = profileKey
-      ? defaultDomruProfileCatalog.resolveByKey(profileKey)
-      : defaultDomruProfileCatalog.resolve(location);
+    const profile = defaultDomruProfileCatalog.resolve(location);
     if (!profile) {
       return { status: 'NOT_CONFIGURED', active: null, message: 'Для адреса заявки не найден профиль проверки договора Дом.ру' };
     }

@@ -162,7 +162,7 @@ export class LeadDecisionService implements OnModuleDestroy {
   async process(leadId: string, attemptNumber = 1) {
     const lead = await this.prisma.lead.findUnique({
       where: { id: leadId },
-      include: { city: true, addressCheck: true },
+      include: { city: { select: { id: true } }, addressCheck: true },
     });
     if (!lead) return { skipped: true, reason: 'lead_not_found' };
     const now = new Date();
@@ -265,7 +265,7 @@ export class LeadDecisionService implements OnModuleDestroy {
     if (!recorded) return { skipped: true, reason: 'lease_lost' };
     if (!passed) return { status: 'PHONE_INVALID_NOT_SENT', qc: phoneResult.qc };
 
-    const contractResult = await this.contract.check(lead.phone, coverage.suggestion.data, lead.city.subscriberProfileKey);
+    const contractResult = await this.contract.check(lead.phone, coverage.suggestion.data);
     const processingStatus = contractResult.status === 'ACTIVE'
       ? 'ACTIVE_SUBSCRIBER_NOT_SENT'
       : contractResult.status === 'NOT_FOUND' && contractResult.active === false

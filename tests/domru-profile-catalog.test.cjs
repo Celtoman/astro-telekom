@@ -5,10 +5,8 @@ const {
   extractDomruLocation,
 } = require('../apps/api/dist/domru-profile-catalog.js');
 
-test('Dom.ru profile catalog loads every source row and validated fallback', () => {
-  assert.equal(defaultDomruProfileCatalog.rowCount, 556);
-  assert.equal(defaultDomruProfileCatalog.profileCount, 552);
-  assert.equal(defaultDomruProfileCatalog.fallbackCount, 37);
+test('Dom.ru profile catalog includes every unique official entry', () => {
+  assert.equal(defaultDomruProfileCatalog.profileCount, 551);
   assert.equal(defaultDomruProfileCatalog.resolve({ city: 'Казань', region: 'Татарстан' }).providerId, '5');
   assert.equal(defaultDomruProfileCatalog.resolve({ city: 'Набережные Челны', region: 'Татарстан' }).providerId, '35');
 });
@@ -19,19 +17,46 @@ test('Dom.ru profile catalog disambiguates repeated locality names by region', (
   assert.equal(defaultDomruProfileCatalog.resolve({ city: 'Алексеевка' }), null);
 });
 
-test('Dom.ru profile catalog uses only an explicit fallback for an unknown locality', () => {
-  const fallback = defaultDomruProfileCatalog.resolve({ settlement: 'Неизвестный поселок', region: 'Татарстан' });
-  assert.equal(fallback.city, 'Казань');
-  assert.equal(fallback.providerId, '5');
-  assert.equal(fallback.fallbackUsed, true);
-  assert.equal(defaultDomruProfileCatalog.resolve({ settlement: 'Неизвестный поселок', region: 'Неизвестный регион' }), null);
+test('Dom.ru profile catalog requires both actual locality and region', () => {
+  for (const address of [
+    { city: 'Казань' },
+    { region: 'Татарстан' },
+    { settlement: 'Неизвестный посёлок', city: 'Казань', region: 'Татарстан' },
+    { city: 'Неподтверждённый город', region: 'Курская область' },
+    { city: 'Неподтверждённый город', region: 'Белгородская область' },
+    { city: 'Сарапул', region: 'Удмуртия' },
+  ]) assert.equal(defaultDomruProfileCatalog.resolve(address), null);
+});
+
+test('Dom.ru profile catalog chooses the more specific settlement in a structured address', () => {
+  const profile = defaultDomruProfileCatalog.resolve({
+    settlement: 'Кольцово', city: 'Бердск', region: 'Новосибирская область',
+  });
+  assert.equal(profile?.providerId, '24');
+  for (const [settlement, providerId] of [
+    ['Южный город (с Лопатино)', '430'],
+    ['Южный город (п Придорожный)', '303'],
+  ]) {
+    assert.equal(defaultDomruProfileCatalog.resolve({ settlement, area: 'Волжский', region: 'Самарская' })?.providerId, providerId);
+  }
+  assert.equal(defaultDomruProfileCatalog.resolve({
+    settlement: 'Южный город', city: 'Лопатино', area: 'Волжский', region: 'Самарская область',
+  })?.providerId, '430');
+  assert.equal(defaultDomruProfileCatalog.resolve({
+    settlement: 'Южный город', area_with_type: 'Волжский р-н', region: 'Самарская область',
+  }), null);
+  assert.equal(defaultDomruProfileCatalog.resolve({
+    settlement: 'Южный город (с Другое)', area: 'Волжский', region: 'Самарская',
+  }), null);
+  assert.equal(defaultDomruProfileCatalog.resolve({
+    settlement: 'Городище', area: 'Другой', region: 'Белгородская область',
+  }), null);
 });
 
 test('Dom.ru profile catalog recognizes the published names of Udmurtia and Chuvashia', () => {
   for (const [region, city, expectedCity, providerId] of [
     ['Удмуртия', 'Ижевск', 'Ижевск', '32'],
     ['Удмуртия', 'Воткинск', 'Воткинск', '42'],
-    ['Удмуртия', 'Сарапул', 'Ижевск', '32'],
     ['Чувашия', 'Чебоксары', 'Чебоксары', '39'],
     ['Чувашия', 'Новочебоксарск', 'Новочебоксарск', '149'],
   ]) {
@@ -69,23 +94,23 @@ test('Dom.ru maps the approved Saint Petersburg localities to their own provider
   for (const [city, providerId] of [['Красное Село', '536'], ['Пушкин', '545'], ['Сестрорецк', '537']]) {
     const profile = defaultDomruProfileCatalog.resolve({ city, region: 'Санкт-Петербург' });
     assert.equal(profile?.city, city);
-    assert.equal(profile.region, 'Ленинградская область');
+    assert.equal(profile.region, 'Санкт-Петербург');
     assert.equal(profile.providerId, providerId);
     assert.equal(defaultDomruProfileCatalog.resolveByKey(profile.key)?.providerId, providerId);
     assert.equal(defaultDomruProfileCatalog.resolve({ city, region: 'Неизвестный регион' }), null);
   }
 });
 
-test('regional fallbacks use the official Kursk profile and retain the Belgorod provider ID', () => {
-  const kursk = defaultDomruProfileCatalog.resolve({ city: 'Неподтверждённый город', region: 'Курская область' });
-  assert.equal(kursk.city, 'Курск');
-  assert.equal(kursk.providerId, '20');
-  assert.equal(kursk.fallbackUsed, true);
-  const belgorod = defaultDomruProfileCatalog.resolve({ city: 'Неподтверждённый город', region: 'Белгородская область' });
-  assert.equal(belgorod.city, 'Дмитриевка');
-  assert.equal(belgorod.providerId, '80');
-  assert.equal(belgorod.fallbackUsed, true);
-  assert.equal(defaultDomruProfileCatalog.resolveByKey(belgorod.key)?.providerId, '80');
+test('Dom.ru uses the actual federal subject for localities grouped with an oblast', () => {
+  for (const [region, city, providerId] of [
+    ['Москва', null, '556'],
+    ['Санкт-Петербург', null, '59'],
+    ['Санкт-Петербург', 'Колпино', '535'],
+  ]) assert.equal(defaultDomruProfileCatalog.resolve({ city, region })?.providerId, providerId);
+  assert.equal(defaultDomruProfileCatalog.resolve({ city: 'Москва', region: 'Московская область' }), null);
+  assert.equal(defaultDomruProfileCatalog.resolve({ city: 'Колпино', region: 'Ленинградская область' }), null);
+  assert.equal(defaultDomruProfileCatalog.resolveByKey('москва|москва')?.providerId, '556');
+  assert.equal(defaultDomruProfileCatalog.resolveByKey('санкт-петербург|санкт-петербург')?.providerId, '59');
 });
 
 test('Dom.ru location extraction follows city, federal region, settlement priority', () => {
