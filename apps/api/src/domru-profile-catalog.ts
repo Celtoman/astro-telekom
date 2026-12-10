@@ -3,9 +3,12 @@ import { join } from 'node:path';
 
 export interface DomruAddressLocation {
   city?: unknown;
+  city_fias_id?: unknown;
   settlement?: unknown;
+  settlement_fias_id?: unknown;
   region?: unknown;
   area?: unknown;
+  area_fias_id?: unknown;
   area_type?: unknown;
   area_with_type?: unknown;
   city_district?: unknown;
@@ -37,6 +40,13 @@ interface AddressProfile {
   parentLocality?: string;
 }
 
+interface FiasProfileMapping {
+  region: string;
+  fiasId: string;
+  profileCity: string;
+  profileRegion?: string;
+}
+
 function text(value: unknown): string {
   return typeof value === 'string' ? value.trim() : '';
 }
@@ -64,6 +74,7 @@ export function normalizeDomruRegion(value: unknown): string {
 }
 
 const federalCities = new Map([['москва', 'Москва'], ['санкт-петербург', 'Санкт-Петербург']]);
+const fiasFieldBySource = { city: 'city_fias_id', settlement: 'settlement_fias_id', area: 'area_fias_id' } as const;
 
 export function extractDomruLocation(
   data: DomruAddressLocation,
@@ -125,12 +136,14 @@ export class DomruProfileCatalog {
   readonly profileCount: number;
   private readonly byKey = new Map<string, ParsedProfile>();
   private readonly byAddress = new Map<string, AddressProfile[]>();
+  private readonly byFiasAddress = new Map<string, { profile: ParsedProfile; region: string }>();
   private readonly regionalProfiles = new Map<string, ParsedProfile>();
 
   constructor(
     source: string,
     private readonly localityProfileKeys: ReadonlyMap<string, string> = new Map(),
     regionalCities: ReadonlyArray<readonly [region: string, city: string]> = [],
+    fiasMappings: readonly FiasProfileMapping[] = [],
   ) {
     const lines = source.replace(/^\uFEFF/u, '').split(/\r?\n/u).filter((line) => line.trim());
     if (lines.shift()?.trim().toLowerCase() !== 'city;region;origin;providerid;referer') {
@@ -169,6 +182,17 @@ export class DomruProfileCatalog {
       this.byAddress.set(addressKey, candidates);
     }
     this.profileCount = this.byKey.size;
+    for (const { region, fiasId, profileCity, profileRegion = region } of fiasMappings) {
+      const addressRegionKey = normalizeDomruRegion(region);
+      const id = text(fiasId).toLowerCase();
+      const key = `${addressRegionKey}|${id}`;
+      const profile = this.byKey.get(profileKey(profileRegion, profileCity));
+      if (!addressRegionKey || !/^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/u.test(id)
+        || !profile || this.byFiasAddress.has(key)) {
+        throw new Error(`Dom.ru FIAS mapping is invalid or duplicated: ${profileCity}, ${region}`);
+      }
+      this.byFiasAddress.set(key, { profile, region });
+    }
     for (const [region, city] of regionalCities) {
       const key = normalizeDomruRegion(region);
       const profile = this.byKey.get(profileKey(region, city));
@@ -185,6 +209,11 @@ export class DomruProfileCatalog {
     if (!location) return null;
     const region = normalizeDomruRegion(location.region);
     if (!region) return null;
+    if (location.source !== 'region') {
+      const fiasId = text(data[fiasFieldBySource[location.source]]).toLowerCase();
+      const exact = this.byFiasAddress.get(`${region}|${fiasId}`);
+      if (exact) return { ...publicProfile(exact.profile, false), region: exact.region };
+    }
     const key = profileKey(region, location.locality);
     // DaData includes a parent locality in parentheses for some named settlements.
     const settlementWithParent = location.source === 'settlement' ? /^(.*?)\s+\(([^()]+)\)$/u.exec(location.locality) : null;
@@ -239,8 +268,10 @@ const localityProfiles = new Map([
 ]);
 const assets = join(__dirname, 'assets');
 const regionalCities: [string, string][] = JSON.parse(readFileSync(join(assets, 'domru-regional-profiles.json'), 'utf8'));
+const fiasMappings: FiasProfileMapping[] = JSON.parse(readFileSync(join(assets, 'domru-fias-profiles.json'), 'utf8'));
 export const defaultDomruProfileCatalog = new DomruProfileCatalog(
   readFileSync(join(assets, 'domru-city-profiles.csv'), 'utf8'),
   localityProfiles,
   regionalCities,
+  fiasMappings,
 );

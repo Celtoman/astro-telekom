@@ -1,0 +1,53 @@
+[
+  {
+    "region": "Волгоградская область",
+    "fiasId": "60b54621-2a84-40a6-a188-9283cc00a856",
+    "profileCity": "Диана"
+  },
+  {
+    "region": "Иркутская область",
+    "fiasId": "bbaf9a03-6f6a-45df-a62c-0286a6284a7c",
+    "profileCity": "Атлас"
+  },
+  {
+    "region": "Иркутская область",
+    "fiasId": "3c42851f-a0b2-4673-9bf4-c06409b49512",
+    "profileCity": "Еловый"
+  },
+  {
+    "region": "Кировская область",
+    "fiasId": "acf584dd-3963-4003-99b6-e6139715a972",
+    "profileCity": "Шельпяки"
+  },
+  {
+    "region": "Краснодарский край",
+    "fiasId": "28c6f2be-9de8-4224-868d-79dac5f10ab9",
+    "profileCity": "Октябрьская станица"
+  },
+  {
+    "region": "Ленинградская область",
+    "fiasId": "9441a644-199e-4172-9234-9ad6658c7d5a",
+    "profileCity": "Им Свердлова"
+  },
+  {
+    "region": "Ленинградская область",
+    "fiasId": "9ce2cca1-f4d2-4a56-8cc0-dcc6cffe1619",
+    "profileCity": "Массив Ижора"
+  },
+  {
+    "region": "Санкт-Петербург",
+    "fiasId": "bfb74660-9b0c-431c-940f-d43ef0362594",
+    "profileCity": "Пулковское",
+    "profileRegion": "Ленинградская область"
+  },
+  {
+    "region": "Ленинградская область",
+    "fiasId": "22ea554e-46a3-49e0-846f-b422186a4ee8",
+    "profileCity": "Рабочий поселок"
+  },
+  {
+    "region": "Ярославская область",
+    "fiasId": "ab242d02-4d6c-4a1a-a9ce-ed9db691fc31",
+    "profileCity": "Ростов"
+  }
+]

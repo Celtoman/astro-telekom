@@ -163,6 +163,54 @@ test('Dom.ru uses the actual federal subject for localities grouped with an obla
   assert.equal(defaultDomruProfileCatalog.resolveByKey('санкт-петербург|санкт-петербург')?.providerId, '59');
 });
 
+test('Dom.ru selects the ten exact profiles by actual region and locality FIAS ID', () => {
+  for (const [region, settlement, settlement_fias_id, providerId] of [
+    ['Волгоградская', 'Диана (п Царицын)', '60b54621-2a84-40a6-a188-9283cc00a856', '343'],
+    ['Иркутская', 'Атлас (с Мамоны)', 'bbaf9a03-6f6a-45df-a62c-0286a6284a7c', '326'],
+    ['Иркутская', 'Еловый (д Новолисиха)', '3c42851f-a0b2-4673-9bf4-c06409b49512', '321'],
+    ['Кировская', 'Слобода Шельпяки', 'acf584dd-3963-4003-99b6-e6139715a972', '479'],
+    ['Краснодарский', 'Октябрьская', '28c6f2be-9de8-4224-868d-79dac5f10ab9', '415'],
+    ['Ленинградская', 'имени Свердлова', '9441a644-199e-4172-9234-9ad6658c7d5a', '512'],
+    ['Ленинградская', 'Ижора', '9ce2cca1-f4d2-4a56-8cc0-dcc6cffe1619', '549'],
+    ['Санкт-Петербург', 'Пулковское (п Шушары)', 'bfb74660-9b0c-431c-940f-d43ef0362594', '550'],
+    ['Ленинградская', 'Рабочий', '22ea554e-46a3-49e0-846f-b422186a4ee8', '272'],
+  ]) {
+    const profile = defaultDomruProfileCatalog.resolve({ region, settlement, settlement_fias_id });
+    assert.equal(profile?.providerId, providerId, settlement);
+    assert.equal(profile.fallbackUsed, false, settlement);
+  }
+  const rostov = defaultDomruProfileCatalog.resolve({
+    region: 'Ярославская', city: 'Ростов Великий', city_fias_id: 'AB242D02-4D6C-4A1A-A9CE-ED9DB691FC31',
+  });
+  assert.equal(rostov?.providerId, '423');
+  assert.equal(rostov.fallbackUsed, false);
+  const pulkovskoe = defaultDomruProfileCatalog.resolve({
+    region: 'Санкт-Петербург', settlement: 'Пулковское (п Шушары)',
+    settlement_fias_id: 'bfb74660-9b0c-431c-940f-d43ef0362594',
+  });
+  assert.equal(pulkovskoe?.region, 'Санкт-Петербург');
+});
+
+test('Dom.ru FIAS matching requires the actual region and the FIAS ID of the selected locality', () => {
+  const city = { city: 'Ростов Великий', city_fias_id: 'ab242d02-4d6c-4a1a-a9ce-ed9db691fc31' };
+  const options = { regionalFallback: true };
+  for (const [address, providerId] of [
+    [{ ...city, region: 'Ростовская' }, '13'],
+    [{ ...city, region: 'Ярославская', settlement: 'Другой посёлок' }, '16'],
+    [{ region: 'Ярославская', city: city.city, fias_id: city.city_fias_id }, '16'],
+    [{ ...city, region: 'Ярославская', city_fias_id: 'bbaf9a03-6f6a-45df-a62c-0286a6284a7c' }, '16'],
+  ]) {
+    const profile = defaultDomruProfileCatalog.resolve(address, options);
+    assert.equal(profile?.providerId, providerId);
+    assert.equal(profile.regionalFallback, true);
+  }
+  const area = { region: 'Ярославская', area: 'Ростов Великий', area_fias_id: city.city_fias_id };
+  const cityInArea = defaultDomruProfileCatalog.resolve({ ...area, area_type: 'г' }, options);
+  assert.equal(cityInArea?.providerId, '423');
+  assert.equal(cityInArea.fallbackUsed, false);
+  assert.equal(defaultDomruProfileCatalog.resolve({ ...area, area_type: 'р-н' }, options), null);
+});
+
 test('Dom.ru location extraction follows city, settlement, city-typed area and federal region order', () => {
   assert.deepEqual(extractDomruLocation({ city: 'Казань', settlement: 'Лишнее', region: 'Татарстан' }), {
     locality: 'Казань', region: 'Татарстан', source: 'city',

@@ -262,6 +262,29 @@ test('city-typed DaData area selects the confirmed routes for five public addres
   });
 });
 
+test('a FIAS match checks the local profile and keeps the exact result semantics', async () => {
+  await withEnvironment(kazanProfile, async () => {
+    const service = new DomruContractService();
+    const address = { region: 'Ярославская', city: 'Ростов Великий' };
+    const providerIds = [];
+    global.fetch = async (_, { headers }) => {
+      assert.equal(headers.origin, 'https://yar.dom.ru');
+      assert.equal(headers.referer, 'https://yar.dom.ru/');
+      providerIds.push(headers.providerid);
+      return Response.json({ contacts: [] });
+    };
+    const exact = await service.check('79000000000', {
+      ...address, city_fias_id: 'ab242d02-4d6c-4a1a-a9ce-ed9db691fc31',
+    });
+    const reserve = await service.check('79000000000', address);
+    assert.deepEqual(providerIds, ['423', '16']);
+    assert.equal(exact.status, 'NOT_FOUND');
+    assert.equal(exact.active, false);
+    assert.equal(reserve.status, 'REGIONAL_NOT_FOUND');
+    assert.equal(reserve.active, null);
+  });
+});
+
 test('eleven DaData settlements with their own profiles are checked under those profiles', async () => {
   await withEnvironment(kazanProfile, async () => {
     const service = new DomruContractService();
