@@ -176,7 +176,7 @@ export class DomruProfileCatalog {
   }
 }
 
-// Profiles approved for these localities in #699. Other cities use the published catalog.
+// Explicit locality mappings approved in #699 and #718.
 const novosibirsk = profileKey('Новосибирская область', 'Новосибирск');
 const tyumen = profileKey('Тюменская область', 'Тюмень');
 const localityProfiles = new Map([
@@ -185,6 +185,10 @@ const localityProfiles = new Map([
   [profileKey('Новосибирская область', 'Кольцово'), novosibirsk],
   [profileKey('Новосибирская область', 'Обь'), novosibirsk],
   [profileKey('Тюменская область', 'Заводоуковск'), tyumen],
+  // Dom.ru groups these Saint Petersburg localities under Leningrad Oblast.
+  [profileKey('Санкт-Петербург', 'Красное Село'), profileKey('Ленинградская область', 'Красное Село')],
+  [profileKey('Санкт-Петербург', 'Пушкин'), profileKey('Ленинградская область', 'Пушкин')],
+  [profileKey('Санкт-Петербург', 'Сестрорецк'), profileKey('Ленинградская область', 'Сестрорецк')],
 ]);
 const catalogPath = join(__dirname, 'assets', 'domru-city-profiles.csv');
 export const defaultDomruProfileCatalog = new DomruProfileCatalog(readFileSync(catalogPath, 'utf8'), localityProfiles);

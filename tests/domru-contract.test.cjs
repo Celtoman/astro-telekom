@@ -115,7 +115,7 @@ test('Dom.ru contract check rejects HTML and ambiguous JSON instead of reporting
 });
 
 test('Dom.ru contract check sends the confirmed provider ID for every audited city', async () => {
-  assert.equal(verifiedProviderIds.length, 105);
+  assert.equal(verifiedProviderIds.length, 531);
   await withEnvironment(kazanProfile, async () => {
     const service = new DomruContractService();
     for (const [city, region, host, providerId] of verifiedProviderIds) {
@@ -128,6 +128,27 @@ test('Dom.ru contract check sends the confirmed provider ID for every audited ci
         assert.equal(new URL(headers.referer).origin, 'https://' + host, city);
         assert.equal(headers.providerid, providerId, city);
       }
+    }
+  });
+});
+
+test('Dom.ru checks Saint Petersburg draft cities with their explicitly selected profiles', async () => {
+  await withEnvironment(kazanProfile, async () => {
+    const service = new DomruContractService();
+    for (const [city, profileLocality, providerId] of [
+      ['Красное Село', 'красное село', '536'],
+      ['Пушкин', 'пушкин', '545'],
+      ['Сестрорецк', 'сестрорецк', '537'],
+    ]) {
+      global.fetch = async (_, { headers }) => {
+        assert.equal(headers.origin, 'https://interzet.dom.ru');
+        assert.equal(headers.referer, 'https://interzet.dom.ru/');
+        assert.equal(headers.providerid, providerId);
+        return Response.json({ contacts: [] });
+      };
+      const location = { city, region: 'Санкт-Петербург' };
+      assert.equal((await service.check('79000000000', location)).status, 'NOT_FOUND');
+      assert.equal((await service.check('79000000000', location, `ленинградская|${profileLocality}`)).status, 'NOT_FOUND');
     }
   });
 });
