@@ -22,18 +22,22 @@ test('Dom.ru profile catalog requires both actual locality and region', () => {
   for (const address of [
     { city: 'Казань' },
     { region: 'Татарстан' },
-    { settlement: 'Неизвестный посёлок', city: 'Казань', region: 'Татарстан' },
+    { area: 'Казанский', area_type: 'р-н', region: 'Татарстан' },
     { city: 'Неподтверждённый город', region: 'Курская область' },
     { city: 'Неподтверждённый город', region: 'Белгородская область' },
     { city: 'Сарапул', region: 'Удмуртия' },
   ]) assert.equal(defaultDomruProfileCatalog.resolve(address), null);
 });
 
-test('Dom.ru profile catalog chooses the more specific settlement in a structured address', () => {
+test('Dom.ru chooses the city first and uses the settlement when the city is missing', () => {
   const profile = defaultDomruProfileCatalog.resolve({
-    settlement: 'Кольцово', city: 'Бердск', region: 'Новосибирская область',
+    city: 'Казань', settlement: 'Набережные Челны', area: 'Альметьевск', area_type: 'г', region: 'Татарстан',
   });
-  assert.equal(profile?.providerId, '24');
+  assert.equal(profile?.providerId, '5');
+  const settlement = defaultDomruProfileCatalog.resolve({
+    settlement: 'Набережные Челны', area: 'Казань', area_type: 'г', region: 'Татарстан',
+  });
+  assert.equal(settlement?.providerId, '35');
   for (const [settlement, providerId] of [
     ['Южный город (с Лопатино)', '430'],
     ['Южный город (п Придорожный)', '303'],
@@ -41,8 +45,8 @@ test('Dom.ru profile catalog chooses the more specific settlement in a structure
     assert.equal(defaultDomruProfileCatalog.resolve({ settlement, area: 'Волжский', region: 'Самарская' })?.providerId, providerId);
   }
   assert.equal(defaultDomruProfileCatalog.resolve({
-    settlement: 'Южный город', city: 'Лопатино', area: 'Волжский', region: 'Самарская область',
-  })?.providerId, '430');
+    city: 'Самара', settlement: 'Южный город (с Лопатино)', area: 'Волжский', region: 'Самарская область',
+  })?.providerId, '25');
   assert.equal(defaultDomruProfileCatalog.resolve({
     settlement: 'Южный город', area_with_type: 'Волжский р-н', region: 'Самарская область',
   }), null);
@@ -159,13 +163,20 @@ test('Dom.ru uses the actual federal subject for localities grouped with an obla
   assert.equal(defaultDomruProfileCatalog.resolveByKey('санкт-петербург|санкт-петербург')?.providerId, '59');
 });
 
-test('Dom.ru location extraction follows city, federal region, settlement priority', () => {
+test('Dom.ru location extraction follows city, settlement, city-typed area and federal region order', () => {
   assert.deepEqual(extractDomruLocation({ city: 'Казань', settlement: 'Лишнее', region: 'Татарстан' }), {
     locality: 'Казань', region: 'Татарстан', source: 'city',
   });
   assert.deepEqual(extractDomruLocation({ city: null, settlement: 'Иннополис', region: 'Татарстан' }), {
     locality: 'Иннополис', region: 'Татарстан', source: 'settlement',
   });
+  for (const fields of [{area_type: 'г'}, {area_with_type: 'г. Нижний Новгород'}]) {
+    assert.deepEqual(extractDomruLocation({ area: 'Нижний Новгород', region: 'Нижегородская', ...fields }), {
+      locality: 'Нижний Новгород', region: 'Нижегородская', source: 'area',
+    });
+  }
+  assert.equal(extractDomruLocation({ area: 'Дмитровский', area_type: 'р-н', region: 'Московская' }), null);
+  assert.equal(extractDomruLocation({ area: 'Дмитров', region: 'Московская' }), null);
   assert.deepEqual(extractDomruLocation({ city: null, settlement: null, region: 'Москва' }), {
     locality: 'Москва', region: 'Москва', source: 'region',
   });

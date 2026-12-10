@@ -6,6 +6,7 @@ export interface DomruAddressLocation {
   settlement?: unknown;
   region?: unknown;
   area?: unknown;
+  area_type?: unknown;
   area_with_type?: unknown;
   city_district?: unknown;
   city_district_with_type?: unknown;
@@ -14,7 +15,7 @@ export interface DomruAddressLocation {
 export interface ExtractedDomruLocation {
   locality: string;
   region: string;
-  source: 'city' | 'settlement' | 'region';
+  source: 'city' | 'settlement' | 'area' | 'region';
 }
 
 export interface DomruContractProfile {
@@ -62,20 +63,24 @@ export function normalizeDomruRegion(value: unknown): string {
   return region;
 }
 
-function isFederalRegion(region: string): boolean {
-  const normalized = normalizeDomruLocality(region);
-  return normalized.includes('москва') || normalized.includes('санкт-петербург') || normalized === 'спб';
-}
+const federalCities = new Map([['москва', 'Москва'], ['санкт-петербург', 'Санкт-Петербург']]);
 
 export function extractDomruLocation(data: DomruAddressLocation): ExtractedDomruLocation | null {
-  const city = text(data.city);
-  const settlement = text(data.settlement);
   const region = text(data.region);
+  const city = text(data.city);
   if (city) return { locality: city, region, source: 'city' };
-  if (region && isFederalRegion(region)) return { locality: region, region, source: 'region' };
+  const settlement = text(data.settlement);
   if (settlement) return { locality: settlement, region, source: 'settlement' };
-  if (region) return { locality: region, region, source: 'region' };
-  return null;
+
+  const area = text(data.area);
+  const areaType = text(data.area_type);
+  const areaIsCity = areaType
+    ? /^(?:г\.?|город)$/iu.test(areaType)
+    : /^(?:г\.?|город)\s+/iu.test(text(data.area_with_type));
+  if (area && areaIsCity) return { locality: area, region, source: 'area' };
+
+  const federalCity = federalCities.get(normalizeDomruRegion(region));
+  return federalCity ? { locality: federalCity, region, source: 'region' } : null;
 }
 
 function publicProfile(profile: ParsedProfile, fallbackUsed: boolean): DomruContractProfile {
@@ -101,7 +106,6 @@ function normalizeDistrict(value: unknown): string {
 }
 
 // Dom.ru groups these locations with the surrounding oblast in its menu.
-const federalCities = new Set(['москва', 'санкт-петербург']);
 const saintPetersburgLocalities = new Set([
   'Санкт-Петербург', 'Колпино', 'Комарово', 'Красное Село', 'Кронштадт', 'Ломоносов',
   'Металлострой', 'Павловск', 'Парголово', 'Петергоф', 'Пушкин', 'Сестрорецк',
@@ -173,20 +177,19 @@ export class DomruProfileCatalog {
   }
 
   resolve(data: DomruAddressLocation, { regionalFallback = false } = {}): DomruContractProfile | null {
-    const region = normalizeDomruRegion(data.region);
-    const city = text(data.city);
-    const settlement = text(data.settlement);
-    const locality = settlement || city || (federalCities.has(region) ? region : '');
-    if (!region || !locality) return null;
-    const key = profileKey(region, locality);
+    const location = extractDomruLocation(data);
+    if (!location) return null;
+    const region = normalizeDomruRegion(location.region);
+    if (!region) return null;
+    const key = profileKey(region, location.locality);
     // DaData includes a parent locality in parentheses for some named settlements.
-    const settlementWithParent = /^(.*?)\s+\(([^()]+)\)$/u.exec(settlement);
+    const settlementWithParent = location.source === 'settlement' ? /^(.*?)\s+\(([^()]+)\)$/u.exec(location.locality) : null;
     const candidates = this.byAddress.get(key)
       ?? (settlementWithParent
         ? this.byAddress.get(profileKey(region, settlementWithParent[1]))?.filter(({ parentLocality }) => parentLocality)
         : undefined);
     if (candidates?.length) {
-      const parent = normalizeDomruLocality(settlementWithParent?.[2] ?? (settlement ? city : ''));
+      const parent = normalizeDomruLocality(settlementWithParent?.[2]);
       const districts = [data.area, data.area_with_type, data.city_district, data.city_district_with_type].map(normalizeDistrict);
       const matches = candidates.filter(({ district, parentLocality }) =>
         (!district || districts.includes(district)) && (!parentLocality || parentLocality === parent),

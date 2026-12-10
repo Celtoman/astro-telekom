@@ -51,6 +51,8 @@ test('ACCOUNT catalog resolves only SITE FAQ fields and keeps all original data 
 test('global address city derives from cleaned locality AND region, never default/example city', () => {
   const cities=[{id:'a',slug:'test-a',name:'Киров',region:{name:'Кировская область'}},{id:'b',slug:'test-b',name:'Киров',region:{name:'Калужская область'}}];
   assert.equal(accountAddressCity(cities,{city:'г Киров',region:'Калужская обл'}).id,'b');
+  assert.equal(accountAddressCity(cities,{area:'Киров',area_type:'г',region:'Кировская область'}).id,'a');
+  assert.throws(()=>accountAddressCity(cities,{area:'Киров',area_type:'р-н',region:'Кировская область'}));
   assert.throws(()=>accountAddressCity(cities,{city:'Киров'}));
   assert.throws(()=>accountAddressCity([...cities,cities[0]],{city:'Киров',region:'Кировская область'}));
   assert.throws(()=>accountAddressCity(cities,{city:'Казань',region:'Татарстан'}));

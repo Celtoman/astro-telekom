@@ -232,6 +232,36 @@ test('Dom.ru keeps an active match and technical errors distinct on a regional p
   });
 });
 
+test('city-typed DaData area selects the confirmed routes for five public addresses', async () => {
+  await withEnvironment(kazanProfile, async () => {
+    const service = new DomruContractService();
+    for (const [area, region, providerId, status] of [
+      ['Дмитров', 'Московская', '556', 'REGIONAL_NOT_FOUND'],
+      ['Люберцы', 'Московская', '556', 'REGIONAL_NOT_FOUND'],
+      ['Одинцово', 'Московская', '556', 'REGIONAL_NOT_FOUND'],
+      ['Пушкино', 'Московская', '556', 'REGIONAL_NOT_FOUND'],
+      ['Нижний Новгород', 'Нижегородская', '10', 'NOT_FOUND'],
+    ]) {
+      let calls = 0;
+      global.fetch = async (_, { headers }) => {
+        calls++;
+        assert.equal(headers.providerid, providerId, area);
+        return Response.json({ contacts: [] });
+      };
+      const address = { area, area_type: 'г', area_with_type: `г ${area}`, city: null, settlement: null, region };
+      const result = await service.check('79000000000', address);
+      assert.equal(calls, 1, area);
+      assert.equal(result.status, status, area);
+      assert.equal(result.active, status === 'NOT_FOUND' ? false : null, area);
+    }
+    global.fetch = async () => assert.fail('an administrative district is not a locality');
+    const district = await service.check('79000000000', {
+      area: 'Дмитровский', area_type: 'р-н', area_with_type: 'Дмитровский р-н', region: 'Московская',
+    });
+    assert.equal(district.status, 'NOT_CONFIGURED');
+  });
+});
+
 test('an empty exact result stays definitive and does not trigger a regional query', async () => {
   await withEnvironment(kazanProfile, async () => {
     let calls = 0;

@@ -10,7 +10,7 @@
 
 | Issue | Суть |
 | --- | --- |
-| [#727](https://github.com/Celtoman/astro-telekom/issues/727) 🟢 | Город в поле `area` DaData блокирует подбор профиля договора. |
+| [#727](https://github.com/Celtoman/astro-telekom/issues/727) ✅ | Город в поле `area` DaData блокирует подбор профиля договора. |
 | [#728](https://github.com/Celtoman/astro-telekom/issues/728) 🟢 | Два расхождения в названиях между DaData и профилями Дом.ру. |
 | [#726](https://github.com/Celtoman/astro-telekom/issues/726) 🟢 | В каталоге Колпино и Кронштадт отнесены к Ленинградской области. |
 
