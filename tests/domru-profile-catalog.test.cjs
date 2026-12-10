@@ -29,15 +29,15 @@ test('Dom.ru profile catalog requires both actual locality and region', () => {
   ]) assert.equal(defaultDomruProfileCatalog.resolve(address), null);
 });
 
-test('Dom.ru chooses the city first and uses the settlement when the city is missing', () => {
+test('Dom.ru selects the most specific locality in the address hierarchy', () => {
   const profile = defaultDomruProfileCatalog.resolve({
-    city: 'Казань', settlement: 'Набережные Челны', area: 'Альметьевск', area_type: 'г', region: 'Татарстан',
+    city: 'Добрянка', settlement: 'Полазна', region: 'Пермский край',
   });
-  assert.equal(profile?.providerId, '5');
-  const settlement = defaultDomruProfileCatalog.resolve({
-    settlement: 'Набережные Челны', area: 'Казань', area_type: 'г', region: 'Татарстан',
+  assert.equal(profile?.providerId, '115');
+  const city = defaultDomruProfileCatalog.resolve({
+    city: 'Добрянка', area: 'Пермский', area_type: 'р-н', region: 'Пермский край',
   });
-  assert.equal(settlement?.providerId, '35');
+  assert.equal(city?.providerId, '407');
   for (const [settlement, providerId] of [
     ['Южный город (с Лопатино)', '430'],
     ['Южный город (п Придорожный)', '303'],
@@ -46,7 +46,7 @@ test('Dom.ru chooses the city first and uses the settlement when the city is mis
   }
   assert.equal(defaultDomruProfileCatalog.resolve({
     city: 'Самара', settlement: 'Южный город (с Лопатино)', area: 'Волжский', region: 'Самарская область',
-  })?.providerId, '25');
+  })?.providerId, '430');
   assert.equal(defaultDomruProfileCatalog.resolve({
     settlement: 'Южный город', area_with_type: 'Волжский р-н', region: 'Самарская область',
   }), null);
@@ -133,7 +133,7 @@ test('Dom.ru preserves exact and approved profiles and asks for address clarific
   assert.equal(approved?.providerId, '24');
   assert.equal(approved.regionalFallback, undefined);
   for (const address of [
-    { settlement: 'Южный город', area: 'Волжский', region: 'Самарская' },
+    { city: 'Самара', settlement: 'Южный город', area: 'Волжский', region: 'Самарская' },
     { settlement: 'Неизвестный посёлок' },
     { region: 'Татарстан' },
     { settlement: 'Неизвестный посёлок', region: 'Неизвестный регион' },

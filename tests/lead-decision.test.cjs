@@ -217,7 +217,9 @@ test('a negative regional lookup uses the actual address and saves a manual deci
       return Response.json({ contacts: [] });
     };
     const f = fixture(undefined, { city: { id: 'samara', subscriberProfileKey: 'самарская|самара' } });
-    f.lead.addressCheck.response.suggestion.data = { region: 'Татарстан', settlement: 'Неизвестный посёлок' };
+    f.lead.addressCheck.response.suggestion.data = {
+      region: 'Татарстан', city: 'Набережные Челны', settlement: 'Неизвестный посёлок',
+    };
     f.service.contract = new DomruContractService();
     assert.equal((await f.service.process(f.lead.id, 1)).status, 'MANUAL_CHECK_API');
     assert.equal(requests, 1);

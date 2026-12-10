@@ -65,11 +65,14 @@ export function normalizeDomruRegion(value: unknown): string {
 
 const federalCities = new Map([['москва', 'Москва'], ['санкт-петербург', 'Санкт-Петербург']]);
 
-export function extractDomruLocation(data: DomruAddressLocation): ExtractedDomruLocation | null {
+export function extractDomruLocation(
+  data: DomruAddressLocation,
+  { preferSettlement = false } = {},
+): ExtractedDomruLocation | null {
   const region = text(data.region);
   const city = text(data.city);
-  if (city) return { locality: city, region, source: 'city' };
   const settlement = text(data.settlement);
+  if (city && (!preferSettlement || !settlement)) return { locality: city, region, source: 'city' };
   if (settlement) return { locality: settlement, region, source: 'settlement' };
 
   const area = text(data.area);
@@ -177,7 +180,8 @@ export class DomruProfileCatalog {
   }
 
   resolve(data: DomruAddressLocation, { regionalFallback = false } = {}): DomruContractProfile | null {
-    const location = extractDomruLocation(data);
+    // A DaData settlement is the addressed locality even when its parent city has a profile.
+    const location = extractDomruLocation(data, { preferSettlement: true });
     if (!location) return null;
     const region = normalizeDomruRegion(location.region);
     if (!region) return null;

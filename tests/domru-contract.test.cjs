@@ -262,6 +262,32 @@ test('city-typed DaData area selects the confirmed routes for five public addres
   });
 });
 
+test('eleven DaData settlements with their own profiles are checked under those profiles', async () => {
+  await withEnvironment(kazanProfile, async () => {
+    const service = new DomruContractService();
+    for (const [region, city, origin, settlements] of [
+      ['Кировская', 'Киров', 'https://kirov.dom.ru', [
+        ['Богородская', '481'], ['Большая Гора', '486'], ['Большая Субботиха', '482'],
+        ['Верещагино', '484'], ['Гнусино', '485'], ['Малая Гора', '483'],
+        ['Радужный', '110'], ['Сергеево', '475'], ['Хабаровы', '477'],
+      ]],
+      ['Пермский', 'Добрянка', 'https://perm.dom.ru', [['Полазна', '115']]],
+      ['Самарская', 'Кинель', 'https://samara.dom.ru', [['Усть-Кинельский', '123']]],
+    ]) {
+      for (const [settlement, providerId] of settlements) {
+        const requests = [];
+        global.fetch = async (_, { headers }) => {
+          requests.push([headers.providerid, headers.origin, headers.referer]);
+          return Response.json({ contacts: [] });
+        };
+        const result = await service.check('79000000000', { region, city, settlement });
+        assert.deepEqual(requests, [[providerId, origin, origin + '/']], settlement);
+        assert.equal(result.status, 'NOT_FOUND', settlement);
+      }
+    }
+  });
+});
+
 test('an empty exact result stays definitive and does not trigger a regional query', async () => {
   await withEnvironment(kazanProfile, async () => {
     let calls = 0;
