@@ -184,10 +184,75 @@ test('Dom.ru contract check sends the approved profile of the supported locality
   });
 });
 
+test('Dom.ru classifies an empty regional response as inconclusive', async () => {
+  await withEnvironment(kazanProfile, async () => {
+    const service = new DomruContractService();
+    for (const [region, city, domain, providerId] of [
+      ['Татарстан', 'Казань', 'kazan.dom.ru', '5'],
+      ['Челябинская', 'Челябинск', 'chel.dom.ru', '53'],
+    ]) {
+      let calls = 0;
+      global.fetch = async (_, { headers }) => {
+        calls++;
+        assert.equal(headers.origin, 'https://' + domain);
+        assert.equal(headers.referer, 'https://' + domain + '/');
+        assert.equal(headers.providerid, providerId);
+        return Response.json({ contacts: [] });
+      };
+      const result = await service.check('79000000000', { settlement: 'Неизвестный посёлок', region });
+      assert.equal(calls, 1);
+      assert.equal(result.status, 'REGIONAL_NOT_FOUND');
+      assert.equal(result.active, null);
+      assert.ok(result.message.includes(city));
+      assert.ok(result.message.includes('Требуется ручная проверка'));
+    }
+  });
+});
+
+test('Dom.ru keeps an active match and technical errors distinct on a regional profile', async () => {
+  await withEnvironment(kazanProfile, async () => {
+    const service = new DomruContractService();
+    service.logger = { error() {} };
+    for (const [apiResponse, status, active] of [
+      [Response.json({ contacts: [{ contact: 'masked' }] }), 'ACTIVE', true],
+      [new Response('blocked', { status: 403 }), 'ERROR', null],
+    ]) {
+      let calls = 0;
+      global.fetch = async (_, { headers }) => {
+        calls++;
+        assert.equal(headers.providerid, '5');
+        return apiResponse;
+      };
+      const result = await service.check('79000000000', { city: 'Неизвестный город', region: 'Татарстан' });
+      assert.equal(calls, 1);
+      assert.equal(result.status, status);
+      assert.equal(result.active, active);
+      assert.ok(result.message.includes('Казань'));
+    }
+  });
+});
+
+test('an empty exact result stays definitive and does not trigger a regional query', async () => {
+  await withEnvironment(kazanProfile, async () => {
+    let calls = 0;
+    global.fetch = async (_, { headers }) => {
+      calls++;
+      assert.equal(headers.providerid, '35');
+      return Response.json({ contacts: [] });
+    };
+    const result = await new DomruContractService().check('79000000000', chelnyLocation);
+    assert.equal(calls, 1);
+    assert.equal(result.status, 'NOT_FOUND');
+    assert.equal(result.active, false);
+  });
+});
+
 test('Dom.ru contract check distinguishes a missing endpoint from a missing profile without calling fetch', async () => {
   for (const [configuration, location, message] of [
     [{}, kazanLocation, 'Не настроен адрес API проверки договора Дом.ру'],
-    [kazanProfile, { city: 'Неподтверждённый город', region: 'Новосибирская область' }, 'Для адреса заявки не найден профиль проверки договора Дом.ру'],
+    [kazanProfile, { city: 'Неподтверждённый город', region: 'Белгородская область' }, 'Для адреса заявки не найден профиль проверки договора Дом.ру'],
+    [kazanProfile, { city: 'Неподтверждённый город', region: 'Тамбовская область' }, 'Для адреса заявки не найден профиль проверки договора Дом.ру'],
+    [kazanProfile, { settlement: 'Южный город', area: 'Волжский', region: 'Самарская' }, 'Для адреса заявки не найден профиль проверки договора Дом.ру'],
   ]) {
     await withEnvironment(configuration, async () => {
       global.fetch = async () => assert.fail('fetch must not be called');

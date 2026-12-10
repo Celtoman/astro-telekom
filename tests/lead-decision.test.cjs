@@ -2,6 +2,7 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { readFileSync } = require('node:fs');
 const { join } = require('node:path');
+const { DomruContractService } = require('../apps/api/dist/domru-contract.service.js');
 const { LeadDecisionService } = require('../apps/api/dist/lead-decision.service.js');
 const { LeadDecisionController } = require('../apps/api/dist/lead-decision.controller.js');
 const { CrmLeadsController } = require('../apps/api/dist/crm-leads.controller.js');
@@ -201,6 +202,34 @@ test('subscriber and provider failures stop delivery after a passed phone check'
     assert.equal(f.lead.phoneCheckStatus, 'PASSED');
     assert.equal(f.lead.processingStatus, response.status === 'ACTIVE' ? 'ACTIVE_SUBSCRIBER_NOT_SENT' : 'MANUAL_CHECK_API');
     assert.equal(f.calls.delivery, 0);
+  }
+});
+
+test('a negative regional lookup uses the actual address and saves a manual decision without delivery', async () => {
+  const originalFetch = global.fetch;
+  const previousEndpoint = process.env.DOMRU_CONTRACT_API_URL;
+  process.env.DOMRU_CONTRACT_API_URL = 'https://example.invalid/contract';
+  try {
+    let requests = 0;
+    global.fetch = async (_, { headers }) => {
+      requests++;
+      assert.equal(headers.providerid, '5');
+      return Response.json({ contacts: [] });
+    };
+    const f = fixture(undefined, { city: { id: 'samara', subscriberProfileKey: 'самарская|самара' } });
+    f.lead.addressCheck.response.suggestion.data = { region: 'Татарстан', settlement: 'Неизвестный посёлок' };
+    f.service.contract = new DomruContractService();
+    assert.equal((await f.service.process(f.lead.id, 1)).status, 'MANUAL_CHECK_API');
+    assert.equal(requests, 1);
+    assert.equal(f.lead.contractResult.status, 'REGIONAL_NOT_FOUND');
+    assert.equal(f.lead.contractResult.active, null);
+    assert.match(f.lead.contractResult.message, /Казань/u);
+    assert.equal(f.calls.delivery, 0);
+    assert.equal(f.calls.events.find(event => event.type === 'SUBSCRIBER_CHECK').outcome, 'REGIONAL_NOT_FOUND');
+  } finally {
+    global.fetch = originalFetch;
+    if (previousEndpoint === undefined) delete process.env.DOMRU_CONTRACT_API_URL;
+    else process.env.DOMRU_CONTRACT_API_URL = previousEndpoint;
   }
 });
 

@@ -25,9 +25,10 @@ export interface DomruContractProfile {
   providerId: string;
   referer: string;
   fallbackUsed: boolean;
+  regionalFallback?: true;
 }
 
-type ParsedProfile = Omit<DomruContractProfile, 'fallbackUsed' | 'key'>;
+type ParsedProfile = Omit<DomruContractProfile, 'fallbackUsed' | 'regionalFallback' | 'key'>;
 
 interface AddressProfile {
   profile: ParsedProfile;
@@ -117,8 +118,13 @@ export class DomruProfileCatalog {
   readonly profileCount: number;
   private readonly byKey = new Map<string, ParsedProfile>();
   private readonly byAddress = new Map<string, AddressProfile[]>();
+  private readonly regionalProfiles = new Map<string, ParsedProfile>();
 
-  constructor(source: string, private readonly localityProfileKeys: ReadonlyMap<string, string> = new Map()) {
+  constructor(
+    source: string,
+    private readonly localityProfileKeys: ReadonlyMap<string, string> = new Map(),
+    regionalCities: ReadonlyArray<readonly [region: string, city: string]> = [],
+  ) {
     const lines = source.replace(/^\uFEFF/u, '').split(/\r?\n/u).filter((line) => line.trim());
     if (lines.shift()?.trim().toLowerCase() !== 'city;region;origin;providerid;referer') {
       throw new Error('Dom.ru profile catalog has an invalid header');
@@ -156,9 +162,17 @@ export class DomruProfileCatalog {
       this.byAddress.set(addressKey, candidates);
     }
     this.profileCount = this.byKey.size;
+    for (const [region, city] of regionalCities) {
+      const key = normalizeDomruRegion(region);
+      const profile = this.byKey.get(profileKey(region, city));
+      if (!profile || this.regionalProfiles.has(key)) {
+        throw new Error(`Dom.ru regional profile is missing or duplicated: ${city}, ${region}`);
+      }
+      this.regionalProfiles.set(key, profile);
+    }
   }
 
-  resolve(data: DomruAddressLocation): DomruContractProfile | null {
+  resolve(data: DomruAddressLocation, { regionalFallback = false } = {}): DomruContractProfile | null {
     const region = normalizeDomruRegion(data.region);
     const city = text(data.city);
     const settlement = text(data.settlement);
@@ -182,7 +196,10 @@ export class DomruProfileCatalog {
 
     const mappedKey = this.localityProfileKeys.get(key);
     const mapped = mappedKey ? this.byKey.get(mappedKey) : undefined;
-    return mapped ? publicProfile(mapped, true) : null;
+    if (mapped) return publicProfile(mapped, true);
+
+    const regional = regionalFallback ? this.regionalProfiles.get(region) : undefined;
+    return regional ? { ...publicProfile(regional, true), regionalFallback: true } : null;
   }
 
   resolveByKey(key: string): DomruContractProfile | null {
@@ -213,5 +230,10 @@ const localityProfiles = new Map([
   [profileKey('Новосибирская область', 'Обь'), novosibirsk],
   [profileKey('Тюменская область', 'Заводоуковск'), tyumen],
 ]);
-const catalogPath = join(__dirname, 'assets', 'domru-city-profiles.csv');
-export const defaultDomruProfileCatalog = new DomruProfileCatalog(readFileSync(catalogPath, 'utf8'), localityProfiles);
+const assets = join(__dirname, 'assets');
+const regionalCities: [string, string][] = JSON.parse(readFileSync(join(assets, 'domru-regional-profiles.json'), 'utf8'));
+export const defaultDomruProfileCatalog = new DomruProfileCatalog(
+  readFileSync(join(assets, 'domru-city-profiles.csv'), 'utf8'),
+  localityProfiles,
+  regionalCities,
+);

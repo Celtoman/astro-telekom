@@ -280,7 +280,12 @@ test('Tarifnik delivery refuses a pending lead without verified target coverage'
 
 test('Tarifnik delivery refuses a pending lead without a verified negative subscriber result', async () => {
   await withDeliveryEnvironment(async () => {
-    for (const contractResult of [null, { status: 'ERROR', active: null }, { status: 'ACTIVE', active: true }]) {
+    for (const contractResult of [
+      null,
+      { status: 'ERROR', active: null },
+      { status: 'ACTIVE', active: true },
+      { status: 'REGIONAL_NOT_FOUND', active: null, response: { contacts: [] } },
+    ]) {
       const f = fixture(lead({ contractResult }));
       let fetchCalls = 0;
       global.fetch = async () => { fetchCalls += 1; throw new Error('must not send'); };

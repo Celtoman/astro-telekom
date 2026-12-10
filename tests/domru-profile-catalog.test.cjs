@@ -1,5 +1,6 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
+const officialEntries = require('./fixtures/domru-provider-ids-2026-12-09.json');
 const {
   defaultDomruProfileCatalog,
   extractDomruLocation,
@@ -88,6 +89,51 @@ test('Dom.ru profile catalog does not extrapolate the approvals to another local
   assert.equal(defaultDomruProfileCatalog.resolve({ city: 'Неподтверждённый город', region: 'Тюменская область' }), null);
   assert.equal(defaultDomruProfileCatalog.resolve({ city: 'Кольцово', region: 'Неизвестный регион' }), null);
   assert.equal(defaultDomruProfileCatalog.resolve({ city: 'Заводоуковск' }), null);
+});
+
+test('Dom.ru uses a regional fallback only for known regions with a missing locality profile', () => {
+  const regions = new Set(officialEntries.map(([, region]) => region));
+  const missing = [];
+  for (const region of regions) {
+    const address = { settlement: 'Неизвестный посёлок', region };
+    const profile = defaultDomruProfileCatalog.resolve(address, { regionalFallback: true });
+    if (!profile) {
+      missing.push(region);
+      continue;
+    }
+    assert.equal(profile.regionalFallback, true, region);
+    assert.ok(officialEntries.some(([city, group, domain, id]) =>
+      group === region && city === profile.city && 'https://' + domain === profile.origin && id === profile.providerId,
+    ), region);
+    assert.equal(defaultDomruProfileCatalog.resolve(address), null, region);
+  }
+  assert.equal(regions.size, 39);
+  assert.deepEqual(missing.sort(), ['Белгородская область', 'Тамбовская область']);
+
+  for (const [region, locality, providerId] of [
+    ['Татарстан', 'Неизвестный посёлок', '5'],
+    ['Челябинская', 'Неизвестный посёлок', '53'],
+    ['Московская область', 'Неизвестный посёлок', '556'],
+    ['Ленинградская область', 'Неизвестный посёлок', '59'],
+    ['Новосибирская', 'Неизвестный посёлок', '24'],
+    ['Тюменская', 'Неизвестный посёлок', '50'],
+  ]) assert.equal(defaultDomruProfileCatalog.resolve({ region, settlement: locality }, { regionalFallback: true })?.providerId, providerId);
+});
+
+test('Dom.ru preserves exact and approved profiles and asks for address clarification on ambiguity', () => {
+  const options = { regionalFallback: true };
+  const exact = defaultDomruProfileCatalog.resolve({ city: 'Набережные Челны', region: 'Татарстан' }, options);
+  assert.equal(exact?.providerId, '35');
+  assert.equal(exact.regionalFallback, undefined);
+  const approved = defaultDomruProfileCatalog.resolve({ city: 'Бердск', region: 'Новосибирская' }, options);
+  assert.equal(approved?.providerId, '24');
+  assert.equal(approved.regionalFallback, undefined);
+  for (const address of [
+    { settlement: 'Южный город', area: 'Волжский', region: 'Самарская' },
+    { settlement: 'Неизвестный посёлок' },
+    { region: 'Татарстан' },
+    { settlement: 'Неизвестный посёлок', region: 'Неизвестный регион' },
+  ]) assert.equal(defaultDomruProfileCatalog.resolve(address, options), null);
 });
 
 test('Dom.ru maps the approved Saint Petersburg localities to their own provider profiles', () => {

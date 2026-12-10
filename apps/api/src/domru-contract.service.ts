@@ -3,7 +3,7 @@ import { normalizePhone } from './lead-utils';
 import { defaultDomruProfileCatalog, type DomruAddressLocation } from './domru-profile-catalog';
 
 export interface ContractCheckResult {
-  status: 'ACTIVE' | 'NOT_FOUND' | 'ERROR' | 'NOT_CONFIGURED';
+  status: 'ACTIVE' | 'NOT_FOUND' | 'REGIONAL_NOT_FOUND' | 'ERROR' | 'NOT_CONFIGURED';
   active: boolean | null;
   response?: unknown;
   message?: string;
@@ -48,7 +48,7 @@ export class DomruContractService {
     if (!endpoint) {
       return { status: 'NOT_CONFIGURED', active: null, message: 'Не настроен адрес API проверки договора Дом.ру' };
     }
-    const profile = defaultDomruProfileCatalog.resolve(location);
+    const profile = defaultDomruProfileCatalog.resolve(location, { regionalFallback: true });
     if (!profile) {
       return { status: 'NOT_CONFIGURED', active: null, message: 'Для адреса заявки не найден профиль проверки договора Дом.ру' };
     }
@@ -57,6 +57,9 @@ export class DomruContractService {
       return { status: 'ERROR', active: null, message: 'Некорректный формат телефона для проверки договора' };
     }
 
+    const regionalMessage = profile.regionalFallback
+      ? `Резервный профиль Дом.ру — ${profile.city}, ID ${profile.providerId}.`
+      : undefined;
     try {
       const url = new URL(endpoint);
       url.searchParams.set('contact', normalizedPhone);
@@ -84,13 +87,18 @@ export class DomruContractService {
       }
       const contacts = (payload as Record<string, unknown>).contacts;
       if (!Array.isArray(contacts)) throw new Error('Dom.ru contract API contacts value is not an array');
-      return contacts.length
-        ? { status: 'ACTIVE', active: true, response: payload }
-        : { status: 'NOT_FOUND', active: false, response: payload };
+      if (contacts.length) {
+        return { status: 'ACTIVE', active: true, response: payload, ...(regionalMessage ? { message: regionalMessage } : {}) };
+      }
+      if (regionalMessage) {
+        return { status: 'REGIONAL_NOT_FOUND', active: null, response: payload, message: `${regionalMessage} Требуется ручная проверка.` };
+      }
+      return { status: 'NOT_FOUND', active: false, response: payload };
     } catch (error) {
       const reason = error instanceof Error ? error.message : 'unknown error';
       this.logger.error(`Dom.ru contract check failed: ${reason}`);
-      return { status: 'ERROR', active: null, message: 'Дом.ру не подтвердил результат проверки договора' };
+      const message = 'Дом.ру не подтвердил результат проверки договора';
+      return { status: 'ERROR', active: null, message: regionalMessage ? `${message}. ${regionalMessage}` : message };
     }
   }
 }

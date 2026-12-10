@@ -147,6 +147,8 @@ function contractEvidence(value: Prisma.JsonValue | null) {
   if (status === 'ACTIVE' && (!Array.isArray(contacts) || !contacts.length || value.active !== true)) status = 'UNKNOWN';
   if (status === 'NOT_FOUND' && (!Array.isArray(contacts) || contacts.length || value.active !== false))
     status = 'UNKNOWN';
+  if (status === 'REGIONAL_NOT_FOUND' && (!Array.isArray(contacts) || contacts.length || value.active !== null))
+    status = 'UNKNOWN';
   return {
     status: typeof status === 'string' ? status : 'UNKNOWN',
     message: typeof value.message === 'string' ? value.message : null,
