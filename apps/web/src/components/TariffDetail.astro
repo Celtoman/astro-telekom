@@ -101,7 +101,7 @@ const monthWord = (count: number) => monthLabels[months.select(count)] ?? 'ме�
 
     <div class="tariff-sections" data-tariff-quote-start={equipmentAvailable ? undefined : ''}>
       {tariff.cinemas.length > 0 && <section class="tariff-surface tariff-cinemas" data-tariff-block="cinemas">
-        <h2>{texts.cinemasTitle}</h2>
+        <h2>{tariff.cinemaLabel ?? texts.cinemasTitle}</h2>
         <ul>{tariff.cinemas.map(cinema => <li data-cinema-code={cinema.code}>
           <img src={publicAsset(`/images/movix/v1/cinema-${cinema.code}.webp`)} width="104" height="44" alt={cinema.title} loading="lazy" />
         </li>)}</ul>

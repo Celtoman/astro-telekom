@@ -110,6 +110,27 @@ test('shared cards list confirmed inclusions, installments and actual prices', (
   assert.match(rendered({}, { online_cinemas_selection_count: 1 }), /В стоимость входит 1 подписка на выбор/);
 });
 
+test('cinema cards show explicit choice and full inclusion from the tariff description', () => {
+  const { tariffView } = require('../apps/api/dist/tariff-view.js');
+  const view = (description) => tariffView({
+    slug: 'kino', name: 'ГигаСет Кино 300 с 3 кинотеатрами', serviceType: 'INTERNET',
+    speed: 300, standardPrice: 890, attributes: {
+      online_cinemas: 'ivi,kinopoisk,start,premier,amediateka',
+      opisanie_tarifa: description,
+    },
+  });
+  const choice = view('Тариф, включает в себя выбор 1 из 5 подписок на онлайн-кинотеатр');
+  const all = view('Тариф, включает в себя 5 из 5 подписок на онлайн-кинотеатр');
+  const fallback = view(null);
+  assert.equal(choice.cinemaSelectionCount, 1);
+  assert.equal(all.cinemaLabel, 'Включены 5 подписок');
+  const labels = [choice, all, fallback].map(tariff =>
+    renderTariffCardGrid(tariffCollectionDefaults(), [tariff], { interactive: false }));
+  assert.match(labels[0], /1 из 5 на выбор/);
+  assert.match(labels[1], /Включены 5 подписок/);
+  assert.match(labels[2], /Доступные кинотеатры/);
+});
+
 const { AdminPageTemplatesController } = require('../apps/api/dist/admin-page-templates.controller.js');
 test('collection editor rejects stale/unsafe writes and records exactly one revision without changing other blocks', async () => {
   const template = { id:'template', siteId:'site', kind:'CITY_HOME', content:{ firstScreenPassportVersion:'1.0.0' }, blocks:[{ id:'hero', blockType:'hero', visible:true, data:{ title:'Owner title' } }, { id:'grid', blockType:'tariff_grid', visible:true, data:tariffCollectionDefaults() }] };

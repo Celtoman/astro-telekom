@@ -141,6 +141,7 @@ export interface TariffView {
   baseComponents: TariffBaseComponentView[];
   cinemas: Array<{ code: keyof typeof cinemaLabels; title: string }>;
   cinemaSelectionCount?: number;
+  cinemaLabel?: string;
   equipment: TariffEquipmentView[];
   services: TariffServiceView[];
   game: { code: keyof typeof gameLabels; title: string; status: ServiceStatus; statusLabel: string } | null;
@@ -364,6 +365,19 @@ function game(source: Record<string, AttributeValue>): TariffView['game'] {
   };
 }
 
+function describedCinemaCount(description: string | null, available: number): number | null {
+  const match = description?.match(/^[^\S\r\n]*тариф\s*,?\s*включает\s+в\s+себя\s+(?:выбор\s+)?([1-9]\d*)\s+из\s+([1-9]\d*)\s+подпис(?:ку|ки|ок)\s+на\s+онлайн[-‑]кинотеатр/imu);
+  if (!match || Number(match[2]) !== available) return null;
+  const count = Number(match[1]);
+  return count >= 1 && count <= available ? count : null;
+}
+
+function describedCinemaLabel(count: number, available: number): string {
+  if (count < available) return `${count} из ${available} на выбор`;
+  if (count === 1) return 'Включена 1 подписка';
+  return `Включены ${count} ${count < 5 ? 'подписки' : 'подписок'}`;
+}
+
 export function tariffView(tariff: Record<string, unknown>): TariffView {
   const slug = requiredText(tariff.slug, 'slug');
   const name = requiredText(tariff.name, 'name');
@@ -385,9 +399,12 @@ export function tariffView(tariff: Record<string, unknown>): TariffView {
   }
 
   const tariffCinemas = cinemas(source);
+  const description = textAttribute(source, 'opisanie_tarifa');
+  const describedCount = describedCinemaCount(description, tariffCinemas.length);
   const selectionCount = numberAttribute(source, 'online_cinemas_selection_count');
-  const confirmedSelectionCount = selectionCount !== null && Number.isInteger(selectionCount)
+  const savedSelectionCount = selectionCount !== null && Number.isInteger(selectionCount)
     && selectionCount >= 1 && selectionCount <= tariffCinemas.length ? selectionCount : null;
+  const confirmedSelectionCount = describedCount ?? savedSelectionCount;
   const tariffPricing = pricing(tariff.standardPrice, tariff.promoPrice);
   const tariffEquipment = [
     equipment(source, 'router', 'Wi-Fi-роутер', 'У меня свой роутер'),
@@ -417,13 +434,14 @@ export function tariffView(tariff: Record<string, unknown>): TariffView {
     subtitle: textAttribute(source, 'card_subtitle'),
     badge: textAttribute(source, 'badge_text'),
     cardFeature: textAttribute(source, 'card_feature'),
-    description: textAttribute(source, 'opisanie_tarifa'),
+    description,
     baseComponents: [
       { code: 'internet', title: 'Интернет', included: true, value: speedMbps === null ? 'Скорость уточняется' : `до ${speedMbps} Мбит/с` },
       { code: 'television', title: 'Телевидение', included: serviceType === 'INTERNET_TV', value: televisionValue },
     ],
     cinemas: tariffCinemas,
     ...(confirmedSelectionCount === null ? {} : { cinemaSelectionCount: confirmedSelectionCount }),
+    ...(describedCount === null ? {} : { cinemaLabel: describedCinemaLabel(describedCount, tariffCinemas.length) }),
     equipment: tariffEquipment,
     services: services(source),
     game: game(source),

@@ -82,7 +82,7 @@ export function renderTariffCardGrid(
     const subscriptions = (tariff.cinemas ?? []).map(cinema =>
       `<span class="collection-subscription" data-cinema="${e(cinema.code)}">${e(cinema.title)}</span>`).join('');
     const count = tariff.cinemaSelectionCount;
-    const selection = count ? `<p>В стоимость ${plural.select(count) === 'one' ? 'входит' : 'входят'} ${count} ${subscriptionNames[plural.select(count)]} на выбор</p>` : '';
+    const selection = tariff.cinemaLabel ? `<p>${e(tariff.cinemaLabel)}</p>` : count ? `<p>В стоимость ${plural.select(count) === 'one' ? 'входит' : 'входят'} ${count} ${subscriptionNames[plural.select(count)]} на выбор</p>` : '';
 
     const installments = (tariff.equipment ?? []).map(item => {
       const offer = item.options.find(option => option.kind === 'INSTALLMENT' && option.months && option.amount > 0);
@@ -102,7 +102,7 @@ export function renderTariffCardGrid(
       <div class="collection-card-level">${tariff.badge ? `<span class="collection-badge">${e(tariff.badge)}</span>` : ''}</div>
       <div class="collection-card-level collection-heading"><h3>${e(tariff.name)}</h3>${tariff.subtitle ? `<p>${e(tariff.subtitle)}</p>` : ''}</div>
       <div class="collection-card-level">${internet || television ? `<div class="collection-metrics">${internet}${television}</div>` : ''}</div>
-      <div class="collection-card-level collection-content">${gamePanel}${subscriptions ? `<div class="collection-subscriptions"><strong>Подписки в тарифе</strong><div>${subscriptions}</div>${selection}</div>` : ''}${services ? `<ul class="collection-services">${services}</ul>` : ''}</div>
+      <div class="collection-card-level collection-content">${gamePanel}${subscriptions ? `<div class="collection-subscriptions"><strong>${selection ? 'Подписки в тарифе' : 'Доступные кинотеатры'}</strong><div>${subscriptions}</div>${selection}</div>` : ''}${services ? `<ul class="collection-services">${services}</ul>` : ''}</div>
       <div class="collection-card-level collection-equipment">${installments ? `<strong>Оборудование в рассрочку</strong><ul>${installments}</ul>` : ''}</div>
       <div class="collection-card-level collection-price"><span>Абонентская плата</span><strong>${e(withoutPeriod(tariff.price))}</strong>${connection ? `<p>${e(connection)}</p>` : ''}</div>
       <div class="collection-actions"><button type="button" class="collection-connect" ${connect} aria-label="${e(data.connectButtonText)}: ${e(tariff.name)}">${e(data.connectButtonText)}</button><a class="collection-details" ${details} aria-label="${e(data.detailsButtonText)}: ${e(tariff.name)}">${e(data.detailsButtonText)}</a></div>
