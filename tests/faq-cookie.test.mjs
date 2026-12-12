@@ -132,7 +132,10 @@ test('Astro builds FAQ, Schema and the shared cookie notice from the selected sn
   const rawSchema = nodes.find(node => node.tagName === 'script' && attr(node, 'type') === 'application/ld+json');
   const schema = JSON.parse(rawSchema.childNodes[0].value);
   assert.equal(schema['@graph'][0].mainEntity.length, 15);
-  assert.equal(nodes.filter(node => node.tagName === 'details' && attr(node, 'class') === 'faq-question').length, 15);
+  const questions = nodes.filter(node => node.tagName === 'details' && attr(node, 'class') === 'faq-question');
+  assert.equal(questions.length, 15);
+  assert.deepEqual(questions.map(node => attr(node, 'id')).sort(), content.items.map(item => `question-${item.id}`).sort());
+  assert.doesNotMatch(faq, /faq-permalink|Ссылка на вопрос/);
   const mobileIndex = nodes.find(node => node.tagName === 'details' && attr(node, 'data-faq-topics') !== undefined);
   assert.ok(mobileIndex);
   assert.equal(attr(mobileIndex, 'open'), undefined);

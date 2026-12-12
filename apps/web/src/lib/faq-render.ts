@@ -42,7 +42,7 @@ export function renderFaqPage(content: FaqPageContent, site: Parameters<typeof r
     <h2 id="title-${escape(group.id)}">${escape(group.title)}</h2>
     <div class="faq-questions">${group.items.map((item, itemIndex) => `<details id="question-${escape(item.id)}" class="faq-question"${groupIndex === 0 && itemIndex === 0 ? ' open' : ''}>
       <summary><span>${escape(item.question)}</span>${indicator}</summary>
-      <div class="faq-answer">${renderFaqAnswer(item.answer, options)}<a href="#question-${escape(item.id)}" class="faq-permalink">Ссылка на вопрос</a></div>
+      <div class="faq-answer">${renderFaqAnswer(item.answer, options)}</div>
     </details>`).join('')}</div>
   </section>`).join('');
   return `<div class="faq-page" data-faq-page>
