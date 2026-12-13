@@ -3,7 +3,7 @@ import { newsMediaUseKey, type MediaUse, type NewsBodyNode, type NotFoundContent
 import type { NewsView } from '../data/news';
 import { renderBreadcrumbs } from './breadcrumb-render.ts';
 import { linkRelAttribute } from './link-policy.mjs';
-type Options = { asset?: (path: string) => string };
+type Options = { asset?: (path: string) => string; connectionPhone?: string };
 const esc = (value: unknown) => String(value ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
 const asset = (options: Options, path: string) => esc((options.asset ?? (p => p))(path));
 export const newsDate = (value: string) => new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Moscow' }).format(new Date(value)).replace(/\s*г\.$/, '');
@@ -39,9 +39,18 @@ export function renderNewsList(view: Extract<NewsView, { kind: 'list' }>, option
   const crumbs = [{ title: 'Главная', href: '/' }, { title: 'Новости', ...(category ? { href: '/news' } : {}) }, ...(category ? [{ title: category.name, mobileHidden: true }] : [])];
   return `<section class="news-page news-list" data-news-page="list">${renderBreadcrumbs(crumbs)}<header class="news-list-intro"><h1>${esc(title)}</h1>${(category?.description ?? e.settings.intro) ? `<p>${esc(category?.description ?? e.settings.intro)}</p>` : ''}</header><nav class="news-topics" aria-label="Категории новостей"><a href="/news"${!category ? ' aria-current="page"' : ''}>${esc(e.settings.allNewsLabel)}</a>${view.categories.map(c => `<a href="/news/category/${esc(c.slug)}"${category?.id === c.id ? ' aria-current="page"' : ''}>${esc(c.name)}</a>`).join('')}</nav>${view.articles.length ? renderNewsGrid(e, view.articles, options) : `<p class="news-empty">${esc(e.settings.emptyMessage)}</p>`}${renderNewsPagination(view)}</section>`;
 }
+// Resolve only text runs. Keep the stored editor document and link destinations intact.
+function articleText(text: string, options: Options) {
+  return esc(text.replaceAll('{CONNECTION_PHONE}', () => {
+    const phone = options.connectionPhone?.trim();
+    if (!phone) throw new Error('В снимке новости отсутствует телефон подключения.');
+    return phone;
+  }));
+}
+
 export function renderNewsBody(editorial: EditorialSource, node: NewsBodyNode, options: Options = {}): string {
   const children = () => (node.content ?? []).map(n => renderNewsBody(editorial, n, options)).join('');
-  if (node.type === 'text') return (node.marks ?? []).reduce((value, mark) => mark.type === 'bold' ? `<strong>${value}</strong>` : mark.type === 'italic' ? `<em>${value}</em>` : mark.type === 'link' ? `<a href="${esc(mark.attrs?.href)}"${linkRelAttribute(mark.attrs?.href)}>${value}</a>` : value, esc(node.text));
+  if (node.type === 'text') return (node.marks ?? []).reduce((value, mark) => mark.type === 'bold' ? `<strong>${value}</strong>` : mark.type === 'italic' ? `<em>${value}</em>` : mark.type === 'link' ? `<a href="${esc(mark.attrs?.href)}"${linkRelAttribute(mark.attrs?.href)}>${value}</a>` : value, articleText(node.text ?? '', options));
   if (node.type === 'hardBreak') return '<br>';
   if (node.type === 'doc') return children();
   if (node.type === 'image') { const use = node.attrs as MediaUse; return `<figure>${renderNewsImage(editorial, use, 'body', options)}${use.caption ? `<figcaption>${esc(use.caption)}</figcaption>` : ''}</figure>`; }

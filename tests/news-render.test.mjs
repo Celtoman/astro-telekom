@@ -6,6 +6,27 @@ import {newsStructuredData} from '../apps/web/src/lib/news-seo.ts';
 const article={...newsDraft(),id:'a',slug:'a',categoryId:'c',title:'<img src=x onerror=alert(1)>',summary:'Анонс & новости',publishedDate:'2024-10-01T23:30:00Z',body:{type:'doc',content:[{type:'paragraph',content:[{type:'text',text:'<script>alert(1)</script>',marks:[{type:'bold'}]}]}]}};
 const editorial={version:'1.0.0',articles:[article],categories:[{id:'c',slug:'equipment',name:'Оборудование'}],settings:newsSettingsDefaults(),notFound:null};
 
+test('connection phone follows the current snapshot, preserves marks and never rewrites links or stored text', () => {
+  const token = '{CONNECTION_PHONE}';
+  const body = { type: 'doc', content: [{ type: 'paragraph', content: [
+    { type: 'text', text: 'на сайте', marks: [{ type: 'link', attrs: { href: '/' } }] },
+    { type: 'text', text: ' или по бесплатному телефону ' },
+    { type: 'text', text: token, marks: [{ type: 'bold' }] },
+    { type: 'text', text: ' / ' + token + '.', marks: [{ type: 'italic' }] },
+  ] }] };
+  const original = structuredClone(body);
+  const html = connectionPhone => renderNewsBody(editorial, body, { connectionPhone });
+  assert.equal(html('+7 (800) 555-72-44'), '<p><a href="/">на сайте</a> или по бесплатному телефону <strong>+7 (800) 555-72-44</strong><em> / +7 (800) 555-72-44.</em></p>');
+  assert.ok(html('8 800 000-00-01').includes('8 800 000-00-01'));
+  assert.ok(html('<b>$&</b>').includes('&lt;b&gt;$&amp;&lt;/b&gt;'));
+  assert.throws(() => html('  '), /телефон подключения/i);
+  assert.throws(() => html(undefined), /телефон подключения/i);
+  assert.deepEqual(body, original);
+  const link = { type: 'text', text: 'Ссылка', marks: [{ type: 'link', attrs: { href: '/page?q=' + token } }] };
+  assert.equal(renderNewsBody(editorial, link, { connectionPhone: '100' }), '<a href="/page?q={CONNECTION_PHONE}">Ссылка</a>');
+  assert.equal(renderNewsBody(editorial, { type: 'text', text: '{OTHER}' }), '{OTHER}');
+});
+
 test('article omits card summary before the cover without deleting body, card or structured description',()=>{
  for(const cover of [null,{assetId:'cover',alt:'Фото',decorative:false,crop:null}]){
   const text='Первый абзац новости.',a={...article,summary:text,body:{type:'doc',content:[{type:'paragraph',content:[{type:'text',text}]}]},cover};

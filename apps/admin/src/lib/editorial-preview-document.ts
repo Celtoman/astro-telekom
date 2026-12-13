@@ -7,7 +7,7 @@ import { NEWS_PAGE_SIZE, type NotFoundContent } from '../../../api/src/news-type
 import { buildPreviewDocument } from './preview-document.mjs';
 export interface EditorialPreviewPayload { available:boolean;kind:string;entityId:string;revision:number;selectedRevision:number|null;mode:string;publicationId:string;editorial:EditorialSource|null;mediaRequests:Record<string,string>;catalog:Record<string,any>;view?:EditorialPreviewView }
 export function editorialPreviewDocument(payload:EditorialPreviewPayload,surface:string,styles:string,assets:Record<string,string>) {
-  const e=payload.editorial,projected=payload.view,options={asset:(path:string)=>assets[path]??path};
+  const e=payload.editorial,projected=payload.view,options={connectionPhone:payload.catalog.site?.connectionPhone,asset:(path:string)=>assets[path]??path};
   surface=projected?.surface??surface;
   let body='',notice=projected?.notice??'';
   if(payload.kind==='NOT_FOUND')body=e?.notFound?renderNotFound(e.notFound as NotFoundContent):'<section class="hero"><div class="container"><span class="eyebrow">Ошибка 404</span><h1>Страница не найдена</h1><p class="lead">Проверьте адрес или выберите город на главной странице.</p><a class="button" href="/">На главную</a></div></section>';

@@ -43,6 +43,7 @@ const { buildWorkingPreviewDocument } = loadSource('apps/admin/src/lib/working-p
 test('general preview renders the exact published news list, pagination, category and article in its inert shell', () => {
   const source = newsSource(13)
   const selected = source.editorial.articles[0]
+  selected.body.content.push({ type: 'paragraph', content: [{ type: 'text', text: 'Подключение по номеру {CONNECTION_PHONE}.' }] })
   const second = source.editorial.articles[1]
   selected.cover = { assetId: 'cover-a', alt: 'Обложка статьи' }
   second.cover = { assetId: 'cover-b', alt: 'Обложка связанной статьи' }
@@ -64,10 +65,14 @@ test('general preview renders the exact published news list, pagination, categor
     const route = catalog.routes.find(route => route.path === path)
     const view = news.newsView(catalog.editorial, route)
     const asset = path => assets[path] ?? `https://${catalog.site.domain}${path}`
-    const original = view.kind === 'article' ? renderNewsArticle(view, { asset }) : renderNewsList(view, { asset })
+    const original = view.kind === 'article' ? renderNewsArticle(view, { asset, connectionPhone: catalog.site.connectionPhone }) : renderNewsList(view, { asset })
     const expectedBody = original.replace(/\shref="[^"]*"/g, ' aria-disabled="true"')
     const document = buildWorkingPreviewDocument(catalog, path, 'body{}', assets)
     assert.equal(buildWorkingPreviewDocument(workingPreviewPage(catalog, path), path, 'body{}', assets), document)
+    if (view.kind === 'article') {
+      assert.ok(document.includes('Подключение по номеру ' + catalog.site.connectionPhone + '.'))
+      assert.doesNotMatch(document, /\{CONNECTION_PHONE\}/)
+    }
     assert.ok(document.includes(`<main>${expectedBody}</main>`), path)
     assert.match(document, /data-site-header/)
     assert.match(document, /data-general-home-footer/)

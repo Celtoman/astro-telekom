@@ -59,6 +59,7 @@ function fixture() {
     assets.set(id, { cover: [variant('cover')], body: [variant('body')], social: [variant('social')] });
   }
   const article = source.editorial.articles[25];
+  article.body.content.push({ type: 'paragraph', content: [{ type: 'text', text: 'Номер подключения {CONNECTION_PHONE}.' }] });
   const { id, revision, dateModified, ...content } = article;
   const working = { id, revision: 2, content: {
     ...content, title: 'Точный черновик', slug: 'story-0', categoryId: 'new-category', related: { mode: 'manual', ids: ['news-3', 'news-8'] },
@@ -161,6 +162,10 @@ test('guarded editorial preview uses exactly the selected surface and renders th
       const newDocument = editorialPreviewDocument(payload, surface, '', {});
       assert.doesNotMatch(newDocument.document, /<script[\s>]|mc\.yandex\.|__siteMetrika|metrika\/tag\.js/i);
       assert.deepEqual(newDocument, oldDocument);
+      if (surface === 'article' && payload.kind === 'ARTICLE') {
+        assert.ok(newDocument.document.includes('Номер подключения ' + payload.catalog.site.connectionPhone + '.'));
+        assert.doesNotMatch(newDocument.document, /\{CONNECTION_PHONE\}/);
+      }
       for (const key of ['mode', 'kind', 'entityId', 'revision', 'selectedRevision', 'publicationId']) {
         assert.equal(payload[key], oldPayload[key]);
       }
