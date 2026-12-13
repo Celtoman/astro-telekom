@@ -8,6 +8,10 @@ test('editorial bundle restores a real PostgreSQL database and every referenced 
   const port=Number((await command('docker',['port',name,'5432/tcp'])).stdout.trim().split(':').at(-1));assert.ok(Number.isInteger(port)&&port>0&&port<65536);
   const connection=`postgresql://postgres:${password}@127.0.0.1:${port}/news_rehearsal`,env={...process.env,DATABASE_URL:connection,EDITORIAL_REHEARSAL_DATABASE_URL:connection,EDITORIAL_REHEARSAL_CONTAINER:name};
   await command(process.execPath,[requireDatabase.resolve('prisma/build/index.js'),'migrate','deploy','--config','prisma.config.ts'],{env});
-  const proof=JSON.parse((await command(process.execPath,['scripts/rehearse-editorial-backup.mjs'],{env,timeout:210000})).stdout.trim());assert.equal(proof.result,'PASS');assert.ok(proof.isolatedPostgresRestore&&proof.verifiedFiles>1&&proof.mediaReferences>=2);assert.equal(proof.assets,1);context.diagnostic(JSON.stringify(proof));
+  const proof=JSON.parse((await command(process.execPath,['scripts/rehearse-editorial-backup.mjs'],{env,timeout:210000})).stdout.trim());
+  assert.equal(proof.result,'PASS');
+  assert.ok(proof.isolatedPostgresRestore && proof.verifiedFiles > 2 && proof.mediaReferences >= 3);
+  assert.equal(proof.assets,2);
+  context.diagnostic(JSON.stringify(proof));
  }finally{if(started)await exec('docker',['rm','-f',name],{windowsHide:true,timeout:30000}).catch(()=>undefined)}
 });

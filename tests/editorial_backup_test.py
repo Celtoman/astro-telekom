@@ -22,6 +22,36 @@ class EditorialBackupTest(unittest.TestCase):
         self.assertGreater(backup.required_scratch(10**9, 3 * 10**9, 100), 20 * 10**9)
         with patch.object(backup.subprocess, 'run', return_value=SimpleNamespace(returncode=1)):
             with self.assertRaisesRegex(RuntimeError, 'cleanup failed'): backup.remove_restore_fixture('astro-editorial-restore-owned-test')
+
+    def test_database_source_rejects_bad_identifiers(self):
+        for source in (b'postgres sha256:' + b'b' * 64, b'a' * 64 + b' postgres:18-alpine'):
+            with self.subTest(source=source), patch.object(backup, 'run', return_value=source):
+                with self.assertRaisesRegex(RuntimeError, 'Invalid PostgreSQL container or image ID'):
+                    backup.database_source('postgres-fixture')
+
+    def test_isolated_restore_only_uses_the_local_source_image(self):
+        container_id = 'a' * 64
+        image_id = 'sha256:' + 'b' * 64
+        source_details = f'{container_id} {image_id}'.encode('ascii')
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            dump = root / 'database.dump'
+            dump.write_bytes(b'PGDMPfixture')
+            with patch.object(backup, 'run', side_effect=[source_details, b'', b'[]', b'[]']) as command, \
+                 patch.object(backup.subprocess, 'run', return_value=SimpleNamespace(returncode=0)), \
+                 patch.object(backup, 'remove_restore_fixture') as cleanup:
+                source_id, restore_image = backup.database_source('postgres-fixture')
+                self.assertEqual(source_id, container_id)
+                self.assertEqual(restore_image, image_id)
+                backup.verify_database(dump, root, restore_image)
+            self.assertEqual(command.call_args_list[0].args[0][-1], 'postgres-fixture')
+            launch = command.call_args_list[1].args[0]
+            self.assertEqual(launch[:3], ['docker', 'run', '-d'])
+            self.assertIn('--pull=never', launch)
+            self.assertEqual(launch[launch.index('--network') + 1], 'none')
+            self.assertEqual(launch[-1], image_id)
+            cleanup.assert_called_once_with(launch[launch.index('--name') + 1])
+
     def fixture(self, root):
         media = root / 'media'; media.mkdir()
         key = 'a' * 64 + '/' + 'b' * 64 + '.webp'

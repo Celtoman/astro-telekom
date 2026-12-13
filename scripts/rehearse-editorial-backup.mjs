@@ -12,8 +12,11 @@ const db=new PrismaService();try{
  const image=await readFile('apps/web/public/images/home-connection-equipment.webp'),asset=await media.upload(site.id,image,'image/webp');
  const category=await store.create(site.id,'CATEGORY','backup-category',{version:'1.0.0',name:'Fixture',slug:'fixture',description:'',seo:{},social:{}});
  await store.create(site.id,'ARTICLE','backup-article',{...newsDraft(),title:'Backup fixture',slug:'fixture',categoryId:category.id,summary:'Test only',cover:{assetId:asset.id,alt:'Fixture image',decorative:false},body:{type:'doc',content:[{type:'paragraph',content:[{type:'text',text:'Private synthetic fixture.'}]}]}});
- await media.prepareUse(site.id, {assetId:asset.id,alt:'Логотип'}, 'body', 'logo');
- await db.site.update({where:{id:site.id},data:{settings:{mediaPlacements:{logo:{assetId:asset.id,alt:'Логотип'}}}}});
+ const svg = (await readFile('apps/web/public/images/general-home/cinema-ivi.svg', 'utf8')).replace(/\r\n/g, '\n');
+ const logo = await media.upload(site.id, Buffer.from(svg), 'image/svg+xml', 'cinema-ivi.svg', 'other', true);
+ const placement = {assetId:logo.id,alt:'Логотип'};
+ await media.prepareUse(site.id, placement, 'body', 'logo');
+ await db.site.update({where:{id:site.id},data:{settings:{mediaPlacements:{logo:placement}}}});
  const dump=await command('docker',['exec',container,'pg_dump','-U','postgres','-d','news_rehearsal','-Fc','--no-owner','--no-acl'],{maxBuffer:16*1024*1024,timeout:60000,encoding:'buffer'});await writeFile(join(root,'database.dump'),dump.stdout,{mode:0o600});
- const proof=await command(process.platform==='win32'?'python':'python3',['scripts/rehearse-editorial-backup.py',root],{encoding:'utf8',timeout:180000,maxBuffer:1024*1024});console.log(proof.stdout.trim());
+ const proof=await command(process.platform==='win32'?'python':'python3',['scripts/rehearse-editorial-backup.py',root,container],{encoding:'utf8',timeout:180000,maxBuffer:1024*1024});console.log(proof.stdout.trim());
 }finally{await db.onModuleDestroy();if(dirname(root)===await realpath(temporary))await rm(root,{recursive:true,force:true})}

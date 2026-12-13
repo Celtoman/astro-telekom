@@ -175,10 +175,17 @@ def run(args, timeout=120, **options):
     if result.returncode: raise RuntimeError('Backup/restore command failed; private diagnostics suppressed')
     return result.stdout
 
-def verify_database(dump, restored):
+def database_source(container):
+    details = run(['docker', 'container', 'inspect', '--format', '{{.Id}} {{.Image}}', container])
+    container_id, image_id = details.decode('ascii').split()
+    if not re.fullmatch(r'[0-9a-f]{64}', container_id) or not re.fullmatch(r'sha256:[0-9a-f]{64}', image_id):
+        raise RuntimeError('Invalid PostgreSQL container or image ID')
+    return container_id, image_id
+
+def verify_database(dump, restored, image_id):
     name = 'astro-editorial-restore-' + uuid.uuid4().hex[:12]
     try:
-        run(['docker', 'run', '-d', '--name', name, '--network', 'none', '--memory', '512m', '--cpus', '0.5', '--tmpfs', '/var/lib/postgresql', '-e', 'POSTGRES_USER=news_restore', '-e', 'POSTGRES_DB=news_restore', '-e', 'POSTGRES_PASSWORD=isolated-restore-only', 'postgres:18.6-alpine'])
+        run(['docker', 'run', '-d', '--pull=never', '--name', name, '--network', 'none', '--memory', '512m', '--cpus', '0.5', '--tmpfs', '/var/lib/postgresql', '-e', 'POSTGRES_USER=news_restore', '-e', 'POSTGRES_DB=news_restore', '-e', 'POSTGRES_PASSWORD=isolated-restore-only', image_id])
         for _ in range(60):
             ready = subprocess.run(['docker', 'exec', name, 'pg_isready', '-h', '127.0.0.1', '-U', 'news_restore', '-d', 'news_restore'], capture_output=True, timeout=5)
             if ready.returncode == 0: break
@@ -224,7 +231,8 @@ def backup(storage_id=1, api_origin=None):
     if not MEDIA.is_dir() or MEDIA.is_symlink() or MEDIA.resolve() != MEDIA: raise RuntimeError('Expected persistent media volume unavailable')
     STAGING.mkdir(mode=0o700, parents=True, exist_ok=True)
     if STAGING.is_symlink() or STAGING.resolve() != STAGING: raise RuntimeError('Unsafe staging')
-    db_bytes = int(run(['docker', 'exec', 'postgres-' + RESOURCE, 'sh', '-c', 'exec psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -At -c "SELECT pg_database_size(current_database())"']).strip())
+    database_id, image_id = database_source('postgres-' + RESOURCE)
+    db_bytes = int(run(['docker', 'exec', database_id, 'sh', '-c', 'exec psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -At -c "SELECT pg_database_size(current_database())"']).strip())
     media_bytes, media_files = media_size(MEDIA)
     if shutil.disk_usage(STAGING).free < required_scratch(db_bytes, media_bytes, media_files): raise RuntimeError('Insufficient private backup scratch space')
     import fcntl
@@ -235,7 +243,7 @@ def backup(storage_id=1, api_origin=None):
             root = Path(temporary); os.chmod(root, 0o700); dump = root / 'database.dump'
             with dump.open('xb') as output:
                 os.chmod(dump, 0o600)
-                result = subprocess.run(['docker', 'exec', 'postgres-' + RESOURCE, 'sh', '-c', 'exec pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Fc --no-owner --no-acl --lock-wait-timeout=10s'], stdout=output, stderr=subprocess.PIPE, timeout=300)
+                result = subprocess.run(['docker', 'exec', database_id, 'sh', '-c', 'exec pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Fc --no-owner --no-acl --lock-wait-timeout=10s'], stdout=output, stderr=subprocess.PIPE, timeout=300)
             if result.returncode: raise RuntimeError('PostgreSQL dump failed; private diagnostics suppressed')
             source, returned = root / 'source.tar.gz', root / 'returned.tar.gz'
             manifest = create_bundle(MEDIA, dump, source); digest = sha(source)
@@ -245,7 +253,7 @@ def backup(storage_id=1, api_origin=None):
             proof = json.loads(run(['docker', 'exec', '--user', '0', 'coolify', 'php', bridge, str(storage_id), key, remote(source), remote(returned)], timeout=600))
             if proof['downloadSha256'] != digest or sha(returned) != digest or proof['downloadBytes'] != source.stat().st_size: raise RuntimeError('Off-server backup readback mismatch')
             restore = root / 'restore'; verify_bundle(returned, manifest, restore)
-            db = verify_database(restore / 'database.dump', restore)
+            db = verify_database(restore / 'database.dump', restore, image_id)
             result = {'version': 1, 'verifiedAt': dt.datetime.now(dt.timezone.utc).isoformat(), 'resource': RESOURCE, 'apiOrigin': api_origin.rstrip('/'), 'editorialMediaCovered': True, 'restoreVerified': True, 'archiveSha256': digest, 'archiveBytes': returned.stat().st_size, 'objectKey': key, 'database': db}
             state = Path('/var/lib/astro-editorial-backup'); state.mkdir(mode=0o700, parents=True, exist_ok=True)
             if state.is_symlink() or state.resolve() != state: raise ValueError('Unsafe backup proof directory')
