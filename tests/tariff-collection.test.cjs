@@ -1,6 +1,6 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { tariffCollectionDefaults, sortCollectionTariffs, renderTariffCollection, renderTariffCardGrid, projectCityHomeBlocks } = require('../apps/api/dist/tariff-collection-model.js');
+const { tariffCollectionDefaults, sortCollectionTariffs, renderTariffCollection, renderTariffCardGrid, projectCityHomeBlocks, filterCollectionTariffs } = require('../apps/api/dist/tariff-collection-model.js');
 const { validateTariffCollection } = require('../apps/api/dist/tariff-collection.js');
 
 test('collection keeps all tariffs, prioritizes sticky before current monthly price, and sorts a copy', () => {
@@ -120,15 +120,33 @@ test('cinema cards show explicit choice and full inclusion from the tariff descr
     },
   });
   const choice = view('Тариф, включает в себя выбор 1 из 5 подписок на онлайн-кинотеатр');
+  const three = view('Тариф, включает в себя выбор 3 из 5 подписок на онлайн-кинотеатр');
   const all = view('Тариф, включает в себя 5 из 5 подписок на онлайн-кинотеатр');
   const fallback = view(null);
   assert.equal(choice.cinemaSelectionCount, 1);
+  assert.equal(three.cinemaSelectionCount, 3);
+  assert.equal(three.cinemaLabel, '3 из 5 на выбор');
   assert.equal(all.cinemaLabel, 'Включены 5 подписок');
   const labels = [choice, all, fallback].map(tariff =>
     renderTariffCardGrid(tariffCollectionDefaults(), [tariff], { interactive: false }));
   assert.match(labels[0], /1 из 5 на выбор/);
   assert.match(labels[1], /Включены 5 подписок/);
   assert.match(labels[2], /Доступные кинотеатры/);
+});
+
+test('cinema filter keeps Movix with confirmed services and hides a tariff without subscriptions', () => {
+  const { tariffView } = require('../apps/api/dist/tariff-view.js');
+  const base = { serviceType: 'INTERNET', speed: 100, standardPrice: 890 };
+  const movix = tariffView({
+    ...base, slug: 'movix', name: 'Гига+ 100 Movix. Засмотрись! 4 HD',
+    attributes: {
+      online_cinemas: 'ivi,kinopoisk,premier,start',
+      opisanie_tarifa: 'Тариф, включает в себя 4 подписки на онлайн-кинотеатры – Premier, IVI, START и Кинопоиск',
+    },
+  });
+  const plain = tariffView({ ...base, slug: 'plain', name: 'Гига+ 100', attributes: {} });
+  assert.equal(movix.cinemas.length, 4);
+  assert.deepEqual(filterCollectionTariffs([plain, movix], { cinemas: true }), [movix]);
 });
 
 const { AdminPageTemplatesController } = require('../apps/api/dist/admin-page-templates.controller.js');
