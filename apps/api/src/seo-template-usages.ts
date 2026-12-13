@@ -5,13 +5,14 @@ interface AuthoredSeoTemplate {
   id: string;
   kind: string;
   titleTemplate: string;
+  h1Template?: string | null;
   descriptionTemplate: string;
   ogTitleTemplate?: string | null;
   ogDescriptionTemplate?: string | null;
 }
 
 const knownCodes = new Set<string>(listVariableDefinitions().map((definition) => definition.code));
-const fields = ['titleTemplate', 'descriptionTemplate', 'ogTitleTemplate', 'ogDescriptionTemplate'] as const;
+const fields = ['titleTemplate', 'h1Template', 'descriptionTemplate', 'ogTitleTemplate', 'ogDescriptionTemplate'] as const;
 
 export function collectSeoTemplateUsages(templates: AuthoredSeoTemplate[]): VariableUsage[] {
   const usages: VariableUsage[] = [];

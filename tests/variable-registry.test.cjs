@@ -54,7 +54,7 @@ test('registry has unique fixed codes, explicit types and one authoritative sour
   assert.ok(codes.every((code) => /^[A-Z0-9_]+$/.test(code)));
   assert.deepEqual(codes, [
     'CONNECTION_PHONE', 'SUPPORT_PHONE', 'CORPORATE_PHONE', 'PROVIDER_NAME', 'CITY_NAME', 'CITY_NAME_GENITIVE',
-    'CITY_NAME_PREPOSITIONAL', 'TARIFF_NAME', 'TARIFF_SPEED', 'TARIFF_PRICE', 'TARIFF_CHANNELS', 'YEAR',
+    'CITY_NAME_PREPOSITIONAL', 'CITY_NAME_WITH_PREPOSITION', 'TARIFF_NAME', 'TARIFF_SPEED', 'TARIFF_PRICE', 'TARIFF_CHANNELS', 'YEAR',
     'CONNECTION_HOURS', 'SUPPORT_HOURS', 'ONLINE_APPLICATIONS_HOURS', 'CALLBACK_WITHIN_MINUTES',
     'CITY_MIN_PRICE', 'CITY_MAX_SPEED', 'CITY_MAX_CHANNELS',
   ]);
@@ -70,6 +70,25 @@ test('resolver uses typed site, provider, city, tariff and publication-time valu
     text: '+7 (800) 555-72-44 · +7 (800) 250-77-77 · Дом.ру · Казань/Казани/Казани · Гига 500 500 599,5 150 · 2026',
     warnings: [],
   });
+});
+
+test('city with preposition uses the stored case, including clusters and missing values', () => {
+  const { resolveVariableText, VariableTextTemplates } = variables();
+  const compiled = new VariableTextTemplates();
+  const token = '{CITY_NAME_WITH_PREPOSITION}';
+  const location = { path: 'seo.h1', field: 'TEXT' };
+  for (const [namePrepositional, expected] of [
+    ['Казани', 'в Казани'], ['Всеволожске', 'во Всеволожске'], ['Владимире', 'во Владимире'],
+    ['Фролах', 'во Фролах'], ['Воронеже', 'в Воронеже'], ['Великом Новгороде', 'в Великом Новгороде'],
+    [' в Москве ', 'в Москве'], ['Санкт-Петербурге', 'в Санкт-Петербурге'], [null, ''], ['   ', ''],
+  ]) {
+    const data = { ...context(), city: { name: 'Не использовать именительный', namePrepositional } };
+    const result = resolveVariableText(token, data, location);
+    assert.equal(result.text, expected);
+    assert.equal(result.warnings[0]?.reason, expected ? undefined : 'EMPTY');
+    assert.equal(compiled.resolve(token, data, location.path).text, expected);
+  }
+  assert.equal(resolveVariableText(token, { now: new Date() }, location).warnings[0].reason, 'OUT_OF_CONTEXT');
 });
 
 test('unknown, lowercase, malformed and nested codes fail closed', () => {

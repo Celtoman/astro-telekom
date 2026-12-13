@@ -9,7 +9,7 @@ const pageKinds: Record<string, string> = {
   PERSONAL_DATA_CONSENT: 'Согласие на обработку данных', COOKIE_POLICY: 'Политика cookie',
 };
 const seoFields: Record<string, string> = {
-  titleTemplate: 'Title', descriptionTemplate: 'Description', ogTitleTemplate: 'OG Title',
+  titleTemplate: 'Title', h1Template: 'H1', descriptionTemplate: 'Description', ogTitleTemplate: 'OG Title',
   ogDescriptionTemplate: 'OG Description', indexState: 'Индексация', ogImageUrl: 'Изображение для соцсетей',
 };
 function object(value: unknown): Record<string, unknown> {

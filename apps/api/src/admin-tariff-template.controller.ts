@@ -6,6 +6,8 @@ import { quoteTariffConfiguration, type TariffSelection } from './tariff-configu
 import { tariffPreviewDiagnostics } from './tariff-preview-diagnostics';
 import { selectTariffPreviewScenarios, type PreviewScenarioEntry } from './tariff-preview-scenarios';
 import { resolveVariableText } from './variable-registry';
+import { resolveSeoTemplates } from './seo-templates';
+import { servingPublication } from './serving-publication-context';
 
 type TariffVersion = 'working' | 'published';
 type CatalogCity = { slug?: unknown; name?: unknown; nameIn?: unknown; tariffs?: unknown };
@@ -39,7 +41,7 @@ export class AdminTariffTemplateController {
       select: { id: true, slug: true, domain: true, connectionPhone: true, supportPhone: true, workingRevision: true, publishedRevision: true, provider: { select: { name: true } } },
     });
     if (!site) throw new NotFoundException('Site not found');
-    const publication = await this.prisma.sitePublication.findFirst({
+    const publication = await servingPublication(this.prisma, site.slug) ?? await this.prisma.sitePublication.findFirst({
       where: { siteId, status: 'SUCCEEDED' },
       orderBy: { releaseSequence: 'desc' },
       select: { siteRevision: true, catalog: true, publishedAt: true, providerDeploymentId: true },
@@ -140,6 +142,9 @@ export class AdminTariffTemplateController {
     if (!workingTariff && !publishedTariffRow) throw new NotFoundException('Тариф не найден');
     const workingSnapshot = workingTariff ? JSON.parse(JSON.stringify(workingTariff)) as CatalogTariff : null;
     const path = `/${citySlug}/${tariffSlug}`;
+    const publishedSeo = (catalog?.seoByPath as Record<string, { title?: string; h1?: string }> | undefined)?.[path];
+    const now = new Date();
+    let workingSeo: { title: string; h1?: string } | null = null;
     let workingVariableDiagnostic: { severity: 'BLOCKING'; code: string; path: string; template: string; block: string; field: string; message: string } | null = null;
     if (workingSnapshot && typeof workingSnapshot.promoText === 'string') {
       try {
@@ -147,12 +152,30 @@ export class AdminTariffTemplateController {
           site: { connectionPhone: site.connectionPhone, supportPhone: site.supportPhone },
           provider: { name: site.provider?.name },
           city: city ? { name: city.name, nameGenitive: city.nameGenitive, namePrepositional: city.namePrepositional } : undefined,
-          tariff: workingSnapshot, now: new Date(),
+          tariff: workingSnapshot, now,
         }, { path: 'Tariff.promoText', field: 'TEXT' }).text;
       } catch (error) {
         workingVariableDiagnostic = {
           severity: 'BLOCKING', code: 'VARIABLE_RESOLUTION', path, template: 'CITY_TARIFF_DETAIL',
           block: 'hero', field: 'promoText', message: error instanceof Error ? error.message : 'Не удалось разрешить переменную',
+        };
+      }
+    }
+    if (city && workingTariff && !workingVariableDiagnostic) {
+      const template = await this.prisma.seoTemplate.findUnique({
+        where: { siteId_kind: { siteId, kind: 'CITY_TARIFF_DETAIL' } },
+      });
+      try {
+        const { title, h1 } = resolveSeoTemplates({
+          routes: [{ id: 'CITY_TARIFF_DETAIL', kind: 'CITY_TARIFF_DETAIL', path, citySlug, tariffSlug }],
+          templates: template ? [template] : [], cities: [{ ...city, tariffs: [workingTariff] }],
+          site, provider: site.provider, now,
+        }).byPath[path];
+        workingSeo = { title, h1: h1 ?? workingTariff.name };
+      } catch (error) {
+        workingVariableDiagnostic = {
+          severity: 'BLOCKING', code: 'SEO_RESOLUTION', path, template: 'CITY_TARIFF_DETAIL',
+          block: 'hero', field: 'seo', message: error instanceof Error ? error.message : 'Не удалось подставить переменные в SEO-шаблон',
         };
       }
     }
@@ -162,6 +185,9 @@ export class AdminTariffTemplateController {
       publishedAt: publication?.publishedAt ?? null,
       city: { slug: citySlug, name: city?.name ?? published?.name ?? citySlug, nameIn: city?.namePrepositional ?? published?.nameIn ?? city?.name ?? published?.name ?? citySlug },
       tariff: { working: workingSnapshot, published: publishedTariffRow },
+      seo: { working: workingSeo, published: publishedTariffRow ? {
+        title: publishedSeo?.title ?? null, h1: publishedSeo?.h1 ?? publishedTariffRow.name,
+      } : null },
       variableDiagnostics: { working: workingVariableDiagnostic, published: null },
       related: {
         working: city?.tariffs.filter((item) => item.slug !== tariffSlug && item.status === 'PUBLISHED' && item.availability === 'ACTIVE').slice(0, 3) ?? [],

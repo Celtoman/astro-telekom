@@ -11,8 +11,10 @@
   .news-list > .public-breadcrumbs { margin-bottom: -16px; }
   .news-list-intro { display: flex; flex-direction: column; gap: 8px; }
   .news-list-intro p { margin: 0; color: var(--ui-secondary); font-size: 16px; line-height: 24px; overflow-wrap: anywhere; }
-  .news-topics { display: flex; flex-wrap: wrap; gap: 8px; }
+  .news-topics { display: flex; flex-wrap: wrap; gap: 8px 6px; }
   .news-topics a, .news-secondary-button, .news-primary-button { display: inline-flex; justify-content: center; align-items: center; min-height: 44px; padding: 12px 20px; border-radius: 14px; font-size: 14px; line-height: 20px; font-weight: 600; text-decoration: none; text-align: center; overflow-wrap: anywhere; background: var(--ui-subtle); color: var(--ui-link); }
+  .news-topics a { position: relative; min-height: 36px; padding: 8px; border-radius: 10px; }
+  .news-topics a::before { content: ''; position: absolute; inset: -4px 0; }
   .news-topics a:hover, .news-secondary-button:hover { background: #dceefa; }
   .news-topics a[aria-current], .news-primary-button { background: var(--ui-accent); color: #fff; }
   .news-primary-button:hover { background: var(--ui-accent-hover); }

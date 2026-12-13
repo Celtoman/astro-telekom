@@ -1,5 +1,5 @@
 import type { PublishedNewsMediaVariant } from './news-types';
-import { isSiteMediaSlot, type SiteMediaSlot } from './site-media-placements';
+import { isSiteMediaSlot, isTariffImageSize, TARIFF_IMAGE_ERROR, type SiteMediaSlot } from './site-media-placements';
 
 export type PublishedSiteMedia = Partial<Record<SiteMediaSlot, { alt: string; variants: PublishedNewsMediaVariant[] }>>;
 
@@ -16,6 +16,9 @@ export function assertSiteMediaManifest(raw: unknown): asserts raw is PublishedS
         || ![v.width, v.height, v.bytes].every(n => Number.isSafeInteger(n) && n > 0)
         || v.bytes > 10 * 1024 * 1024 || v.width <= previousWidth) throw new Error('Повреждён вариант изображения сайта');
       previousWidth = v.width;
+    }
+    if (slot === 'schema.tariffImage' && (image.variants.length !== 1 || !isTariffImageSize(image.variants[0]))) {
+      throw new Error(TARIFF_IMAGE_ERROR);
     }
   }
 }

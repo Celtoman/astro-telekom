@@ -1,3 +1,4 @@
+import { parseSchemaSettings, type SiteSchemaSettings } from '../../../api/src/site-schema-settings';
 import { assertSiteMediaManifest, type PublishedSiteMedia } from '../../../api/src/site-media-manifest';
 import type { CookieNotice } from '../../../api/src/cookie-notice-model';
 import { globalPagePolicy, OPTIONAL_GLOBAL_PAGES } from '../../../api/src/public-route-policy';
@@ -50,6 +51,7 @@ export interface CityView {
 }
 
 export interface SiteView {
+  schema?: SiteSchemaSettings;
   mediaPlacements?: PublishedSiteMedia;
   name: string;
   slug: string;
@@ -97,7 +99,7 @@ export interface SiteCatalog {
   cities: CityView[];
   redirects: RedirectView[];
   sitemap: { excludedPaths: string[] };
-  seoByPath?: Record<string, { title: string; description: string; indexState: 'INDEX' | 'NOINDEX'; ogTitle: string; ogDescription: string; ogImage: string; type?: "website" | "article"; ogImageWidth?: number; ogImageHeight?: number; ogImageAlt?: string }>;
+  seoByPath?: Record<string, { title: string; h1?: string; description: string; indexState: 'INDEX' | 'NOINDEX'; ogTitle: string; ogDescription: string; ogImage: string; type?: "website" | "article"; ogImageWidth?: number; ogImageHeight?: number; ogImageAlt?: string }>;
 }
 
 export const defaultSiteImagePath = '/images/home-connection-equipment.webp';
@@ -116,6 +118,7 @@ function normalizePage(item: Record<string, any>): PageView {
     ...page,
     type: String(item.type || ''),
     slug: String(item.slug || ''),
+    title: typeof item.title === 'string' ? item.title : undefined,
     status: 'PUBLISHED',
     content: item.content && typeof item.content === 'object' ? item.content : {},
     blocks: Array.isArray(item.blocks) ? item.type === 'HOME' ? projectCityHomeBlocks(item.blocks) : item.blocks : [],
@@ -286,7 +289,7 @@ function normalizeSeoByPath(value: unknown, routes: PublicRouteView[]): SiteCata
     if (!meta || typeof meta.title !== 'string' || !meta.title.trim() || typeof meta.description !== 'string' || !meta.description.trim() || !['INDEX', 'NOINDEX'].includes(meta.indexState)) {
       throw new Error(`Некорректное SEO для маршрута ${route.path}`);
     }
-    for (const field of ['ogTitle', 'ogDescription', 'ogImage'] as const) {
+    for (const field of ['h1', 'ogTitle', 'ogDescription', 'ogImage'] as const) {
       if (meta[field] !== undefined && (typeof meta[field] !== 'string' || !meta[field].trim())) {
         throw new Error(`Некорректное поле ${field} SEO-снимка: ${route.path}`);
       }
@@ -295,6 +298,7 @@ function normalizeSeoByPath(value: unknown, routes: PublicRouteView[]): SiteCata
       ...(meta.type === "article" ? {type: "article" as const} : {}),
       ...(Number.isSafeInteger(meta.ogImageWidth) && meta.ogImageWidth > 0 && Number.isSafeInteger(meta.ogImageHeight) && meta.ogImageHeight > 0 ? {ogImageWidth:meta.ogImageWidth,ogImageHeight:meta.ogImageHeight,ogImageAlt:String(meta.ogImageAlt ?? "")} : {}),
       title: meta.title.trim(), description: meta.description.trim(), indexState: meta.indexState,
+      ...(route.kind === 'CITY_TARIFF_DETAIL' && meta.h1 ? { h1: meta.h1.trim() } : {}),
       ogTitle: meta.ogTitle?.trim() || meta.title.trim(),
       ogDescription: meta.ogDescription?.trim() || meta.description.trim(),
       ogImage: meta.ogImage?.trim() || defaultSiteImagePath,
@@ -327,8 +331,9 @@ const demoCities: CityView[] = [{
     ],
   }],
   tariffs: [
-    tariffView({ slug: 'internet-300', name: 'Интернет 300 Мбит/с', serviceType: 'INTERNET', speed: 300 }),
+    tariffView({ sku: 100001, availability: true, standardPrice: 500, slug: 'internet-300', name: 'Интернет 300 Мбит/с', serviceType: 'INTERNET', speed: 300 }),
     tariffView({
+      sku: 100002, availability: true, standardPrice: 700,
       slug: 'internet-tv-500',
       name: 'Интернет + ТВ 500 Мбит/с',
       serviceType: 'INTERNET_TV',
@@ -338,6 +343,12 @@ const demoCities: CityView[] = [{
   ],
 }];
 const demoRoutes = expectedReleaseOneRoutes(demoCities, demoGlobalPages);
+const demoTariffHeadings = new Map<string, { title: string; h1: string }>(demoCities.flatMap(city => city.tariffs.map(tariff => [
+  `/${city.slug}/${tariff.slug}`, {
+    title: `Тариф Дом.ру ${tariff.name} в ${city.nameIn} — цена и подключение`,
+    h1: `Тариф ${tariff.name} от Дом.ру в ${city.nameIn}`,
+  },
+] as const)));
 const demoCatalog: SiteCatalog = {
   homeHero: homeHeroDefaults(), homeHeroVersion: '2.0.0',
   site: { name: 'Дом.ру', slug: publicSiteSlug, connectionPhone: fallbackConnectionPhone, supportPhone: fallbackSupportPhone },
@@ -408,6 +419,7 @@ function normalizedCatalog(value: unknown): SiteCatalog {
     ...(payload.tariffDetail ? { tariffDetail: tariffDetailContent(payload.tariffDetail) } : {}),
     ...(typeof payload.variableSources?.resolvedAt === 'string' ? { variableSources: payload.variableSources } : {}),
     site: {
+      ...(payload.site.schema !== undefined ? { schema: parseSchemaSettings(payload.site.schema) } : {}),
       ...(payload.site.mediaPlacements ? { mediaPlacements: payload.site.mediaPlacements } : {}),
       name: String(payload.site.name || 'Дом.ру'),
       slug: String(payload.site.slug || publicSiteSlug),
@@ -436,7 +448,10 @@ function normalizedCatalog(value: unknown): SiteCatalog {
 export function seoMeta(catalog: SiteCatalog, path: string, fallback: { title: string; description: string }) {
   const meta = catalog.seoByPath?.[path];
   if (catalog.seoByPath && !meta) throw new Error(`SEO-снимок не содержит ${path}`);
-  return meta || { ...fallback, indexState: 'INDEX' as const, ogTitle: fallback.title, ogDescription: fallback.description, ogImage: defaultSiteImagePath };
+  if (meta) return meta;
+  const demo = catalog === demoCatalog ? demoTariffHeadings.get(path) : undefined;
+  const title = demo?.title ?? fallback.title;
+  return { ...fallback, title, h1: demo?.h1, indexState: 'INDEX' as const, ogTitle: title, ogDescription: fallback.description, ogImage: defaultSiteImagePath };
 }
 
 let catalogPromise: Promise<SiteCatalog> | undefined;

@@ -1,10 +1,13 @@
 import { readFile, readdir } from 'node:fs/promises';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { parse } from 'parse5';
 
 import { isLoopbackHostname, resolvePublicSiteUrl } from './public-site-url.mjs';
 import { verifySiteIcons } from './verify-site-icons.mjs';
 import { mapFiles } from './publication/file-work.mjs';
+import { contentWarnings, getAttribute, textContent, verifyPageContent } from './verify-page-content.mjs';
+import { verifySchema } from './verify-schema.mjs';
 
 const TEXT_ARTIFACT = /\.(?:html|xml|txt|caddy|webmanifest)$/i;
 
@@ -30,21 +33,7 @@ function displayPath(distDirectory, path) {
   return relative(distDirectory, path).split(sep).join('/');
 }
 
-function getAttribute(tag, name) {
-  const match = tag.match(new RegExp(`\\b${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))`, 'i'));
-  return match ? (match[1] ?? match[2] ?? match[3] ?? '') : undefined;
-}
-
-function tags(html, tagName, paired = false) {
-  const expression = paired
-    ? new RegExp(`<${tagName}\\b[^>]*>[\\s\\S]*?<\\/${tagName}>`, 'gi')
-    : new RegExp(`<${tagName}\\b[^>]*>`, 'gi');
-  return html.match(expression) || [];
-}
-
-function textContent(tag) {
-  return tag.replace(/<[^>]+>/g, '').replace(/&nbsp;/gi, ' ').trim();
-}
+const tags = (head, tagName) => head.filter(node => node.tagName === tagName);
 
 function routeForHtml(distDirectory, path) {
   const name = displayPath(distDirectory, path);
@@ -108,8 +97,8 @@ function findLoopbackReference(content) {
   return candidate ? `loopback host ${candidate}` : undefined;
 }
 
-function validateDocumentMetadata(html, label, errors, faviconUrl) {
-  const links = tags(html, 'link');
+function validateDocumentMetadata(head, label, errors, faviconUrl) {
+  const links = tags(head, 'link');
   const assetPrefix = faviconUrl.slice(0, -'/favicon.ico'.length);
   for (const [rel, expected] of [
     ['icon', [
@@ -126,27 +115,22 @@ function validateDocumentMetadata(html, label, errors, faviconUrl) {
     }
   }
 
-  const titleTags = tags(html, 'title', true);
+  const titleTags = tags(head, 'title');
   if (titleTags.length !== 1 || !textContent(titleTags[0])) {
     errors.push(`${label}: нужен ровно один непустой title`);
   }
 
-  const descriptions = tags(html, 'meta').filter((tag) => getAttribute(tag, 'name')?.toLowerCase() === 'description');
+  const descriptions = tags(head, 'meta').filter((tag) => getAttribute(tag, 'name')?.toLowerCase() === 'description');
   if (descriptions.length !== 1 || !getAttribute(descriptions[0], 'content')?.trim()) {
     errors.push(`${label}: нужен ровно один непустой meta description`);
   }
-
-  const headings = tags(html, 'h1', true);
-  if (headings.length !== 1 || !textContent(headings[0])) {
-    errors.push(`${label}: нужен ровно один непустой H1`);
-  }
 }
 
-function validateIndexableHtml(html, route, expectedUrl, includedInSitemap, errors, faviconUrl) {
-  validateDocumentMetadata(html, route, errors, faviconUrl);
+function validateIndexableHtml(head, route, expectedUrl, includedInSitemap, errors, faviconUrl) {
+  validateDocumentMetadata(head, route, errors, faviconUrl);
 
-  const canonicals = tags(html, 'link').filter((tag) => getAttribute(tag, 'rel')?.toLowerCase().split(/\s+/).includes('canonical'));
-  const robots = tags(html, 'meta').filter((tag) => getAttribute(tag, 'name')?.toLowerCase() === 'robots');
+  const canonicals = tags(head, 'link').filter((tag) => getAttribute(tag, 'rel')?.toLowerCase().split(/\s+/).includes('canonical'));
+  const robots = tags(head, 'meta').filter((tag) => getAttribute(tag, 'name')?.toLowerCase() === 'robots');
   const noindex = robots.some((tag) => getAttribute(tag, 'content')?.toLowerCase().split(/[\s,]+/).includes('noindex'));
   if (includedInSitemap && noindex) {
     errors.push(`${route}: публичный HTML Release 1 не может содержать noindex`);
@@ -158,43 +142,34 @@ function validateIndexableHtml(html, route, expectedUrl, includedInSitemap, erro
     errors.push(`${route}: canonical должен быть ровно один и равен ${expectedUrl}`);
   }
 
-  for (const anchor of tags(html, 'a')) {
-    const href = getAttribute(anchor, 'href');
-    if (!href) continue;
-    let url;
-    try {
-      url = new URL(href, expectedUrl);
-    } catch {
-      continue;
-    }
-    const leaf = url.pathname.replace(/\/+$/, '').split('/').at(-1) || '';
-    const isPublicHtml = url.origin === new URL(expectedUrl).origin
-      && !url.pathname.startsWith('/api/')
-      && !leaf.includes('.');
-    if (isPublicHtml && url.pathname !== '/' && url.pathname.endsWith('/')) {
-      errors.push(`${route}: внутренняя HTML-ссылка содержит завершающий /: ${href}`);
-    }
-  }
+  if (route === '/' && !includedInSitemap && !noindex) errors.push('sitemap-pages.xml не содержит корневой URL /');
 }
 
-function validateNotFoundHtml(html, errors, faviconUrl) {
-  validateDocumentMetadata(html, '404.html', errors, faviconUrl);
+function validateNotFoundHtml(head, errors, faviconUrl) {
+  validateDocumentMetadata(head, '404.html', errors, faviconUrl);
 
-  const robots = tags(html, 'meta').filter((tag) => getAttribute(tag, 'name')?.toLowerCase() === 'robots');
+  const robots = tags(head, 'meta').filter((tag) => getAttribute(tag, 'name')?.toLowerCase() === 'robots');
   const hasNoindex = robots.length === 1
     && getAttribute(robots[0], 'content')?.toLowerCase().split(/[\s,]+/).includes('noindex');
   if (!hasNoindex) errors.push('404.html: нужен ровно один meta robots с noindex');
 
-  const canonicals = tags(html, 'link').filter((tag) => getAttribute(tag, 'rel')?.toLowerCase().split(/\s+/).includes('canonical'));
+  const canonicals = tags(head, 'link').filter((tag) => getAttribute(tag, 'rel')?.toLowerCase().split(/\s+/).includes('canonical'));
   if (canonicals.length > 0) errors.push('404.html: canonical для служебной страницы запрещен');
-
 }
 
-export async function verifyPublication({ distDirectory, publicSiteUrl, allowDemoData = false, artifactId, onProgress = async () => {} }) {
+function printWarnings(warnings) {
+  if (!warnings.length) return;
+  const samples = warnings.slice(0, 20).map(({ message, routes }) =>
+    `- ${message} (${routes.length}): ${routes.slice(0, 4).join(', ')}${routes.length > 4 ? ', …' : ''}`);
+  console.warn(`Проверка содержимого: ${warnings.length} замечаний для редактора. Примеры:\n${samples.join('\n')}`);
+}
+
+export async function verifyPublication({ distDirectory, publicSiteUrl, allowDemoData = false, artifactId, onProgress = async () => {}, onWarnings = printWarnings }) {
   if (artifactId && !/^[a-f0-9]{64}$/.test(artifactId)) throw new Error('Invalid static artifact identity');
   const faviconUrl = artifactId ? `/__publication_assets/${artifactId}/favicon.ico` : '/favicon.ico';
   const origin = new URL(publicSiteUrl).origin;
   const errors = [];
+  const schemaIndex = new Map();
   const files = await collectFiles(distDirectory);
   const fileSet = new Set(files.map(path => resolve(path))), inspected = new Set();
   const inspectText = (path, content) => {
@@ -270,13 +245,8 @@ export async function verifyPublication({ distDirectory, publicSiteUrl, allowDem
     }
   }
 
-  if (!sitemapRoutes.includes('/')) {
-    const rootHtml = publicHtml.find(({ route }) => route === '/');
-    const rootContent = rootHtml ? await readFile(rootHtml.path, 'utf8') : '';
-    if (!/<meta\s+name=["']robots["']\s+content=["']noindex, follow["']/i.test(rootContent)) errors.push('sitemap-pages.xml не содержит корневой URL /');
-  }
-
   const htmlRoutes = new Set(publicHtml.map(({ route }) => route));
+  if (!htmlRoutes.has('/')) errors.push('Отсутствует корневой HTML /');
   const sitemapRouteSet = new Set(sitemapRoutes);
   for (const route of sitemapRouteSet) {
     if (!htmlRoutes.has(route)) errors.push(`Дочерний sitemap содержит ${route}, но соответствующий HTML отсутствует`);
@@ -284,15 +254,25 @@ export async function verifyPublication({ distDirectory, publicSiteUrl, allowDem
 
   let checkedPages = 0;
   const notify = async () => { try { await onProgress({ completedPages: checkedPages, totalPages: publicHtml.length + 1 }); } catch { /* Progress is not a validation result. */ } };
-  await mapFiles(publicHtml, async ({ path, route }) => {
+  const inspectDocument = (html, route) => {
+    const document = parse(html, { scriptingEnabled: false });
+    const { head, summary } = verifyPageContent({ document, route, origin, errors });
+    verifySchema({ document, route, origin, errors, schemaIndex, htmlRoutes });
+    if (route === '/404') validateNotFoundHtml(head, errors, faviconUrl);
+    else validateIndexableHtml(head, route, origin + route, sitemapRouteSet.has(route), errors, faviconUrl);
+    return summary;
+  };
+  const summaries = await mapFiles(publicHtml, async ({ path, route }) => {
     const html = await readFile(path, 'utf8');
-    validateIndexableHtml(html, route, `${origin}${route}`, sitemapRouteSet.has(route), errors, faviconUrl);
+    const summary = inspectDocument(html, route);
     inspectText(path, html);
     checkedPages++; await notify();
+    return summary;
   });
-  validateNotFoundHtml(notFound, errors, faviconUrl);
+  summaries.push(inspectDocument(notFound, '/404'));
   inspectText(notFoundPath, notFound);
   checkedPages++; await notify();
+  await onWarnings(contentWarnings(summaries));
 
   const sitemapDirectives = robots.split(/\r?\n/).filter((line) => /^\s*Sitemap\s*:/i.test(line));
   if (sitemapDirectives.length !== 1 || sitemapDirectives[0].trim() !== `Sitemap: ${origin}/sitemap.xml`) {

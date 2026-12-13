@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import {
   SITE_MEDIA_LABELS,
   SITE_MEDIA_SLOTS,
+  TARIFF_IMAGE_ERROR,
+  isTariffImageSize,
   type SiteMediaSlot,
   type SiteMediaPlacement,
   type SiteMediaPlacements,
@@ -15,13 +17,18 @@ import { usePrivateMediaPreview } from './EditorialMediaField'
 import { Button } from './ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card'
 import { Input } from './ui/input'
+import { Tabs, TabsContent, TabsList, TabsPanels, TabsTrigger } from './ui/tabs'
+import { SiteSchemaSettings } from './SiteSchemaSettings'
 import { useUnsavedChanges } from './useUnsavedChanges'
 
 type Catalog = { placements: SiteMediaPlacements; workingRevision: number }
 type Mode = 'library' | 'settings' | 'placements'
-function PlacementEditor({ apiUrl, siteId, mode }: { apiUrl: string; siteId: string; mode: Mode }) {
+type EditorProps = { apiUrl: string; siteId: string; mode: Mode; onDirtyChange?: (dirty: boolean) => void }
+function PlacementEditor({ apiUrl, siteId, mode, onDirtyChange }: EditorProps) {
   const prefix = new URLSearchParams(location.search).get('page') === 'city' ? 'cityHome.' : 'home.'
-  const slots = mode === 'settings' ? ['logo' as const] : SITE_MEDIA_SLOTS.filter((key) => key.startsWith(prefix))
+  const slots = SITE_MEDIA_SLOTS.filter(key =>
+    mode === 'settings' ? key === 'logo' || key.startsWith('schema.') : key.startsWith(prefix)
+  )
   const [slot, setSlot] = useState<SiteMediaSlot>(slots[0])
   const [catalog, setCatalog] = useState<Catalog | null>(null)
   const [draft, setDraft] = useState<SiteMediaPlacement | null>(null)
@@ -34,6 +41,7 @@ function PlacementEditor({ apiUrl, siteId, mode }: { apiUrl: string; siteId: str
   const base = `/admin/sites/${encodeURIComponent(siteId)}/media-library/placements`
   const dirty = !!catalog && JSON.stringify(catalog.placements[slot] ?? null) !== JSON.stringify(draft)
   useUnsavedChanges(dirty)
+  useEffect(() => onDirtyChange?.(dirty), [dirty, onDirtyChange])
   useEffect(() => {
     let active = true
     setBusy(true)
@@ -81,13 +89,13 @@ function PlacementEditor({ apiUrl, siteId, mode }: { apiUrl: string; siteId: str
     <Card>
       <CardHeader>
         <CardTitle>
-          {mode === 'settings' ? 'Логотип' : prefix === 'home.' ? 'Общая главная' : 'Главная города'}
+          {mode === 'settings' ? 'Логотипы и изображение тарифов' : prefix === 'home.' ? 'Общая главная' : 'Главная города'}
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
-        {mode === 'placements' && (
+        {slots.length > 1 && (
           <label className="block space-y-1 text-sm font-medium">
-            <span>Изображение в шаблоне</span>
+            <span>{mode === 'settings' ? 'Назначение изображения' : 'Изображение в шаблоне'}</span>
             <select
               value={slot}
               disabled={busy || dirty}
@@ -101,11 +109,20 @@ function PlacementEditor({ apiUrl, siteId, mode }: { apiUrl: string; siteId: str
             >
               {slots.map((key) => (
                 <option key={key} value={key}>
-                  {SITE_MEDIA_LABELS[key]}
+                  {key === 'logo' ? 'Логотип сайта' : SITE_MEDIA_LABELS[key]}
                 </option>
               ))}
             </select>
           </label>
+        )}
+        {mode === 'settings' && (
+          <p className="text-sm text-muted-foreground">
+            {slot === 'logo'
+              ? 'Логотип сайта используется на страницах сайта и в сведениях об издателе.'
+              : slot === 'schema.tariffImage'
+                ? 'Для всех тарифов выберите одно изображение с логотипом провайдера размером 1200 × 1200 пикселей. Карточки на сайте не изменятся.'
+                : 'Логотип провайдера используется только в микроразметке оператора и бренда.'}
+          </p>
         )}
         {error && (
           <div role="alert" className="space-y-2 text-sm text-destructive">
@@ -167,6 +184,11 @@ function PlacementEditor({ apiUrl, siteId, mode }: { apiUrl: string; siteId: str
                 onSelect={(item, alt) => {
                   setCropOpen(false)
                   setNotice('')
+                  if (slot === 'schema.tariffImage' && !isTariffImageSize(item)) {
+                    setError(TARIFF_IMAGE_ERROR)
+                    return
+                  }
+                  setError('')
                   setDraft({ assetId: item.id, alt, ...(draft?.assetId===item.id && draft.crop ? {crop:draft.crop}:{}) })
                 }}
               />
@@ -196,7 +218,7 @@ function PlacementEditor({ apiUrl, siteId, mode }: { apiUrl: string; siteId: str
                     onChange={(e) => setDraft({ ...draft, alt: e.target.value })}
                   />
                 </label>
-                <Button
+                {slot !== 'schema.tariffImage' && <Button
                   type="button"
                   disabled={busy}
                   variant="outline"
@@ -204,7 +226,7 @@ function PlacementEditor({ apiUrl, siteId, mode }: { apiUrl: string; siteId: str
                   onClick={() => setCropOpen((v) => !v)}
                 >
                   Кадрирование
-                </Button>
+                </Button>}
                 {cropOpen && (
                   <fieldset disabled={busy} className="space-y-2">
                     {(['x', 'y', 'width', 'height'] as const).map((key, i) => {
@@ -274,6 +296,29 @@ function PlacementEditor({ apiUrl, siteId, mode }: { apiUrl: string; siteId: str
   )
 }
 
+function SettingsEditor({ apiUrl, siteId }: { apiUrl: string; siteId: string }) {
+  const [tab, setTab] = useState('images')
+  const [dirty, setDirty] = useState(false)
+  // Both forms use the site's working revision. Remount to read it afresh after switching.
+  return (
+    <Tabs value={tab} onValueChange={setTab}>
+      <TabsList aria-label="Настройки сайта" className="h-auto flex-wrap">
+        <TabsTrigger value="images" isDisabled={dirty && tab !== 'images'}>Изображения</TabsTrigger>
+        <TabsTrigger value="schema" isDisabled={dirty && tab !== 'schema'}>Микроразметка</TabsTrigger>
+      </TabsList>
+      {dirty && <p className="mt-2 text-sm text-muted-foreground">Чтобы сменить вкладку, сохраните или отмените правки.</p>}
+      <TabsPanels>
+        <TabsContent value="images">
+          {tab === 'images' && <PlacementEditor apiUrl={apiUrl} siteId={siteId} mode="settings" onDirtyChange={setDirty} />}
+        </TabsContent>
+        <TabsContent value="schema">
+          {tab === 'schema' && <SiteSchemaSettings apiUrl={apiUrl} siteId={siteId} onDirtyChange={setDirty} />}
+        </TabsContent>
+      </TabsPanels>
+    </Tabs>
+  )
+}
+
 export function MediaLibraryApp({ apiUrl, mode = 'library' }: { apiUrl: string; mode?: Mode }) {
   const { user, siteId, error, retry } = useNewsSite(apiUrl)
   if (!user || !siteId)
@@ -299,6 +344,8 @@ export function MediaLibraryApp({ apiUrl, mode = 'library' }: { apiUrl: string; 
         <h1 className="text-2xl font-semibold">{title}</h1>
         {mode === 'library' ? (
           <MediaBrowser apiUrl={apiUrl} siteId={siteId} />
+        ) : mode === 'settings' ? (
+          <SettingsEditor key={siteId} apiUrl={apiUrl} siteId={siteId} />
         ) : (
           <PlacementEditor apiUrl={apiUrl} siteId={siteId} mode={mode} />
         )}

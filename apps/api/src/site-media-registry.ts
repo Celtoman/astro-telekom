@@ -6,7 +6,8 @@ import { assertSiteMediaManifest, type PublishedSiteMedia } from './site-media-m
 export type { PublishedSiteMedia } from './site-media-manifest';
 
 export function siteImageProfile(slot: SiteMediaSlot): SiteImageProfile {
-  if (slot === 'logo') return 'logo';
+  if (slot === 'logo' || slot === 'schema.providerLogo') return 'logo';
+  if (slot === 'schema.tariffImage') return 'tariff';
   return slot.includes('.cinema.') ? 'cinema' : 'artwork';
 }
 

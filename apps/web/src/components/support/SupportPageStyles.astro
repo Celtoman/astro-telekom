@@ -35,8 +35,9 @@
   .support-contact-meta { display:flex; flex-wrap:wrap; gap:8px 24px; color:var(--ui-secondary,#526071); font-size:14px; line-height:20px; }
   .support-contact-meta>span { display:flex; gap:8px; align-items:center; }
   .support-chip-track,.support-chip-track>div { display:contents; }
-  .support-chip-viewport { display:flex; flex-wrap:wrap; gap:8px; }
-  .support-page .support-chip { display:inline-flex; flex:0 0 auto; align-items:center; justify-content:center; height:44px; padding:0 16px; border:1px solid var(--ui-border,#dcecf7); border-radius:10px; background:var(--ui-subtle,#eef8ff); font-size:14px; line-height:20px; font-weight:600; text-decoration:none; white-space:nowrap; }
+  .support-chip-viewport { display:flex; flex-wrap:wrap; gap:8px 6px; }
+  .support-page .support-chip::before { content:''; position:absolute; inset:-5px -1px; }
+  .support-page .support-chip { display:inline-flex; flex:0 0 auto; align-items:center; justify-content:center; position:relative; min-height:36px; padding:7px 8px; border:1px solid var(--ui-border,#dcecf7); border-radius:10px; background:var(--ui-subtle,#eef8ff); font-size:14px; line-height:20px; font-weight:600; text-decoration:none; white-space:nowrap; }
   .support-page .support-chip:hover { background:#e0f1fe; }
   .support-introduction { display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:64px; align-items:center; }
   .support-introduction>div { display:flex; flex-direction:column; gap:24px; }
@@ -204,11 +205,11 @@
     .support-page .support-phone { font-size:28px; line-height:34px; letter-spacing:-.8px; }
     .support-contact-meta { flex-direction:column; gap:8px; }
     .support-hero .support-contact-meta>span { min-height:24px; }
-    .support-chip-viewport { display:block; height:72px; overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain; scrollbar-width:none; }
+    .support-chip-viewport { display:block; padding:6px; margin:-6px; overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain; scrollbar-width:none; }
     .support-chip-viewport::-webkit-scrollbar { display:none; }
     .support-chip-track { display:flex; flex-direction:column; width:max-content; gap:8px; }
-    .support-chip-track>div { display:flex; gap:8px; width:max-content; }
-    .support-page .support-chip { height:32px; padding:0 8px; background:white; }
+    .support-chip-track>div { display:flex; gap:6px; width:max-content; }
+    .support-page .support-chip { background:white; }
     .support-introduction { grid-template-columns:1fr; gap:24px; }
     .support-introduction>div { gap:16px; }
     .support-introduction p { font-size:16px; line-height:24px; }

@@ -18,7 +18,8 @@ test('HOME shell links use the canonical selected city and approved callback and
   assert.match(footer, /Ежедневно с 8:00 до 22:00/);
   assert.match(footer, /href="\/moscow#tariffs"/);
   assert.match(footer, /href="\/politika-konfidencialnosti"/);
-  assert.match(footer, /href="https:\/\/dom.ru\/" target="_blank" rel="noopener noreferrer"/);
+  assert.match(footer, /dom\.ru/);
+  assert.doesNotMatch(footer, /href="https?:\/\/dom\.ru/);
   assert.match(renderHomeHeader(site, { ...options, localSections: ['faq'] }), /href="#faq" data-current-section/);
   assert.match(footer, /Согласие на обработку персональных данных/);
   assert.doesNotMatch(header + footer, /Цифровое ТВ|Оборудование|href="\/contacts"|href="\/faq"/);

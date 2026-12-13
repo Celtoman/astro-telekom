@@ -14,8 +14,13 @@ const {buildReleaseOneRoutes,RELEASE_ONE_GLOBAL_PAGES}=require('../apps/api/dist
 const template=()=>{const c=supportPageDefaults();return{id:'support-template',kind:'CITY_SUPPORT',status:'PUBLISHED',titleTemplate:c.hero.h1,content:{supportVersion:c.version},blocks:SUPPORT_SECTION_ORDER.map((k,i)=>({id:'b'+i,blockType:'support.'+k,position:(i+1)*10,visible:true,data:c[k]}))};};
 test('SUPPORT starts with approved fixed composition, independent FAQ and system-owned address block',()=>{
  const c=supportPageDefaults();assert.deepEqual(validateSupportPage(c),[]);assert.deepEqual(c.address,{});
- assert.equal(SUPPORT_SECTION_ORDER.length,13);assert.equal(c.faq.items.length,6);
- assert.match(c.faq.items[0].answer,/\{CONNECTION_PHONE\}/);
+ assert.equal(SUPPORT_SECTION_ORDER.length,13);assert.equal(c.faq.items.length,8);
+ assert.match(c.faq.items[0].answer,/\{SUPPORT_PHONE\}/);
+ assert.match(c.faq.items[2].answer,/\{SUPPORT_HOURS\}/);
+ assert.match(c.faq.title,/\{PROVIDER_NAME\} \{CITY_NAME_WITH_PREPOSITION\}/);
+ assert.equal(JSON.stringify(c.faq.items).match(/\{CITY_NAME_WITH_PREPOSITION\}/g).length,2);
+ assert.doesNotMatch(JSON.stringify(c.faq),/CITY_(MAX|MIN)|CONNECTION_PHONE|TARIFF_/);
+ for(const item of c.faq.items)assert.equal(supportEditorValue(supportEditorDocument(item.answer)),item.answer);
  assert.ok(c.faq.items.every(i=>!i.answer.includes('Ответ раскрывается')));
  assert.ok(c.phones.exampleNote.includes('Казань'));assert.ok(!c.phones.exampleNote.includes('{CITY'));
  assert.equal(c.phones.image.crop.x,502/697);assert.equal(c.phones.image.crop.width,162/697);

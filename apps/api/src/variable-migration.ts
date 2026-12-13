@@ -9,7 +9,7 @@ type Change = { entityType: 'PAGE' | 'PAGE_TEMPLATE' | 'TARIFF' | 'SEO_TEMPLATE'
 
 const BLOCK_TEXT = ['eyebrow', 'title', 'text', 'ctaText'] as const;
 const ITEM_TEXT = ['title', 'text', 'question', 'answer'] as const;
-const TEMPLATE_TEXT = ['titleTemplate', 'descriptionTemplate', 'ogTitleTemplate', 'ogDescriptionTemplate'] as const;
+const TEMPLATE_TEXT = ['titleTemplate', 'h1Template', 'descriptionTemplate', 'ogTitleTemplate', 'ogDescriptionTemplate'] as const;
 
 export function planVariableMigration(definitions: readonly VariableDefinition[], sourceCode: string, targetCode: string, rows: MigrationRows) {
   const source = definitions.find((item) => item.code === sourceCode);

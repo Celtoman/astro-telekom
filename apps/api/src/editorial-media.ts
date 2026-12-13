@@ -3,12 +3,14 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join, resolve, sep } from 'node:path';
 import type { MediaUse } from './news-types';
+import { TARIFF_IMAGE_SIZE } from './site-media-placements';
 
 export const EDITORIAL_MEDIA_MAX_BYTES = 10 * 1024 * 1024;
 export const EDITORIAL_MEDIA_MAX_PIXELS = 24_000_000;
-export type SiteImageProfile = 'logo' | 'cinema' | 'artwork';
+export type SiteImageProfile = 'logo' | 'cinema' | 'artwork' | 'tariff';
 export const SITE_IMAGE_WIDTHS: Record<SiteImageProfile, number[]> = {
   logo: [112, 224, 336, 448], cinema: [88, 176, 264], artwork: [320, 480, 720, 1080, 1600],
+  tariff: [TARIFF_IMAGE_SIZE],
 };
 export type MediaVariant = { key: string; width: number; height: number; bytes: number; sha256: string; mimeType: 'image/webp' };
 export type MediaDerivatives = { body: MediaVariant[]; cover: MediaVariant[]; social: MediaVariant[]; crops?: Record<string, MediaVariant[]> };

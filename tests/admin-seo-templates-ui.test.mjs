@@ -29,6 +29,12 @@ test('SEO templates have a protected admin route and cookie-auth React editor', 
   assert.match(editor, /confirmNoindexCount/);
   assert.match(editor, /Социальные сети · Open Graph/);
   assert.match(editor, /ogTitleTemplate/);
+  assert.match(editor, /tariffPage \? <Field>\s*<FieldLabel htmlFor="seo-h1"/);
+  assert.match(editor, /rememberField\("h1Template"/);
+  assert.match(editor, /tariffPage \? \{ h1Template \} : \{\}/);
+  assert.match(editor, /meta\.h1/);
+  assert.match(editor, /query\.set\("citySlug", citySlug\)/);
+  assert.match(controller, /@Query\('citySlug'\)/);
   assert.match(editor, /ogDescriptionTemplate/);
   assert.match(editor, /ogImageUrl/);
   assert.match(editor, /PublicationStatusCard/);

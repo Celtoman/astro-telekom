@@ -3,6 +3,7 @@ import dimensions from './account-image-dimensions.json' with { type: 'json' };
 import { ACCOUNT_ANCHORS, ACCOUNT_STORES, type AccountImageSlot, type AccountPageContent } from '../../../api/src/account-page-model.ts';
 import { homeHtml as html, renderImageSources, renderHomeFaq } from './general-home-render.ts';
 import { publicPhoneLabel } from './public-display.ts';
+import { linkRelAttribute } from './link-policy.mjs';
 
 export interface AccountRenderOptions { asset?: (path: string) => string; interactive?: boolean; includeFaq?: boolean }
 export interface AccountSite { connectionPhone: string; supportPhone: string }
@@ -13,7 +14,7 @@ function view(content: AccountPageContent, site: AccountSite, options: AccountRe
     .replace(/8[−-]800[−-]250[−-]77[−-]77/g, publicPhoneLabel(site.supportPhone));
   const p = (value: string) => `<p>${html(text(value))}</p>`;
   const phoneHref = (value: string) => `tel:+7${value.replace(/\D/g, '').slice(-10)}`;
-  const link = (label: string, href: string, extra = '') => `<a${options.interactive === false ? ' aria-disabled="true"' : ` href="${html(href)}"`} ${extra}${href === content.loginUrl ? ' data-account-type="personal"' : href === 'https://newlkb2b.dom.ru/lk' ? ' data-account-type="business"' : ''}>${html(label)}</a>`;
+  const link = (label: string, href: string, extra = '') => `<a${options.interactive === false ? ' aria-disabled="true"' : ` href="${html(href)}"${linkRelAttribute(href)}`} ${extra}${href === content.loginUrl ? ' data-account-type="personal"' : href === 'https://newlkb2b.dom.ru/lk' ? ' data-account-type="business"' : ''}>${html(label)}</a>`;
   const linked = (value: string, phrase: string, href: string) => html(text(value)).replace(html(text(phrase)), link(text(phrase), href));
   const figure = (slot: AccountImageSlot, classes = '') => {
     const image = content.images[slot], size = dimensions[slot];
@@ -64,9 +65,8 @@ function features(v: View) {
 }
 function accountInterface(v: View) {
   const c = copy.interface;
-  const hrefs = ['https://b2b.dom.ru/', 'https://movix.ru/', 'https://dom.ru/dealers/mania'];
   const dashboardCards = c.cards.map((card, index) => v.card(card.title, v.p(card.text) + (card.items.length ? `<ul class="account-detail-list">${card.items.map(t => `<li>${v.linked(t, 'Пополнить баланс', '#oplata')}</li>`).join('')}</ul>` : ''), index));
-  return v.section('interface', 'opisan', c.title, `<div class="account-panel account-menu-panel account-stack">${v.p(c.menuIntro)}<div class="account-service-links">${c.serviceNames.map((name, i) => v.link(name, hrefs[i])).join('')}</div>${v.figure('interfaceTopMenu')}${v.p(c.menuExplanation)}${v.rail('Разделы верхнего меню', c.menuCards.map((c, i) => v.card(c.title, v.p(c.text), i)), 'account-menu-cards')}</div>`
+  return v.section('interface', 'opisan', c.title, `<div class="account-panel account-menu-panel account-stack">${v.p(c.menuIntro)}<div class="account-service-links">${c.serviceNames.map(name => `<span>${html(name)}</span>`).join('')}</div>${v.figure('interfaceTopMenu')}${v.p(c.menuExplanation)}${v.rail('Разделы верхнего меню', c.menuCards.map((c, i) => v.card(c.title, v.p(c.text), i)), 'account-menu-cards')}</div>`
     + v.p(c.dashboardIntro) + v.figure('interfaceDashboard') + v.rail('Блоки главной страницы кабинета', dashboardCards, 'account-dashboard-cards'));
 }
 function payment(v: View) {

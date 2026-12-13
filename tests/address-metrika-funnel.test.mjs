@@ -234,6 +234,8 @@ test('address funnel reports only the actions and the current visible branch; le
     providers: [{ id: 'p', name: 'Провайдер' }],
   });
   assert.equal(panels.ALTERNATIVES_AVAILABLE.hidden, false);
+  assert.equal(alternative.href, 'https://tarifnik.ru/');
+  assert.equal(alternative.rel, 'nofollow sponsored noopener noreferrer');
   assert.equal(panels.NO_PROVIDERS.hidden, true);
   assert.equal(goals.at(-1).params.outcome, 'ALTERNATIVES_AVAILABLE');
   const click = new Event('click');

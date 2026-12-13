@@ -46,7 +46,7 @@ test('B14 renderer shares semantic fixed order and safely escapes data in site a
   assert.ok(html.indexOf('105 000') < html.indexOf('40 000+'));
   assert.equal((html.match(/data-about-metric=/g) || []).length, 4);
   assert.equal((html.match(/data-about-evidence=/g) || []).length, 3);
-  assert.match(html, /rel="noopener noreferrer"/);
+  assert.match(html, /rel="nofollow noopener noreferrer"/);
   assert.match(html, /__publication_assets/);
   const preview = renderProviderAbout(value, { asset, interactive: false });
   assert.doesNotMatch(preview, /<a[^>]+href=/);

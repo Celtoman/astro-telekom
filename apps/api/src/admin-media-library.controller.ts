@@ -264,7 +264,7 @@ export class AdminMediaLibraryController {
       !input ||
       !Number.isSafeInteger(input.expectedWorkingRevision) ||
       (input.expectedWorkingRevision ?? -1) < 0 ||
-      (input.value !== null && !isSiteMediaPlacement(input.value))
+      (input.value !== null && !isSiteMediaPlacement(input.value, slot))
     ) {
       throw new BadRequestException('Проверьте изображение и версию страницы');
     }

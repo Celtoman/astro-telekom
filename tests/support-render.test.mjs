@@ -34,12 +34,35 @@ test('SUPPORT public page and saved preview preserve all cities, typed links and
   assert.ok(body.includes('href="/goroda-obsluzhivaniya"'));assert.ok(body.includes('href="#support-faq"'));
   const phoneTags=[...body.matchAll(/<img data-support-image="phone"[^>]*>/g)];assert.equal(phoneTags.length,2);
   assert.equal(phoneTags[0][0].match(/src="([^"]+)"/)[1],c.phones.image.src);assert.equal(phoneTags[1][0].match(/src="([^"]+)"/)[1],c.phones.image.src);
-  assert.equal((body.match(/<details class="home-faq-item"/g)||[]).length,6);
+  assert.equal((body.match(/<details class="home-faq-item"/g)||[]).length,8);
   assert.doesNotMatch(intro+body,/\{[A-Z_]+\}|support:account|style=/);
   const preview=buildPreviewDocument(catalog,'/'+city.slug+'/tehpodderzhka');
   assert.ok(preview.includes('class="support-page"'));assert.equal((preview.match(/data-support-image="phone"/g)||[]).length,2);
   assert.doesNotMatch(preview,/href="(?:tel:|#support-|\/lichnyy-kabinet)/);
  }
+});
+test('SUPPORT in a city without TV resolves the same eight answers, contact links and schedule for CMS and web',()=>{
+ const source=supportPageSource(),city=source.cities[0];
+ city.name='Всеволожск';city.namePrepositional='Всеволожске';
+ for(const tariff of city.tariffs){tariff.serviceType='INTERNET';tariff.attributes={};}
+ const catalog=service.renderSource(source),resolved=catalog.cities[0];
+ const c=resolved.pages.find(p=>p.type==='CITY_SUPPORT').content;
+ assert.equal(resolved.tariffFacts.maxChannels,null);
+ assert.equal(c.faq.title,'Вопросы о техподдержке Дом.ру во Всеволожске');
+ assert.equal(c.faq.items.length,8);
+ assert.ok(c.faq.items[2].answer.startsWith(catalog.site.publicDisplay.supportHours));
+ const body=renderSupportBody(c,catalog.site,resolved).split('id="support-faq"').at(-1);
+ const preview=buildPreviewDocument(catalog,'/'+city.slug+'/tehpodderzhka').split('id="support-faq"').at(-1);
+ for(const item of c.faq.items){
+  assert.ok(body.includes(item.question));assert.ok(preview.includes(item.question));
+  for(const run of require('../apps/api/dist/support-rich-text').supportTextRuns(item.answer)){
+   if(run.target==='support-phone')continue;
+   assert.ok(body.includes(run.text));assert.ok(preview.includes(run.text));
+  }
+ }
+ assert.match(body,/href="\/lichnyy-kabinet-dom-ru"/);
+ assert.ok(body.includes('href="tel:+7'+catalog.site.supportPhone.replace(/\D/g,'').slice(-10)+'"'));
+ assert.doesNotMatch(body,/\{[A-Z_]+\}|каналов|максимальная скорость/);
 });
 test('SUPPORT rich text resolves variable values as text without creating new marks or link targets',()=>{
  const c=supportPageDefaults();c.introduction.first='Город: **{CITY_NAME}**';

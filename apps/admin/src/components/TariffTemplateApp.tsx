@@ -22,6 +22,7 @@ interface Preview {
   siteId: string; siteSlug: string; siteDomain: string | null; workingRevision: number; publishedRevision: number; publishedAt: string | null
   city: { slug: string; name: string; nameIn: string }
   tariff: { working: TariffRecord | null; published: TariffRecord | null }
+  seo: Record<Version, { title: string | null; h1: string } | null>
   variableDiagnostics: { working: Diagnostic | null; published: Diagnostic | null }
   related: { working: TariffRecord[]; published: TariffRecord[] }
 }
@@ -177,7 +178,14 @@ export function TariffTemplateApp({ apiUrl }: { apiUrl: string }) {
     try { const view = tariffView(row); return [{ slug: view.slug, name: view.name, speed: view.speed, price: view.price }] }
     catch { return [] }
   }), [preview, version])
-  const differences = useMemo(() => tariffPreviewDiff(preview?.tariff.working ?? null, preview?.tariff.published ?? null), [preview])
+  const differences = useMemo(() => {
+    const fields = tariffPreviewDiff(preview?.tariff.working ?? null, preview?.tariff.published ?? null)
+    if (preview?.seo.working && preview.seo.published) {
+      if (preview.seo.working.title !== preview.seo.published.title) fields.push("Title")
+      if (preview.seo.working.h1 !== preview.seo.published.h1) fields.push("H1")
+    }
+    return fields
+  }, [preview])
 
   if (state.status === "loading") return <div className="mx-auto max-w-7xl space-y-5 p-8" aria-busy="true"><Skeleton className="h-10 w-72" /><Skeleton className="h-96" /></div>
   if (state.status === "error") return <div className="mx-auto max-w-xl p-8"><Alert variant="destructive"><CircleAlert /><AlertTitle>Шаблоны недоступны</AlertTitle><AlertDescription>{state.message}</AlertDescription></Alert></div>
@@ -221,6 +229,7 @@ export function TariffTemplateApp({ apiUrl }: { apiUrl: string }) {
       {tariffTotal > 100 ? <p className="text-xs text-muted-foreground">Показаны первые 100 из {tariffTotal}; уточните поиск.</p> : null}
       {preview ? <div className="flex flex-wrap items-center gap-2"><span className="text-sm font-medium">Данные:</span><Button size="sm" variant={version === "working" ? "default" : "outline"} disabled={!preview.tariff.working} aria-pressed={version === "working"} onClick={() => setVersion("working")}>Рабочие</Button><Button size="sm" variant={version === "published" ? "default" : "outline"} disabled={!preview.tariff.published} aria-pressed={version === "published"} onClick={() => setVersion("published")}>Опубликованные</Button><span className="text-xs text-muted-foreground">Тариф обновлён: {date(selected?.updatedAt)}</span>{preview.tariff.working?.id ? <Button asChild size="sm" variant="outline"><a href={`/tariffs/edit?id=${encodeURIComponent(preview.tariff.working.id)}`}>Редактировать данные тарифа</a></Button> : null}</div> : null}
       {preview ? <div className="rounded-lg border bg-muted/30 p-4 text-sm"><strong>Отличия рабочих данных от опубликованных</strong><p className="mt-1 text-muted-foreground">{differences.length ? differences.join(" · ") : "Отличий в полях тарифа нет"}</p></div> : null}
+      {preview?.seo[version] ? <p className="text-sm break-words"><strong>Title</strong> · {preview.seo[version].title ?? "В снимке нет Title"}</p> : null}
       <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Размер предпросмотра">{(Object.entries(sizes) as Array<[Viewport, typeof frame]>).map(([key, item]) => { const Icon = item.icon; return <Button key={key} type="button" size="sm" variant={viewport === key ? "default" : "outline"} aria-pressed={viewport === key} onClick={() => setViewport(key)}><Icon data-icon="inline-start" />{item.label}</Button> })}</div>
       <p className="text-xs text-muted-foreground">Предпросмотр доступен только в админке. В нём работают выбор опций и расчёт цены; отправка заявки и переходы отключены.</p>
     </CardContent></Card>
@@ -239,6 +248,6 @@ export function TariffTemplateApp({ apiUrl }: { apiUrl: string }) {
     </CardContent></Card> : null}
     {loading ? <Card aria-busy="true"><CardContent className="p-6"><Skeleton className="h-[700px] w-full" /></CardContent></Card> : null}
     {rendered.error ? <Alert variant="destructive"><CircleAlert /><AlertTitle>Рабочие данные требуют исправления</AlertTitle><AlertDescription>{rendered.error}. Редактирование доступно в карточке тарифа; просмотр не меняет данные.</AlertDescription></Alert> : null}
-    {preview && rendered.view ? <Card className="overflow-hidden"><CardHeader className="border-b"><CardTitle>Предпросмотр: {rendered.view.name}</CardTitle><CardDescription>{selectedSite?.name} · {frame.label}{frame.width ? ` ${frame.width}px` : ""}. Структура соответствует программным блокам текущей версии приложения.</CardDescription></CardHeader><CardContent className="overflow-auto bg-muted p-4"><div className="mx-auto overflow-hidden rounded-lg border bg-white shadow-sm" style={{ width: frame.width ?? "100%", maxWidth: frame.width ? "none" : "100%" }}><TariffTemplateCanvas apiUrl={apiUrl} siteId={siteId} city={preview.city} tariff={rendered.view} related={related} version={version} compact={viewport === "mobile" || viewport === "tablet"} markedBlocks={markedBlocks} /></div></CardContent></Card> : null}
+    {preview && rendered.view ? <Card className="overflow-hidden"><CardHeader className="border-b"><CardTitle>Предпросмотр: {rendered.view.name}</CardTitle><CardDescription>{selectedSite?.name} · {frame.label}{frame.width ? ` ${frame.width}px` : ""}. Структура соответствует программным блокам текущей версии приложения.</CardDescription></CardHeader><CardContent className="overflow-auto bg-muted p-4"><div className="mx-auto overflow-hidden rounded-lg border bg-white shadow-sm" style={{ width: frame.width ?? "100%", maxWidth: frame.width ? "none" : "100%" }}><TariffTemplateCanvas apiUrl={apiUrl} siteId={siteId} city={preview.city} tariff={rendered.view} h1={preview.seo[version]?.h1 ?? rendered.view.name} related={related} version={version} compact={viewport === "mobile" || viewport === "tablet"} markedBlocks={markedBlocks} /></div></CardContent></Card> : null}
   </div></AdminShell>
 }

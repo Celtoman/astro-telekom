@@ -18,8 +18,9 @@
   .account-hero-row { display:grid; grid-template-columns:minmax(0,835.579fr) minmax(0,460.421fr); gap:64px; }
   .account-hero-row > .account-figure { width:360px; max-width:100%; justify-self:center; }
   .account-hero .home-action { align-self:flex-start; }
-  .account-toc { display:flex; flex-wrap:wrap; gap:8px; }
-  .account-toc a { display:flex; align-items:center; min-height:44px; padding:12px; border:1px solid #dcecf7; border-radius:14px; background:#eef8ff; font-size:14px; line-height:20px; font-weight:600; color:#18202a; text-decoration:none; }
+  .account-toc { display:flex; flex-wrap:wrap; gap:8px 6px; }
+  .account-toc a::before { content:''; position:absolute; inset:-5px -1px; }
+  .account-toc a { display:flex; align-items:center; position:relative; min-height:36px; padding:7px 8px; border:1px solid #dcecf7; border-radius:10px; background:#eef8ff; font-size:14px; line-height:20px; font-weight:600; color:#18202a; text-decoration:none; }
   .account-toc a:hover { background:#dcecf7; }
   .account-split { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:32px; align-items:start; }
   .account-registration { grid-template-columns:minmax(0,723.871fr) minmax(0,596.129fr); gap:40px; }
@@ -121,7 +122,6 @@
     .account-hero-row > .account-stack { gap:16px; }
     .account-panel, .account-menu-panel, .account-page #mobile { padding:20px; }
     .account-important { padding:20px; }
-    .account-toc a { padding:12px; }
     .account-swipe-hint { display:block; margin-bottom:12px!important; font-size:13px; line-height:20px; color:#526071; }
     .account-rail, .account-recovery-cards .account-rail { display:flex; flex-direction:row; align-items:stretch; gap:16px; overflow-x:auto; overscroll-behavior-x:contain; padding:0 0 8px; scrollbar-width:thin; }
     .account-rail > .account-card { flex:0 0 calc(100% - 32px); width:calc(100% - 32px); padding:24px; border:1px solid #dcecf7; border-radius:24px; }

@@ -1,5 +1,6 @@
 ---
 import { publicAsset } from '../data/public-asset';
+import { PARTNER_REL } from '../lib/link-policy.mjs';
 import type { CityView, SiteView } from '../data/site';
 import type { TariffView } from '../data/tariff-view';
 
@@ -174,7 +175,7 @@ const EntryContainer = presentation === 'dialog' ? 'dialog' : 'section';
       <section data-business-outcome="ALTERNATIVES_AVAILABLE" class="flow-scroll" hidden>
         <div class="result-address-summary"><p data-result-address></p><button class="flow-text-action" type="button" data-change-address>Изменить адрес</button></div><p>По этому адресу доступны другие провайдеры. Вы можете сравнить их тарифы на Tarifnik.ru.</p>
         <ul class="provider-list" data-provider-list></ul>
-        <a class="button" data-provider-action target="_blank" rel="noopener noreferrer sponsored">Посмотреть тарифы</a><p class="flow-small">Откроется сайт Tarifnik.ru</p>
+        <a class="button" data-provider-action target="_blank" rel={PARTNER_REL}>Посмотреть тарифы</a><p class="flow-small">Откроется сайт Tarifnik.ru</p>
         <button class="flow-text-action" type="button" data-change-address>Проверить другой адрес</button>
       </section>
 

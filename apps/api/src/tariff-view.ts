@@ -112,6 +112,7 @@ export interface TariffServiceView {
 }
 
 export interface TariffView {
+  sku?: string;
   slug: string;
   name: string;
   serviceType: TariffServiceType;
@@ -414,7 +415,11 @@ export function tariffView(tariff: Record<string, unknown>): TariffView {
   const televisionValue = serviceType === 'INTERNET_TV'
     ? `${tvChannels} каналов${hdChannels === null ? '' : `, ${hdChannels} HD`}`
     : 'ТВ не включено';
+  if (tariff.sku !== undefined && (!Number.isSafeInteger(tariff.sku) || Number(tariff.sku) < 100001)) {
+    throw new TariffViewError('Некорректный артикул тарифа', 'hero', 'sku');
+  }
   return {
+    ...(tariff.sku !== undefined ? { sku: String(tariff.sku) } : {}),
     slug,
     name,
     serviceType,

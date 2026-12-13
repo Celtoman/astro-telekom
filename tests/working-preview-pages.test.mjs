@@ -55,6 +55,24 @@ test('compact preview pages preserve the exact validated shell and selected-page
   }
 })
 
+test('tariff preview carries only the chosen Title and H1 while retaining the original name in breadcrumbs', () => {
+  const source = overviewSource()
+  const template = source.seoTemplates.find(row => row.kind === 'CITY_TARIFF_DETAIL')
+  const path = '/kazan/giga-300-tv'
+  template.titleTemplate = 'Мой Title {CITY_NAME_WITH_PREPOSITION}'
+  template.h1Template = 'Мой заголовок {TARIFF_NAME} {CITY_NAME_WITH_PREPOSITION}'
+  const catalog = new SiteCatalogService({}).renderSource(source)
+  const page = workingPreviewPage(api('working-preview-model').prepareWorkingPreviewCatalog(catalog), path)
+  const name = catalog.cities.find(city => city.slug === 'kazan').tariffs.find(item => item.slug === 'giga-300-tv').name
+  const html = buildPreviewDocument(page, path)
+  assert.deepEqual(Object.keys(page.seoByPath), [path])
+  assert.ok(html.includes('<title>Мой Title в Казани — предпросмотр</title>'))
+  assert.ok(html.includes('<h1>Мой заголовок ' + name + ' в Казани</h1>'))
+  assert.ok(html.includes('<span>' + name + '</span></nav>'))
+  delete page.seoByPath
+  assert.ok(buildPreviewDocument(page, path).includes('<h1>' + name + '</h1>'))
+})
+
 test('preview options expose every canonical city route through pages and exact URL search', async () => {
   const source = overviewSource()
   const { id } = source.site

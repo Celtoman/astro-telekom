@@ -10,7 +10,7 @@ type VariableType = 'text' | 'number' | 'phone' | 'date';
 type VariableScope = 'SITE' | 'CITY' | 'TARIFF';
 type VariableCode =
   | 'CONNECTION_PHONE' | 'SUPPORT_PHONE' | 'CORPORATE_PHONE' | 'PROVIDER_NAME'
-  | 'CITY_NAME' | 'CITY_NAME_GENITIVE' | 'CITY_NAME_PREPOSITIONAL'
+  | 'CITY_NAME' | 'CITY_NAME_GENITIVE' | 'CITY_NAME_PREPOSITIONAL' | 'CITY_NAME_WITH_PREPOSITION'
   | 'TARIFF_NAME' | 'TARIFF_SPEED' | 'TARIFF_PRICE' | 'TARIFF_CHANNELS' | 'YEAR'
   | 'CONNECTION_HOURS' | 'SUPPORT_HOURS' | 'ONLINE_APPLICATIONS_HOURS' | 'CALLBACK_WITHIN_MINUTES'
   | 'CITY_MIN_PRICE' | 'CITY_MAX_SPEED' | 'CITY_MAX_CHANNELS';
@@ -44,7 +44,7 @@ const ROUTER_VARIABLE_FIELDS = homeVariableFields(ROUTER_PAGE_SCHEMA, '', 'Page.
 const SPEED_TEST_VARIABLE_FIELDS = homeVariableFields(SPEED_TEST_PAGE_SCHEMA, '', 'Page.content');
 const SUPPORT_VARIABLE_FIELDS = [...homeVariableFields(SUPPORT_PAGE_SCHEMA, '', 'Page.content'), ...homeVariableFields(SUPPORT_PAGE_SCHEMA, '', 'PageTemplateBlock.data')];
 const TARIFF_FIELDS = ['Tariff.promoText'];
-const SEO_TEMPLATE_FIELDS = ['SeoTemplate.titleTemplate', 'SeoTemplate.descriptionTemplate', 'SeoTemplate.ogTitleTemplate', 'SeoTemplate.ogDescriptionTemplate'];
+const SEO_TEMPLATE_FIELDS = ['SeoTemplate.titleTemplate', 'SeoTemplate.h1Template', 'SeoTemplate.descriptionTemplate', 'SeoTemplate.ogTitleTemplate', 'SeoTemplate.ogDescriptionTemplate'];
 const SITE_CONTEXTS = ['Общая страница', 'Городская страница', 'Тариф'];
 const CITY_CONTEXTS = ['Городская страница', 'Тариф'];
 const TARIFF_CONTEXTS = ['Тариф'];
@@ -57,6 +57,7 @@ const DEFINITIONS: readonly VariableDefinition[] = [
   { code: 'CITY_NAME', type: 'text', source: 'City.name', scope: 'CITY', name: 'Город', description: 'Название выбранного города в именительном падеже.', example: 'Казань', status: 'ACTIVE', allowedContexts: CITY_CONTEXTS, allowedFields: [...PAGE_FIELDS, ...TARIFF_FIELDS, ...SEO_TEMPLATE_FIELDS] },
   { code: 'CITY_NAME_GENITIVE', type: 'text', source: 'City.nameGenitive', scope: 'CITY', name: 'Город в родительном падеже', description: 'Форма выбранного города для фраз «жители Казани».', example: 'Казани', status: 'ACTIVE', allowedContexts: CITY_CONTEXTS, allowedFields: [...PAGE_FIELDS, ...TARIFF_FIELDS, ...SEO_TEMPLATE_FIELDS] },
   { code: 'CITY_NAME_PREPOSITIONAL', type: 'text', source: 'City.namePrepositional', scope: 'CITY', name: 'Город в предложном падеже', description: 'Форма выбранного города для фраз «в Казани».', example: 'Казани', status: 'ACTIVE', allowedContexts: CITY_CONTEXTS, allowedFields: [...PAGE_FIELDS, ...TARIFF_FIELDS, ...SEO_TEMPLATE_FIELDS] },
+  { code: 'CITY_NAME_WITH_PREPOSITION', type: 'text', source: 'City.namePrepositional', scope: 'CITY', name: 'Город с предлогом', description: 'Город в предложном падеже с «в» или «во». Дописывать предлог перед переменной не нужно.', example: 'во Всеволожске', status: 'ACTIVE', allowedContexts: CITY_CONTEXTS, allowedFields: [...PAGE_FIELDS, ...TARIFF_FIELDS, ...SEO_TEMPLATE_FIELDS] },
   { code: 'TARIFF_NAME', type: 'text', source: 'Tariff.name', scope: 'TARIFF', name: 'Название тарифа', description: 'Название выбранного тарифа.', example: 'Гига 500', status: 'ACTIVE', allowedContexts: TARIFF_CONTEXTS, allowedFields: [...TARIFF_FIELDS, ...SEO_TEMPLATE_FIELDS] },
   { code: 'TARIFF_SPEED', type: 'number', source: 'Tariff.speed', scope: 'TARIFF', name: 'Скорость тарифа', description: 'Скорость без единицы измерения.', example: '500', status: 'ACTIVE', allowedContexts: TARIFF_CONTEXTS, allowedFields: [...TARIFF_FIELDS, ...SEO_TEMPLATE_FIELDS] },
   { code: 'TARIFF_PRICE', type: 'number', source: 'Tariff.effectivePrice', scope: 'TARIFF', name: 'Цена тарифа', description: 'Промо-цена при наличии, иначе стандартная цена; без валюты.', example: '599', status: 'ACTIVE', allowedContexts: TARIFF_CONTEXTS, allowedFields: [...TARIFF_FIELDS, ...SEO_TEMPLATE_FIELDS] },
@@ -124,6 +125,14 @@ function sourceValue(code: VariableCode, context: VariableContext): unknown {
     case 'CITY_NAME': return context.city?.name;
     case 'CITY_NAME_GENITIVE': return context.city?.nameGenitive;
     case 'CITY_NAME_PREPOSITIONAL': return context.city?.namePrepositional;
+    case 'CITY_NAME_WITH_PREPOSITION': {
+      const name = context.city?.namePrepositional;
+      if (typeof name !== 'string') return name;
+      const city = name.trim().replace(/^во?\s+/iu, '');
+      if (!city) return '';
+      // Перед сочетанием «в» или «ф» с согласной: во Всеволожске, во Фролах.
+      return (/^[вф][бвгджзйклмнпрстфхцчшщ]/iu.test(city) ? 'во ' : 'в ') + city;
+    }
     case 'CITY_MIN_PRICE': return context.city?.tariffFacts?.minPrice;
     case 'CITY_MAX_SPEED': return context.city?.tariffFacts?.maxSpeed;
     case 'CITY_MAX_CHANNELS': return context.city?.tariffFacts?.maxChannels;

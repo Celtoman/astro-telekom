@@ -13,6 +13,10 @@ test('immutable ADDRESS snapshot builds every city, SEO, FLOW2, shared cards and
   const { ADDRESS_PAGE_SLUG } = require('../apps/api/dist/address-page-model.js');
   const { defaultTariffDetailContent } = require('../apps/api/dist/tariff-detail-content.js');
   const source = addressPageSource();
+  Object.assign(source.seoTemplates.find(template => template.kind === 'CITY_TARIFF_DETAIL'), {
+    titleTemplate: 'Тариф {PROVIDER_NAME} {TARIFF_NAME} {CITY_NAME_WITH_PREPOSITION} — цена и подключение',
+    h1Template: 'Тариф {TARIFF_NAME} от {PROVIDER_NAME} {CITY_NAME_WITH_PREPOSITION}',
+  });
   const content = structuredClone(defaultTariffDetailContent);
   content.texts.relatedTitle = 'Другие тарифы с интернетом и ТВ';
   source.pageTemplates.push({ kind: 'CITY_TARIFF_DETAIL', content, blocks: [] });
@@ -41,6 +45,9 @@ test('immutable ADDRESS snapshot builds every city, SEO, FLOW2, shared cards and
     }
     const detail = await readFile(join(directory, 'kazan', lesta.slug, 'index.html'), 'utf8');
     assert.equal((detail.match(/<h1\b/g) || []).length, 1);
+    assert.ok(detail.includes(`<title>Тариф Дом.ру ${lesta.name} в Казани — цена и подключение</title>`));
+    assert.ok(detail.includes(`<h1>Тариф ${lesta.name} от Дом.ру в Казани</h1>`));
+    assert.ok(detail.includes(`<li aria-current="page">${lesta.name}</li>`));
     assert.match(detail, /data-game-code="lesta"/);
     assert.match(detail, /Условия подключения для Казани\./);
     assert.match(detail, /data-quote-context-id="tariff-kazan-gamer-300-tv"/);

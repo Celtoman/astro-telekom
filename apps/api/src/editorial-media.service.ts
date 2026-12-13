@@ -5,6 +5,7 @@ import { Prisma } from '../generated';
 import { PrismaService } from './prisma.service';
 import { SITE_IMAGE_WIDTHS, type SiteImageProfile, inspectEditorialImage, mediaHash, mediaCropKey, renderEditorialImage, safeMediaPath, type MediaDerivatives, type MediaVariant } from './editorial-media';
 import type { MediaUse } from './news-types';
+import { isTariffImageSize, TARIFF_IMAGE_ERROR } from './site-media-placements';
 import { mediaFilename, originalMediaFilename, type MediaPurpose } from './media-library-model';
 
 const READY_ASSET_BATCH_SIZE = 256;
@@ -113,6 +114,9 @@ export class EditorialMediaService {
   }
   async prepareUse(siteId: string, use: MediaUse, kind: 'body'|'cover'|'social', profile?: SiteImageProfile) {
     const asset = await this.get(siteId,use.assetId);
+    if (profile === 'tariff' && (use.crop || kind !== 'body' || !isTariffImageSize(asset))) {
+      throw new BadRequestException(TARIFF_IMAGE_ERROR);
+    }
     if (!use.crop && !profile) return asset;
     const key = mediaCropKey(kind,use.crop,profile);
     // A transaction avoids concurrent crops losing each other's immutable variants.

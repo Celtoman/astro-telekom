@@ -51,6 +51,33 @@ test('SEO templates resolve exactly once per Release 1 route with city and tarif
   assert.deepEqual(result.warnings, []);
 });
 
+test('tariff H1 resolves separately, tracks its template and variable inputs in cache and preserves historical metadata', () => {
+  const { resolveSeoTemplates, SeoRouteCache } = seoModule();
+  const data = input(), cache = new SeoRouteCache(), tariff = data.templates.at(-1);
+  const preview = () => resolveSeoTemplates(data, cache).byPath['/kazan/giga'];
+  assert.equal(Object.hasOwn(preview(), 'h1'), false);
+  tariff.titleTemplate = 'Тариф {PROVIDER_NAME} {TARIFF_NAME} {CITY_NAME_WITH_PREPOSITION} — цена и подключение';
+  tariff.h1Template = 'Тариф {TARIFF_NAME} от {PROVIDER_NAME} {CITY_NAME_WITH_PREPOSITION}';
+  assert.equal(preview().title, 'Тариф Дом.ру Гига в Казани — цена и подключение');
+  assert.equal(preview().h1, 'Тариф Гига от Дом.ру в Казани');
+  assert.equal(preview().ogTitle, preview().title);
+  tariff.h1Template = 'Доступен жителям {CITY_NAME_GENITIVE}';
+  assert.throws(preview, /CITY_NAME_GENITIVE.*seo.h1/);
+  data.cities[0].nameGenitive = 'Казани';
+  assert.equal(preview().h1, 'Доступен жителям Казани');
+  data.cities[0].nameGenitive = 'Перми';
+  assert.equal(preview().h1, 'Доступен жителям Перми');
+  tariff.h1Template = ' ';
+  assert.throws(preview, /seo.h1/);
+  tariff.h1Template = '{CITY_NAME_WITH_PREPOSITION}';
+  tariff.titleTemplate = 'Свой заголовок';
+  data.templates.find(t=>t.kind==='CITY_HOME').titleTemplate='Город';
+  data.templates.find(t=>t.kind==='CITY_HOME').descriptionTemplate='Описание';
+  data.cities[0].namePrepositional = null;
+  assert.throws(preview, /CITY_NAME_WITH_PREPOSITION.*seo.h1/);
+  assert.equal(data.cities[0].tariffs[0].name, 'Гига');
+});
+
 test('SEO publication rejects missing templates, wrong context, empty sources and unresolved placeholders', () => {
   const { resolveSeoTemplates } = seoModule();
   const missing = input();
@@ -276,6 +303,36 @@ test('SEO template update is guarded by the site revision and creates one attrib
   }, 'admin-1'), /ревизи|верси/i);
 });
 
+test('SEO editor limits H1 to tariffs and preserves an authored H1 on older requests', async () => {
+  const { SeoTemplateService } = require('../apps/api/dist/seo-template.service.js');
+  const { publicationChangeSummary } = require('../apps/api/dist/publication-change-summary.js');
+  const kind = 'CITY_TARIFF_DETAIL', siteId = 'site';
+  const row = { ...templates().at(-1), id: 'template', siteId, h1Template: 'Прежний заголовок' };
+  const revisions = [];
+  const tx = {
+    site: { findUnique: async () => ({ id: siteId, workingRevision: revisions.length, publishedRevision: 0 }) },
+    seoTemplate: {
+      findUnique: async () => ({ ...row }),
+      update: async ({ data }) => ({ ...Object.assign(row, data) }),
+    },
+  };
+  const service = new SeoTemplateService({ $transaction: async cb => cb(tx) }, {
+    recordWorkingRevision: async (_, revision) => ({ siteRevision: revisions.push(revision) }),
+  });
+  const body = { expectedWorkingRevision: 0, ...templates().at(-1) };
+  for (const h1Template of [null, 1, ' ', 'a'.repeat(1001), '{UNKNOWN_CODE}']) {
+    await assert.rejects(service.update(siteId, kind, { ...body, h1Template }), error => error.getStatus() === 400);
+  }
+  await assert.rejects(service.update(siteId, 'CITY_HOME', { ...body, h1Template: 'Город' }), /только для страниц тарифов/);
+  assert.equal(revisions.length, 0);
+  const h1Template = 'Тариф {TARIFF_NAME} {CITY_NAME_WITH_PREPOSITION}';
+  const saved = await service.update(siteId, kind, { ...body, h1Template: '  ' + h1Template + '  ' });
+  assert.equal(saved.h1Template, h1Template);
+  assert.deepEqual(publicationChangeSummary(revisions[0]).textChanges, [{ label: 'H1', before: 'Прежний заголовок', after: h1Template }]);
+  const older = await service.update(siteId, kind, { ...body, expectedWorkingRevision: 1, titleTemplate: 'Новое название' });
+  assert.equal(older.h1Template, h1Template);
+});
+
 test('SEO editor rejects invalid variable codes in every text field before starting a write', async () => {
   const { SeoTemplateService } = require('../apps/api/dist/seo-template.service.js');
   let transactions = 0;
@@ -444,6 +501,27 @@ function seoContinuationFixture(t) {
   };
   return { service: new SeoTemplateService(store, publications), state, store, publications, working, published, warning };
 }
+
+test('SEO tariff review filters cities without changing the full noindex count or leaking other routes', async t => {
+  const { service, state } = seoContinuationFixture(t);
+  const kind = 'CITY_TARIFF_DETAIL', target = '/kazan/giga';
+  state.catalog.routes = [target, '/perm/giga', '/perm/other'].map(path => ({ id: kind, path }));
+  state.catalog.seoByPath[target] = { h1: 'Новый H1' };
+  state.publishedCatalog.seoByPath[target] = { h1: 'Опубликованный H1' };
+  const base = { kind, workingRevision: 8, page: 1 };
+  const { reviewId, citySlugs } = await service.review('site', { ...base, startReview: true });
+  assert.deepEqual(citySlugs, ['kazan', 'perm']);
+  const query = { ...base, citySlug: 'kazan', reviewId };
+  const result = await service.review('site', query);
+  assert.deepEqual(result.routes, [target]);
+  assert.equal(result.total, 3);
+  assert.equal(result.filteredTotal, 1);
+  assert.equal(result.detail.working.h1, 'Новый H1');
+  assert.equal(result.detail.published.h1, 'Опубликованный H1');
+  await assert.rejects(service.review('site', { ...query, path: '/perm/giga' }), error => error.getStatus() === 404);
+  await assert.rejects(service.review('site', { ...query, citySlug: '../other' }), error => error.getStatus() === 400);
+  assert.equal(state.renders, 1);
+});
 
 test('explicit SEO review computes once and returns identical pages/details from one revision', async t => {
   const { service, state, working, published, warning } = seoContinuationFixture(t);

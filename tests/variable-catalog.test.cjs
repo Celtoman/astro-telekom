@@ -43,7 +43,7 @@ test('usage navigation opens only editable Hero fields, keeps site context and p
 test('registry exposes immutable operator metadata for every implemented code', () => {
   const { listVariableDefinitions } = api('variable-registry');
   const definitions = listVariableDefinitions();
-  assert.equal(definitions.length, 19);
+  assert.equal(definitions.length, 20);
   for (const definition of definitions) {
     assert.match(definition.name, /\S/);
     assert.match(definition.description, /\S/);
@@ -52,7 +52,7 @@ test('registry exposes immutable operator metadata for every implemented code', 
     assert.ok(definition.allowedContexts.length > 0);
     assert.ok(definition.allowedFields.length > 0);
   }
-  assert.deepEqual(definitions.find((item) => item.code === 'TARIFF_PRICE').allowedFields, ['Tariff.promoText', 'SeoTemplate.titleTemplate', 'SeoTemplate.descriptionTemplate', 'SeoTemplate.ogTitleTemplate', 'SeoTemplate.ogDescriptionTemplate']);
+  assert.deepEqual(definitions.find((item) => item.code === 'TARIFF_PRICE').allowedFields, ['Tariff.promoText', 'SeoTemplate.titleTemplate', 'SeoTemplate.h1Template', 'SeoTemplate.descriptionTemplate', 'SeoTemplate.ogTitleTemplate', 'SeoTemplate.ogDescriptionTemplate']);
   assert.ok(definitions.find((item) => item.code === 'PROVIDER_NAME').allowedFields.includes('SeoTemplate.ogDescriptionTemplate'));
   assert.ok(definitions.every((item) => !item.allowedFields.includes('SeoTemplate.ogImageUrl')));
 });
@@ -83,7 +83,7 @@ test('catalog view compares selected city and tariff working/published values an
   const view = buildVariableCatalogView({ siteId: 'site-1', workingRevision: 8, publishedRevision: 7, working, published, cityId: 'city-1', tariffId: 'tariff-1' });
   assert.equal(view.cities[0].id, 'city-1');
   assert.equal(view.tariffs[0].id, 'tariff-1');
-  assert.equal(view.items.length, 19);
+  assert.equal(view.items.length, 20);
   const phone = view.items.find((item) => item.code === 'CONNECTION_PHONE');
   assert.deepEqual([phone.working.value, phone.published.value, phone.changed], ['+7 (800) 555-72-44', '+7 (800) 555-35-35', true]);
   assert.equal(phone.workingUsages.length, 1);
@@ -156,7 +156,7 @@ test('admin exposes a lightweight guarded variable definition list without build
   const { AdminVariableCatalogController } = api('admin-variable-catalog.controller');
   const controller = new AdminVariableCatalogController({ getVariableContext: () => assert.fail('preview must not run') }, { list: () => assert.fail('usage scan must not run') });
   const definitions = controller.definitions();
-  assert.equal(definitions.length, 19);
+  assert.equal(definitions.length, 20);
   assert.ok(definitions.find((item) => item.code === 'CITY_NAME').allowedFields.includes('SeoTemplate.titleTemplate'));
   assert.equal(Reflect.getMetadata('path', AdminVariableCatalogController.prototype.definitions), 'definitions');
   assert.ok(Reflect.getMetadata('__guards__', AdminVariableCatalogController)?.length);
@@ -224,6 +224,7 @@ test('working usage scan includes authored SEO and OG templates once per field w
     seoTemplate: { findMany: async () => [
       { id: 'seo-city', kind: 'CITY_HOME', titleTemplate: 'Интернет {CITY_NAME}', descriptionTemplate: 'Оператор {PROVIDER_NAME}', ogTitleTemplate: '{CITY_NAME}', ogDescriptionTemplate: null },
       { id: 'seo-home', kind: 'HOME', titleTemplate: 'Дом.ру', descriptionTemplate: 'Без переменных', ogTitleTemplate: '', ogDescriptionTemplate: '{PROVIDER_NAME}' },
+      { id: 'seo-tariff', kind: 'CITY_TARIFF_DETAIL', titleTemplate: 'Тариф', h1Template: 'Тариф {CITY_NAME_WITH_PREPOSITION}', descriptionTemplate: 'Описание' },
     ] },
   };
   const service = new WorkingVariableUsagesService({ $transaction: async (callback) => callback(transaction) });
@@ -233,6 +234,7 @@ test('working usage scan includes authored SEO and OG templates once per field w
     { code: 'PROVIDER_NAME', path: 'seoTemplates[CITY_HOME].descriptionTemplate', entityType: 'SEO_TEMPLATE', entityId: 'seo-city', editorHref: '/seo/templates?kind=CITY_HOME' },
     { code: 'CITY_NAME', path: 'seoTemplates[CITY_HOME].ogTitleTemplate', entityType: 'SEO_TEMPLATE', entityId: 'seo-city', editorHref: '/seo/templates?kind=CITY_HOME' },
     { code: 'PROVIDER_NAME', path: 'seoTemplates[HOME].ogDescriptionTemplate', entityType: 'SEO_TEMPLATE', entityId: 'seo-home', editorHref: '/seo/templates?kind=HOME' },
+    { code: 'CITY_NAME_WITH_PREPOSITION', path: 'seoTemplates[CITY_TARIFF_DETAIL].h1Template', entityType: 'SEO_TEMPLATE', entityId: 'seo-tariff', editorHref: '/seo/templates?kind=CITY_TARIFF_DETAIL' },
   ]);
 });
 

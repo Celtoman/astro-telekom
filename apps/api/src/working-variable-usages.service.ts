@@ -64,7 +64,7 @@ export class WorkingVariableUsagesService {
         transaction.seoTemplate.findMany({
           where: { siteId },
           orderBy: { kind: 'asc' },
-          select: { id: true, kind: true, titleTemplate: true, descriptionTemplate: true, ogTitleTemplate: true, ogDescriptionTemplate: true },
+          select: { id: true, kind: true, titleTemplate: true, h1Template: true, descriptionTemplate: true, ogTitleTemplate: true, ogDescriptionTemplate: true },
         }),
       ]);
       const usages: VariableUsage[] = [];

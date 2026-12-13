@@ -32,7 +32,7 @@ const ordered = [...cities].sort((a, b) => a.name.localeCompare(b.name, 'ru'));
       </form>
       <div class="popular-cities">{[popular.slice(0, 4), popular.slice(4)].map((row, rowIndex) => <div class="popular-row">{row.map(city => <a class="popular-city" href={publicHtmlPath(city.slug)} data-hero-city-choice data-city-id={city.id || city.slug} data-city-slug={city.slug} data-city-name={city.name}><span class="chip-surface"><span class="city-chip-label" data-label={city.name}><span>{city.name}</span></span></span></a>)}{rowIndex === 1 && <a class="all-cities-link" href="/goroda-obsluzhivaniya" data-city-choice-trigger aria-haspopup="dialog" aria-controls="site-city-picker">{data.allCitiesText}</a>}</div>)}</div>
     </div>
-    <ol class="city-steps">{data.steps.map((step: { title: string; text: string }, index: number) => <li><div class="icon-circle"><picture><source media="(max-width: 620px)" srcset={publicAsset(`/images/figma/hero1d-mobile-imgicon${index || ''}.svg`)} /><source media="(max-width: 1100px)" srcset={publicAsset(`/images/figma/hero1d-tablet-imgicon${index || ''}.svg`)} /><img src={publicAsset(`/images/figma/hero1d-desktop-imgicon${index || ''}.svg`)} alt="" /></picture></div><div class="step-copy"><span class="step-number">0{index + 1}</span><h2>{step.title}</h2><p>{step.text}</p></div></li>)}</ol>
+    <ol class="city-steps">{data.steps.map((step: { title: string; text: string }, index: number) => <li><div class="icon-circle"><picture><source media="(max-width: 620px)" srcset={publicAsset(`/images/figma/hero1d-mobile-imgicon${index || ''}.svg`)} /><source media="(max-width: 1100px)" srcset={publicAsset(`/images/figma/hero1d-tablet-imgicon${index || ''}.svg`)} /><img src={publicAsset(`/images/figma/hero1d-desktop-imgicon${index || ''}.svg`)} alt="" /></picture></div><div class="step-copy"><span class="step-number">0{index + 1}</span><strong class="step-title">{step.title}</strong><p>{step.text}</p></div></li>)}</ol>
   </div></div>
 </section>
 <script>
@@ -81,7 +81,7 @@ const ordered = [...cities].sort((a, b) => a.name.localeCompare(b.name, 'ru'));
   .icon-circle img { display: block; }
   .step-copy { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
   .step-number { color: #1769aa; font-size: 14px; line-height: 20px; font-weight: 600; }
-  h2 { margin: 0; color: #18202a; font-size: 20px; line-height: 25px; letter-spacing: -.2px; font-weight: 700; }
+  .step-title { display: block; margin: 0; color: #18202a; font-size: 20px; line-height: 25px; letter-spacing: -.2px; font-weight: 700; }
   .step-copy p { white-space: pre-line; margin: 0; color: #526071; font-size: 16px; line-height: 24px; }
   [hidden] { display: none !important; }
   @media (min-width: 1101px) and (max-width: 1300px) { .hero-copy { width: 58%; } .city-steps { padding-left: 24px; } .city-steps li { gap: 16px; } }
@@ -98,7 +98,8 @@ const ordered = [...cities].sort((a, b) => a.name.localeCompare(b.name, 'ru'));
     .general-home-hero { padding-top: 16px; }
     .hero-card { padding: 16px; }
     .hero-copy { gap: 16px; }
-    .popular-cities { flex-direction: row; flex-wrap: wrap; gap: 4px 8px; }
+    .popular-cities { flex-direction: row; flex-wrap: wrap; gap: 4px 6px; }
+    .chip-surface { padding-inline: 8px; }
     .popular-row { display: contents; }
     h1 { font-size: 28px; line-height: 33px; letter-spacing: -1.5px; }
     .city-search-row { grid-template-columns: 1fr; }

@@ -13,7 +13,7 @@
   }
   .tariff-detail .tariff-detail-width { width: min(1360px, calc(100% - 80px)); margin-inline: auto; min-width: 0; }
   .tariff-detail :is(h1, h2, h3, p, ul, ol, dl, dd, fieldset) { margin: 0; }
-  .tariff-detail :is(h1, h2, h3, p, dt, dd, label) { overflow-wrap: anywhere; }
+  .tariff-detail :is(h1, h2, h3, p, dt, dd, label, .tariff-payment-title) { overflow-wrap: anywhere; }
   .tariff-detail :is(ul, ol) { padding: 0; list-style: none; }
   .tariff-detail :is(button, a, input):focus-visible { outline: 3px solid #1769aa; outline-offset: 3px; }
   .tariff-detail h1 { font-size: 48px; font-weight: 800; line-height: 1.05; letter-spacing: -.05em; }
@@ -79,7 +79,7 @@
   .tariff-inline-payments, .tariff-compact-one-time { display: none; }
   .tariff-charge-group { display: grid; gap: 8px; padding: 12px 14px; border: 1px solid var(--tariff-border); border-radius: 14px; background: #fff; }
   .tariff-payment-label, .tariff-charge-list > div { display: flex; justify-content: space-between; gap: 4px 12px; }
-  .tariff-payment-label h3, .tariff-payment-label strong { font-size: 16px; line-height: 22px; font-weight: 700; }
+  .tariff-payment-title, .tariff-payment-label strong { font-size: 16px; line-height: 22px; font-weight: 700; }
   .tariff-payment-label strong, .tariff-charge-list dd { text-align: end; }
   .tariff-charge-list { display: grid; gap: 4px; font-size: 14px; line-height: 20px; }
   .tariff-charge-list dt { min-width: 0; }

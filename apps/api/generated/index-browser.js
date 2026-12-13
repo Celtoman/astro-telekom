@@ -158,6 +158,7 @@ exports.Prisma.SeoTemplateScalarFieldEnum = {
   id: 'id',
   siteId: 'siteId',
   kind: 'kind',
+  h1Template: 'h1Template',
   titleTemplate: 'titleTemplate',
   descriptionTemplate: 'descriptionTemplate',
   indexState: 'indexState',
@@ -455,6 +456,7 @@ exports.Prisma.PageBlockScalarFieldEnum = {
 
 exports.Prisma.TariffScalarFieldEnum = {
   id: 'id',
+  sku: 'sku',
   providerId: 'providerId',
   cityId: 'cityId',
   name: 'name',

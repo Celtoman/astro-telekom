@@ -9551,6 +9551,7 @@ export namespace Prisma {
     id: string | null
     siteId: string | null
     kind: $Enums.SeoTemplateKind | null
+    h1Template: string | null
     titleTemplate: string | null
     descriptionTemplate: string | null
     indexState: $Enums.SeoIndexState | null
@@ -9565,6 +9566,7 @@ export namespace Prisma {
     id: string | null
     siteId: string | null
     kind: $Enums.SeoTemplateKind | null
+    h1Template: string | null
     titleTemplate: string | null
     descriptionTemplate: string | null
     indexState: $Enums.SeoIndexState | null
@@ -9579,6 +9581,7 @@ export namespace Prisma {
     id: number
     siteId: number
     kind: number
+    h1Template: number
     titleTemplate: number
     descriptionTemplate: number
     indexState: number
@@ -9595,6 +9598,7 @@ export namespace Prisma {
     id?: true
     siteId?: true
     kind?: true
+    h1Template?: true
     titleTemplate?: true
     descriptionTemplate?: true
     indexState?: true
@@ -9609,6 +9613,7 @@ export namespace Prisma {
     id?: true
     siteId?: true
     kind?: true
+    h1Template?: true
     titleTemplate?: true
     descriptionTemplate?: true
     indexState?: true
@@ -9623,6 +9628,7 @@ export namespace Prisma {
     id?: true
     siteId?: true
     kind?: true
+    h1Template?: true
     titleTemplate?: true
     descriptionTemplate?: true
     indexState?: true
@@ -9710,6 +9716,7 @@ export namespace Prisma {
     id: string
     siteId: string
     kind: $Enums.SeoTemplateKind
+    h1Template: string | null
     titleTemplate: string
     descriptionTemplate: string
     indexState: $Enums.SeoIndexState
@@ -9741,6 +9748,7 @@ export namespace Prisma {
     id?: boolean
     siteId?: boolean
     kind?: boolean
+    h1Template?: boolean
     titleTemplate?: boolean
     descriptionTemplate?: boolean
     indexState?: boolean
@@ -9756,6 +9764,7 @@ export namespace Prisma {
     id?: boolean
     siteId?: boolean
     kind?: boolean
+    h1Template?: boolean
     titleTemplate?: boolean
     descriptionTemplate?: boolean
     indexState?: boolean
@@ -9771,6 +9780,7 @@ export namespace Prisma {
     id?: boolean
     siteId?: boolean
     kind?: boolean
+    h1Template?: boolean
     titleTemplate?: boolean
     descriptionTemplate?: boolean
     indexState?: boolean
@@ -9786,6 +9796,7 @@ export namespace Prisma {
     id?: boolean
     siteId?: boolean
     kind?: boolean
+    h1Template?: boolean
     titleTemplate?: boolean
     descriptionTemplate?: boolean
     indexState?: boolean
@@ -9796,7 +9807,7 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type SeoTemplateOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "siteId" | "kind" | "titleTemplate" | "descriptionTemplate" | "indexState" | "ogTitleTemplate" | "ogDescriptionTemplate" | "ogImageUrl" | "createdAt" | "updatedAt", ExtArgs["result"]["seoTemplate"]>
+  export type SeoTemplateOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "siteId" | "kind" | "h1Template" | "titleTemplate" | "descriptionTemplate" | "indexState" | "ogTitleTemplate" | "ogDescriptionTemplate" | "ogImageUrl" | "createdAt" | "updatedAt", ExtArgs["result"]["seoTemplate"]>
   export type SeoTemplateInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     site?: boolean | SiteDefaultArgs<ExtArgs>
   }
@@ -9816,6 +9827,7 @@ export namespace Prisma {
       id: string
       siteId: string
       kind: $Enums.SeoTemplateKind
+      h1Template: string | null
       titleTemplate: string
       descriptionTemplate: string
       indexState: $Enums.SeoIndexState
@@ -10251,6 +10263,7 @@ export namespace Prisma {
     readonly id: FieldRef<"SeoTemplate", 'String'>
     readonly siteId: FieldRef<"SeoTemplate", 'String'>
     readonly kind: FieldRef<"SeoTemplate", 'SeoTemplateKind'>
+    readonly h1Template: FieldRef<"SeoTemplate", 'String'>
     readonly titleTemplate: FieldRef<"SeoTemplate", 'String'>
     readonly descriptionTemplate: FieldRef<"SeoTemplate", 'String'>
     readonly indexState: FieldRef<"SeoTemplate", 'SeoIndexState'>
@@ -34903,6 +34916,7 @@ export namespace Prisma {
   }
 
   export type TariffAvgAggregateOutputType = {
+    sku: number | null
     standardPrice: Decimal | null
     promoPrice: Decimal | null
     speed: number | null
@@ -34910,6 +34924,7 @@ export namespace Prisma {
   }
 
   export type TariffSumAggregateOutputType = {
+    sku: number | null
     standardPrice: Decimal | null
     promoPrice: Decimal | null
     speed: number | null
@@ -34918,6 +34933,7 @@ export namespace Prisma {
 
   export type TariffMinAggregateOutputType = {
     id: string | null
+    sku: number | null
     providerId: string | null
     cityId: string | null
     name: string | null
@@ -34942,6 +34958,7 @@ export namespace Prisma {
 
   export type TariffMaxAggregateOutputType = {
     id: string | null
+    sku: number | null
     providerId: string | null
     cityId: string | null
     name: string | null
@@ -34966,6 +34983,7 @@ export namespace Prisma {
 
   export type TariffCountAggregateOutputType = {
     id: number
+    sku: number
     providerId: number
     cityId: number
     name: number
@@ -34992,6 +35010,7 @@ export namespace Prisma {
 
 
   export type TariffAvgAggregateInputType = {
+    sku?: true
     standardPrice?: true
     promoPrice?: true
     speed?: true
@@ -34999,6 +35018,7 @@ export namespace Prisma {
   }
 
   export type TariffSumAggregateInputType = {
+    sku?: true
     standardPrice?: true
     promoPrice?: true
     speed?: true
@@ -35007,6 +35027,7 @@ export namespace Prisma {
 
   export type TariffMinAggregateInputType = {
     id?: true
+    sku?: true
     providerId?: true
     cityId?: true
     name?: true
@@ -35031,6 +35052,7 @@ export namespace Prisma {
 
   export type TariffMaxAggregateInputType = {
     id?: true
+    sku?: true
     providerId?: true
     cityId?: true
     name?: true
@@ -35055,6 +35077,7 @@ export namespace Prisma {
 
   export type TariffCountAggregateInputType = {
     id?: true
+    sku?: true
     providerId?: true
     cityId?: true
     name?: true
@@ -35167,6 +35190,7 @@ export namespace Prisma {
 
   export type TariffGroupByOutputType = {
     id: string
+    sku: number
     providerId: string
     cityId: string
     name: string
@@ -35211,6 +35235,7 @@ export namespace Prisma {
 
   export type TariffSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    sku?: boolean
     providerId?: boolean
     cityId?: boolean
     name?: boolean
@@ -35241,6 +35266,7 @@ export namespace Prisma {
 
   export type TariffSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    sku?: boolean
     providerId?: boolean
     cityId?: boolean
     name?: boolean
@@ -35269,6 +35295,7 @@ export namespace Prisma {
 
   export type TariffSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    sku?: boolean
     providerId?: boolean
     cityId?: boolean
     name?: boolean
@@ -35297,6 +35324,7 @@ export namespace Prisma {
 
   export type TariffSelectScalar = {
     id?: boolean
+    sku?: boolean
     providerId?: boolean
     cityId?: boolean
     name?: boolean
@@ -35320,7 +35348,7 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type TariffOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "providerId" | "cityId" | "name" | "slug" | "serviceType" | "standardPrice" | "promoPrice" | "speed" | "promoText" | "connectionFee" | "availability" | "externalId" | "identityKey" | "dataSource" | "attributes" | "status" | "archiveReason" | "archivedAt" | "archivedByImportRunId" | "createdAt" | "updatedAt", ExtArgs["result"]["tariff"]>
+  export type TariffOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "sku" | "providerId" | "cityId" | "name" | "slug" | "serviceType" | "standardPrice" | "promoPrice" | "speed" | "promoText" | "connectionFee" | "availability" | "externalId" | "identityKey" | "dataSource" | "attributes" | "status" | "archiveReason" | "archivedAt" | "archivedByImportRunId" | "createdAt" | "updatedAt", ExtArgs["result"]["tariff"]>
   export type TariffInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     provider?: boolean | ProviderDefaultArgs<ExtArgs>
     city?: boolean | CityDefaultArgs<ExtArgs>
@@ -35349,6 +35377,7 @@ export namespace Prisma {
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
+      sku: number
       providerId: string
       cityId: string
       name: string
@@ -35798,6 +35827,7 @@ export namespace Prisma {
    */
   interface TariffFieldRefs {
     readonly id: FieldRef<"Tariff", 'String'>
+    readonly sku: FieldRef<"Tariff", 'Int'>
     readonly providerId: FieldRef<"Tariff", 'String'>
     readonly cityId: FieldRef<"Tariff", 'String'>
     readonly name: FieldRef<"Tariff", 'String'>
@@ -52777,6 +52807,7 @@ export namespace Prisma {
     id: 'id',
     siteId: 'siteId',
     kind: 'kind',
+    h1Template: 'h1Template',
     titleTemplate: 'titleTemplate',
     descriptionTemplate: 'descriptionTemplate',
     indexState: 'indexState',
@@ -53137,6 +53168,7 @@ export namespace Prisma {
 
   export const TariffScalarFieldEnum: {
     id: 'id',
+    sku: 'sku',
     providerId: 'providerId',
     cityId: 'cityId',
     name: 'name',
@@ -54205,6 +54237,7 @@ export namespace Prisma {
     id?: StringFilter<"SeoTemplate"> | string
     siteId?: StringFilter<"SeoTemplate"> | string
     kind?: EnumSeoTemplateKindFilter<"SeoTemplate"> | $Enums.SeoTemplateKind
+    h1Template?: StringNullableFilter<"SeoTemplate"> | string | null
     titleTemplate?: StringFilter<"SeoTemplate"> | string
     descriptionTemplate?: StringFilter<"SeoTemplate"> | string
     indexState?: EnumSeoIndexStateFilter<"SeoTemplate"> | $Enums.SeoIndexState
@@ -54220,6 +54253,7 @@ export namespace Prisma {
     id?: SortOrder
     siteId?: SortOrder
     kind?: SortOrder
+    h1Template?: SortOrderInput | SortOrder
     titleTemplate?: SortOrder
     descriptionTemplate?: SortOrder
     indexState?: SortOrder
@@ -54239,6 +54273,7 @@ export namespace Prisma {
     NOT?: SeoTemplateWhereInput | SeoTemplateWhereInput[]
     siteId?: StringFilter<"SeoTemplate"> | string
     kind?: EnumSeoTemplateKindFilter<"SeoTemplate"> | $Enums.SeoTemplateKind
+    h1Template?: StringNullableFilter<"SeoTemplate"> | string | null
     titleTemplate?: StringFilter<"SeoTemplate"> | string
     descriptionTemplate?: StringFilter<"SeoTemplate"> | string
     indexState?: EnumSeoIndexStateFilter<"SeoTemplate"> | $Enums.SeoIndexState
@@ -54254,6 +54289,7 @@ export namespace Prisma {
     id?: SortOrder
     siteId?: SortOrder
     kind?: SortOrder
+    h1Template?: SortOrderInput | SortOrder
     titleTemplate?: SortOrder
     descriptionTemplate?: SortOrder
     indexState?: SortOrder
@@ -54274,6 +54310,7 @@ export namespace Prisma {
     id?: StringWithAggregatesFilter<"SeoTemplate"> | string
     siteId?: StringWithAggregatesFilter<"SeoTemplate"> | string
     kind?: EnumSeoTemplateKindWithAggregatesFilter<"SeoTemplate"> | $Enums.SeoTemplateKind
+    h1Template?: StringNullableWithAggregatesFilter<"SeoTemplate"> | string | null
     titleTemplate?: StringWithAggregatesFilter<"SeoTemplate"> | string
     descriptionTemplate?: StringWithAggregatesFilter<"SeoTemplate"> | string
     indexState?: EnumSeoIndexStateWithAggregatesFilter<"SeoTemplate"> | $Enums.SeoIndexState
@@ -56156,6 +56193,7 @@ export namespace Prisma {
     OR?: TariffWhereInput[]
     NOT?: TariffWhereInput | TariffWhereInput[]
     id?: StringFilter<"Tariff"> | string
+    sku?: IntFilter<"Tariff"> | number
     providerId?: StringFilter<"Tariff"> | string
     cityId?: StringFilter<"Tariff"> | string
     name?: StringFilter<"Tariff"> | string
@@ -56185,6 +56223,7 @@ export namespace Prisma {
 
   export type TariffOrderByWithRelationInput = {
     id?: SortOrder
+    sku?: SortOrder
     providerId?: SortOrder
     cityId?: SortOrder
     name?: SortOrder
@@ -56214,6 +56253,7 @@ export namespace Prisma {
 
   export type TariffWhereUniqueInput = Prisma.AtLeast<{
     id?: string
+    sku?: number
     cityId_slug?: TariffCityIdSlugCompoundUniqueInput
     cityId_identityKey?: TariffCityIdIdentityKeyCompoundUniqueInput
     AND?: TariffWhereInput | TariffWhereInput[]
@@ -56244,10 +56284,11 @@ export namespace Prisma {
     city?: XOR<CityScalarRelationFilter, CityWhereInput>
     archivedByImportRun?: XOR<TariffImportRunNullableScalarRelationFilter, TariffImportRunWhereInput> | null
     leads?: LeadListRelationFilter
-  }, "id" | "cityId_slug" | "cityId_identityKey">
+  }, "id" | "sku" | "cityId_slug" | "cityId_identityKey">
 
   export type TariffOrderByWithAggregationInput = {
     id?: SortOrder
+    sku?: SortOrder
     providerId?: SortOrder
     cityId?: SortOrder
     name?: SortOrder
@@ -56281,6 +56322,7 @@ export namespace Prisma {
     OR?: TariffScalarWhereWithAggregatesInput[]
     NOT?: TariffScalarWhereWithAggregatesInput | TariffScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"Tariff"> | string
+    sku?: IntWithAggregatesFilter<"Tariff"> | number
     providerId?: StringWithAggregatesFilter<"Tariff"> | string
     cityId?: StringWithAggregatesFilter<"Tariff"> | string
     name?: StringWithAggregatesFilter<"Tariff"> | string
@@ -58060,6 +58102,7 @@ export namespace Prisma {
   export type SeoTemplateCreateInput = {
     id?: string
     kind: $Enums.SeoTemplateKind
+    h1Template?: string | null
     titleTemplate: string
     descriptionTemplate: string
     indexState?: $Enums.SeoIndexState
@@ -58075,6 +58118,7 @@ export namespace Prisma {
     id?: string
     siteId: string
     kind: $Enums.SeoTemplateKind
+    h1Template?: string | null
     titleTemplate: string
     descriptionTemplate: string
     indexState?: $Enums.SeoIndexState
@@ -58088,6 +58132,7 @@ export namespace Prisma {
   export type SeoTemplateUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     kind?: EnumSeoTemplateKindFieldUpdateOperationsInput | $Enums.SeoTemplateKind
+    h1Template?: NullableStringFieldUpdateOperationsInput | string | null
     titleTemplate?: StringFieldUpdateOperationsInput | string
     descriptionTemplate?: StringFieldUpdateOperationsInput | string
     indexState?: EnumSeoIndexStateFieldUpdateOperationsInput | $Enums.SeoIndexState
@@ -58103,6 +58148,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     siteId?: StringFieldUpdateOperationsInput | string
     kind?: EnumSeoTemplateKindFieldUpdateOperationsInput | $Enums.SeoTemplateKind
+    h1Template?: NullableStringFieldUpdateOperationsInput | string | null
     titleTemplate?: StringFieldUpdateOperationsInput | string
     descriptionTemplate?: StringFieldUpdateOperationsInput | string
     indexState?: EnumSeoIndexStateFieldUpdateOperationsInput | $Enums.SeoIndexState
@@ -58117,6 +58163,7 @@ export namespace Prisma {
     id?: string
     siteId: string
     kind: $Enums.SeoTemplateKind
+    h1Template?: string | null
     titleTemplate: string
     descriptionTemplate: string
     indexState?: $Enums.SeoIndexState
@@ -58130,6 +58177,7 @@ export namespace Prisma {
   export type SeoTemplateUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
     kind?: EnumSeoTemplateKindFieldUpdateOperationsInput | $Enums.SeoTemplateKind
+    h1Template?: NullableStringFieldUpdateOperationsInput | string | null
     titleTemplate?: StringFieldUpdateOperationsInput | string
     descriptionTemplate?: StringFieldUpdateOperationsInput | string
     indexState?: EnumSeoIndexStateFieldUpdateOperationsInput | $Enums.SeoIndexState
@@ -58144,6 +58192,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     siteId?: StringFieldUpdateOperationsInput | string
     kind?: EnumSeoTemplateKindFieldUpdateOperationsInput | $Enums.SeoTemplateKind
+    h1Template?: NullableStringFieldUpdateOperationsInput | string | null
     titleTemplate?: StringFieldUpdateOperationsInput | string
     descriptionTemplate?: StringFieldUpdateOperationsInput | string
     indexState?: EnumSeoIndexStateFieldUpdateOperationsInput | $Enums.SeoIndexState
@@ -60192,6 +60241,7 @@ export namespace Prisma {
 
   export type TariffCreateInput = {
     id?: string
+    sku?: number
     name: string
     slug: string
     serviceType: $Enums.ServiceType
@@ -60218,6 +60268,7 @@ export namespace Prisma {
 
   export type TariffUncheckedCreateInput = {
     id?: string
+    sku?: number
     providerId: string
     cityId: string
     name: string
@@ -60270,6 +60321,7 @@ export namespace Prisma {
 
   export type TariffUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
+    sku?: IntFieldUpdateOperationsInput | number
     providerId?: StringFieldUpdateOperationsInput | string
     cityId?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
@@ -60296,6 +60348,7 @@ export namespace Prisma {
 
   export type TariffCreateManyInput = {
     id?: string
+    sku?: number
     providerId: string
     cityId: string
     name: string
@@ -60343,6 +60396,7 @@ export namespace Prisma {
 
   export type TariffUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
+    sku?: IntFieldUpdateOperationsInput | number
     providerId?: StringFieldUpdateOperationsInput | string
     cityId?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
@@ -62614,6 +62668,7 @@ export namespace Prisma {
     id?: SortOrder
     siteId?: SortOrder
     kind?: SortOrder
+    h1Template?: SortOrder
     titleTemplate?: SortOrder
     descriptionTemplate?: SortOrder
     indexState?: SortOrder
@@ -62628,6 +62683,7 @@ export namespace Prisma {
     id?: SortOrder
     siteId?: SortOrder
     kind?: SortOrder
+    h1Template?: SortOrder
     titleTemplate?: SortOrder
     descriptionTemplate?: SortOrder
     indexState?: SortOrder
@@ -62642,6 +62698,7 @@ export namespace Prisma {
     id?: SortOrder
     siteId?: SortOrder
     kind?: SortOrder
+    h1Template?: SortOrder
     titleTemplate?: SortOrder
     descriptionTemplate?: SortOrder
     indexState?: SortOrder
@@ -64095,6 +64152,7 @@ export namespace Prisma {
 
   export type TariffCountOrderByAggregateInput = {
     id?: SortOrder
+    sku?: SortOrder
     providerId?: SortOrder
     cityId?: SortOrder
     name?: SortOrder
@@ -64119,6 +64177,7 @@ export namespace Prisma {
   }
 
   export type TariffAvgOrderByAggregateInput = {
+    sku?: SortOrder
     standardPrice?: SortOrder
     promoPrice?: SortOrder
     speed?: SortOrder
@@ -64127,6 +64186,7 @@ export namespace Prisma {
 
   export type TariffMaxOrderByAggregateInput = {
     id?: SortOrder
+    sku?: SortOrder
     providerId?: SortOrder
     cityId?: SortOrder
     name?: SortOrder
@@ -64151,6 +64211,7 @@ export namespace Prisma {
 
   export type TariffMinOrderByAggregateInput = {
     id?: SortOrder
+    sku?: SortOrder
     providerId?: SortOrder
     cityId?: SortOrder
     name?: SortOrder
@@ -64174,6 +64235,7 @@ export namespace Prisma {
   }
 
   export type TariffSumOrderByAggregateInput = {
+    sku?: SortOrder
     standardPrice?: SortOrder
     promoPrice?: SortOrder
     speed?: SortOrder
@@ -69741,6 +69803,7 @@ export namespace Prisma {
 
   export type TariffCreateWithoutProviderInput = {
     id?: string
+    sku?: number
     name: string
     slug: string
     serviceType: $Enums.ServiceType
@@ -69766,6 +69829,7 @@ export namespace Prisma {
 
   export type TariffUncheckedCreateWithoutProviderInput = {
     id?: string
+    sku?: number
     cityId: string
     name: string
     slug: string
@@ -69903,6 +69967,7 @@ export namespace Prisma {
     OR?: TariffScalarWhereInput[]
     NOT?: TariffScalarWhereInput | TariffScalarWhereInput[]
     id?: StringFilter<"Tariff"> | string
+    sku?: IntFilter<"Tariff"> | number
     providerId?: StringFilter<"Tariff"> | string
     cityId?: StringFilter<"Tariff"> | string
     name?: StringFilter<"Tariff"> | string
@@ -70928,6 +70993,7 @@ export namespace Prisma {
   export type SeoTemplateCreateWithoutSiteInput = {
     id?: string
     kind: $Enums.SeoTemplateKind
+    h1Template?: string | null
     titleTemplate: string
     descriptionTemplate: string
     indexState?: $Enums.SeoIndexState
@@ -70941,6 +71007,7 @@ export namespace Prisma {
   export type SeoTemplateUncheckedCreateWithoutSiteInput = {
     id?: string
     kind: $Enums.SeoTemplateKind
+    h1Template?: string | null
     titleTemplate: string
     descriptionTemplate: string
     indexState?: $Enums.SeoIndexState
@@ -71759,6 +71826,7 @@ export namespace Prisma {
     id?: StringFilter<"SeoTemplate"> | string
     siteId?: StringFilter<"SeoTemplate"> | string
     kind?: EnumSeoTemplateKindFilter<"SeoTemplate"> | $Enums.SeoTemplateKind
+    h1Template?: StringNullableFilter<"SeoTemplate"> | string | null
     titleTemplate?: StringFilter<"SeoTemplate"> | string
     descriptionTemplate?: StringFilter<"SeoTemplate"> | string
     indexState?: EnumSeoIndexStateFilter<"SeoTemplate"> | $Enums.SeoIndexState
@@ -76085,6 +76153,7 @@ export namespace Prisma {
 
   export type TariffCreateWithoutCityInput = {
     id?: string
+    sku?: number
     name: string
     slug: string
     serviceType: $Enums.ServiceType
@@ -76110,6 +76179,7 @@ export namespace Prisma {
 
   export type TariffUncheckedCreateWithoutCityInput = {
     id?: string
+    sku?: number
     providerId: string
     name: string
     slug: string
@@ -78149,6 +78219,7 @@ export namespace Prisma {
 
   export type TariffCreateWithoutArchivedByImportRunInput = {
     id?: string
+    sku?: number
     name: string
     slug: string
     serviceType: $Enums.ServiceType
@@ -78174,6 +78245,7 @@ export namespace Prisma {
 
   export type TariffUncheckedCreateWithoutArchivedByImportRunInput = {
     id?: string
+    sku?: number
     providerId: string
     cityId: string
     name: string
@@ -79383,6 +79455,7 @@ export namespace Prisma {
 
   export type TariffCreateWithoutLeadsInput = {
     id?: string
+    sku?: number
     name: string
     slug: string
     serviceType: $Enums.ServiceType
@@ -79408,6 +79481,7 @@ export namespace Prisma {
 
   export type TariffUncheckedCreateWithoutLeadsInput = {
     id?: string
+    sku?: number
     providerId: string
     cityId: string
     name: string
@@ -80182,6 +80256,7 @@ export namespace Prisma {
 
   export type TariffUncheckedUpdateWithoutLeadsInput = {
     id?: StringFieldUpdateOperationsInput | string
+    sku?: IntFieldUpdateOperationsInput | number
     providerId?: StringFieldUpdateOperationsInput | string
     cityId?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
@@ -83442,6 +83517,7 @@ export namespace Prisma {
 
   export type TariffCreateManyProviderInput = {
     id?: string
+    sku?: number
     cityId: string
     name: string
     slug: string
@@ -83596,6 +83672,7 @@ export namespace Prisma {
 
   export type TariffUncheckedUpdateWithoutProviderInput = {
     id?: StringFieldUpdateOperationsInput | string
+    sku?: IntFieldUpdateOperationsInput | number
     cityId?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
@@ -83621,6 +83698,7 @@ export namespace Prisma {
 
   export type TariffUncheckedUpdateManyWithoutProviderInput = {
     id?: StringFieldUpdateOperationsInput | string
+    sku?: IntFieldUpdateOperationsInput | number
     cityId?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
@@ -84042,6 +84120,7 @@ export namespace Prisma {
   export type SeoTemplateCreateManySiteInput = {
     id?: string
     kind: $Enums.SeoTemplateKind
+    h1Template?: string | null
     titleTemplate: string
     descriptionTemplate: string
     indexState?: $Enums.SeoIndexState
@@ -85126,6 +85205,7 @@ export namespace Prisma {
   export type SeoTemplateUpdateWithoutSiteInput = {
     id?: StringFieldUpdateOperationsInput | string
     kind?: EnumSeoTemplateKindFieldUpdateOperationsInput | $Enums.SeoTemplateKind
+    h1Template?: NullableStringFieldUpdateOperationsInput | string | null
     titleTemplate?: StringFieldUpdateOperationsInput | string
     descriptionTemplate?: StringFieldUpdateOperationsInput | string
     indexState?: EnumSeoIndexStateFieldUpdateOperationsInput | $Enums.SeoIndexState
@@ -85139,6 +85219,7 @@ export namespace Prisma {
   export type SeoTemplateUncheckedUpdateWithoutSiteInput = {
     id?: StringFieldUpdateOperationsInput | string
     kind?: EnumSeoTemplateKindFieldUpdateOperationsInput | $Enums.SeoTemplateKind
+    h1Template?: NullableStringFieldUpdateOperationsInput | string | null
     titleTemplate?: StringFieldUpdateOperationsInput | string
     descriptionTemplate?: StringFieldUpdateOperationsInput | string
     indexState?: EnumSeoIndexStateFieldUpdateOperationsInput | $Enums.SeoIndexState
@@ -85152,6 +85233,7 @@ export namespace Prisma {
   export type SeoTemplateUncheckedUpdateManyWithoutSiteInput = {
     id?: StringFieldUpdateOperationsInput | string
     kind?: EnumSeoTemplateKindFieldUpdateOperationsInput | $Enums.SeoTemplateKind
+    h1Template?: NullableStringFieldUpdateOperationsInput | string | null
     titleTemplate?: StringFieldUpdateOperationsInput | string
     descriptionTemplate?: StringFieldUpdateOperationsInput | string
     indexState?: EnumSeoIndexStateFieldUpdateOperationsInput | $Enums.SeoIndexState
@@ -85699,6 +85781,7 @@ export namespace Prisma {
 
   export type TariffCreateManyCityInput = {
     id?: string
+    sku?: number
     providerId: string
     name: string
     slug: string
@@ -85887,6 +85970,7 @@ export namespace Prisma {
 
   export type TariffUncheckedUpdateWithoutCityInput = {
     id?: StringFieldUpdateOperationsInput | string
+    sku?: IntFieldUpdateOperationsInput | number
     providerId?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
@@ -85912,6 +85996,7 @@ export namespace Prisma {
 
   export type TariffUncheckedUpdateManyWithoutCityInput = {
     id?: StringFieldUpdateOperationsInput | string
+    sku?: IntFieldUpdateOperationsInput | number
     providerId?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
@@ -86982,6 +87067,7 @@ export namespace Prisma {
 
   export type TariffCreateManyArchivedByImportRunInput = {
     id?: string
+    sku?: number
     providerId: string
     cityId: string
     name: string
@@ -87031,6 +87117,7 @@ export namespace Prisma {
 
   export type TariffUncheckedUpdateWithoutArchivedByImportRunInput = {
     id?: StringFieldUpdateOperationsInput | string
+    sku?: IntFieldUpdateOperationsInput | number
     providerId?: StringFieldUpdateOperationsInput | string
     cityId?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
@@ -87056,6 +87143,7 @@ export namespace Prisma {
 
   export type TariffUncheckedUpdateManyWithoutArchivedByImportRunInput = {
     id?: StringFieldUpdateOperationsInput | string
+    sku?: IntFieldUpdateOperationsInput | number
     providerId?: StringFieldUpdateOperationsInput | string
     cityId?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string

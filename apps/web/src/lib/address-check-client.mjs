@@ -1,4 +1,5 @@
 import { fetchTariffQuote } from './tariff-quote-request.mjs';
+import { publicLinkRel } from './link-policy.mjs';
 import { formEpisode, trackGoal } from './metrika-events.mjs';
 import { bindContactPhone, readLeadPhone } from './contact-phone.mjs';
 import {
@@ -268,7 +269,9 @@ function initializeRoot(root) {
         item.textContent = provider.name;
         return item;
       }));
-      panel.querySelector('[data-provider-action]').href = check.actionUrl;
+      const action = panel.querySelector('[data-provider-action]');
+      action.rel = publicLinkRel(check.actionUrl, { site: location.href, sponsored: true }) ?? '';
+      action.href = check.actionUrl;
       resultHeading.textContent = 'Дом.ру по адресу не найден';
       setResultIcon('alternatives');
     } else {

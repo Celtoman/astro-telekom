@@ -17,6 +17,8 @@ const cinemaLabels = Object.fromEntries(
 
 export const SITE_MEDIA_LABELS = {
   logo: 'Логотип',
+  'schema.providerLogo': 'Логотип провайдера для Schema.org',
+  'schema.tariffImage': 'Изображение тарифов для Schema.org',
   'cityHome.hero': 'Первый экран города',
   'home.address': 'Проверка адреса',
   'home.movix.devices': 'Оборудование Movix',
@@ -29,7 +31,13 @@ export type SiteMediaPlacement = { assetId: string; alt: string; crop?: Record<k
 export type SiteMediaPlacements = Partial<Record<SiteMediaSlot, SiteMediaPlacement>>;
 export const isSiteMediaSlot = (value: string): value is SiteMediaSlot => Object.hasOwn(SITE_MEDIA_LABELS, value);
 
-export function isSiteMediaPlacement(value: unknown): value is SiteMediaPlacement {
+export const TARIFF_IMAGE_SIZE = 1200;
+export const TARIFF_IMAGE_ERROR = 'Выберите изображение тарифов размером 1200 × 1200 пикселей без кадрирования.';
+export function isTariffImageSize(image: { width: number; height: number }) {
+  return image.width === TARIFF_IMAGE_SIZE && image.height === TARIFF_IMAGE_SIZE;
+}
+
+export function isSiteMediaPlacement(value: unknown, slot?: SiteMediaSlot): value is SiteMediaPlacement {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
   const item = value as Record<string, unknown>;
   return (
@@ -38,7 +46,7 @@ export function isSiteMediaPlacement(value: unknown): value is SiteMediaPlacemen
     /^[a-zA-Z0-9_-]{1,128}$/.test(item.assetId) &&
     typeof item.alt === 'string' &&
     item.alt.length <= 1000 &&
-    (item.crop === undefined || supportCropValid(item.crop))
+    (item.crop === undefined || (slot !== 'schema.tariffImage' && supportCropValid(item.crop)))
   );
 }
 
@@ -48,7 +56,7 @@ export function readSiteMediaPlacements(settings: unknown): SiteMediaPlacements 
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new Error('Некорректные размещения изображений');
   const placements: SiteMediaPlacements = {};
   for (const [slot, value] of Object.entries(raw)) {
-    if (!isSiteMediaSlot(slot) || !isSiteMediaPlacement(value))
+    if (!isSiteMediaSlot(slot) || !isSiteMediaPlacement(value, slot))
       throw new Error('Неизвестное размещение или некорректное изображение');
     placements[slot] = value;
   }

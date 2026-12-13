@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 
+import { siteSchema } from '../apps/web/src/lib/site-schema.ts';
 import { verifyPublication } from '../apps/web/scripts/verify-publication.mjs';
 
 const publicSiteUrl = 'https://partner.example.ru';
@@ -14,7 +15,14 @@ function iconLinks(prefix = '') {
 }
 
 function indexableHtml(url, overrides = {}) {
-  return `<!doctype html><html lang="ru"><head>${overrides.favicon ?? iconLinks()}<title>${overrides.title ?? 'Заголовок'}</title><meta name="description" content="${overrides.description ?? 'Описание страницы'}">${overrides.head ?? ''}<link rel="canonical" href="${overrides.canonical ?? url}"></head><body>${overrides.body ?? '<h1>Заголовок страницы</h1>'}</body></html>`;
+  const canonical = new URL(url);
+  const schema = siteSchema({
+    catalog: { site: { connectionPhone: '88000000000', supportPhone: '88000000001' }, globalPages: [] },
+    route: { id: 'TEST', kind: canonical.pathname === '/' ? 'HOME' : 'GLOBAL_PAGE', path: canonical.pathname },
+    canonical, asset: path => path, title: 'Заголовок', description: 'Описание страницы',
+  });
+  const ld = overrides.head?.includes('noindex') ? '' : '<script type="application/ld+json">' + JSON.stringify(schema) + '</script>';
+  return `<!doctype html><html lang="ru"><head>${ld}${overrides.favicon ?? iconLinks()}<title>${overrides.title ?? 'Заголовок'}</title><meta name="description" content="${overrides.description ?? 'Описание страницы'}">${overrides.head ?? ''}<link rel="canonical" href="${overrides.canonical ?? url}"></head><body>${overrides.body ?? '<h1>Заголовок страницы</h1>'}</body></html>`;
 }
 
 function notFoundHtml(overrides = {}) {
@@ -264,6 +272,71 @@ test('publication SEO verifier rejects invalid canonical and raw HTML metadata',
       verifyPublication({ distDirectory, publicSiteUrl, allowDemoData: false }),
       /публичный HTML Release 1.*noindex/i,
     );
+  });
+});
+
+test('publication checks rendered anchors, including templates, dialogs and the dynamic provider button', async () => {
+  const valid = '<h1>Ссылки</h1><a href="/news" rel="prev">Назад</a><a href="#faq">FAQ</a><a href="mailto:x@test.test">Почта</a><a href="tel:+78000000000">Звонок</a>'
+    + '<a href="//partner.example.ru/kazan">Город</a><a href="https://partner.example.ru:443/kazan">Город</a>'
+    + '<a href="//shop.example.ru/" rel="ugc NOFOLLOW noreferrer noopener">Магазин</a>'
+    + '<dialog><a data-provider-action rel="nofollow sponsored noopener noreferrer">Тарифы</a></dialog>'
+    + '<script type="application/json">{"href":"<a href=//example.test>"}</script>';
+  await withFixture({ root: indexableHtml(publicSiteUrl + '/', { body: valid }) }, async distDirectory => {
+    await verifyPublication({ distDirectory, publicSiteUrl });
+    for (const [anchor, message] of [
+      ['<a href="//partner.example.ru:8443/news" rel="noopener noreferrer">Другой порт</a>', /nofollow/],
+      ['<a href="http://partner.example.ru" rel="nofollow">Другой протокол</a>', /noopener/],
+      ['<a data-title="x > y" href="https:&#47;&#47;sub.partner.example.ru/">Поддомен</a>', /nofollow/],
+      ['<a href="/kazan" rel="nofollow">Город</a>', /внутренняя.*nofollow/],
+      ['<template><a href="https://shop.example.ru/">Подробнее</a></template>', /nofollow/],
+      ['<dialog><a data-provider-action rel="nofollow noopener noreferrer">Тарифы</a></dialog>', /sponsored/],
+      ['<a data-partner-link href="https://shop.example.ru/" rel="nofollow noopener noreferrer">Заказ</a>', /sponsored/],
+    ]) {
+      const path = join(distDirectory, 'index.html');
+      const broken = indexableHtml(publicSiteUrl + '/', { body: valid + anchor });
+      await writeFile(path, broken);
+      await assert.rejects(verifyPublication({ distDirectory, publicSiteUrl }), message);
+      assert.equal(await readFile(path, 'utf8'), broken);
+    }
+  });
+  await withFixture({ notFound: notFoundHtml().replace('</body>', '<a href="//example.org">Помощь</a></body>') }, async distDirectory => {
+    await assert.rejects(verifyPublication({ distDirectory, publicSiteUrl }), /404.*nofollow/);
+  });
+});
+
+test('publication checks main heading levels and unexpanded text independently of dialogs and templates', async () => {
+  const valid = '<h1>Город</h1><dialog><h1>Диалог</h1><h4>Раздел</h4></dialog>'
+    + '<template><h1>Копия</h1><h5></h5></template><script>"{CITY_NAME}"</script>'
+    + '<h2>Подключение</h2><h3>Цена</h3><h2>Скорость</h2>';
+  await withFixture({ root: indexableHtml(publicSiteUrl + '/', { body: valid }) }, async distDirectory => {
+    await verifyPublication({ distDirectory, publicSiteUrl });
+    for (const [body, message] of [
+      ['<dialog><h1>Диалог</h1></dialog>', /H1/],
+      ['<h1>&#160;</h1>', /H1/],
+      [valid + '<h3><span>&nbsp;</span></h3>', /пустой H3/],
+      [valid + '<h4>Текст</h4>', /H2.*H4/],
+      [valid + '<p>Тариф &#123;CITY_NAME}</p>', /CITY_NAME/],
+      [valid + '<details class="home-faq-item"><summary>Тестовый вопрос</summary><p>Тестовый ответ</p></details>', /FAQ/],
+      [valid + '<details class="faq-question"><summary>222</summary><p>2222</p></details>', /FAQ/],
+      [valid + '<section data-block-type="faq"><details><summary>Вопрос 1?</summary><p>Ответ 1.</p></details></section>', /FAQ/],
+    ]) {
+      await writeFile(join(distDirectory, 'index.html'), indexableHtml(publicSiteUrl + '/', { body }));
+      await assert.rejects(verifyPublication({ distDirectory, publicSiteUrl }), message);
+    }
+  });
+});
+
+test('publication reports duplicate H1, possible test numbers, large outlines and similar FAQ without blocking', async () => {
+  const content = '<h1>Заголовок страницы</h1><details class="home-faq-item"><summary>Где тариф 100?</summary><p>12345</p></details>';
+  await withFixture({
+    root: indexableHtml(publicSiteUrl + '/', { body: content }),
+    kazan: indexableHtml(publicSiteUrl + '/kazan', { body: content.replace('100?', '500!') + '<h2>Раздел</h2>'.repeat(100) }),
+  }, async distDirectory => {
+    const warnings = [];
+    await verifyPublication({ distDirectory, publicSiteUrl, onWarnings: items => warnings.push(...items) });
+    for (const pattern of [/Повтор H1/, /тестовые цифры/, /число заголовков/, /Похожий вопрос FAQ/]) {
+      assert.ok(warnings.some(item => pattern.test(item.message) && item.routes.includes('/kazan')), String(pattern));
+    }
   });
 });
 

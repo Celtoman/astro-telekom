@@ -1,6 +1,6 @@
 import { fetchTariffQuote } from '../lib/tariff-quote-request.mjs';
 import { trackGoal } from '../lib/metrika-events.mjs';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import type { TariffDetailContent } from '../../../api/src/tariff-detail-content';
 
 type Equipment = 'router' | 'tvbox';
@@ -46,8 +46,8 @@ function publishQuote(dialogId: string, tariffSlug: string, quote: Quote | null)
   window.dispatchEvent(new CustomEvent('tariff-quote-updated', { detail }));
 }
 
-function ChargeList({ charges }: { charges: Charge[] }) {
-  return <dl className="tariff-charge-list">
+function ChargeList({ charges, labelledBy }: { charges: Charge[]; labelledBy: string }) {
+  return <dl className="tariff-charge-list" aria-labelledby={labelledBy}>
     {charges.map((charge) => <div key={charge.code}>
       <dt>{charge.title}</dt>
       <dd>{charge.amount === null ? 'Уточняется' : rubles(charge.amount)}</dd>
@@ -56,17 +56,18 @@ function ChargeList({ charges }: { charges: Charge[] }) {
 }
 
 function PaymentBreakdown({ payments, texts, priorPrice, showTotals = true }: { payments: Payments; texts: Texts; priorPrice: string | null; showTotals?: boolean }) {
+  const paymentId = useId();
   return <>
     <div className="tariff-charge-group">
-      <div className="tariff-payment-label"><h3>{texts.monthlyTitle}</h3>{showTotals && <strong>{rubles(payments.totals.monthly)}</strong>}</div>
-      <ChargeList charges={payments.charges.monthly} />
+      <div className="tariff-payment-label"><span className="tariff-payment-title" id={`${paymentId}-monthly`}>{texts.monthlyTitle}</span>{showTotals && <strong>{rubles(payments.totals.monthly)}</strong>}</div>
+      <ChargeList charges={payments.charges.monthly} labelledBy={`${paymentId}-monthly`} />
       {priorPrice && <p className="tariff-payment-note">Без акции {priorPrice}</p>}
       {payments.charges.monthly.some(({ code }) => code === 'router' || code === 'tvbox')
         && <p className="tariff-payment-note">{texts.installmentNote}</p>}
     </div>
     <div className="tariff-charge-group">
-      <div className="tariff-payment-label"><h3>{texts.oneTimeTitle}</h3>{showTotals && <strong>{oneTimeAmount(payments.totals)}</strong>}</div>
-      <ChargeList charges={payments.charges.oneTime} />
+      <div className="tariff-payment-label"><span className="tariff-payment-title" id={`${paymentId}-oneTime`}>{texts.oneTimeTitle}</span>{showTotals && <strong>{oneTimeAmount(payments.totals)}</strong>}</div>
+      <ChargeList charges={payments.charges.oneTime} labelledBy={`${paymentId}-oneTime`} />
     </div>
   </>;
 }

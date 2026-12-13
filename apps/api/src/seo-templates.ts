@@ -8,6 +8,7 @@ export type SeoIndexState = 'INDEX' | 'NOINDEX';
 export interface SeoTemplateDefinition {
   kind: SeoTemplateKind;
   titleTemplate: string;
+  h1Template?: string | null;
   descriptionTemplate: string;
   indexState: SeoIndexState;
   ogTitleTemplate?: string | null;
@@ -17,6 +18,7 @@ export interface SeoTemplateDefinition {
 
 export interface ResolvedSeoMetadata {
   title: string;
+  h1?: string;
   description: string;
   indexState: SeoIndexState;
   ogTitle: string;
@@ -86,13 +88,16 @@ function normalizedDuplicateKey(value: string): string {
 
 function resolveSeoRoute(template: SeoTemplateDefinition, context: VariableContext, path: string, compiled?: VariableTextTemplates): ResolvedSeoMetadata {
   const title = resolveField(template.titleTemplate, context, `${path}.seo.title`, compiled);
+  // Historical sources did not store an H1. Preserve their short tariff name at render time.
+  const h1 = template.kind === 'CITY_TARIFF_DETAIL' && template.h1Template != null
+    ? resolveField(template.h1Template, context, `${path}.seo.h1`, compiled) : undefined;
   const description = resolveField(template.descriptionTemplate, context, `${path}.seo.description`, compiled);
   const ogTitle = template.ogTitleTemplate?.trim()
     ? resolveField(template.ogTitleTemplate, context, `${path}.seo.ogTitle`, compiled) : title;
   const ogDescription = template.ogDescriptionTemplate?.trim()
     ? resolveField(template.ogDescriptionTemplate, context, `${path}.seo.ogDescription`, compiled) : description;
   const ogImage = resolveSocialImage(template.ogImageUrl, `${path}.seo.ogImage`);
-  return { title, description, indexState: template.indexState, ogTitle, ogDescription, ogImage };
+  return { title, ...(h1 ? { h1 } : {}), description, indexState: template.indexState, ogTitle, ogDescription, ogImage };
 }
 
 function equalValues(a: readonly unknown[], b: readonly unknown[]) {
@@ -124,7 +129,7 @@ export class SeoRouteCache {
   }
 
   private templateInputs(template: SeoTemplateDefinition) {
-    const textFields = [template.titleTemplate, template.descriptionTemplate, template.ogTitleTemplate, template.ogDescriptionTemplate];
+    const textFields = [template.titleTemplate, template.h1Template, template.descriptionTemplate, template.ogTitleTemplate, template.ogDescriptionTemplate];
     const fields = [...textFields, template.ogImageUrl, template.indexState];
     const previous = this.templates.get(template.kind);
     if (previous && equalValues(fields, previous.fields)) return previous;

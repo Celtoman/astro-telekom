@@ -14,10 +14,11 @@ const {PublicationWorkflowService}=require('../apps/api/dist/publication-workflo
 const {EditorialMediaService}=require('../apps/api/dist/editorial-media.service.js');
 const {supportPlainText}=require('../apps/api/dist/support-rich-text.js');
 const migration=readFileSync(new URL('../prisma/migrations/0076_support_page/migration.sql',import.meta.url),'utf8');
+const upgrade=readFileSync(new URL('../prisma/migrations/0092_tariff_h1_support_faq/migration.sql',import.meta.url),'utf8');
 const container='astro-support-'+randomUUID().slice(0,8),keep=process.argv.includes('--keep');
 const docker=(args,options={})=>spawnSync('docker',args,{encoding:'utf8',timeout:120000,windowsHide:true,...options});
 const checked=r=>{assert.equal(r.status,0,(r.stdout??'')+'\n'+(r.stderr??'')+'\n'+(r.error?.message??''));return r.stdout.trim();};
-const apply=()=>docker(['exec','-i',container,'psql','-U','postgres','-d','provider','-v','ON_ERROR_STOP=1'],{input:migration});
+const apply=(input=migration)=>docker(['exec','-i',container,'psql','-U','postgres','-d','provider','-v','ON_ERROR_STOP=1'],{input});
 const json=x=>JSON.parse(JSON.stringify(x));let db,owned=false,success=false;
 try{
  checked(docker(['run','--rm','-d','--name',container,'-p','127.0.0.1::5432','-e','POSTGRES_PASSWORD=postgres','-e','POSTGRES_DB=provider','postgres:18.7-alpine']));owned=true;
@@ -38,6 +39,10 @@ try{
  const site=await db.site.findUniqueOrThrow({where:{slug:'domru-site'}});
  const query=()=>db.pageTemplate.findUniqueOrThrow({where:{siteId_kind:{siteId:site.id,kind:'CITY_SUPPORT'}},include:{blocks:{orderBy:{position:'asc'}}}});
  assert.deepEqual(supportPageFromTemplate(await query()),supportPageDefaults());
+ const tariffSeo=()=>db.seoTemplate.findUniqueOrThrow({where:{siteId_kind:{siteId:site.id,kind:'CITY_TARIFF_DETAIL'}}});
+ const seeded=await tariffSeo();
+ assert.equal(seeded.titleTemplate,'Тариф {PROVIDER_NAME} {TARIFF_NAME} {CITY_NAME_WITH_PREPOSITION} — цена и подключение');
+ assert.equal(seeded.h1Template,'Тариф {TARIFF_NAME} от {PROVIDER_NAME} {CITY_NAME_WITH_PREPOSITION}');
  await db.page.deleteMany({where:{siteId:site.id,type:'CITY_SUPPORT'}});
  await db.pageTemplate.deleteMany({where:{siteId:site.id,kind:'CITY_SUPPORT'}});
  await db.seoTemplate.deleteMany({where:{siteId:site.id,kind:'CITY_SUPPORT'}});
@@ -51,6 +56,36 @@ try{
  const other=await db.provider.create({data:{name:'Other',slug:'other-support',sites:{create:{name:'Other',slug:'other-support'}}},include:{sites:true}});
  checked(apply());
   assert.equal(supportPlainText(supportPageFromTemplate(await query()).faq.items[0].answer),authoredAnswer);
+ // 0076 imported one authored answer. Do not overwrite that block, or either custom heading.
+ const manual={titleTemplate:'Мой Title {TARIFF_NAME}',h1Template:'Мой H1 {TARIFF_NAME}'};
+ await db.seoTemplate.update({where:{id:seeded.id},data:manual});
+ const preserved=await query(),manualSeo=await tariffSeo();
+ checked(apply(upgrade));
+ assert.deepEqual(await query(),preserved);
+ assert.deepEqual(await tariffSeo(),manualSeo);
+ await db.seoTemplate.update({where:{id:seeded.id},data:{h1Template:null}});
+ checked(apply(upgrade));
+ assert.equal((await tariffSeo()).titleTemplate,manual.titleTemplate);
+ assert.equal((await tariffSeo()).h1Template,seeded.h1Template);
+ // Restore only the old stock block and Title. The full migration should affect one site once.
+ const oldFaq=JSON.parse(migration.match(/\$support\$([\s\S]*?)\$support\$::jsonb/)[1]).faq;
+ const faqBlock=preserved.blocks.find(b=>b.blockType==='support.faq');
+ await db.pageTemplateBlock.update({where:{id:faqBlock.id},data:{data:oldFaq}});
+ await db.seoTemplate.update({where:{id:seeded.id},data:{titleTemplate:'{TARIFF_NAME} в {CITY_NAME_PREPOSITIONAL} — подключить {PROVIDER_NAME}',h1Template:null}});
+ const getRevision=async()=>(await db.site.findUniqueOrThrow({where:{id:site.id}})).workingRevision;
+ const previous=await getRevision();
+ checked(apply(upgrade));
+ assert.equal(await getRevision(),previous+1);
+ const migrated=await query();
+ assert.deepEqual(supportPageFromTemplate(migrated),supportPageDefaults());
+ assert.deepEqual(migrated.blocks.filter(b=>b.id!==faqBlock.id),preserved.blocks.filter(b=>b.id!==faqBlock.id));
+ assert.equal((await tariffSeo()).titleTemplate,seeded.titleTemplate);
+ assert.equal((await tariffSeo()).h1Template,seeded.h1Template);
+ const audit={siteId:site.id,siteRevision:previous+1,source:'migration:0092:tariff-h1-support-faq'};
+ assert.equal(await db.contentRevision.count({where:audit}),2);
+ assert.equal(await db.auditEvent.count({where:audit}),2);
+ checked(apply(upgrade));
+ assert.equal(await getRevision(),previous+1);
  assert.equal(await db.page.count({where:{siteId:site.id,type:'CITY_SUPPORT'}}),await db.city.count({where:{siteId:site.id}}));
  assert.equal(await db.page.count({where:{siteId:other.sites[0].id,type:'CITY_SUPPORT'}}),0);
  assert.deepEqual(json(await db.page.findMany({where:{siteId:site.id,type:{not:'CITY_SUPPORT'}},orderBy:{id:'asc'}})),pages);

@@ -9,7 +9,11 @@ import { selectRelatedTariffs, tariffView, type TariffView } from './tariff-view
 export function prepareWorkingPreviewCatalog(catalog: Record<string, any>, settings?: unknown) {
   const { site, routes, cities, globalPages, generalHome, homeHero, homeHeroVersion, supportMedia, editorial } = catalog;
   const placementIds = Object.fromEntries(Object.entries(readSiteMediaPlacements(settings)).map(([slot, use]) => [slot, use.assetId]));
-  return { site, routes, cities, globalPages, generalHome, homeHero, homeHeroVersion, supportMedia, editorial, placementIds };
+  const seoByPath = Object.fromEntries((routes as PublicRoute[]).flatMap(route => {
+    const meta = catalog.seoByPath?.[route.path];
+    return route.kind === 'CITY_TARIFF_DETAIL' && meta ? [[route.path, { title: meta.title, h1: meta.h1 }]] : [];
+  }));
+  return { site, routes, cities, globalPages, generalHome, homeHero, homeHeroVersion, supportMedia, editorial, placementIds, seoByPath };
 }
 
 function newsForRoute(editorial: EditorialSource, route: NewsRoute): EditorialSource {
@@ -92,6 +96,9 @@ export function workingPreviewPage(catalog: Record<string, any>, path: string) {
     globalPages: catalog.globalPages.filter((page: Record<string, any>) => page.type === route.pageType),
     ...(route.kind === 'HOME' ? { generalHome: catalog.generalHome, homeHero: catalog.homeHero, homeHeroVersion: catalog.homeHeroVersion } : {}),
     ...(route.kind === 'CITY_SUPPORT' && catalog.supportMedia ? { supportMedia: catalog.supportMedia } : {}),
+    ...(route.kind === 'CITY_TARIFF_DETAIL' && catalog.seoByPath?.[path] ? { seoByPath: { [path]: {
+      title: catalog.seoByPath[path].title, h1: catalog.seoByPath[path].h1,
+    } } } : {}),
     ...(!legacy && catalog.editorial ? { editorial: newsForRoute(catalog.editorial, route) } : {}),
   };
 }

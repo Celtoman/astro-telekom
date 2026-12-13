@@ -3,17 +3,32 @@ import {OFFICIAL_SITE_ANCHORS, type OfficialSiteImageSlot, type OfficialSitePage
 import {homeHtml as html, renderHomeFaq, renderImageSources} from './general-home-render.ts';
 import dimensions from './official-site-image-dimensions.json' with {type:'json'};
 import {publicPhoneLabel} from './public-display.ts';
+import {cityPageLink, type HomeShellOptions} from './general-home-shell.ts';
+import {linkRelAttribute} from './link-policy.mjs';
 interface Node {n:string;t:string;text?:string;runs?:{s:string;b:boolean;u?:string}[];c?:Node[]}
 const blocks=copy as unknown as Node[];
 const children=(n:Node)=>n.c||[];
 const texts=(n:Node):Node[]=>n.t==='TEXT'?[n]:children(n).flatMap(texts);
-export interface OfficialSiteRenderOptions {asset?:(path:string)=>string;interactive?:boolean;includeFaq?:boolean}
+export interface OfficialSiteRenderOptions extends Pick<HomeShellOptions,'city'|'routes'> {asset?:(path:string)=>string;interactive?:boolean;includeFaq?:boolean}
 const officialPhonePattern=/(?:\+7|8)[\s(−-]*\d{3}[\s)−-]*\d{3}[\s−-]*\d{2}[\s−-]*\d{2}/g;
 export function officialSiteFaqItems(content:OfficialSitePageContent){return content.faq.items.map(item=>({...item,answer:item.answer.replace(officialPhonePattern,publicPhoneLabel)}));}
 export function officialSiteFaqPhoneLinks(content:OfficialSitePageContent){return officialSiteFaqItems(content).flatMap(item=>item.answer.match(officialPhonePattern)||[]);}
 function view(content:OfficialSitePageContent,options:OfficialSiteRenderOptions){
- const link=(s:string,u:string)=>options.interactive===false?`<a aria-disabled="true">${html(s)}</a>`:`<a href="${html(u)}"${u.startsWith('https:')?' target="_blank" rel="noopener"':''}>${html(s)}</a>`;
- const rich=(n:Node)=>n.runs?.map(r=>r.u?link(r.s,r.u==='https://tarify-dom.ru/lichnyy-kabinet-dom-ru'?'/lichnyy-kabinet-dom-ru':r.u):r.b?`<strong>${html(r.s)}</strong>`:html(r.s)).join('')??html(n.text||'');
+ const link=(s:string,u:string)=>{
+   if(options.interactive===false)return `<a aria-disabled="true">${html(s)}</a>`;
+   return `<a href="${html(u)}"${u.startsWith('https:')?' target="_blank"':''}${linkRelAttribute(u)}>${html(s)}</a>`;
+ };
+ const editorialLink=(label:string,url:string)=>{
+   if(!url.startsWith('https://tarify-dom.ru/'))return link(label,url);
+   const path=new URL(url).pathname;
+   const slug=path==='/tekhpodderzhka-dom-ru'?'tehpodderzhka':path==='/podklyuchenie-po-adresu'?'proverka-podklyucheniya-k-domru-po-adresu':null;
+   if(slug){
+     if(options.routes&&!options.routes.some(route=>route.path.endsWith('/'+slug)))return html(label);
+     return cityPageLink(html(label),slug,options,'official-city-link');
+   }
+   return options.routes&&!options.routes.some(route=>route.path===path)?html(label):link(label,path);
+ };
+ const rich=(n:Node)=>n.runs?.map(r=>r.u?editorialLink(r.s,r.u):r.b?`<strong>${html(r.s)}</strong>`:html(r.s)).join('')??html(n.text||'');
  const p=(n:Node)=>`<p>${rich(n)}</p>`;
  const figure=(slot:OfficialSiteImageSlot,scroll=false)=>{const image=content.images[slot],size=dimensions[slot];
   const sizes=slot==='hero'?'(max-width: 1100px) 100vw, min(46vw, 610px)':'auto, 100vw';

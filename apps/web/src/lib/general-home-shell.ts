@@ -51,7 +51,7 @@ function catalogLink(label: string, key: 'all' | 'internet' | 'internet_tv', opt
     : button(label, options, ` data-city-choice-trigger data-city-choice-catalog="${key}"${attrs} aria-haspopup="dialog"`);
 }
 
-function cityPageLink(label: string, slug: string, options: HomeShellOptions, className = '') {
+export function cityPageLink(label: string, slug: string, options: HomeShellOptions, className = '') {
   const attrs = ` data-city-context-address="${homeHtml(slug)}"`;
   return options.city
     ? link(label, `/${options.city.slug}/${slug}`, options, attrs, className)
@@ -227,7 +227,7 @@ export function renderHomeFooter(site: ShellSite, options: HomeShellOptions = {}
     ['Согласие на обработку персональных данных', '/soglasie-na-obrabotku-personalnyh-dannyh'],
     ['Политика cookie', cookiePolicyPath],
   ].map(([label, href]) => link(label, href, options)).join('');
-  const legalCopy = homeHtml(display.footerLegalText).replace(/(^|[\s(:])dom\.ru(?=$|[\s),;!?]|\.(?=$|[\s),;!?]))/g, `$1${link('dom.ru', 'https://dom.ru/', options, ' target="_blank" rel="noopener noreferrer"')}`);
+  const legalCopy = homeHtml(display.footerLegalText);
   return `<footer class="gh-footer" data-general-home-footer>
     <div class="gh-contact-strip">
       <div><span>Подключение</span>${connection}<span>${homeHtml(display.connectionHours)}</span></div>

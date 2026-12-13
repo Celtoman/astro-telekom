@@ -4,11 +4,12 @@ const { CITY_HOME_METADATA } = require('../../apps/api/dist/city-home-model.js')
 const { sitePublicDisplayDefaults } = require('../../apps/api/dist/site-public-display.js');
 function cityHomeSource() {
   const source = publicationSource([city('kazan', ['giga-300-tv', 'giga-500-tv', 'gamer-300-tv', 'giga-800-tv', 'giga-300-movix', 'giga-1000-tv']), city('naberezhnye-chelny', ['internet']), city('nizhnekamsk', ['internet'])]);
+  let sku = 100001;
   const names = ['Казань', 'Набережные Челны', 'Нижнекамск'];
   for (const [index, current] of source.cities.entries()) {
     Object.assign(current, { name: names[index], namePrepositional: index === 0 ? 'Казани' : names[index], status: 'PUBLISHED', region: { name: 'Татарстан', slug: 'tatarstan' } });
     current.pages[0].status = 'PUBLISHED'; current.pages[0].templateId = 'city-template';
-    for (const tariff of current.tariffs) Object.assign(tariff, { status: 'PUBLISHED', speed: 500, availability: true });
+    for (const tariff of current.tariffs) Object.assign(tariff, { sku: sku++, status: 'PUBLISHED', speed: 500, availability: true });
   }
   const labels = ['Гига+ 300 + ТВ', 'Гига+ 500 + ТВ', 'Геймер+ 300 Lesta + ТВ', 'Гига+ 800 + ТВ', 'Гига 300 Movix', 'Гига+ 1000 + ТВ'];
   const prices = [950, 1100, 1200, 1300, 1440, 1700], speeds = [300, 500, 300, 800, 300, 1000];

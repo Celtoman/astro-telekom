@@ -19,8 +19,11 @@
  .official-hero .official-stack{gap:16px;}
  .official-hero .home-action{align-self:flex-start;text-decoration:none;color:#fff;}
  .official-url{color:#526071;}
- .official-toc{display:flex;flex-wrap:wrap;gap:8px;}
- .official-toc a{display:flex;align-items:center;min-height:44px;padding:12px;border:0;border-radius:14px;background:#eef8ff;font-size:14px;line-height:20px;font-weight:600;color:#1769aa;text-decoration:none;}
+ .official-page button.official-city-link{display:inline;padding:0;border:0;background:none;color:#1769aa;font:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer;}
+ .official-toc{display:flex;flex-wrap:wrap;gap:8px 6px;}
+ .official-toc a::before{content:'';position:absolute;inset:-5px -1px;}
+ .official-toc a:hover{background:#dcecf7;}
+ .official-toc a{display:flex;align-items:center;position:relative;min-height:36px;padding:7px 8px;border:1px solid #dcecf7;border-radius:10px;background:#eef8ff;font-size:14px;line-height:20px;font-weight:600;color:#18202a;text-decoration:none;}
  .official-figure{display:flex;flex-direction:column;gap:8px;min-width:0;width:100%;}
  .official-image-window{min-width:0;width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;}
  .official-image-window::-webkit-scrollbar{display:none;}

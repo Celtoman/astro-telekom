@@ -12,6 +12,8 @@
 
 | ID | Issue | Суть |
 | --- | --- | --- |
+| — | [#746](https://github.com/Celtoman/astro-telekom/issues/746) 🟢 | Пять ошибок содержимого мешают пересборке главной и трёх новостей |
+| — | [#745](https://github.com/Celtoman/astro-telekom/issues/745) 🟢 | Шесть добавленных городов остаются в черновиках без тарифов |
 | — | [#743](https://github.com/Celtoman/astro-telekom/issues/743) 🟢 | В личном кабинете подпись у иллюстрации частично закрывает кнопку проверки адреса при 1280 px |
 | — | [#741](https://github.com/Celtoman/astro-telekom/issues/741) ✅ | На общей главной описания трёх преимуществ Movix теряют контраст |
 | — | [#740](https://github.com/Celtoman/astro-telekom/issues/740) ✅ | Поле проверки адреса перекрывает текст иконкой на информационных страницах |

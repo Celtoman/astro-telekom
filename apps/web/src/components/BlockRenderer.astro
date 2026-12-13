@@ -1,5 +1,6 @@
 ---
 import { normalizePublicHref } from '../data/public-url';
+import { publicLinkRel } from '../lib/link-policy.mjs';
 import type { CityView, PageView, SiteView } from '../data/site';
 import type { TariffView } from '../data/tariff-view';
 import AddressForm from './AddressForm.astro';
@@ -37,7 +38,7 @@ const catalogDialogId = `address-entry-${city.slug}-catalog`;
     const text = typeof block.data.text === 'string' ? block.data.text : '';
     const ctaHref = typeof block.data.ctaHref === 'string' ? block.data.ctaHref : '';
     const ctaText = typeof block.data.ctaText === 'string' ? block.data.ctaText : 'Подробнее';
-    return <section class="hero" data-block-type="hero"><div class="container hero-inner"><div class="hero-copy">{eyebrow && <span class="eyebrow">{eyebrow}</span>}<h1>{title}</h1>{text && <p class="lead">{text}</p>}{ctaHref && <a class="button" href={normalizePublicHref(ctaHref)}>{ctaText}</a>}</div><div class="hero-visual" aria-hidden="true"><span class="signal signal-one"></span><span class="signal signal-two"></span><span class="signal signal-three"></span><span class="hero-speed">Wi-Fi</span></div></div></section>;
+    return <section class="hero" data-block-type="hero"><div class="container hero-inner"><div class="hero-copy">{eyebrow && <span class="eyebrow">{eyebrow}</span>}<h1>{title}</h1>{text && <p class="lead">{text}</p>}{ctaHref && <a class="button" href={normalizePublicHref(ctaHref)} rel={publicLinkRel(ctaHref)}>{ctaText}</a>}</div><div class="hero-visual" aria-hidden="true"><span class="signal signal-one"></span><span class="signal signal-two"></span><span class="signal signal-three"></span><span class="hero-speed">Wi-Fi</span></div></div></section>;
   }
   if (block.blockType === 'rich_text') {
     const text = typeof block.data.text === 'string' ? block.data.text : '';

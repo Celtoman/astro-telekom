@@ -75,6 +75,8 @@ test('Movix published Astro HTML and CMS preview share the approved models, comp
   assert.match(html, /href="http:\/\/localhost:4321\/movix"/);
   assert.match(html, /href="#movix-models"/);
   assert.match(html, /href="#movix-comparison"/);
-  assert.equal(new Set([...html.matchAll(/href="(https:\/\/movix\.ru\/television\/[^\"]+)"/g)].map(match => match[1])).size, 15);
+  const logos = html.split('class="movix-channel-list"')[1].split('</ul>')[0];
+  assert.equal(new Set([...logos.matchAll(/<img [^>]+alt="([^"]+)"/g)].map(match => match[1])).size, 15);
+  assert.doesNotMatch(logos, /<a\b|href=/);
   assert.match(await readFile(join(dist, 'index.html'), 'utf8'), /href="\/movix"/);
 });

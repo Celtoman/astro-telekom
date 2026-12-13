@@ -3,6 +3,7 @@ import { NewsImportService } from './news-import.service';
 import { Module } from '@nestjs/common';
 import { AdminEditorialMediaController } from './admin-editorial-media.controller';
 import { AdminMediaLibraryController } from './admin-media-library.controller';
+import { AdminSiteSchemaController } from './admin-site-schema.controller';
 import { EditorialMediaService } from './editorial-media.service';
 import { AdminNewsController } from './admin-news.controller';
 import { AdminNewsCategoriesController } from './admin-news-categories.controller';
@@ -91,6 +92,7 @@ import { CodeReleaseService } from './code-release.service';
     AdminSupportMediaController,
     AdminEditorialMediaController,
     AdminMediaLibraryController,
+    AdminSiteSchemaController,
     AdminNewsImportController,
     AdminNewsController,
     AdminNewsCategoriesController,

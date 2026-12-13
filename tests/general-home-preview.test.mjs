@@ -64,6 +64,9 @@ test('full HOME preview uses all shared blocks and the new shell in fixed order 
   assert.match(html,/class="gh-header"/);
   assert.match(html,/data-general-home-footer/);
   assert.match(html,/Настоящий FAQ/);
+  const steps = html.split('<ol class="city-steps">')[1].split('</ol>')[0];
+  assert.equal((steps.match(/<strong class="step-title">/g) ?? []).length, 3);
+  assert.doesNotMatch(steps, /<h[1-6]\b/);
   assert.doesNotMatch(html,/<script\b|\shref=|data-callback-trigger|data-address-dialog-trigger|data-home-callback-form/);
   assert.deepEqual(value,original);
   const invalid=catalog();invalid.generalHome.blocks.reverse();assert.throws(()=>buildPreviewDocument(invalid,'/'));

@@ -1,5 +1,6 @@
 import type { GeneralHomeDataByType } from '../../../api/src/general-home-model.ts';
 import { safeHomeUrl } from '../data/general-home.ts';
+import { linkRelAttribute } from './link-policy.mjs';
 import { callbackMinutesLabel, publicPhoneLabel } from './public-display.ts';
 
 import { placementImage, staticImageVariants, type ImagePlacementOptions } from './placement-image.ts';
@@ -89,7 +90,7 @@ export function renderProviderAbout(data: GeneralHomeDataByType['home.provider_a
   const source = data.evidence.research;
   const link = options.interactive === false
     ? `<a class="home-about-source" aria-disabled="true">${homeHtml(source.sourceLabel)}</a>`
-    : `<a class="home-about-source" href="${homeHtml(safeHomeUrl(source.sourceUrl, false))}" target="_blank" rel="noopener noreferrer">${homeHtml(source.sourceLabel)}</a>`;
+    : `<a class="home-about-source" href="${homeHtml(safeHomeUrl(source.sourceUrl, false))}" target="_blank"${linkRelAttribute(source.sourceUrl)}>${homeHtml(source.sourceLabel)}</a>`;
   return `<section class="home-block home-about" data-home-block="home.provider_about" aria-labelledby="home-about-title"><div class="home-section-intro"><h2 id="home-about-title">${homeHtml(data.title)}</h2><p>${homeHtml(data.intro)}</p></div>
     <dl class="home-about-metrics">${metrics.map(key => `<div data-about-metric="${key}"><dt>${homeHtml(data.metrics[key].label)}</dt><dd>${homeHtml(data.metrics[key].value)}</dd></div>`).join('')}</dl>
     <div class="home-about-evidence">${evidence.map(key => `<article data-about-evidence="${key}"><div class="home-about-card-copy"><div class="home-card-heading">${icon(key, options, true)}<h3>${homeHtml(data.evidence[key].title)}</h3></div><p>${homeHtml(data.evidence[key].text)}</p></div>${key === 'research' ? link : ''}</article>`).join('')}</div></section>`;

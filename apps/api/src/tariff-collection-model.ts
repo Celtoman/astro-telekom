@@ -98,7 +98,7 @@ export function renderTariffCardGrid(
     const connect = options.interactive ? `data-callback-trigger data-callback-tariff-slug="${e(tariff.slug)}" data-callback-tariff-name="${e(tariff.name)}" data-callback-city-slug="${e(options.citySlug)}" data-callback-city-name="${e(options.cityName)}" aria-haspopup="dialog"` : 'disabled';
     const connection = tariff.connection?.replace(/ ₽$/, ' ₽ разово');
 
-    return `<article class="collection-card${gaming ? ' collection-card-gaming' : ''}" data-collection-card data-service-type="${e(tariff.serviceType)}" data-speed="${e(tariff.speedMbps)}" data-gaming="${gaming}" data-cinemas="${Boolean(subscriptions)}"${index >= data.initialCount ? ' data-collection-overflow' + (!options.interactive ? ' hidden' : '') : ''}>
+    return `<article class="collection-card${gaming ? ' collection-card-gaming' : ''}" data-collection-card${tariff.sku ? ` data-tariff-sku="${e(tariff.sku)}" data-base-price="${e(tariff.pricing.standardAmount ?? tariff.pricing.currentAmount)}" data-visible-price="${e(tariff.pricing.currentAmount)}"` : ''} data-service-type="${e(tariff.serviceType)}" data-speed="${e(tariff.speedMbps)}" data-gaming="${gaming}" data-cinemas="${Boolean(subscriptions)}"${index >= data.initialCount ? ' data-collection-overflow' + (!options.interactive ? ' hidden' : '') : ''}>
       <div class="collection-card-level">${tariff.badge ? `<span class="collection-badge">${e(tariff.badge)}</span>` : ''}</div>
       <div class="collection-card-level collection-heading"><h3>${e(tariff.name)}</h3>${tariff.subtitle ? `<p>${e(tariff.subtitle)}</p>` : ''}</div>
       <div class="collection-card-level">${internet || television ? `<div class="collection-metrics">${internet}${television}</div>` : ''}</div>

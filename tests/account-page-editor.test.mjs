@@ -23,5 +23,9 @@ test('ACCOUNT publication diagnostics recover only exposed CMS fields and resolv
 test('ACCOUNT keeps safe FAQ phone actions while the sandbox preview disables all outbound actions',()=>{
   const catalog=new SiteCatalogService({}).renderSource(accountPageSource()),content=catalog.globalPages.find(p=>p.type==='ACCOUNT').content;
   const html=renderAccountBody(content,catalog.site);const faq=html.slice(html.indexOf('id="faq"'));assert.equal((faq.match(/href="tel:/g)||[]).length,3);assert.match(faq,/tel:\+78002228634/);
+  const names=html.split('class="account-service-links">')[1].split('</div>')[0];
+  assert.equal((names.match(/<span>/g)||[]).length,3);
+  assert.doesNotMatch(names,/<a\b/);
+  assert.match(html,/href="https:\/\/newlkb2b\.dom\.ru\/lk" rel="nofollow noopener noreferrer"[^>]+data-account-type="business"/);
   const preview=renderAccountBody(content,catalog.site,{interactive:false});assert.doesNotMatch(preview,/\shref=/);assert.equal((preview.match(/<details /g)||[]).length,6);
 });

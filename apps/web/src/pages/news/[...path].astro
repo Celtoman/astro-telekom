@@ -16,6 +16,6 @@ if (!catalog.editorial) throw new Error('Редакционный снимок �
 const view = newsView(catalog.editorial, route);
 const meta = seoMeta(catalog, route.path, { title: catalog.editorial.settings.title, description: catalog.editorial.settings.intro });
 ---
-<BaseLayout structuredData={newsStructuredData(view, route.path, Astro.site!, publicAsset)} ogType={view.kind === "article" ? "article" : "website"} ogImageWidth={meta.ogImageWidth} ogImageHeight={meta.ogImageHeight} ogImageAlt={meta.ogImageAlt} articlePublishedTime={view.kind === "article" ? view.article.publishedDate : undefined} articleModifiedTime={view.kind === "article" ? view.article.dateModified : undefined} title={meta.title} description={meta.description} ogTitle={meta.ogTitle} ogDescription={meta.ogDescription} ogImage={meta.ogImage} indexable={meta.indexState !== 'NOINDEX'} site={catalog.site}>
+<BaseLayout structuredData={newsStructuredData(view, route.path, Astro.site!, publicAsset)} ogType={view.kind === "article" ? "article" : "website"} ogImageWidth={meta.ogImageWidth} ogImageHeight={meta.ogImageHeight} ogImageAlt={meta.ogImageAlt} articlePublishedTime={view.kind === "article" ? view.article.publishedDate : undefined} title={meta.title} description={meta.description} ogTitle={meta.ogTitle} ogDescription={meta.ogDescription} ogImage={meta.ogImage} indexable={meta.indexState !== 'NOINDEX'} site={catalog.site}>
   <NewsContent {view} />
 </BaseLayout>

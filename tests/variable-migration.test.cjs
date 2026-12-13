@@ -13,10 +13,11 @@ test('migration plan replaces exact tokens in authored fields and leaves unrelat
     pages: [{ id: 'page-1', title: '{OLD_CODE} и {OLD_CODE_SUFFIX}', content: { text: 'нет' }, seo: null,
       blocks: [{ id: 'block-1', data: { title: '{OLD_CODE}', ctaHref: '/tariffs', items: [] } }] }],
     tariffs: [{ id: 'tariff-1', promoText: '{OLD_CODE}', seo: null }],
-    seoTemplates: [{ id: 'seo-1', titleTemplate: '{OLD_CODE}', descriptionTemplate: 'нет', ogTitleTemplate: null, ogDescriptionTemplate: null }],
+    seoTemplates: [{ id: 'seo-1', titleTemplate: '{OLD_CODE}', h1Template: 'Тариф {OLD_CODE}', descriptionTemplate: 'нет', ogTitleTemplate: null, ogDescriptionTemplate: null }],
   };
   const plan = planVariableMigration([definition('OLD_CODE', 'DEPRECATING', undefined, 'NEW_CODE'), definition('NEW_CODE', 'ACTIVE')], 'OLD_CODE', 'NEW_CODE', rows);
-  assert.equal(plan.replacementCount, 4);
+  assert.equal(plan.replacementCount, 5);
+  assert.equal(plan.changes[2].next.h1Template, 'Тариф {NEW_CODE}');
   assert.deepEqual(plan.changes.map(({ entityType, entityId }) => [entityType, entityId]), [['PAGE', 'page-1'], ['TARIFF', 'tariff-1'], ['SEO_TEMPLATE', 'seo-1']]);
   assert.equal(plan.changes[0].next.title, '{NEW_CODE} и {OLD_CODE_SUFFIX}');
   assert.equal(plan.changes[0].next.blocks[0].data.title, '{NEW_CODE}');

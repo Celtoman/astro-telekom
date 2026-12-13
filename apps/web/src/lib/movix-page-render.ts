@@ -7,21 +7,21 @@ const featureAssets = { voice: 'voice', android: 'android', parental: 'parental'
 const cinemaAssets = ['ivi', 'kinopoisk', 'okko', 'start', 'premier', 'amediateka', 'viju', 'dorama'];
 const categoryAssets = ['main', 'sports', 'movies', 'kids', 'knowledge', 'music'];
 const channels = [
-  ['first', 'Первый канал HD', 'pervyj-kanal-hd'],
-  ['match', 'Матч ТВ', 'match-tv'],
-  ['carousel', 'Карусель', 'karusel-detsko-yunosheskij-telekanal-karusel'],
-  ['russia-1', 'Россия 1', 'rossiya-1'],
-  ['ntv', 'НТВ', 'ntv-telekompaniya-ntv'],
-  ['sts', 'СТС', 'sts'],
-  ['tnt', 'ТНТ', 'tnt'],
-  ['friday', 'Пятница', 'pyatnica'],
-  ['mosfilm', 'Мосфильм. Золотая коллекция HD', 'mosfilm-zolotaya-kollekciya-hd'],
-  ['domashniy', 'Домашний', 'domashnij'],
-  ['ren', 'РЕН ТВ', 'ren-tv'],
-  ['fifth', 'Пятый канал', 'pyatyj-kanal-peterburg-5-kanal'],
-  ['tv-3', 'ТВ-3', 'tv-3'],
-  ['russia-24', 'Россия 24', 'rossiya-24'],
-  ['russia-k', 'Россия К', 'rossiya-kultura'],
+  ['first', 'Первый канал HD'],
+  ['match', 'Матч ТВ'],
+  ['carousel', 'Карусель'],
+  ['russia-1', 'Россия 1'],
+  ['ntv', 'НТВ'],
+  ['sts', 'СТС'],
+  ['tnt', 'ТНТ'],
+  ['friday', 'Пятница'],
+  ['mosfilm', 'Мосфильм. Золотая коллекция HD'],
+  ['domashniy', 'Домашний'],
+  ['ren', 'РЕН ТВ'],
+  ['fifth', 'Пятый канал'],
+  ['tv-3', 'ТВ-3'],
+  ['russia-24', 'Россия 24'],
+  ['russia-k', 'Россия К'],
 ] as const;
 
 interface Options { asset: (path: string) => string; interactive?: boolean; phoneLinks?: string[] }
@@ -100,7 +100,7 @@ function renderEntertainment(c: MovixPageContent, o: Options) {
   return `<section class="movix-entertainment" aria-labelledby="movix-entertainment-title"><h2 id="movix-entertainment-title">${e(data.title)}</h2><p>${e(data.intro)}</p>
     <div class="movix-entertainment-group"><h3 id="movix-cinemas-title">${e(data.cinemasTitle)}</h3><div class="movix-entertainment-scroll"><p class="movix-rail-hint">${data.cinemas.length} онлайн-кинотеатров · Листайте <span aria-hidden="true">→</span></p><div class="movix-entertainment-rail movix-cinemas" aria-labelledby="movix-cinemas-title" tabindex="0">${data.cinemas.map((card, index) => `<article>${image(o, `cinema-${cinemaAssets[index]}`, '', 320, 107)}<div><h4>${e(card.title)}</h4><p>${e(card.body)}</p></div></article>`).join('')}</div></div></div>
     <div class="movix-entertainment-group"><div class="movix-channels-heading"><h3 id="movix-channels-title">${e(data.categoryTitle)}</h3><p>${e(data.categoryIntro)}</p></div><div class="movix-entertainment-scroll"><p class="movix-rail-hint">${data.categories.length} категорий · Листайте <span aria-hidden="true">→</span></p><div class="movix-entertainment-rail movix-categories" aria-labelledby="movix-channels-title" tabindex="0">${data.categories.map((card, index) => `<article><div><h4>${e(card.title)}</h4><p>${e(card.body)}</p></div>${image(o, `category-${categoryAssets[index]}`, '', 214, 144)}</article>`).join('')}</div></div>
-    <div class="movix-entertainment-scroll"><p class="movix-rail-hint">${channels.length} каналов · Листайте <span aria-hidden="true">→</span></p><ul class="movix-channel-list" aria-label="Примеры телеканалов Movix" tabindex="0">${channels.map(([key, name, slug]) => `<li><a ${o.interactive === false ? 'aria-disabled="true"' : `href="https://movix.ru/television/${slug}" target="_blank" rel="noopener noreferrer"`}>${image(o, `channel-${key}`, name, 104, 59)}</a></li>`).join('')}</ul></div></div>
+    <div class="movix-entertainment-scroll"><p class="movix-rail-hint">${channels.length} каналов · Листайте <span aria-hidden="true">→</span></p><ul class="movix-channel-list" aria-label="Примеры телеканалов Movix" tabindex="0">${channels.map(([key, name]) => `<li><span>${image(o, `channel-${key}`, name, 104, 59)}</span></li>`).join('')}</ul></div></div>
   </section>`;
 }
 

@@ -169,12 +169,13 @@ async function main() {
       ['ACCOUNT', 'Личный кабинет Дом.ру — вход и инструкции', 'Как войти в личный кабинет Дом.ру, восстановить доступ, оплатить услуги и пользоваться приложением.'],
       ['CITY_HOME', 'Домашний интернет в {CITY_NAME_PREPOSITIONAL}', 'Тарифы домашнего интернета, телевидения и подключения в {CITY_NAME_PREPOSITIONAL}.'],
       ['CITY_ADDRESS_CHECK', 'Проверка подключения Дом.ру по адресу в {CITY_NAME_PREPOSITIONAL}', 'Проверьте, доступен ли Дом.ру по вашему адресу в {CITY_NAME_PREPOSITIONAL}. Выберите дом, узнайте результат проверки и посмотрите тарифы города'],
-      ['CITY_TARIFF_DETAIL', '{TARIFF_NAME} в {CITY_NAME_PREPOSITIONAL} — подключить {PROVIDER_NAME}', 'Тариф {TARIFF_NAME} в {CITY_NAME_PREPOSITIONAL}. Проверьте возможность подключения по адресу.'],
+      ['CITY_TARIFF_DETAIL', 'Тариф {PROVIDER_NAME} {TARIFF_NAME} {CITY_NAME_WITH_PREPOSITION} — цена и подключение', 'Тариф {TARIFF_NAME} в {CITY_NAME_PREPOSITIONAL}. Проверьте возможность подключения по адресу.'],
     ] as const;
     for (const [kind, titleTemplate, descriptionTemplate] of seoTemplates) {
       await prisma.seoTemplate.upsert({
         where: { siteId_kind: { siteId: site.id, kind } }, update: {},
-        create: { siteId: site.id, kind, titleTemplate, descriptionTemplate, indexState: 'INDEX' },
+        create: { siteId: site.id, kind, titleTemplate, descriptionTemplate, indexState: 'INDEX',
+          h1Template: kind === 'CITY_TARIFF_DETAIL' ? 'Тариф {TARIFF_NAME} от {PROVIDER_NAME} {CITY_NAME_WITH_PREPOSITION}' : null },
       });
     }
 

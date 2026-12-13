@@ -4,6 +4,7 @@ import { validateSpeedTestPage } from './speed-test-page';
 import { captureSupportMedia, assertSupportMedia, type SupportMediaRegistry } from './support-media-registry';
 import { validateSupportPage } from './support-page';
 import { readCorporatePhone } from './site-contact-settings';
+import { readSchemaSettings } from './site-schema-settings';
 import { readCookieNotice, validateFaqPage } from './faq-cookie-validation';
 import { validateOfficialSitePage } from './official-site-page';
 import { projectCityHomeBlocks } from './tariff-collection-model';
@@ -252,6 +253,7 @@ export class SiteCatalogService {
         connectionHours: publicDisplay.connectionHours,
         callbackWithinMinutes: publicDisplay.callbackWithinMinutes,
         publicDisplay,
+        schema: readSchemaSettings(site.settings),
         ...(source.mediaPlacements ? {mediaPlacements: source.mediaPlacements} : {}),
         ...(cookieNotice ? { cookieNotice } : {}),
       },

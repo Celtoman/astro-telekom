@@ -18,10 +18,10 @@ function fixture(workingOverride = null) {
   const reads = [];
   const citySelections = [];
   const prisma = {
-    site: { findUnique: async () => { reads.push('site'); return { id: 'site-1', slug: 'domru-site', domain: 'example.test', workingRevision: 8, publishedRevision: 7 }; } },
+    site: { findUnique: async () => { reads.push('site'); return { id: 'site-1', slug: 'domru-site', domain: 'example.test', provider: { name: 'Дом.ру' }, workingRevision: 8, publishedRevision: 7 }; } },
     sitePublication: { findFirst: async () => { reads.push('publication'); return {
       siteRevision: 7, publishedAt: new Date('2026-09-24T09:00:00.000Z'), providerDeploymentId: 'deployment-1',
-      catalog: { cities: [{ slug: 'kazan', name: 'Казань', nameIn: 'Казани', tariffs: [publishedTariff, publishedOnly] }] },
+      catalog: { seoByPath: { '/kazan/giga-300': { title: 'Выпущенный Title', h1: 'Опубликованный заголовок' } }, cities: [{ slug: 'kazan', name: 'Казань', nameIn: 'Казани', tariffs: [publishedTariff, publishedOnly] }] },
     }; } },
     city: {
       findMany: async () => { reads.push('cities'); return [{ slug: 'kazan', name: 'Казань', status: 'PUBLISHED' }, { slug: 'draft-city', name: 'Черновой город', status: 'DRAFT' }]; },
@@ -35,6 +35,12 @@ function fixture(workingOverride = null) {
       findMany: async () => { reads.push('tariffs'); return [workingTariff, draftTariff].map((tariff) => ({ ...tariff, city: { slug: 'kazan', status: 'PUBLISHED' } })); },
       findFirst: async ({ where }) => { reads.push('tariff'); return [workingTariff, draftTariff].find((item) => item.slug === where.slug) ?? null; },
     },
+    seoTemplate: { findUnique: async ({ where }) => {
+      assert.deepEqual(where.siteId_kind, { siteId: 'site-1', kind: 'CITY_TARIFF_DETAIL' });
+      reads.push('seo');
+      return { kind: 'CITY_TARIFF_DETAIL', indexState: 'INDEX', descriptionTemplate: 'Подключение',
+        titleTemplate: 'Тариф {PROVIDER_NAME} {TARIFF_NAME} {CITY_NAME_WITH_PREPOSITION} — цена и подключение', h1Template: 'Тариф {TARIFF_NAME} от {PROVIDER_NAME} {CITY_NAME_WITH_PREPOSITION}' };
+    } },
     sitePublicationValidation: { findFirst: async () => { reads.push('validation'); return {
       id: 'validation-1', appVersion: '0.1.0', validatedAt: new Date('2026-09-24T09:00:00.000Z'), outcome: 'PASSED_WITH_WARNINGS',
       report: { issues: [
@@ -73,6 +79,9 @@ test('preview compares working and last successful published tariff without publ
   assert.equal(preview.tariff.working.standardPrice, '900');
   assert.equal(preview.tariff.working.promoText, 'Цена 900 ₽');
   assert.equal(preview.city.nameIn, 'Казани');
+  assert.deepEqual(preview.seo.working, { title: 'Тариф Дом.ру Гига 300 в Казани — цена и подключение', h1: 'Тариф Гига 300 от Дом.ру в Казани' });
+  assert.deepEqual(preview.seo.published, { title: 'Выпущенный Title', h1: 'Опубликованный заголовок' });
+  assert.equal((await controller.preview('site-1', 'kazan', 'old-100')).seo.published.h1, 'Старый 100');
   assert.equal(citySelections[0].nameIn, undefined, 'City.nameIn is absent from Prisma schema');
   assert.equal(citySelections[0].namePrepositional, true);
   assert.equal(preview.tariff.published.standardPrice, '1000');

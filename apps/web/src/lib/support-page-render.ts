@@ -9,6 +9,7 @@ import assets from './support-asset-manifest.json' with { type: 'json' };
 import { homeHtml as html, renderHomeFaq, renderImageSources } from './general-home-render.ts';
 import { publicDisplayForCatalog, publicPhoneLabel } from './public-display.ts';
 import { renderBreadcrumbs } from './breadcrumb-render.ts';
+import { linkRelAttribute } from './link-policy.mjs';
 
 export interface SupportSite { connectionPhone: string; supportPhone: string; corporatePhone?: string | null; publicDisplay?: SitePublicDisplay }
 export interface SupportCity { slug: string; name: string }
@@ -22,7 +23,7 @@ function view(c: SupportPageContent, site: SupportSite, city: SupportCity, optio
   const asset = options.asset ?? (p => p);
   const text = (s: string) => html(supportDisplayText(s));
   const href = (u: string) => u === 'city:address' ? '/' + city.slug + '/proverka-podklyucheniya-k-domru-po-adresu' : u === 'phone:connection' ? 'tel:+7' + site.connectionPhone.replace(/\D/g,'').slice(-10) : u === 'phone:support' ? 'tel:+7' + site.supportPhone.replace(/\D/g,'').slice(-10) : u;
-  const link = (label: string, u: string, cls = '') => '<a' + (cls ? ' class="' + cls + '"' : '') + (options.interactive === false ? ' aria-disabled="true"' : ' href="' + html(href(u)) + '"' + (u.startsWith('https:') ? ' target="_blank" rel="noopener"' : '')) + '>' + text(label) + '</a>';
+  const link = (label: string, u: string, cls = '') => '<a' + (cls ? ' class="' + cls + '"' : '') + (options.interactive === false ? ' aria-disabled="true"' : ' href="' + html(href(u)) + '"' + (u.startsWith('https:') ? ' target="_blank"' : '') + linkRelAttribute(href(u))) + '>' + text(label) + '</a>';
   const targetHref = (target:SupportLinkTarget) => ({home:'/',address:'/'+city.slug+'/proverka-podklyucheniya-k-domru-po-adresu',cities:'/goroda-obsluzhivaniya',official:'/official-site-domru',account:'/lichnyy-kabinet-dom-ru',speed:'/proverit-skorost-interneta',faq:'#support-faq','connection-phone':'phone:connection','support-phone':'phone:support'})[target];
   const inline = (value:string) => supportTextRuns(value).map(run=>{const label=run.bold?'<strong>'+text(run.text)+'</strong>':text(run.text);return run.target?'<a'+(options.interactive===false?' aria-disabled="true"':' href="'+html(href(targetHref(run.target)))+'"')+'>'+label+'</a>':label;}).join('');
   const rich = (path:string) => inline(supportValue(c,path) as string);
@@ -84,7 +85,7 @@ export function renderSupportBody(c:SupportPageContent,site:SupportSite,city:Sup
     '<div class="support-two-column support-social-grid"><div class="support-social-copy">'
     +v.p('social.intro')+socialChannels+'</div>'+v.figure('social',c.social.image)+'</div>','support-social');
   const account=v.section('account',c.account.title,'<div class="support-two-column support-account-grid"><div class="support-copy">'+v.p('account.intro')+'<div class="support-copy support-copy-tight">'+v.p('account.instruction')+v.steps(c.account.steps)+'</div></div><div class="support-account-figure">'+v.figure('account',c.account.image)+'</div></div>');
-  const stores=(['googlePlay','ruStore','appGallery'] as const).map(key=>'<a'+(options.interactive===false?' aria-disabled="true"':' href="'+html(c.app.stores[key])+'" target="_blank" rel="noopener"')+' aria-label="'+html({googlePlay:'Скачать в Google Play',ruStore:'Скачать в RuStore',appGallery:'Скачать в AppGallery'}[key])+'">'+v.icon(key)+'</a>').join('');
+  const stores=(['googlePlay','ruStore','appGallery'] as const).map(key=>'<a'+(options.interactive===false?' aria-disabled="true"':' href="'+html(c.app.stores[key])+'" target="_blank"'+linkRelAttribute(c.app.stores[key]))+' aria-label="'+html({googlePlay:'Скачать в Google Play',ruStore:'Скачать в RuStore',appGallery:'Скачать в AppGallery'}[key])+'">'+v.icon(key)+'</a>').join('');
   // The visible store group follows the reading and tab order at its breakpoint.
   const storeGroup = (variant: 'default' | 'tablet') =>
     '<div class="support-app-stores support-app-stores--'+variant+'">'+stores+'</div>';

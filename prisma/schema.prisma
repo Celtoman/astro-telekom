@@ -289,6 +289,7 @@ model SeoTemplate {
   id                  String          @id @default(cuid())
   siteId              String
   kind                SeoTemplateKind
+  h1Template          String?
   titleTemplate       String
   descriptionTemplate String
   indexState          SeoIndexState   @default(INDEX)
@@ -697,6 +698,7 @@ model PageBlock {
 
 model Tariff {
   id              String   @id @default(cuid())
+  sku             Int      @unique @default(autoincrement())
   providerId      String
   cityId          String
   name            String

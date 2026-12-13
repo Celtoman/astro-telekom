@@ -15,11 +15,11 @@ import { Skeleton } from "./ui/skeleton"
 
 type Kind = "EQUIPMENT_TV_BOX" | "EQUIPMENT_ROUTER" | "FAQ" | "CITY_SUPPORT" | "SPEED_TEST" | "OFFICIAL_SITE" | "ACCOUNT" | "HOME" | "COVERAGE" | "CITIES" | "PRIVACY" | "PERSONAL_DATA_CONSENT" | "COOKIE_POLICY" | "CITY_HOME" | "CITY_TARIFF_DETAIL" | "CITY_ADDRESS_CHECK"
 type IndexState = "INDEX" | "NOINDEX"
-type TextField = "titleTemplate" | "descriptionTemplate" | "ogTitleTemplate" | "ogDescriptionTemplate"
+type TextField = "titleTemplate" | "h1Template" | "descriptionTemplate" | "ogTitleTemplate" | "ogDescriptionTemplate"
 interface Administrator { id: string; email: string }
 interface Site { id: string; name: string; slug: string }
-interface Template { id: string; kind: Kind; titleTemplate: string; descriptionTemplate: string; indexState: IndexState; ogTitleTemplate?: string | null; ogDescriptionTemplate?: string | null; ogImageUrl?: string | null }
-interface Meta { title: string; description: string; indexState: IndexState; ogTitle?: string; ogDescription?: string; ogImage?: string }
+interface Template { id: string; kind: Kind; titleTemplate: string; h1Template?: string | null; descriptionTemplate: string; indexState: IndexState; ogTitleTemplate?: string | null; ogDescriptionTemplate?: string | null; ogImageUrl?: string | null }
+interface Meta { title: string; h1?: string; description: string; indexState: IndexState; ogTitle?: string; ogDescription?: string; ogImage?: string }
 interface Diagnostic { code: string; path: string; relatedPath?: string; length?: number }
 interface Workspace {
   id: string; slug: string; workingRevision: number; publishedRevision: number
@@ -28,6 +28,7 @@ interface Workspace {
 interface RouteReview {
   workingRevision: number; workingError: string | null; reviewId?: string
   page: number; pageSize: number; total: number; routes: string[]
+  citySlugs?: string[]; citySlug?: string; filteredTotal?: number
   detail: { path: string; working: Meta | null; published: Meta | null; publishedPublicationId: string | null; warnings: Diagnostic[] } | null
 }
 
@@ -58,6 +59,7 @@ export function SeoTemplatesApp({ apiUrl }: { apiUrl: string }) {
   const reviewRequest = useRef<AbortController | null>(null)
   const settingsRequest = useRef(0)
   const [titleTemplate, setTitleTemplate] = useState("")
+  const [h1Template, setH1Template] = useState("")
   const [descriptionTemplate, setDescriptionTemplate] = useState("")
   const [ogTitleTemplate, setOgTitleTemplate] = useState("")
   const [ogDescriptionTemplate, setOgDescriptionTemplate] = useState("")
@@ -97,7 +99,7 @@ export function SeoTemplatesApp({ apiUrl }: { apiUrl: string }) {
       const nextKind = selectedKind || kind
       const template = data.templates.find((item) => item.kind === nextKind)
       if (!template) throw new Error(`Не найден обязательный SEO-шаблон ${nextKind}`)
-      setTitleTemplate(template.titleTemplate); setDescriptionTemplate(template.descriptionTemplate); setIndexState(template.indexState)
+      setTitleTemplate(template.titleTemplate); setH1Template(template.h1Template ?? ""); setDescriptionTemplate(template.descriptionTemplate); setIndexState(template.indexState)
       setOgTitleTemplate(template.ogTitleTemplate || ""); setOgDescriptionTemplate(template.ogDescriptionTemplate || ""); setOgImageUrl(template.ogImageUrl || "")
       setConfirmed(false)
     } catch (caught) {
@@ -119,12 +121,14 @@ export function SeoTemplatesApp({ apiUrl }: { apiUrl: string }) {
   const routes = review?.routes ?? []
   const affectedCount = !review || review.workingError ? null : review.total
   const enteringNoindex = template?.indexState !== "NOINDEX" && indexState === "NOINDEX"
-  const changed = Boolean(template && (titleTemplate !== template.titleTemplate || descriptionTemplate !== template.descriptionTemplate || indexState !== template.indexState || ogTitleTemplate !== (template.ogTitleTemplate || "") || ogDescriptionTemplate !== (template.ogDescriptionTemplate || "") || ogImageUrl !== (template.ogImageUrl || "")))
+  const tariffPage = kind === "CITY_TARIFF_DETAIL"
+  const routeTotal = review?.filteredTotal ?? review?.total ?? 0
+  const changed = Boolean(template && ((tariffPage && h1Template !== (template.h1Template ?? "")) || titleTemplate !== template.titleTemplate || descriptionTemplate !== template.descriptionTemplate || indexState !== template.indexState || ogTitleTemplate !== (template.ogTitleTemplate || "") || ogDescriptionTemplate !== (template.ogDescriptionTemplate || "") || ogImageUrl !== (template.ogImageUrl || "")))
   useUnsavedChanges(changed)
-  const canSave = Boolean(changed && titleTemplate.trim() && descriptionTemplate.trim() && (!enteringNoindex || (confirmed && !reviewing && affectedCount !== null && affectedCount > 0)))
+  const canSave = Boolean(changed && titleTemplate.trim() && (!tariffPage || h1Template.trim()) && descriptionTemplate.trim() && (!enteringNoindex || (confirmed && !reviewing && affectedCount !== null && affectedCount > 0)))
   const detail = review?.detail?.path === path ? review.detail : null
 
-  async function reviewRoutes(page = 1, requestedPath?: string, restart = false) {
+  async function reviewRoutes(page = 1, requestedPath?: string, restart = false, citySlug = review?.citySlug) {
     if (!site || !workspace) return
     reviewRequest.current?.abort()
     const request = new AbortController()
@@ -132,6 +136,7 @@ export function SeoTemplatesApp({ apiUrl }: { apiUrl: string }) {
     setReviewing(true); setReviewError(null)
     const query = new URLSearchParams({ workingRevision: String(workspace.workingRevision), kind, page: String(page) })
     if (requestedPath) query.set("path", requestedPath)
+    if (tariffPage && citySlug) query.set("citySlug", citySlug)
     if (restart) query.set("startReview", "true")
     else if (review?.reviewId) query.set("reviewId", review.reviewId)
     if (!restart && review?.detail) query.set("publishedPublicationId", review.detail.publishedPublicationId ?? "")
@@ -156,7 +161,7 @@ export function SeoTemplatesApp({ apiUrl }: { apiUrl: string }) {
     if (!workspace) return
     const next = workspace.templates.find((item) => item.kind === nextKind)
     if (!next) return
-    setKind(nextKind); setTitleTemplate(next.titleTemplate); setDescriptionTemplate(next.descriptionTemplate)
+    setKind(nextKind); setTitleTemplate(next.titleTemplate); setH1Template(next.h1Template ?? ""); setDescriptionTemplate(next.descriptionTemplate)
     setOgTitleTemplate(next.ogTitleTemplate || ""); setOgDescriptionTemplate(next.ogDescriptionTemplate || ""); setOgImageUrl(next.ogImageUrl || "")
     setIndexState(next.indexState); invalidateReview()
     setActiveField(null); activeInput.current = null; setInsertionError(null)
@@ -171,8 +176,8 @@ export function SeoTemplatesApp({ apiUrl }: { apiUrl: string }) {
   function insertCode(code: string) {
     const element = activeInput.current
     if (!activeField || !element) return
-    const values = { titleTemplate, descriptionTemplate, ogTitleTemplate, ogDescriptionTemplate }
-    const setters = { titleTemplate: setTitleTemplate, descriptionTemplate: setDescriptionTemplate, ogTitleTemplate: setOgTitleTemplate, ogDescriptionTemplate: setOgDescriptionTemplate }
+    const values = { titleTemplate, h1Template, descriptionTemplate, ogTitleTemplate, ogDescriptionTemplate }
+    const setters = { titleTemplate: setTitleTemplate, h1Template: setH1Template, descriptionTemplate: setDescriptionTemplate, ogTitleTemplate: setOgTitleTemplate, ogDescriptionTemplate: setOgDescriptionTemplate }
     const value = values[activeField]
     const insertion = insertVariableAtSelection(value, element.selectionStart ?? value.length, element.selectionEnd ?? value.length, code, 1000)
     if (!insertion) { setInsertionError("Код не помещается в лимит поля — 1000 символов."); return }
@@ -188,6 +193,7 @@ export function SeoTemplatesApp({ apiUrl }: { apiUrl: string }) {
       await requestJson(apiUrl, `/admin/sites/${site.id}/seo-templates/${kind}`, {
         method: "PATCH", body: {
           expectedWorkingRevision: workspace.workingRevision, titleTemplate, descriptionTemplate, indexState,
+          ...(tariffPage ? { h1Template } : {}),
           ogTitleTemplate: ogTitleTemplate || null, ogDescriptionTemplate: ogDescriptionTemplate || null, ogImageUrl: ogImageUrl || null,
           ...(enteringNoindex ? { confirmNoindexCount: affectedCount } : {}),
         },
@@ -211,6 +217,11 @@ export function SeoTemplatesApp({ apiUrl }: { apiUrl: string }) {
         <CardContent className="space-y-5">
           <Field><FieldLabel htmlFor="seo-kind">Тип страницы</FieldLabel><select id="seo-kind" className={selectClass} value={kind} onChange={(event) => selectKind(event.target.value as Kind)}>{(Object.keys(labels) as Kind[]).map((item) => <option key={item} value={item}>{labels[item]}</option>)}</select><FieldDescription>{affectedCount === null ? "Для подсчёта проверьте маршруты" : `${affectedCount} опубликованных URL этого типа`}</FieldDescription></Field>
           <Field><FieldLabel htmlFor="seo-title">Title</FieldLabel><Input id="seo-title" value={titleTemplate} onChange={(event) => setTitleTemplate(event.target.value)} onFocus={(event) => rememberField("titleTemplate", event.currentTarget)} onSelect={(event) => rememberField("titleTemplate", event.currentTarget)} maxLength={1000} /><FieldDescription>{titleTemplate.length} символов · подстановки в фигурных скобках</FieldDescription></Field>
+          {tariffPage ? <Field>
+            <FieldLabel htmlFor="seo-h1">H1 страницы тарифа</FieldLabel>
+            <Input id="seo-h1" value={h1Template} onChange={(event) => setH1Template(event.target.value)} onFocus={(event) => rememberField("h1Template", event.currentTarget)} onSelect={(event) => rememberField("h1Template", event.currentTarget)} maxLength={1000} required />
+            <FieldDescription>Заголовок на странице. В хлебных крошках и заявке останется короткое название тарифа.</FieldDescription>
+          </Field> : null}
           <Field><FieldLabel htmlFor="seo-description">Description</FieldLabel><textarea id="seo-description" className={textareaClass} value={descriptionTemplate} onChange={(event) => setDescriptionTemplate(event.target.value)} onFocus={(event) => rememberField("descriptionTemplate", event.currentTarget)} onSelect={(event) => rememberField("descriptionTemplate", event.currentTarget)} maxLength={1000} /><FieldDescription>{descriptionTemplate.length} символов</FieldDescription></Field>
           <div className="space-y-4 rounded-lg border p-4"><h2 className="font-semibold">Социальные сети · Open Graph</h2><p className="text-sm text-muted-foreground">Все поля необязательны. Пустые Title и Description возьмут обычные SEO-значения; пустое изображение — изображение сайта.</p>
             <Field><FieldLabel htmlFor="seo-og-title">OG Title</FieldLabel><Input id="seo-og-title" value={ogTitleTemplate} onChange={(event) => setOgTitleTemplate(event.target.value)} onFocus={(event) => rememberField("ogTitleTemplate", event.currentTarget)} onSelect={(event) => rememberField("ogTitleTemplate", event.currentTarget)} maxLength={1000} /><FieldDescription>Можно использовать разрешённые переменные этого типа страницы.</FieldDescription></Field>
@@ -228,20 +239,27 @@ export function SeoTemplatesApp({ apiUrl }: { apiUrl: string }) {
         <Button variant="outline" disabled={!workspace || reviewing || loading} onClick={() => void reviewRoutes(review?.page || 1, path || undefined, true)}>{reviewing ? "Проверяем маршруты…" : "Проверить маршруты"}</Button>
         {reviewError ? <Alert variant="destructive"><CircleAlert /><AlertTitle>Проверка URL не завершена</AlertTitle><AlertDescription>{reviewError}</AlertDescription><Button variant="outline" size="sm" onClick={() => void load(kind)}>Обновить шаблоны</Button></Alert> : null}
         {review?.workingError ? <Alert variant="destructive"><CircleAlert /><AlertTitle>Публикация заблокирована</AlertTitle><AlertDescription>{review.workingError}. Исправьте шаблон или исходные данные.</AlertDescription></Alert> : null}
-        <Field><FieldLabel htmlFor="seo-path">Маршрут</FieldLabel><select id="seo-path" className={selectClass} value={path} onChange={event => setPath(event.target.value)} disabled={!routes.length || reviewing}><option value="">{routes.length ? "Выберите URL" : review ? "Нет проверенных URL этого типа" : "Маршруты ещё не проверены"}</option>{routes.map(route => <option key={route} value={route}>{route}</option>)}</select></Field>
-        {review && review.total > review.pageSize ? <div className="flex flex-wrap items-center gap-2">
+        {tariffPage && review?.citySlugs?.length ? <Field>
+          <FieldLabel htmlFor="seo-city">Город</FieldLabel>
+          <select id="seo-city" className={selectClass} value={review.citySlug ?? ""} onChange={event => void reviewRoutes(1, undefined, false, event.target.value)} disabled={reviewing}>
+            <option value="">Все города</option>
+            {review.citySlugs.map(slug => <option key={slug} value={slug}>{slug}</option>)}
+          </select>
+        </Field> : null}
+        <Field><FieldLabel htmlFor="seo-path">{tariffPage ? "Адрес тарифа" : "Маршрут"}</FieldLabel><select id="seo-path" className={selectClass} value={path} onChange={event => setPath(event.target.value)} disabled={!routes.length || reviewing}><option value="">{routes.length ? "Выберите URL" : review ? "Нет проверенных URL этого типа" : "Маршруты ещё не проверены"}</option>{routes.map(route => <option key={route} value={route}>{route}</option>)}</select></Field>
+        {review && routeTotal > review.pageSize ? <div className="flex flex-wrap items-center gap-2">
           <Button variant="outline" size="sm" disabled={review.page <= 1 || reviewing} onClick={() => void reviewRoutes(review.page - 1)}>Назад</Button>
-          <span className="text-sm">Страница {review.page} из {Math.ceil(review.total / review.pageSize)}</span>
-          <Button variant="outline" size="sm" disabled={review.page * review.pageSize >= review.total || reviewing} onClick={() => void reviewRoutes(review.page + 1)}>Далее</Button>
+          <span className="text-sm">Страница {review.page} из {Math.ceil(routeTotal / review.pageSize)}</span>
+          <Button variant="outline" size="sm" disabled={review.page * review.pageSize >= routeTotal || reviewing} onClick={() => void reviewRoutes(review.page + 1)}>Далее</Button>
         </div> : null}
         {path && !detail ? <Button variant="outline" size="sm" disabled={reviewing} onClick={() => void reviewRoutes(review?.page || 1, path)}>Проверить выбранный URL</Button> : null}
-        {detail ? <div className="grid gap-4 md:grid-cols-2"><Preview label="Рабочая версия" meta={detail.working} /><Preview label="Опубликованная версия" meta={detail.published} /></div> : null}
+        {detail ? <div className="grid gap-4 md:grid-cols-2"><Preview label="Рабочая версия" meta={detail.working} showH1={tariffPage} /><Preview label="Опубликованная версия" meta={detail.published} showH1={tariffPage} /></div> : null}
         {detail?.warnings.length ? <Alert><CircleAlert /><AlertTitle>Предупреждения для {path}</AlertTitle><AlertDescription>{detail.warnings.map((warning) => <p key={`${warning.code}-${warning.relatedPath || ""}`}>{warning.code}{warning.length ? ` · ${warning.length} символов` : ""}{warning.relatedPath ? ` · совпадает с ${warning.relatedPath}` : ""}</p>)}</AlertDescription></Alert> : null}
       </CardContent></Card>
     </div>
   </AdminShell>
 }
 
-function Preview({ label, meta }: { label: string; meta: Meta | null | undefined }) {
-  return <div className="rounded-lg border p-4 text-sm"><h3 className="mb-3 font-semibold">{label}</h3>{meta ? <dl className="space-y-3"><div><dt className="text-muted-foreground">Title</dt><dd className="break-words">{meta.title}</dd></div><div><dt className="text-muted-foreground">Description</dt><dd className="break-words">{meta.description}</dd></div><div><dt className="text-muted-foreground">OG Title</dt><dd className="break-words">{meta.ogTitle || meta.title}</dd></div><div><dt className="text-muted-foreground">OG Description</dt><dd className="break-words">{meta.ogDescription || meta.description}</dd></div><div><dt className="text-muted-foreground">OG image</dt><dd className="break-all">{meta.ogImage || "/images/home-connection-equipment.webp"}</dd></div><div><dt className="text-muted-foreground">Индексация</dt><dd>{meta.indexState === "NOINDEX" ? "noindex, follow" : "index"}</dd></div></dl> : <p className="text-muted-foreground">Нет данных в этом снимке.</p>}</div>
+function Preview({ label, meta, showH1 }: { label: string; showH1: boolean; meta: Meta | null | undefined }) {
+  return <div className="rounded-lg border p-4 text-sm"><h3 className="mb-3 font-semibold">{label}</h3>{meta ? <dl className="space-y-3"><div><dt className="text-muted-foreground">Title</dt><dd className="break-words">{meta.title}</dd></div>{showH1 ? <div><dt className="text-muted-foreground">H1</dt><dd className="break-words">{meta.h1 ?? "Короткое название тарифа из снимка"}</dd></div> : null}<div><dt className="text-muted-foreground">Description</dt><dd className="break-words">{meta.description}</dd></div><div><dt className="text-muted-foreground">OG Title</dt><dd className="break-words">{meta.ogTitle || meta.title}</dd></div><div><dt className="text-muted-foreground">OG Description</dt><dd className="break-words">{meta.ogDescription || meta.description}</dd></div><div><dt className="text-muted-foreground">OG image</dt><dd className="break-all">{meta.ogImage || "/images/home-connection-equipment.webp"}</dd></div><div><dt className="text-muted-foreground">Индексация</dt><dd>{meta.indexState === "NOINDEX" ? "noindex, follow" : "index"}</dd></div></dl> : <p className="text-muted-foreground">Нет данных в этом снимке.</p>}</div>
 }

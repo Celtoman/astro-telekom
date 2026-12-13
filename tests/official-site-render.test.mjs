@@ -13,8 +13,16 @@ test('runtime and read-only preview preserve the accepted content and use native
  assert.match(preview,/<a class="home-action" aria-disabled="true">/);
  assert.doesNotMatch(preview,/href="https:/);
  assert.match(live,/href="\/lichnyy-kabinet-dom-ru"/);
- assert.match(live,/href="https:\/\/tarify-dom.ru\/wifi-router"/);
- assert.match(live,/href="https:\/\/tarify-dom.ru\/movix"/);
+ assert.match(live,/href="\/wifi-router"/);
+ assert.match(live,/href="\/movix"/);
+ assert.doesNotMatch(live,/tarify-dom\.ru/);
+ assert.match(live,/href="https:\/\/dom\.ru\/" target="_blank" rel="nofollow noopener noreferrer"/);
+ assert.match(live,/data-city-choice-trigger data-city-choice-path="tehpodderzhka"/);
+ assert.match(live,/data-city-choice-trigger data-city-choice-path="proverka-podklyucheniya-k-domru-po-adresu"/);
+ const selected=renderOfficialSiteBody(content,{city:{slug:'kazan',name:'Казань'}});
+ assert.match(selected,/href="\/kazan\/tehpodderzhka" data-city-context-address="tehpodderzhka"/);
+ assert.match(selected,/href="\/kazan\/proverka-podklyucheniya-k-domru-po-adresu" data-city-context-address="proverka-podklyucheniya-k-domru-po-adresu"/);
+ assert.doesNotMatch(selected,/tarify-dom\.ru|data-city-choice-trigger/);
 });
 test('OFFICIAL_SITE uses the same shared footer as every other page',()=>{
  const site={name:'Дом.ру',slug:'domru-site',connectionPhone:'78005557244',supportPhone:'78002507777'};

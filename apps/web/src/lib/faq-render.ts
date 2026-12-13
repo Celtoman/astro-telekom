@@ -3,6 +3,7 @@ import { faqHref } from '../../../api/src/faq-page-model.ts';
 import { renderBreadcrumbs } from './breadcrumb-render.ts';
 import { homeHtml, type HomeRenderOptions } from './general-home-render.ts';
 import { renderCityContacts } from './city-home-render.ts';
+import { linkRelAttribute } from './link-policy.mjs';
 
 const escape = homeHtml;
 
@@ -20,7 +21,7 @@ export function renderFaqAnswer(answer: FaqAnswer, options: { interactive?: bool
     if (faqHref(href)) {
       if (options.interactive === false) return '<span class="faq-inactive-link">' + html + '</span>';
       const resolved = options.canonical && (href.startsWith('/') || href.startsWith('#')) ? new URL(href, options.canonical).href : href;
-      return '<a href="' + escape(resolved) + '">' + html + '</a>';
+      return '<a href="' + escape(resolved) + '"' + (options.canonical ? '' : linkRelAttribute(resolved)) + '>' + html + '</a>';
     }
     return html;
   }).join('') + '</p>';

@@ -15,6 +15,7 @@ interface Props {
   city: CityView;
   site: SiteView;
   tariff: TariffView;
+  h1: string;
   relatedTariffs: TariffView[];
   apiUrl: string;
   siteSlug: string;
@@ -23,7 +24,7 @@ interface Props {
   equipmentPages: Partial<Record<'router' | 'tvbox', string>>;
 }
 
-const { city, site, tariff, relatedTariffs, apiUrl, siteSlug, content = defaultTariffDetailContent, variableSources, equipmentPages } = Astro.props as Props;
+const { city, site, tariff, h1, relatedTariffs, apiUrl, siteSlug, content = defaultTariffDetailContent, variableSources, equipmentPages } = Astro.props as Props;
 const { texts } = content;
 const withoutPeriod = (value: string) => value.replace(/мес\./g, 'мес');
 const number = new Intl.NumberFormat('ru-RU');
@@ -67,7 +68,7 @@ const monthLabels: Record<string, string> = { one: 'месяц', few: 'меся�
 const monthWord = (count: number) => monthLabels[months.select(count)] ?? 'месяца';
 ---
 
-<article class="tariff-detail" data-tariff-detail>
+<article class="tariff-detail" data-tariff-detail data-tariff-sku={tariff.sku} data-base-price={tariff.pricing.standardAmount ?? tariff.pricing.currentAmount}>
   <nav class="tariff-detail-width tariff-breadcrumbs" aria-label="Хлебные крошки">
     <ol><li><a href="/">Главная</a></li><li><a href={publicHtmlPath(city.slug)}>{city.name}</a></li><li aria-current="page">{tariff.name}</li></ol>
   </nav>
@@ -76,7 +77,7 @@ const monthWord = (count: number) => monthLabels[months.select(count)] ?? 'ме�
     <section class="tariff-hero" data-tariff-block="hero">
       <div class="tariff-hero-heading">
         <p>{city.region.name}, {city.name}</p>
-        <h1>{tariff.name}</h1>
+        <h1>{h1}</h1>
       </div>
       <dl class="tariff-facts">
         <div class="tariff-fact">

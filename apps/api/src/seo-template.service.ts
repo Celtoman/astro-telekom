@@ -11,6 +11,7 @@ import { resolveVariableText } from './variable-registry';
 export interface UpdateSeoTemplateInput {
   expectedWorkingRevision: number;
   titleTemplate: string;
+  h1Template?: string;
   descriptionTemplate: string;
   indexState: SeoIndexState;
   ogTitleTemplate?: string | null;
@@ -32,6 +33,7 @@ type ReviewInput = {
   publishedPublicationId?: string;
   startReview?: boolean;
   reviewId?: string;
+  citySlug?: string;
 };
 type RouteWarning = { path: string };
 type RouteMeta = { working: unknown; warnings: RouteWarning[] };
@@ -130,6 +132,8 @@ export class SeoTemplateService {
 
   async review(siteId: string, input: ReviewInput) {
     if (!Object.values(SeoTemplateKind).includes(input.kind as SeoTemplateKind)) throw new BadRequestException('Неизвестный тип SEO-шаблона');
+    if (input.citySlug !== undefined && (input.kind !== 'CITY_TARIFF_DETAIL' || typeof input.citySlug !== 'string'
+      || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(input.citySlug))) throw new BadRequestException('Укажите город тарифа');
     if (input.path !== undefined && (typeof input.path !== 'string' || !input.path.startsWith('/') || input.path.length > 2048)) {
       throw new BadRequestException('Укажите канонический путь URL');
     }
@@ -182,9 +186,12 @@ export class SeoTemplateService {
 
     const paths = report?.paths ?? ((working?.catalog.routes ?? []) as Array<{ id: string; path: string }>)
       .filter(route => route.id === input.kind).map(route => route.path);
+    const citySlugs = input.kind === 'CITY_TARIFF_DETAIL'
+      ? [...new Set(paths.map(path => path.split('/')[1]))].sort() : null;
+    const selected = input.citySlug ? paths.filter(path => path.startsWith(`/${input.citySlug}/`)) : paths;
     const offset = (input.page - 1) * ADMIN_ROUTE_PAGE_SIZE;
-    const page = paths.slice(offset, offset + ADMIN_ROUTE_PAGE_SIZE);
-    if (input.path && !(report ? report.details.has(input.path) : paths.includes(input.path)) && !workingError) {
+    const page = selected.slice(offset, offset + ADMIN_ROUTE_PAGE_SIZE);
+    if (input.path && !(report && !input.citySlug ? report.details.has(input.path) : selected.includes(input.path)) && !workingError) {
       throw new NotFoundException('URL не относится к текущему типу SEO-шаблона');
     }
     const requested = !workingError ? input.path : undefined;
@@ -223,6 +230,7 @@ export class SeoTemplateService {
       page: input.page,
       pageSize: ADMIN_ROUTE_PAGE_SIZE,
       total: paths.length,
+      ...(citySlugs ? { citySlugs, citySlug: input.citySlug, filteredTotal: selected.length } : {}),
       routes: page,
       detail: path ? {
         path,
@@ -239,6 +247,12 @@ export class SeoTemplateService {
     if (!Object.values(SeoTemplateKind).includes(kind as SeoTemplateKind)) throw new BadRequestException('Неизвестный тип SEO-шаблона');
     if (!Object.values(SeoIndexState).includes(input.indexState)) throw new BadRequestException('Неизвестное состояние индексации');
     if (!Number.isInteger(input.expectedWorkingRevision) || input.expectedWorkingRevision < 0) throw new BadRequestException('Передайте актуальную рабочую ревизию сайта');
+    if (input.h1Template !== undefined) {
+      if (kind !== 'CITY_TARIFF_DETAIL') throw new BadRequestException('Шаблон H1 доступен только для страниц тарифов');
+      if (typeof input.h1Template !== 'string' || !input.h1Template.trim() || input.h1Template.length > 1000) {
+        throw new BadRequestException('H1 должен содержать от 1 до 1000 символов');
+      }
+    }
     for (const [field, value] of [['Title', input.titleTemplate], ['Description', input.descriptionTemplate]] as const) {
       if (typeof value !== 'string' || !value.trim() || value.length > 1000) throw new BadRequestException(`${field} должен содержать от 1 до 1000 символов`);
     }
@@ -252,7 +266,7 @@ export class SeoTemplateService {
       throw new BadRequestException('OG image URL должен содержать не более 2048 символов');
     }
     if (input.ogImageUrl?.trim()) resolveSocialImage(input.ogImageUrl, 'seo.ogImage');
-    for (const field of ['titleTemplate', 'descriptionTemplate', 'ogTitleTemplate', 'ogDescriptionTemplate'] as const) {
+    for (const field of ['titleTemplate', 'h1Template', 'descriptionTemplate', 'ogTitleTemplate', 'ogDescriptionTemplate'] as const) {
       const value = input[field];
       if (typeof value === 'string' && value.trim()) {
         resolveVariableText(value, { now: new Date() }, { path: `SeoTemplate.${field}`, field: 'TEXT' });
@@ -274,6 +288,7 @@ export class SeoTemplateService {
       }
       const next = {
         titleTemplate: input.titleTemplate.trim(),
+        ...(input.h1Template !== undefined ? { h1Template: input.h1Template.trim() } : {}),
         descriptionTemplate: input.descriptionTemplate.trim(),
         indexState: input.indexState,
         ogTitleTemplate: input.ogTitleTemplate === undefined ? current.ogTitleTemplate : input.ogTitleTemplate?.trim() || null,

@@ -29,9 +29,10 @@ export class AdminSeoTemplatesController {
     @Query('publishedPublicationId') publishedPublicationId?: string,
     @Query('startReview') startReview?: string,
     @Query('reviewId') reviewId?: string,
+    @Query('citySlug') citySlug?: string,
   ) {
     return this.seo.review(siteId, { workingRevision: readAdminWorkingRevision(workingRevision), kind, page: readAdminRoutePage(page),
-      path, publishedPublicationId, startReview: startReview === 'true', reviewId });
+      path, publishedPublicationId, startReview: startReview === 'true', reviewId, citySlug });
   }
 
   @Patch(':kind')
