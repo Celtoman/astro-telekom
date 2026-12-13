@@ -6,6 +6,42 @@
 
 **Источник статусов — GitHub Issues.** 🟢 — открыта, ✅ — закрыта. Причина отмены указана для записей, где это влияет на понимание результата.
 
+## Дополнения к индексу от 12 декабря 2026 года
+
+Статусы этого раздела повторно сверены с GitHub 13 декабря. Доработки журнала объединены в [#716](https://github.com/Celtoman/astro-telekom/issues/716). Вопрос о хранении условий выбора подписок ведётся в [#708](https://github.com/Celtoman/astro-telekom/issues/708).
+
+| ID | Issue | Суть |
+| --- | --- | --- |
+| — | [#743](https://github.com/Celtoman/astro-telekom/issues/743) 🟢 | В личном кабинете подпись у иллюстрации частично закрывает кнопку проверки адреса при 1280 px |
+| — | [#741](https://github.com/Celtoman/astro-telekom/issues/741) ✅ | На общей главной описания трёх преимуществ Movix теряют контраст |
+| — | [#740](https://github.com/Celtoman/astro-telekom/issues/740) ✅ | Поле проверки адреса перекрывает текст иконкой на информационных страницах |
+| — | [#739](https://github.com/Celtoman/astro-telekom/issues/739) 🟢 | Сократить SEO-заголовки страниц тарифов «ГигаСет Кино» |
+| — | [#738](https://github.com/Celtoman/astro-telekom/issues/738) ✅ | Фильтр онлайн-кинотеатров пропускает тарифы Movix с подписками в описании |
+| — | [#736](https://github.com/Celtoman/astro-telekom/issues/736) ✅ | ГигаСет Кино: список вариантов выглядит как пять включённых подписок |
+| — | [#735](https://github.com/Celtoman/astro-telekom/issues/735) 🟢 | Полная выгрузка тарифов с повторяющимися описаниями превышает лимит XLSX |
+| — | [#734](https://github.com/Celtoman/astro-telekom/issues/734) 🟢 | Импорт тарифов сопоставляет Республику Алтай с Алтайским краем |
+| — | [#715](https://github.com/Celtoman/astro-telekom/issues/715) 🟢 | Вернуть время поступления и сортировку в мобильный список заявок |
+| — | [#714](https://github.com/Celtoman/astro-telekom/issues/714) 🟢 | Показать доставку исходной заявки рядом с причиной совпадения |
+| — | [#713](https://github.com/Celtoman/astro-telekom/issues/713) 🟢 | Сохранить результат проверок в строке вручную разобранной заявки |
+| — | [#706](https://github.com/Celtoman/astro-telekom/issues/706) 🟢 | Карточки Movix обещают включение всех перечисленных онлайн-кинотеатров |
+| — | [#705](https://github.com/Celtoman/astro-telekom/issues/705) 🟢 | Карточки тарифов пропускают подтверждённые условия оборудования и включённых услуг |
+| — | [#704](https://github.com/Celtoman/astro-telekom/issues/704) ✅ | Заявки: запоздалый ответ карточки может рассинхронизировать выбранную заявку и адресата смены статуса |
+| — | [#703](https://github.com/Celtoman/astro-telekom/issues/703) ✅ | Заявки: на узком экране открытая карточка появляется после всей страницы результатов |
+| — | [#702](https://github.com/Celtoman/astro-telekom/issues/702) ✅ | Заявки: на 1440 px фильтры сжимают поиск до 57 px, открытие строки требует горизонтальной прокрутки |
+| — | [#694](https://github.com/Celtoman/astro-telekom/issues/694) ✅ | После отклонения адреса с HTTP 422 кнопка позволяет повторить тот же выбор без исправления |
+| — | [#693](https://github.com/Celtoman/astro-telekom/issues/693) ✅ | Привести ширину действия «Заказать» в мобильных характеристиках Movix к согласованному макету |
+| — | [#692](https://github.com/Celtoman/astro-telekom/issues/692) ✅ | Сверить доступ к составу платежей и положение окна на планшете с макетом тарифа |
+| — | [#691](https://github.com/Celtoman/astro-telekom/issues/691) ✅ | Адресный автокомплит объявляется как textbox и получает лишнюю остановку Tab |
+| — | [#690](https://github.com/Celtoman/astro-telekom/issues/690) ✅ | Адресные подсказки добавляют полсекунды ожидания перед запросом |
+| — | [#689](https://github.com/Celtoman/astro-telekom/issues/689) ✅ | Маска телефона блокирует Backspace после третьей цифры и теряет позицию курсора |
+| — | [#688](https://github.com/Celtoman/astro-telekom/issues/688) ✅ | После возврата к выбранному адресу поле получает две цветные обводки |
+| — | [#687](https://github.com/Celtoman/astro-telekom/issues/687) ✅ | При фильтрации городов поле поиска перемещается на сотни пикселей |
+| — | [#686](https://github.com/Celtoman/astro-telekom/issues/686) ✅ | В коротком окне формы звонка и адресной заявки скрывают телефон в фокусе |
+| — | [#685](https://github.com/Celtoman/astro-telekom/issues/685) ✅ | Форма звонка прокручивается при достаточной высоте экрана |
+| TD-271 | [#672](https://github.com/Celtoman/astro-telekom/issues/672) ✅ | Заявки FLOW 2: API записывает отметку о согласии без явного подтверждения |
+| TD-270 | [#671](https://github.com/Celtoman/astro-telekom/issues/671) 🟢 | Контракт тарифной страницы расходится с решениями по ONT и общим текстам |
+| TD-269 | [#670](https://github.com/Celtoman/astro-telekom/issues/670) 🟢 | Тарифный XLSX: внешний генератор не выпускает обязательную колонку tvbox_available |
+
 ## География проверки абонента, 10 декабря 2026
 
 | Issue | Суть |
