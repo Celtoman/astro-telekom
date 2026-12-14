@@ -1,19 +1,20 @@
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { requireArtifactId } from './artifact-store.mjs';
+import { robotsKey } from './robots-file.mjs';
 
 const framePolicy = readFileSync(new URL('../../../../deploy/coolify-web.Caddyfile', import.meta.url), 'utf8')
   .match(/>Content-Security-Policy "([^"]+)"/)?.[1];
 if (!framePolicy) throw new Error('Public frame policy is missing');
 
 function normalizeServingOptions({
-  apiUpstream = 'api:3000', publicationToken, adminListen = '127.0.0.1:2019', httpListen = ':80', testMode = true, legacyAssetsArtifactId = null,
+  apiUpstream = 'api:3000', publicationToken, adminListen = '127.0.0.1:2019', httpListen = ':80', testMode = true, legacyAssetsArtifactId = null, robotsOrigin,
 } = {}) {
   if (!/^[a-zA-Z0-9.-]+:\d{1,5}$/.test(apiUpstream)) throw new Error('Invalid API upstream');
   if (typeof publicationToken !== 'string' || publicationToken.length < 32 || publicationToken.length > 256) throw new Error('Publication proxy token is required');
   if (typeof testMode !== 'boolean') throw new Error('Serving test mode must be boolean');
   if (legacyAssetsArtifactId !== null) requireArtifactId(legacyAssetsArtifactId);
-  return { apiUpstream, publicationToken, adminListen, httpListen, testMode, legacyAssetsArtifactId };
+  return { apiUpstream, publicationToken, adminListen, httpListen, testMode, legacyAssetsArtifactId, robotsOrigin };
 }
 
 export function servingOptionsDigest(options) {
@@ -21,7 +22,7 @@ export function servingOptionsDigest(options) {
 }
 
 export function createServingConfig(artifact, options) {
-  const { apiUpstream, publicationToken, adminListen, httpListen, testMode, legacyAssetsArtifactId } = normalizeServingOptions(options);
+  const { apiUpstream, publicationToken, adminListen, httpListen, testMode, legacyAssetsArtifactId, robotsOrigin } = normalizeServingOptions(options);
   const root = artifact ? `/publication/releases/${requireArtifactId(artifact.artifactId)}` : null;
   const marker = artifact ? {
     protocol: '1', state: 'ACTIVE', artifactId: artifact.artifactId,
@@ -46,6 +47,15 @@ export function createServingConfig(artifact, options) {
   };
   const routes = artifact ? [
     { match: [{ path: ['/api/*'] }], handle: [proxy()], terminal: true },
+    // Rewrite to a constant path so only this single file can leave the private directory.
+    ...(robotsOrigin ? [{ match: [{ path_regexp: { pattern: '^/robots[.]txt$' } }], handle: [
+      { handler: 'rewrite', uri: '/robots.txt' },
+      // Last-Modified only has second precision. Same-second replacements must not produce a stale 304.
+      { handler: 'headers', request: { delete: ['If-Modified-Since'] },
+        response: { set: { 'Cache-Control': ['no-cache'], 'Content-Type': ['text/plain; charset=utf-8'] } } },
+      { '@id': 'site-robots', handler: 'file_server', root: '/publication/robots/' + robotsKey(artifact.siteId, robotsOrigin), pass_thru: true },
+      { handler: 'file_server', root },
+    ], terminal: true }] : []),
     { match: [{ path: ['/__publication_assets/*'], path_regexp: { pattern: '(?i)\\.(css|js|woff2?|png|jpe?g|webp|avif|gif|ico|svg|ttf|otf)$' } }], handle: [
       { handler: 'headers', response: { set: { 'Cache-Control': ['public, max-age=31536000, immutable'] } } },
       { handler: 'rewrite', strip_path_prefix: '/__publication_assets' },

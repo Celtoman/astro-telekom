@@ -33,6 +33,7 @@ export const workspaceRoutes = {
   "/templates/tariff": { screen: "tariff-template", active: "templates", title: "Проверка шаблона тарифа · Админка" },
   "/templates/home": { screen: "home-screens", active: "templates", title: "Главная сайта и города · Админка" },
   "/seo/templates": { screen: "seo-templates", active: "seo-templates", title: "SEO-шаблоны · Дом.ру Платформа" },
+  "/seo/robots": { screen: "seo-robots", active: "seo-robots", title: "Robots.txt · Дом.ру Платформа" },
   "/seo/sitemap": { screen: "seo-sitemap", active: "seo-sitemap", title: "Sitemap · Дом.ру Платформа" },
   "/audit": { screen: "audit", active: "audit", title: "История изменений · Дом.ру Платформа" },
   "/trash": { screen: "trash", active: "trash", title: "Корзина · Дом.ру Платформа" },

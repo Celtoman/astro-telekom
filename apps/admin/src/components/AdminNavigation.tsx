@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react"
-import { Braces, Building2, ChevronRight, CloudUpload, Eye, FileClock, FileSearch, FileUp, Home, Inbox, List, Map, PackageOpen, Route, Trash2, Newspaper } from "lucide-react"
+import { Braces, Building2, ChevronRight, CloudUpload, Eye, FileClock, FileSearch, FileText, FileUp, Home, Inbox, List, Map, PackageOpen, Route, Trash2, Newspaper } from "lucide-react"
 import { cn } from "cn"
 import { Button as AriaButton, Disclosure, DisclosurePanel, Header, Heading, Link as AriaLink, Menu, MenuItem, MenuSection, MenuTrigger, Popover, Tooltip, TooltipTrigger } from "react-aria-components"
 import {
@@ -25,6 +25,7 @@ const navigationIcons: Record<AdminNavigationIcon, LucideIcon> = {
   variables: Braces,
   seo: FileSearch,
   sitemap: Map,
+  robots: FileText,
   audit: FileClock,
   trash: Trash2,
 }

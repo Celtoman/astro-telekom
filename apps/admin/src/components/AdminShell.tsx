@@ -150,7 +150,7 @@ export function AdminShellLayout({ apiUrl, user, active, children, initialSites 
                 </Button>
               {journal ? <div className="flex items-center gap-3"><a href="/" className="text-xl font-bold tracking-tight">Дом.ру</a><span className="hidden border-l pl-3 text-sm text-muted-foreground sm:block">Администрирование</span></div> : <div className="min-w-0"><p className="text-sm font-medium">Администратор</p><p className="truncate text-xs text-muted-foreground">{user?.email ?? "Проверяем доступ…"}</p></div>}
             </div>
-            {!journal && <div className="order-3 flex w-full flex-wrap items-center gap-2 sm:order-none sm:w-auto">
+            {!journal && active !== "seo-robots" && <div className="order-3 flex w-full flex-wrap items-center gap-2 sm:order-none sm:w-auto">
               {user ? <PublicationIndicator key={`${user.id}:${publicationScope(active)}`} apiUrl={apiUrl} editorial={publicationScope(active)==='editorial'} initialSites={initialSites} /> : null}
               <Button asChild variant={['news','news-categories','pages-news','pages-not-found'].includes(active)?'outline':'default'} className="min-h-11"><a href={active === "publication" ? "#publication-launch" : "/publication"}><CloudUpload data-icon="inline-start" />{['news','news-categories','pages-news','pages-not-found'].includes(active)?'Публикация других разделов':'Опубликовать изменения'}</a></Button>
             </div>}

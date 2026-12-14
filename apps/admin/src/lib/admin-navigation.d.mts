@@ -1,5 +1,5 @@
-export type AdminSection = "media-library" | "site-settings" | "integrations" | "overview" | "publication" | "preview" | "templates" | "block-passports" | "pages" | "tariffs" | "tariffs-import" | "cities" | "cities-import" | "leads" | "redirects" | "variables" | "seo-templates" | "seo-sitemap" | "audit" | "trash" | "news" | "news-categories" | "pages-news" | "pages-not-found"
-export type AdminNavigationIcon = "news" | "home" | "publication" | "preview" | "tariffs" | "cities" | "catalog" | "import" | "leads" | "redirects" | "variables" | "seo" | "sitemap" | "audit" | "trash"
+export type AdminSection = "media-library" | "site-settings" | "integrations" | "overview" | "publication" | "preview" | "templates" | "block-passports" | "pages" | "tariffs" | "tariffs-import" | "cities" | "cities-import" | "leads" | "redirects" | "variables" | "seo-templates" | "seo-sitemap" | "seo-robots" | "audit" | "trash" | "news" | "news-categories" | "pages-news" | "pages-not-found"
+export type AdminNavigationIcon = "news" | "home" | "publication" | "preview" | "tariffs" | "cities" | "catalog" | "import" | "leads" | "redirects" | "variables" | "seo" | "sitemap" | "robots" | "audit" | "trash"
 
 export interface AdminNavigationItem {
   id: AdminSection | "tariffs" | "cities" | "seo"

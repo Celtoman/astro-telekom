@@ -7,6 +7,8 @@ import { planRetention, acknowledgeArchive, collectArtifact, restoreArtifact } f
 import { ActivationConflictError, ActivationUncertainError, ActivationRejectedError } from './caddy-activation.mjs';
 import { publicationIsNewer } from './publication-order.mjs';
 import { verifyStaticMedia } from './static-media-reference.mjs';
+import { ROBOTS_LIMIT } from '../../../api/src/robots-policy.ts';
+import { RobotsFileError, serveRobots } from './robots-file.mjs';
 
 class InputError extends Error { constructor(message, status = 400) { super(message); this.status = status; } }
 class BuildFailedError extends Error {}
@@ -34,13 +36,18 @@ function codeIdentity(input) {
 }
 
 export class PublicationController {
-  constructor({ publicationRoot, builder, activation, verifyCodeRelease }) {
+  constructor({ publicationRoot, builder, activation, verifyCodeRelease, robotsFetch }) {
     this.root = resolve(publicationRoot); this.builder = builder; this.activation = activation;
+    this.robotsFetch = robotsFetch;
     this.verifyCodeRelease = verifyCodeRelease; this.instanceId = randomUUID();
     this.pending = Promise.resolve();
   }
 
   async active() { return (await this.activation.current()).active; }
+
+  robots(headers, body) {
+    return this.serial(() => serveRobots({ root: this.root, activation: this.activation, headers, body, fetchImpl: this.robotsFetch }));
+  }
 
   async staticMedia(input) {
     return { verified: await verifyStaticMedia(this.root, await this.active(), input) };
@@ -245,18 +252,24 @@ export class PublicationController {
   }
 }
 
-function requestBody(request) {
+function requestBody(request, plainText = false) {
+  const limit = plainText ? ROBOTS_LIMIT : 32768;
   return new Promise((accept, reject) => {
     let size = 0; const chunks = []; let excessive = false;
     const timeout = setTimeout(() => reject(new InputError('Publication body timeout', 408)), 10000);
     request.on('data', chunk => {
       size += chunk.length;
-      if (size > 32768) { if (!excessive) reject(new InputError('Publication body is too large', 413)); excessive = true; return; }
+      if (size > limit) { if (!excessive) reject(new InputError('Publication body is too large', 413)); excessive = true; return; }
       if (!excessive) chunks.push(chunk);
     });
     request.on('end', () => {
       clearTimeout(timeout);
       if (excessive) return;
+      if (plainText) {
+        try { accept(new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(Buffer.concat(chunks))); }
+        catch { reject(new InputError('Invalid UTF-8')); }
+        return;
+      }
       try { accept(JSON.parse(Buffer.concat(chunks).toString('utf8'))); } catch { reject(new InputError('Invalid publication JSON')); }
     });
     request.on('error', error => { clearTimeout(timeout); reject(error); });
@@ -273,6 +286,13 @@ export function createPublicationServer({ adminToken, controller, onError = () =
       const supplied = Buffer.from(String(request.headers['x-admin-token'] || ''));
       if (supplied.length !== token.length || !timingSafeEqual(supplied, token)) { request.resume(); send(401, { error: 'Unauthorized' }); return; }
       if (request.method === 'GET' && request.url === '/active') { send(200, await controller.active()); return; }
+      if (request.url === '/robots' && ['GET', 'PUT'].includes(request.method)) {
+        if (request.method === 'PUT' && !/^text\/plain(?:;\s*charset=utf-8)?$/i.test(request.headers['content-type'] || '')) {
+          request.resume(); throw new InputError('Expected UTF-8 plain text', 415);
+        }
+        const body = request.method === 'PUT' ? await requestBody(request, true) : undefined;
+        send(200, await controller.robots(request.headers, body)); return;
+      }
       if (request.method === 'POST' && request.url === '/media/verify-static') { send(200, await controller.staticMedia(await requestBody(request))); return; }
       if (request.method === 'GET' && request.url === '/renderer') { send(200, await controller.rendererIdentity()); return; }
       if (request.method === 'GET' && request.url === '/retention/plan') { send(200, await controller.retentionPlan()); return; }
@@ -288,6 +308,7 @@ export function createPublicationServer({ adminToken, controller, onError = () =
       if (request.method === 'GET' && receipt) { send(200, await controller.receipt(receipt[1], Number(receipt[2]))); return; }
       request.resume(); send(404, { error: 'Not found' });
     } catch (error) {
+      if (error instanceof RobotsFileError) { send(error.status, { status: 'FAILED', error: error.message }); return; }
       if (!(error instanceof ActivationUncertainError || error instanceof InputError || error instanceof ActivationConflictError
         || error instanceof ActivationRejectedError || error instanceof BuildFailedError)) {
         try { onError(error); } catch { /* A diagnostic failure must not change the operation result. */ }

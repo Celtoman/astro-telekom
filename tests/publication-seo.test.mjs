@@ -352,6 +352,9 @@ test('publication SEO verifier rejects a trailing slash in an internal HTML link
 });
 
 test('publication SEO verifier rejects invalid robots, indexable 404 and local URL leaks', async () => {
+  await withFixture({ robots: 'User-agent: Googlebot\nDisallow: /\nSitemap: ' + publicSiteUrl + '/sitemap.xml\n' }, async (distDirectory) => {
+    await assert.rejects(verifyPublication({ distDirectory, publicSiteUrl }), /robots\.txt.*Googlebot/i);
+  });
   await withFixture({ robots: 'User-agent: *\nAllow: /\n' }, async (distDirectory) => {
     await assert.rejects(
       verifyPublication({ distDirectory, publicSiteUrl, allowDemoData: false }),

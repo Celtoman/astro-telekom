@@ -151,7 +151,8 @@ function rememberRead(baseUrl, route, payload, generation) {
  */
 export function requestJson(baseUrl, route, options = {}, fetchImpl = fetch) {
   const method = (options.method || "GET").toUpperCase()
-  const mutating = method !== 'GET' && !(method === 'POST' && /\/tariff-template\/quote(?:\?|$)/.test(route))
+  const robotsPreview = method === 'POST' && /^\/admin\/sites\/[^/]+\/robots\/preview$/.test(route)
+  const mutating = !robotsPreview && method !== 'GET' && !(method === 'POST' && /\/tariff-template\/quote(?:\?|$)/.test(route))
   if (mutating) { activeWrites++; clearNavigationData(route.startsWith('/auth/')) }
   // Coalesce only identical default reads that overlap in time. No settled data,
   // credentials, custom headers or abort signals are cached across navigation.
@@ -204,7 +205,7 @@ async function performRequest(baseUrl, route, options, fetchImpl, generation) {
   }
   const method = (options.method || "GET").toUpperCase()
   if (method === 'GET' && fetchImpl === fetch && Object.keys(options).length === 0) rememberRead(baseUrl, route, payload, generation)
-  if (method !== "GET" && /^\/admin\//.test(route) && !/\/import\/validate(?:\?|$)|\/tariff-template\/quote(?:\?|$)/.test(route) && typeof window !== "undefined") {
+  if (method !== "GET" && /^\/admin\//.test(route) && !/^\/admin\/sites\/[^/]+\/robots\/(?:preview|draft|publish)$/.test(route) && !/\/import\/validate(?:\?|$)|\/tariff-template\/quote(?:\?|$)/.test(route) && typeof window !== "undefined") {
     window.dispatchEvent(new Event("admin:publication-changed"))
   }
   return /** @type {T} */ (payload)

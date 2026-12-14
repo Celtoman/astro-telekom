@@ -1,3 +1,4 @@
+import { validateRobotsFile } from '../../api/src/robots-policy.ts';
 import { readFile, readdir } from 'node:fs/promises';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -49,36 +50,6 @@ function decodeXml(value) {
     .replace(/&gt;/g, '>')
     .replace(/&quot;/g, '"')
     .replace(/&apos;/g, "'");
-}
-
-function wildcardRobotsBlocksSite(robots) {
-  let appliesToWildcard = false;
-  let groupHasRules = false;
-
-  for (const rawLine of robots.split(/\r?\n/)) {
-    const line = rawLine.replace(/\s*#.*$/, '').trim();
-    if (!line) continue;
-
-    const directive = line.match(/^([^:]+):\s*(.*)$/);
-    if (!directive) continue;
-
-    const name = directive[1].trim().toLowerCase();
-    const value = directive[2].trim();
-    if (name === 'user-agent') {
-      if (groupHasRules) {
-        appliesToWildcard = false;
-        groupHasRules = false;
-      }
-      if (value === '*') appliesToWildcard = true;
-      continue;
-    }
-
-    groupHasRules = true;
-    const normalizedRule = value.replace(/\*+/g, '*');
-    if (appliesToWildcard && name === 'disallow' && ['/', '/*', '/*$'].includes(normalizedRule)) return true;
-  }
-
-  return false;
 }
 
 function findLoopbackReference(content) {
@@ -274,12 +245,8 @@ export async function verifyPublication({ distDirectory, publicSiteUrl, allowDem
   checkedPages++; await notify();
   await onWarnings(contentWarnings(summaries));
 
-  const sitemapDirectives = robots.split(/\r?\n/).filter((line) => /^\s*Sitemap\s*:/i.test(line));
-  if (sitemapDirectives.length !== 1 || sitemapDirectives[0].trim() !== `Sitemap: ${origin}/sitemap.xml`) {
-    errors.push(`robots.txt: нужна ровно одна директива Sitemap: ${origin}/sitemap.xml`);
-  }
-  if (wildcardRobotsBlocksSite(robots)) {
-    errors.push('robots.txt: группа User-agent: * закрывает весь сайт от индексации');
+  for (const issue of validateRobotsFile(robots, origin).errors) {
+    errors.push('robots.txt: ' + issue.message);
   }
 
   {

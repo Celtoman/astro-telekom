@@ -1,5 +1,7 @@
 # Архитектура платформы
 
+**Robots.txt.** В [отдельной публикации](publication.md#отдельная-публикация-robotstxt) участвуют admin, API и приватный контроллер web. Данные редактора живут отдельно от публичного каталога. Caddy обслуживает файл с тома, а при его отсутствии использует стандартный файл текущей сборки.
+
 **Редакционный модуль.** API хранит собственные revisions/history/media и scoped publication ledger. Admin/news/category/settings/404 и общий public/preview renderer реализованы. Редакционные выпуски строят composite source от serving baseline, не захватывают посторонние drafts и не продвигают legacy CMS revision. Датированные результаты первого и последующих выпусков — в [T11](research/2026-11-07-news-external-release.md) и [приёмке CSP/CHANGED](research/2026-11-07-csp-manifest-and-changed-batch.md); число статей и их рабочие статусы не являются постоянными свойствами архитектуры.
 
 Сверка закоммиченной реализации — 7 ноября 2026 года. Действующий [контракт публикации](publication.md) описывает static builder/controller, exact serving snapshot, CODE и восстановление. Датированные результаты внешних проверок — в [приёмках](research/README.md), актуальные ограничения — в [current-state.md](current-state.md).

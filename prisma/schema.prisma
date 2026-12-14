@@ -269,6 +269,7 @@ model Site {
   publicationValidations SitePublicationValidation[]
   auditEvents AuditEvent[]
   sitemapExclusions SitemapExclusion[]
+  robotsSettings RobotsSettings?
   seoTemplates SeoTemplate[]
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
@@ -300,6 +301,22 @@ model SeoTemplate {
   createdAt           DateTime        @default(now())
   updatedAt           DateTime        @updatedAt
   @@unique([siteId, kind])
+}
+
+model RobotsSettings {
+  siteId           String @id
+  site             Site @relation(fields: [siteId], references: [id], onDelete: Cascade)
+  draftText        String
+  draftRevision    Int
+  publishedOrigin  String?
+  publishedFile    String?
+  publishedDigest  String?
+  lastOperationId  String?
+  pendingId        String?
+  pendingOrigin    String?
+  pendingBase      String?
+  pendingFile      String?
+  updatedAt        DateTime @updatedAt
 }
 
 model SitemapExclusion {

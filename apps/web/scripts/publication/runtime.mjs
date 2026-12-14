@@ -11,6 +11,7 @@ import { PublicationController, createPublicationServer } from './publication-co
 import { createCodeDeploymentVerifier } from './code-deployment.mjs';
 import { AutomaticCodeRelease } from './automatic-code-release.mjs';
 import { adoptLegacyBaseline, readLegacyBaseline } from './legacy-baseline.mjs';
+import { resolvePublicSiteUrl } from '../public-site-url.mjs';
 
 const missing = error => { if (error.code !== 'ENOENT') throw error; return null; };
 
@@ -62,7 +63,7 @@ export async function startPublicationRuntime(environment = process.env) {
   const token = environment.ADMIN_API_TOKEN;
   if (!token || token.length < 32) throw new Error('Runtime requires a machine token');
   const legacy = await prepareLegacyBaseline(root, environment);
-  const options = { apiUpstream: environment.API_UPSTREAM || 'api:3000',
+  const options = { apiUpstream: environment.API_UPSTREAM || 'api:3000', robotsOrigin: resolvePublicSiteUrl(environment),
     publicationToken: createHmac('sha256', token).update('serving-publication:v1').digest('hex'), testMode: environment.PUBLIC_TEST_MODE !== 'false',
     legacyAssetsArtifactId: legacy?.artifactId || null };
   const initial = await initialServing({ root, environment: legacy ? { ...environment, PUBLICATION_BASELINE_ARTIFACT_ID: legacy.artifactId } : environment, options });

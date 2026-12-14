@@ -389,7 +389,7 @@ test('web build emits city and tariff detail inventory for every published city'
   assert.deepEqual([...sitemapTariffs.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]), [
     `${productionSite}/kazan/api-internet-500`, `${productionSite}/almetyevsk/almet-internet-300`,
   ]);
-  assert.match(robots, /Sitemap: https:\/\/partner\.example\.test\/sitemap\.xml/);
+  assert.equal(robots, 'User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /admin/\nSitemap: https://partner.example.test/sitemap.xml\n');
   assert.doesNotMatch(`${sitemapPages}${sitemapCities}${sitemapTariffs}`, /draft-tariff|draft-city|\/kazan\/internet<\/loc>|api-internet-tv-500/);
   assert.match(notFound, /<meta name="robots" content="noindex, follow">/);
   assert.doesNotMatch(notFound, /rel="canonical"/);

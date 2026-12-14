@@ -152,11 +152,25 @@ syncBuiltinESMExports();
   assert.equal((await fetch(`${publicUrl}/${ACCOUNT_PAGE_SLUG}`)).status, 404, 'CODE added ACCOUNT to an old snapshot');
   assert.ok(providerReads >= 4); const beforeCms = providerReads;
   assert.equal((await fetch(`${publicUrl}/old.js`)).status, 200, 'CODE dropped a legacy unversioned asset');
+  const liveRobots = () => fetch(publicUrl + '/robots.txt').then(response => response.text());
+  const robotsHeaders = { 'x-admin-token': currentToken, 'x-site-id': job.siteId, 'x-site-origin': 'https://partner.example.test' };
+  const originalRobots = await liveRobots();
+  const robots = '# Independent file\n' + originalRobots;
+  const change = await fetch(privateUrl + '/robots', {
+    method: 'PUT', body: robots, headers: {
+      ...robotsHeaders, 'content-type': 'text/plain; charset=utf-8', 'x-operation-id': randomUUID(),
+      'x-expected-digest': createHash('sha256').update(originalRobots).digest('hex'),
+    },
+  });
+  assert.equal(change.status, 200, await change.text());
+  assert.equal(await liveRobots(), robots);
+  assert.equal((await request('/active')).body.artifactId, release.artifactId);
   const cmsStart = Date.now();
   const published = await request('/publish', job);
   console.log(`Runtime timing CMS B: ${Date.now() - cmsStart}ms`);
   assert.equal(published.status, 200, JSON.stringify(published.body)); assert.equal(published.body.publicationId, 'publication-b');
   assert.equal(providerReads, beforeCms, 'CMS publication consulted the deployment provider');
+  assert.equal(await liveRobots(), robots, 'CMS replaced the independent robots file');
   const html = await fetch(`${publicUrl}/kazan`).then(response => response.text()); assert.ok(html.includes(candidate.catalog.seoByPath['/kazan'].title));
   const accountResponse = await fetch(`${publicUrl}/${ACCOUNT_PAGE_SLUG}`); assert.equal(accountResponse.status, 200);
   const accountHtml = await accountResponse.text(); assert.equal((accountHtml.match(/data-account-image=/g) || []).length, 14);
@@ -195,6 +209,7 @@ syncBuiltinESMExports();
   await until(async () => (await request('/active')).body.rendererId === contextRenderer.rendererId, 'Automatic context CODE did not finish', codeWaitMs);
   console.log(`Runtime timing context CODE: ${Date.now() - contextCodeStart}ms (budget ${codeWaitMs}ms)`);
   const contextRelease = (await request('/active')).body;
+  assert.equal(await liveRobots(), robots, 'CODE replaced the independent robots file');
   assert.equal(contextRelease.publicationId, 'publication-b'); assert.equal(contextRelease.siteRevision, 8);
   assert.equal(contextRelease.catalogDigest, candidate.catalogDigest); assert.equal(contextRelease.rendererId, contextRenderer.rendererId);
   assert.deepEqual(await probe(), { backend: 'updated', publicationId: 'publication-b', tokenDigest: proxyDigest(rotatedToken) });
@@ -208,6 +223,7 @@ syncBuiltinESMExports();
   docker(['restart', name]);
   publicUrl = `http://127.0.0.1:${port('80/tcp')}`; privateUrl = `http://127.0.0.1:${port('8081/tcp')}`;
   await until(async () => (await request('/active')).body.publicationId === 'publication-b', 'Runtime did not resume B without API');
+  assert.equal(await liveRobots(), robots, 'Restart without the API lost the independent robots file');
   assert.equal(await fetch(`${publicUrl}/kazan`).then(response => response.text()), contextHtml);
   assert.equal((await request('/active')).body.rendererId, contextRenderer.rendererId);
   assert.equal((await fetch(`${publicUrl}/__publication_assets/${baseline.artifactId}/old.js`)).status, 200);

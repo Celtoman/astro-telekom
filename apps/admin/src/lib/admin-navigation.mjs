@@ -48,6 +48,7 @@ export const adminNavigation = [
     children: [
       { id: "seo-templates", label: "Шаблоны", href: "/seo/templates", icon: "seo" },
       { id: "seo-sitemap", label: "Sitemap", href: "/seo/sitemap", icon: "sitemap" },
+      { id: "seo-robots", label: "Robots.txt", href: "/seo/robots", icon: "robots" },
     ],
   },
   { id: "audit", label: "История изменений", href: "/audit", icon: "audit" },

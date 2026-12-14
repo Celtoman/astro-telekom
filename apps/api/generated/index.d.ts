@@ -34,6 +34,11 @@ export type MetrikaRevision = $Result.DefaultSelection<Prisma.$MetrikaRevisionPa
  */
 export type SeoTemplate = $Result.DefaultSelection<Prisma.$SeoTemplatePayload>
 /**
+ * Model RobotsSettings
+ *
+ */
+export type RobotsSettings = $Result.DefaultSelection<Prisma.$RobotsSettingsPayload>
+/**
  * Model SitemapExclusion
  * 
  */
@@ -760,6 +765,16 @@ export class PrismaClient<
     * ```
     */
   get seoTemplate(): Prisma.SeoTemplateDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.robotsSettings`: Exposes CRUD operations for the **RobotsSettings** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more RobotsSettings
+    * const robotsSettings = await prisma.robotsSettings.findMany()
+    * ```
+    */
+  get robotsSettings(): Prisma.RobotsSettingsDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.sitemapExclusion`: Exposes CRUD operations for the **SitemapExclusion** model.
@@ -1551,6 +1566,7 @@ export namespace Prisma {
     Site: 'Site',
     MetrikaRevision: 'MetrikaRevision',
     SeoTemplate: 'SeoTemplate',
+    RobotsSettings: 'RobotsSettings',
     SitemapExclusion: 'SitemapExclusion',
     SiteRebuild: 'SiteRebuild',
     ContentRevision: 'ContentRevision',
@@ -1600,7 +1616,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "provider" | "site" | "metrikaRevision" | "seoTemplate" | "sitemapExclusion" | "siteRebuild" | "contentRevision" | "sitePublication" | "sitePublicationProjection" | "sitePublicationCityProjection" | "newsArticle" | "newsCategory" | "editorialSettings" | "editorialRevision" | "mediaAsset" | "editorialPublicationItem" | "sitePublicationValidation" | "auditEvent" | "region" | "city" | "page" | "pageTemplate" | "pageTemplateBlock" | "pageBlock" | "tariff" | "tariffImportRun" | "cityImportRun" | "addressCheck" | "lead" | "leadDecisionEvent" | "leadNotification" | "leadAccessToken" | "leadDeliveryAttempt" | "leadActivityEvent" | "redirect" | "leadStatusHistory" | "user" | "session"
+      modelProps: "provider" | "site" | "metrikaRevision" | "seoTemplate" | "robotsSettings" | "sitemapExclusion" | "siteRebuild" | "contentRevision" | "sitePublication" | "sitePublicationProjection" | "sitePublicationCityProjection" | "newsArticle" | "newsCategory" | "editorialSettings" | "editorialRevision" | "mediaAsset" | "editorialPublicationItem" | "sitePublicationValidation" | "auditEvent" | "region" | "city" | "page" | "pageTemplate" | "pageTemplateBlock" | "pageBlock" | "tariff" | "tariffImportRun" | "cityImportRun" | "addressCheck" | "lead" | "leadDecisionEvent" | "leadNotification" | "leadAccessToken" | "leadDeliveryAttempt" | "leadActivityEvent" | "redirect" | "leadStatusHistory" | "user" | "session"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1897,6 +1913,80 @@ export namespace Prisma {
           count: {
             args: Prisma.SeoTemplateCountArgs<ExtArgs>
             result: $Utils.Optional<SeoTemplateCountAggregateOutputType> | number
+          }
+        }
+      }
+      RobotsSettings: {
+        payload: Prisma.$RobotsSettingsPayload<ExtArgs>
+        fields: Prisma.RobotsSettingsFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.RobotsSettingsFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RobotsSettingsPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.RobotsSettingsFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RobotsSettingsPayload>
+          }
+          findFirst: {
+            args: Prisma.RobotsSettingsFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RobotsSettingsPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.RobotsSettingsFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RobotsSettingsPayload>
+          }
+          findMany: {
+            args: Prisma.RobotsSettingsFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RobotsSettingsPayload>[]
+          }
+          create: {
+            args: Prisma.RobotsSettingsCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RobotsSettingsPayload>
+          }
+          createMany: {
+            args: Prisma.RobotsSettingsCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.RobotsSettingsCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RobotsSettingsPayload>[]
+          }
+          delete: {
+            args: Prisma.RobotsSettingsDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RobotsSettingsPayload>
+          }
+          update: {
+            args: Prisma.RobotsSettingsUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RobotsSettingsPayload>
+          }
+          deleteMany: {
+            args: Prisma.RobotsSettingsDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.RobotsSettingsUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.RobotsSettingsUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RobotsSettingsPayload>[]
+          }
+          upsert: {
+            args: Prisma.RobotsSettingsUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RobotsSettingsPayload>
+          }
+          aggregate: {
+            args: Prisma.RobotsSettingsAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateRobotsSettings>
+          }
+          groupBy: {
+            args: Prisma.RobotsSettingsGroupByArgs<ExtArgs>
+            result: $Utils.Optional<RobotsSettingsGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.RobotsSettingsCountArgs<ExtArgs>
+            result: $Utils.Optional<RobotsSettingsCountAggregateOutputType> | number
           }
         }
       }
@@ -4543,6 +4633,7 @@ export namespace Prisma {
     site?: SiteOmit
     metrikaRevision?: MetrikaRevisionOmit
     seoTemplate?: SeoTemplateOmit
+    robotsSettings?: RobotsSettingsOmit
     sitemapExclusion?: SitemapExclusionOmit
     siteRebuild?: SiteRebuildOmit
     contentRevision?: ContentRevisionOmit
@@ -6936,6 +7027,7 @@ export namespace Prisma {
     publicationValidations?: boolean | Site$publicationValidationsArgs<ExtArgs>
     auditEvents?: boolean | Site$auditEventsArgs<ExtArgs>
     sitemapExclusions?: boolean | Site$sitemapExclusionsArgs<ExtArgs>
+    robotsSettings?: boolean | Site$robotsSettingsArgs<ExtArgs>
     seoTemplates?: boolean | Site$seoTemplatesArgs<ExtArgs>
     _count?: boolean | SiteCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["site"]>
@@ -7013,6 +7105,7 @@ export namespace Prisma {
     publicationValidations?: boolean | Site$publicationValidationsArgs<ExtArgs>
     auditEvents?: boolean | Site$auditEventsArgs<ExtArgs>
     sitemapExclusions?: boolean | Site$sitemapExclusionsArgs<ExtArgs>
+    robotsSettings?: boolean | Site$robotsSettingsArgs<ExtArgs>
     seoTemplates?: boolean | Site$seoTemplatesArgs<ExtArgs>
     _count?: boolean | SiteCountOutputTypeDefaultArgs<ExtArgs>
   }
@@ -7047,6 +7140,7 @@ export namespace Prisma {
       publicationValidations: Prisma.$SitePublicationValidationPayload<ExtArgs>[]
       auditEvents: Prisma.$AuditEventPayload<ExtArgs>[]
       sitemapExclusions: Prisma.$SitemapExclusionPayload<ExtArgs>[]
+      robotsSettings: Prisma.$RobotsSettingsPayload<ExtArgs> | null
       seoTemplates: Prisma.$SeoTemplatePayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
@@ -7478,6 +7572,7 @@ export namespace Prisma {
     publicationValidations<T extends Site$publicationValidationsArgs<ExtArgs> = {}>(args?: Subset<T, Site$publicationValidationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SitePublicationValidationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     auditEvents<T extends Site$auditEventsArgs<ExtArgs> = {}>(args?: Subset<T, Site$auditEventsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AuditEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     sitemapExclusions<T extends Site$sitemapExclusionsArgs<ExtArgs> = {}>(args?: Subset<T, Site$sitemapExclusionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SitemapExclusionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    robotsSettings<T extends Site$robotsSettingsArgs<ExtArgs> = {}>(args?: Subset<T, Site$robotsSettingsArgs<ExtArgs>>): Prisma__RobotsSettingsClient<$Result.GetResult<Prisma.$RobotsSettingsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     seoTemplates<T extends Site$seoTemplatesArgs<ExtArgs> = {}>(args?: Subset<T, Site$seoTemplatesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SeoTemplatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -8399,6 +8494,25 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: SitemapExclusionScalarFieldEnum | SitemapExclusionScalarFieldEnum[]
+  }
+
+  /**
+   * Site.robotsSettings
+   */
+  export type Site$robotsSettingsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RobotsSettings
+     */
+    select?: RobotsSettingsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RobotsSettings
+     */
+    omit?: RobotsSettingsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RobotsSettingsInclude<ExtArgs> | null
+    where?: RobotsSettingsWhereInput
   }
 
   /**
@@ -10692,6 +10806,1194 @@ export namespace Prisma {
 
 
   /**
+   * Model RobotsSettings
+   */
+
+  export type AggregateRobotsSettings = {
+    _count: RobotsSettingsCountAggregateOutputType | null
+    _avg: RobotsSettingsAvgAggregateOutputType | null
+    _sum: RobotsSettingsSumAggregateOutputType | null
+    _min: RobotsSettingsMinAggregateOutputType | null
+    _max: RobotsSettingsMaxAggregateOutputType | null
+  }
+
+  export type RobotsSettingsAvgAggregateOutputType = {
+    draftRevision: number | null
+  }
+
+  export type RobotsSettingsSumAggregateOutputType = {
+    draftRevision: number | null
+  }
+
+  export type RobotsSettingsMinAggregateOutputType = {
+    siteId: string | null
+    draftText: string | null
+    draftRevision: number | null
+    publishedOrigin: string | null
+    publishedFile: string | null
+    publishedDigest: string | null
+    lastOperationId: string | null
+    pendingId: string | null
+    pendingOrigin: string | null
+    pendingBase: string | null
+    pendingFile: string | null
+    updatedAt: Date | null
+  }
+
+  export type RobotsSettingsMaxAggregateOutputType = {
+    siteId: string | null
+    draftText: string | null
+    draftRevision: number | null
+    publishedOrigin: string | null
+    publishedFile: string | null
+    publishedDigest: string | null
+    lastOperationId: string | null
+    pendingId: string | null
+    pendingOrigin: string | null
+    pendingBase: string | null
+    pendingFile: string | null
+    updatedAt: Date | null
+  }
+
+  export type RobotsSettingsCountAggregateOutputType = {
+    siteId: number
+    draftText: number
+    draftRevision: number
+    publishedOrigin: number
+    publishedFile: number
+    publishedDigest: number
+    lastOperationId: number
+    pendingId: number
+    pendingOrigin: number
+    pendingBase: number
+    pendingFile: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type RobotsSettingsAvgAggregateInputType = {
+    draftRevision?: true
+  }
+
+  export type RobotsSettingsSumAggregateInputType = {
+    draftRevision?: true
+  }
+
+  export type RobotsSettingsMinAggregateInputType = {
+    siteId?: true
+    draftText?: true
+    draftRevision?: true
+    publishedOrigin?: true
+    publishedFile?: true
+    publishedDigest?: true
+    lastOperationId?: true
+    pendingId?: true
+    pendingOrigin?: true
+    pendingBase?: true
+    pendingFile?: true
+    updatedAt?: true
+  }
+
+  export type RobotsSettingsMaxAggregateInputType = {
+    siteId?: true
+    draftText?: true
+    draftRevision?: true
+    publishedOrigin?: true
+    publishedFile?: true
+    publishedDigest?: true
+    lastOperationId?: true
+    pendingId?: true
+    pendingOrigin?: true
+    pendingBase?: true
+    pendingFile?: true
+    updatedAt?: true
+  }
+
+  export type RobotsSettingsCountAggregateInputType = {
+    siteId?: true
+    draftText?: true
+    draftRevision?: true
+    publishedOrigin?: true
+    publishedFile?: true
+    publishedDigest?: true
+    lastOperationId?: true
+    pendingId?: true
+    pendingOrigin?: true
+    pendingBase?: true
+    pendingFile?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type RobotsSettingsAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which RobotsSettings to aggregate.
+     */
+    where?: RobotsSettingsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of RobotsSettings to fetch.
+     */
+    orderBy?: RobotsSettingsOrderByWithRelationInput | RobotsSettingsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the start position
+     */
+    cursor?: RobotsSettingsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` RobotsSettings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` RobotsSettings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Count returned RobotsSettings
+    **/
+    _count?: true | RobotsSettingsCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to average
+    **/
+    _avg?: RobotsSettingsAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to sum
+    **/
+    _sum?: RobotsSettingsSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to find the minimum value
+    **/
+    _min?: RobotsSettingsMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to find the maximum value
+    **/
+    _max?: RobotsSettingsMaxAggregateInputType
+  }
+
+  export type GetRobotsSettingsAggregateType<T extends RobotsSettingsAggregateArgs> = {
+        [P in keyof T & keyof AggregateRobotsSettings]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateRobotsSettings[P]>
+      : GetScalarType<T[P], AggregateRobotsSettings[P]>
+  }
+
+
+
+
+  export type RobotsSettingsGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: RobotsSettingsWhereInput
+    orderBy?: RobotsSettingsOrderByWithAggregationInput | RobotsSettingsOrderByWithAggregationInput[]
+    by: RobotsSettingsScalarFieldEnum[] | RobotsSettingsScalarFieldEnum
+    having?: RobotsSettingsScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: RobotsSettingsCountAggregateInputType | true
+    _avg?: RobotsSettingsAvgAggregateInputType
+    _sum?: RobotsSettingsSumAggregateInputType
+    _min?: RobotsSettingsMinAggregateInputType
+    _max?: RobotsSettingsMaxAggregateInputType
+  }
+
+  export type RobotsSettingsGroupByOutputType = {
+    siteId: string
+    draftText: string
+    draftRevision: number
+    publishedOrigin: string | null
+    publishedFile: string | null
+    publishedDigest: string | null
+    lastOperationId: string | null
+    pendingId: string | null
+    pendingOrigin: string | null
+    pendingBase: string | null
+    pendingFile: string | null
+    updatedAt: Date
+    _count: RobotsSettingsCountAggregateOutputType | null
+    _avg: RobotsSettingsAvgAggregateOutputType | null
+    _sum: RobotsSettingsSumAggregateOutputType | null
+    _min: RobotsSettingsMinAggregateOutputType | null
+    _max: RobotsSettingsMaxAggregateOutputType | null
+  }
+
+  type GetRobotsSettingsGroupByPayload<T extends RobotsSettingsGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<RobotsSettingsGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof RobotsSettingsGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], RobotsSettingsGroupByOutputType[P]>
+            : GetScalarType<T[P], RobotsSettingsGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type RobotsSettingsSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    siteId?: boolean
+    draftText?: boolean
+    draftRevision?: boolean
+    publishedOrigin?: boolean
+    publishedFile?: boolean
+    publishedDigest?: boolean
+    lastOperationId?: boolean
+    pendingId?: boolean
+    pendingOrigin?: boolean
+    pendingBase?: boolean
+    pendingFile?: boolean
+    updatedAt?: boolean
+    site?: boolean | SiteDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["robotsSettings"]>
+
+  export type RobotsSettingsSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    siteId?: boolean
+    draftText?: boolean
+    draftRevision?: boolean
+    publishedOrigin?: boolean
+    publishedFile?: boolean
+    publishedDigest?: boolean
+    lastOperationId?: boolean
+    pendingId?: boolean
+    pendingOrigin?: boolean
+    pendingBase?: boolean
+    pendingFile?: boolean
+    updatedAt?: boolean
+    site?: boolean | SiteDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["robotsSettings"]>
+
+  export type RobotsSettingsSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    siteId?: boolean
+    draftText?: boolean
+    draftRevision?: boolean
+    publishedOrigin?: boolean
+    publishedFile?: boolean
+    publishedDigest?: boolean
+    lastOperationId?: boolean
+    pendingId?: boolean
+    pendingOrigin?: boolean
+    pendingBase?: boolean
+    pendingFile?: boolean
+    updatedAt?: boolean
+    site?: boolean | SiteDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["robotsSettings"]>
+
+  export type RobotsSettingsSelectScalar = {
+    siteId?: boolean
+    draftText?: boolean
+    draftRevision?: boolean
+    publishedOrigin?: boolean
+    publishedFile?: boolean
+    publishedDigest?: boolean
+    lastOperationId?: boolean
+    pendingId?: boolean
+    pendingOrigin?: boolean
+    pendingBase?: boolean
+    pendingFile?: boolean
+    updatedAt?: boolean
+  }
+
+  export type RobotsSettingsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"siteId" | "draftText" | "draftRevision" | "publishedOrigin" | "publishedFile" | "publishedDigest" | "lastOperationId" | "pendingId" | "pendingOrigin" | "pendingBase" | "pendingFile" | "updatedAt", ExtArgs["result"]["robotsSettings"]>
+  export type RobotsSettingsInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    site?: boolean | SiteDefaultArgs<ExtArgs>
+  }
+  export type RobotsSettingsIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    site?: boolean | SiteDefaultArgs<ExtArgs>
+  }
+  export type RobotsSettingsIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    site?: boolean | SiteDefaultArgs<ExtArgs>
+  }
+
+  export type $RobotsSettingsPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "RobotsSettings"
+    objects: {
+      site: Prisma.$SitePayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      siteId: string
+      draftText: string
+      draftRevision: number
+      publishedOrigin: string | null
+      publishedFile: string | null
+      publishedDigest: string | null
+      lastOperationId: string | null
+      pendingId: string | null
+      pendingOrigin: string | null
+      pendingBase: string | null
+      pendingFile: string | null
+      updatedAt: Date
+    }, ExtArgs["result"]["robotsSettings"]>
+    composites: {}
+  }
+
+  type RobotsSettingsGetPayload<S extends boolean | null | undefined | RobotsSettingsDefaultArgs> = $Result.GetResult<Prisma.$RobotsSettingsPayload, S>
+
+  type RobotsSettingsCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<RobotsSettingsFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: RobotsSettingsCountAggregateInputType | true
+    }
+
+  export interface RobotsSettingsDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['RobotsSettings'], meta: { name: 'RobotsSettings' } }
+    /**
+     * Find zero or one RobotsSettings that matches the filter.
+     * @param {RobotsSettingsFindUniqueArgs} args - Arguments to find a RobotsSettings
+     * @example
+     * // Get one RobotsSettings
+     * const robotsSettings = await prisma.robotsSettings.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends RobotsSettingsFindUniqueArgs>(args: SelectSubset<T, RobotsSettingsFindUniqueArgs<ExtArgs>>): Prisma__RobotsSettingsClient<$Result.GetResult<Prisma.$RobotsSettingsPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one RobotsSettings that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {RobotsSettingsFindUniqueOrThrowArgs} args - Arguments to find a RobotsSettings
+     * @example
+     * // Get one RobotsSettings
+     * const robotsSettings = await prisma.robotsSettings.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends RobotsSettingsFindUniqueOrThrowArgs>(args: SelectSubset<T, RobotsSettingsFindUniqueOrThrowArgs<ExtArgs>>): Prisma__RobotsSettingsClient<$Result.GetResult<Prisma.$RobotsSettingsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first RobotsSettings that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RobotsSettingsFindFirstArgs} args - Arguments to find a RobotsSettings
+     * @example
+     * // Get one RobotsSettings
+     * const robotsSettings = await prisma.robotsSettings.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends RobotsSettingsFindFirstArgs>(args?: SelectSubset<T, RobotsSettingsFindFirstArgs<ExtArgs>>): Prisma__RobotsSettingsClient<$Result.GetResult<Prisma.$RobotsSettingsPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first RobotsSettings that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RobotsSettingsFindFirstOrThrowArgs} args - Arguments to find a RobotsSettings
+     * @example
+     * // Get one RobotsSettings
+     * const robotsSettings = await prisma.robotsSettings.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends RobotsSettingsFindFirstOrThrowArgs>(args?: SelectSubset<T, RobotsSettingsFindFirstOrThrowArgs<ExtArgs>>): Prisma__RobotsSettingsClient<$Result.GetResult<Prisma.$RobotsSettingsPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more RobotsSettings that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RobotsSettingsFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all RobotsSettings
+     * const robotsSettings = await prisma.robotsSettings.findMany()
+     *
+     * // Get first 10 RobotsSettings
+     * const robotsSettings = await prisma.robotsSettings.findMany({ take: 10 })
+     *
+     * // Only select the `siteId`
+     * const robotsSettingsWithSiteIdOnly = await prisma.robotsSettings.findMany({ select: { siteId: true } })
+     *
+     */
+    findMany<T extends RobotsSettingsFindManyArgs>(args?: SelectSubset<T, RobotsSettingsFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RobotsSettingsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a RobotsSettings.
+     * @param {RobotsSettingsCreateArgs} args - Arguments to create a RobotsSettings.
+     * @example
+     * // Create one RobotsSettings
+     * const RobotsSettings = await prisma.robotsSettings.create({
+     *   data: {
+     *     // ... data to create a RobotsSettings
+     *   }
+     * })
+     *
+     */
+    create<T extends RobotsSettingsCreateArgs>(args: SelectSubset<T, RobotsSettingsCreateArgs<ExtArgs>>): Prisma__RobotsSettingsClient<$Result.GetResult<Prisma.$RobotsSettingsPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many RobotsSettings.
+     * @param {RobotsSettingsCreateManyArgs} args - Arguments to create many RobotsSettings.
+     * @example
+     * // Create many RobotsSettings
+     * const robotsSettings = await prisma.robotsSettings.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *
+     */
+    createMany<T extends RobotsSettingsCreateManyArgs>(args?: SelectSubset<T, RobotsSettingsCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many RobotsSettings and returns the data saved in the database.
+     * @param {RobotsSettingsCreateManyAndReturnArgs} args - Arguments to create many RobotsSettings.
+     * @example
+     * // Create many RobotsSettings
+     * const robotsSettings = await prisma.robotsSettings.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *
+     * // Create many RobotsSettings and only return the `siteId`
+     * const robotsSettingsWithSiteIdOnly = await prisma.robotsSettings.createManyAndReturn({
+     *   select: { siteId: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     *
+     */
+    createManyAndReturn<T extends RobotsSettingsCreateManyAndReturnArgs>(args?: SelectSubset<T, RobotsSettingsCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RobotsSettingsPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a RobotsSettings.
+     * @param {RobotsSettingsDeleteArgs} args - Arguments to delete one RobotsSettings.
+     * @example
+     * // Delete one RobotsSettings
+     * const RobotsSettings = await prisma.robotsSettings.delete({
+     *   where: {
+     *     // ... filter to delete one RobotsSettings
+     *   }
+     * })
+     *
+     */
+    delete<T extends RobotsSettingsDeleteArgs>(args: SelectSubset<T, RobotsSettingsDeleteArgs<ExtArgs>>): Prisma__RobotsSettingsClient<$Result.GetResult<Prisma.$RobotsSettingsPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one RobotsSettings.
+     * @param {RobotsSettingsUpdateArgs} args - Arguments to update one RobotsSettings.
+     * @example
+     * // Update one RobotsSettings
+     * const robotsSettings = await prisma.robotsSettings.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     *
+     */
+    update<T extends RobotsSettingsUpdateArgs>(args: SelectSubset<T, RobotsSettingsUpdateArgs<ExtArgs>>): Prisma__RobotsSettingsClient<$Result.GetResult<Prisma.$RobotsSettingsPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more RobotsSettings.
+     * @param {RobotsSettingsDeleteManyArgs} args - Arguments to filter RobotsSettings to delete.
+     * @example
+     * // Delete a few RobotsSettings
+     * const { count } = await prisma.robotsSettings.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     *
+     */
+    deleteMany<T extends RobotsSettingsDeleteManyArgs>(args?: SelectSubset<T, RobotsSettingsDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more RobotsSettings.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RobotsSettingsUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many RobotsSettings
+     * const robotsSettings = await prisma.robotsSettings.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     *
+     */
+    updateMany<T extends RobotsSettingsUpdateManyArgs>(args: SelectSubset<T, RobotsSettingsUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more RobotsSettings and returns the data updated in the database.
+     * @param {RobotsSettingsUpdateManyAndReturnArgs} args - Arguments to update many RobotsSettings.
+     * @example
+     * // Update many RobotsSettings
+     * const robotsSettings = await prisma.robotsSettings.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *
+     * // Update zero or more RobotsSettings and only return the `siteId`
+     * const robotsSettingsWithSiteIdOnly = await prisma.robotsSettings.updateManyAndReturn({
+     *   select: { siteId: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     *
+     */
+    updateManyAndReturn<T extends RobotsSettingsUpdateManyAndReturnArgs>(args: SelectSubset<T, RobotsSettingsUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RobotsSettingsPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one RobotsSettings.
+     * @param {RobotsSettingsUpsertArgs} args - Arguments to update or create a RobotsSettings.
+     * @example
+     * // Update or create a RobotsSettings
+     * const robotsSettings = await prisma.robotsSettings.upsert({
+     *   create: {
+     *     // ... data to create a RobotsSettings
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the RobotsSettings we want to update
+     *   }
+     * })
+     */
+    upsert<T extends RobotsSettingsUpsertArgs>(args: SelectSubset<T, RobotsSettingsUpsertArgs<ExtArgs>>): Prisma__RobotsSettingsClient<$Result.GetResult<Prisma.$RobotsSettingsPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of RobotsSettings.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RobotsSettingsCountArgs} args - Arguments to filter RobotsSettings to count.
+     * @example
+     * // Count the number of RobotsSettings
+     * const count = await prisma.robotsSettings.count({
+     *   where: {
+     *     // ... the filter for the RobotsSettings we want to count
+     *   }
+     * })
+    **/
+    count<T extends RobotsSettingsCountArgs>(
+      args?: Subset<T, RobotsSettingsCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], RobotsSettingsCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a RobotsSettings.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RobotsSettingsAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends RobotsSettingsAggregateArgs>(args: Subset<T, RobotsSettingsAggregateArgs>): Prisma.PrismaPromise<GetRobotsSettingsAggregateType<T>>
+
+    /**
+     * Group by RobotsSettings.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RobotsSettingsGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     *
+    **/
+    groupBy<
+      T extends RobotsSettingsGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: RobotsSettingsGroupByArgs['orderBy'] }
+        : { orderBy?: RobotsSettingsGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, RobotsSettingsGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetRobotsSettingsGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the RobotsSettings model
+   */
+  readonly fields: RobotsSettingsFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for RobotsSettings.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__RobotsSettingsClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    site<T extends SiteDefaultArgs<ExtArgs> = {}>(args?: Subset<T, SiteDefaultArgs<ExtArgs>>): Prisma__SiteClient<$Result.GetResult<Prisma.$SitePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the RobotsSettings model
+   */
+  interface RobotsSettingsFieldRefs {
+    readonly siteId: FieldRef<"RobotsSettings", 'String'>
+    readonly draftText: FieldRef<"RobotsSettings", 'String'>
+    readonly draftRevision: FieldRef<"RobotsSettings", 'Int'>
+    readonly publishedOrigin: FieldRef<"RobotsSettings", 'String'>
+    readonly publishedFile: FieldRef<"RobotsSettings", 'String'>
+    readonly publishedDigest: FieldRef<"RobotsSettings", 'String'>
+    readonly lastOperationId: FieldRef<"RobotsSettings", 'String'>
+    readonly pendingId: FieldRef<"RobotsSettings", 'String'>
+    readonly pendingOrigin: FieldRef<"RobotsSettings", 'String'>
+    readonly pendingBase: FieldRef<"RobotsSettings", 'String'>
+    readonly pendingFile: FieldRef<"RobotsSettings", 'String'>
+    readonly updatedAt: FieldRef<"RobotsSettings", 'DateTime'>
+  }
+
+
+  // Custom InputTypes
+  /**
+   * RobotsSettings findUnique
+   */
+  export type RobotsSettingsFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RobotsSettings
+     */
+    select?: RobotsSettingsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RobotsSettings
+     */
+    omit?: RobotsSettingsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RobotsSettingsInclude<ExtArgs> | null
+    /**
+     * Filter, which RobotsSettings to fetch.
+     */
+    where: RobotsSettingsWhereUniqueInput
+  }
+
+  /**
+   * RobotsSettings findUniqueOrThrow
+   */
+  export type RobotsSettingsFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RobotsSettings
+     */
+    select?: RobotsSettingsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RobotsSettings
+     */
+    omit?: RobotsSettingsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RobotsSettingsInclude<ExtArgs> | null
+    /**
+     * Filter, which RobotsSettings to fetch.
+     */
+    where: RobotsSettingsWhereUniqueInput
+  }
+
+  /**
+   * RobotsSettings findFirst
+   */
+  export type RobotsSettingsFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RobotsSettings
+     */
+    select?: RobotsSettingsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RobotsSettings
+     */
+    omit?: RobotsSettingsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RobotsSettingsInclude<ExtArgs> | null
+    /**
+     * Filter, which RobotsSettings to fetch.
+     */
+    where?: RobotsSettingsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of RobotsSettings to fetch.
+     */
+    orderBy?: RobotsSettingsOrderByWithRelationInput | RobotsSettingsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the position for searching for RobotsSettings.
+     */
+    cursor?: RobotsSettingsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` RobotsSettings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` RobotsSettings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     *
+     * Filter by unique combinations of RobotsSettings.
+     */
+    distinct?: RobotsSettingsScalarFieldEnum | RobotsSettingsScalarFieldEnum[]
+  }
+
+  /**
+   * RobotsSettings findFirstOrThrow
+   */
+  export type RobotsSettingsFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RobotsSettings
+     */
+    select?: RobotsSettingsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RobotsSettings
+     */
+    omit?: RobotsSettingsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RobotsSettingsInclude<ExtArgs> | null
+    /**
+     * Filter, which RobotsSettings to fetch.
+     */
+    where?: RobotsSettingsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of RobotsSettings to fetch.
+     */
+    orderBy?: RobotsSettingsOrderByWithRelationInput | RobotsSettingsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the position for searching for RobotsSettings.
+     */
+    cursor?: RobotsSettingsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` RobotsSettings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` RobotsSettings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     *
+     * Filter by unique combinations of RobotsSettings.
+     */
+    distinct?: RobotsSettingsScalarFieldEnum | RobotsSettingsScalarFieldEnum[]
+  }
+
+  /**
+   * RobotsSettings findMany
+   */
+  export type RobotsSettingsFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RobotsSettings
+     */
+    select?: RobotsSettingsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RobotsSettings
+     */
+    omit?: RobotsSettingsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RobotsSettingsInclude<ExtArgs> | null
+    /**
+     * Filter, which RobotsSettings to fetch.
+     */
+    where?: RobotsSettingsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of RobotsSettings to fetch.
+     */
+    orderBy?: RobotsSettingsOrderByWithRelationInput | RobotsSettingsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the position for listing RobotsSettings.
+     */
+    cursor?: RobotsSettingsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` RobotsSettings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` RobotsSettings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     *
+     * Filter by unique combinations of RobotsSettings.
+     */
+    distinct?: RobotsSettingsScalarFieldEnum | RobotsSettingsScalarFieldEnum[]
+  }
+
+  /**
+   * RobotsSettings create
+   */
+  export type RobotsSettingsCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RobotsSettings
+     */
+    select?: RobotsSettingsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RobotsSettings
+     */
+    omit?: RobotsSettingsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RobotsSettingsInclude<ExtArgs> | null
+    /**
+     * The data needed to create a RobotsSettings.
+     */
+    data: XOR<RobotsSettingsCreateInput, RobotsSettingsUncheckedCreateInput>
+  }
+
+  /**
+   * RobotsSettings createMany
+   */
+  export type RobotsSettingsCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many RobotsSettings.
+     */
+    data: RobotsSettingsCreateManyInput | RobotsSettingsCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * RobotsSettings createManyAndReturn
+   */
+  export type RobotsSettingsCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RobotsSettings
+     */
+    select?: RobotsSettingsSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the RobotsSettings
+     */
+    omit?: RobotsSettingsOmit<ExtArgs> | null
+    /**
+     * The data used to create many RobotsSettings.
+     */
+    data: RobotsSettingsCreateManyInput | RobotsSettingsCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RobotsSettingsIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * RobotsSettings update
+   */
+  export type RobotsSettingsUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RobotsSettings
+     */
+    select?: RobotsSettingsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RobotsSettings
+     */
+    omit?: RobotsSettingsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RobotsSettingsInclude<ExtArgs> | null
+    /**
+     * The data needed to update a RobotsSettings.
+     */
+    data: XOR<RobotsSettingsUpdateInput, RobotsSettingsUncheckedUpdateInput>
+    /**
+     * Choose, which RobotsSettings to update.
+     */
+    where: RobotsSettingsWhereUniqueInput
+  }
+
+  /**
+   * RobotsSettings updateMany
+   */
+  export type RobotsSettingsUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update RobotsSettings.
+     */
+    data: XOR<RobotsSettingsUpdateManyMutationInput, RobotsSettingsUncheckedUpdateManyInput>
+    /**
+     * Filter which RobotsSettings to update
+     */
+    where?: RobotsSettingsWhereInput
+    /**
+     * Limit how many RobotsSettings to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * RobotsSettings updateManyAndReturn
+   */
+  export type RobotsSettingsUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RobotsSettings
+     */
+    select?: RobotsSettingsSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the RobotsSettings
+     */
+    omit?: RobotsSettingsOmit<ExtArgs> | null
+    /**
+     * The data used to update RobotsSettings.
+     */
+    data: XOR<RobotsSettingsUpdateManyMutationInput, RobotsSettingsUncheckedUpdateManyInput>
+    /**
+     * Filter which RobotsSettings to update
+     */
+    where?: RobotsSettingsWhereInput
+    /**
+     * Limit how many RobotsSettings to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RobotsSettingsIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * RobotsSettings upsert
+   */
+  export type RobotsSettingsUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RobotsSettings
+     */
+    select?: RobotsSettingsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RobotsSettings
+     */
+    omit?: RobotsSettingsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RobotsSettingsInclude<ExtArgs> | null
+    /**
+     * The filter to search for the RobotsSettings to update in case it exists.
+     */
+    where: RobotsSettingsWhereUniqueInput
+    /**
+     * In case the RobotsSettings found by the `where` argument doesn't exist, create a new RobotsSettings with this data.
+     */
+    create: XOR<RobotsSettingsCreateInput, RobotsSettingsUncheckedCreateInput>
+    /**
+     * In case the RobotsSettings was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<RobotsSettingsUpdateInput, RobotsSettingsUncheckedUpdateInput>
+  }
+
+  /**
+   * RobotsSettings delete
+   */
+  export type RobotsSettingsDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RobotsSettings
+     */
+    select?: RobotsSettingsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RobotsSettings
+     */
+    omit?: RobotsSettingsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RobotsSettingsInclude<ExtArgs> | null
+    /**
+     * Filter which RobotsSettings to delete.
+     */
+    where: RobotsSettingsWhereUniqueInput
+  }
+
+  /**
+   * RobotsSettings deleteMany
+   */
+  export type RobotsSettingsDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which RobotsSettings to delete
+     */
+    where?: RobotsSettingsWhereInput
+    /**
+     * Limit how many RobotsSettings to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * RobotsSettings without action
+   */
+  export type RobotsSettingsDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RobotsSettings
+     */
+    select?: RobotsSettingsSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RobotsSettings
+     */
+    omit?: RobotsSettingsOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RobotsSettingsInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Model SitemapExclusion
    */
 
@@ -10771,43 +12073,43 @@ export namespace Prisma {
     where?: SitemapExclusionWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of SitemapExclusions to fetch.
      */
     orderBy?: SitemapExclusionOrderByWithRelationInput | SitemapExclusionOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the start position
      */
     cursor?: SitemapExclusionWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` SitemapExclusions from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` SitemapExclusions.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Count returned SitemapExclusions
     **/
     _count?: true | SitemapExclusionCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the minimum value
     **/
     _min?: SitemapExclusionMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
+     *
      * Select which fields to find the maximum value
     **/
     _max?: SitemapExclusionMaxAggregateInputType
@@ -11016,13 +12318,13 @@ export namespace Prisma {
      * @example
      * // Get all SitemapExclusions
      * const sitemapExclusions = await prisma.sitemapExclusion.findMany()
-     * 
+     *
      * // Get first 10 SitemapExclusions
      * const sitemapExclusions = await prisma.sitemapExclusion.findMany({ take: 10 })
-     * 
+     *
      * // Only select the `id`
      * const sitemapExclusionWithIdOnly = await prisma.sitemapExclusion.findMany({ select: { id: true } })
-     * 
+     *
      */
     findMany<T extends SitemapExclusionFindManyArgs>(args?: SelectSubset<T, SitemapExclusionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SitemapExclusionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -11036,7 +12338,7 @@ export namespace Prisma {
      *     // ... data to create a SitemapExclusion
      *   }
      * })
-     * 
+     *
      */
     create<T extends SitemapExclusionCreateArgs>(args: SelectSubset<T, SitemapExclusionCreateArgs<ExtArgs>>): Prisma__SitemapExclusionClient<$Result.GetResult<Prisma.$SitemapExclusionPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -11050,7 +12352,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     *     
+     *
      */
     createMany<T extends SitemapExclusionCreateManyArgs>(args?: SelectSubset<T, SitemapExclusionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -11064,7 +12366,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Create many SitemapExclusions and only return the `id`
      * const sitemapExclusionWithIdOnly = await prisma.sitemapExclusion.createManyAndReturn({
      *   select: { id: true },
@@ -11074,7 +12376,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     createManyAndReturn<T extends SitemapExclusionCreateManyAndReturnArgs>(args?: SelectSubset<T, SitemapExclusionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SitemapExclusionPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -11088,7 +12390,7 @@ export namespace Prisma {
      *     // ... filter to delete one SitemapExclusion
      *   }
      * })
-     * 
+     *
      */
     delete<T extends SitemapExclusionDeleteArgs>(args: SelectSubset<T, SitemapExclusionDeleteArgs<ExtArgs>>): Prisma__SitemapExclusionClient<$Result.GetResult<Prisma.$SitemapExclusionPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -11105,7 +12407,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     update<T extends SitemapExclusionUpdateArgs>(args: SelectSubset<T, SitemapExclusionUpdateArgs<ExtArgs>>): Prisma__SitemapExclusionClient<$Result.GetResult<Prisma.$SitemapExclusionPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -11119,7 +12421,7 @@ export namespace Prisma {
      *     // ... provide filter here
      *   }
      * })
-     * 
+     *
      */
     deleteMany<T extends SitemapExclusionDeleteManyArgs>(args?: SelectSubset<T, SitemapExclusionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -11138,7 +12440,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   }
      * })
-     * 
+     *
      */
     updateMany<T extends SitemapExclusionUpdateManyArgs>(args: SelectSubset<T, SitemapExclusionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
@@ -11155,7 +12457,7 @@ export namespace Prisma {
      *     // ... provide data here
      *   ]
      * })
-     * 
+     *
      * // Update zero or more SitemapExclusions and only return the `id`
      * const sitemapExclusionWithIdOnly = await prisma.sitemapExclusion.updateManyAndReturn({
      *   select: { id: true },
@@ -11168,7 +12470,7 @@ export namespace Prisma {
      * })
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * 
+     *
      */
     updateManyAndReturn<T extends SitemapExclusionUpdateManyAndReturnArgs>(args: SelectSubset<T, SitemapExclusionUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SitemapExclusionPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -11257,7 +12559,7 @@ export namespace Prisma {
      *     _all: true
      *   },
      * })
-     * 
+     *
     **/
     groupBy<
       T extends SitemapExclusionGroupByArgs,
@@ -52821,6 +54123,24 @@ export namespace Prisma {
   export type SeoTemplateScalarFieldEnum = (typeof SeoTemplateScalarFieldEnum)[keyof typeof SeoTemplateScalarFieldEnum]
 
 
+  export const RobotsSettingsScalarFieldEnum: {
+    siteId: 'siteId',
+    draftText: 'draftText',
+    draftRevision: 'draftRevision',
+    publishedOrigin: 'publishedOrigin',
+    publishedFile: 'publishedFile',
+    publishedDigest: 'publishedDigest',
+    lastOperationId: 'lastOperationId',
+    pendingId: 'pendingId',
+    pendingOrigin: 'pendingOrigin',
+    pendingBase: 'pendingBase',
+    pendingFile: 'pendingFile',
+    updatedAt: 'updatedAt'
+  };
+
+  export type RobotsSettingsScalarFieldEnum = (typeof RobotsSettingsScalarFieldEnum)[keyof typeof RobotsSettingsScalarFieldEnum]
+
+
   export const SitemapExclusionScalarFieldEnum: {
     id: 'id',
     siteId: 'siteId',
@@ -54050,6 +55370,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationListRelationFilter
     auditEvents?: AuditEventListRelationFilter
     sitemapExclusions?: SitemapExclusionListRelationFilter
+    robotsSettings?: XOR<RobotsSettingsNullableScalarRelationFilter, RobotsSettingsWhereInput> | null
     seoTemplates?: SeoTemplateListRelationFilter
   }
 
@@ -54088,6 +55409,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationOrderByRelationAggregateInput
     auditEvents?: AuditEventOrderByRelationAggregateInput
     sitemapExclusions?: SitemapExclusionOrderByRelationAggregateInput
+    robotsSettings?: RobotsSettingsOrderByWithRelationInput
     seoTemplates?: SeoTemplateOrderByRelationAggregateInput
   }
 
@@ -54129,6 +55451,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationListRelationFilter
     auditEvents?: AuditEventListRelationFilter
     sitemapExclusions?: SitemapExclusionListRelationFilter
+    robotsSettings?: XOR<RobotsSettingsNullableScalarRelationFilter, RobotsSettingsWhereInput> | null
     seoTemplates?: SeoTemplateListRelationFilter
   }, "id" | "slug">
 
@@ -54319,6 +55642,98 @@ export namespace Prisma {
     ogImageUrl?: StringNullableWithAggregatesFilter<"SeoTemplate"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"SeoTemplate"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"SeoTemplate"> | Date | string
+  }
+
+  export type RobotsSettingsWhereInput = {
+    AND?: RobotsSettingsWhereInput | RobotsSettingsWhereInput[]
+    OR?: RobotsSettingsWhereInput[]
+    NOT?: RobotsSettingsWhereInput | RobotsSettingsWhereInput[]
+    siteId?: StringFilter<"RobotsSettings"> | string
+    draftText?: StringFilter<"RobotsSettings"> | string
+    draftRevision?: IntFilter<"RobotsSettings"> | number
+    publishedOrigin?: StringNullableFilter<"RobotsSettings"> | string | null
+    publishedFile?: StringNullableFilter<"RobotsSettings"> | string | null
+    publishedDigest?: StringNullableFilter<"RobotsSettings"> | string | null
+    lastOperationId?: StringNullableFilter<"RobotsSettings"> | string | null
+    pendingId?: StringNullableFilter<"RobotsSettings"> | string | null
+    pendingOrigin?: StringNullableFilter<"RobotsSettings"> | string | null
+    pendingBase?: StringNullableFilter<"RobotsSettings"> | string | null
+    pendingFile?: StringNullableFilter<"RobotsSettings"> | string | null
+    updatedAt?: DateTimeFilter<"RobotsSettings"> | Date | string
+    site?: XOR<SiteScalarRelationFilter, SiteWhereInput>
+  }
+
+  export type RobotsSettingsOrderByWithRelationInput = {
+    siteId?: SortOrder
+    draftText?: SortOrder
+    draftRevision?: SortOrder
+    publishedOrigin?: SortOrderInput | SortOrder
+    publishedFile?: SortOrderInput | SortOrder
+    publishedDigest?: SortOrderInput | SortOrder
+    lastOperationId?: SortOrderInput | SortOrder
+    pendingId?: SortOrderInput | SortOrder
+    pendingOrigin?: SortOrderInput | SortOrder
+    pendingBase?: SortOrderInput | SortOrder
+    pendingFile?: SortOrderInput | SortOrder
+    updatedAt?: SortOrder
+    site?: SiteOrderByWithRelationInput
+  }
+
+  export type RobotsSettingsWhereUniqueInput = Prisma.AtLeast<{
+    siteId?: string
+    AND?: RobotsSettingsWhereInput | RobotsSettingsWhereInput[]
+    OR?: RobotsSettingsWhereInput[]
+    NOT?: RobotsSettingsWhereInput | RobotsSettingsWhereInput[]
+    draftText?: StringFilter<"RobotsSettings"> | string
+    draftRevision?: IntFilter<"RobotsSettings"> | number
+    publishedOrigin?: StringNullableFilter<"RobotsSettings"> | string | null
+    publishedFile?: StringNullableFilter<"RobotsSettings"> | string | null
+    publishedDigest?: StringNullableFilter<"RobotsSettings"> | string | null
+    lastOperationId?: StringNullableFilter<"RobotsSettings"> | string | null
+    pendingId?: StringNullableFilter<"RobotsSettings"> | string | null
+    pendingOrigin?: StringNullableFilter<"RobotsSettings"> | string | null
+    pendingBase?: StringNullableFilter<"RobotsSettings"> | string | null
+    pendingFile?: StringNullableFilter<"RobotsSettings"> | string | null
+    updatedAt?: DateTimeFilter<"RobotsSettings"> | Date | string
+    site?: XOR<SiteScalarRelationFilter, SiteWhereInput>
+  }, "siteId">
+
+  export type RobotsSettingsOrderByWithAggregationInput = {
+    siteId?: SortOrder
+    draftText?: SortOrder
+    draftRevision?: SortOrder
+    publishedOrigin?: SortOrderInput | SortOrder
+    publishedFile?: SortOrderInput | SortOrder
+    publishedDigest?: SortOrderInput | SortOrder
+    lastOperationId?: SortOrderInput | SortOrder
+    pendingId?: SortOrderInput | SortOrder
+    pendingOrigin?: SortOrderInput | SortOrder
+    pendingBase?: SortOrderInput | SortOrder
+    pendingFile?: SortOrderInput | SortOrder
+    updatedAt?: SortOrder
+    _count?: RobotsSettingsCountOrderByAggregateInput
+    _avg?: RobotsSettingsAvgOrderByAggregateInput
+    _max?: RobotsSettingsMaxOrderByAggregateInput
+    _min?: RobotsSettingsMinOrderByAggregateInput
+    _sum?: RobotsSettingsSumOrderByAggregateInput
+  }
+
+  export type RobotsSettingsScalarWhereWithAggregatesInput = {
+    AND?: RobotsSettingsScalarWhereWithAggregatesInput | RobotsSettingsScalarWhereWithAggregatesInput[]
+    OR?: RobotsSettingsScalarWhereWithAggregatesInput[]
+    NOT?: RobotsSettingsScalarWhereWithAggregatesInput | RobotsSettingsScalarWhereWithAggregatesInput[]
+    siteId?: StringWithAggregatesFilter<"RobotsSettings"> | string
+    draftText?: StringWithAggregatesFilter<"RobotsSettings"> | string
+    draftRevision?: IntWithAggregatesFilter<"RobotsSettings"> | number
+    publishedOrigin?: StringNullableWithAggregatesFilter<"RobotsSettings"> | string | null
+    publishedFile?: StringNullableWithAggregatesFilter<"RobotsSettings"> | string | null
+    publishedDigest?: StringNullableWithAggregatesFilter<"RobotsSettings"> | string | null
+    lastOperationId?: StringNullableWithAggregatesFilter<"RobotsSettings"> | string | null
+    pendingId?: StringNullableWithAggregatesFilter<"RobotsSettings"> | string | null
+    pendingOrigin?: StringNullableWithAggregatesFilter<"RobotsSettings"> | string | null
+    pendingBase?: StringNullableWithAggregatesFilter<"RobotsSettings"> | string | null
+    pendingFile?: StringNullableWithAggregatesFilter<"RobotsSettings"> | string | null
+    updatedAt?: DateTimeWithAggregatesFilter<"RobotsSettings"> | Date | string
   }
 
   export type SitemapExclusionWhereInput = {
@@ -57883,6 +59298,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationCreateNestedManyWithoutSiteInput
     auditEvents?: AuditEventCreateNestedManyWithoutSiteInput
     sitemapExclusions?: SitemapExclusionCreateNestedManyWithoutSiteInput
+    robotsSettings?: RobotsSettingsCreateNestedOneWithoutSiteInput
     seoTemplates?: SeoTemplateCreateNestedManyWithoutSiteInput
   }
 
@@ -57920,6 +59336,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationUncheckedCreateNestedManyWithoutSiteInput
     auditEvents?: AuditEventUncheckedCreateNestedManyWithoutSiteInput
     sitemapExclusions?: SitemapExclusionUncheckedCreateNestedManyWithoutSiteInput
+    robotsSettings?: RobotsSettingsUncheckedCreateNestedOneWithoutSiteInput
     seoTemplates?: SeoTemplateUncheckedCreateNestedManyWithoutSiteInput
   }
 
@@ -57957,6 +59374,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationUpdateManyWithoutSiteNestedInput
     auditEvents?: AuditEventUpdateManyWithoutSiteNestedInput
     sitemapExclusions?: SitemapExclusionUpdateManyWithoutSiteNestedInput
+    robotsSettings?: RobotsSettingsUpdateOneWithoutSiteNestedInput
     seoTemplates?: SeoTemplateUpdateManyWithoutSiteNestedInput
   }
 
@@ -57994,6 +59412,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationUncheckedUpdateManyWithoutSiteNestedInput
     auditEvents?: AuditEventUncheckedUpdateManyWithoutSiteNestedInput
     sitemapExclusions?: SitemapExclusionUncheckedUpdateManyWithoutSiteNestedInput
+    robotsSettings?: RobotsSettingsUncheckedUpdateOneWithoutSiteNestedInput
     seoTemplates?: SeoTemplateUncheckedUpdateManyWithoutSiteNestedInput
   }
 
@@ -58200,6 +59619,110 @@ export namespace Prisma {
     ogDescriptionTemplate?: NullableStringFieldUpdateOperationsInput | string | null
     ogImageUrl?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RobotsSettingsCreateInput = {
+    draftText: string
+    draftRevision: number
+    publishedOrigin?: string | null
+    publishedFile?: string | null
+    publishedDigest?: string | null
+    lastOperationId?: string | null
+    pendingId?: string | null
+    pendingOrigin?: string | null
+    pendingBase?: string | null
+    pendingFile?: string | null
+    updatedAt?: Date | string
+    site: SiteCreateNestedOneWithoutRobotsSettingsInput
+  }
+
+  export type RobotsSettingsUncheckedCreateInput = {
+    siteId: string
+    draftText: string
+    draftRevision: number
+    publishedOrigin?: string | null
+    publishedFile?: string | null
+    publishedDigest?: string | null
+    lastOperationId?: string | null
+    pendingId?: string | null
+    pendingOrigin?: string | null
+    pendingBase?: string | null
+    pendingFile?: string | null
+    updatedAt?: Date | string
+  }
+
+  export type RobotsSettingsUpdateInput = {
+    draftText?: StringFieldUpdateOperationsInput | string
+    draftRevision?: IntFieldUpdateOperationsInput | number
+    publishedOrigin?: NullableStringFieldUpdateOperationsInput | string | null
+    publishedFile?: NullableStringFieldUpdateOperationsInput | string | null
+    publishedDigest?: NullableStringFieldUpdateOperationsInput | string | null
+    lastOperationId?: NullableStringFieldUpdateOperationsInput | string | null
+    pendingId?: NullableStringFieldUpdateOperationsInput | string | null
+    pendingOrigin?: NullableStringFieldUpdateOperationsInput | string | null
+    pendingBase?: NullableStringFieldUpdateOperationsInput | string | null
+    pendingFile?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    site?: SiteUpdateOneRequiredWithoutRobotsSettingsNestedInput
+  }
+
+  export type RobotsSettingsUncheckedUpdateInput = {
+    siteId?: StringFieldUpdateOperationsInput | string
+    draftText?: StringFieldUpdateOperationsInput | string
+    draftRevision?: IntFieldUpdateOperationsInput | number
+    publishedOrigin?: NullableStringFieldUpdateOperationsInput | string | null
+    publishedFile?: NullableStringFieldUpdateOperationsInput | string | null
+    publishedDigest?: NullableStringFieldUpdateOperationsInput | string | null
+    lastOperationId?: NullableStringFieldUpdateOperationsInput | string | null
+    pendingId?: NullableStringFieldUpdateOperationsInput | string | null
+    pendingOrigin?: NullableStringFieldUpdateOperationsInput | string | null
+    pendingBase?: NullableStringFieldUpdateOperationsInput | string | null
+    pendingFile?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RobotsSettingsCreateManyInput = {
+    siteId: string
+    draftText: string
+    draftRevision: number
+    publishedOrigin?: string | null
+    publishedFile?: string | null
+    publishedDigest?: string | null
+    lastOperationId?: string | null
+    pendingId?: string | null
+    pendingOrigin?: string | null
+    pendingBase?: string | null
+    pendingFile?: string | null
+    updatedAt?: Date | string
+  }
+
+  export type RobotsSettingsUpdateManyMutationInput = {
+    draftText?: StringFieldUpdateOperationsInput | string
+    draftRevision?: IntFieldUpdateOperationsInput | number
+    publishedOrigin?: NullableStringFieldUpdateOperationsInput | string | null
+    publishedFile?: NullableStringFieldUpdateOperationsInput | string | null
+    publishedDigest?: NullableStringFieldUpdateOperationsInput | string | null
+    lastOperationId?: NullableStringFieldUpdateOperationsInput | string | null
+    pendingId?: NullableStringFieldUpdateOperationsInput | string | null
+    pendingOrigin?: NullableStringFieldUpdateOperationsInput | string | null
+    pendingBase?: NullableStringFieldUpdateOperationsInput | string | null
+    pendingFile?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RobotsSettingsUncheckedUpdateManyInput = {
+    siteId?: StringFieldUpdateOperationsInput | string
+    draftText?: StringFieldUpdateOperationsInput | string
+    draftRevision?: IntFieldUpdateOperationsInput | number
+    publishedOrigin?: NullableStringFieldUpdateOperationsInput | string | null
+    publishedFile?: NullableStringFieldUpdateOperationsInput | string | null
+    publishedDigest?: NullableStringFieldUpdateOperationsInput | string | null
+    lastOperationId?: NullableStringFieldUpdateOperationsInput | string | null
+    pendingId?: NullableStringFieldUpdateOperationsInput | string | null
+    pendingOrigin?: NullableStringFieldUpdateOperationsInput | string | null
+    pendingBase?: NullableStringFieldUpdateOperationsInput | string | null
+    pendingFile?: NullableStringFieldUpdateOperationsInput | string | null
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -62366,6 +63889,11 @@ export namespace Prisma {
     none?: SitemapExclusionWhereInput
   }
 
+  export type RobotsSettingsNullableScalarRelationFilter = {
+    is?: RobotsSettingsWhereInput | null
+    isNot?: RobotsSettingsWhereInput | null
+  }
+
   export type SeoTemplateListRelationFilter = {
     every?: SeoTemplateWhereInput
     some?: SeoTemplateWhereInput
@@ -62727,6 +64255,59 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumSeoIndexStateFilter<$PrismaModel>
     _max?: NestedEnumSeoIndexStateFilter<$PrismaModel>
+  }
+
+  export type RobotsSettingsCountOrderByAggregateInput = {
+    siteId?: SortOrder
+    draftText?: SortOrder
+    draftRevision?: SortOrder
+    publishedOrigin?: SortOrder
+    publishedFile?: SortOrder
+    publishedDigest?: SortOrder
+    lastOperationId?: SortOrder
+    pendingId?: SortOrder
+    pendingOrigin?: SortOrder
+    pendingBase?: SortOrder
+    pendingFile?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type RobotsSettingsAvgOrderByAggregateInput = {
+    draftRevision?: SortOrder
+  }
+
+  export type RobotsSettingsMaxOrderByAggregateInput = {
+    siteId?: SortOrder
+    draftText?: SortOrder
+    draftRevision?: SortOrder
+    publishedOrigin?: SortOrder
+    publishedFile?: SortOrder
+    publishedDigest?: SortOrder
+    lastOperationId?: SortOrder
+    pendingId?: SortOrder
+    pendingOrigin?: SortOrder
+    pendingBase?: SortOrder
+    pendingFile?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type RobotsSettingsMinOrderByAggregateInput = {
+    siteId?: SortOrder
+    draftText?: SortOrder
+    draftRevision?: SortOrder
+    publishedOrigin?: SortOrder
+    publishedFile?: SortOrder
+    publishedDigest?: SortOrder
+    lastOperationId?: SortOrder
+    pendingId?: SortOrder
+    pendingOrigin?: SortOrder
+    pendingBase?: SortOrder
+    pendingFile?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type RobotsSettingsSumOrderByAggregateInput = {
+    draftRevision?: SortOrder
   }
 
   export type UserNullableScalarRelationFilter = {
@@ -65587,6 +67168,12 @@ export namespace Prisma {
     connect?: SitemapExclusionWhereUniqueInput | SitemapExclusionWhereUniqueInput[]
   }
 
+  export type RobotsSettingsCreateNestedOneWithoutSiteInput = {
+    create?: XOR<RobotsSettingsCreateWithoutSiteInput, RobotsSettingsUncheckedCreateWithoutSiteInput>
+    connectOrCreate?: RobotsSettingsCreateOrConnectWithoutSiteInput
+    connect?: RobotsSettingsWhereUniqueInput
+  }
+
   export type SeoTemplateCreateNestedManyWithoutSiteInput = {
     create?: XOR<SeoTemplateCreateWithoutSiteInput, SeoTemplateUncheckedCreateWithoutSiteInput> | SeoTemplateCreateWithoutSiteInput[] | SeoTemplateUncheckedCreateWithoutSiteInput[]
     connectOrCreate?: SeoTemplateCreateOrConnectWithoutSiteInput | SeoTemplateCreateOrConnectWithoutSiteInput[]
@@ -65732,6 +67319,12 @@ export namespace Prisma {
     connectOrCreate?: SitemapExclusionCreateOrConnectWithoutSiteInput | SitemapExclusionCreateOrConnectWithoutSiteInput[]
     createMany?: SitemapExclusionCreateManySiteInputEnvelope
     connect?: SitemapExclusionWhereUniqueInput | SitemapExclusionWhereUniqueInput[]
+  }
+
+  export type RobotsSettingsUncheckedCreateNestedOneWithoutSiteInput = {
+    create?: XOR<RobotsSettingsCreateWithoutSiteInput, RobotsSettingsUncheckedCreateWithoutSiteInput>
+    connectOrCreate?: RobotsSettingsCreateOrConnectWithoutSiteInput
+    connect?: RobotsSettingsWhereUniqueInput
   }
 
   export type SeoTemplateUncheckedCreateNestedManyWithoutSiteInput = {
@@ -66045,6 +67638,16 @@ export namespace Prisma {
     deleteMany?: SitemapExclusionScalarWhereInput | SitemapExclusionScalarWhereInput[]
   }
 
+  export type RobotsSettingsUpdateOneWithoutSiteNestedInput = {
+    create?: XOR<RobotsSettingsCreateWithoutSiteInput, RobotsSettingsUncheckedCreateWithoutSiteInput>
+    connectOrCreate?: RobotsSettingsCreateOrConnectWithoutSiteInput
+    upsert?: RobotsSettingsUpsertWithoutSiteInput
+    disconnect?: RobotsSettingsWhereInput | boolean
+    delete?: RobotsSettingsWhereInput | boolean
+    connect?: RobotsSettingsWhereUniqueInput
+    update?: XOR<XOR<RobotsSettingsUpdateToOneWithWhereWithoutSiteInput, RobotsSettingsUpdateWithoutSiteInput>, RobotsSettingsUncheckedUpdateWithoutSiteInput>
+  }
+
   export type SeoTemplateUpdateManyWithoutSiteNestedInput = {
     create?: XOR<SeoTemplateCreateWithoutSiteInput, SeoTemplateUncheckedCreateWithoutSiteInput> | SeoTemplateCreateWithoutSiteInput[] | SeoTemplateUncheckedCreateWithoutSiteInput[]
     connectOrCreate?: SeoTemplateCreateOrConnectWithoutSiteInput | SeoTemplateCreateOrConnectWithoutSiteInput[]
@@ -66339,6 +67942,16 @@ export namespace Prisma {
     deleteMany?: SitemapExclusionScalarWhereInput | SitemapExclusionScalarWhereInput[]
   }
 
+  export type RobotsSettingsUncheckedUpdateOneWithoutSiteNestedInput = {
+    create?: XOR<RobotsSettingsCreateWithoutSiteInput, RobotsSettingsUncheckedCreateWithoutSiteInput>
+    connectOrCreate?: RobotsSettingsCreateOrConnectWithoutSiteInput
+    upsert?: RobotsSettingsUpsertWithoutSiteInput
+    disconnect?: RobotsSettingsWhereInput | boolean
+    delete?: RobotsSettingsWhereInput | boolean
+    connect?: RobotsSettingsWhereUniqueInput
+    update?: XOR<XOR<RobotsSettingsUpdateToOneWithWhereWithoutSiteInput, RobotsSettingsUpdateWithoutSiteInput>, RobotsSettingsUncheckedUpdateWithoutSiteInput>
+  }
+
   export type SeoTemplateUncheckedUpdateManyWithoutSiteNestedInput = {
     create?: XOR<SeoTemplateCreateWithoutSiteInput, SeoTemplateUncheckedCreateWithoutSiteInput> | SeoTemplateCreateWithoutSiteInput[] | SeoTemplateUncheckedCreateWithoutSiteInput[]
     connectOrCreate?: SeoTemplateCreateOrConnectWithoutSiteInput | SeoTemplateCreateOrConnectWithoutSiteInput[]
@@ -66387,6 +68000,20 @@ export namespace Prisma {
     upsert?: SiteUpsertWithoutSeoTemplatesInput
     connect?: SiteWhereUniqueInput
     update?: XOR<XOR<SiteUpdateToOneWithWhereWithoutSeoTemplatesInput, SiteUpdateWithoutSeoTemplatesInput>, SiteUncheckedUpdateWithoutSeoTemplatesInput>
+  }
+
+  export type SiteCreateNestedOneWithoutRobotsSettingsInput = {
+    create?: XOR<SiteCreateWithoutRobotsSettingsInput, SiteUncheckedCreateWithoutRobotsSettingsInput>
+    connectOrCreate?: SiteCreateOrConnectWithoutRobotsSettingsInput
+    connect?: SiteWhereUniqueInput
+  }
+
+  export type SiteUpdateOneRequiredWithoutRobotsSettingsNestedInput = {
+    create?: XOR<SiteCreateWithoutRobotsSettingsInput, SiteUncheckedCreateWithoutRobotsSettingsInput>
+    connectOrCreate?: SiteCreateOrConnectWithoutRobotsSettingsInput
+    upsert?: SiteUpsertWithoutRobotsSettingsInput
+    connect?: SiteWhereUniqueInput
+    update?: XOR<XOR<SiteUpdateToOneWithWhereWithoutRobotsSettingsInput, SiteUpdateWithoutRobotsSettingsInput>, SiteUncheckedUpdateWithoutRobotsSettingsInput>
   }
 
   export type SiteCreateNestedOneWithoutSitemapExclusionsInput = {
@@ -69752,6 +71379,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationCreateNestedManyWithoutSiteInput
     auditEvents?: AuditEventCreateNestedManyWithoutSiteInput
     sitemapExclusions?: SitemapExclusionCreateNestedManyWithoutSiteInput
+    robotsSettings?: RobotsSettingsCreateNestedOneWithoutSiteInput
     seoTemplates?: SeoTemplateCreateNestedManyWithoutSiteInput
   }
 
@@ -69788,6 +71416,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationUncheckedCreateNestedManyWithoutSiteInput
     auditEvents?: AuditEventUncheckedCreateNestedManyWithoutSiteInput
     sitemapExclusions?: SitemapExclusionUncheckedCreateNestedManyWithoutSiteInput
+    robotsSettings?: RobotsSettingsUncheckedCreateNestedOneWithoutSiteInput
     seoTemplates?: SeoTemplateUncheckedCreateNestedManyWithoutSiteInput
   }
 
@@ -70990,6 +72619,39 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type RobotsSettingsCreateWithoutSiteInput = {
+    draftText: string
+    draftRevision: number
+    publishedOrigin?: string | null
+    publishedFile?: string | null
+    publishedDigest?: string | null
+    lastOperationId?: string | null
+    pendingId?: string | null
+    pendingOrigin?: string | null
+    pendingBase?: string | null
+    pendingFile?: string | null
+    updatedAt?: Date | string
+  }
+
+  export type RobotsSettingsUncheckedCreateWithoutSiteInput = {
+    draftText: string
+    draftRevision: number
+    publishedOrigin?: string | null
+    publishedFile?: string | null
+    publishedDigest?: string | null
+    lastOperationId?: string | null
+    pendingId?: string | null
+    pendingOrigin?: string | null
+    pendingBase?: string | null
+    pendingFile?: string | null
+    updatedAt?: Date | string
+  }
+
+  export type RobotsSettingsCreateOrConnectWithoutSiteInput = {
+    where: RobotsSettingsWhereUniqueInput
+    create: XOR<RobotsSettingsCreateWithoutSiteInput, RobotsSettingsUncheckedCreateWithoutSiteInput>
+  }
+
   export type SeoTemplateCreateWithoutSiteInput = {
     id?: string
     kind: $Enums.SeoTemplateKind
@@ -71803,6 +73465,45 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"SitemapExclusion"> | Date | string
   }
 
+  export type RobotsSettingsUpsertWithoutSiteInput = {
+    update: XOR<RobotsSettingsUpdateWithoutSiteInput, RobotsSettingsUncheckedUpdateWithoutSiteInput>
+    create: XOR<RobotsSettingsCreateWithoutSiteInput, RobotsSettingsUncheckedCreateWithoutSiteInput>
+    where?: RobotsSettingsWhereInput
+  }
+
+  export type RobotsSettingsUpdateToOneWithWhereWithoutSiteInput = {
+    where?: RobotsSettingsWhereInput
+    data: XOR<RobotsSettingsUpdateWithoutSiteInput, RobotsSettingsUncheckedUpdateWithoutSiteInput>
+  }
+
+  export type RobotsSettingsUpdateWithoutSiteInput = {
+    draftText?: StringFieldUpdateOperationsInput | string
+    draftRevision?: IntFieldUpdateOperationsInput | number
+    publishedOrigin?: NullableStringFieldUpdateOperationsInput | string | null
+    publishedFile?: NullableStringFieldUpdateOperationsInput | string | null
+    publishedDigest?: NullableStringFieldUpdateOperationsInput | string | null
+    lastOperationId?: NullableStringFieldUpdateOperationsInput | string | null
+    pendingId?: NullableStringFieldUpdateOperationsInput | string | null
+    pendingOrigin?: NullableStringFieldUpdateOperationsInput | string | null
+    pendingBase?: NullableStringFieldUpdateOperationsInput | string | null
+    pendingFile?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RobotsSettingsUncheckedUpdateWithoutSiteInput = {
+    draftText?: StringFieldUpdateOperationsInput | string
+    draftRevision?: IntFieldUpdateOperationsInput | number
+    publishedOrigin?: NullableStringFieldUpdateOperationsInput | string | null
+    publishedFile?: NullableStringFieldUpdateOperationsInput | string | null
+    publishedDigest?: NullableStringFieldUpdateOperationsInput | string | null
+    lastOperationId?: NullableStringFieldUpdateOperationsInput | string | null
+    pendingId?: NullableStringFieldUpdateOperationsInput | string | null
+    pendingOrigin?: NullableStringFieldUpdateOperationsInput | string | null
+    pendingBase?: NullableStringFieldUpdateOperationsInput | string | null
+    pendingFile?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type SeoTemplateUpsertWithWhereUniqueWithoutSiteInput = {
     where: SeoTemplateWhereUniqueInput
     update: XOR<SeoTemplateUpdateWithoutSiteInput, SeoTemplateUncheckedUpdateWithoutSiteInput>
@@ -71870,6 +73571,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationCreateNestedManyWithoutSiteInput
     auditEvents?: AuditEventCreateNestedManyWithoutSiteInput
     sitemapExclusions?: SitemapExclusionCreateNestedManyWithoutSiteInput
+    robotsSettings?: RobotsSettingsCreateNestedOneWithoutSiteInput
     seoTemplates?: SeoTemplateCreateNestedManyWithoutSiteInput
   }
 
@@ -71906,6 +73608,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationUncheckedCreateNestedManyWithoutSiteInput
     auditEvents?: AuditEventUncheckedCreateNestedManyWithoutSiteInput
     sitemapExclusions?: SitemapExclusionUncheckedCreateNestedManyWithoutSiteInput
+    robotsSettings?: RobotsSettingsUncheckedCreateNestedOneWithoutSiteInput
     seoTemplates?: SeoTemplateUncheckedCreateNestedManyWithoutSiteInput
   }
 
@@ -71958,6 +73661,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationUpdateManyWithoutSiteNestedInput
     auditEvents?: AuditEventUpdateManyWithoutSiteNestedInput
     sitemapExclusions?: SitemapExclusionUpdateManyWithoutSiteNestedInput
+    robotsSettings?: RobotsSettingsUpdateOneWithoutSiteNestedInput
     seoTemplates?: SeoTemplateUpdateManyWithoutSiteNestedInput
   }
 
@@ -71994,6 +73698,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationUncheckedUpdateManyWithoutSiteNestedInput
     auditEvents?: AuditEventUncheckedUpdateManyWithoutSiteNestedInput
     sitemapExclusions?: SitemapExclusionUncheckedUpdateManyWithoutSiteNestedInput
+    robotsSettings?: RobotsSettingsUncheckedUpdateOneWithoutSiteNestedInput
     seoTemplates?: SeoTemplateUncheckedUpdateManyWithoutSiteNestedInput
   }
 
@@ -72031,6 +73736,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationCreateNestedManyWithoutSiteInput
     auditEvents?: AuditEventCreateNestedManyWithoutSiteInput
     sitemapExclusions?: SitemapExclusionCreateNestedManyWithoutSiteInput
+    robotsSettings?: RobotsSettingsCreateNestedOneWithoutSiteInput
   }
 
   export type SiteUncheckedCreateWithoutSeoTemplatesInput = {
@@ -72067,6 +73773,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationUncheckedCreateNestedManyWithoutSiteInput
     auditEvents?: AuditEventUncheckedCreateNestedManyWithoutSiteInput
     sitemapExclusions?: SitemapExclusionUncheckedCreateNestedManyWithoutSiteInput
+    robotsSettings?: RobotsSettingsUncheckedCreateNestedOneWithoutSiteInput
   }
 
   export type SiteCreateOrConnectWithoutSeoTemplatesInput = {
@@ -72119,6 +73826,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationUpdateManyWithoutSiteNestedInput
     auditEvents?: AuditEventUpdateManyWithoutSiteNestedInput
     sitemapExclusions?: SitemapExclusionUpdateManyWithoutSiteNestedInput
+    robotsSettings?: RobotsSettingsUpdateOneWithoutSiteNestedInput
   }
 
   export type SiteUncheckedUpdateWithoutSeoTemplatesInput = {
@@ -72155,6 +73863,171 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationUncheckedUpdateManyWithoutSiteNestedInput
     auditEvents?: AuditEventUncheckedUpdateManyWithoutSiteNestedInput
     sitemapExclusions?: SitemapExclusionUncheckedUpdateManyWithoutSiteNestedInput
+    robotsSettings?: RobotsSettingsUncheckedUpdateOneWithoutSiteNestedInput
+  }
+
+  export type SiteCreateWithoutRobotsSettingsInput = {
+    id?: string
+    name: string
+    slug: string
+    domain?: string | null
+    connectionPhone?: string | null
+    supportPhone?: string | null
+    settings?: NullableJsonNullValueInput | InputJsonValue
+    status?: $Enums.PublishStatus
+    workingRevision?: number
+    publishedRevision?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    metrikaRevisions?: MetrikaRevisionCreateNestedManyWithoutSiteInput
+    provider: ProviderCreateNestedOneWithoutSitesInput
+    regions?: RegionCreateNestedManyWithoutSiteInput
+    cities?: CityCreateNestedManyWithoutSiteInput
+    pages?: PageCreateNestedManyWithoutSiteInput
+    pageTemplates?: PageTemplateCreateNestedManyWithoutSiteInput
+    leads?: LeadCreateNestedManyWithoutSiteInput
+    checks?: AddressCheckCreateNestedManyWithoutSiteInput
+    redirects?: RedirectCreateNestedManyWithoutSiteInput
+    cityImports?: CityImportRunCreateNestedManyWithoutSiteInput
+    rebuilds?: SiteRebuildCreateNestedManyWithoutSiteInput
+    contentRevisions?: ContentRevisionCreateNestedManyWithoutSiteInput
+    publications?: SitePublicationCreateNestedManyWithoutSiteInput
+    newsArticles?: NewsArticleCreateNestedManyWithoutSiteInput
+    newsCategories?: NewsCategoryCreateNestedManyWithoutSiteInput
+    editorialSettings?: EditorialSettingsCreateNestedManyWithoutSiteInput
+    editorialRevisions?: EditorialRevisionCreateNestedManyWithoutSiteInput
+    mediaAssets?: MediaAssetCreateNestedManyWithoutSiteInput
+    publicationValidations?: SitePublicationValidationCreateNestedManyWithoutSiteInput
+    auditEvents?: AuditEventCreateNestedManyWithoutSiteInput
+    sitemapExclusions?: SitemapExclusionCreateNestedManyWithoutSiteInput
+    seoTemplates?: SeoTemplateCreateNestedManyWithoutSiteInput
+  }
+
+  export type SiteUncheckedCreateWithoutRobotsSettingsInput = {
+    id?: string
+    providerId: string
+    name: string
+    slug: string
+    domain?: string | null
+    connectionPhone?: string | null
+    supportPhone?: string | null
+    settings?: NullableJsonNullValueInput | InputJsonValue
+    status?: $Enums.PublishStatus
+    workingRevision?: number
+    publishedRevision?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    metrikaRevisions?: MetrikaRevisionUncheckedCreateNestedManyWithoutSiteInput
+    regions?: RegionUncheckedCreateNestedManyWithoutSiteInput
+    cities?: CityUncheckedCreateNestedManyWithoutSiteInput
+    pages?: PageUncheckedCreateNestedManyWithoutSiteInput
+    pageTemplates?: PageTemplateUncheckedCreateNestedManyWithoutSiteInput
+    leads?: LeadUncheckedCreateNestedManyWithoutSiteInput
+    checks?: AddressCheckUncheckedCreateNestedManyWithoutSiteInput
+    redirects?: RedirectUncheckedCreateNestedManyWithoutSiteInput
+    cityImports?: CityImportRunUncheckedCreateNestedManyWithoutSiteInput
+    rebuilds?: SiteRebuildUncheckedCreateNestedManyWithoutSiteInput
+    contentRevisions?: ContentRevisionUncheckedCreateNestedManyWithoutSiteInput
+    publications?: SitePublicationUncheckedCreateNestedManyWithoutSiteInput
+    newsArticles?: NewsArticleUncheckedCreateNestedManyWithoutSiteInput
+    newsCategories?: NewsCategoryUncheckedCreateNestedManyWithoutSiteInput
+    editorialSettings?: EditorialSettingsUncheckedCreateNestedManyWithoutSiteInput
+    editorialRevisions?: EditorialRevisionUncheckedCreateNestedManyWithoutSiteInput
+    mediaAssets?: MediaAssetUncheckedCreateNestedManyWithoutSiteInput
+    publicationValidations?: SitePublicationValidationUncheckedCreateNestedManyWithoutSiteInput
+    auditEvents?: AuditEventUncheckedCreateNestedManyWithoutSiteInput
+    sitemapExclusions?: SitemapExclusionUncheckedCreateNestedManyWithoutSiteInput
+    seoTemplates?: SeoTemplateUncheckedCreateNestedManyWithoutSiteInput
+  }
+
+  export type SiteCreateOrConnectWithoutRobotsSettingsInput = {
+    where: SiteWhereUniqueInput
+    create: XOR<SiteCreateWithoutRobotsSettingsInput, SiteUncheckedCreateWithoutRobotsSettingsInput>
+  }
+
+  export type SiteUpsertWithoutRobotsSettingsInput = {
+    update: XOR<SiteUpdateWithoutRobotsSettingsInput, SiteUncheckedUpdateWithoutRobotsSettingsInput>
+    create: XOR<SiteCreateWithoutRobotsSettingsInput, SiteUncheckedCreateWithoutRobotsSettingsInput>
+    where?: SiteWhereInput
+  }
+
+  export type SiteUpdateToOneWithWhereWithoutRobotsSettingsInput = {
+    where?: SiteWhereInput
+    data: XOR<SiteUpdateWithoutRobotsSettingsInput, SiteUncheckedUpdateWithoutRobotsSettingsInput>
+  }
+
+  export type SiteUpdateWithoutRobotsSettingsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    domain?: NullableStringFieldUpdateOperationsInput | string | null
+    connectionPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    supportPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    settings?: NullableJsonNullValueInput | InputJsonValue
+    status?: EnumPublishStatusFieldUpdateOperationsInput | $Enums.PublishStatus
+    workingRevision?: IntFieldUpdateOperationsInput | number
+    publishedRevision?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metrikaRevisions?: MetrikaRevisionUpdateManyWithoutSiteNestedInput
+    provider?: ProviderUpdateOneRequiredWithoutSitesNestedInput
+    regions?: RegionUpdateManyWithoutSiteNestedInput
+    cities?: CityUpdateManyWithoutSiteNestedInput
+    pages?: PageUpdateManyWithoutSiteNestedInput
+    pageTemplates?: PageTemplateUpdateManyWithoutSiteNestedInput
+    leads?: LeadUpdateManyWithoutSiteNestedInput
+    checks?: AddressCheckUpdateManyWithoutSiteNestedInput
+    redirects?: RedirectUpdateManyWithoutSiteNestedInput
+    cityImports?: CityImportRunUpdateManyWithoutSiteNestedInput
+    rebuilds?: SiteRebuildUpdateManyWithoutSiteNestedInput
+    contentRevisions?: ContentRevisionUpdateManyWithoutSiteNestedInput
+    publications?: SitePublicationUpdateManyWithoutSiteNestedInput
+    newsArticles?: NewsArticleUpdateManyWithoutSiteNestedInput
+    newsCategories?: NewsCategoryUpdateManyWithoutSiteNestedInput
+    editorialSettings?: EditorialSettingsUpdateManyWithoutSiteNestedInput
+    editorialRevisions?: EditorialRevisionUpdateManyWithoutSiteNestedInput
+    mediaAssets?: MediaAssetUpdateManyWithoutSiteNestedInput
+    publicationValidations?: SitePublicationValidationUpdateManyWithoutSiteNestedInput
+    auditEvents?: AuditEventUpdateManyWithoutSiteNestedInput
+    sitemapExclusions?: SitemapExclusionUpdateManyWithoutSiteNestedInput
+    seoTemplates?: SeoTemplateUpdateManyWithoutSiteNestedInput
+  }
+
+  export type SiteUncheckedUpdateWithoutRobotsSettingsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    providerId?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    domain?: NullableStringFieldUpdateOperationsInput | string | null
+    connectionPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    supportPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    settings?: NullableJsonNullValueInput | InputJsonValue
+    status?: EnumPublishStatusFieldUpdateOperationsInput | $Enums.PublishStatus
+    workingRevision?: IntFieldUpdateOperationsInput | number
+    publishedRevision?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    metrikaRevisions?: MetrikaRevisionUncheckedUpdateManyWithoutSiteNestedInput
+    regions?: RegionUncheckedUpdateManyWithoutSiteNestedInput
+    cities?: CityUncheckedUpdateManyWithoutSiteNestedInput
+    pages?: PageUncheckedUpdateManyWithoutSiteNestedInput
+    pageTemplates?: PageTemplateUncheckedUpdateManyWithoutSiteNestedInput
+    leads?: LeadUncheckedUpdateManyWithoutSiteNestedInput
+    checks?: AddressCheckUncheckedUpdateManyWithoutSiteNestedInput
+    redirects?: RedirectUncheckedUpdateManyWithoutSiteNestedInput
+    cityImports?: CityImportRunUncheckedUpdateManyWithoutSiteNestedInput
+    rebuilds?: SiteRebuildUncheckedUpdateManyWithoutSiteNestedInput
+    contentRevisions?: ContentRevisionUncheckedUpdateManyWithoutSiteNestedInput
+    publications?: SitePublicationUncheckedUpdateManyWithoutSiteNestedInput
+    newsArticles?: NewsArticleUncheckedUpdateManyWithoutSiteNestedInput
+    newsCategories?: NewsCategoryUncheckedUpdateManyWithoutSiteNestedInput
+    editorialSettings?: EditorialSettingsUncheckedUpdateManyWithoutSiteNestedInput
+    editorialRevisions?: EditorialRevisionUncheckedUpdateManyWithoutSiteNestedInput
+    mediaAssets?: MediaAssetUncheckedUpdateManyWithoutSiteNestedInput
+    publicationValidations?: SitePublicationValidationUncheckedUpdateManyWithoutSiteNestedInput
+    auditEvents?: AuditEventUncheckedUpdateManyWithoutSiteNestedInput
+    sitemapExclusions?: SitemapExclusionUncheckedUpdateManyWithoutSiteNestedInput
+    seoTemplates?: SeoTemplateUncheckedUpdateManyWithoutSiteNestedInput
   }
 
   export type SiteCreateWithoutSitemapExclusionsInput = {
@@ -72190,6 +74063,7 @@ export namespace Prisma {
     mediaAssets?: MediaAssetCreateNestedManyWithoutSiteInput
     publicationValidations?: SitePublicationValidationCreateNestedManyWithoutSiteInput
     auditEvents?: AuditEventCreateNestedManyWithoutSiteInput
+    robotsSettings?: RobotsSettingsCreateNestedOneWithoutSiteInput
     seoTemplates?: SeoTemplateCreateNestedManyWithoutSiteInput
   }
 
@@ -72226,6 +74100,7 @@ export namespace Prisma {
     mediaAssets?: MediaAssetUncheckedCreateNestedManyWithoutSiteInput
     publicationValidations?: SitePublicationValidationUncheckedCreateNestedManyWithoutSiteInput
     auditEvents?: AuditEventUncheckedCreateNestedManyWithoutSiteInput
+    robotsSettings?: RobotsSettingsUncheckedCreateNestedOneWithoutSiteInput
     seoTemplates?: SeoTemplateUncheckedCreateNestedManyWithoutSiteInput
   }
 
@@ -72321,6 +74196,7 @@ export namespace Prisma {
     mediaAssets?: MediaAssetUpdateManyWithoutSiteNestedInput
     publicationValidations?: SitePublicationValidationUpdateManyWithoutSiteNestedInput
     auditEvents?: AuditEventUpdateManyWithoutSiteNestedInput
+    robotsSettings?: RobotsSettingsUpdateOneWithoutSiteNestedInput
     seoTemplates?: SeoTemplateUpdateManyWithoutSiteNestedInput
   }
 
@@ -72357,6 +74233,7 @@ export namespace Prisma {
     mediaAssets?: MediaAssetUncheckedUpdateManyWithoutSiteNestedInput
     publicationValidations?: SitePublicationValidationUncheckedUpdateManyWithoutSiteNestedInput
     auditEvents?: AuditEventUncheckedUpdateManyWithoutSiteNestedInput
+    robotsSettings?: RobotsSettingsUncheckedUpdateOneWithoutSiteNestedInput
     seoTemplates?: SeoTemplateUncheckedUpdateManyWithoutSiteNestedInput
   }
 
@@ -72442,6 +74319,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationCreateNestedManyWithoutSiteInput
     auditEvents?: AuditEventCreateNestedManyWithoutSiteInput
     sitemapExclusions?: SitemapExclusionCreateNestedManyWithoutSiteInput
+    robotsSettings?: RobotsSettingsCreateNestedOneWithoutSiteInput
     seoTemplates?: SeoTemplateCreateNestedManyWithoutSiteInput
   }
 
@@ -72478,6 +74356,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationUncheckedCreateNestedManyWithoutSiteInput
     auditEvents?: AuditEventUncheckedCreateNestedManyWithoutSiteInput
     sitemapExclusions?: SitemapExclusionUncheckedCreateNestedManyWithoutSiteInput
+    robotsSettings?: RobotsSettingsUncheckedCreateNestedOneWithoutSiteInput
     seoTemplates?: SeoTemplateUncheckedCreateNestedManyWithoutSiteInput
   }
 
@@ -72707,6 +74586,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationUpdateManyWithoutSiteNestedInput
     auditEvents?: AuditEventUpdateManyWithoutSiteNestedInput
     sitemapExclusions?: SitemapExclusionUpdateManyWithoutSiteNestedInput
+    robotsSettings?: RobotsSettingsUpdateOneWithoutSiteNestedInput
     seoTemplates?: SeoTemplateUpdateManyWithoutSiteNestedInput
   }
 
@@ -72743,6 +74623,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationUncheckedUpdateManyWithoutSiteNestedInput
     auditEvents?: AuditEventUncheckedUpdateManyWithoutSiteNestedInput
     sitemapExclusions?: SitemapExclusionUncheckedUpdateManyWithoutSiteNestedInput
+    robotsSettings?: RobotsSettingsUncheckedUpdateOneWithoutSiteNestedInput
     seoTemplates?: SeoTemplateUncheckedUpdateManyWithoutSiteNestedInput
   }
 
@@ -72971,6 +74852,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationCreateNestedManyWithoutSiteInput
     auditEvents?: AuditEventCreateNestedManyWithoutSiteInput
     sitemapExclusions?: SitemapExclusionCreateNestedManyWithoutSiteInput
+    robotsSettings?: RobotsSettingsCreateNestedOneWithoutSiteInput
     seoTemplates?: SeoTemplateCreateNestedManyWithoutSiteInput
   }
 
@@ -73007,6 +74889,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationUncheckedCreateNestedManyWithoutSiteInput
     auditEvents?: AuditEventUncheckedCreateNestedManyWithoutSiteInput
     sitemapExclusions?: SitemapExclusionUncheckedCreateNestedManyWithoutSiteInput
+    robotsSettings?: RobotsSettingsUncheckedCreateNestedOneWithoutSiteInput
     seoTemplates?: SeoTemplateUncheckedCreateNestedManyWithoutSiteInput
   }
 
@@ -73102,6 +74985,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationUpdateManyWithoutSiteNestedInput
     auditEvents?: AuditEventUpdateManyWithoutSiteNestedInput
     sitemapExclusions?: SitemapExclusionUpdateManyWithoutSiteNestedInput
+    robotsSettings?: RobotsSettingsUpdateOneWithoutSiteNestedInput
     seoTemplates?: SeoTemplateUpdateManyWithoutSiteNestedInput
   }
 
@@ -73138,6 +75022,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationUncheckedUpdateManyWithoutSiteNestedInput
     auditEvents?: AuditEventUncheckedUpdateManyWithoutSiteNestedInput
     sitemapExclusions?: SitemapExclusionUncheckedUpdateManyWithoutSiteNestedInput
+    robotsSettings?: RobotsSettingsUncheckedUpdateOneWithoutSiteNestedInput
     seoTemplates?: SeoTemplateUncheckedUpdateManyWithoutSiteNestedInput
   }
 
@@ -73223,6 +75108,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationCreateNestedManyWithoutSiteInput
     auditEvents?: AuditEventCreateNestedManyWithoutSiteInput
     sitemapExclusions?: SitemapExclusionCreateNestedManyWithoutSiteInput
+    robotsSettings?: RobotsSettingsCreateNestedOneWithoutSiteInput
     seoTemplates?: SeoTemplateCreateNestedManyWithoutSiteInput
   }
 
@@ -73259,6 +75145,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationUncheckedCreateNestedManyWithoutSiteInput
     auditEvents?: AuditEventUncheckedCreateNestedManyWithoutSiteInput
     sitemapExclusions?: SitemapExclusionUncheckedCreateNestedManyWithoutSiteInput
+    robotsSettings?: RobotsSettingsUncheckedCreateNestedOneWithoutSiteInput
     seoTemplates?: SeoTemplateUncheckedCreateNestedManyWithoutSiteInput
   }
 
@@ -73628,6 +75515,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationUpdateManyWithoutSiteNestedInput
     auditEvents?: AuditEventUpdateManyWithoutSiteNestedInput
     sitemapExclusions?: SitemapExclusionUpdateManyWithoutSiteNestedInput
+    robotsSettings?: RobotsSettingsUpdateOneWithoutSiteNestedInput
     seoTemplates?: SeoTemplateUpdateManyWithoutSiteNestedInput
   }
 
@@ -73664,6 +75552,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationUncheckedUpdateManyWithoutSiteNestedInput
     auditEvents?: AuditEventUncheckedUpdateManyWithoutSiteNestedInput
     sitemapExclusions?: SitemapExclusionUncheckedUpdateManyWithoutSiteNestedInput
+    robotsSettings?: RobotsSettingsUncheckedUpdateOneWithoutSiteNestedInput
     seoTemplates?: SeoTemplateUncheckedUpdateManyWithoutSiteNestedInput
   }
 
@@ -74130,6 +76019,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationCreateNestedManyWithoutSiteInput
     auditEvents?: AuditEventCreateNestedManyWithoutSiteInput
     sitemapExclusions?: SitemapExclusionCreateNestedManyWithoutSiteInput
+    robotsSettings?: RobotsSettingsCreateNestedOneWithoutSiteInput
     seoTemplates?: SeoTemplateCreateNestedManyWithoutSiteInput
   }
 
@@ -74166,6 +76056,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationUncheckedCreateNestedManyWithoutSiteInput
     auditEvents?: AuditEventUncheckedCreateNestedManyWithoutSiteInput
     sitemapExclusions?: SitemapExclusionUncheckedCreateNestedManyWithoutSiteInput
+    robotsSettings?: RobotsSettingsUncheckedCreateNestedOneWithoutSiteInput
     seoTemplates?: SeoTemplateUncheckedCreateNestedManyWithoutSiteInput
   }
 
@@ -74251,6 +76142,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationUpdateManyWithoutSiteNestedInput
     auditEvents?: AuditEventUpdateManyWithoutSiteNestedInput
     sitemapExclusions?: SitemapExclusionUpdateManyWithoutSiteNestedInput
+    robotsSettings?: RobotsSettingsUpdateOneWithoutSiteNestedInput
     seoTemplates?: SeoTemplateUpdateManyWithoutSiteNestedInput
   }
 
@@ -74287,6 +76179,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationUncheckedUpdateManyWithoutSiteNestedInput
     auditEvents?: AuditEventUncheckedUpdateManyWithoutSiteNestedInput
     sitemapExclusions?: SitemapExclusionUncheckedUpdateManyWithoutSiteNestedInput
+    robotsSettings?: RobotsSettingsUncheckedUpdateOneWithoutSiteNestedInput
     seoTemplates?: SeoTemplateUncheckedUpdateManyWithoutSiteNestedInput
   }
 
@@ -74362,6 +76255,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationCreateNestedManyWithoutSiteInput
     auditEvents?: AuditEventCreateNestedManyWithoutSiteInput
     sitemapExclusions?: SitemapExclusionCreateNestedManyWithoutSiteInput
+    robotsSettings?: RobotsSettingsCreateNestedOneWithoutSiteInput
     seoTemplates?: SeoTemplateCreateNestedManyWithoutSiteInput
   }
 
@@ -74398,6 +76292,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationUncheckedCreateNestedManyWithoutSiteInput
     auditEvents?: AuditEventUncheckedCreateNestedManyWithoutSiteInput
     sitemapExclusions?: SitemapExclusionUncheckedCreateNestedManyWithoutSiteInput
+    robotsSettings?: RobotsSettingsUncheckedCreateNestedOneWithoutSiteInput
     seoTemplates?: SeoTemplateUncheckedCreateNestedManyWithoutSiteInput
   }
 
@@ -74498,6 +76393,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationUpdateManyWithoutSiteNestedInput
     auditEvents?: AuditEventUpdateManyWithoutSiteNestedInput
     sitemapExclusions?: SitemapExclusionUpdateManyWithoutSiteNestedInput
+    robotsSettings?: RobotsSettingsUpdateOneWithoutSiteNestedInput
     seoTemplates?: SeoTemplateUpdateManyWithoutSiteNestedInput
   }
 
@@ -74534,6 +76430,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationUncheckedUpdateManyWithoutSiteNestedInput
     auditEvents?: AuditEventUncheckedUpdateManyWithoutSiteNestedInput
     sitemapExclusions?: SitemapExclusionUncheckedUpdateManyWithoutSiteNestedInput
+    robotsSettings?: RobotsSettingsUncheckedUpdateOneWithoutSiteNestedInput
     seoTemplates?: SeoTemplateUncheckedUpdateManyWithoutSiteNestedInput
   }
 
@@ -74586,6 +76483,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationCreateNestedManyWithoutSiteInput
     auditEvents?: AuditEventCreateNestedManyWithoutSiteInput
     sitemapExclusions?: SitemapExclusionCreateNestedManyWithoutSiteInput
+    robotsSettings?: RobotsSettingsCreateNestedOneWithoutSiteInput
     seoTemplates?: SeoTemplateCreateNestedManyWithoutSiteInput
   }
 
@@ -74622,6 +76520,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationUncheckedCreateNestedManyWithoutSiteInput
     auditEvents?: AuditEventUncheckedCreateNestedManyWithoutSiteInput
     sitemapExclusions?: SitemapExclusionUncheckedCreateNestedManyWithoutSiteInput
+    robotsSettings?: RobotsSettingsUncheckedCreateNestedOneWithoutSiteInput
     seoTemplates?: SeoTemplateUncheckedCreateNestedManyWithoutSiteInput
   }
 
@@ -74674,6 +76573,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationUpdateManyWithoutSiteNestedInput
     auditEvents?: AuditEventUpdateManyWithoutSiteNestedInput
     sitemapExclusions?: SitemapExclusionUpdateManyWithoutSiteNestedInput
+    robotsSettings?: RobotsSettingsUpdateOneWithoutSiteNestedInput
     seoTemplates?: SeoTemplateUpdateManyWithoutSiteNestedInput
   }
 
@@ -74710,6 +76610,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationUncheckedUpdateManyWithoutSiteNestedInput
     auditEvents?: AuditEventUncheckedUpdateManyWithoutSiteNestedInput
     sitemapExclusions?: SitemapExclusionUncheckedUpdateManyWithoutSiteNestedInput
+    robotsSettings?: RobotsSettingsUncheckedUpdateOneWithoutSiteNestedInput
     seoTemplates?: SeoTemplateUncheckedUpdateManyWithoutSiteNestedInput
   }
 
@@ -74746,6 +76647,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationCreateNestedManyWithoutSiteInput
     auditEvents?: AuditEventCreateNestedManyWithoutSiteInput
     sitemapExclusions?: SitemapExclusionCreateNestedManyWithoutSiteInput
+    robotsSettings?: RobotsSettingsCreateNestedOneWithoutSiteInput
     seoTemplates?: SeoTemplateCreateNestedManyWithoutSiteInput
   }
 
@@ -74782,6 +76684,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationUncheckedCreateNestedManyWithoutSiteInput
     auditEvents?: AuditEventUncheckedCreateNestedManyWithoutSiteInput
     sitemapExclusions?: SitemapExclusionUncheckedCreateNestedManyWithoutSiteInput
+    robotsSettings?: RobotsSettingsUncheckedCreateNestedOneWithoutSiteInput
     seoTemplates?: SeoTemplateUncheckedCreateNestedManyWithoutSiteInput
   }
 
@@ -74834,6 +76737,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationUpdateManyWithoutSiteNestedInput
     auditEvents?: AuditEventUpdateManyWithoutSiteNestedInput
     sitemapExclusions?: SitemapExclusionUpdateManyWithoutSiteNestedInput
+    robotsSettings?: RobotsSettingsUpdateOneWithoutSiteNestedInput
     seoTemplates?: SeoTemplateUpdateManyWithoutSiteNestedInput
   }
 
@@ -74870,6 +76774,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationUncheckedUpdateManyWithoutSiteNestedInput
     auditEvents?: AuditEventUncheckedUpdateManyWithoutSiteNestedInput
     sitemapExclusions?: SitemapExclusionUncheckedUpdateManyWithoutSiteNestedInput
+    robotsSettings?: RobotsSettingsUncheckedUpdateOneWithoutSiteNestedInput
     seoTemplates?: SeoTemplateUncheckedUpdateManyWithoutSiteNestedInput
   }
 
@@ -74906,6 +76811,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationCreateNestedManyWithoutSiteInput
     auditEvents?: AuditEventCreateNestedManyWithoutSiteInput
     sitemapExclusions?: SitemapExclusionCreateNestedManyWithoutSiteInput
+    robotsSettings?: RobotsSettingsCreateNestedOneWithoutSiteInput
     seoTemplates?: SeoTemplateCreateNestedManyWithoutSiteInput
   }
 
@@ -74942,6 +76848,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationUncheckedCreateNestedManyWithoutSiteInput
     auditEvents?: AuditEventUncheckedCreateNestedManyWithoutSiteInput
     sitemapExclusions?: SitemapExclusionUncheckedCreateNestedManyWithoutSiteInput
+    robotsSettings?: RobotsSettingsUncheckedCreateNestedOneWithoutSiteInput
     seoTemplates?: SeoTemplateUncheckedCreateNestedManyWithoutSiteInput
   }
 
@@ -74994,6 +76901,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationUpdateManyWithoutSiteNestedInput
     auditEvents?: AuditEventUpdateManyWithoutSiteNestedInput
     sitemapExclusions?: SitemapExclusionUpdateManyWithoutSiteNestedInput
+    robotsSettings?: RobotsSettingsUpdateOneWithoutSiteNestedInput
     seoTemplates?: SeoTemplateUpdateManyWithoutSiteNestedInput
   }
 
@@ -75030,6 +76938,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationUncheckedUpdateManyWithoutSiteNestedInput
     auditEvents?: AuditEventUncheckedUpdateManyWithoutSiteNestedInput
     sitemapExclusions?: SitemapExclusionUncheckedUpdateManyWithoutSiteNestedInput
+    robotsSettings?: RobotsSettingsUncheckedUpdateOneWithoutSiteNestedInput
     seoTemplates?: SeoTemplateUncheckedUpdateManyWithoutSiteNestedInput
   }
 
@@ -75189,6 +77098,7 @@ export namespace Prisma {
     mediaAssets?: MediaAssetCreateNestedManyWithoutSiteInput
     auditEvents?: AuditEventCreateNestedManyWithoutSiteInput
     sitemapExclusions?: SitemapExclusionCreateNestedManyWithoutSiteInput
+    robotsSettings?: RobotsSettingsCreateNestedOneWithoutSiteInput
     seoTemplates?: SeoTemplateCreateNestedManyWithoutSiteInput
   }
 
@@ -75225,6 +77135,7 @@ export namespace Prisma {
     mediaAssets?: MediaAssetUncheckedCreateNestedManyWithoutSiteInput
     auditEvents?: AuditEventUncheckedCreateNestedManyWithoutSiteInput
     sitemapExclusions?: SitemapExclusionUncheckedCreateNestedManyWithoutSiteInput
+    robotsSettings?: RobotsSettingsUncheckedCreateNestedOneWithoutSiteInput
     seoTemplates?: SeoTemplateUncheckedCreateNestedManyWithoutSiteInput
   }
 
@@ -75379,6 +77290,7 @@ export namespace Prisma {
     mediaAssets?: MediaAssetUpdateManyWithoutSiteNestedInput
     auditEvents?: AuditEventUpdateManyWithoutSiteNestedInput
     sitemapExclusions?: SitemapExclusionUpdateManyWithoutSiteNestedInput
+    robotsSettings?: RobotsSettingsUpdateOneWithoutSiteNestedInput
     seoTemplates?: SeoTemplateUpdateManyWithoutSiteNestedInput
   }
 
@@ -75415,6 +77327,7 @@ export namespace Prisma {
     mediaAssets?: MediaAssetUncheckedUpdateManyWithoutSiteNestedInput
     auditEvents?: AuditEventUncheckedUpdateManyWithoutSiteNestedInput
     sitemapExclusions?: SitemapExclusionUncheckedUpdateManyWithoutSiteNestedInput
+    robotsSettings?: RobotsSettingsUncheckedUpdateOneWithoutSiteNestedInput
     seoTemplates?: SeoTemplateUncheckedUpdateManyWithoutSiteNestedInput
   }
 
@@ -75564,6 +77477,7 @@ export namespace Prisma {
     mediaAssets?: MediaAssetCreateNestedManyWithoutSiteInput
     publicationValidations?: SitePublicationValidationCreateNestedManyWithoutSiteInput
     sitemapExclusions?: SitemapExclusionCreateNestedManyWithoutSiteInput
+    robotsSettings?: RobotsSettingsCreateNestedOneWithoutSiteInput
     seoTemplates?: SeoTemplateCreateNestedManyWithoutSiteInput
   }
 
@@ -75600,6 +77514,7 @@ export namespace Prisma {
     mediaAssets?: MediaAssetUncheckedCreateNestedManyWithoutSiteInput
     publicationValidations?: SitePublicationValidationUncheckedCreateNestedManyWithoutSiteInput
     sitemapExclusions?: SitemapExclusionUncheckedCreateNestedManyWithoutSiteInput
+    robotsSettings?: RobotsSettingsUncheckedCreateNestedOneWithoutSiteInput
     seoTemplates?: SeoTemplateUncheckedCreateNestedManyWithoutSiteInput
   }
 
@@ -75695,6 +77610,7 @@ export namespace Prisma {
     mediaAssets?: MediaAssetUpdateManyWithoutSiteNestedInput
     publicationValidations?: SitePublicationValidationUpdateManyWithoutSiteNestedInput
     sitemapExclusions?: SitemapExclusionUpdateManyWithoutSiteNestedInput
+    robotsSettings?: RobotsSettingsUpdateOneWithoutSiteNestedInput
     seoTemplates?: SeoTemplateUpdateManyWithoutSiteNestedInput
   }
 
@@ -75731,6 +77647,7 @@ export namespace Prisma {
     mediaAssets?: MediaAssetUncheckedUpdateManyWithoutSiteNestedInput
     publicationValidations?: SitePublicationValidationUncheckedUpdateManyWithoutSiteNestedInput
     sitemapExclusions?: SitemapExclusionUncheckedUpdateManyWithoutSiteNestedInput
+    robotsSettings?: RobotsSettingsUncheckedUpdateOneWithoutSiteNestedInput
     seoTemplates?: SeoTemplateUncheckedUpdateManyWithoutSiteNestedInput
   }
 
@@ -75816,6 +77733,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationCreateNestedManyWithoutSiteInput
     auditEvents?: AuditEventCreateNestedManyWithoutSiteInput
     sitemapExclusions?: SitemapExclusionCreateNestedManyWithoutSiteInput
+    robotsSettings?: RobotsSettingsCreateNestedOneWithoutSiteInput
     seoTemplates?: SeoTemplateCreateNestedManyWithoutSiteInput
   }
 
@@ -75852,6 +77770,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationUncheckedCreateNestedManyWithoutSiteInput
     auditEvents?: AuditEventUncheckedCreateNestedManyWithoutSiteInput
     sitemapExclusions?: SitemapExclusionUncheckedCreateNestedManyWithoutSiteInput
+    robotsSettings?: RobotsSettingsUncheckedCreateNestedOneWithoutSiteInput
     seoTemplates?: SeoTemplateUncheckedCreateNestedManyWithoutSiteInput
   }
 
@@ -75958,6 +77877,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationUpdateManyWithoutSiteNestedInput
     auditEvents?: AuditEventUpdateManyWithoutSiteNestedInput
     sitemapExclusions?: SitemapExclusionUpdateManyWithoutSiteNestedInput
+    robotsSettings?: RobotsSettingsUpdateOneWithoutSiteNestedInput
     seoTemplates?: SeoTemplateUpdateManyWithoutSiteNestedInput
   }
 
@@ -75994,6 +77914,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationUncheckedUpdateManyWithoutSiteNestedInput
     auditEvents?: AuditEventUncheckedUpdateManyWithoutSiteNestedInput
     sitemapExclusions?: SitemapExclusionUncheckedUpdateManyWithoutSiteNestedInput
+    robotsSettings?: RobotsSettingsUncheckedUpdateOneWithoutSiteNestedInput
     seoTemplates?: SeoTemplateUncheckedUpdateManyWithoutSiteNestedInput
   }
 
@@ -76046,6 +77967,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationCreateNestedManyWithoutSiteInput
     auditEvents?: AuditEventCreateNestedManyWithoutSiteInput
     sitemapExclusions?: SitemapExclusionCreateNestedManyWithoutSiteInput
+    robotsSettings?: RobotsSettingsCreateNestedOneWithoutSiteInput
     seoTemplates?: SeoTemplateCreateNestedManyWithoutSiteInput
   }
 
@@ -76082,6 +78004,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationUncheckedCreateNestedManyWithoutSiteInput
     auditEvents?: AuditEventUncheckedCreateNestedManyWithoutSiteInput
     sitemapExclusions?: SitemapExclusionUncheckedCreateNestedManyWithoutSiteInput
+    robotsSettings?: RobotsSettingsUncheckedCreateNestedOneWithoutSiteInput
     seoTemplates?: SeoTemplateUncheckedCreateNestedManyWithoutSiteInput
   }
 
@@ -76491,6 +78414,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationUpdateManyWithoutSiteNestedInput
     auditEvents?: AuditEventUpdateManyWithoutSiteNestedInput
     sitemapExclusions?: SitemapExclusionUpdateManyWithoutSiteNestedInput
+    robotsSettings?: RobotsSettingsUpdateOneWithoutSiteNestedInput
     seoTemplates?: SeoTemplateUpdateManyWithoutSiteNestedInput
   }
 
@@ -76527,6 +78451,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationUncheckedUpdateManyWithoutSiteNestedInput
     auditEvents?: AuditEventUncheckedUpdateManyWithoutSiteNestedInput
     sitemapExclusions?: SitemapExclusionUncheckedUpdateManyWithoutSiteNestedInput
+    robotsSettings?: RobotsSettingsUncheckedUpdateOneWithoutSiteNestedInput
     seoTemplates?: SeoTemplateUncheckedUpdateManyWithoutSiteNestedInput
   }
 
@@ -76668,6 +78593,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationCreateNestedManyWithoutSiteInput
     auditEvents?: AuditEventCreateNestedManyWithoutSiteInput
     sitemapExclusions?: SitemapExclusionCreateNestedManyWithoutSiteInput
+    robotsSettings?: RobotsSettingsCreateNestedOneWithoutSiteInput
     seoTemplates?: SeoTemplateCreateNestedManyWithoutSiteInput
   }
 
@@ -76704,6 +78630,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationUncheckedCreateNestedManyWithoutSiteInput
     auditEvents?: AuditEventUncheckedCreateNestedManyWithoutSiteInput
     sitemapExclusions?: SitemapExclusionUncheckedCreateNestedManyWithoutSiteInput
+    robotsSettings?: RobotsSettingsUncheckedCreateNestedOneWithoutSiteInput
     seoTemplates?: SeoTemplateUncheckedCreateNestedManyWithoutSiteInput
   }
 
@@ -77058,6 +78985,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationUpdateManyWithoutSiteNestedInput
     auditEvents?: AuditEventUpdateManyWithoutSiteNestedInput
     sitemapExclusions?: SitemapExclusionUpdateManyWithoutSiteNestedInput
+    robotsSettings?: RobotsSettingsUpdateOneWithoutSiteNestedInput
     seoTemplates?: SeoTemplateUpdateManyWithoutSiteNestedInput
   }
 
@@ -77094,6 +79022,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationUncheckedUpdateManyWithoutSiteNestedInput
     auditEvents?: AuditEventUncheckedUpdateManyWithoutSiteNestedInput
     sitemapExclusions?: SitemapExclusionUncheckedUpdateManyWithoutSiteNestedInput
+    robotsSettings?: RobotsSettingsUncheckedUpdateOneWithoutSiteNestedInput
     seoTemplates?: SeoTemplateUncheckedUpdateManyWithoutSiteNestedInput
   }
 
@@ -77282,6 +79211,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationCreateNestedManyWithoutSiteInput
     auditEvents?: AuditEventCreateNestedManyWithoutSiteInput
     sitemapExclusions?: SitemapExclusionCreateNestedManyWithoutSiteInput
+    robotsSettings?: RobotsSettingsCreateNestedOneWithoutSiteInput
     seoTemplates?: SeoTemplateCreateNestedManyWithoutSiteInput
   }
 
@@ -77318,6 +79248,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationUncheckedCreateNestedManyWithoutSiteInput
     auditEvents?: AuditEventUncheckedCreateNestedManyWithoutSiteInput
     sitemapExclusions?: SitemapExclusionUncheckedCreateNestedManyWithoutSiteInput
+    robotsSettings?: RobotsSettingsUncheckedCreateNestedOneWithoutSiteInput
     seoTemplates?: SeoTemplateUncheckedCreateNestedManyWithoutSiteInput
   }
 
@@ -77440,6 +79371,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationUpdateManyWithoutSiteNestedInput
     auditEvents?: AuditEventUpdateManyWithoutSiteNestedInput
     sitemapExclusions?: SitemapExclusionUpdateManyWithoutSiteNestedInput
+    robotsSettings?: RobotsSettingsUpdateOneWithoutSiteNestedInput
     seoTemplates?: SeoTemplateUpdateManyWithoutSiteNestedInput
   }
 
@@ -77476,6 +79408,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationUncheckedUpdateManyWithoutSiteNestedInput
     auditEvents?: AuditEventUncheckedUpdateManyWithoutSiteNestedInput
     sitemapExclusions?: SitemapExclusionUncheckedUpdateManyWithoutSiteNestedInput
+    robotsSettings?: RobotsSettingsUncheckedUpdateOneWithoutSiteNestedInput
     seoTemplates?: SeoTemplateUncheckedUpdateManyWithoutSiteNestedInput
   }
 
@@ -78461,6 +80394,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationCreateNestedManyWithoutSiteInput
     auditEvents?: AuditEventCreateNestedManyWithoutSiteInput
     sitemapExclusions?: SitemapExclusionCreateNestedManyWithoutSiteInput
+    robotsSettings?: RobotsSettingsCreateNestedOneWithoutSiteInput
     seoTemplates?: SeoTemplateCreateNestedManyWithoutSiteInput
   }
 
@@ -78497,6 +80431,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationUncheckedCreateNestedManyWithoutSiteInput
     auditEvents?: AuditEventUncheckedCreateNestedManyWithoutSiteInput
     sitemapExclusions?: SitemapExclusionUncheckedCreateNestedManyWithoutSiteInput
+    robotsSettings?: RobotsSettingsUncheckedCreateNestedOneWithoutSiteInput
     seoTemplates?: SeoTemplateUncheckedCreateNestedManyWithoutSiteInput
   }
 
@@ -78635,6 +80570,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationUpdateManyWithoutSiteNestedInput
     auditEvents?: AuditEventUpdateManyWithoutSiteNestedInput
     sitemapExclusions?: SitemapExclusionUpdateManyWithoutSiteNestedInput
+    robotsSettings?: RobotsSettingsUpdateOneWithoutSiteNestedInput
     seoTemplates?: SeoTemplateUpdateManyWithoutSiteNestedInput
   }
 
@@ -78671,6 +80607,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationUncheckedUpdateManyWithoutSiteNestedInput
     auditEvents?: AuditEventUncheckedUpdateManyWithoutSiteNestedInput
     sitemapExclusions?: SitemapExclusionUncheckedUpdateManyWithoutSiteNestedInput
+    robotsSettings?: RobotsSettingsUncheckedUpdateOneWithoutSiteNestedInput
     seoTemplates?: SeoTemplateUncheckedUpdateManyWithoutSiteNestedInput
   }
 
@@ -78805,6 +80742,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationCreateNestedManyWithoutSiteInput
     auditEvents?: AuditEventCreateNestedManyWithoutSiteInput
     sitemapExclusions?: SitemapExclusionCreateNestedManyWithoutSiteInput
+    robotsSettings?: RobotsSettingsCreateNestedOneWithoutSiteInput
     seoTemplates?: SeoTemplateCreateNestedManyWithoutSiteInput
   }
 
@@ -78841,6 +80779,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationUncheckedCreateNestedManyWithoutSiteInput
     auditEvents?: AuditEventUncheckedCreateNestedManyWithoutSiteInput
     sitemapExclusions?: SitemapExclusionUncheckedCreateNestedManyWithoutSiteInput
+    robotsSettings?: RobotsSettingsUncheckedCreateNestedOneWithoutSiteInput
     seoTemplates?: SeoTemplateUncheckedCreateNestedManyWithoutSiteInput
   }
 
@@ -79137,6 +81076,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationUpdateManyWithoutSiteNestedInput
     auditEvents?: AuditEventUpdateManyWithoutSiteNestedInput
     sitemapExclusions?: SitemapExclusionUpdateManyWithoutSiteNestedInput
+    robotsSettings?: RobotsSettingsUpdateOneWithoutSiteNestedInput
     seoTemplates?: SeoTemplateUpdateManyWithoutSiteNestedInput
   }
 
@@ -79173,6 +81113,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationUncheckedUpdateManyWithoutSiteNestedInput
     auditEvents?: AuditEventUncheckedUpdateManyWithoutSiteNestedInput
     sitemapExclusions?: SitemapExclusionUncheckedUpdateManyWithoutSiteNestedInput
+    robotsSettings?: RobotsSettingsUncheckedUpdateOneWithoutSiteNestedInput
     seoTemplates?: SeoTemplateUncheckedUpdateManyWithoutSiteNestedInput
   }
 
@@ -79323,6 +81264,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationCreateNestedManyWithoutSiteInput
     auditEvents?: AuditEventCreateNestedManyWithoutSiteInput
     sitemapExclusions?: SitemapExclusionCreateNestedManyWithoutSiteInput
+    robotsSettings?: RobotsSettingsCreateNestedOneWithoutSiteInput
     seoTemplates?: SeoTemplateCreateNestedManyWithoutSiteInput
   }
 
@@ -79359,6 +81301,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationUncheckedCreateNestedManyWithoutSiteInput
     auditEvents?: AuditEventUncheckedCreateNestedManyWithoutSiteInput
     sitemapExclusions?: SitemapExclusionUncheckedCreateNestedManyWithoutSiteInput
+    robotsSettings?: RobotsSettingsUncheckedCreateNestedOneWithoutSiteInput
     seoTemplates?: SeoTemplateUncheckedCreateNestedManyWithoutSiteInput
   }
 
@@ -80081,6 +82024,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationUpdateManyWithoutSiteNestedInput
     auditEvents?: AuditEventUpdateManyWithoutSiteNestedInput
     sitemapExclusions?: SitemapExclusionUpdateManyWithoutSiteNestedInput
+    robotsSettings?: RobotsSettingsUpdateOneWithoutSiteNestedInput
     seoTemplates?: SeoTemplateUpdateManyWithoutSiteNestedInput
   }
 
@@ -80117,6 +82061,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationUncheckedUpdateManyWithoutSiteNestedInput
     auditEvents?: AuditEventUncheckedUpdateManyWithoutSiteNestedInput
     sitemapExclusions?: SitemapExclusionUncheckedUpdateManyWithoutSiteNestedInput
+    robotsSettings?: RobotsSettingsUncheckedUpdateOneWithoutSiteNestedInput
     seoTemplates?: SeoTemplateUncheckedUpdateManyWithoutSiteNestedInput
   }
 
@@ -82278,6 +84223,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationCreateNestedManyWithoutSiteInput
     auditEvents?: AuditEventCreateNestedManyWithoutSiteInput
     sitemapExclusions?: SitemapExclusionCreateNestedManyWithoutSiteInput
+    robotsSettings?: RobotsSettingsCreateNestedOneWithoutSiteInput
     seoTemplates?: SeoTemplateCreateNestedManyWithoutSiteInput
   }
 
@@ -82314,6 +84260,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationUncheckedCreateNestedManyWithoutSiteInput
     auditEvents?: AuditEventUncheckedCreateNestedManyWithoutSiteInput
     sitemapExclusions?: SitemapExclusionUncheckedCreateNestedManyWithoutSiteInput
+    robotsSettings?: RobotsSettingsUncheckedCreateNestedOneWithoutSiteInput
     seoTemplates?: SeoTemplateUncheckedCreateNestedManyWithoutSiteInput
   }
 
@@ -82415,6 +84362,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationUpdateManyWithoutSiteNestedInput
     auditEvents?: AuditEventUpdateManyWithoutSiteNestedInput
     sitemapExclusions?: SitemapExclusionUpdateManyWithoutSiteNestedInput
+    robotsSettings?: RobotsSettingsUpdateOneWithoutSiteNestedInput
     seoTemplates?: SeoTemplateUpdateManyWithoutSiteNestedInput
   }
 
@@ -82451,6 +84399,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationUncheckedUpdateManyWithoutSiteNestedInput
     auditEvents?: AuditEventUncheckedUpdateManyWithoutSiteNestedInput
     sitemapExclusions?: SitemapExclusionUncheckedUpdateManyWithoutSiteNestedInput
+    robotsSettings?: RobotsSettingsUncheckedUpdateOneWithoutSiteNestedInput
     seoTemplates?: SeoTemplateUncheckedUpdateManyWithoutSiteNestedInput
   }
 
@@ -83591,6 +85540,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationUpdateManyWithoutSiteNestedInput
     auditEvents?: AuditEventUpdateManyWithoutSiteNestedInput
     sitemapExclusions?: SitemapExclusionUpdateManyWithoutSiteNestedInput
+    robotsSettings?: RobotsSettingsUpdateOneWithoutSiteNestedInput
     seoTemplates?: SeoTemplateUpdateManyWithoutSiteNestedInput
   }
 
@@ -83627,6 +85577,7 @@ export namespace Prisma {
     publicationValidations?: SitePublicationValidationUncheckedUpdateManyWithoutSiteNestedInput
     auditEvents?: AuditEventUncheckedUpdateManyWithoutSiteNestedInput
     sitemapExclusions?: SitemapExclusionUncheckedUpdateManyWithoutSiteNestedInput
+    robotsSettings?: RobotsSettingsUncheckedUpdateOneWithoutSiteNestedInput
     seoTemplates?: SeoTemplateUncheckedUpdateManyWithoutSiteNestedInput
   }
 

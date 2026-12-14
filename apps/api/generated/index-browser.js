@@ -169,6 +169,21 @@ exports.Prisma.SeoTemplateScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.RobotsSettingsScalarFieldEnum = {
+  siteId: 'siteId',
+  draftText: 'draftText',
+  draftRevision: 'draftRevision',
+  publishedOrigin: 'publishedOrigin',
+  publishedFile: 'publishedFile',
+  publishedDigest: 'publishedDigest',
+  lastOperationId: 'lastOperationId',
+  pendingId: 'pendingId',
+  pendingOrigin: 'pendingOrigin',
+  pendingBase: 'pendingBase',
+  pendingFile: 'pendingFile',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.SitemapExclusionScalarFieldEnum = {
   id: 'id',
   siteId: 'siteId',
@@ -961,6 +976,7 @@ exports.Prisma.ModelName = {
   Site: 'Site',
   MetrikaRevision: 'MetrikaRevision',
   SeoTemplate: 'SeoTemplate',
+  RobotsSettings: 'RobotsSettings',
   SitemapExclusion: 'SitemapExclusion',
   SiteRebuild: 'SiteRebuild',
   ContentRevision: 'ContentRevision',

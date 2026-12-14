@@ -45,6 +45,7 @@ const screenLoaders = {
   "tariff-template": () => import("./TariffTemplateApp").then(m => ({ default: m.TariffTemplateApp })),
   "home-screens": () => import("./HomeScreensApp").then(m => ({ default: m.HomeScreensApp })),
   "seo-templates": () => import("./SeoTemplatesApp").then(m => ({ default: m.SeoTemplatesApp })),
+  "seo-robots": () => import("./RobotsApp").then(m => ({ default: m.RobotsApp })),
   "seo-sitemap": () => import("./SitemapApp").then(m => ({ default: m.SitemapApp })),
   audit: () => import("./AuditApp").then(m => ({ default: m.AuditApp })),
   trash: () => import("./TrashApp").then(m => ({ default: m.TrashApp })),

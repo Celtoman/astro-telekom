@@ -72,6 +72,7 @@ test('redirect paths are normalized and unsafe values are rejected', () => {
   const { normalizeRedirectPath } = loadRedirectModules();
 
   assert.equal(normalizeRedirectPath('/old-tariff', 'sourcePath'), '/old-tariff');
+  assert.throws(() => normalizeRedirectPath('/robots.txt/', 'sourcePath'), /зарезервирован/);
   assert.equal(normalizeRedirectPath('/kazan/giga-500/', 'targetPath'), '/kazan/giga-500');
   assert.throws(() => normalizeRedirectPath('https://example.test/path', 'targetPath'), /внутренним путем/i);
   assert.throws(() => normalizeRedirectPath('/old\nheader', 'sourcePath'), /недопустимые символы/i);

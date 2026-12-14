@@ -85,14 +85,14 @@ async function inventory(root) {
 
 export { inventory as artifactInventory };
 
-async function syncDirectory(directory) {
+export async function syncDirectory(directory) {
   // Windows cannot fsync directory handles; production publication runs on Linux.
   if (process.platform === 'win32') return;
   const handle = await open(directory, 'r');
   try { await handle.sync(); } finally { await handle.close(); }
 }
 
-async function ensureDirectory(directory) {
+export async function ensureDirectory(directory) {
   await mkdir(directory, { recursive: true });
   if (!(await lstat(directory)).isDirectory()) throw new Error('Publication directory must not be a symlink');
 }
