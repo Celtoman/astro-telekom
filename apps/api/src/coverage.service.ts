@@ -1,5 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 
+const TARIFNIK_ADDRESS_CHECK_TIMEOUT_MS = 30_000;
+
 export interface DadataSuggestion {
   value: string;
   unrestricted_value: string;
@@ -87,7 +89,7 @@ export class CoverageService {
 
     try {
       const response = await fetch(endpoint, {
-        signal: AbortSignal.timeout(8000),
+        signal: AbortSignal.timeout(TARIFNIK_ADDRESS_CHECK_TIMEOUT_MS),
         method: 'POST',
         headers: { authorization: `Bearer ${apiKey}`, 'content-type': 'application/json' },
         body: JSON.stringify({ suggestion }),

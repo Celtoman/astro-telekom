@@ -218,7 +218,7 @@ const EntryContainer = presentation === 'dialog' ? 'dialog' : 'section';
   .address-hint[data-state='error'], [data-lead-result][data-state='error'] { color: #b42318; }
   .address-hint[data-state='success'] { color: #176b45; }
   .address-checkmark { display: none; margin-inline-end: 6px; }
-  .address-form:has(input[data-confirmed=true]) .address-checkmark { display: inline; }
+  .address-form:has(input[data-confirmed=true]) .address-hint:not([data-state="loading"]) .address-checkmark { display: inline; }
   .address-suggestions { position: absolute; z-index: 20; inset: calc(100% + 6px) 0 auto; display: grid; max-height: var(--suggestions-height, 300px); gap: 2px; overflow-y: auto; overscroll-behavior: contain; border: 1px solid #e2e5eb; border-radius: 16px; padding: 8px; background: #fff; box-shadow: 0 12px 28px rgb(21 40 66 / 14%); }
   .address-suggestions[data-above] { inset: auto 0 calc(100% + 6px); }
   .address-suggestions[hidden], [hidden] { display: none !important; }

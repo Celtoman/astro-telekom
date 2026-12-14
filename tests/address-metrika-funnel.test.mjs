@@ -59,6 +59,7 @@ class Element extends EventTarget {
 const settle = () => new Promise((resolve) => setImmediate(resolve));
 const submitted = (element) => element.dispatchEvent(new Event('submit', { cancelable: true }));
 const response = (payload) => ({ ok: true, json: async () => payload });
+const waiting = 'Проверка ещё идёт. Подождите, пожалуйста.';
 
 async function fixture(t, routes = {}) {
   const document = new Element(),
@@ -68,7 +69,9 @@ async function fixture(t, routes = {}) {
     dialog = root.add('[data-address-result-dialog]');
   const input = form.add('input[name="address"]'),
     list = form.add('[data-address-suggestions]');
-  for (const selector of ['[data-submit]', '[data-address-hint]', '[data-form-result]']) form.add(selector);
+  const submit = form.add('[data-submit]'), hint = form.add('[data-address-hint]');
+  hint.parentElement = new Element();
+  form.add('[data-form-result]');
   for (const selector of ['[data-result-heading]', '[data-lead-content]', '[data-lead-success]'])
     dialog.add(selector);
   dialog.add('[data-result-icon]').add('img');
@@ -97,7 +100,19 @@ async function fixture(t, routes = {}) {
   form.dataset = { apiUrl: 'https://fixture.invalid/api', siteSlug: 'fixture', citySlug: 'kazan', ...routes.pageContext };
   if (routes.quoteContextId) root.dataset.quoteContextId = routes.quoteContextId;
   form.elements = {};
-  document.querySelectorAll = (selector) => (selector === '[data-address-check-root]' ? [root] : []);
+  document.nodes.set('[data-address-check-root]', [root]);
+  const trigger = new Element();
+  let entryDialog;
+  if (routes.modal) {
+    root.dataset.entryDialogId = 'address-entry';
+    document.nodes.set('[data-address-dialog-trigger="address-entry"]', [trigger]);
+    entryDialog = root.add('[data-address-entry-dialog]');
+    // A native dialog loses its open state before the close event is dispatched.
+    entryDialog.close = () => {
+      entryDialog.open = false;
+      setImmediate(() => entryDialog.dispatchEvent(new Event('close')));
+    };
+  }
   document.createElement = () => new Element();
   document.createTextNode = (text) => ({ textContent: text });
   document.body = new Element();
@@ -105,6 +120,7 @@ async function fixture(t, routes = {}) {
   const goals = [],
     leads = [],
     addressRequests = [],
+    checkSignals = [],
     checks = [];
   window.__siteMetrika = { counterId: 555, events: METRIKA_EVENT_IDS, pageType: 'CITY_HOME', path: '/kazan' };
   window.ym = (_id, _method, event, params) => goals.push({ event, params });
@@ -120,6 +136,7 @@ async function fixture(t, routes = {}) {
       return response({ suggestions: routes.suggestions ?? [{ value: 'Казань 15', data: { house: '15' } }] });
     if (url.endsWith('/address-checks')) {
       addressRequests.push(JSON.parse(options.body));
+      checkSignals.push(options.signal);
       return new Promise((resolve) => checks.push(resolve));
     }
     if (url.endsWith('/quote') && routes.quote) return routes.quote(options);
@@ -151,6 +168,7 @@ async function fixture(t, routes = {}) {
   });
   initializeMetrikaLinks();
   initializeAddressChecks();
+  if (routes.modal) trigger.dispatchEvent(new Event('click'));
   const finish = async (index, outcome, extra = {}) => {
     checks[index](
       response({
@@ -172,7 +190,10 @@ async function fixture(t, routes = {}) {
   input.dispatchEvent(new Event('input'));
   input.value = 'Казань';
   input.dispatchEvent(new Event('input'));
-  await new Promise((resolve) => setTimeout(resolve, 520));
+  if (routes.clock) {
+    routes.clock.tick(250);
+    await settle();
+  } else await new Promise((resolve) => setTimeout(resolve, 520));
   list.querySelectorAll('[role="option"]')[0].dispatchEvent(new Event('click'));
   submitted(form);
   const selectAgain = () => {
@@ -181,15 +202,156 @@ async function fixture(t, routes = {}) {
     list.querySelectorAll('[role="option"]')[0].dispatchEvent(new Event('click'));
     submitted(form);
   };
-  return { selectAgain, form, lead, finish, addressRequests, input, list, dialog, phone, consent, names, expectEvents, checks, leads, goals, retry, panels, change, alternative, document, window };
+  return {
+    selectAgain, form, lead, finish, addressRequests, input, list, dialog, phone, consent, names, expectEvents,
+    checks, leads, goals, retry, panels, change, alternative, document, window, submit, hint, checkSignals, trigger, entryDialog,
+  };
 }
 
+async function timedFixture(t, routes = {}) {
+  const clock = t.mock.timers;
+  clock.enable({ apis: ['setTimeout'] });
+  return { ...await fixture(t, { ...routes, clock }), clock };
+}
+
+test('slow address lookup shows a hint at five seconds only for the current attempt', async t => {
+  const { clock, selectAgain, finish, hint, input, submit, dialog, checkSignals, expectEvents, leads } = await timedFixture(t);
+  clock.tick(2000);
+  selectAgain();
+  const focus = t.mock.method(input, 'focus');
+  assert.equal(checkSignals[0].aborted, true);
+  assert.equal(submit.disabled, true);
+  assert.equal(submit.textContent, 'Проверяем…');
+  clock.tick(4999);
+  assert.equal(hint.textContent, 'Адрес выбран.');
+  clock.tick(1);
+  assert.equal(hint.textContent, waiting);
+  assert.equal(hint.parentElement.dataset.state, 'loading');
+  await finish(0, 'NO_PROVIDERS');
+  clock.tick(30_000);
+  assert.equal(focus.mock.callCount(), 0);
+  assert.equal(checkSignals.length, 2);
+  assert.equal(hint.textContent, waiting);
+  assert.equal(dialog.open, undefined);
+  assert.equal(submit.disabled, true);
+  expectEvents('address_input_started', 'address_check_started', 'address_input_started', 'address_check_started');
+  await finish(1, 'TARGET_AVAILABLE');
+  assert.equal(dialog.open, true);
+  assert.equal(hint.textContent, 'Адрес выбран.');
+  assert.equal(hint.parentElement.dataset.state, 'success');
+  assert.equal(submit.disabled, false);
+  expectEvents('address_check_completed');
+  assert.equal(leads.length, 0);
+});
+
+test('a second submit neither restarts the pending check nor leaves a hint after a fast result', async t => {
+  const { clock, form, finish, hint, checkSignals, expectEvents } = await timedFixture(t);
+  submitted(form);
+  assert.equal(checkSignals.length, 1);
+  assert.equal(checkSignals[0].aborted, false);
+  await finish(0, 'NO_PROVIDERS');
+  clock.tick(5000);
+  assert.equal(hint.textContent, 'Адрес выбран.');
+  expectEvents('address_input_started', 'address_check_started', 'address_check_completed');
+});
+
+test('editing a slow address cancels the check and keeps the new hint despite a late response', async t => {
+  const { clock, input, finish, hint, submit, dialog, checkSignals, expectEvents } = await timedFixture(t);
+  clock.tick(5000);
+  input.value = 'К';
+  input.dispatchEvent(new Event('input'));
+  assert.equal(checkSignals[0].aborted, true);
+  await finish(0, 'TARGET_AVAILABLE');
+  assert.equal(hint.textContent, 'Введите не менее трех символов.');
+  assert.equal(submit.disabled, true);
+  assert.equal(dialog.open, undefined);
+  expectEvents('address_input_started', 'address_check_started', 'address_input_started');
+});
+
+test('closing or switching cities cancels the dialog check and clears the waiting hint', async t => {
+  const { clock, form, input, entryDialog, trigger, finish, hint, submit, dialog, checkSignals, expectEvents } =
+    await timedFixture(t, { modal: true });
+  clock.tick(5000);
+  assert.equal(hint.textContent, waiting);
+  entryDialog.close();
+  await settle();
+  assert.equal(checkSignals[0].aborted, true);
+  trigger.dispatchEvent(new Event('click'));
+  assert.equal(hint.textContent, 'Адрес выбран.');
+  assert.equal(submit.disabled, false);
+  submitted(form);
+  await finish(0, 'TARGET_AVAILABLE');
+  clock.tick(5000);
+  assert.equal(hint.textContent, waiting);
+  trigger.dataset.citySlug = 'perm';
+  trigger.dispatchEvent(new Event('click'));
+  assert.equal(checkSignals[1].aborted, true);
+  await finish(1, 'NO_PROVIDERS');
+  assert.equal(input.value, '');
+  assert.equal(submit.disabled, true);
+  assert.equal(hint.textContent, 'Начните вводить город и адрес, затем выберите подходящий вариант.');
+  assert.equal(dialog.open, undefined);
+  expectEvents('address_input_started', 'address_check_started', 'address_check_started');
+});
+
+test('a late response cannot reopen a closed dialog or replace a new check before the close event', async t => {
+  const { clock, form, entryDialog, trigger, finish, hint, dialog, checkSignals, expectEvents } =
+    await timedFixture(t, { modal: true });
+  entryDialog.close();
+  await finish(0, 'TARGET_AVAILABLE');
+  assert.equal(dialog.open, undefined);
+  trigger.dispatchEvent(new Event('click'));
+  submitted(form);
+  clock.tick(5000);
+  entryDialog.close();
+  trigger.dispatchEvent(new Event('click'));
+  assert.equal(hint.textContent, 'Адрес выбран.');
+  assert.equal(checkSignals[1].aborted, true);
+  submitted(form);
+  await finish(1, 'NO_PROVIDERS');
+  assert.equal(dialog.open, undefined);
+  await finish(2, 'TARGET_AVAILABLE');
+  assert.equal(dialog.open, true);
+  expectEvents('address_input_started', 'address_check_started', 'address_check_started', 'address_check_started', 'address_check_completed');
+});
+
+test('a technical error waits for a manual retry and shows its progress in the entry dialog', async t => {
+  const { clock, entryDialog, dialog, retry, finish, hint, checkSignals, expectEvents, leads } =
+    await timedFixture(t, { modal: true });
+  clock.tick(5000);
+  await finish(0, undefined, { type: 'technical_error', code: 'ADDRESS_CHECK_FAILED', message: 'Повторите проверку.', retryable: true });
+  clock.tick(30_000);
+  assert.equal(checkSignals.length, 1);
+  assert.equal(dialog.open, true);
+  assert.equal(dialog.querySelector('[data-technical-error]').hidden, false);
+  assert.equal(hint.textContent, 'Адрес выбран.');
+  expectEvents('address_input_started', 'address_check_started');
+  retry.dispatchEvent(new Event('click'));
+  retry.dispatchEvent(new Event('click'));
+  assert.equal(entryDialog.open, true);
+  assert.equal(dialog.open, false);
+  assert.equal(checkSignals.length, 2);
+  clock.tick(5000);
+  assert.equal(hint.textContent, waiting);
+  await finish(1, 'TARGET_AVAILABLE');
+  await settle();
+  assert.equal(entryDialog.open, false);
+  assert.equal(dialog.open, true);
+  assert.equal(dialog.querySelector('[data-result-heading]').textContent, 'Дом.ру доступен');
+  assert.equal(hint.textContent, 'Адрес выбран.');
+  expectEvents('address_check_started', 'address_check_completed');
+  assert.equal(leads.length, 0);
+});
+
 test('a rejected house preserves the text and requires choosing another suggestion', async t => {
-  const { addressRequests, checks, dialog, finish, form, input, list } = await fixture(t, {
+  const { clock, addressRequests, checks, dialog, finish, form, input, list, hint } = await timedFixture(t, {
     suggestions: ['15', '16'].map(house => ({ value: 'Казань ' + house, data: { house } })),
   });
+  clock.tick(5000);
+  assert.equal(hint.textContent, waiting);
   checks[0]({ ok: false, status: 422 });
   await settle();
+  assert.equal(hint.textContent, 'Этот дом не удалось проверить. Выберите другой адрес из подсказок.');
   assert.equal(input.value, 'Казань 15');
   assert.equal(input.getAttribute('aria-invalid'), 'true');
   assert.equal(form.querySelector('[data-submit]').disabled, true);

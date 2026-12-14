@@ -13,6 +13,7 @@ import { sessionForLead } from './session-attribution.mjs';
 
 const SUGGESTION_DEBOUNCE_MS = 250;
 const SUGGESTION_CACHE_LIMIT = 20;
+const CHECK_WAIT_HINT_DELAY_MS = 5000;
 
 function parseSummary(value) {
   if (!value) return null;
@@ -64,6 +65,7 @@ function initializeRoot(root) {
   const submitButton = form?.querySelector('[data-submit]');
   const suggestionList = form?.querySelector('[data-address-suggestions]');
   const addressHint = form?.querySelector('[data-address-hint]');
+  const hintRegion = addressHint?.parentElement ?? addressHint;
   const formResult = form?.querySelector('[data-form-result]');
   const resultHeading = resultDialog?.querySelector('[data-result-heading]');
   if (!form || !addressInput || !submitButton || !suggestionList || !resultDialog || !resultHeading) return;
@@ -88,6 +90,7 @@ function initializeRoot(root) {
   let suggestionTimer;
   let suggestionController;
   let checkController;
+  let waitTimer;
   let leadSubmitting = null;
   let preparingQuote = null;
   let submissionKey = null;
@@ -118,10 +121,22 @@ function initializeRoot(root) {
 
   const setAddressHint = (message, state = '') => {
     addressHint.textContent = message;
-    const hint = addressHint.parentElement ?? addressHint;
-    if (state) hint.dataset.state = state;
-    else delete hint.dataset.state;
+    if (state) hintRegion.dataset.state = state;
+    else delete hintRegion.dataset.state;
     addressInput.setAttribute('aria-invalid', String(state === 'error'));
+  };
+
+  const showSelectedAddress = () => setAddressHint('Адрес выбран.', 'success');
+  const canShowCheck = (version) => checkGate.isCurrent(version) && (!entryDialog || entryDialog.open);
+  const stopWaiting = () => {
+    clearTimeout(waitTimer);
+    waitTimer = undefined;
+    if (selectedSuggestion && hintRegion.dataset.state === 'loading') showSelectedAddress();
+  };
+  const startWaiting = (version) => {
+    waitTimer = setTimeout(() => {
+      if (canShowCheck(version)) setAddressHint('Проверка ещё идёт. Подождите, пожалуйста.', 'loading');
+    }, CHECK_WAIT_HINT_DELAY_MS);
   };
 
   const setConfirmed = (confirmed) => {
@@ -153,6 +168,7 @@ function initializeRoot(root) {
 
   const invalidateChecks = () => {
     checkGate.invalidate();
+    stopWaiting();
     checkController?.abort();
     checkController = null;
     submitButton.textContent = submitButton.dataset.submitLabel || 'Проверить адрес';
@@ -367,7 +383,7 @@ function initializeRoot(root) {
     }
     selectedSuggestion = suggestion;
     setConfirmed(true);
-    setAddressHint('Адрес выбран.', 'success');
+    showSelectedAddress();
     addressInput.focus();
   };
 
@@ -540,6 +556,7 @@ function initializeRoot(root) {
   });
 
   const checkAddress = async () => {
+    if (checkController) return;
     if (!selectedSuggestion || selectedSuggestion.value !== addressInput.value.trim() || !hasHouseNumber(selectedSuggestion)) {
       setConfirmed(false);
       setAddressHint('Выберите полный адрес с номером дома из подсказок.', 'error');
@@ -548,9 +565,9 @@ function initializeRoot(root) {
     }
     invalidateLead();
     const requestVersion = checkGate.next();
-    checkController?.abort();
     const controller = new AbortController();
     checkController = controller;
+    startWaiting(requestVersion);
     submitButton.disabled = true;
     submitButton.textContent = 'Проверяем…';
     formResult.textContent = '';
@@ -573,7 +590,7 @@ function initializeRoot(root) {
         }),
       });
       if (response.status === 422) {
-        if (checkGate.isCurrent(requestVersion)) {
+        if (canShowCheck(requestVersion)) {
           rejectedAddress = selectedSuggestion.value;
           selectedSuggestion = null;
           setConfirmed(false);
@@ -585,15 +602,16 @@ function initializeRoot(root) {
       if (!response.ok) throw new Error('Не удалось выполнить проверку. Попробуйте еще раз.');
       const check = readAddressCheckResponse(await response.json());
       if (!check) throw new Error('Сервис проверки вернул некорректный ответ. Попробуйте еще раз.');
-      if (!checkGate.isCurrent(requestVersion)) return;
+      if (!canShowCheck(requestVersion)) return;
       if (check.type === 'technical_error') renderTechnicalError(check.message);
       else renderBusinessResult(check);
     } catch (error) {
       if (error instanceof DOMException && error.name === 'AbortError') return;
-      if (!checkGate.isCurrent(requestVersion)) return;
+      if (!canShowCheck(requestVersion)) return;
       renderTechnicalError(error instanceof Error ? error.message : undefined);
     } finally {
       if (checkGate.isCurrent(requestVersion)) {
+        stopWaiting();
         submitButton.disabled = !selectedSuggestion;
         submitButton.textContent = submitButton.dataset.submitLabel || 'Проверить адрес';
       }
@@ -622,6 +640,10 @@ function initializeRoot(root) {
         addressInput.value = '';
         setConfirmed(false);
         setAddressHint('Начните вводить город и адрес, затем выберите подходящий вариант.');
+      } else if (!entryDialog.open && checkController) {
+        // The dialog can reopen before its queued close event runs.
+        invalidateChecks();
+        setConfirmed(Boolean(selectedSuggestion));
       }
       currentTariff = parseSummary(trigger.dataset.tariffSummary) || parseSummary(form.dataset.tariffSummary);
       form.dataset.tariffSlug = trigger.dataset.tariffSlug || currentTariff?.slug || '';
@@ -638,7 +660,9 @@ function initializeRoot(root) {
     button.addEventListener('click', () => returnToAddress());
   }
   root.querySelector('[data-retry-check]')?.addEventListener('click', () => {
-    resultDialog.close();
+    if (!resultDialog.open) return;
+    if (entryDialog) returnToAddress();
+    else resultDialog.close();
     void checkAddress();
   });
 
