@@ -12,7 +12,7 @@
 
 | ID | Issue | Суть |
 | --- | --- | --- |
-| — | [#746](https://github.com/Celtoman/astro-telekom/issues/746) 🟢 | Пять ошибок содержимого мешают пересборке главной и трёх новостей |
+| — | [#746](https://github.com/Celtoman/astro-telekom/issues/746) ✅ | Пять ошибок содержимого мешают пересборке главной и трёх новостей |
 | — | [#745](https://github.com/Celtoman/astro-telekom/issues/745) 🟢 | Шесть добавленных городов остаются в черновиках без тарифов |
 | — | [#743](https://github.com/Celtoman/astro-telekom/issues/743) 🟢 | В личном кабинете подпись у иллюстрации частично закрывает кнопку проверки адреса при 1280 px |
 | — | [#741](https://github.com/Celtoman/astro-telekom/issues/741) ✅ | На общей главной описания трёх преимуществ Movix теряют контраст |
@@ -21,7 +21,7 @@
 | — | [#738](https://github.com/Celtoman/astro-telekom/issues/738) ✅ | Фильтр онлайн-кинотеатров пропускает тарифы Movix с подписками в описании |
 | — | [#736](https://github.com/Celtoman/astro-telekom/issues/736) ✅ | ГигаСет Кино: список вариантов выглядит как пять включённых подписок |
 | — | [#735](https://github.com/Celtoman/astro-telekom/issues/735) 🟢 | Полная выгрузка тарифов с повторяющимися описаниями превышает лимит XLSX |
-| — | [#734](https://github.com/Celtoman/astro-telekom/issues/734) 🟢 | Импорт тарифов сопоставляет Республику Алтай с Алтайским краем |
+| — | [#734](https://github.com/Celtoman/astro-telekom/issues/734) ✅ | Локальная обработка различает Республику Алтай и Алтайский край |
 | — | [#715](https://github.com/Celtoman/astro-telekom/issues/715) 🟢 | Вернуть время поступления и сортировку в мобильный список заявок |
 | — | [#714](https://github.com/Celtoman/astro-telekom/issues/714) 🟢 | Показать доставку исходной заявки рядом с причиной совпадения |
 | — | [#713](https://github.com/Celtoman/astro-telekom/issues/713) 🟢 | Сохранить результат проверок в строке вручную разобранной заявки |
@@ -42,7 +42,7 @@
 | — | [#685](https://github.com/Celtoman/astro-telekom/issues/685) ✅ | Форма звонка прокручивается при достаточной высоте экрана |
 | TD-271 | [#672](https://github.com/Celtoman/astro-telekom/issues/672) ✅ | Заявки FLOW 2: API записывает отметку о согласии без явного подтверждения |
 | TD-270 | [#671](https://github.com/Celtoman/astro-telekom/issues/671) 🟢 | Контракт тарифной страницы расходится с решениями по ONT и общим текстам |
-| TD-269 | [#670](https://github.com/Celtoman/astro-telekom/issues/670) 🟢 | Тарифный XLSX: внешний генератор не выпускает обязательную колонку tvbox_available |
+| TD-269 | [#670](https://github.com/Celtoman/astro-telekom/issues/670) ✅ | Подготовка полного тарифного XLSX с обязательным полем tvbox_available |
 
 ## География проверки абонента, 10 декабря 2026
 

@@ -10,3 +10,4 @@ coverage/
 .local-media/
 *.log
 __pycache__/
+/private/tariff-import/
