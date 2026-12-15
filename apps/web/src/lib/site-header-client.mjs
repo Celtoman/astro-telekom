@@ -182,30 +182,29 @@ export function initializeSiteHeader() {
   const information = header.querySelector('.gh-navigation details');
   const closeInformation = initializeHeaderInformation(information);
   const search = picker?.querySelector('[data-city-search]');
+  const narrow = window.matchMedia('(max-width: 620px)');
   let pickerOpener;
 
   const citySearch = picker && search ? createCitySearch({
     input: search, list: picker.querySelector('.city-options'), options: [...picker.querySelectorAll('[data-city-option]')], allowEmpty: true,
+    autoActivate: () => !narrow.matches, scrollArea: picker.querySelector('.city-picker-scroll'),
     onChange: ({ query, count }) => {
       picker.dataset.searching = String(!!query);
       picker.querySelector('[data-city-empty]').hidden = count > 0 || query.length === 0;
       picker.querySelector('[data-city-quick]').hidden = !!query;
       picker.querySelector('[data-city-all]').hidden = !!query && !count;
-      picker.querySelector('[data-city-list-title]').textContent = query ? 'Результаты поиска' : 'Все города';
+      picker.querySelector('[data-city-list-title]').hidden = !!query;
       picker.querySelector('[data-city-clear]').hidden = !query;
       picker.querySelector('[data-city-result-status]').textContent = query ? `Найдено городов: ${count}` : '';
     },
   }) : null;
 
-  function openPicker(target) {
+  function openPicker(target, query = '') {
     pickerOpener = target;
     const anchor = target.dataset.cityChoiceAnchor || '';
     const service = target.dataset.cityChoiceService;
     const catalog = target.dataset.cityChoiceCatalog;
-    const slug = target.dataset.cityChoicePath || (!anchor && !service && !catalog ? header.dataset.citySwitchPath : '');
-    picker.querySelector('[data-city-choice-message]').textContent = anchor === 'address-check'
-      ? 'Выберите город, затем проверьте адрес на его странице.'
-      : 'Тарифы и проверка подключения доступны на странице выбранного города.';
+    const slug = target.closest('[data-general-home-hero]') ? '' : target.dataset.cityChoicePath || (!anchor && !service && !catalog ? header.dataset.citySwitchPath : '');
     for (const link of picker.querySelectorAll('[data-city-choice-link]')) {
       const citySlug = link.dataset.citySlug;
       const cityPath = link.dataset.cityHomeHref || `/${citySlug}`;
@@ -219,21 +218,28 @@ export function initializeSiteHeader() {
       link.dataset.metrikaCatalog = catalog === 'all' ? 'all' : '';
       link.href = url.href;
     }
-    picker.querySelector('[data-city-choice-message]').hidden = !anchor;
-    search.value = '';
-    citySearch.filter();
+    search.value = query;
     picker.showModal();
-    search.focus();
+    citySearch.filter();
+    if (!narrow.matches || target.hasAttribute('data-mobile-city-field')) search.focus({ preventScroll: true });
+  }
+  if (citySearch) {
+    document.addEventListener('open-city-directory', event => {
+      if (!picker.open && event.target instanceof HTMLElement) openPicker(event.target, event.detail?.query);
+    });
+    narrow.addEventListener('change', () => { if (picker.open) citySearch.filter(); });
   }
 
   for (const control of picker?.querySelectorAll('[data-city-clear], [data-city-reset]') || []) {
     control.addEventListener('click', () => { search.value = ''; citySearch.filter(); search.focus(); });
   }
-  search?.addEventListener('keydown', event => { if (event.key === 'Enter') { event.preventDefault(); citySearch.submit(); } });
+  search?.addEventListener('keydown', event => { if (event.key === 'Enter' && !event.isComposing) { event.preventDefault(); citySearch.submit(); } });
   picker?.addEventListener('keydown', event => citySearch.keydown(event));
   picker?.addEventListener('close', () => {
+    if (picker.open) return;
     citySearch.close();
-    pickerOpener?.focus({ preventScroll: true });
+    const fallback = pickerOpener?.closest('[data-general-home-hero]')?.querySelector(narrow.matches ? '[data-mobile-city-field]' : '[data-hero-city-input]');
+    (pickerOpener?.getClientRects().length ? pickerOpener : fallback)?.focus({ preventScroll: true });
     pickerOpener = undefined;
   });
   document.addEventListener('click', event => {
@@ -242,6 +248,7 @@ export function initializeSiteHeader() {
     const target = event.target.closest('button, a');
     if (!target || event.defaultPrevented) return;
     if (target.hasAttribute('data-city-choice-trigger') && picker && citySearch) {
+      if (target.tagName === 'A' && (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)) return;
       event.preventDefault();
       if (!menuControls && menu?.open) {
         menu.close();
@@ -251,6 +258,7 @@ export function initializeSiteHeader() {
         openPicker(target);
       }
     } else if (target.hasAttribute('data-city-choice-link')) {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       selectCity(target.dataset.cityId);
       if (menu?.open) {
         pickerOpener = undefined;
@@ -271,7 +279,9 @@ export function initializeSiteHeader() {
         event.preventDefault();
         if (inMenu) menuControls?.closeImmediately();
         if (location.hash !== '#address-check') history.pushState(null, '', '#address-check');
-        document.querySelector('#address-check input[name="address"]')?.focus();
+        const address = document.getElementById('address-check');
+        const field = address?.querySelector(narrow.matches ? '[data-address-open]' : 'input[name="address"]');
+        (field || address?.querySelector('[data-city-choice-trigger]'))?.focus();
       } else if (inMenu) {
         if (menuControls && target.protocol === 'tel:') menuControls.close();
         else if (menuControls) menuControls.closeImmediately();

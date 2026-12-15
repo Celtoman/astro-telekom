@@ -19,13 +19,14 @@ const ordered = [...cities].sort((a, b) => a.name.localeCompare(b.name, 'ru'));
       <p class="hero-body">{data.text}</p>
       <form class="city-form" data-hero-city-form novalidate>
         <noscript><p>Выберите город по ссылкам ниже или откройте полный список городов.</p></noscript>
+        <button type="button" class="city-search-field mobile-city-field" data-mobile-city-field data-city-choice-trigger aria-haspopup="dialog" aria-controls="site-city-picker" aria-label="Поиск города"><img src={publicAsset('/images/figma/hero1d-desktop-imglocationicon.svg')} width="24" height="24" alt="" /><span>{data.cityPlaceholder}</span></button>
         <div class="city-search-row"><div class="city-field-stack">
           <div class="city-search-field"><img src={publicAsset('/images/figma/hero1d-desktop-imglocationicon.svg')} width="24" height="24" alt="" /><input id="hero-city-search" type="search" role="combobox" aria-autocomplete="list" aria-label="Поиск города" disabled placeholder={data.cityPlaceholder} maxlength="120" autocomplete="off" data-hero-city-input aria-controls="hero-city-results" aria-expanded="false" /><button type="button" class="city-clear" data-hero-city-clear aria-label="Очистить поиск" hidden><img src={publicAsset('/images/figma/search-clear.svg')} width="16" height="16" alt="" /></button></div>
           <p class="city-feedback" data-hero-city-error role="status" hidden></p>
-          <div class="city-results" id="hero-city-results" role="listbox" data-hero-city-results hidden>
-            <p class="result-count" data-hero-city-count role="status"></p>
-            <ul>{ordered.map(city => <li data-hero-city-option role="presentation" hidden><a class="city-result" href={publicHtmlPath(city.slug)} data-city-id={city.id || city.slug} data-city-slug={city.slug} data-city-name={city.name} data-city-region={city.region.name} role="option"><span class="city-result-copy"><span data-city-name-text>{city.name}</span></span></a></li>)}</ul>
-            <a href="/goroda-obsluzhivaniya" data-city-choice-trigger aria-haspopup="dialog" aria-controls="site-city-picker">{data.allCitiesText}</a>
+          <p class="result-count" data-hero-city-count role="status"></p>
+          <div class="city-results" data-hero-city-results hidden>
+            <ul id="hero-city-results" role="listbox" aria-label="Города">{ordered.map(city => <li data-hero-city-option role="presentation" hidden><a class="city-result" href={publicHtmlPath(city.slug)} data-city-id={city.id || city.slug} data-city-slug={city.slug} data-city-name={city.name} data-city-region={city.region.name} role="option"><span class="city-result-copy"><span data-city-name-text>{city.name}</span></span></a></li>)}</ul>
+            <a href="/goroda-obsluzhivaniya" data-search-directory data-city-choice-trigger aria-haspopup="dialog" aria-controls="site-city-picker">{data.allCitiesText}</a>
           </div>
         </div><button class="search-button" type="submit" disabled>{data.searchButtonText}</button></div>
         <span data-hero-empty-message hidden>{data.emptyMessage}</span><span data-hero-input-error-message hidden>{data.inputErrorMessage}</span>
@@ -50,6 +51,8 @@ const ordered = [...cities].sort((a, b) => a.name.localeCompare(b.name, 'ru'));
   .city-search-row { display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 16px; align-items: start; }
   .city-field-stack { position: relative; min-width: 0; }
   .city-search-field { display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 12px; border: 1px solid #dcecf7; border-radius: 10px; background: #fff; }
+  .mobile-city-field { display: none; width: 100%; color: #526071; font: inherit; text-align: left; cursor: pointer; }
+  .mobile-city-field span { overflow-wrap: anywhere; }
   .city-search-field:focus-within { border-color: #1769aa; outline: 1px solid #1769aa; }
   .city-search-field:has([aria-invalid="true"]) { border-color: #e0231e; }
   .city-search-field > img { flex-shrink: 0; }
@@ -68,11 +71,12 @@ const ordered = [...cities].sort((a, b) => a.name.localeCompare(b.name, 'ru'));
   .popular-city:hover .chip-surface { background: #f4f6f8; }
   .all-cities-link { display: flex; align-items: center; min-height: 44px; padding: 0 8px; color: #1769aa; text-decoration: underline; font-size: 14px; line-height: 20px; }
   button:focus-visible, a:focus-visible { outline: 2px solid #1769aa; outline-offset: 2px; }
-  .city-results { position: absolute; top: 56px; left: 0; width: 100%; padding: 8px 12px 12px; background: #fff; border: 1px solid #dcecf7; border-radius: 10px; z-index: 10; box-shadow: 0 8px 24px #18202a12; }
-  .result-count { margin: 0 0 8px; color: #526071; font-size: 14px; line-height: 20px; }
+  .city-results { position: absolute; top: 56px; left: 0; width: 100%; padding: 6px; background: #fff; border: 1px solid #dcecf7; border-radius: 16px; z-index: 10; box-shadow: 0 8px 24px #18202a12; }
+  .result-count { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+  .hero-copy:has(.city-results:not([hidden])) .popular-cities { visibility: hidden; }
   .city-results ul { max-height: 240px; overflow-y: auto; overscroll-behavior: contain; padding: 0; margin: 0; list-style: none; }
-  .city-results li a { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-height: 48px; padding: 8px 10px; color: #18202a; text-decoration: none; font-size: 16px; line-height: 24px; }
-  .city-results > a { display: inline-flex; align-items: center; min-height: 44px; color: #1769aa; font-size: 14px; }
+  .city-results li a { display: flex; align-items: center; border-radius: 10px; gap: 8px; min-height: 48px; padding: 8px 10px; color: #18202a; text-decoration: none; font-size: 16px; line-height: 24px; }
+  .city-results > a { display: flex; margin-top: 6px; border-top: 1px solid #e6edf2; padding-inline: 12px; align-items: center; min-height: 44px; color: #1769aa; font-size: 14px; }
   .city-steps { display: flex; flex: 1; flex-direction: column; min-width: 0; align-self: flex-start; margin: 0; padding: 0 0 0 32px; border-left: 1px solid #dcecf7; list-style: none; }
   .city-steps li { position: relative; display: flex; gap: 28px; }
   .city-steps li + li { margin-top: 28px; }
@@ -103,6 +107,8 @@ const ordered = [...cities].sort((a, b) => a.name.localeCompare(b.name, 'ru'));
     .popular-row { display: contents; }
     h1 { font-size: 28px; line-height: 33px; letter-spacing: -1.5px; }
     .city-search-row { grid-template-columns: 1fr; }
+    .general-home-hero[data-ready] .city-search-row { display: none; }
+    .general-home-hero[data-ready] .mobile-city-field { display: flex; }
     .city-steps { padding-top: 20px; }
     .city-steps li { gap: 16px; }
     .city-steps li + li { margin-top: 24px; }

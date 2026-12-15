@@ -1,3 +1,4 @@
+import { suggestionLayout } from '../apps/web/src/lib/address-suggestions-layout.mjs';
 import { test } from 'node:test';
 import { fetchTariffQuote } from '../apps/web/src/lib/tariff-quote-request.mjs';
 import assert from 'node:assert/strict';
@@ -160,6 +161,10 @@ test('address component exposes one accessible autocomplete and separates busine
   assert.match(addressForm, /type="text"[\s\S]*name="address"[\s\S]*autocomplete="off"/);
   assert.match(addressForm, /aria-autocomplete="list"/);
   assert.match(addressForm, /role="listbox"/);
+  assert.equal((addressForm.match(/role="combobox"/g) || []).length, 1);
+  assert.match(addressForm, /data-address-open aria-haspopup="dialog" aria-controls=\{panelId\}/);
+  assert.match(addressForm, /<dialog id=\{panelId\}[^>]*data-address-panel/);
+  assert.match(addressForm, /data-address-selection hidden[\s\S]*data-selection-check/);
   assert.match(addressForm, /data-submit[\s\S]*disabled/);
   assert.match(addressForm, /<dialog[\s\S]*aria-labelledby=/);
   assert.equal((addressForm.match(/<section[^>]*data-business-outcome=/g) || []).length, 3);
@@ -226,4 +231,17 @@ test('already cancelled quote starts neither a deadline nor an HTTP request', as
   await assert.rejects(fetchTariffQuote('https://fixture.invalid/quote', {}, controller.signal), { name: 'AbortError' });
   assert.equal(fetch.mock.callCount(), 0);
   assert.equal(timer.mock.callCount(), 0);
+});
+
+test('desktop address results prefer available space below and adjust the page only once', () => {
+  const input = { above: 450, below: 60, height: 334, remaining: 600, firstOpen: true };
+  const fit = changes => suggestionLayout({ ...input, ...changes });
+  assert.equal(fit({ below: 350 }).scroll, 0);
+  assert.equal(fit({ below: 100, height: 78 }).scroll, 0);
+  assert.deepEqual(fit({}), { up: false, scroll: 274, maxHeight: 60 });
+  assert.equal(fit({ firstOpen: false, moving: true }).up, false);
+  assert.equal(fit({ firstOpen: false, moving: true }).scroll, 0);
+  assert.deepEqual(fit({ remaining: 0 }), { up: true, scroll: 0, maxHeight: 334 });
+  assert.equal(fit({ above: 130, remaining: 180 }).scroll, 130);
+  assert.equal(fit({ below: 210, firstOpen: false }).scroll, 0);
 });

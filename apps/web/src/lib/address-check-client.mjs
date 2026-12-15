@@ -1,3 +1,4 @@
+import { bindSuggestionLayout } from './address-suggestions-layout.mjs';
 import { fetchTariffQuote } from './tariff-quote-request.mjs';
 import { publicLinkRel } from './link-policy.mjs';
 import { formEpisode, trackGoal } from './metrika-events.mjs';
@@ -70,6 +71,21 @@ function initializeRoot(root) {
   const resultHeading = resultDialog?.querySelector('[data-result-heading]');
   if (!form || !addressInput || !submitButton || !suggestionList || !resultDialog || !resultHeading) return;
 
+  const panel = entryDialog || root.querySelector('[data-address-panel]');
+  const mobileOpen = form.querySelector('[data-address-open]');
+  const clearAddress = form.querySelector('[data-address-clear]');
+  const retrySuggestions = form.querySelector('[data-suggest-retry]');
+  const selection = root.querySelector('[data-address-selection]');
+  const externalCheck = selection?.querySelector('[data-selection-check]');
+  const externalStatus = selection?.querySelector('[data-selection-status]');
+  const narrow = () => window.matchMedia?.('(max-width: 620px)').matches ?? false;
+  const layout = bindSuggestionLayout(addressInput, suggestionList);
+  const initialContext = { ...form.dataset };
+  let editing = false;
+  let previousSelection = null;
+  let triggerOwner = null;
+  let retryAt = 0;
+  let retryTimer;
   const { apiUrl, siteSlug } = form.dataset;
   const quoteContextId = root.dataset.quoteContextId || root.dataset.entryDialogId;
   let currentTariff = parseSummary(form.dataset.tariffSummary);
@@ -121,13 +137,15 @@ function initializeRoot(root) {
 
   const setAddressHint = (message, state = '') => {
     addressHint.textContent = message;
+    if (externalStatus) externalStatus.textContent = state === 'loading' && checkController ? message : '';
     if (state) hintRegion.dataset.state = state;
     else delete hintRegion.dataset.state;
     addressInput.setAttribute('aria-invalid', String(state === 'error'));
   };
 
-  const showSelectedAddress = () => setAddressHint('Адрес выбран.', 'success');
-  const canShowCheck = (version) => checkGate.isCurrent(version) && (!entryDialog || entryDialog.open);
+  const showSelectedAddress = () => setAddressHint(mobileOpen && selectedSuggestion ? selectedSuggestion.value : 'Адрес выбран.', 'success');
+  const hasExternalSelection = () => !!selection && !selection.hidden && !!triggerOwner;
+  const canShowCheck = (version) => checkGate.isCurrent(version) && (!entryDialog || entryDialog.open || hasExternalSelection());
   const stopWaiting = () => {
     clearTimeout(waitTimer);
     waitTimer = undefined;
@@ -142,6 +160,12 @@ function initializeRoot(root) {
   const setConfirmed = (confirmed) => {
     addressInput.dataset.confirmed = String(confirmed);
     submitButton.disabled = !confirmed;
+    if (clearAddress) clearAddress.hidden = !addressInput.value;
+    if (mobileOpen && !editing) {
+      mobileOpen.dataset.confirmed = String(confirmed);
+      mobileOpen.querySelector('span').textContent = confirmed ? selectedSuggestion.value : 'Город, улица, дом';
+    }
+    if (externalCheck) externalCheck.disabled = !confirmed;
   };
 
   const clearSuggestions = () => {
@@ -152,7 +176,10 @@ function initializeRoot(root) {
     addressInput.removeAttribute('aria-activedescendant');
   };
 
-  const dismissSuggestions = () => {
+  const dismissSuggestions = (resetPosition = true) => {
+    if (resetPosition) layout.reset();
+    clearTimeout(retryTimer);
+    if (retrySuggestions) retrySuggestions.hidden = true;
     clearTimeout(suggestionTimer);
     suggestionController?.abort();
     suggestionGate.invalidate();
@@ -172,6 +199,7 @@ function initializeRoot(root) {
     checkController?.abort();
     checkController = null;
     submitButton.textContent = submitButton.dataset.submitLabel || 'Проверить адрес';
+    if (externalCheck) externalCheck.textContent = 'Проверить адрес';
     invalidateLead();
   };
 
@@ -308,8 +336,66 @@ function initializeRoot(root) {
     showResultDialog();
   };
 
+  // A mobile edit is a draft. Keep one input, one request gate and the same form owner.
+  const finishEdit = (commit) => {
+    if (!editing) return;
+    dismissSuggestions();
+    if (!commit) selectedSuggestion = previousSelection;
+    previousSelection = null;
+    editing = false;
+    delete panel.dataset.editing;
+    if (mobileOpen) submitButton.before(addressInput.parentElement, hintRegion, retrySuggestions);
+    addressInput.value = selectedSuggestion?.value || '';
+    setConfirmed(!!selectedSuggestion);
+    if (selectedSuggestion) showSelectedAddress();
+    else setAddressHint('');
+    if (selection) {
+      selection.hidden = !selectedSuggestion;
+      if (selectedSuggestion) {
+        selection.querySelector('[data-selection-value]').textContent = selectedSuggestion.value;
+        triggerOwner.after(selection);
+      }
+    }
+    opener = selectedSuggestion ? (externalCheck || submitButton) : (mobileOpen || triggerOwner);
+    if (panel.open) panel.close();
+    const focus = !commit && mobileOpen ? mobileOpen : opener;
+    (mobileOpen && !narrow() && focus === mobileOpen ? addressInput : focus)?.focus();
+  };
+
+  const startEdit = (focusInput, message = '') => {
+    if (editing) {
+      if (panel.open) return;
+      finishEdit(false);
+    }
+    invalidateChecks();
+    dismissSuggestions();
+    previousSelection = selectedSuggestion;
+    editing = true;
+    panel.dataset.editing = 'true';
+    if (mobileOpen) panel.querySelector('[data-address-editor]').append(addressInput.parentElement, hintRegion, retrySuggestions);
+    setConfirmed(!!selectedSuggestion);
+    setAddressHint(message, message ? 'error' : '');
+    if (!panel.open) panel.showModal();
+    if (focusInput) addressInput.focus({ preventScroll: true });
+    if (!selectedSuggestion && !message && addressInput.value.trim().length >= 3) requestSuggestions();
+  };
+
+  mobileOpen?.addEventListener('click', () => startEdit(true));
+  if (mobileOpen) form.querySelector('label[for="' + addressInput.id + '"]')?.addEventListener('click', event => {
+    if (!narrow()) return;
+    event.preventDefault();
+    startEdit(true);
+  });
+  panel?.addEventListener('close', () => { if (!panel.open && editing) finishEdit(false); });
+  selection?.querySelector('[data-selection-edit]').addEventListener('click', () => startEdit(true));
+
   const returnToAddress = (message = '') => {
     if (resultDialog.open) resultDialog.close();
+    if (panel && (narrow() || hasExternalSelection())) {
+      if (!selectedSuggestion && selection) selection.hidden = true;
+      startEdit(true, message);
+      return;
+    }
     if (entryDialog && !entryDialog.open) entryDialog.showModal();
     if (message) setAddressHint(message, 'error');
     addressInput.focus();
@@ -325,14 +411,13 @@ function initializeRoot(root) {
       typedPart(data.stead_type, data.stead),
       typedPart(data.house_type, data.house),
       typedPart(data.block_type, data.block),
-      typedPart(data.flat_type, data.flat),
+
     ].filter((part) => typeof part === 'string' && part.trim());
     const secondaryParts = [
       data.city_with_type,
       data.city_district_with_type,
       data.settlement_with_type,
-      data.area_with_type,
-      data.region_with_type,
+      ...(!data.city_with_type && !data.settlement_with_type ? [data.area_with_type, data.region_with_type] : []),
     ].filter((part, index, parts) => typeof part === 'string' && part.trim() && parts.indexOf(part) === index);
     return {
       primary: primaryParts.length > 0 ? primaryParts.join(', ') : suggestion.value,
@@ -377,11 +462,14 @@ function initializeRoot(root) {
     if (!hasHouseNumber(suggestion)) {
       selectedSuggestion = null;
       setConfirmed(false);
-      setAddressHint('Добавьте номер дома и выберите полный адрес из подсказок.', 'error');
-      addressInput.focus();
+      addressInput.value = suggestion.value.trimEnd() + ', ';
+      setAddressHint('Укажите номер дома.', 'info');
+      addressInput.focus({ preventScroll: true });
+      addressInput.setSelectionRange?.(addressInput.value.length, addressInput.value.length);
       return;
     }
     selectedSuggestion = suggestion;
+    if (editing) { finishEdit(true); return; }
     setConfirmed(true);
     showSelectedAddress();
     addressInput.focus();
@@ -401,34 +489,13 @@ function initializeRoot(root) {
     else if (optionBox.bottom > listBox.bottom) suggestionList.scrollTop += optionBox.bottom - listBox.bottom;
   };
 
-  const fitSuggestions = () => {
-    if (entryDialog || suggestionList.hidden || !suggestionList.style) return;
-    const viewport = window.visualViewport;
-    const top = viewport?.offsetTop ?? 0;
-    const bottom = top + (viewport?.height ?? window.innerHeight);
-    const field = addressInput.getBoundingClientRect();
-    const below = bottom - field.bottom - 14;
-    const above = field.top - top - 14;
-    const useAbove = below < 160 && above > below;
-    suggestionList.toggleAttribute('data-above', useAbove);
-    suggestionList.style.setProperty('--suggestions-height', `${Math.max(48, Math.min(300, useAbove ? above : below))}px`);
-  };
-  window.visualViewport?.addEventListener('resize', fitSuggestions);
-  window.visualViewport?.addEventListener('scroll', fitSuggestions);
-  window.addEventListener('scroll', fitSuggestions, { passive: true });
-
   const renderSuggestions = (items, query) => {
     clearSuggestions();
     const choices = items.filter(suggestion => typeof suggestion?.value === 'string' && suggestion.value !== rejectedAddress);
     if (choices.length === 0) {
-      setAddressHint('Подходящий адрес не найден. Уточните город, улицу и дом.');
+      setAddressHint('Подходящий адрес не найден. Уточните город, улицу и дом.', 'info');
       return;
     }
-    const title = document.createElement('div');
-    title.className = 'address-suggestions-title';
-    title.textContent = 'Выберите адрес';
-    title.setAttribute('role', 'presentation');
-    suggestionList.append(title);
     for (const [index, suggestion] of choices.slice(0, 5).entries()) {
       const option = document.createElement('button');
       option.type = 'button';
@@ -449,7 +516,6 @@ function initializeRoot(root) {
         appendHighlightedText(secondary, parts.secondary, query);
         option.append(secondary);
       }
-      option.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') setActiveSuggestion(index); });
       option.addEventListener('mousedown', event => event.preventDefault());
       option.addEventListener('click', () => selectSuggestion(suggestion));
       suggestionList.append(option);
@@ -457,8 +523,9 @@ function initializeRoot(root) {
     suggestionList.hidden = suggestionList.querySelectorAll('[role="option"]').length === 0;
     addressInput.setAttribute('aria-expanded', String(!suggestionList.hidden));
     if (!suggestionList.hidden) {
-      setAddressHint('Выберите подходящий адрес из списка.');
-      fitSuggestions();
+      setAddressHint(`Найдено адресов: ${choices.slice(0, 5).length}`);
+      suggestionList.scrollTop = 0;
+      layout.fit();
     }
   };
 
@@ -469,7 +536,15 @@ function initializeRoot(root) {
     suggestionCache.set(key, items);
   };
 
-  addressInput.addEventListener('input', () => {
+  const showRetry = () => {
+    if (!retrySuggestions) return;
+    retrySuggestions.hidden = false;
+    const remaining = retryAt - Date.now();
+    retrySuggestions.disabled = remaining > 0;
+    if (remaining > 0) retryTimer = setTimeout(showRetry, Math.min(remaining, 2147483647));
+  };
+
+  const requestSuggestions = () => {
     if (!addressInputStarted) {
       addressInputStarted = true;
       trackGoal('address_input_started', { form: entryDialog ? 'address_dialog' : 'address_inline' });
@@ -477,12 +552,12 @@ function initializeRoot(root) {
     selectedSuggestion = null;
     invalidateChecks();
     setConfirmed(false);
-    dismissSuggestions();
+    dismissSuggestions(false);
     const requestVersion = suggestionGate.next();
     const query = addressInput.value.trim();
     if (query.length < 3) {
       clearSuggestions();
-      setAddressHint('Введите не менее трех символов.');
+      setAddressHint(query ? 'Введите не менее трех символов.' : '');
       return;
     }
     const cacheKey = `${form.dataset.citySlug || ''}:${query.replace(/\s+/g, ' ').toLocaleLowerCase('ru-RU')}`;
@@ -490,7 +565,12 @@ function initializeRoot(root) {
       renderSuggestions(suggestionCache.get(cacheKey), query);
       return;
     }
-    setAddressHint('Ищем адрес…', 'loading');
+    if (retryAt > Date.now()) {
+      setAddressHint('Слишком много запросов. Повторите чуть позже.', 'error');
+      showRetry();
+      return;
+    }
+    setAddressHint('Ищем адрес…', 'searching');
     suggestionTimer = setTimeout(async () => {
       const controller = new AbortController();
       suggestionController = controller;
@@ -503,7 +583,10 @@ function initializeRoot(root) {
           body: JSON.stringify({ siteSlug, citySlug: form.dataset.citySlug || undefined, pageScope: form.dataset.pageScope || undefined, pageSlug: form.dataset.pageScope ? form.dataset.pageSlug : undefined, query, website: '' }),
         });
         if (!response.ok) {
+          if (!suggestionGate.isCurrent(requestVersion)) return;
+          if (response.status === 429) retryAt = Date.now() + (retryAfterSeconds(response) ?? 5) * 1000;
           const responseError = new Error(suggestionErrorMessage(response));
+          responseError.retryable = response.status === 429 || response.status >= 500;
           responseError.name = 'AddressSuggestionResponseError';
           throw responseError;
         }
@@ -522,15 +605,38 @@ function initializeRoot(root) {
             : 'Подсказки адреса временно недоступны. Проверьте соединение и попробуйте еще раз.',
           'error',
         );
+        if (error?.retryable !== false) showRetry();
       } finally {
         if (suggestionController === controller) suggestionController = null;
       }
     }, SUGGESTION_DEBOUNCE_MS);
+  };
+
+  addressInput.addEventListener('input', requestSuggestions);
+  addressInput.addEventListener('click', () => {
+    if (suggestionList.hidden && !selectedSuggestion && !suggestionController && addressInput.value.trim().length >= 3 && hintRegion.dataset.state !== 'searching') requestSuggestions();
+  });
+  retrySuggestions?.addEventListener('click', () => {
+    addressInput.focus({ preventScroll: true });
+    requestSuggestions();
+  });
+  clearAddress?.addEventListener('click', () => {
+    addressInput.value = '';
+    requestSuggestions();
+    addressInput.focus({ preventScroll: true });
   });
 
   addressInput.addEventListener('keydown', (event) => {
-    if (event.key === 'Tab') {
+    if (event.isComposing) return;
+    if (event.key === 'Enter' && (editing || !selectedSuggestion) && activeSuggestionIndex < 0) { event.preventDefault(); return; }
+    if (event.key === 'Tab' && !editing && retrySuggestions?.hidden !== false) {
       dismissSuggestions();
+      if (!selectedSuggestion && hintRegion.dataset.state === 'searching') setAddressHint('');
+      return;
+    }
+    if (event.key === 'Escape' && hintRegion.dataset.state === 'searching') {
+      dismissSuggestions();
+      setAddressHint('');
       return;
     }
     if (suggestionList.hidden) return;
@@ -552,11 +658,14 @@ function initializeRoot(root) {
   });
 
   document.addEventListener('pointerdown', (event) => {
-    if (event.target instanceof Node && event.target !== addressInput && !suggestionList.contains(event.target)) dismissSuggestions();
+    if (!editing && event.target instanceof Node && event.target !== addressInput && !suggestionList.contains(event.target) && !retrySuggestions?.contains(event.target)) {
+      dismissSuggestions();
+      if (!selectedSuggestion && hintRegion.dataset.state === 'searching') setAddressHint('');
+    }
   });
 
   const checkAddress = async () => {
-    if (checkController) return;
+    if (checkController || editing) return;
     if (!selectedSuggestion || selectedSuggestion.value !== addressInput.value.trim() || !hasHouseNumber(selectedSuggestion)) {
       setConfirmed(false);
       setAddressHint('Выберите полный адрес с номером дома из подсказок.', 'error');
@@ -570,6 +679,10 @@ function initializeRoot(root) {
     startWaiting(requestVersion);
     submitButton.disabled = true;
     submitButton.textContent = 'Проверяем…';
+    if (externalCheck) {
+      externalCheck.disabled = true;
+      externalCheck.textContent = 'Проверяем…';
+    }
     formResult.textContent = '';
     try {
       addressInputStarted = false;
@@ -613,14 +726,25 @@ function initializeRoot(root) {
       if (checkGate.isCurrent(requestVersion)) {
         stopWaiting();
         submitButton.disabled = !selectedSuggestion;
+        if (externalCheck) {
+          externalCheck.disabled = !selectedSuggestion;
+          externalCheck.textContent = 'Проверить адрес';
+        }
         submitButton.textContent = submitButton.dataset.submitLabel || 'Проверить адрес';
       }
       if (checkController === controller) checkController = null;
     }
   };
 
+  externalCheck?.addEventListener('click', () => {
+    if (!hasExternalSelection()) return;
+    opener = externalCheck;
+    void checkAddress();
+  });
+
   form.addEventListener('submit', (event) => {
     event.preventDefault();
+    if (editing || (entryDialog && !entryDialog.open)) return;
     if (!entryDialog) opener = submitButton;
     void checkAddress();
   });
@@ -630,8 +754,16 @@ function initializeRoot(root) {
       const menu = trigger.closest('dialog');
       opener = menu && menu !== entryDialog ? document.querySelector('[data-menu-trigger]') || trigger : trigger;
       if (menu && menu !== entryDialog) menu.close();
-      const nextCitySlug = trigger.dataset.citySlug || form.dataset.citySlug;
-      if (nextCitySlug !== form.dataset.citySlug) {
+      const nextCitySlug = trigger.dataset.citySlug || initialContext.citySlug;
+      currentTariff = parseSummary(trigger.dataset.tariffSummary) || parseSummary(initialContext.tariffSummary);
+      const tariffSlug = trigger.dataset.tariffSlug || currentTariff?.slug || '';
+      const previousService = form.dataset.serviceType;
+      form.dataset.serviceType = trigger.dataset.serviceType || currentTariff?.serviceType || initialContext.serviceType;
+      const changed = nextCitySlug !== form.dataset.citySlug || (triggerOwner && triggerOwner !== trigger)
+        || tariffSlug !== (form.dataset.tariffSlug || '') || form.dataset.serviceType !== previousService;
+      triggerOwner = trigger;
+      if (changed) {
+        if (selection) selection.hidden = true;
         form.dataset.citySlug = nextCitySlug;
         selectedSuggestion = null;
         rejectedAddress = null;
@@ -645,10 +777,10 @@ function initializeRoot(root) {
         invalidateChecks();
         setConfirmed(Boolean(selectedSuggestion));
       }
-      currentTariff = parseSummary(trigger.dataset.tariffSummary) || parseSummary(form.dataset.tariffSummary);
-      form.dataset.tariffSlug = trigger.dataset.tariffSlug || currentTariff?.slug || '';
-      form.dataset.serviceType = trigger.dataset.serviceType || currentTariff?.serviceType || form.dataset.serviceType;
+      form.dataset.tariffSlug = tariffSlug;
       applyQuoteToTariff();
+      if (selection && narrow()) { startEdit(false); return; }
+      if (selection) selection.hidden = true;
       if (!entryDialog.open) entryDialog.showModal();
       addressInput.focus();
     });
@@ -661,14 +793,17 @@ function initializeRoot(root) {
   }
   root.querySelector('[data-retry-check]')?.addEventListener('click', () => {
     if (!resultDialog.open) return;
-    if (entryDialog) returnToAddress();
-    else resultDialog.close();
+    resultDialog.close();
+    if (entryDialog && !hasExternalSelection()) {
+      entryDialog.showModal();
+      if (!narrow()) addressInput.focus();
+    }
     void checkAddress();
   });
 
   const restoreOpener = () => opener?.focus();
   entryDialog?.addEventListener('close', () => {
-    if (!entryDialog.open && !resultDialog.open) {
+    if (!entryDialog.open && !resultDialog.open && !hasExternalSelection()) {
       dismissSuggestions();
       invalidateChecks();
       setConfirmed(Boolean(selectedSuggestion));
@@ -677,7 +812,7 @@ function initializeRoot(root) {
   });
   resultDialog.addEventListener('close', () => {
     if (!resultDialog.open) invalidateLead();
-    if (!entryDialog?.open && !resultDialog.open && document.activeElement !== addressInput) restoreOpener();
+    if (!panel?.open && !resultDialog.open && !checkController && document.activeElement !== addressInput) restoreOpener();
   });
 
   phoneInput?.addEventListener('focus', () => episode.open());

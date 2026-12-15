@@ -70,6 +70,7 @@ async function fixture(t, routes = {}) {
   const input = form.add('input[name="address"]'),
     list = form.add('[data-address-suggestions]');
   const submit = form.add('[data-submit]'), hint = form.add('[data-address-hint]');
+  const suggestRetry = form.add('[data-suggest-retry]');
   hint.parentElement = new Element();
   form.add('[data-form-result]');
   for (const selector of ['[data-result-heading]', '[data-lead-content]', '[data-lead-success]'])
@@ -102,10 +103,23 @@ async function fixture(t, routes = {}) {
   form.elements = {};
   document.nodes.set('[data-address-check-root]', [root]);
   const trigger = new Element();
-  let entryDialog;
+  let entryDialog, selection, external, other;
+  if (routes.mobile) {
+    window.matchMedia = () => ({ matches: true });
+    selection = root.add('[data-address-selection]');
+    external = selection.add('[data-selection-check]');
+    selection.add('[data-selection-status]');
+    selection.add('[data-selection-value]');
+    selection.add('[data-selection-edit]');
+    other = new Element();
+    other.dataset.citySlug = 'perm';
+    form.dataset.serviceType = 'INTERNET';
+    trigger.dataset.serviceType = 'INTERNET_TV';
+    trigger.after = other.after = function (node) { node.owner = this; };
+  }
   if (routes.modal) {
     root.dataset.entryDialogId = 'address-entry';
-    document.nodes.set('[data-address-dialog-trigger="address-entry"]', [trigger]);
+    document.nodes.set('[data-address-dialog-trigger="address-entry"]', other ? [trigger, other] : [trigger]);
     entryDialog = root.add('[data-address-entry-dialog]');
     // A native dialog loses its open state before the close event is dispatched.
     entryDialog.close = () => {
@@ -132,6 +146,7 @@ async function fixture(t, routes = {}) {
   };
   const records = {};
   async function fetch(url, options) {
+    if (url.endsWith('/address-suggestions') && routes.suggest) return routes.suggest(JSON.parse(options.body));
     if (url.endsWith('/address-suggestions'))
       return response({ suggestions: routes.suggestions ?? [{ value: 'Казань 15', data: { house: '15' } }] });
     if (url.endsWith('/address-checks')) {
@@ -183,6 +198,8 @@ async function fixture(t, routes = {}) {
     await settle();
   };
 
+  if (routes.manual) return { entryDialog, input, list, selection, external, form, trigger, other, dialog,
+    checkSignals, addressRequests, checks, finish, leads, hint, names, retry, change, suggestRetry };
   submitted(form);
   submitted(lead);
   assert.deepEqual(names(), []);
@@ -677,4 +694,106 @@ test('receipt is shown immediately while subscriber detection recovers after a t
   assert.equal(polls, 31);
   assert.equal(activations, 1);
   assert.equal(view.leads.length, 1);
+});
+
+test('mobile address stays in the picker until a house, then checks only next to the initiating card', async t => {
+  const street = { value: 'Казань, ул Баумана', data: { street_with_type: 'ул Баумана' } };
+  const house = { value: 'Казань, ул Баумана, 12, корп. 2', data: { house: '12', block: '2' } };
+  const ctx = await timedFixture(t, { manual: true, modal: true, mobile: true,
+    suggest: ({ query }) => response({ suggestions: [query.includes('12') ? house : street] }) });
+  const click = node => node.dispatchEvent(new Event('click'));
+  assert.equal(ctx.form.dataset.serviceType, 'INTERNET_TV');
+  const select = async value => {
+    ctx.input.value = value;
+    ctx.input.dispatchEvent(new Event('input'));
+    ctx.clock.tick(250);
+    await settle();
+    assert.equal(ctx.list.children.length, 1);
+    click(ctx.list.querySelectorAll('[role="option"]')[0]);
+  };
+  await select('Баумана');
+  assert.equal(ctx.entryDialog.open, true);
+  assert.equal(ctx.hint.parentElement.dataset.state, 'info');
+  assert.equal(ctx.input.dataset.confirmed, 'false');
+  submitted(ctx.form);
+  assert.equal(ctx.checkSignals.length, 0);
+  await select('Баумана 12');
+  assert.equal(ctx.entryDialog.open, false);
+  assert.equal(ctx.selection.owner, ctx.trigger);
+  assert.equal(ctx.selection.querySelector('[data-selection-value]').textContent, house.value);
+  assert.equal(ctx.checkSignals.length, 0);
+  click(ctx.external);
+  click(ctx.external);
+  await settle();
+  assert.equal(ctx.checkSignals.length, 1);
+  assert.equal(ctx.checkSignals[0].aborted, false);
+  assert.deepEqual(ctx.addressRequests[0].suggestion, house);
+  ctx.clock.tick(5000);
+  assert.equal(ctx.selection.querySelector('[data-selection-status]').textContent, waiting);
+  await ctx.finish(0, 'NO_PROVIDERS');
+  assert.equal(ctx.dialog.open, true);
+  ctx.dialog.close();
+  click(ctx.selection.querySelector('[data-selection-edit]'));
+  ctx.input.value = 'Каз';
+  ctx.input.dispatchEvent(new Event('input'));
+  ctx.entryDialog.close();
+  await settle();
+  assert.equal(ctx.input.value, house.value);
+  assert.equal(ctx.external.disabled, false);
+  click(ctx.external);
+  click(ctx.other);
+  assert.equal(ctx.form.dataset.serviceType, 'INTERNET');
+  assert.equal(ctx.selection.hidden, true);
+  assert.equal(ctx.checkSignals[1].aborted, true);
+  assert.equal(ctx.input.value, '');
+  await ctx.finish(1, 'TARGET_AVAILABLE');
+  assert.equal(ctx.dialog.open, false);
+  assert.equal(ctx.entryDialog.open, true);
+  await select('Баумана 12');
+  assert.equal(ctx.selection.owner, ctx.other);
+  click(ctx.external);
+  assert.equal(ctx.addressRequests[2].citySlug, 'perm');
+  ctx.checks[2]({ ok: false, status: 422 });
+  await settle();
+  assert.equal(ctx.entryDialog.open, true);
+  assert.equal(ctx.input.dataset.confirmed, 'false');
+  assert.equal(ctx.input.value, house.value);
+  assert.equal(ctx.selection.hidden, true);
+  assert.equal(ctx.leads.length, 0);
+  assert.equal(ctx.names().filter(e => e === 'address_check_started').length, 3);
+});
+
+test('a failed suggestion request can be retried without retyping and respects Retry-After', async t => {
+  const calls = [];
+  const ctx = await timedFixture(t, { manual: true, modal: true, mobile: true, suggest: ({ query }) => {
+    calls.push(query);
+    if (calls.length === 1) return { ok: false, status: 429, headers: { get: () => '2' } };
+    if (calls.length === 2) return { ok: false, status: 503 };
+    return response({ suggestions: [] });
+  } });
+  let now = 100000;
+  t.mock.method(Date, 'now', () => now);
+  const advance = async ms => { now += ms; ctx.clock.tick(ms); await settle(); };
+  ctx.input.value = 'Казань 15';
+  ctx.input.dispatchEvent(new Event('input'));
+  await advance(250);
+  assert.equal(ctx.suggestRetry.hidden, false);
+  assert.equal(ctx.suggestRetry.disabled, true);
+  ctx.input.dispatchEvent(new Event('input'));
+  await advance(1999);
+  assert.equal(calls.length, 1);
+  assert.equal(ctx.suggestRetry.disabled, true);
+  await advance(1);
+  assert.equal(ctx.suggestRetry.disabled, false);
+  ctx.suggestRetry.dispatchEvent(new Event('click'));
+  await advance(250);
+  assert.equal(ctx.hint.parentElement.dataset.state, 'error');
+  assert.equal(ctx.suggestRetry.hidden, false);
+  ctx.suggestRetry.dispatchEvent(new Event('click'));
+  await advance(250);
+  assert.deepEqual(calls, ['Казань 15', 'Казань 15', 'Казань 15']);
+  assert.equal(ctx.suggestRetry.hidden, true);
+  assert.equal(ctx.hint.parentElement.dataset.state, 'info');
+  assert.match(ctx.hint.textContent, /не найден/);
+  assert.equal(ctx.addressRequests.length, 0);
 });

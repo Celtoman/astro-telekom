@@ -46,6 +46,7 @@ const sourceId = city?.slug || 'global-account';
 const suffix = tariff?.slug || pageSlug || 'catalog';
 const formId = `address-form-${sourceId}-${presentation}-${suffix}`;
 const entryDialogId = dialogId || `address-entry-${sourceId}-${suffix}`;
+const panelId = presentation === 'dialog' ? entryDialogId : `${formId}-panel`;
 const resultDialogId = `address-result-${sourceId}-${presentation}-${suffix}`;
 const resultHeadingId = `${resultDialogId}-heading`;
 const consentVersion = 'lead-form-v1-2026-09-22';
@@ -68,7 +69,7 @@ const EntryContainer = presentation === 'dialog' ? 'dialog' : 'section';
 >
   <EntryContainer
     id={presentation === 'dialog' ? entryDialogId : 'address-check'}
-    class:list={['address-entry', { 'entry-dialog': presentation === 'dialog', 'public-dialog': presentation === 'dialog' }]}
+    class:list={['address-entry', { 'entry-dialog': presentation === 'dialog', 'search-panel': presentation === 'dialog', 'public-dialog': presentation === 'dialog' }]}
     data-address-entry-dialog={presentation === 'dialog' ? '' : undefined}
     aria-labelledby={presentation === 'dialog' ? `${formId}-title` : undefined}
   >
@@ -92,6 +93,21 @@ const EntryContainer = presentation === 'dialog' ? 'dialog' : 'section';
           <label for={`website-${formId}`}>Ваш сайт</label>
           <input id={`website-${formId}`} name="website" tabindex="-1" autocomplete="off" />
         </div>
+        {presentation === 'embedded' && <>
+          <button type="button" class="address-open" data-address-open aria-haspopup="dialog" aria-controls={panelId}>
+            <img src={publicAsset('/images/general-home/address-pin.svg')} width="20" height="20" alt="" />
+            <span>Город, улица, дом</span>
+          </button>
+          <dialog id={panelId} class="public-dialog search-panel" data-address-panel aria-labelledby={`${panelId}-heading`}>
+            <div class="flow-card" data-modal-content>
+              <div class="flow-header">
+                <h2 id={`${panelId}-heading`}>Адрес подключения</h2>
+                <button type="button" class="flow-close" data-modal-close aria-label="Закрыть выбор адреса"><img src={publicAsset('/images/figma/close.svg')} width="24" height="24" alt="" /></button>
+              </div>
+              <div data-address-editor></div>
+            </div>
+          </dialog>
+        </>}
         <label for={`address-${formId}`}>{addressLabel}</label>
         <div class="address-field">
           {variant !== 'standard' && <img class="address-icon" src={publicAsset(variant === 'home-entry' ? '/images/general-home/address-pin.svg' : '/images/figma/map-pin.svg')} width="20" height="20" alt="" />}
@@ -108,8 +124,9 @@ const EntryContainer = presentation === 'dialog' ? 'dialog' : 'section';
             aria-haspopup="listbox"
             aria-expanded="false"
             aria-controls={`address-suggestions-${formId}`}
-            placeholder={addressPlaceholder ?? (variant === 'hero' ? 'Введите ваш адрес' : 'Город, улица, дом, квартира')}
+            placeholder={addressPlaceholder?.includes('квартир') ? 'Город, улица, дом' : addressPlaceholder || 'Город, улица, дом'}
           />
+          <button type="button" class="address-clear" data-address-clear aria-label="Очистить адрес" hidden><img src={publicAsset('/images/figma/search-clear.svg')} width="16" height="16" alt="" /></button>
           <div
             id={`address-suggestions-${formId}`}
             data-address-suggestions
@@ -120,12 +137,19 @@ const EntryContainer = presentation === 'dialog' ? 'dialog' : 'section';
           ></div>
         </div>
         <p class="address-hint" id={`address-hint-${formId}`} aria-live="polite"><span class="address-checkmark" aria-hidden="true">✓</span><span data-address-hint>Начните вводить город и адрес, затем выберите подходящий вариант.</span></p>
+        <button type="button" class="flow-text-action" data-suggest-retry hidden>Повторить</button>
         <button class="button" type="submit" data-submit data-submit-label={checkButtonText ?? (variant === 'hero' ? 'Проверить' : 'Проверить адрес')} disabled>{checkButtonText ?? (variant === 'hero' ? 'Проверить' : 'Проверить адрес')}</button>
         <p class="form-result" data-form-result role="status"></p>
       </form>
     </div>
   </EntryContainer>
 
+  {presentation === 'dialog' && <div class="address-selection" data-address-selection hidden>
+    <strong data-selection-value></strong>
+    <button class="button" type="button" data-selection-check>Проверить адрес</button>
+    <button class="flow-text-action" type="button" data-selection-edit>Изменить адрес</button>
+    <span role="status" data-selection-status></span>
+  </div>}
   <dialog id={resultDialogId} class="result-dialog public-dialog" data-address-result-dialog aria-labelledby={resultHeadingId}>
     <div class="flow-card result-card" data-modal-content>
       <div class="flow-header"><span class="flow-icon flow-icon-success" data-result-icon data-icon-available={publicAsset('/images/figma/status-available.svg')} data-icon-alternatives={publicAsset('/images/figma/status-alternatives.svg')} data-icon-no-providers={publicAsset('/images/figma/map-pin.svg')} data-icon-unavailable={publicAsset('/images/figma/status-unavailable.svg')} data-icon-success={publicAsset('/images/figma/status-success.svg')}><img src={publicAsset('/images/figma/status-available.svg')} width="24" height="24" alt="" /></span><h2 id={resultHeadingId} data-result-heading tabindex="-1">Результат проверки</h2><button type="button" class="flow-close" data-result-close aria-label="Закрыть результат проверки"><img src={publicAsset('/images/figma/close.svg')} width="24" height="24" alt="" /></button></div>
@@ -219,14 +243,14 @@ const EntryContainer = presentation === 'dialog' ? 'dialog' : 'section';
   .address-hint[data-state='success'] { color: #176b45; }
   .address-checkmark { display: none; margin-inline-end: 6px; }
   .address-form:has(input[data-confirmed=true]) .address-hint:not([data-state="loading"]) .address-checkmark { display: inline; }
-  .address-suggestions { position: absolute; z-index: 20; inset: calc(100% + 6px) 0 auto; display: grid; max-height: var(--suggestions-height, 300px); gap: 2px; overflow-y: auto; overscroll-behavior: contain; border: 1px solid #e2e5eb; border-radius: 16px; padding: 8px; background: #fff; box-shadow: 0 12px 28px rgb(21 40 66 / 14%); }
-  .address-suggestions[data-above] { inset: auto 0 calc(100% + 6px); }
+  .address-suggestions { position: absolute; z-index: 20; inset: calc(100% + 8px) 0 auto; display: grid; max-height: var(--suggestions-height, 300px); gap: 0; overflow-y: auto; overscroll-behavior: contain; border: 1px solid #e2e5eb; border-radius: 16px; padding: 6px; background: #fff; box-shadow: 0 12px 28px rgb(21 40 66 / 14%); }
+  .address-suggestions[data-above] { inset: auto 0 calc(100% + 8px); }
   .address-suggestions[hidden], [hidden] { display: none !important; }
-  .address-suggestions :global(.address-suggestions-title) { padding: 2px 12px 6px; color: #526071; font-size: 12px; font-weight: 650; }
-  .address-suggestions :global(.address-option) { display: grid; width: 100%; min-height: 44px; gap: 2px; border: 0; border-radius: 12px; padding: 8px 12px; background: #fff; color: #18202a; font: inherit; cursor: pointer; text-align: left; }
-  .address-suggestions :global(.address-option:hover), .address-suggestions :global(.address-option:focus-visible), .address-suggestions :global(.address-option[aria-selected='true']) { background: #eef4ff; outline: none; }
-  .address-suggestions :global(.address-option-primary) { font-size: 15px; font-weight: 700; line-height: 1.35; }
-  .address-suggestions :global(.address-option-secondary) { color: #526071; font-size: 13px; line-height: 1.35; }
+  .address-suggestions :global(.address-option) { display: grid; align-content: center; width: 100%; min-height: 64px; overflow-wrap: anywhere; gap: 2px; border: 0; border-radius: 12px; padding: 8px 12px; background: #fff; color: #18202a; font: inherit; cursor: pointer; text-align: left; }
+  @media (hover: hover) { .address-suggestions :global(.address-option:hover) { background: #f4f6f8; } }
+  .address-suggestions :global(.address-option:focus-visible), .address-suggestions :global(.address-option[aria-selected='true']) { background: #eaf5ff; outline: none; }
+  .address-suggestions :global(.address-option-primary) { font-size: 16px; font-weight: 600; line-height: 22px; }
+  .address-suggestions :global(.address-option-secondary) { color: #526071; font-size: 14px; line-height: 20px; }
   .address-suggestions :global(mark) { padding: 0; background: transparent; color: inherit; font-weight: 850; }
   .button, .secondary-button { display: inline-flex; min-height: 48px; width: fit-content; align-items: center; justify-content: center; border: 0; border-radius: 14px; padding: 14px 24px; font: inherit; font-size: 14px; line-height: 20px; font-weight: 600; cursor: pointer; text-decoration: none; }
   .button { color: #fff; background: #e0231e; }
@@ -246,9 +270,6 @@ const EntryContainer = presentation === 'dialog' ? 'dialog' : 'section';
   .entry-dialog .address-form { display: flex; flex-direction: column; min-height: 0; overflow-y: auto; gap: 12px; border: 0; padding: 0; margin: 0; box-shadow: none; background: none; }
   .entry-dialog .address-form input { border: 1px solid #dcecf7; border-radius: 10px; min-height: 48px; padding: 12px; font-size: 16px; line-height: 24px; }
   .entry-dialog .address-suggestions { position: static; border: 0; box-shadow: none; padding: 0; margin-top: 12px; max-height: clamp(52px, calc(var(--dialog-viewport-height, 100dvh) - 235px), 240px); }
-  .entry-dialog .address-suggestions :global(.address-option) { padding: 12px 16px; min-height: 72px; border-radius: 10px; }
-  .entry-dialog .address-suggestions :global(.address-option-primary) { font-size: 16px; line-height: 24px; font-weight: 400; }
-  .entry-dialog .address-suggestions :global(.address-option-secondary) { font-size: 14px; line-height: 20px; }
   .entry-dialog .address-form .address-hint { font-size: 14px; line-height: 20px; margin: 0; }
   .entry-dialog .address-form .form-result:empty { display: none; }
   .embedded { margin-top: 20px; }
@@ -282,4 +303,59 @@ const EntryContainer = presentation === 'dialog' ? 'dialog' : 'section';
     .embedded [data-submit], .result-card .button, .result-card .secondary-button { width: 100%; }
     .hero-address [data-submit] { grid-row: auto; }
   }
+  .address-open { display: none; }
+  .address-clear { position: absolute; top: 2px; right: 2px; display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: transparent; padding: 0; cursor: pointer; }
+  .address-form .address-field input[name=address]:has(+ .address-clear:not([hidden])) { padding-right: 46px; }
+  .address-field { min-width: 0; align-self: start; }
+  .address-form [data-suggest-retry] { grid-column: 1 / -1; justify-self: start; }
+  :global(.card-link:has(+ [data-address-selection]:not([hidden]))) { display: none; }
+  .address-selection { display: grid; gap: 8px; margin-top: 12px; overflow-wrap: anywhere; }
+  .address-selection .button { width: 100%; min-height: 48px; }
+  .address-selection [role=status]:empty { display: none; }
+  .address-selection [role=status] { font-size: 14px; color: #526071; }
+  .address-form .address-hint { overflow-wrap: anywhere; }
+  @media (min-width: 621px) {
+    .embedded .address-form > .address-hint[data-state=searching] {
+      position: absolute; z-index: 20; top: calc(100% + 8px); left: 0;
+      padding: 8px 14px; border-radius: 12px; background: white; box-shadow: 0 4px 16px rgb(21 40 66 / 10%);
+    }
+  }
+  @media (max-width: 620px) {
+    .embedded[data-address-check-ready] .address-form > .address-field { display: none; }
+    .embedded[data-address-check-ready] .address-form > label { cursor: pointer; }
+    .embedded[data-address-check-ready] .address-open {
+      display: flex; width: 100%; align-items: center; gap: 10px; text-align: left; min-height: 48px; border: 1px solid #d6dde6;
+      border-radius: 14px; padding: 11px 14px; background: white; font: inherit; color: #526071; font-size: 16px; line-height: 24px;
+    }
+    .address-open img { flex: none; }
+    .address-open span { overflow-wrap: anywhere; }
+    .embedded[data-address-check-ready] .address-open[data-confirmed=true] { color: #18202a; border-color: #2e8b63; }
+    .embedded .address-form:has(.address-open[data-confirmed=true]) > .address-hint[data-state=success] { display: none; }
+    .embedded .address-form > label { grid-row: 1; }
+  }
+  .search-panel[data-editing] .flow-card {
+    height: min(660px, var(--search-height, calc(100dvh - 48px))); max-height: inherit;
+    gap: 8px; padding: 10px 16px max(8px, env(safe-area-inset-bottom));
+  }
+  .search-panel[data-editing] :is([data-address-editor], .address-form) {
+    display: flex; flex: 1; flex-direction: column; gap: 8px; min-height: 0; overflow: hidden;
+  }
+  .search-panel[data-editing] .address-field {
+    display: flex; flex: 1; flex-direction: column; width: 100%; min-height: 0; gap: 8px;
+  }
+  .search-panel[data-editing] .address-field input { flex: none; height: 48px; font-size: 16px; }
+  .search-panel[data-editing] .address-field .address-icon + input { padding-left: 46px; }
+  .search-panel[data-editing] .address-suggestions {
+    position: static; max-height: none; margin: 0; padding: 0; border: 0; box-shadow: none; min-height: 0; border-radius: 0;
+  }
+  .search-panel[data-editing] :is(.address-form > label, [data-submit], .form-result),
+  .search-panel[data-editing] .address-hint:not([data-state]) { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+  .search-panel[data-editing] [data-submit] { display: none; }
+  .search-panel[data-editing] .address-hint[data-state] { flex: none; margin: 0; }
+  @media (max-height: 360px) {
+    .search-panel[data-editing] .flow-card { gap: 4px; padding-block: 4px; }
+    .search-panel[data-editing] .address-hint[data-state] { overflow-y: auto; min-height: 0; flex: 0 1 auto; }
+  }
+  .search-panel[data-editing] .address-field:has(.address-suggestions[hidden]) { flex: none; }
+  .search-panel[data-editing] [data-suggest-retry] { align-self: flex-start; min-height: 44px; }
 </style>

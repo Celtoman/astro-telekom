@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { searchCities, highlightCityText } from '../apps/web/src/lib/city-search.mjs';
+import { createCitySearch, searchCities, highlightCityText } from '../apps/web/src/lib/city-search.mjs';
 
 test('exact city, city prefix, city substring, then exact region, region prefix, region substring', () => {
   const records = [
@@ -31,4 +31,47 @@ test('highlights every matching source fragment, preserving ё, case and whitesp
   assert.deepEqual(highlightCityText('Сар и сар', 'сар'), [{ text: 'Сар', match: true }, { text: ' и ', match: false }, { text: 'сар', match: true }]);
   assert.equal(highlightCityText('<img onerror=alert(1)>', 'img').map(segment => segment.text).join(''), '<img onerror=alert(1)>');
   assert.deepEqual(highlightCityText('Казань', ''), [{ text: 'Казань', match: false }]);
+});
+
+test('Enter uses an active desktop row, but mobile requires a choice or one exact full name', t => {
+  const savedDocument = globalThis.document;
+  t.after(() => { if (savedDocument) globalThis.document = savedDocument; else delete globalThis.document; });
+  globalThis.document = {
+    createDocumentFragment: () => ({ append() {} }), createElement: () => ({}), createTextNode: text => ({ text }),
+  };
+  const attrs = new Map(), chosen = [];
+  const input = { id: 'city', value: 'Нижн', focus() {}, addEventListener() {},
+    getAttribute: name => attrs.get(name), setAttribute: (name, value) => attrs.set(name, value),
+    removeAttribute: name => attrs.delete(name) };
+  const list = { append() {}, scrollTop: 200, getBoundingClientRect: () => ({ top: 0, bottom: 48 }) };
+  const options = ['Нижнекамск', 'Нижний Новгород'].map((name, i) => {
+    const link = { dataset: { cityId: String(i), cityName: name, cityRegion: 'Регион' },
+      querySelector: () => ({ replaceChildren() {} }), toggleAttribute() {}, setAttribute() {},
+      getBoundingClientRect: () => ({ top: i * 48, bottom: i * 48 + 48 }), click: () => chosen.push(name) };
+    return { querySelector: () => link };
+  });
+  let desktop = false;
+  const search = createCitySearch({ input, list, options, autoActivate: () => desktop });
+  const down = () => search.keydown({ key: 'ArrowDown', preventDefault() {} });
+  search.filter();
+  assert.equal(list.scrollTop, 0);
+  assert.equal(attrs.has('aria-activedescendant'), false);
+  assert.equal(search.submit(), false);
+  down();
+  assert.equal(attrs.get('aria-activedescendant'), 'city-option-0');
+  search.submit();
+  input.value = 'Нижний';
+  search.filter();
+  assert.equal(search.submit(), false);
+  input.value = 'Нижний Новгород';
+  search.filter();
+  search.submit();
+  desktop = true;
+  input.value = 'Нижн';
+  search.filter();
+  search.submit();
+  down();
+  assert.equal(list.scrollTop, 48);
+  search.submit();
+  assert.deepEqual(chosen, ['Нижнекамск', 'Нижний Новгород', 'Нижнекамск', 'Нижний Новгород']);
 });

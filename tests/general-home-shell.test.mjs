@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { renderHomeHeader, renderHomeFooter } from '../apps/web/src/lib/general-home-shell.ts';
@@ -82,4 +83,15 @@ test('desktop information links have contextual leading icons and preserve avail
     assert.ok(row.indexOf(`class="gh-information-leading" src="/images/navigation/${glyph}.svg"`) >= 0);
     assert.ok(row.indexOf(`${glyph}.svg`) < row.indexOf(`<span>${label}</span>`));
   }
+});
+
+test('mobile and desktop city entry points share one picker, with a separate link outside listbox', async () => {
+  const component = name => readFile(new URL('../apps/web/src/components/' + name + '.astro', import.meta.url), 'utf8');
+  const [hero, picker] = await Promise.all([component('GeneralHomeHero'), component('CityPicker')]);
+  assert.match(hero, /data-mobile-city-field[^>]*aria-controls="site-city-picker"/);
+  assert.match(hero, /<ul id="hero-city-results" role="listbox"[\s\S]*?<\/ul>\s*<a [^>]*data-search-directory/);
+  assert.match(picker, /<dialog id="site-city-picker"/);
+  assert.match(picker, /data-picker-current[^>]*>[\s\S]*data-current-city-label/);
+  assert.match(picker, /aria-label="Поиск города" placeholder="Найти город"/);
+  assert.doesNotMatch(picker, /Текущий город|Название города|Результаты поиска|>Enter</);
 });

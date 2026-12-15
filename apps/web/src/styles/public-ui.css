@@ -60,3 +60,15 @@ body:has(dialog.public-dialog[open]) { overflow: hidden; }
   :is(.flow-field, .home-help-field) :is(input, textarea):focus { outline: 2px solid Highlight; outline-offset: -2px; }
 }
 @media (prefers-reduced-motion: reduce) { .flow-spinner { animation: none; } }
+@media (max-width: 620px) {
+  .public-dialog.search-panel {
+    --search-height: min(calc(100dvh - 12px), var(--dialog-viewport-height, calc(100dvh - 12px)));
+    inset: auto 0 var(--dialog-viewport-bottom, 0px);
+    max-height: var(--search-height);
+    width: 100%;
+    margin: 0;
+    border-radius: 22px 22px 0 0;
+    overscroll-behavior: contain;
+  }
+  .search-panel .flow-header h2 { font-size: 20px; line-height: 25px; }
+}

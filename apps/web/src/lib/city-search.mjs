@@ -40,7 +40,7 @@ function renderHighlight(element, text, query) {
   }
   element.replaceChildren(fragment);
 }
-export function createCitySearch({ input, list, options, allowEmpty = false, onChange = () => {} }) {
+export function createCitySearch({ input, list, options, allowEmpty = false, autoActivate = () => true, scrollArea = list, onChange = () => {} }) {
   const records = options.map((item, index) => { const link = item.querySelector('a'); link.id = `${input.id}-option-${index}`; return { id: link.dataset.cityId, name: link.dataset.cityName, region: link.dataset.cityRegion, item, link }; });
   let matches = [], active = -1;
   const activate = index => {
@@ -54,14 +54,30 @@ export function createCitySearch({ input, list, options, allowEmpty = false, onC
     const visible = new Set(matches.map(result => result.city.item));
     for (const record of records) { record.item.hidden = !visible.has(record.item); renderHighlight(record.link.querySelector('[data-city-name-text]'), record.name, query); }
     for (const result of matches) list.append(result.city.item);
-    activate(query && matches.length ? 0 : -1); input.setAttribute('aria-expanded', String(matches.length > 0)); onChange({ query, count: matches.length }); return matches;
+    activate(query && matches.length && autoActivate() ? 0 : -1);
+    input.setAttribute('aria-expanded', String(matches.length > 0));
+    onChange({ query, count: matches.length });
+    scrollArea.scrollTop = 0;
+    return matches;
   };
-  const submit = () => { if (!normalizeCityQuery(input.value)) return false; if (!matches.length) filter(); const target = matches[active >= 0 ? active : 0]?.city.link; if (!target) return false; target.click(); return true; };
+  const submit = () => {
+    const query = normalizeCityQuery(input.value);
+    if (!matches.length && query) filter();
+    const exact = matches.length === 1 && normalizeCityQuery(matches[0].city.name) === query;
+    const target = matches[active]?.city ?? (query && (autoActivate() || exact) ? matches[0]?.city : null);
+    if (!target) return false;
+    target.link.click();
+    return true;
+  };
   const keydown = event => {
-    if (!['ArrowDown', 'ArrowUp'].includes(event.key) || input.getAttribute('aria-expanded') !== 'true' || !matches.length) return;
+    if (event.isComposing || !['ArrowDown', 'ArrowUp'].includes(event.key) || input.getAttribute('aria-expanded') !== 'true' || !matches.length) return;
     event.preventDefault(); const focused = matches.findIndex(result => result.city.link === document.activeElement);
     const next = (focused >= 0 ? focused : active) + (event.key === 'ArrowDown' ? 1 : -1); activate(Math.max(0, Math.min(matches.length - 1, next)));
-    matches[active].city.link.scrollIntoView({ block: 'nearest' }); input.focus({ preventScroll: true });
+    const row = matches[active].city.link.getBoundingClientRect();
+    const bounds = scrollArea.getBoundingClientRect();
+    if (row.top < bounds.top) scrollArea.scrollTop += row.top - bounds.top;
+    else if (row.bottom > bounds.bottom) scrollArea.scrollTop += row.bottom - bounds.bottom;
+    input.focus({ preventScroll: true });
   };
   input.addEventListener('input', filter);
   return { filter, close, submit, keydown };

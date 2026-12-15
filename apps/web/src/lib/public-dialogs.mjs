@@ -19,15 +19,16 @@ export function initializePublicDialogs() {
   let frame = 0;
   const resize = () => {
     if (!window.visualViewport) return;
-    const { height, offsetTop } = window.visualViewport;
-    for (const dialog of document.querySelectorAll('.public-dialog')) {
-      dialog.style.setProperty('--dialog-viewport-height', `${Math.max(0, height - 16)}px`);
-      dialog.style.setProperty('--dialog-viewport-top', `${offsetTop}px`);
-      dialog.style.setProperty('--dialog-viewport-bottom', `${Math.max(0, window.innerHeight - height - offsetTop)}px`);
-    }
     cancelAnimationFrame(frame);
     frame = requestAnimationFrame(() => {
+      const { height, offsetTop } = window.visualViewport;
+      for (const dialog of document.querySelectorAll('.public-dialog')) {
+        dialog.style.setProperty('--dialog-viewport-height', `${Math.max(0, height - 16)}px`);
+        dialog.style.setProperty('--dialog-viewport-top', `${offsetTop}px`);
+        dialog.style.setProperty('--dialog-viewport-bottom', `${Math.max(0, window.innerHeight - height - offsetTop)}px`);
+      }
       const active = document.activeElement;
+      if (active?.closest('.search-panel')) return;
       if (active?.matches('dialog.public-dialog[open] :is(input:not([type=checkbox]), textarea)')) {
         active.scrollIntoView({ block: 'nearest' });
         if (active.getAttribute('aria-invalid') === 'true') {
