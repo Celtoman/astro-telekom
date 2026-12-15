@@ -48,7 +48,14 @@ test('migration payload is the versioned initial content and cannot drift from f
   const sql = readFileSync(file, 'utf8');
   const payload = sql.match(/\$general_home_data\$([\s\S]*?)\$general_home_data\$/);
   assert.ok(payload, 'Immutable JSON payload has an explicit boundary');
-  assert.deepEqual(JSON.parse(payload[1]), blocks());
+  // Preserve the migration verbatim. Only approved fresh-install copy may differ.
+  const historical = JSON.parse(payload[1]);
+  const help = historical.find(b => b.blockType === 'home.connection_help').data;
+  assert.equal(help.phoneLabel, 'Телефон для обратного звонка');
+  help.phoneLabel = 'Телефон *';
+  assert.equal(help.intro, 'Специалист поможет подобрать тариф, объяснит стоимость и условия подключения.');
+  help.intro = 'Расскажем о доступных тарифах, акциях и условиях подключения.';
+  assert.deepEqual(historical, blocks());
 });
 
 test('general HOME data migration preserves Hero, immutable publications and non-target providers on PostgreSQL', { timeout: 240000 }, () => {

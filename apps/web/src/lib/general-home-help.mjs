@@ -1,6 +1,7 @@
 import { formEpisode } from './metrika-events.mjs';
 import { createSubmissionKey } from './address-check-flow.mjs';
-import { bindContactPhone, readLeadPhone } from './contact-phone.mjs';
+import { submissionError } from './public-form-messages.mjs';
+import { bindConsent, bindContactPhone, readLeadPhone } from './contact-phone.mjs';
 import { sessionForLead } from './session-attribution.mjs';
 import { cityContext } from './city-context.mjs';
 import { sendCallbackRequest } from './callback-request.mjs';
@@ -12,17 +13,19 @@ export function initializeConnectionHelp(root = document) {
     const phone = form.elements.phone, consent = form.elements.consent, submit = form.querySelector('[type=submit]');
     const label = submit.querySelector('span'), error = form.querySelector('[data-home-callback-error]');
     const phoneError = form.querySelector('[data-home-phone-error]'), success = form.parentElement.querySelector('[data-home-callback-success]');
+    const spinner = submit.querySelector('[data-help-spinner]');
     const defaultLabel = label.textContent;
     let sending = false, key = null, submittedPhone = null;
     const episode = formEpisode('help', () => ({ placement: 'inline' }));
     phone.addEventListener('focus', () => episode.open());
     consent.addEventListener('change', () => episode.open());
-    const update = () => { submit.disabled = sending; };
+    const update = () => { submit.disabled = sending; if (spinner) spinner.hidden = !sending; };
     phone.disabled = consent.disabled = false;
+    bindConsent(consent);
     bindContactPhone(phone, phoneError, normalized => {
       episode.open();
       episode.phone(normalized);
-      if (submittedPhone && normalized !== submittedPhone) { key = null; submittedPhone = null; error.hidden = true; label.textContent = defaultLabel; }
+      if (!sending && !error.hidden) { error.hidden = true; label.textContent = defaultLabel; form.dataset.state = 'Default'; }
     });
     form.addEventListener('submit', async event => {
       event.preventDefault();
@@ -32,6 +35,7 @@ export function initializeConnectionHelp(root = document) {
       sending = true; update(); phone.disabled = consent.disabled = true;
       form.setAttribute('aria-busy', 'true'); form.dataset.state = 'Sending';
       label.textContent = 'Отправляем…'; error.hidden = true;
+      if (submittedPhone !== normalized) key = null;
       key ||= createSubmissionKey(); submittedPhone = normalized;
       try {
         let session;
@@ -43,7 +47,7 @@ export function initializeConnectionHelp(root = document) {
         form.dataset.state = 'Success'; form.hidden = true; success.hidden = false; success.focus();
       } catch (failure) {
         form.dataset.state = 'Error'; error.hidden = false;
-        error.textContent = failure.name === 'TimeoutError' ? 'Подтверждение не получено. Повторите отправку — повторная заявка не создастся.' : failure.message || 'Не удалось отправить заявку. Повторите попытку.';
+        error.textContent = submissionError(failure);
         label.textContent = 'Попробовать ещё раз'; error.focus();
       } finally {
         sending = false; phone.disabled = consent.disabled = false; form.setAttribute('aria-busy', 'false'); update();

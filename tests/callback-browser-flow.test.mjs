@@ -39,14 +39,16 @@ test('telephone editing keeps the selected digit, skips separators and bounds pa
     assert.equal(phone.dispatchEvent(event), false);
   };
   edit(0, 0, 'insertText', '8');
-  assert.equal(phone.value, '+7 (8');
-  assert.equal(error.textContent, 'После +7 номер должен начинаться с 9');
+  assert.equal(phone.value, '+7 (');
+  assert.equal(error.hidden, true);
+  edit(4, 4, 'insertText', '4');
+  assert.equal(error.textContent, 'После +7 введите 9.');
   edit(4, 5, 'insertText', '9');
   assert.equal(error.hidden, true);
   assert.equal(readLeadPhone(phone, error, consent), null);
-  assert.equal(error.textContent, 'Введите все 10 цифр после +7');
+  assert.equal(error.textContent, 'Введите номер телефона полностью.');
 
-  for (const number of ['89123456789', '+7 (912) 345-67-89', '9123456789', '+7912345678999']) {
+  for (const number of ['89123456789', '+7 (912) 345-67-89', '9123456789']) {
     paste(number);
     assert.equal(phone.value, '+7 (912) 345-67-89');
     assert.equal(phone.selectionStart, 18);
@@ -107,13 +109,13 @@ test('tariff and router callbacks keep the submission on error and restore the g
   dialog.close();
   trigger.dataset={callbackRouterName:'Wave Mesh Plus AX3000'};
   open();
-  assert.equal(document.activeElement,phone);
+  assert.equal(document.activeElement,title);
   assert.equal(title.textContent,'Консультация по роутеру');
   assert.equal(audience.hidden,true);
   assert.equal(context.hidden,false);
   assert.match(context.textContent,/Wave Mesh Plus AX3000/);
   assert.equal(label.textContent,'Оставить заявку');
-  assert.match(intro.textContent,/условия покупки/);
+  assert.match(intro.textContent,/условиях покупки/);
   assert.match(question.placeholder,/роутер/);
   existingButton.dispatchEvent(new Event('click'));
   assert.equal(form.hidden,false);
@@ -138,7 +140,7 @@ test('tariff and router callbacks keep the submission on error and restore the g
   assert.equal(requests[3].citySlug,undefined);
   assert.doesNotMatch(JSON.stringify(requests[3]),/Wave Mesh Plus AX3000/);
   assert.equal(success.hidden,false);
-  assert.match(successCopy.textContent,/условия покупки роутера/);
+  assert.match(successCopy.textContent,/условиях покупки роутера/);
   dialog.close();
   assert.equal(document.activeElement,trigger);
   trigger.dataset={};

@@ -6,7 +6,7 @@
 .flow-card { display: flex; flex-direction: column; gap: 16px; padding: 24px; max-height: min(calc(100dvh - 48px), var(--dialog-viewport-height, 100dvh)); min-height: 0; }
 .flow-header { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
 .flow-header h2 { flex: 1; min-width: 0; margin: 0; font-size: 24px; line-height: 29px; letter-spacing: -.5px; font-weight: 700; }
-.flow-icon { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 12px; background: var(--ui-subtle); flex-shrink: 0; }
+.flow-icon { display: flex; align-items: center; justify-content: center; width: var(--flow-tile); height: var(--flow-tile); border-radius: 10px; background: var(--ui-subtle); flex-shrink: 0; }
 .flow-icon img { display: block; }
 .flow-icon-success { background: #e8f7ef; }
 .flow-icon-error { background: #ffeae9; }
@@ -46,15 +46,14 @@
 .flow-documents h3 { font-size: 18px; line-height: 24px; margin: 20px 0 12px; }
 .flow-documents p + p { margin-top: 12px; }
 body:has(dialog.public-dialog[open]) { overflow: hidden; }
-.public-dialog :focus-visible { outline: 2px solid var(--ui-link); outline-offset: -2px; }
+.public-dialog :is(a,button,input[type=checkbox],summary):focus-visible { outline: revert; outline-offset: -2px; }
 :is(.flow-field, .home-help-field) :is(input, textarea):focus { outline: none; border-color: var(--ui-link); box-shadow: inset 0 0 0 1px var(--ui-link); }
 :is(.flow-field, .home-help-field) input[aria-invalid=true] { border-color: var(--ui-error); }
 :is(.flow-field, .home-help-field) input[aria-invalid=true]:focus { box-shadow: inset 0 0 0 1px var(--ui-error); }
 @keyframes flow-spin { to { transform: rotate(360deg); } }
 @media (min-width: 621px) and (max-width: 1100px) { .public-dialog.address-entry, .public-dialog.result-dialog { width: min(560px, calc(100% - 48px)); } }
 @media (max-width: 620px) {
-  .public-dialog { position: fixed; inset: auto 0 var(--dialog-viewport-bottom, 0px); width: 100%; margin: 0; max-height: min(calc(100dvh - 24px), var(--dialog-viewport-height, 100dvh)); border-radius: 24px 24px 0 0; }
-  .flow-card { padding: 20px 20px max(20px, env(safe-area-inset-bottom)); max-height: min(calc(100dvh - 24px), var(--dialog-viewport-height, 100dvh)); }
+  .public-dialog { width: 100%; margin: 0; border-radius: 24px 24px 0 0; }
 }
 @media (forced-colors: active) {
   :is(.flow-field, .home-help-field) :is(input, textarea):focus { outline: 2px solid Highlight; outline-offset: -2px; }
@@ -63,12 +62,169 @@ body:has(dialog.public-dialog[open]) { overflow: hidden; }
 @media (max-width: 620px) {
   .public-dialog.search-panel {
     --search-height: min(calc(100dvh - 12px), var(--dialog-viewport-height, calc(100dvh - 12px)));
-    inset: auto 0 var(--dialog-viewport-bottom, 0px);
     max-height: var(--search-height);
     width: 100%;
     margin: 0;
     border-radius: 22px 22px 0 0;
     overscroll-behavior: contain;
   }
-  .search-panel .flow-header h2 { font-size: 20px; line-height: 25px; }
+}
+
+/* One touch target, with an inset surface and a smaller visible glyph. */
+:root {
+  --flow-title-size: 20px;
+  --flow-title-line: 26px;
+  --flow-glyph: 20px;
+  --flow-tile: 36px;
+  --flow-gap: 16px;
+  --flow-note-size: 14px;
+  --flow-note-line: 20px;
+  --flow-switch-size: 14px;
+  --flow-switch-line: 20px;
+}
+.public-dialog .flow-header h2, .movix-page .movix-detail header h2, .tariff-detail .tariff-payments-header h2 {
+  font-size: var(--flow-title-size);
+  line-height: var(--flow-title-line);
+  letter-spacing: -.02em;
+  overflow-wrap: anywhere;
+}
+.flow-icon img { width: var(--flow-glyph); height: var(--flow-glyph); }
+dialog :is(.flow-close,.tariff-payment-close,.movix-close,.dialog-close,.gh-menu-close) {
+  display: grid;
+  place-items: center;
+  flex: none;
+  padding: 0;
+  border: none;
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  cursor: pointer;
+}
+dialog :is(.flow-close,.tariff-payment-close,.movix-close,.dialog-close,.gh-menu-close)::before {
+  content: '';
+  grid-area: 1 / 1;
+  width: var(--flow-tile);
+  height: var(--flow-tile);
+  background: var(--ui-subtle);
+  border-radius: 10px;
+}
+dialog :is(.flow-close,.tariff-payment-close,.movix-close,.dialog-close,.gh-menu-close)::after {
+  content: '';
+  grid-area: 1 / 1;
+  width: var(--flow-glyph);
+  height: var(--flow-glyph);
+  background: linear-gradient(45deg, transparent calc(50% - .9px), currentColor 50%, transparent calc(50% + .9px)),
+    linear-gradient(-45deg, transparent calc(50% - .9px), currentColor 50%, transparent calc(50% + .9px));
+  color: var(--ui-text);
+}
+dialog :is(.flow-close,.tariff-payment-close,.gh-menu-close) img { display: none; }
+@media (hover: hover) {
+  dialog :is(.flow-close,.tariff-payment-close,.movix-close,.dialog-close,.gh-menu-close):hover::before { background: #dcedf8; }
+}
+@media (forced-colors: none) {
+  :is(h1,h2,h3,h4,h5,h6,article,section,div,p)[tabindex="-1"]:not([role="button"],[role="link"],[role="region"],[contenteditable]):focus {
+    outline: none !important;
+  }
+}
+.flow-scroll { margin-right: -10px; padding-right: 10px; }
+.flow-card .flow-header { gap: var(--flow-gap); }
+.flow-card .flow-small:not([data-consent-hint]) { font-size: 16px; line-height: 24px; }
+.flow-card :is(.flow-consent p, .flow-error), .public-dialog .lead-form :is(.field-error, [data-lead-result][data-state=error]) {
+  font-size: var(--flow-note-size);
+  line-height: var(--flow-note-line);
+}
+.public-dialog :is(.flow-button, .button, .secondary-button) { font-size: 15px; line-height: 20px; }
+.public-dialog .result-address-summary p { font-size: 16px; line-height: 24px; }
+.phone-control { position: relative; min-width: 0; width: 100%; }
+.phone-control input[type=tel], .phone-control .phone-mask {
+  box-sizing: border-box;
+  width: 100%;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  line-height: 24px;
+  letter-spacing: normal;
+  padding: 11px 44px 11px 12px;
+}
+.phone-control input[type=tel] { display: block; min-height: 48px; }
+.phone-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: var(--ui-muted);
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  white-space: pre;
+  border: 1px solid transparent;
+}
+.phone-mask span { visibility: hidden; }
+.phone-control input:placeholder-shown:focus { text-indent: 3.2ch; }
+.phone-control input:placeholder-shown:focus::placeholder { color: transparent; opacity: 0; }
+.phone-control input:placeholder-shown:not(:focus) + .phone-mask { visibility: hidden; }
+.phone-clear {
+  display: none;
+  position: absolute;
+  right: 2px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 10px;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.phone-control:focus-within input:enabled ~ .phone-clear:not([hidden]) { display: grid; place-items: center; }
+.phone-clear::after, .phone-clear::before {
+  content: '';
+  grid-area: 1 / 1;
+  width: 16px;
+  height: 1.5px;
+  background: var(--ui-secondary);
+  transform: rotate(45deg);
+}
+.phone-clear::after { transform: rotate(-45deg); }
+@media (prefers-reduced-motion: reduce) { .flow-spinner { animation: none; } }
+@media (forced-colors: active) {
+  dialog :is(.flow-close,.tariff-payment-close,.movix-close,.dialog-close,.gh-menu-close)::after,
+  .phone-clear::after, .phone-clear::before { forced-color-adjust: none; color: ButtonText; }
+  .phone-clear::after, .phone-clear::before { background: ButtonText; }
+}
+@media (max-width: 620px) {
+  :root {
+    --flow-title-size: 18px;
+    --flow-title-line: 24px;
+    --flow-glyph: 18px;
+    --flow-tile: 32px;
+    --flow-gap: 12px;
+    --flow-note-size: 13px;
+    --flow-note-line: 18px;
+    --flow-switch-size: 13px;
+    --flow-switch-line: 18px;
+  }
+  /* Use the top of the visual viewport as the only origin for bottom sheets.
+     A bottom inset relative to innerHeight can count Chrome's toolbar twice. */
+  .public-dialog, .public-dialog.search-panel {
+    inset: var(--dialog-viewport-top, 0px) 0 auto;
+    transform: translateY(calc(var(--dialog-viewport-size, 100dvh) - 100%));
+    max-height: var(--dialog-viewport-height, calc(100dvh - 16px));
+  }
+  .public-dialog .flow-card {
+    padding: 6px 16px max(16px, env(safe-area-inset-bottom));
+    gap: 6px;
+    max-height: inherit;
+  }
+  .flow-card .flow-header { margin-right: -4px; }
+  .public-dialog .flow-card .flow-small:not([data-consent-hint]), .flow-card .flow-body > p:not(.flow-error) {
+    font-size: 14px; line-height: 20px;
+  }
+  .public-dialog .result-address-summary p { line-height: 22px; }
+  .public-dialog .flow-field { gap: 6px; }
+  .public-dialog .flow-body, .public-dialog .flow-scroll { gap: var(--flow-gap); }
+  .public-dialog .callback-audience { min-height: 52px; padding: 3px; }
+  .public-dialog .callback-audience button { min-height: 44px; }
+  .callback-form .flow-field + [data-callback-question-toggle] { margin-block: -10px; }
 }

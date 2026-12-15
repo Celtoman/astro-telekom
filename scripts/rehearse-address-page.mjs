@@ -34,7 +34,9 @@ try {
   db = new PrismaService(); await db.onModuleInit();
   const site = await db.site.findUniqueOrThrow({ where: { slug: 'domru-site' } });
   const templateQuery = () => db.pageTemplate.findUniqueOrThrow({ where: { siteId_kind: { siteId: site.id, kind: 'CITY_ADDRESS_CHECK' } }, include: { blocks: { orderBy: { position: 'asc' } } } });
-  assert.equal(addressPageFromTemplate(await templateQuery()).blocks.length, 8, 'fresh seed initializes ADDRESS');
+  const fresh = await templateQuery();
+  assert.equal(addressPageFromTemplate(fresh).blocks.length, 8, 'fresh seed initializes ADDRESS');
+  assert.deepEqual(fresh.blocks.map(({ blockType, data }) => ({ blockType, data })), addressPageDefaultBlocks());
   // Recreate the exact pre-rollout shape without changing HOME or historical publication.
   await db.page.deleteMany({ where: { siteId: site.id, slug: ADDRESS_PAGE_SLUG } });
   await db.pageTemplate.deleteMany({ where: { siteId: site.id, kind: 'CITY_ADDRESS_CHECK' } });
@@ -45,7 +47,10 @@ try {
   const other = await db.provider.create({ data: { name: 'Other', slug: 'other', sites: { create: { name: 'Other', slug: 'other-site' } } }, include: { sites: true } });
   checked(apply());
   const template = await templateQuery(); assert.equal(addressPageFromTemplate(template).blocks.length, 8);
-  assert.deepEqual(template.blocks.map(({ blockType, data }) => ({ blockType, data })), addressPageDefaultBlocks());
+  // Replaying 0064 must restore the original label, even after the seed copy changes.
+  const historical = addressPageDefaultBlocks();
+  historical.find(block => block.blockType === 'address.help').data.phoneLabel = 'Телефон для обратного звонка';
+  assert.deepEqual(template.blocks.map(({ blockType, data }) => ({ blockType, data })), historical);
   assert.equal(await db.page.count({ where: { siteId: site.id, type: 'ADDRESS_CHECK', slug: ADDRESS_PAGE_SLUG, templateId: template.id } }), cityCount);
   assert.equal(await db.pageTemplate.count({ where: { siteId: other.sites[0].id } }), 0);
   assert.deepEqual(json(await db.pageTemplate.findMany({ where: { siteId: site.id, kind: { not: 'CITY_ADDRESS_CHECK' } }, include: { blocks: true }, orderBy: { id: 'asc' } })), existing);

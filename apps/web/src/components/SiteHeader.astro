@@ -48,7 +48,7 @@ const navigation = [
 </header>
 <CityPicker {cities} current={activeCity} />
 <dialog id="site-menu" class="header-dialog menu-dialog" data-header-menu aria-labelledby="site-menu-title">
-  <button type="button" class="dialog-close" data-header-dialog-close aria-label="Закрыть меню">×</button>
+  <button type="button" class="dialog-close" data-header-dialog-close aria-label="Закрыть меню"></button>
   <h2 id="site-menu-title">Меню</h2>
   <nav class="menu-nav" aria-label="Мобильная навигация">
     {navigation.map((item) => item.href ? <a href={item.href} data-city-context-anchor={item.anchor || undefined}>{item.label}</a> : <button type="button" data-city-choice-trigger data-city-choice-anchor={item.anchor} data-city-context-anchor={item.anchor || undefined} aria-haspopup="dialog">{item.label}</button>)}
@@ -90,7 +90,7 @@ const navigation = [
   .header-dialog p { color: #526071; font-size: 14px; line-height: 20px; }
   .header-dialog label { display: block; margin: 16px 0 8px; font-size: 14px; font-weight: 600; }
   .header-dialog input { width: 100%; min-height: 48px; padding: 12px 16px; border: 1px solid #dcecf7; border-radius: 14px; font: inherit; }
-  .dialog-close { position: absolute; right: 16px; top: 16px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #f0f3f6; font-size: 26px; }
+  .dialog-close { position: absolute; right: 12px; top: 8px; }
   .city-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 0; margin: 20px 0; list-style: none; }
   .city-options a { display: flex; flex-direction: column; justify-content: center; min-height: 60px; gap: 4px; border-radius: 12px; padding: 8px 12px; text-decoration: none; overflow-wrap: anywhere; }
   .city-options a:hover { background: #eaf7ff; }

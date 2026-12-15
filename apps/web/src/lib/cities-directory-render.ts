@@ -36,7 +36,7 @@ export function renderCitiesDirectory({ cities, interactive = true, asset = path
     </section>`).join('')}</div>
     <section class="cities-directory-empty" data-directory-empty${cities.length ? ' hidden' : ''} aria-labelledby="cities-directory-empty-title">
       <h2 id="cities-directory-empty-title">Город не найден</h2>
-      <p>Проверьте название города или попробуйте найти его регион. Отсутствие в каталоге не подтверждает отсутствие сети.</p>
+      <p>Проверьте название города или укажите регион. Если города нет в списке, проверьте возможность подключения по адресу.</p>
       <button type="button" data-directory-reset hidden${interactive ? '' : ' disabled'}>Показать все города</button>
     </section>
   </article>`;

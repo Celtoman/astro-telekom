@@ -1,3 +1,5 @@
+import { dialogViewport, scrollCorrection } from './dialog-viewport.mjs';
+
 export function initializePublicDialogs() {
   if (document.documentElement.dataset.publicDialogsReady) return;
   document.documentElement.dataset.publicDialogsReady = 'true';
@@ -17,27 +19,44 @@ export function initializePublicDialogs() {
     dialog.addEventListener('click', event => { if (event.target === dialog) { const box = dialog.getBoundingClientRect(); if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) { if (!back(dialog)) dialog.close(); } } });
   };
   let frame = 0;
-  const resize = () => {
+  let previousHeight;
+  const resize = (event) => {
     if (!window.visualViewport) return;
     cancelAnimationFrame(frame);
     frame = requestAnimationFrame(() => {
-      const { height, offsetTop } = window.visualViewport;
-      for (const dialog of document.querySelectorAll('.public-dialog')) {
-        dialog.style.setProperty('--dialog-viewport-height', `${Math.max(0, height - 16)}px`);
-        dialog.style.setProperty('--dialog-viewport-top', `${offsetTop}px`);
-        dialog.style.setProperty('--dialog-viewport-bottom', `${Math.max(0, window.innerHeight - height - offsetTop)}px`);
-      }
+      const area = dialogViewport(window.visualViewport, window.innerHeight);
+      if (!area) return;
+      const style = document.documentElement.style;
+      style.setProperty('--dialog-viewport-top', area.top + 'px');
+      style.setProperty('--dialog-viewport-size', area.height + 'px');
+      style.setProperty('--dialog-viewport-height', Math.max(0, area.height - 16) + 'px');
+      style.setProperty('--dialog-viewport-bottom', area.bottom + 'px');
+      const changed = area.height !== previousHeight;
+      previousHeight = area.height;
+      if (!changed && event?.type === 'scroll') return;
       const active = document.activeElement;
-      if (active?.closest('.search-panel')) return;
-      if (active?.matches('dialog.public-dialog[open] :is(input:not([type=checkbox]), textarea)')) {
-        active.scrollIntoView({ block: 'nearest' });
-        if (active.getAttribute('aria-invalid') === 'true') {
-          document.getElementById(active.getAttribute('aria-describedby'))?.scrollIntoView({ block: 'nearest' });
-        }
-      }
+      if (!active?.matches('input:not([type=checkbox]), textarea') || active.closest('.search-panel')) return;
+      const field = active.closest('.flow-field, .home-help-field');
+      if (!field) return;
+      const scroll = field.closest('.flow-scroll');
+      const bounds = scroll?.getBoundingClientRect();
+      const top = Math.max(area.top, bounds?.top ?? area.top);
+      const bottom = Math.min(area.top + area.height, bounds?.bottom ?? Infinity);
+      const group = field.getBoundingClientRect();
+      const target = group.height > bottom - top - 16 ? active.getBoundingClientRect() : group;
+      const delta = scrollCorrection(top, bottom, target.top, target.bottom);
+      if (scroll) scroll.scrollTop += delta;
+      else if (delta && !field.closest('dialog')) window.scrollBy(0, delta);
     });
   };
-  window.visualViewport?.addEventListener('resize', resize); window.visualViewport?.addEventListener('scroll', resize); resize();
+  window.visualViewport?.addEventListener('resize', resize);
+  window.visualViewport?.addEventListener('scroll', resize);
+  window.addEventListener?.('resize', resize);
+  document.addEventListener('focusin', resize);
+  document.addEventListener('toggle', event => {
+    if (event.target.matches?.('dialog[open]')) resize();
+  }, true);
+  resize();
   document.addEventListener('click', event => {
     const target = event.target instanceof Element ? event.target.closest('[data-modal-close], [data-legal-document], [data-legal-back]') : null;
     let dialog = target?.closest('dialog.public-dialog');

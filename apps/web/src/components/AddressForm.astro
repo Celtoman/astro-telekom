@@ -126,6 +126,7 @@ const EntryContainer = presentation === 'dialog' ? 'dialog' : 'section';
             aria-controls={`address-suggestions-${formId}`}
             placeholder={addressPlaceholder?.includes('квартир') ? 'Город, улица, дом' : addressPlaceholder || 'Город, улица, дом'}
           />
+          <span aria-hidden="true" class="suggest-spinner" data-suggest-spinner hidden></span>
           <button type="button" class="address-clear" data-address-clear aria-label="Очистить адрес" hidden><img src={publicAsset('/images/figma/search-clear.svg')} width="16" height="16" alt="" /></button>
           <div
             id={`address-suggestions-${formId}`}
@@ -136,7 +137,7 @@ const EntryContainer = presentation === 'dialog' ? 'dialog' : 'section';
             hidden
           ></div>
         </div>
-        <p class="address-hint" id={`address-hint-${formId}`} aria-live="polite"><span class="address-checkmark" aria-hidden="true">✓</span><span data-address-hint>Начните вводить город и адрес, затем выберите подходящий вариант.</span></p>
+        <p class="address-hint" id={`address-hint-${formId}`} aria-live="polite"><span data-address-hint>Начните вводить город и адрес, затем выберите подходящий вариант.</span></p>
         <button type="button" class="flow-text-action" data-suggest-retry hidden>Повторить</button>
         <button class="button" type="submit" data-submit data-submit-label={checkButtonText ?? (variant === 'hero' ? 'Проверить' : 'Проверить адрес')} disabled>{checkButtonText ?? (variant === 'hero' ? 'Проверить' : 'Проверить адрес')}</button>
         <p class="form-result" data-form-result role="status"></p>
@@ -159,7 +160,7 @@ const EntryContainer = presentation === 'dialog' ? 'dialog' : 'section';
           <form class="lead-form" data-lead-form data-consent-version={consentVersion} novalidate>
           <div class="flow-body">
           <div class="result-address-summary"><p data-result-address></p><button class="flow-text-action" type="button" data-change-address>Изменить адрес</button></div>
-          <p>Подключение доступно по вашему адресу. Оставьте телефон — специалист позвонит и поможет выбрать тариф.</p>
+          <p data-connection-intro>Пожалуйста, оставьте телефон. Специалист перезвонит и поможет выбрать тариф.</p>
           <div class="tariff-summary" data-result-tariff hidden>
             <span>Выбранный тариф</span>
             <strong data-result-tariff-name></strong>
@@ -167,7 +168,7 @@ const EntryContainer = presentation === 'dialog' ? 'dialog' : 'section';
             <ul data-result-tariff-components></ul>
           </div>
           <div class="flow-field">
-            <label for={`phone-${formId}`}>Телефон</label>
+            <label for={`phone-${formId}`}>Телефон *</label>
             <input
               id={`phone-${formId}`}
               data-phone-input
@@ -183,33 +184,33 @@ const EntryContainer = presentation === 'dialog' ? 'dialog' : 'section';
           </div>
           </div>
           <div class="flow-footer">
-            <div class="flow-consent"><label><input type="checkbox" data-lead-consent aria-label="Даю согласие на обработку персональных данных" required /></label><p>Даю <a href="/soglasie-na-obrabotku-personalnyh-dannyh" data-legal-document="PERSONAL_DATA_CONSENT">согласие на обработку персональных данных</a> и подтверждаю ознакомление с <a href="/politika-konfidencialnosti" data-legal-document="PRIVACY">политикой конфиденциальности</a>.</p></div>
-            <p class="flow-small" data-consent-hint>Для отправки заявки подтвердите согласие.</p>
+            <div class="flow-consent"><label><input type="checkbox" data-lead-consent aria-describedby={"consent-" + formId} aria-label="Даю согласие на обработку персональных данных" required /></label><p>Даю <a href="/soglasie-na-obrabotku-personalnyh-dannyh" data-legal-document="PERSONAL_DATA_CONSENT">согласие на обработку персональных данных</a> и подтверждаю ознакомление с <a href="/politika-konfidencialnosti" data-legal-document="PRIVACY">политикой конфиденциальности</a>.</p></div>
+            <p id={"consent-" + formId} class="flow-error" data-consent-hint role="alert" hidden></p>
             <button class="flow-button" type="submit" data-lead-submit><span data-lead-submit-label>Оставить заявку</span><span class="flow-spinner" data-lead-spinner aria-hidden="true" hidden></span></button>
             <p data-lead-result role="status" aria-live="polite"></p>
           </div>
           </form>
         </div>
         <section class="lead-success flow-body" data-lead-success hidden>
-          <p class="flow-small">Специалист позвонит на указанный номер и уточнит детали подключения.</p>
+          <p class="flow-small">Спасибо за обращение! Специалист перезвонит и уточнит детали подключения.</p>
           <button class="button" type="button" data-lead-success-close>Закрыть</button>
         </section>
       </section>
 
       <section data-business-outcome="ALTERNATIVES_AVAILABLE" class="flow-scroll" hidden>
-        <div class="result-address-summary"><p data-result-address></p><button class="flow-text-action" type="button" data-change-address>Изменить адрес</button></div><p>По этому адресу доступны другие провайдеры. Вы можете сравнить их тарифы на Tarifnik.ru.</p>
+        <div class="result-address-summary"><p data-result-address></p><button class="flow-text-action" type="button" data-change-address>Изменить адрес</button></div><p>В вашем доме доступны другие провайдеры. Сравните их тарифы и выберите подходящий.</p>
         <ul class="provider-list" data-provider-list></ul>
         <a class="button" data-provider-action target="_blank" rel={PARTNER_REL}>Посмотреть тарифы</a><p class="flow-small">Откроется сайт Tarifnik.ru</p>
         <button class="flow-text-action" type="button" data-change-address>Проверить другой адрес</button>
       </section>
 
       <section data-business-outcome="NO_PROVIDERS" class="flow-scroll" hidden>
-        <div class="result-address-summary"><p data-result-address></p><button class="flow-text-action" type="button" data-change-address>Изменить адрес</button></div><p>По этому адресу пока нет доступных провайдеров. Проверьте другой адрес или повторите проверку позже.</p>
+        <div class="result-address-summary"><p data-result-address></p><button class="flow-text-action" type="button" data-change-address>Изменить адрес</button></div><p>Уточните адрес или повторите проверку позже.</p>
         <button class="flow-text-action" type="button" data-change-address>Проверить другой адрес</button>
       </section>
 
       <section data-technical-error class="flow-scroll" hidden>
-        <p data-technical-message>Попробуйте еще раз.</p>
+        <p data-technical-message>Пожалуйста, повторите попытку через несколько минут.</p>
         <div class="dialog-actions">
           <button class="button" type="button" data-retry-check>Повторить</button>
           <button class="flow-text-action" type="button" data-change-address>Изменить адрес</button>
@@ -240,9 +241,6 @@ const EntryContainer = presentation === 'dialog' ? 'dialog' : 'section';
   .consent-copy a { color: inherit; text-underline-offset: 2px; }
   .field-error { margin: -4px 0 0; color: #b42318; font-size: 14px; }
   .address-hint[data-state='error'], [data-lead-result][data-state='error'] { color: #b42318; }
-  .address-hint[data-state='success'] { color: #176b45; }
-  .address-checkmark { display: none; margin-inline-end: 6px; }
-  .address-form:has(input[data-confirmed=true]) .address-hint:not([data-state="loading"]) .address-checkmark { display: inline; }
   .address-suggestions { position: absolute; z-index: 20; inset: calc(100% + 8px) 0 auto; display: grid; max-height: var(--suggestions-height, 300px); gap: 0; overflow-y: auto; overscroll-behavior: contain; border: 1px solid #e2e5eb; border-radius: 16px; padding: 6px; background: #fff; box-shadow: 0 12px 28px rgb(21 40 66 / 14%); }
   .address-suggestions[data-above] { inset: auto 0 calc(100% + 8px); }
   .address-suggestions[hidden], [hidden] { display: none !important; }
@@ -258,7 +256,7 @@ const EntryContainer = presentation === 'dialog' ? 'dialog' : 'section';
   .secondary-button { color: #18202a; background: #eef2f6; }
   button:disabled { cursor: not-allowed; opacity: .45; }
   .bot-field { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .lead-form { display: flex; flex-direction: column; gap: 16px; }
+  .lead-form { display: flex; flex-direction: column; gap: var(--flow-gap); }
   .result-dialog .button, .entry-dialog .button { width: 100%; }
   .lead-form .field-error, [data-lead-result][data-state=error] { color: #b42318; font-size: 14px; line-height: 20px; }
   .tariff-summary { display: grid; gap: 4px; padding: 12px; border-radius: 10px; background: #eef8ff; }
@@ -290,7 +288,7 @@ const EntryContainer = presentation === 'dialog' ? 'dialog' : 'section';
   .hero-address .form-result:empty { display: none; }
   .hero-address [data-submit] { grid-row: 1; width: 200px; min-width: 0; padding: 14px 24px; font-size: 14px; font-weight: 600; line-height: 20px; background: #e0231e; }
   .hero-address [data-submit]:hover { background: #c61e1a; }
-  .address-form input[name=address][data-confirmed=true] { border-color: #2e8b63; }
+  [data-lead-result]:empty { display: none; }
   .address-form input[name=address]:focus { outline: none; border-color: var(--ui-link); box-shadow: inset 0 0 0 1px var(--ui-link); }
   .address-form input[name=address][aria-invalid=true] { border-color: var(--ui-error); }
   .address-form input[name=address][aria-invalid=true]:focus { box-shadow: inset 0 0 0 1px var(--ui-error); }
@@ -314,12 +312,11 @@ const EntryContainer = presentation === 'dialog' ? 'dialog' : 'section';
   .address-selection [role=status]:empty { display: none; }
   .address-selection [role=status] { font-size: 14px; color: #526071; }
   .address-form .address-hint { overflow-wrap: anywhere; }
-  @media (min-width: 621px) {
-    .embedded .address-form > .address-hint[data-state=searching] {
-      position: absolute; z-index: 20; top: calc(100% + 8px); left: 0;
-      padding: 8px 14px; border-radius: 12px; background: white; box-shadow: 0 4px 16px rgb(21 40 66 / 10%);
-    }
-  }
+  .address-form .address-hint:is(:not([data-state]), [data-state="success"], [data-state="searching"]) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); padding: 0; }
+  .suggest-spinner { position: absolute; top: 16px; right: 48px; width: 16px; height: 16px; border: 2px solid #dcecf7; border-top-color: #1769aa; border-radius: 50%; pointer-events: none; }
+  .address-field:has(.suggest-spinner:not([hidden])) input[name=address] { padding-right: 72px; }
+  @media (prefers-reduced-motion: no-preference) { .suggest-spinner { animation: suggest-spin .8s linear infinite; } }
+  @keyframes suggest-spin { to { transform: rotate(360deg); } }
   @media (max-width: 620px) {
     .embedded[data-address-check-ready] .address-form > .address-field { display: none; }
     .embedded[data-address-check-ready] .address-form > label { cursor: pointer; }
@@ -329,7 +326,7 @@ const EntryContainer = presentation === 'dialog' ? 'dialog' : 'section';
     }
     .address-open img { flex: none; }
     .address-open span { overflow-wrap: anywhere; }
-    .embedded[data-address-check-ready] .address-open[data-confirmed=true] { color: #18202a; border-color: #2e8b63; }
+    .embedded[data-address-check-ready] .address-open[data-confirmed=true] { color: #18202a; }
     .embedded .address-form:has(.address-open[data-confirmed=true]) > .address-hint[data-state=success] { display: none; }
     .embedded .address-form > label { grid-row: 1; }
   }

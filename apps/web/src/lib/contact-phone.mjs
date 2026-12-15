@@ -1,109 +1,192 @@
-import { formatRussianPhone, hasInvalidRussianMobilePrefix, normalizeRussianPhone } from './address-check-flow.mjs';
+import { normalizeRussianPhone } from './address-check-flow.mjs';
+import { mask, emptyPhone, displayPhone, caretAt, editPhone } from './contact-phone-model.mjs';
 
-const countryCode = '+7';
-const digitLimit = 10;
-const digitsOnly = value => String(value ?? '').replace(/\D/g, '');
+const phones = new WeakMap();
 
-function nationalDigits(value) {
-  const digits = digitsOnly(value);
-  return value.trimStart().startsWith(countryCode) || /^[78]\d{10,}$/.test(digits)
-    ? digits.slice(1) : digits;
+// The remaining underscores are decorative. They never enter copied text or a request.
+function attachMask(input, clear, leave) {
+  if (!input.parentElement) return;
+  const wrap = document.createElement('div');
+  wrap.className = 'phone-control';
+  const suffix = document.createElement('span');
+  suffix.className = 'phone-mask';
+  suffix.setAttribute('aria-hidden', 'true');
+  const filled = document.createElement('span');
+  const tail = document.createTextNode('');
+  suffix.append(filled, tail);
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'phone-clear';
+  button.setAttribute('aria-label', 'Очистить телефон');
+  button.addEventListener('pointerdown', event => event.preventDefault());
+  button.addEventListener('click', () => {
+    input.focus({ preventScroll: true });
+    clear();
+  });
+  button.addEventListener('blur', leave);
+  input.before(wrap);
+  wrap.append(input, suffix, button);
+  input.placeholder = mask;
+  return () => {
+    filled.textContent = input.value;
+    tail.data = mask.slice(input.value.length);
+    button.hidden = !input.value || input.disabled;
+  };
 }
 
-function positionAfterDigits(value, count) {
-  if (!value) return 0;
-  let index = value.indexOf('(') + 1;
-  while (count > 0 && index < value.length) {
-    if (/\d/.test(value[index])) count--;
-    index++;
-  }
-  return index;
-}
-
-function showPhoneError(input, error, attempted = false) {
-  const value = input.value.trim();
-  const message = hasInvalidRussianMobilePrefix(value) ? 'После +7 номер должен начинаться с 9'
-    : attempted && !normalizeRussianPhone(value) ? 'Введите все 10 цифр после +7' : '';
+function showError(input, error, message) {
   input.setAttribute('aria-invalid', String(Boolean(message)));
   if (message && error.textContent !== message) error.textContent = message;
   error.hidden = !message;
-  if (message && input.closest?.('dialog[open]')) error.scrollIntoView({ block: 'nearest' });
+  if (message && input.closest?.('dialog[open]')) error.scrollIntoView?.({block:'nearest'});
 }
 
 export function bindContactPhone(input, error, onEdit) {
-  const refresh = () => showPhoneError(input, error);
-  const changed = () => {
-    refresh();
-    onEdit(normalizeRussianPhone(input.value));
+  let state = emptyPhone, rejected = '', pending, composing = false;
+  const history = [], redo = [];
+  const draw = attachMask(input, () => {
+    change({ ...emptyPhone, cursor: 0 });
+  }, leave);
+  const validate = (checkLength = false) => {
+    const normalized = normalizeRussianPhone(input.value);
+    const message = rejected || (state.digits && state.digits[0] !== '9' ? 'После +7 введите 9.'
+      : checkLength && !normalized ? 'Введите номер телефона полностью.' : '');
+    showError(input, error, message);
+    return message ? null : normalized;
   };
-
-  function edit(type, text = '') {
-    const value = input.value;
-    if (input.selectionStart == null || input.selectionEnd == null) return false;
-    if (value && !value.startsWith('+7 (')) return false;
-    const digits = nationalDigits(value);
-    const start = input.selectionStart;
-    const end = input.selectionEnd;
-    let left = Math.max(0, digitsOnly(value.slice(0, start)).length - 1);
-    let right = Math.max(0, digitsOnly(value.slice(0, end)).length - 1);
-    const deleting = type.startsWith('delete');
-
-    if (deleting && left === right && start === end) {
-      if (type === 'deleteContentBackward') left = Math.max(0, left - 1);
-      else right = Math.min(digits.length, right + 1);
-    }
-    const fullNumber = !digits || (left === 0 && right === digits.length);
-    if (!deleting && fullNumber && /^\s*\+(?!7)/.test(text)) return false;
-    const rawDigits = digitsOnly(text);
-    if (!deleting && !rawDigits) return true;
-    const wholeContact = fullNumber && (type === 'insertFromPaste' || text.trimStart().startsWith('+') || rawDigits.length > digitLimit);
-    const available = digitLimit - digits.length + right - left;
-    const inserted = (wholeContact ? nationalDigits(text) : rawDigits).slice(0, available);
-    const next = digits.slice(0, left) + inserted + digits.slice(right);
-    input.value = next ? formatRussianPhone(countryCode + next) : '';
-    const caret = positionAfterDigits(input.value, left + inserted.length);
-    input.setSelectionRange(caret, caret);
-    changed();
-    return true;
-  }
-
-  input.addEventListener('beforeinput', event => {
-    if (event.isComposing || !event.cancelable) return;
-    if ((event.inputType === 'insertText' && event.data != null)
-      || ['deleteContentBackward', 'deleteContentForward'].includes(event.inputType)) {
-      if (edit(event.inputType, event.data ?? '')) event.preventDefault();
-    }
-  });
-  input.addEventListener('paste', event => {
-    const text = event.clipboardData?.getData('text/plain');
-    if (text && edit('insertFromPaste', text)) event.preventDefault();
-  });
-  input.addEventListener('input', event => {
-    if (event.isComposing) return;
-    const value = input.value;
-    const caret = input.selectionStart;
-    const digits = nationalDigits(value).slice(0, digitLimit);
-    const foreign = /^\s*\+(?!7)/.test(value);
-    input.value = foreign ? formatRussianPhone(value) : digits ? formatRussianPhone(countryCode + digits) : '';
-    if (!foreign && caret != null && value.startsWith('+7 (')) {
-      const index = positionAfterDigits(input.value, Math.max(0, digitsOnly(value.slice(0, caret)).length - 1));
+  function render(cursor) {
+    input.value = displayPhone(state);
+    draw?.();
+    if (cursor != null && input.setSelectionRange) {
+      const index = caretAt(input.value, cursor);
       input.setSelectionRange(index, index);
     }
-    changed();
+  }
+  function change(next, remember = true) {
+    if (!next || next.error) {
+      render();
+      if (next?.error) { rejected = next.error; validate(); }
+      return;
+    }
+    if (remember) {
+      history.push(state);
+      if (history.length > 50) history.shift();
+      redo.length = 0;
+    }
+    state = next;
+    rejected = '';
+    render(next.cursor);
+    onEdit(validate());
+  }
+  function step(back) {
+    const stack = back ? history : redo;
+    if (!stack.length) return render();
+    (back ? redo : history).push(state);
+    change(stack.pop(), false);
+  }
+  function apply(action) {
+    if (action.type === 'historyUndo' || action.type === 'historyRedo') {
+      step(action.type === 'historyUndo');
+      return;
+    }
+    const next = editPhone(state, action);
+    change(next);
+    if (!next || next.error) input.setSelectionRange?.(action.start, action.end);
+  }
+  function replace() {
+    apply({type:'replace', text:input.value, start:0, end:displayPhone(state).length});
+  }
+  function refresh() {
+    if (input.value !== displayPhone(state)) replace();
+    else { draw?.(); validate(); }
+  }
+  refresh.reset = () => {
+    state = emptyPhone;
+    rejected = '';
+    pending = undefined;
+    history.length = redo.length = 0;
+    render();
+    validate();
+  };
+  phones.set(input, () => {
+    if (input.value !== displayPhone(state)) replace();
+    return validate(true);
   });
+
+  const selection = () => ({start:input.selectionStart ?? 0, end:input.selectionEnd ?? 0});
+  input.addEventListener('keydown', event => {
+    if (!(event.metaKey || event.ctrlKey) || event.altKey || event.isComposing) return;
+    const key = event.key.toLowerCase();
+    if (key !== 'z' && key !== 'y') return;
+    event.preventDefault();
+    step(key === 'z' && !event.shiftKey);
+  });
+  input.addEventListener('paste', event => {
+    if (!event.clipboardData || !event.cancelable) return;
+    event.preventDefault();
+    pending = undefined;
+    apply({...selection(), type:'insertFromPaste', text:event.clipboardData.getData('text/plain')});
+  });
+  input.addEventListener('beforeinput', event => {
+    pending = undefined;
+    if (event.isComposing || composing) return;
+    const type = event.inputType;
+    if (!['insertText','deleteContentBackward','deleteContentForward','historyUndo','historyRedo'].includes(type)) return;
+    const action = {...selection(), type, text:event.data ?? ''};
+    if (!event.cancelable || (type === 'insertText' && event.data == null)) {
+      pending = action;
+      return;
+    }
+    event.preventDefault();
+    apply(action);
+  });
+  input.addEventListener('compositionstart', () => { composing = true; pending = undefined; });
+  input.addEventListener('compositionend', () => {
+    composing = false;
+    if (input.value !== displayPhone(state)) replace();
+  });
+  input.addEventListener('input', event => {
+    if (event.isComposing || composing) return;
+    const action = pending;
+    pending = undefined;
+    if (action && (!event.inputType || action.type === event.inputType)) {
+      if (action.type === 'insertText' && !action.text) {
+        const length = input.value.length - displayPhone(state).length + action.end - action.start;
+        action.text = input.value.slice(action.start, action.start + Math.max(0, length));
+      }
+      apply(action);
+    } else if (input.value !== displayPhone(state)) replace();
+  });
+  function leave(event) {
+    if (event.relatedTarget && input.parentElement?.contains(event.relatedTarget)) return;
+    if (input.value !== displayPhone(state)) replace();
+    if (input.value || rejected) validate(true);
+  }
+  input.addEventListener('blur', leave);
+  if (input.value) replace();
+  else draw?.();
   return refresh;
 }
 
+export function bindConsent(consent) {
+  const hint = consent?.form?.querySelector('[data-consent-hint]');
+  if (!hint) return;
+  const clear = () => showError(consent, hint, '');
+  consent.addEventListener('change', clear);
+  consent.form.addEventListener('reset', clear);
+  return clear;
+}
+
 export function readLeadPhone(input, error, consent) {
-  const normalized = normalizeRussianPhone(input.value);
-  showPhoneError(input, error, true);
+  const normalized = phones.get(input)?.();
   if (!normalized) {
     input.focus();
     return null;
   }
   if (!consent.checked) {
+    const hint = consent.form?.querySelector('[data-consent-hint]');
+    if (hint) showError(consent, hint, 'Пожалуйста, подтвердите согласие.');
     consent.focus();
-    consent.reportValidity?.();
     return null;
   }
   return normalized;

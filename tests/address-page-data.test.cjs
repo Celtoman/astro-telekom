@@ -6,7 +6,12 @@ const { addressPageDefaultBlocks } = require('../apps/api/dist/address-page-defa
 test('ADDRESS migration contains the accepted editable payload with no temporary assets', () => {
   const sql = readFileSync('prisma/migrations/0064_address_page_composition/migration.sql', 'utf8');
   const payload = [...sql.matchAll(/\$address\$([\s\S]*?)\$address\$::jsonb/g)].map(m => JSON.parse(m[1]));
-  assert.deepEqual(payload, addressPageDefaultBlocks().map(b => b.data));
+  // Preserve the migration verbatim. Only approved fresh-install copy may differ.
+  const historical = payload;
+  const help = historical.find(data => 'phoneLabel' in data);
+  assert.equal(help.phoneLabel, 'Телефон для обратного звонка');
+  help.phoneLabel = 'Телефон *';
+  assert.deepEqual(historical, addressPageDefaultBlocks().map(b => b.data));
   assert.doesNotMatch(JSON.stringify(payload), /figma\.com\/api\/mcp/);
 });
 test('PostgreSQL ADDRESS rollout preserves authored data and publication and guards canonical collisions', { timeout: 240000 }, () => {

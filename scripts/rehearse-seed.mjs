@@ -142,7 +142,13 @@ try {
     catalog: { historical: true }, triggerEntity: 'site', triggerEntityId: site.id } });
   const restoredMovixSource = applyMovixMigration();
   assert.equal(restoredMovixSource.status, 0, restoredMovixSource.stderr);
-  assert.deepEqual((await db.page.findFirstOrThrow({ where: { siteId: site.id, type: 'EQUIPMENT_TV_BOX' } })).content, movixPage.content);
+  // A replay of 0084 restores its original copy. A fresh seed has the approved order text.
+  assert.equal(movixPage.content.order.intro, 'Перезвоним и ответим на ваши вопросы о приставке и условиях покупки.');
+  assert.equal(movixPage.content.order.confirmation, 'Спасибо за обращение! Специалист перезвонит и расскажет об условиях покупки приставки.');
+  const historicalMovix = structuredClone(movixPage.content);
+  historicalMovix.order.intro = 'Оставьте телефон. Уточним наличие и условия заказа выбранной приставки.';
+  historicalMovix.order.confirmation = 'Свяжемся с вами, чтобы уточнить наличие и условия заказа выбранной приставки.';
+  assert.deepEqual((await db.page.findFirstOrThrow({ where: { siteId: site.id, type: 'EQUIPMENT_TV_BOX' } })).content, historicalMovix);
   const migrated = await snapshot();
   const repeatedMovixMigration = applyMovixMigration();
   assert.equal(repeatedMovixMigration.status, 0, repeatedMovixMigration.stderr);

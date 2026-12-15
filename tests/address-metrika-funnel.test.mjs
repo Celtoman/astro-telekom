@@ -70,6 +70,7 @@ async function fixture(t, routes = {}) {
   const input = form.add('input[name="address"]'),
     list = form.add('[data-address-suggestions]');
   const submit = form.add('[data-submit]'), hint = form.add('[data-address-hint]');
+  form.add('[data-suggest-spinner]').hidden = true;
   const suggestRetry = form.add('[data-suggest-retry]');
   hint.parentElement = new Element();
   form.add('[data-form-result]');
@@ -97,6 +98,8 @@ async function fixture(t, routes = {}) {
     consent = lead.add('[data-lead-consent]');
   for (const selector of ['[data-phone-error]', '[data-lead-submit]', '[data-lead-submit-label]', '[data-lead-result]'])
     lead.add(selector);
+  consent.form = lead;
+  lead.add('[data-consent-hint]').hidden = true;
   lead.dataset.consentVersion = 'fixture';
   form.dataset = { apiUrl: 'https://fixture.invalid/api', siteSlug: 'fixture', citySlug: 'kazan', ...routes.pageContext };
   if (routes.quoteContextId) root.dataset.quoteContextId = routes.quoteContextId;
@@ -279,7 +282,7 @@ test('editing a slow address cancels the check and keeps the new hint despite a 
   input.dispatchEvent(new Event('input'));
   assert.equal(checkSignals[0].aborted, true);
   await finish(0, 'TARGET_AVAILABLE');
-  assert.equal(hint.textContent, 'Введите не менее трех символов.');
+  assert.equal(hint.textContent, '');
   assert.equal(submit.disabled, true);
   assert.equal(dialog.open, undefined);
   expectEvents('address_input_started', 'address_check_started', 'address_input_started');
@@ -368,7 +371,7 @@ test('a rejected house preserves the text and requires choosing another suggesti
   assert.equal(hint.textContent, waiting);
   checks[0]({ ok: false, status: 422 });
   await settle();
-  assert.equal(hint.textContent, 'Этот дом не удалось проверить. Выберите другой адрес из подсказок.');
+  assert.equal(hint.textContent, 'Не удалось проверить этот дом. Выберите другой вариант из списка.');
   assert.equal(input.value, 'Казань 15');
   assert.equal(input.getAttribute('aria-invalid'), 'true');
   assert.equal(form.querySelector('[data-submit]').disabled, true);
@@ -384,7 +387,7 @@ test('a rejected house preserves the text and requires choosing another suggesti
   submitted(form);
   assert.equal(addressRequests[1].address, 'Казань 16');
   await finish(1, 'NO_PROVIDERS');
-  assert.equal(dialog.querySelector('[data-result-heading]').textContent, 'Нет доступных провайдеров');
+  assert.equal(dialog.querySelector('[data-result-heading]').textContent, 'Провайдеры не найдены');
 });
 
 test('address funnel reports only the actions and the current visible branch; lead retries share one receipt', async (t) => {
@@ -600,7 +603,7 @@ for (const stage of ['headers', 'body']) {
     deadlines[0].expire();
     await settle();
     assert.equal(leads.length, 0);
-    assert.match(lead.querySelector('[data-lead-result]').textContent, /стоимость тарифа/);
+    assert.match(lead.querySelector('[data-lead-result]').textContent, /Не удалось рассчитать стоимость/);
     assert.equal(lead.querySelector('[data-lead-submit]').disabled, false);
     assert.equal(phone.disabled, false);
     assert.equal(phone.value.replace(/\D/g, ''), '79991234567');
@@ -636,7 +639,7 @@ test('configuration change during address quote cancels preparation and retries 
   updated(null);
   await settle();
   assert.equal(leads.length, 0);
-  assert.match(lead.querySelector('[data-lead-result]').textContent, /Настройки тарифа изменились/);
+  assert.match(lead.querySelector('[data-lead-result]').textContent, /Условия тарифа изменились/);
   assert.equal(phone.disabled, false);
   assert.equal(consent.checked, true);
   const configuration = { selection: { router: 'BUYOUT' }, fingerprint: 'new-selection' };
@@ -656,7 +659,7 @@ test('timeout while reading lead receipt keeps unknown confirmation and retries 
   await finish(0, 'TARGET_AVAILABLE');
   submitPhone(view);
   await settle();
-  assert.match(lead.querySelector('[data-lead-result]').textContent, /Подтверждение не получено/);
+  assert.match(lead.querySelector('[data-lead-result]').textContent, /Не удалось подтвердить отправку/);
   submitted(lead);
   await settle();
   assert.equal(leads.length, 2);
@@ -796,4 +799,90 @@ test('a failed suggestion request can be retried without retyping and respects R
   assert.equal(ctx.hint.parentElement.dataset.state, 'info');
   assert.match(ctx.hint.textContent, /не найден/);
   assert.equal(ctx.addressRequests.length, 0);
+});
+
+test('malformed suggestion data shows a retry instead of a false empty list', async t => {
+  const view = await timedFixture(t, { manual: true, suggest: () => response({}) });
+  view.input.value = 'Казань';
+  view.input.dispatchEvent(new Event('input'));
+  view.clock.tick(250);
+  await settle();
+  assert.equal(view.hint.textContent, 'Не удалось загрузить подсказки.');
+  assert.equal(view.form.querySelector('[data-suggest-retry]').hidden, false);
+});
+
+test('delayed suggestion spinner is tied to one query, never reappears after reset', async t => {
+  const request = deferred();
+  const view = await timedFixture(t, { manual: true, suggest: () => request.promise });
+  const {input, clock, form, hint} = view;
+  const spinner = form.querySelector('[data-suggest-spinner]');
+  const change = value => { input.value = value; input.dispatchEvent(new Event('input')); };
+  change('Ка');
+  assert.equal(hint.textContent, '');
+  change('Казань');
+  clock.tick(399);
+  assert.equal(spinner.hidden, true);
+  clock.tick(1);
+  assert.equal(spinner.hidden, false);
+  change('');
+  assert.equal(spinner.hidden, true);
+  request.resolve(response({suggestions: []}));
+  await settle();
+  assert.equal(hint.textContent, '');
+  change('Казань 15');
+  clock.tick(250); await settle(); clock.tick(200);
+  assert.equal(spinner.hidden, true);
+  assert.equal(hint.textContent, 'Адрес не найден. Проверьте город, улицу и номер дома.');
+});
+test('pending quote and failed quote cannot submit stale data, recovery needs an explicit submit', async t => {
+  const v = await timedFixture(t, {quoteContextId:'options', lead: () => response({ id:'receipt', subscriberMode:true })});
+  const {form, lead, finish, leads, window} = v;
+  form.dataset.tariffSlug = 'demo';
+  const update = (status,configuration = null) => window.dispatchEvent(new CustomEvent('tariff-quote-updated',{
+    detail:{dialogId:'options',tariffSlug:'demo',status,configuration},
+  }));
+  const label = lead.querySelector('[data-lead-submit-label]'), button = lead.querySelector('[data-lead-submit]');
+  let retries = 0;
+  window.addEventListener('tariff-quote-retry',()=>{retries++;update('loading');});
+  update('loading');
+  await finish(0,'TARGET_AVAILABLE');
+  assert.equal(label.textContent,'Пересчитываем…');
+  assert.equal(button.disabled,true);
+  submitPhone(v);
+  assert.equal(leads.length,0);
+  update('error');
+  assert.equal(button.disabled,false);
+  assert.equal(label.textContent,'Повторить расчёт');
+  submitted(lead);
+  assert.equal(retries,1);
+  assert.equal(leads.length,0);
+  update('ready',{selection:{},fingerprint:'new'});
+  assert.equal(button.disabled,false);
+  assert.equal(label.textContent,'Оставить заявку');
+  assert.equal(leads.length,0);
+  submitted(lead);submitted(lead);
+  await settle();
+  assert.equal(leads.length,1);
+  assert.equal(leads[0].configuration.fingerprint,'new');
+});
+test('consent hint appears only on submit, changing phone clears old rejection', async t => {
+  const v = await timedFixture(t,{lead:()=>({ok:false,json:async()=>({message:'internal server error'})})});
+  await v.finish(0,'TARGET_AVAILABLE');
+  const {phone,lead,consent,leads}=v;
+  const hint = lead.querySelector('[data-consent-hint]');
+  const result = lead.querySelector('[data-lead-result]');
+  assert.equal(hint.hidden,true);
+  phone.value='9123456789';phone.dispatchEvent(new Event('input'));
+  submitted(lead);
+  assert.equal(leads.length,0);
+  assert.equal(hint.hidden,false);
+  assert.equal(hint.textContent,'Пожалуйста, подтвердите согласие.');
+  consent.checked=true;consent.dispatchEvent(new Event('change'));
+  assert.equal(hint.hidden,true);
+  submitted(lead);await settle();
+  assert.equal(result.textContent,'Не удалось отправить заявку. Пожалуйста, попробуйте ещё раз.');
+  phone.value='912345678';phone.dispatchEvent(new Event('input'));
+  assert.equal(result.textContent,'');
+  submitted(lead);
+  assert.equal(leads.length,1);
 });

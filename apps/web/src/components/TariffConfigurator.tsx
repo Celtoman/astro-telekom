@@ -35,9 +35,9 @@ const oneTimeAmount = (totals: Payments['totals']) => totals.oneTime === null
   ? totals.knownOneTime ? `${rubles(totals.knownOneTime)} + уточняется` : 'Уточняется'
   : rubles(totals.oneTime);
 
-function publishQuote(dialogId: string, tariffSlug: string, quote: Quote | null) {
+function publishQuote(dialogId: string, tariffSlug: string, quote: Quote | null, status = quote ? 'ready' : 'loading') {
   const detail = {
-    dialogId, tariffSlug,
+    dialogId, tariffSlug, status,
     configuration: quote ? { selection: quote.selection, fingerprint: quote.fingerprint } : null,
     quote,
   };
@@ -85,6 +85,17 @@ export default function TariffConfigurator(props: Props) {
   const paymentOpener = useRef<HTMLButtonElement>(null);
   const generation = useRef(0);
   const changedOption = useRef<string | null>(null);
+
+  useEffect(() => {
+    const request = (event: Event) => {
+      if ((event as CustomEvent).detail?.dialogId !== quoteContextId) return;
+      setStatus('loading');
+      publishQuote(quoteContextId, tariffSlug, null);
+      setRetry(current => current + 1);
+    };
+    window.addEventListener('tariff-quote-retry', request);
+    return () => window.removeEventListener('tariff-quote-retry', request);
+  }, [quoteContextId, tariffSlug]);
 
   useEffect(() => {
     const root = panel.current?.closest('[data-tariff-detail]');
@@ -137,6 +148,7 @@ export default function TariffConfigurator(props: Props) {
       } catch {
         if (controller.signal.aborted || request !== generation.current) return;
         setStatus('error');
+        publishQuote(quoteContextId, tariffSlug, null, 'error');
       }
     };
     void getQuote();

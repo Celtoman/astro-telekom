@@ -28,7 +28,7 @@ const { content, phone, phoneHref, apiUrl, siteSlug, callbackWithinMinutes, call
   .home-help-phone strong { font-size: 24px; line-height: 29px; letter-spacing: -.5px; overflow-wrap: anywhere; }
   .home-help .home-help-footnote { display: flex; align-items: flex-start; gap: 8px; padding-top: 16px; font-size: 14px; line-height: 20px; }
   .home-help-footnote .home-static-icon { flex: 0 0 20px; width: 20px; height: 20px; }
-  .home-help form { display: flex; flex-direction: column; gap: 16px; width: 100%; margin: 0; }
+  .home-help form { display: flex; flex-direction: column; gap: var(--flow-gap); width: 100%; margin: 0; }
   .home-help-field { display: flex; flex-direction: column; gap: 8px; }
   .home-help-field label { font-size: 14px; font-weight: 600; line-height: 20px; }
   .home-help-field input { width: 100%; min-width: 0; min-height: 48px; padding: 12px; border: 1px solid #dcecf7; border-radius: 10px; background: #fff; color: #18202a; font: inherit; font-size: 16px; line-height: 24px; }
@@ -39,11 +39,11 @@ const { content, phone, phoneHref, apiUrl, siteSlug, callbackWithinMinutes, call
   .home-help-consent input { position: relative; z-index: 1; display: grid; place-content: center; appearance: none; width: 20px; height: 20px; margin: 0; border: 1px solid #dcecf7; border-radius: 4px; background: #fff; cursor: pointer; }
   .home-help-consent input:checked { border-color: #e0231e; background: #e0231e; }
   .home-help-consent input:checked::before { width: 10px; height: 6px; margin-top: -3px; border: solid #fff; border-width: 0 0 2px 2px; content: ''; transform: rotate(-45deg); }
-  .home-help .home-help-consent p { font-size: 12px; line-height: 18px; }
+  .home-help .home-help-consent p { font-size: var(--flow-note-size); line-height: var(--flow-note-line); }
   .home-help-consent a { position: relative; color: #1769aa; text-underline-offset: 2px; }
-  .home-help .home-action { width: 100%; }
+  .home-help .home-action { width: 100%; font-size: 15px; line-height: 20px; }
   .home-help .home-action:disabled { opacity: .45; cursor: default; }
-  .home-help .home-help-error { color: #a71916; font-size: 14px; line-height: 20px; }
+  .home-help .home-help-error { color: #a71916; font-size: var(--flow-note-size); line-height: var(--flow-note-line); }
   .home-help-bot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .home-help-success { display: flex; flex-direction: column; gap: 16px; }
   .home-help :is(a, button, input, [tabindex]):focus-visible { outline: 2px solid #1769aa; outline-offset: 2px; }

@@ -112,7 +112,7 @@ function renderDetails(c: MovixPageContent, o: Options) {
     const rows = [['Изображение', imageFormats], ['Звук', m.sound], ['Память', `${m.values.ram} оперативной, ${m.values.storage} встроенной`],
       ['Интерфейсы', interfaces], ['Разъёмы', m.ports], ['Питание', m.values.power], ['Система', m.values.os], ['Гарантия', m.values.warranty]];
     return `<dialog class="movix-detail" data-movix-detail="${key}" aria-labelledby="movix-detail-${key}-title">
-      <header><div><h2 id="movix-detail-${key}-title">${e(m.name)}</h2><p>${e(m.revision)}</p></div><form method="dialog"><button type="submit" class="movix-close" aria-label="Закрыть">×</button></form></header>
+      <header><div><h2 id="movix-detail-${key}-title">${e(m.name)}</h2><p>${e(m.revision)}</p></div><form method="dialog"><button type="submit" class="movix-close" aria-label="Закрыть"></button></form></header>
       <div class="movix-detail-body" tabindex="0" aria-label="Характеристики ${e(m.name)}"><div class="movix-detail-gallery">
         <figure><img data-movix-gallery-image src="${asset(o, m.gallery[0][0])}" width="264" height="168" alt="${e(m.gallery[0][1])}" loading="lazy"><figcaption>${e(m.gallery[0][1])}</figcaption></figure>
         ${m.gallery.length > 1 ? `<div class="movix-thumbnails">${m.gallery.map(([file, label], index) => `<button type="button" aria-pressed="${index === 0}" aria-label="${e(label)}" data-movix-gallery-src="${asset(o, file)}">${image(o, file, '', 42, 34)}</button>`).join('')}</div>` : ''}

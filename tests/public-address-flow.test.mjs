@@ -177,7 +177,7 @@ test('address component exposes one accessible autocomplete and separates busine
   assert.match(addressForm, /data-lead-consent/);
   assert.match(addressForm, /role="combobox"/);
   assert.match(addressForm, /placeholder="\+7 \(___\) ___-__-__"/);
-  assert.match(addressForm, /По этому адресу пока нет доступных провайдеров/);
+  assert.match(addressForm, /Уточните адрес или повторите проверку позже/);
   assert.match(addressForm, /href="\/politika-konfidencialnosti"/);
   assert.match(addressForm, /href="\/soglasie-na-obrabotku-personalnyh-dannyh"/);
   assert.match(addressForm, /data-lead-success/);
@@ -217,7 +217,7 @@ test('tariff form sends only a settled server quote fingerprint with its selecte
   assert.match(widget, /publishQuote\(quoteContextId, tariffSlug, null\)/);
   assert.match(addressClient, /detail\.dialogId !== quoteContextId/);
   assert.match(addressClient, /quoteTariffSlug === selectedTariffSlug/);
-  assert.match(addressClient, /Дождитесь пересчёта тарифа/);
+  assert.match(addressClient, /Пересчитываем…/);
   assert.match(addressClient, /configuration: configuration \|\| undefined/);
   assert.match(addressClient, /fetchTariffQuote\([^\n]+, \{\}, controller\.signal\)/);
   assert.match(widget, /fetchTariffQuote\([^\n]+, selection, controller\.signal\)/);

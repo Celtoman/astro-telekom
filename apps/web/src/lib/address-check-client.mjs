@@ -2,7 +2,8 @@ import { bindSuggestionLayout } from './address-suggestions-layout.mjs';
 import { fetchTariffQuote } from './tariff-quote-request.mjs';
 import { publicLinkRel } from './link-policy.mjs';
 import { formEpisode, trackGoal } from './metrika-events.mjs';
-import { bindContactPhone, readLeadPhone } from './contact-phone.mjs';
+import { checkFailed, quoteChanged, quoteFailed, readReceipt, retryMessage, submissionError } from './public-form-messages.mjs';
+import { bindConsent, bindContactPhone, readLeadPhone } from './contact-phone.mjs';
 import {
   createSubmissionKey,
   createLatestRequestGate,
@@ -46,14 +47,9 @@ function retryAfterSeconds(response) {
 }
 
 function suggestionErrorMessage(response) {
-  if (response.status === 429) {
-    const seconds = retryAfterSeconds(response);
-    return seconds
-      ? `Слишком много запросов. Повторите через ${seconds} сек.`
-      : 'Слишком много запросов. Подождите немного и продолжите ввод.';
-  }
-  if (response.status === 400) return 'Уточните город, улицу и дом.';
-  return 'Подсказки адреса временно недоступны. Введите адрес немного позже.';
+  if (response.status === 429) return retryMessage(retryAfterSeconds(response));
+  if (response.status === 400) return 'Адрес не найден. Проверьте город, улицу и номер дома.';
+  return 'Не удалось загрузить подсказки.';
 }
 
 function initializeRoot(root) {
@@ -85,14 +81,20 @@ function initializeRoot(root) {
   let previousSelection = null;
   let triggerOwner = null;
   let retryAt = 0;
-  let retryTimer;
+  let retryTimer, spinnerTimer, retryKnown = false;
+  const spinner = form.querySelector('[data-suggest-spinner]');
+  const stopSpinner = () => {
+    clearTimeout(spinnerTimer);
+    if (spinner) spinner.hidden = true;
+  };
   const { apiUrl, siteSlug } = form.dataset;
   const quoteContextId = root.dataset.quoteContextId || root.dataset.entryDialogId;
   let currentTariff = parseSummary(form.dataset.tariffSummary);
   let addressInputStarted = false;
   const trackingParams = () => ({ tariff_slug: form.dataset.tariffSlug, placement: 'address_result' });
   const episode = formEpisode('address', trackingParams);
-  let quoteSeen = false;
+  let quoteStatus = '';
+  let retryLabel = false;
   let quoteTariffSlug = '';
   let quoteConfiguration = null;
   let activeQuote = null;
@@ -100,7 +102,7 @@ function initializeRoot(root) {
   let rejectedAddress = null;
   let verifiedCheck = null;
   let leadContext;
-  let submittedPhone;
+  let submittedSignature;
   let opener = null;
   let activeSuggestionIndex = -1;
   let suggestionTimer;
@@ -117,10 +119,21 @@ function initializeRoot(root) {
   const phoneInput = leadForm?.querySelector('[data-phone-input]');
   const consentInput = leadForm?.querySelector('[data-lead-consent]');
   const resultIcon = resultDialog.querySelector('[data-result-icon]');
+  const clearConsent = bindConsent(consentInput);
+  const hasQuote = () => Boolean(form.dataset.tariffSlug && quoteTariffSlug === form.dataset.tariffSlug);
+  const quoteState = () => hasQuote() ? quoteStatus :
+    root.dataset.quoteContextId && form.dataset.tariffSlug && form.dataset.tariffSlug === parseSummary(form.dataset.tariffSummary)?.slug ? 'loading' : '';
   const updateLeadReady = () => {
-    if (leadSubmit) leadSubmit.disabled = Boolean(leadSubmitting);
-    const consentHint = root.querySelector('[data-consent-hint]');
-    if (consentHint) consentHint.hidden = !!consentInput?.checked;
+    const status = quoteState();
+    const waiting = Boolean(preparingQuote || (!leadSubmitting && status === 'loading'));
+    if (leadSubmit) leadSubmit.disabled = Boolean(leadSubmitting || waiting);
+    if (leadSubmitLabel) leadSubmitLabel.textContent = waiting ? 'Пересчитываем…' : leadSubmitting
+      ? 'Отправляем…' : status === 'error' ? 'Повторить расчёт' : retryLabel ? 'Попробовать ещё раз' : 'Оставить заявку';
+    if (leadSpinner) leadSpinner.hidden = !(waiting || leadSubmitting);
+    if (leadResult && status === 'error' && !leadSubmitting) {
+      leadResult.textContent = quoteFailed;
+      leadResult.dataset.state = 'error';
+    }
   };
   const setResultIcon = (mode) => {
     resultIcon.querySelector('img').src = resultIcon.dataset[`icon${mode[0].toUpperCase()}${mode.slice(1)}`];
@@ -136,6 +149,7 @@ function initializeRoot(root) {
   const leadSuccess = resultDialog.querySelector('[data-lead-success]');
 
   const setAddressHint = (message, state = '') => {
+    if (state !== 'searching') stopSpinner();
     addressHint.textContent = message;
     if (externalStatus) externalStatus.textContent = state === 'loading' && checkController ? message : '';
     if (state) hintRegion.dataset.state = state;
@@ -178,6 +192,7 @@ function initializeRoot(root) {
 
   const dismissSuggestions = (resetPosition = true) => {
     if (resetPosition) layout.reset();
+    stopSpinner();
     clearTimeout(retryTimer);
     if (retrySuggestions) retrySuggestions.hidden = true;
     clearTimeout(suggestionTimer);
@@ -214,6 +229,10 @@ function initializeRoot(root) {
   };
 
   const populateTariff = () => {
+    const intro = resultDialog.querySelector('[data-connection-intro]');
+    if (intro) intro.textContent = form.dataset.tariffSlug
+      ? 'Пожалуйста, оставьте телефон. Специалист перезвонит и уточнит детали подключения.'
+      : 'Пожалуйста, оставьте телефон. Специалист перезвонит и поможет выбрать тариф.';
     const container = resultDialog.querySelector('[data-result-tariff]');
     if (!container) return;
     if (!currentTariff) {
@@ -251,9 +270,9 @@ function initializeRoot(root) {
   const onQuoteUpdated = (detail) => {
     if (!detail || !quoteContextId || detail.dialogId !== quoteContextId) return;
     if (preparingQuote && detail.tariffSlug === form.dataset.tariffSlug) {
-      preparingQuote.abort(new Error('Настройки тарифа изменились. Проверьте стоимость и повторите отправку.'));
+      preparingQuote.abort(new Error(quoteChanged));
     }
-    quoteSeen = true;
+    quoteStatus = detail.status || (detail.configuration ? 'ready' : 'loading');
     quoteTariffSlug = detail.tariffSlug;
     quoteConfiguration = detail.configuration;
     activeQuote = detail.quote;
@@ -262,6 +281,13 @@ function initializeRoot(root) {
       if (resultDialog.open) populateTariff();
     }
     applyQuoteToTariff();
+    if (resultDialog.open && hasQuote()) {
+      if (leadResult?.textContent === quoteFailed && quoteStatus !== 'error') {
+        leadResult.textContent = '';
+        delete leadResult.dataset.state;
+      }
+      updateLeadReady();
+    }
   };
   window.addEventListener('tariff-quote-updated', (event) => onQuoteUpdated(event.detail));
   onQuoteUpdated(window.__tariffQuoteCache?.[quoteContextId]);
@@ -269,7 +295,12 @@ function initializeRoot(root) {
   const refreshPhone = phoneInput && phoneError ? bindContactPhone(phoneInput, phoneError, normalized => {
     episode.open();
     episode.phone(normalized);
-    if (leadSubmitLabel?.textContent === 'Попробовать ещё раз') leadSubmitLabel.textContent = 'Оставить заявку';
+    if (leadResult && !leadSubmitting) {
+      retryLabel = false;
+      leadResult.textContent = '';
+      delete leadResult.dataset.state;
+      updateLeadReady();
+    }
   }) : null;
 
   const resetLeadState = (check) => {
@@ -278,19 +309,19 @@ function initializeRoot(root) {
     if (consentInput && context !== leadContext) consentInput.checked = false;
     leadContext = context;
     submissionKey = null;
-    submittedPhone = null;
+    submittedSignature = null;
+    retryLabel = false;
+    clearConsent?.();
     if (leadContent) leadContent.hidden = false;
     if (leadSuccess) leadSuccess.hidden = true;
     if (phoneInput) phoneInput.disabled = false;
     if (consentInput) consentInput.disabled = false;
     refreshPhone?.();
-    updateLeadReady();
-    if (leadSubmitLabel) leadSubmitLabel.textContent = 'Оставить заявку';
-    if (leadSpinner) leadSpinner.hidden = true;
     if (leadResult) {
       leadResult.textContent = '';
       delete leadResult.dataset.state;
     }
+    updateLeadReady();
   };
 
   const renderBusinessResult = (check) => {
@@ -316,22 +347,22 @@ function initializeRoot(root) {
       const action = panel.querySelector('[data-provider-action]');
       action.rel = publicLinkRel(check.actionUrl, { site: location.href, sponsored: true }) ?? '';
       action.href = check.actionUrl;
-      resultHeading.textContent = 'Дом.ру по адресу не найден';
+      resultHeading.textContent = 'Дом.ру недоступен по этому адресу';
       setResultIcon('alternatives');
     } else {
-      resultHeading.textContent = 'Нет доступных провайдеров';
+      resultHeading.textContent = 'Провайдеры не найдены';
       setResultIcon('noProviders');
     }
     showResultDialog();
     trackGoal('address_check_completed', { ...trackingParams(), form: entryDialog ? 'address_dialog' : 'address_inline', outcome: check.outcome });
   };
 
-  const renderTechnicalError = (message = 'Не удалось выполнить проверку. Попробуйте еще раз.') => {
+  const renderTechnicalError = () => {
     clearResultPanels();
     const panel = resultDialog.querySelector('[data-technical-error]');
     panel.hidden = false;
-    panel.querySelector('[data-technical-message]').textContent = message;
-    resultHeading.textContent = 'Проверка временно недоступна';
+    panel.querySelector('[data-technical-message]').textContent = checkFailed;
+    resultHeading.textContent = 'Не удалось проверить адрес';
     setResultIcon('unavailable');
     showResultDialog();
   };
@@ -455,7 +486,7 @@ function initializeRoot(root) {
     if (suggestion.value === rejectedAddress) {
       selectedSuggestion = null;
       setConfirmed(false);
-      setAddressHint('Этот дом не удалось проверить. Выберите другой адрес из подсказок.', 'error');
+      setAddressHint('Не удалось проверить этот дом. Выберите другой вариант из списка.', 'error');
       addressInput.focus();
       return;
     }
@@ -493,7 +524,7 @@ function initializeRoot(root) {
     clearSuggestions();
     const choices = items.filter(suggestion => typeof suggestion?.value === 'string' && suggestion.value !== rejectedAddress);
     if (choices.length === 0) {
-      setAddressHint('Подходящий адрес не найден. Уточните город, улицу и дом.', 'info');
+      setAddressHint('Адрес не найден. Проверьте город, улицу и номер дома.', 'info');
       return;
     }
     for (const [index, suggestion] of choices.slice(0, 5).entries()) {
@@ -541,7 +572,13 @@ function initializeRoot(root) {
     retrySuggestions.hidden = false;
     const remaining = retryAt - Date.now();
     retrySuggestions.disabled = remaining > 0;
-    if (remaining > 0) retryTimer = setTimeout(showRetry, Math.min(remaining, 2147483647));
+    if (remaining > 0) {
+      setAddressHint(retryMessage(retryKnown ? Math.ceil(remaining / 1000) : null), 'error');
+      retryTimer = setTimeout(showRetry, Math.min(remaining, 1000));
+    } else if (retryAt) {
+      setAddressHint('', '');
+      retryAt = 0;
+    }
   };
 
   const requestSuggestions = () => {
@@ -557,7 +594,7 @@ function initializeRoot(root) {
     const query = addressInput.value.trim();
     if (query.length < 3) {
       clearSuggestions();
-      setAddressHint(query ? 'Введите не менее трех символов.' : '');
+      setAddressHint('');
       return;
     }
     const cacheKey = `${form.dataset.citySlug || ''}:${query.replace(/\s+/g, ' ').toLocaleLowerCase('ru-RU')}`;
@@ -566,11 +603,13 @@ function initializeRoot(root) {
       return;
     }
     if (retryAt > Date.now()) {
-      setAddressHint('Слишком много запросов. Повторите чуть позже.', 'error');
       showRetry();
       return;
     }
-    setAddressHint('Ищем адрес…', 'searching');
+    setAddressHint('', 'searching');
+    spinnerTimer = setTimeout(() => {
+      if (spinner && suggestionGate.isCurrent(requestVersion)) spinner.hidden = false;
+    }, 400);
     suggestionTimer = setTimeout(async () => {
       const controller = new AbortController();
       suggestionController = controller;
@@ -584,14 +623,19 @@ function initializeRoot(root) {
         });
         if (!response.ok) {
           if (!suggestionGate.isCurrent(requestVersion)) return;
-          if (response.status === 429) retryAt = Date.now() + (retryAfterSeconds(response) ?? 5) * 1000;
+          if (response.status === 429) {
+            const seconds = retryAfterSeconds(response);
+            retryKnown = seconds != null;
+            retryAt = Date.now() + (seconds ?? 5) * 1000;
+          }
           const responseError = new Error(suggestionErrorMessage(response));
           responseError.retryable = response.status === 429 || response.status >= 500;
           responseError.name = 'AddressSuggestionResponseError';
           throw responseError;
         }
         const payload = await response.json();
-        const suggestions = Array.isArray(payload.suggestions) ? payload.suggestions : [];
+        if (!Array.isArray(payload?.suggestions)) throw new Error('Invalid suggestions response');
+        const suggestions = payload.suggestions;
         if (!suggestionGate.isCurrent(requestVersion)) return;
         cacheSuggestions(cacheKey, suggestions);
         renderSuggestions(suggestions, query);
@@ -602,7 +646,7 @@ function initializeRoot(root) {
         setAddressHint(
           error instanceof Error && error.name === 'AddressSuggestionResponseError'
             ? error.message
-            : 'Подсказки адреса временно недоступны. Проверьте соединение и попробуйте еще раз.',
+            : 'Не удалось загрузить подсказки.',
           'error',
         );
         if (error?.retryable !== false) showRetry();
@@ -628,7 +672,13 @@ function initializeRoot(root) {
 
   addressInput.addEventListener('keydown', (event) => {
     if (event.isComposing) return;
-    if (event.key === 'Enter' && (editing || !selectedSuggestion) && activeSuggestionIndex < 0) { event.preventDefault(); return; }
+    if (event.key === 'Enter' && (editing || !selectedSuggestion) && activeSuggestionIndex < 0) {
+      event.preventDefault();
+      if (addressInput.value.trim().length >= 3 && !hintRegion.dataset.state) {
+        setAddressHint('Выберите адрес с номером дома из списка.', 'error');
+      }
+      return;
+    }
     if (event.key === 'Tab' && !editing && retrySuggestions?.hidden !== false) {
       dismissSuggestions();
       if (!selectedSuggestion && hintRegion.dataset.state === 'searching') setAddressHint('');
@@ -653,7 +703,7 @@ function initializeRoot(root) {
     } else if (event.key === 'Escape') {
       event.preventDefault();
       dismissSuggestions();
-      setAddressHint('Продолжите ввод или выберите адрес из подсказок.');
+      setAddressHint('');
     }
   });
 
@@ -668,7 +718,7 @@ function initializeRoot(root) {
     if (checkController || editing) return;
     if (!selectedSuggestion || selectedSuggestion.value !== addressInput.value.trim() || !hasHouseNumber(selectedSuggestion)) {
       setConfirmed(false);
-      setAddressHint('Выберите полный адрес с номером дома из подсказок.', 'error');
+      setAddressHint('Выберите адрес с номером дома из списка.', 'error');
       addressInput.focus();
       return;
     }
@@ -708,7 +758,7 @@ function initializeRoot(root) {
           selectedSuggestion = null;
           setConfirmed(false);
           dismissSuggestions();
-          returnToAddress('Этот дом не удалось проверить. Выберите другой адрес из подсказок.');
+          returnToAddress('Не удалось проверить этот дом. Выберите другой вариант из списка.');
         }
         return;
       }
@@ -716,12 +766,12 @@ function initializeRoot(root) {
       const check = readAddressCheckResponse(await response.json());
       if (!check) throw new Error('Сервис проверки вернул некорректный ответ. Попробуйте еще раз.');
       if (!canShowCheck(requestVersion)) return;
-      if (check.type === 'technical_error') renderTechnicalError(check.message);
+      if (check.type === 'technical_error') renderTechnicalError();
       else renderBusinessResult(check);
     } catch (error) {
       if (error instanceof DOMException && error.name === 'AbortError') return;
       if (!canShowCheck(requestVersion)) return;
-      renderTechnicalError(error instanceof Error ? error.message : undefined);
+      renderTechnicalError();
     } finally {
       if (checkGate.isCurrent(requestVersion)) {
         stopWaiting();
@@ -822,15 +872,18 @@ function initializeRoot(root) {
   leadForm?.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (!resultDialog.open || !verifiedCheck || leadSubmitting || !phoneInput || !leadSubmit || !leadResult || (leadSuccess && !leadSuccess.hidden)) return;
+    if (quoteState() === 'loading') return;
+    if (quoteState() === 'error') {
+      window.dispatchEvent(new CustomEvent('tariff-quote-retry', { detail: { dialogId: quoteContextId } }));
+      return;
+    }
     const phone = readLeadPhone(phoneInput, phoneError, consentInput);
     if (!phone) return;
     const controller = new AbortController();
     leadSubmitting = controller;
     const isCurrent = () => leadSubmitting === controller && resultDialog.open;
     const check = verifiedCheck;
-    if (submittedPhone !== phone) submissionKey = null;
-    submittedPhone = phone;
-    const key = submissionKey ||= createSubmissionKey();
+    retryLabel = false;
     const { citySlug, pageSlug, pageScope, serviceType, tariffSlug } = form.dataset;
     const { consentVersion } = leadForm.dataset;
     const goalParams = trackingParams();
@@ -848,15 +901,19 @@ function initializeRoot(root) {
       const selectedTariffSlug = tariffSlug || '';
       let configuration = quoteTariffSlug === selectedTariffSlug ? quoteConfiguration : null;
       if (selectedTariffSlug && !configuration) {
-        if ((quoteSeen && quoteTariffSlug === selectedTariffSlug) || (root.dataset.quoteContextId && selectedTariffSlug === parseSummary(form.dataset.tariffSummary)?.slug)) {
-          throw new Error('Дождитесь пересчёта тарифа перед отправкой заявки.');
-        }
         preparingQuote = controller;
+        updateLeadReady();
         const quote = await fetchTariffQuote(`${apiUrl}/public/sites/${encodeURIComponent(siteSlug)}/cities/${encodeURIComponent(citySlug)}/tariffs/${encodeURIComponent(selectedTariffSlug)}/quote`, {}, controller.signal);
+        if (controller.signal.aborted) throw controller.signal.reason;
         if (preparingQuote === controller) preparingQuote = null;
+        updateLeadReady();
         configuration = { selection: quote.selection, fingerprint: quote.fingerprint };
       }
       if (!isCurrent()) return;
+      const signature = JSON.stringify([phone, check.id, citySlug, tariffSlug, configuration?.fingerprint]);
+      if (signature !== submittedSignature) submissionKey = null;
+      submittedSignature = signature;
+      const key = submissionKey ||= createSubmissionKey();
       const response = await fetch(`${apiUrl}/leads`, {
         method: 'POST',
         signal: AbortSignal.timeout(20000),
@@ -886,18 +943,11 @@ function initializeRoot(root) {
           website: '',
         }),
       });
-      const lead = await response.json().catch((error) => {
-        if (error?.name === 'TimeoutError' || error?.name === 'AbortError') throw error;
-        return null;
-      });
-      if (!response.ok || typeof lead?.id !== 'string' || !lead.id.trim()) {
-        const responseMessage = Array.isArray(lead?.message) ? lead.message[0] : lead?.message;
-        throw new Error(typeof responseMessage === 'string' && responseMessage ? responseMessage : 'Не удалось сохранить заявку');
-      }
+      const lead = await readReceipt(response);
       trackGoal('lead_created', { ...goalParams, form: 'address', lead_kind: 'new_connection' }, lead.id);
       initializeSubscriberDecisionPolling(apiUrl).accepted(lead.id, key, lead.subscriberMode === true);
       if (!isCurrent()) return;
-      phoneInput.value = '';
+      refreshPhone?.reset();
       consentInput.checked = false;
       phoneInput.disabled = true;
       consentInput.disabled = true;
@@ -908,16 +958,19 @@ function initializeRoot(root) {
       resultDialog.querySelector('[data-lead-success-close]')?.focus();
     } catch (error) {
       if (!isCurrent()) return;
-      leadResult.textContent = ['TimeoutError', 'AbortError'].includes(error?.name) ? 'Подтверждение не получено. Повторите отправку — повторная заявка не создастся.' : error instanceof Error ? error.message : 'Произошла ошибка. Попробуйте еще раз.';
+      const stale = error?.message === quoteChanged;
+      leadResult.textContent = stale ? quoteChanged : preparingQuote ? quoteFailed : submissionError(error);
       leadResult.dataset.state = 'error';
-      leadSubmit.disabled = false;
-      if (leadSubmitLabel) leadSubmitLabel.textContent = 'Попробовать ещё раз';
+      retryLabel = true;
+      if (stale && !preparingQuote && hasQuote()) {
+        window.dispatchEvent(new CustomEvent('tariff-quote-retry', { detail: { dialogId: quoteContextId } }));
+      }
     } finally {
       if (preparingQuote === controller) preparingQuote = null;
       if (isCurrent()) {
         leadSubmitting = null;
         if (!leadSuccess || leadSuccess.hidden) { phoneInput.disabled = consentInput.disabled = false; updateLeadReady(); }
-        if (leadSpinner) leadSpinner.hidden = true;
+        else if (leadSpinner) leadSpinner.hidden = true;
       }
     }
   });

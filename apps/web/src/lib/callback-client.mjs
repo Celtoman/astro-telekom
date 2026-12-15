@@ -1,6 +1,7 @@
 import { formEpisode, goalPlacement, trackGoal } from './metrika-events.mjs';
 import { createSubmissionKey } from './address-check-flow.mjs';
-import { bindContactPhone, readLeadPhone } from './contact-phone.mjs';
+import { submissionError } from './public-form-messages.mjs';
+import { bindConsent, bindContactPhone, readLeadPhone } from './contact-phone.mjs';
 import { sessionForLead } from './session-attribution.mjs';
 import { sendCallbackRequest } from './callback-request.mjs';
 export function initializeCallbackDialog() {
@@ -30,12 +31,20 @@ export function initializeCallbackDialog() {
   const params = () => ({ tariff_slug: selectedTariff?.slug, placement });
   const episode = formEpisode('callback', params);
   const update = () => { submit.disabled = sending; };
-  const refreshPhone = bindContactPhone(phone, phoneError, normalized => episode.phone(normalized));
+  const title = dialog.querySelector('#callback-title');
+  const clearConsent = bindConsent(consent);
+  const clearFailure = () => {
+    if (error.hidden || sending) return;
+    error.hidden = true;
+    label.textContent = selectedMovix ? 'Отправить заявку' : selectedRouter ? 'Оставить заявку' : 'Заказать звонок';
+  };
+  const refreshPhone = bindContactPhone(phone, phoneError, normalized => { episode.phone(normalized); clearFailure(); });
+  question.addEventListener('input', clearFailure);
   const switchMode = (next) => {
     mode = next;
     for (const button of audience.querySelectorAll('button')) button.setAttribute('aria-pressed', String(button.dataset.callbackMode === next));
     form.hidden = next === 'existing'; dialog.querySelector('[data-callback-support]').hidden = next !== 'existing';
-    dialog.querySelector('#callback-title').textContent = next === 'existing'
+    title.textContent = next === 'existing'
       ? 'Техническая поддержка' : selectedMovix ? `Заказать ${selectedMovix.name}` : selectedRouter ? 'Консультация по роутеру' : 'Заказать звонок';
     const icon = dialog.querySelector('[data-callback-icon]'); icon.dataset.mode = next;
     icon.querySelector('img').src = next === 'existing' ? dialog.dataset.supportIcon : dialog.dataset.callIcon;
@@ -65,7 +74,7 @@ export function initializeCallbackDialog() {
       label.textContent = movix ? 'Отправить заявку' : router ? 'Оставить заявку' : 'Заказать звонок';
     }
     if (done) {
-      done = false; form.reset(); key = null; phoneError.hidden = true;
+      done = false; form.reset(); refreshPhone.reset(); key = null; phoneError.hidden = true;
       phone.setAttribute('aria-invalid', 'false'); spinner.hidden = true;
       dialog.querySelector('[data-callback-success]').hidden = true;
     }
@@ -74,6 +83,7 @@ export function initializeCallbackDialog() {
       submittedSignature = null;
       question.value = '';
       consent.checked = false;
+      clearConsent?.();
     }
     orderContext = nextOrderContext;
     showQuestion(Boolean(question.value));
@@ -84,9 +94,10 @@ export function initializeCallbackDialog() {
     else delete dialog.dataset.movixCallback;
     selectedTariff = !movix && !router && target.dataset.callbackTariffSlug ? { slug: target.dataset.callbackTariffSlug, name: target.dataset.callbackTariffName || target.dataset.callbackTariffSlug, citySlug: target.dataset.callbackCitySlug || dialog.dataset.citySlug, cityName: target.dataset.callbackCityName || target.dataset.callbackCitySlug || '' } : null;
     audience.hidden = Boolean(movix || router);
-    intro.textContent = movix ? movix.intro : router ? 'Оставьте телефон. Специалист перезвонит, чтобы обсудить с вами роутер и условия покупки.' : defaultIntro;
-    question.placeholder = movix ? 'Например, когда можно получить приставку?' : router ? 'Например: как получить роутер?' : defaultPlaceholder;
-    successCopy.textContent = movix ? movix.confirmation : router ? 'Специалист перезвонит и уточнит условия покупки роутера.' : defaultSuccessCopy;
+    intro.textContent = movix ? movix.intro : router ? 'Перезвоним и ответим на ваши вопросы о роутере и условиях покупки.'
+      : selectedTariff ? 'Перезвоним и ответим на ваши вопросы о тарифе и подключении.' : defaultIntro;
+    question.placeholder = movix ? 'Например, как получить приставку?' : router ? 'Например, как получить роутер?' : defaultPlaceholder;
+    successCopy.textContent = movix ? movix.confirmation : router ? 'Спасибо за обращение! Специалист перезвонит и расскажет об условиях покупки роутера.' : defaultSuccessCopy;
     if (context) {
       context.hidden = !movix && !router && !selectedTariff;
       if (movix) {
@@ -107,7 +118,9 @@ export function initializeCallbackDialog() {
       episode.reset();
       episode.open();
     }
-    phone.focus();
+    title.focus({ preventScroll: true });
+    const scroll = dialog.querySelector('.flow-scroll');
+    if (scroll) scroll.scrollTop = 0;
   });
   for (const button of audience.querySelectorAll('button')) button.addEventListener('click', () => { if (!sending && !selectedRouter && !selectedMovix) switchMode(button.dataset.callbackMode); });
   form.addEventListener('submit', async (event) => {
@@ -132,10 +145,10 @@ export function initializeCallbackDialog() {
       dialog.querySelector('#callback-title').textContent = 'Заявка отправлена';
       const icon = dialog.querySelector('[data-callback-icon]'); icon.dataset.mode = 'success'; icon.querySelector('img').src = dialog.dataset.successIcon;
       dialog.querySelector('[data-callback-success] button').focus();
-    } catch (failure) { error.hidden = false; error.textContent = failure.name === 'TimeoutError' ? 'Подтверждение не получено. Повторите отправку — повторная заявка не создастся.' : failure.message || 'Не удалось отправить заявку. Повторите попытку.'; label.textContent = 'Попробовать ещё раз'; }
+    } catch (failure) { error.hidden = false; error.textContent = submissionError(failure); label.textContent = 'Попробовать ещё раз'; }
     finally { sending = false; phone.disabled = question.disabled = consent.disabled = false; for (const button of audience.querySelectorAll('button')) button.disabled = false; spinner.hidden = true; update(); if (!done) error.focus(); }
   });
   dialog.addEventListener('close', () => { if (!dialog.open) opener?.focus(); });
   update();
-  if (new URL(location.href).searchParams.get('callback') === '1') { opener = document.querySelector('[data-callback-trigger]'); dialog.showModal(); episode.open(); phone.focus(); }
+  if (new URL(location.href).searchParams.get('callback') === '1') { opener = document.querySelector('[data-callback-trigger]'); dialog.showModal(); episode.open(); title.focus({ preventScroll: true }); }
 }

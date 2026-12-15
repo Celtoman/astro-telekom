@@ -12,7 +12,12 @@ test('working migration payload matches the eight approved new blocks and centra
   const blocks = sql.match(/\$city_home_data\$([\s\S]*?)\$city_home_data\$/);
   const settings = sql.match(/\$site_display_data\$([\s\S]*?)\$site_display_data\$/);
   assert.ok(blocks); assert.ok(settings);
-  assert.deepEqual(JSON.parse(blocks[1]), cityHomeDefaultBlocks().slice(2));
+  // Preserve the migration verbatim. Only approved fresh-install copy may differ.
+  const historical = JSON.parse(blocks[1]);
+  const help = historical.find(b => b.blockType === 'city.help').data;
+  assert.equal(help.phoneLabel, 'Телефон для обратного звонка');
+  help.phoneLabel = 'Телефон *';
+  assert.deepEqual(historical, cityHomeDefaultBlocks().slice(2));
   assert.deepEqual(JSON.parse(settings[1]), sitePublicDisplayDefaults());
 });
 test('CITY initial artwork is committed locally and contains no temporary Figma asset URLs', () => {

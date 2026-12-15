@@ -1,17 +1,15 @@
 ---
 import { publicAsset } from '../data/public-asset';
 import type { CityView, SiteView } from '../data/site';
-import { publicDisplayForCatalog, callbackMinutesLabel } from '../lib/public-display';
 interface Props { site: SiteView; city?: CityView; requireConfirmedCity?: boolean }
 const { site, city, requireConfirmedCity = false } = Astro.props;
 const apiUrl = import.meta.env.PUBLIC_API_URL || 'http://localhost:3000/api/v1';
-const display = publicDisplayForCatalog(site);
 ---
 <dialog id="site-callback" class="public-dialog callback-dialog" data-callback-dialog data-require-confirmed-city={String(requireConfirmedCity)} aria-labelledby="callback-title" data-api-url={apiUrl} data-site-slug={site.slug} data-city-slug={city?.slug || ''} data-support-icon={publicAsset('/images/figma/callback-support.svg')} data-success-icon={publicAsset('/images/figma/callback-success.svg')} data-call-icon={publicAsset('/images/figma/phone-incoming.svg')}>
   <div class="flow-card callback-card" data-modal-content>
     <div class="flow-header">
       <span class="flow-icon callback-icon" data-callback-icon><img src={publicAsset('/images/figma/phone-incoming.svg')} width="24" height="24" alt="" /></span>
-      <h2 id="callback-title">Заказать звонок</h2>
+      <h2 id="callback-title" tabindex="-1" autofocus>Заказать звонок</h2>
       <button class="flow-close" type="button" data-modal-close aria-label="Закрыть"><img src={publicAsset('/images/figma/close.svg')} width="24" height="24" alt="" /></button>
     </div>
     <div class="flow-scroll">
@@ -22,7 +20,7 @@ const display = publicDisplayForCatalog(site);
     <form data-callback-form class="callback-form" data-consent-version="lead-form-v1-2026-09-22" novalidate>
       <div class="flow-body">
         <p class="callback-context" data-callback-context hidden></p>
-        <p class="flow-small" data-callback-intro>Оставьте номер телефона. Специалист перезвонит в течение {callbackMinutesLabel(display.callbackWithinMinutes, 'genitive')} и ответит на вопросы о подключении.</p>
+        <p class="flow-small" data-callback-intro>Перезвоним и ответим на ваши вопросы о тарифах и подключении.</p>
         <div class="flow-field"><label for="callback-phone">Телефон *</label><input id="callback-phone" type="tel" name="phone" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required aria-describedby="callback-phone-error" /><p id="callback-phone-error" class="flow-error" data-callback-phone-error role="alert" hidden></p></div>
         <button class="flow-text-action" type="button" aria-controls="callback-question-field" data-callback-question-toggle>Добавить вопрос</button>
         <div class="flow-field" id="callback-question-field" data-callback-question hidden><label for="callback-question">Ваш вопрос (необязательно)</label><textarea id="callback-question" name="comment" rows="2" maxlength="2000" placeholder="Например: можно ли подключить интернет и ТВ?"></textarea></div>
@@ -30,12 +28,13 @@ const display = publicDisplayForCatalog(site);
         <p class="flow-error" data-callback-error role="alert" tabindex="-1" hidden></p>
       </div>
       <div class="flow-footer">
-        <div class="flow-consent"><label><input type="checkbox" name="consent" aria-label="Даю согласие на обработку персональных данных" required /></label><p>Даю <a href="/soglasie-na-obrabotku-personalnyh-dannyh" data-legal-document="PERSONAL_DATA_CONSENT">согласие на обработку персональных данных</a> и подтверждаю ознакомление с <a href="/politika-konfidencialnosti" data-legal-document="PRIVACY">политикой конфиденциальности</a>.</p></div>
+        <div class="flow-consent"><label><input type="checkbox" name="consent" aria-describedby="callback-consent-error" aria-label="Даю согласие на обработку персональных данных" required /></label><p>Даю <a href="/soglasie-na-obrabotku-personalnyh-dannyh" data-legal-document="PERSONAL_DATA_CONSENT">согласие на обработку персональных данных</a> и подтверждаю ознакомление с <a href="/politika-konfidencialnosti" data-legal-document="PRIVACY">политикой конфиденциальности</a>.</p></div>
+        <p id="callback-consent-error" class="flow-error" data-consent-hint role="alert" hidden></p>
         <button class="flow-button" type="submit"><span data-callback-submit-label>Заказать звонок</span><span class="flow-spinner" data-callback-spinner hidden aria-hidden="true"></span></button>
       </div>
     </form>
-    <div class="flow-body" data-callback-support hidden><p class="flow-small">По вопросам вашего подключения, управления услугами и технических неполадок позвоните в поддержку Дом.ру по номеру ниже.</p><p class="flow-small callback-support-label">Телефон техподдержки</p><a class="callback-support-phone" href={`tel:${site.supportPhone.replace(/[^+\d]/g, '')}`}>{site.supportPhone}</a></div>
-    <div data-callback-success hidden><p class="flow-small" data-callback-success-copy>Специалист позвонит на указанный номер и ответит на вопросы</p><button type="button" class="flow-button flow-button-secondary" data-modal-close>Закрыть</button></div>
+    <div class="flow-body" data-callback-support hidden><p class="flow-small">По вопросам обслуживания и работы услуг обратитесь в службу поддержки Дом.ру.</p><p class="flow-small callback-support-label">Телефон техподдержки</p><a class="callback-support-phone" href={`tel:${site.supportPhone.replace(/[^+\d]/g, '')}`}>{site.supportPhone}</a></div>
+    <div data-callback-success hidden><p class="flow-small" data-callback-success-copy>Спасибо за обращение! Специалист перезвонит и ответит на ваши вопросы.</p><button type="button" class="flow-button flow-button-secondary" data-modal-close>Закрыть</button></div>
     </div>
   </div>
 </dialog>
@@ -44,20 +43,17 @@ const display = publicDisplayForCatalog(site);
   initializeCallbackDialog();
 </script>
 <style>
-  .callback-card .flow-header h2 { font-size: 20px; line-height: 25px; letter-spacing: -.2px; }
-  .callback-icon { width: 56px; height: 56px; background: #ffeae9; }
+  .callback-icon { background: #ffeae9; }
   .callback-icon[data-mode=existing] { background: #eef8ff; }
   .callback-icon[data-mode=success] { background: #e8f7ef; }
   .callback-audience { display: flex; flex-shrink: 0; gap: 4px; min-height: 56px; padding: 4px; border: 1px solid #dcecf7; border-radius: 14px; background: #eef8ff; }
   .callback-audience[hidden] { display: none; }
-  .callback-audience button { flex: 1; min-width: 0; min-height: 48px; padding: 4px; border: 1px solid transparent; border-radius: 10px; background: none; font: inherit; font-size: 13px; line-height: 18px; color: #526071; cursor: pointer; }
+  .callback-audience button { flex: 1; min-width: 0; min-height: 48px; padding: 4px; border: 1px solid transparent; border-radius: 10px; background: none; font: inherit; font-size: var(--flow-switch-size); line-height: var(--flow-switch-line); color: #526071; cursor: pointer; }
   .callback-audience button[aria-pressed=true] { background: #fff; border-color: #dcecf7; color: #18202a; font-weight: 600; }
-  .callback-form { display: flex; flex-direction: column; gap: 16px; }
+  .callback-form { display: flex; flex-direction: column; gap: var(--flow-gap); }
   [data-callback-question-toggle] { align-self: flex-start; }
   .callback-context { margin: 0; padding: 12px; border-radius: 10px; background: #eef8ff; color: #18202a; font-size: 14px; line-height: 20px; overflow-wrap: anywhere; }
-  .callback-form .flow-consent p { font-size: 12px; line-height: 18px; }
   .callback-support-phone { font-size: 28px; line-height: 36px; text-decoration: none; }
-  [data-callback-success] { display: grid; gap: 16px; }
+  [data-callback-success] { display: grid; gap: var(--flow-gap); }
   .callback-bot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  @media (max-height: 510px) { .callback-icon { width: 40px; height: 40px; } }
 </style>

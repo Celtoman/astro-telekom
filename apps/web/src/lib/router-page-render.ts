@@ -108,7 +108,7 @@ export function renderRouterBody(content: RouterPageContent, options: RouterRend
 export function routerConsultation(content: RouterPageContent) {
   return {
     title: content.consultation.title, intro: content.consultation.intro, formTitle: content.consultation.formTitle,
-    phoneLabel: 'Номер телефона', phonePlaceholder: '+7 (___) ___-__-__', submitButtonText: 'Заказать звонок',
+    phoneLabel: 'Телефон *', phonePlaceholder: '+7 (___) ___-__-__', submitButtonText: 'Заказать звонок',
   };
 }
 
