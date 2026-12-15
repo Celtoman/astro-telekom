@@ -1,6 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { dialogViewport, scrollCorrection } from '../apps/web/src/lib/dialog-viewport.mjs';
+
+test('public layout requests content resizing when the on-screen keyboard opens', async () => {
+  const layout = await readFile(new URL('../apps/web/src/layouts/BaseLayout.astro', import.meta.url), 'utf8');
+  const tags = layout.match(/<meta\b[^>]*\bname="viewport"[^>]*>/gi) ?? [];
+  assert.equal(tags.length, 1);
+  const directives = tags[0].match(/content="([^"]+)"/)?.[1].split(/\s*,\s*/);
+  assert.ok(directives?.includes('width=device-width'));
+  assert.ok(directives.includes('interactive-widget=resizes-content'));
+});
 
 test('visual viewport is used once, including browser pan and fractional positions', () => {
   assert.deepEqual(dialogViewport({height:323,offsetTop:56},690), {top:56,height:323,bottom:311});
