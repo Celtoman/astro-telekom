@@ -11,7 +11,7 @@ export function cityHomeDefaultBlocks(): CityHomeBlock[] {
     hero: firstScreenDefaults('CITY_HOME'),
     tariff_grid: tariffCollectionDefaults(),
     'city.comparison': { title: 'Сравните тарифы Дом.ру', text: 'Сравните стоимость, скорость интернета и возможности телевидения.', connectButtonText: 'Подключить' },
-    'city.help': { ...home['home.connection_help'], intro: 'Специалист поможет подобрать тариф, объяснит стоимость и условия подключения.' },
+    'city.help': home['home.connection_help'],
     'city.benefits': { title: benefits.title, items: Object.fromEntries(Object.entries(benefits.items).map(([key, value]: [string, any]) => [key, { title: value.title, text: value.text }])) },
     'city.connection_steps': home['home.connection_steps'],
     'city.movix': home['home.movix'],

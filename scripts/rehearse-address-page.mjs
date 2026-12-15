@@ -47,9 +47,11 @@ try {
   const other = await db.provider.create({ data: { name: 'Other', slug: 'other', sites: { create: { name: 'Other', slug: 'other-site' } } }, include: { sites: true } });
   checked(apply());
   const template = await templateQuery(); assert.equal(addressPageFromTemplate(template).blocks.length, 8);
-  // Replaying 0064 must restore the original label, even after the seed copy changes.
+  // Replaying 0064 restores the original copy, independently of fresh-install defaults.
   const historical = addressPageDefaultBlocks();
-  historical.find(block => block.blockType === 'address.help').data.phoneLabel = 'Телефон для обратного звонка';
+  const help = historical.find(block => block.blockType === 'address.help').data;
+  help.intro = 'Специалист поможет подобрать тариф, объяснит стоимость и условия подключения.';
+  help.phoneLabel = 'Телефон для обратного звонка';
   assert.deepEqual(template.blocks.map(({ blockType, data }) => ({ blockType, data })), historical);
   assert.equal(await db.page.count({ where: { siteId: site.id, type: 'ADDRESS_CHECK', slug: ADDRESS_PAGE_SLUG, templateId: template.id } }), cityCount);
   assert.equal(await db.pageTemplate.count({ where: { siteId: other.sites[0].id } }), 0);

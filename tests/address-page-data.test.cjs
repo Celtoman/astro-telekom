@@ -3,12 +3,15 @@ const assert = require('node:assert/strict');
 const { readFileSync } = require('node:fs');
 const { spawnSync } = require('node:child_process');
 const { addressPageDefaultBlocks } = require('../apps/api/dist/address-page-defaults.js');
+const { generalHomeDefaultBlocks } = require('../apps/api/dist/general-home-defaults.js');
 test('ADDRESS migration contains the accepted editable payload with no temporary assets', () => {
   const sql = readFileSync('prisma/migrations/0064_address_page_composition/migration.sql', 'utf8');
   const payload = [...sql.matchAll(/\$address\$([\s\S]*?)\$address\$::jsonb/g)].map(m => JSON.parse(m[1]));
   // Preserve the migration verbatim. Only approved fresh-install copy may differ.
   const historical = payload;
   const help = historical.find(data => 'phoneLabel' in data);
+  assert.equal(help.intro, 'Специалист поможет подобрать тариф, объяснит стоимость и условия подключения.');
+  help.intro = generalHomeDefaultBlocks().find(b => b.blockType === 'home.connection_help').data.intro;
   assert.equal(help.phoneLabel, 'Телефон для обратного звонка');
   help.phoneLabel = 'Телефон *';
   assert.deepEqual(historical, addressPageDefaultBlocks().map(b => b.data));
