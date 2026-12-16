@@ -97,7 +97,7 @@ test('release readiness becomes configured only when every required integration 
     LEADS_EMAIL: 'operator@example.test',
     LEADS_EMAIL_WEBHOOK_URL: 'https://mail.example.test',
     REBUILD_WEBHOOK_URL: 'https://deploy.example.test',
-    PII_RETENTION_DAYS: '30',
+    PII_RETENTION_DAYS: '366',
   }, async () => {
     const result = new ReleaseReadinessService().configuration();
     assert.equal(result.status, 'configured');
@@ -119,7 +119,7 @@ test('release readiness requires both DaData endpoints and credentials for addre
     LEADS_EMAIL: 'operator@example.test',
     LEADS_EMAIL_WEBHOOK_URL: 'https://mail.example.test',
     REBUILD_WEBHOOK_URL: 'https://deploy.example.test',
-    PII_RETENTION_DAYS: '30',
+    PII_RETENTION_DAYS: '366',
   }, async () => {
     const result = new ReleaseReadinessService().configuration();
     assert.deepEqual(result.checks.coverage, { status: 'missing', missing: ['DADATA_SECRET'] });
@@ -145,7 +145,7 @@ test('release readiness accepts a complete Coolify provider without a legacy web
     COOLIFY_API_URL: 'https://coolify.example.test/api/v1',
     COOLIFY_API_TOKEN: 'coolify-secret',
     COOLIFY_RESOURCE_UUID: 'resource-uuid',
-    PII_RETENTION_DAYS: '30',
+    PII_RETENTION_DAYS: '366',
   }, async () => {
     const result = new ReleaseReadinessService().configuration();
     assert.equal(result.status, 'configured');

@@ -142,7 +142,8 @@ test('lead workspace offers a safe delivery retry for recoverable processing sta
   assert.match(source, /expectedUpdatedAt:\s*updatedAt/);
   for (const outcome of ['FOUND', 'ABSENT', 'UNRESOLVED']) assert.ok(source.includes('value="' + outcome + '"'));
   assert.match(source, /delivery-review-reason/);
-  assert.match(source, /delivery-external-id/);
+  assert.doesNotMatch(source, /delivery-external-id|ID обращения в Тарифнике|setExternalId/);
+  assert.match(source, /Заявка есть в Тарифнике/);
   assert.match(source, /event.actorId/);
   assert.match(source, /disabled=\{!review.allowResend\}/);
   assert.match(source, /Сверьте доставку с получателем/);

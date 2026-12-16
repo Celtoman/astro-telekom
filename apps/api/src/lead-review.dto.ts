@@ -1,6 +1,8 @@
 import { IsOptional, IsDateString, IsBoolean, Equals, IsIn, IsUUID, Matches } from 'class-validator';
 
 export const commands = [
+  'reopen_duplicate',
+  'refresh_checks',
   'approve',
   'approve_exception',
   'recheck_house',

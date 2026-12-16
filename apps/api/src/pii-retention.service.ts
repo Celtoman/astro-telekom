@@ -1,7 +1,7 @@
+import { archiveBeforeDelete, archiveHouseChecks, LEAD_DAYS, leadCutoff, retentionBatch, retentionBoundary } from './lead-retention';
 import { Injectable, ServiceUnavailableException } from '@nestjs/common';
 import { PrismaService } from './prisma.service';
 
-const DAY_MS = 24 * 60 * 60 * 1_000;
 const DEFAULT_BATCH_SIZE = 500;
 const MAX_BATCH_SIZE = 5_000;
 const MAX_RETENTION_DAYS = 3_650;
@@ -17,21 +17,17 @@ export class PiiRetentionService {
 
   async purge(now = new Date()) {
     const retentionDays = positiveInteger(process.env.PII_RETENTION_DAYS, MAX_RETENTION_DAYS);
-    if (!retentionDays) {
+    if (retentionDays !== LEAD_DAYS) {
       throw new ServiceUnavailableException('PII retention policy is not configured');
     }
     const batchSize = positiveInteger(process.env.PII_RETENTION_BATCH_SIZE, MAX_BATCH_SIZE) ?? DEFAULT_BATCH_SIZE;
-    const cutoffDate = new Date(now.getTime() - retentionDays * DAY_MS);
+    const cutoffDate = leadCutoff(now);
 
     return this.prisma.$transaction(async (tx) => {
-      const candidates = await tx.lead.findMany({
-        where: { createdAt: { lt: cutoffDate } },
-        orderBy: { createdAt: 'asc' },
-        select: { id: true },
-        take: batchSize,
-      });
+      const candidates = await retentionBatch(tx, now, batchSize);
       const ids = candidates.map((lead) => lead.id);
 
+      await archiveBeforeDelete(tx, ids, now);
       const detachedDuplicates = ids.length
         ? await tx.lead.updateMany({
           where: { duplicateOfId: { in: ids }, id: { notIn: ids } },
@@ -42,8 +38,11 @@ export class PiiRetentionService {
       const leads = ids.length
         ? await tx.lead.deleteMany({ where: { id: { in: ids } } })
         : { count: 0 };
+      if (leads.count !== ids.length) throw new Error('Retention batch changed during archival');
+      await retentionBoundary(tx, now);
+      await archiveHouseChecks(tx, cutoffDate);
       const addressChecks = await tx.addressCheck.deleteMany({
-        where: { createdAt: { lt: cutoffDate }, leads: { none: {} } },
+        where: { createdAt: { lte: cutoffDate }, leads: { none: {} } },
       });
 
       return {

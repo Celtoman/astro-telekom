@@ -10,6 +10,8 @@ export function houseField(id: 'callback' | 'help') {
       <div class="house-options" id="${name}-list" role="listbox" aria-label="Адреса" data-house-list hidden></div>
     </div>
     <p id="${name}-hint" class="house-hint" data-house-hint role="status">Укажите адрес до номера дома</p>
+    <button class="flow-text-action" type="button" data-house-search-retry hidden>Повторить поиск</button>
+    <a class="flow-text-action" data-house-search-phone hidden></a>
     <button class="flow-text-action" type="button" data-house-open hidden>Показать результат</button>
     <div class="house-answer" data-house-answer hidden>
       <strong data-house-title></strong>
@@ -26,6 +28,8 @@ export function houseField(id: 'callback' | 'help') {
         <input aria-label="Поиск адреса" type="text" placeholder="Город, улица, дом" autocomplete="off" data-house-search
           role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="${name}-mobile-list">
         <p class="house-hint" role="status" data-house-message>Укажите адрес до номера дома</p>
+        <button class="flow-text-action" type="button" data-house-mobile-retry hidden>Повторить поиск</button>
+        <a class="flow-text-action" data-house-mobile-phone hidden></a>
         <div class="house-options" id="${name}-mobile-list" role="listbox" aria-label="Адреса" data-house-mobile-list hidden></div>
       </div>
     </dialog>

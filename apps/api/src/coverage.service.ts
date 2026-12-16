@@ -1,3 +1,4 @@
+import { retrySeconds } from './address-throttle';
 import { Injectable, Logger } from '@nestjs/common';
 
 const TARIFNIK_ADDRESS_CHECK_TIMEOUT_MS = 30_000;
@@ -30,6 +31,7 @@ export interface CoverageResult {
   alternatives: Array<{ id: string; name: string; url: string }>;
   providerResponse?: TarifnikCoverageSnapshot;
   message?: string;
+  retryAfter?: number | null;
 }
 
 export function readDadataSuggestion(value: unknown): DadataSuggestion | null {
@@ -95,6 +97,9 @@ export class CoverageService {
         body: JSON.stringify({ suggestion }),
       });
       let providers: Record<string, string>;
+      if (response.status === 429) {
+        return { status: 'ERROR', available: null, alternatives: [], retryAfter: retrySeconds(response) };
+      }
       if (response.status === 404) {
         providers = {};
       } else {

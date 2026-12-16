@@ -26,6 +26,9 @@ test('PII purge refuses to run without an explicit valid retention policy', asyn
   await withRetentionEnvironment({}, async () => {
     await assert.rejects(service.purge(new Date('2026-09-09T00:00:00.000Z')), (error) => error.getStatus() === 503);
   });
+  await withRetentionEnvironment({ PII_RETENTION_DAYS: '180' }, async () => {
+    await assert.rejects(service.purge(), (error) => error.getStatus() === 503);
+  });
   await withRetentionEnvironment({ PII_RETENTION_DAYS: '0' }, async () => {
     await assert.rejects(service.purge(new Date('2026-09-09T00:00:00.000Z')), (error) => error.getStatus() === 503);
   });
@@ -34,6 +37,8 @@ test('PII purge refuses to run without an explicit valid retention policy', asyn
 test('PII purge deletes one bounded transaction and preserves relational integrity', async () => {
   const calls = [];
   const tx = {
+    $queryRaw: async (sql,...args) => { calls.push(['batch',args.at(-1)]); return [{ id:'old-1' },{ id:'old-2' }] },
+    $executeRaw: async () => 0,
     lead: {
       findMany: async (args) => { calls.push(['findMany', args]); return [{ id: 'old-1' }, { id: 'old-2' }]; },
       updateMany: async (args) => { calls.push(['updateMany', args]); return { count: 1 }; },
@@ -53,14 +58,14 @@ test('PII purge deletes one bounded transaction and preserves relational integri
     },
   };
 
-  await withRetentionEnvironment({ PII_RETENTION_DAYS: '30', PII_RETENTION_BATCH_SIZE: '2' }, async () => {
+  await withRetentionEnvironment({ PII_RETENTION_DAYS: '366', PII_RETENTION_BATCH_SIZE: '2' }, async () => {
     const result = await new PiiRetentionService(prisma).purge(new Date('2026-09-09T00:00:00.000Z'));
-    assert.equal(result.cutoff, '2026-08-10T00:00:00.000Z');
+    assert.equal(result.cutoff, '2025-09-08T00:00:00.000Z');
     assert.equal(result.complete, false);
     assert.deepEqual(result.deleted, { leads: 2, addressChecks: 2, accessTokens: 3 });
     assert.equal(result.detachedDuplicates, 1);
     assert.deepEqual(calls[0], ['transaction', { isolationLevel: 'Serializable', timeout: 60_000 }]);
-    assert.deepEqual(calls[1][1].take, 2);
+    assert.deepEqual(calls[1][1], 2);
     assert.deepEqual(calls[2][1].data, { duplicateOfId: null, duplicateReason: null });
     assert.deepEqual(calls[3][1].where, { expiresAt: { lt: new Date('2026-09-09T00:00:00.000Z') } });
   });

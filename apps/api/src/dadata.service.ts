@@ -1,4 +1,5 @@
-import { Injectable, Logger, ServiceUnavailableException } from '@nestjs/common';
+import { AddressThrottle, retrySeconds } from './address-throttle';
+import { HttpException, Injectable, Logger, ServiceUnavailableException } from '@nestjs/common';
 import { DadataSuggestion } from './coverage.service';
 import { readDadataSuggestion } from './coverage.service';
 import { normalizePhone } from './lead-utils';
@@ -77,6 +78,7 @@ export class DadataService {
           ...(locationBoost ? { locations_boost: [locationBoost] } : {}),
         }),
       });
+      if (response.status === 429) throw new AddressThrottle(retrySeconds(response));
       if (!response.ok) throw new Error(`DaData suggest responded ${response.status}`);
       const raw = await response.text();
       let parsed: unknown;
@@ -86,6 +88,7 @@ export class DadataService {
       if (!Array.isArray(suggestions)) throw new Error('DaData suggest response has no suggestions array');
       return suggestions.map(readDadataSuggestion).filter((item): item is DadataSuggestion => Boolean(item)).slice(0, 5);
     } catch (error) {
+      if (error instanceof HttpException) throw error;
       const reason = error instanceof Error ? error.message : 'unknown error';
       this.logger.error(`DaData suggest failed: ${reason}`);
       throw new ServiceUnavailableException('Подсказки адреса временно недоступны');
@@ -123,6 +126,7 @@ export class DadataService {
       if (!city || !/^\d{13}$/.test(kladrId)) return null;
       return { city, kladrId };
     } catch (error) {
+      if (error instanceof HttpException) throw error;
       const reason = error instanceof Error ? error.message : 'unknown error';
       this.logger.warn(`DaData IPLocate failed: ${reason}`);
       return null;
@@ -149,6 +153,7 @@ export class DadataService {
         headers: { authorization: `Token ${token}`, 'x-secret': secret, 'content-type': 'application/json' },
         body: JSON.stringify([suggestion.value]),
       });
+      if (response.status === 429) throw new AddressThrottle(retrySeconds(response));
       if (!response.ok) throw new Error(`DaData clean responded ${response.status}`);
       const raw = await response.text();
       let parsed: unknown;
@@ -161,6 +166,7 @@ export class DadataService {
       if (!source) throw new Error('DaData clean response has no source');
       return { value: source, unrestricted_value: source, data: cleaned };
     } catch (error) {
+      if (error instanceof HttpException) throw error;
       const reason = error instanceof Error ? error.message : 'unknown error';
       this.logger.error(`DaData clean failed: ${reason}`);
       return null;

@@ -1,3 +1,4 @@
+import { leadCutoff } from './lead-retention';
 import { Injectable } from '@nestjs/common';
 import { createHash, randomUUID } from 'node:crypto';
 import { Prisma } from '../generated';
@@ -18,7 +19,7 @@ import { defaultDomruProfileCatalog } from './domru-profile-catalog';
 
 const minute = 60_000;
 const day = 1440 * minute;
-export function checkRetry(stage: 'phone' | 'contract', count: number, now: Date, manual = false) {
+export function checkRetry(stage: 'phone' | 'contract' | 'house', count: number, now: Date, manual = false) {
   const minutes = (stage === 'phone' ? [5, 30] : [1, 5])[count - 1];
   return !manual && minutes ? new Date(+now + minutes * minute) : null;
 }
@@ -100,6 +101,7 @@ export class LeadRecheckService {
         intakeVersion: 2,
         groupOutcome: 'pending',
         groupEndedAt: null,
+        createdAt: { gt: leadCutoff(now) },
         site: { slug: 'domru-site' },
         OR: [{ checkDueAt: { lte: now } }, { decisionLeaseUntil: { lte: now } }],
       },
@@ -111,7 +113,7 @@ export class LeadRecheckService {
 
   async resumeProfiles() {
     const rows = await this.db.lead.findMany({
-      where: { intakeVersion: 2, groupOutcome: 'review', profileIssue: { not: null }, site: { slug: 'domru-site' } },
+      where: { intakeVersion: 2, createdAt: { gt: leadCutoff(new Date()) }, groupOutcome: 'review', profileIssue: { not: null }, site: { slug: 'domru-site' } },
       select: { id: true, profileIssue: true, addressCheck: { select: { response: true } } },
     });
     const issues = new Map<string, number>();
@@ -151,6 +153,7 @@ export class LeadRecheckService {
       const row = await lockedLead(tx, id);
       const now = time();
       if (
+        row.createdAt <= leadCutoff(now) ||
         row.groupOutcome !== 'pending' ||
         row.groupEndedAt ||
         row.checkRevision !== revision ||
@@ -172,10 +175,10 @@ export class LeadRecheckService {
     const started = time();
     const manual = lead.manualCheckStage;
     const comment = analyzeLeadComment(lead.comment, lead.reasonCode ?? undefined);
-    const history = lead.routingReasons.find((x) => ['changed', 'same', 'closed', 'unconfirmed', 'first'].includes(x));
+    const history = lead.routingReasons.find((x) => ['changed', 'same', 'closed', 'unconfirmed', 'first','reopened','refresh'].includes(x));
     const facts: RoutingFacts = {
       comment,
-      history: (history || 'pending') as RoutingFacts['history'],
+      history: (history === 'reopened' || history === 'refresh' ? 'changed' : history || 'pending') as RoutingFacts['history'],
       house: 'failed',
       phone: 'pending',
       contract: 'pending',
@@ -208,7 +211,13 @@ export class LeadRecheckService {
           facts.house = 'failed';
         }
         patch.recheckHouse = facts.house !== 'available';
-        log('HOUSE_RECHECK', facts.house);
+        const count = lead.routingReasons.includes('house_retry_2') ? 3 :
+          lead.routingReasons.includes('house_retry_1') ? 2 : 1;
+        log('HOUSE_RECHECK', facts.house,count);
+        if (facts.house === 'failed' && !lead.addressRefusedAt && !manual) {
+          facts.nextAt = checkRetry('house',count,time());
+          if (facts.nextAt) facts.house = 'pending';
+        }
       }
     }
     if (facts.house === 'available' && snapshot) {
@@ -313,6 +322,9 @@ export class LeadRecheckService {
       if (evidence.length) await tx.leadDecisionEvent.createMany({ data: evidence });
       const { action, reasons, commands, resumeAt } = decision;
       const routingReasons = [...new Set([...(history ? [history] : []), ...reasons])];
+      if (facts.house === 'pending') {
+        routingReasons.push(lead.routingReasons.includes('house_retry_1') ? 'house_retry_2' : 'house_retry_1');
+      }
       if (action === 'stop') {
         const reason =
           facts.phone === 'invalid' ? 'invalid_phone' : facts.contract === 'active' ? 'active_contract' : 'no_coverage';

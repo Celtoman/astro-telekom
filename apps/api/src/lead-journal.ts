@@ -1,3 +1,4 @@
+import { leadReference, numberFromQuery } from './lead-reference';
 import { BadRequestException } from '@nestjs/common';
 import { IsIn, IsOptional, Matches } from 'class-validator';
 import { Prisma, type LeadStatus } from '../generated';
@@ -57,6 +58,8 @@ export function journalPeriod(from?: string, to?: string) {
 }
 
 type JournalRow = {
+  number: number;
+  primaryNumber: number | null;
   checkResult:string;
   intakeType:string|null;
   placement:string|null;
@@ -116,7 +119,10 @@ function journalSql(query: LeadJournalQuery, now: Date) {
       query.reasonCode === 'NONE' ? Prisma.sql`"reasonCode" IS NULL` : Prisma.sql`"reasonCode" = ${query.reasonCode}`,
     );
   const term = searchQuery(query.q);
-  if (term) {
+  const reference = term ? numberFromQuery(term) : null;
+  if (reference !== null) {
+    filters.push(Prisma.sql`"number" = ${reference}`);
+  } else if (term) {
     const digits = /^[+\d\s()-]+$/.test(term) ? term.replace(/\D/g, '') : '';
     const contains = (column: Prisma.Sql) => Prisma.sql`strpos(lower(${column}), lower(${term}::text)) > 0`;
     const search = ['phone', 'address', 'id', '"externalLeadId"'].map((c) => contains(Prisma.raw(c)));
@@ -137,7 +143,7 @@ function journalSql(query: LeadJournalQuery, now: Date) {
 
   const scope = Prisma.sql`
     WITH inputs AS (
-      SELECT l.id,l."createdAt",l."updatedAt",l.phone,l.address,l."formName",l."pageUrl",l.source,n.status AS "notificationStatus",l.status,l."reasonCode",l."duplicateReason",
+      SELECT l.id,l."number",original."number" AS "primaryNumber",l."createdAt",l."updatedAt",l.phone,l.address,l."formName",l."pageUrl",l.source,n.status AS "notificationStatus",l.status,l."reasonCode",l."duplicateReason",
         l."processingStatus" AS ps,l."phoneCheckStatus",l."deliveryNextAttempt",l."externalStatus",l."externalLeadId",
         l."deliveryConfirmedAt",l."reviewResolution",l."reviewResolvedAt",
         l."partnerAcceptedAt",e.evidence->>'changed' AS "changedFields",e.evidence->>'omitted' AS "omittedFields",
@@ -165,6 +171,7 @@ function journalSql(query: LeadJournalQuery, now: Date) {
         a.channel AS "lastChannel",a.error AS "lastAttemptError",
         greatest(l."updatedAt",a."createdAt") < ${new Date(now.getTime() - 120000)} AS stale
       FROM "Lead" l JOIN "Site" site ON site.id=l."siteId" AND site.slug='domru-site'
+      LEFT JOIN "Lead" original ON original.id=l."duplicateOfId" AND original."siteId"=l."siteId"
       LEFT JOIN "LeadChannel" ch ON ch."siteId"=l."siteId"
       LEFT JOIN "City" c ON c.id=l."cityId"
       LEFT JOIN LATERAL (SELECT "decisionSource",outcome,evidence,"createdAt" FROM "LeadDecisionEvent"
@@ -175,7 +182,9 @@ function journalSql(query: LeadJournalQuery, now: Date) {
       WHERE l."createdAt">=${start} AND l."createdAt"<${end}
     ), classified AS (
       SELECT *, CASE
-        WHEN ps='DELIVERED' AND nullif(trim("externalLeadId"),'') IS NOT NULL AND "externalStatus" IN ('created','created_duplicate','operator_verified') THEN "externalStatus"
+        WHEN ps='DELIVERED' AND "externalStatus"='operator_verified'
+          AND ("deliveryConfirmedAt" IS NOT NULL OR nullif(trim("externalLeadId"),'') IS NOT NULL) THEN 'operator_verified'
+        WHEN ps='DELIVERED' AND nullif(trim("externalLeadId"),'') IS NOT NULL AND "externalStatus" IN ('created','created_duplicate') THEN "externalStatus"
         WHEN ps='DELIVERED' THEN 'unknown_delivery'
         WHEN "groupOutcome"='customer_refusal' THEN 'customer_refusal'
         WHEN "groupOutcome"='unconfirmed' THEN 'unconfirmed'
@@ -221,7 +230,7 @@ function journalSql(query: LeadJournalQuery, now: Date) {
           ELSE 'not_sent' END AS delivery
       FROM classified
     ), filtered AS (SELECT * FROM journal ${filters.length ? Prisma.sql`WHERE ${Prisma.join(filters, ' AND ')}` : Prisma.empty})`;
-  const rows = Prisma.sql`SELECT id,"createdAt" AT TIME ZONE 'UTC' AS "createdAt",phone,address,"formName","pageUrl",source,"notificationStatus","reasonCode",ps AS "processingStatus",
+  const rows = Prisma.sql`SELECT id,"number","primaryNumber","createdAt" AT TIME ZONE 'UTC' AS "createdAt",phone,address,"formName","pageUrl",source,"notificationStatus","reasonCode",ps AS "processingStatus",
       "checkResult","groupOutcome","intakeType",placement,"repeatCount","cityName","decisionSource","ownerCommand",interest,
       "partnerAcceptedAt" AT TIME ZONE 'UTC' AS "partnerAcceptedAt","changedFields","omittedFields",
       "primaryId","firstPage","firstUtm","ownerAt" AT TIME ZONE 'UTC' AS "ownerAt","nextAt" AT TIME ZONE 'UTC' AS "nextAt",
@@ -249,7 +258,11 @@ export async function readLeadJournal(
     last = items.at(-1),
     hasNextPage = result.items.length > limit;
   return {
-    items,
+    items: items.map(item => ({
+      ...item,
+      reference: leadReference(item.number),
+      primaryReference: item.primaryNumber ? leadReference(item.primaryNumber) : null,
+    })),
     pageInfo: {
       total: result.total,
       limit,

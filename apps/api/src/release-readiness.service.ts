@@ -36,7 +36,7 @@ export class ReleaseReadinessService {
       tarifnik: this.required(['TARIFNIK_API_URL', 'TARIFNIK_API_KEY', 'TARIFNIK_UTM_CAMPAIGN']),
       fallbackEmail: this.emailFallback(),
       rebuild: this.rebuildProvider(),
-      piiRetention: this.positiveInteger('PII_RETENTION_DAYS', 3_650),
+      piiRetention: this.retention('PII_RETENTION_DAYS'),
     };
     return {
       status: Object.values(checks).every((check) => check.status === 'configured') ? 'configured' : 'blocked',
@@ -76,9 +76,9 @@ export class ReleaseReadinessService {
     return { status: 'missing', missing: ['REBUILD_PROVIDER(webhook|coolify|static)'] };
   }
 
-  private positiveInteger(name: string, maximum: number): ConfigurationCheck {
+  private retention(name: string): ConfigurationCheck {
     const value = Number(process.env[name]);
-    const valid = Number.isSafeInteger(value) && value > 0 && value <= maximum;
+    const valid = value === 366;
     return { status: valid ? 'configured' : 'missing', missing: valid ? [] : [name] };
   }
 

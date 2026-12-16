@@ -11,13 +11,13 @@ export function canRetry(last: Date | null, now: Date) {
 export function manualReceipt(body: LeadReviewDto, now: Date) {
   const partnerAcceptedAt = body.acceptedAt ? new Date(body.acceptedAt) : null;
   if (
-    !validAppealId(body.externalId) ||
+    (body.externalId !== undefined && !validAppealId(body.externalId)) ||
     (partnerAcceptedAt && (!Number.isFinite(+partnerAcceptedAt) || partnerAcceptedAt > now))
   ) {
     throw new BadRequestException('Проверьте ID и время приёма в Тарифнике');
   }
   return {
-    externalLeadId: body.externalId.toLowerCase(),
+    externalLeadId: body.externalId?.toLowerCase() ?? null,
     externalStatus: 'operator_verified',
     partnerAcceptedAt,
     deliveryConfirmedAt: now,
@@ -38,15 +38,18 @@ export async function reconcileLead(tx: Prisma.TransactionClient, lead: Lead, bo
     const receipt = manualReceipt(body, now);
     if (receipt.partnerAcceptedAt && receipt.partnerAcceptedAt < lead.createdAt)
       throw new BadRequestException('Приём раньше заявки');
-    await tx.$queryRaw`SELECT 1 FROM pg_advisory_xact_lock(hashtextextended(${'appeal:' + receipt.externalLeadId},0))`;
-    const matches = await tx.lead.findMany({
-      where: { externalLeadId: { equals: receipt.externalLeadId, mode: 'insensitive' }, id: { not: lead.id } },
-      select: { phone: true },
-    });
-    if (matches.some((m) => m.phone !== lead.phone))
-      throw new ConflictException('Этот ID относится к другому телефону');
-    if (matches.length && !body.acknowledgeDuplicate)
-      throw new BadRequestException('Этот ID уже есть у заявки с тем же номером. Подтвердите совпадение.');
+    // Accept a supplied reference from an older client only after the existing conflict checks.
+    if (receipt.externalLeadId) {
+      await tx.$queryRaw`SELECT 1 FROM pg_advisory_xact_lock(hashtextextended(${'appeal:' + receipt.externalLeadId},0))`;
+      const matches = await tx.lead.findMany({
+        where: { externalLeadId: { equals: receipt.externalLeadId, mode: 'insensitive' }, id: { not: lead.id } },
+        select: { phone: true },
+      });
+      if (matches.some((m) => m.phone !== lead.phone))
+        throw new ConflictException('Этот ID относится к другому телефону');
+      if (matches.length && !body.acknowledgeDuplicate)
+        throw new BadRequestException('Этот ID уже есть у заявки с тем же номером. Подтвердите совпадение.');
+    }
     await finishGroup(tx, lead.id, 'delivered', now, receipt);
   } else {
     if (!body.acknowledgeDuplicate) throw new BadRequestException('Подтвердите риск повторной передачи');

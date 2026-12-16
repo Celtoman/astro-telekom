@@ -73,8 +73,11 @@ export function createHouseCheck(session, request, show) {
       const state = result?.outcome === 'NO_PROVIDERS' ? 'empty'
         : result?.outcome === 'ALTERNATIVES_AVAILABLE' ? 'alternatives' : 'failure';
       show({ state, result });
-    } catch {
-      if (controller === active) show({ state: 'failure' });
+    } catch (error) {
+      if (controller !== active) return;
+      if (error?.status === 422) show({ state: 'select' });
+      else if (error?.status === 429) show({ state: 'limited', retryAfter: error.retryAfter });
+      else show({ state: 'failure' });
     } finally {
       if (controller === active) { clearTimeout(timer); active = null; }
     }

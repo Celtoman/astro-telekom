@@ -1,3 +1,4 @@
+import { leadReference } from './lead-reference';
 import { strToU8, zipSync } from 'fflate';
 import { LeadJournalQuery, visitExportRows } from './lead-journal';
 import { checkLabels, typeLabels, decisionLabels, deliveryLabels, outcomeLabels, outcomeReasonLabels, stageLabels } from './lead-journal-labels';
@@ -76,7 +77,7 @@ export async function exportLeadJournal(db: PrismaService, filters: LeadJournalQ
           row(
             [
               asDate(l.createdAt),
-              l.id,
+              leadReference(l.number),
               l.phone,
               l.address,
               l.formName,
@@ -104,7 +105,7 @@ export async function exportLeadJournal(db: PrismaService, filters: LeadJournalQ
               l.reviewResolution ? decisionLabels[l.reviewResolution] || l.reviewResolution : null,
               asDate(l.ownerAt || l.reviewResolvedAt),
               typeLabels[l.intakeType || ''] || null,l.placement,l.interest,l.cityName,l.decisionSource,
-              decisionLabels[l.ownerCommand||'']||null,l.primaryId,l.repeatCount,asDate(l.nextAt),l.firstPage,l.firstUtm,asDate(l.partnerAcceptedAt),fields(l.changedFields),fields(l.omittedFields),
+              decisionLabels[l.ownerCommand||'']||null,l.primaryNumber ? leadReference(l.primaryNumber) : null,l.repeatCount,asDate(l.nextAt),l.firstPage,l.firstUtm,asDate(l.partnerAcceptedAt),fields(l.changedFields),fields(l.omittedFields),
             ],
             dataRows.length + 1,
           ),

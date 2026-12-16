@@ -27,3 +27,24 @@ export function retryMessage(seconds) {
   const unit = teen >= 11 && teen <= 14 ? 'секунд' : last === 1 ? 'секунду' : last >= 2 && last <= 4 ? 'секунды' : 'секунд';
   return `Попробуйте ещё раз через ${seconds} ${unit}.`;
 }
+
+export function retryAfterSeconds(response) {
+  const value = response.headers?.get('retry-after');
+  if (!value) return null;
+  if (/^\d+$/.test(value)) return Number.isSafeInteger(+value) && +value > 0 ? +value : null;
+  if (!value.endsWith(' GMT')) return null;
+  const retryAt = Date.parse(value);
+  return Number.isFinite(retryAt) ? Math.max(1, Math.ceil((retryAt - Date.now()) / 1000)) : null;
+}
+
+export function retryCountdown(button, label, until, known) {
+  let timer;
+  function tick() {
+    const seconds = Math.ceil((until - Date.now()) / 1000);
+    button.disabled = seconds > 0;
+    label.textContent = seconds > 0 ? retryMessage(known ? seconds : null) : 'Теперь можно попробовать ещё раз.';
+    if (seconds > 0) timer = setTimeout(tick, 1000);
+  }
+  tick();
+  return () => { clearTimeout(timer); button.disabled = false; };
+}

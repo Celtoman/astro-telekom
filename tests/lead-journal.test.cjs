@@ -11,6 +11,17 @@ const { CrmLeadsController } = require('../apps/api/dist/crm-leads.controller.js
 const { LeadDecisionService } = require('../apps/api/dist/lead-decision.service.js');
 const { LeadDeliveryService } = require('../apps/api/dist/lead-delivery.service.js');
 
+test('DR numbers expand beyond four digits and cannot be mistaken for phone fragments', () => {
+  const { numberFromQuery, leadReference } = require('../apps/api/dist/lead-reference.js');
+  assert.equal(leadReference(1), 'DR-0001');
+  assert.equal(leadReference(10000), 'DR-10000');
+  for (const q of ['DR-0159','dr0159','0159','159']) assert.equal(numberFromQuery(q),159);
+  for (const q of ['+7 999 123-45-67', '89991234567', '9991234567','ул. Кирова, 1','abc159']) {
+    assert.equal(numberFromQuery(q), null);
+  }
+  for (const q of ['DR-0', 'DR-9999999999999']) assert.equal(numberFromQuery(q),0);
+});
+
 test('journal uses inclusive Moscow calendar dates and rejects invalid intervals', () => {
   const { start, end } = journalPeriod('2026-12-09', '2026-12-09');
   assert.equal(start.toISOString(), '2026-12-08T21:00:00.000Z');
@@ -126,6 +137,14 @@ test('journal and manual commands share one versioned workflow on PostgreSQL', {
       expectedUpdatedAt: (await db.lead.findUniqueOrThrow({ where: { id } })).updatedAt.toISOString(),
     });
     const before = await list({ outcomeReason: 'duplicate_address', limit: 1 });
+    assert.ok(parent.number > 0);
+    const ref = 'DR-' + String(parent.number).padStart(4,'0');
+    for (const q of [ref,ref.replace('-',''),ref.slice(3),String(parent.number)]) {
+      const match = await list({q});
+      assert.equal(match.pageInfo.total, 1);
+      assert.equal(match.items[0].reference, ref);
+      assert.equal(match.items[0].id, parent.id);
+    }
     assert.equal(before.pageInfo.total, 2);
     assert.equal(before.periodSummary.received, 3);
     assert.equal(before.periodSummary.byReason.created_duplicate, 1);
@@ -146,6 +165,8 @@ test('journal and manual commands share one versioned workflow on PostgreSQL', {
     const detail = await crm.journalDetail(child.id);
     assert.equal(detail.actions.canSend, true);
     assert.equal(detail.actions.canResolve, true);
+    assert.equal(detail.sourceLead.reference, ref);
+    assert.equal(detail.reference, 'DR-' + String(child.number).padStart(4,'0'));
     assert.equal(detail.sourceLead.externalLeadId, 'TEST-1');
     assert.equal(detail.sourceLead.delivery,'accepted');
     assert.equal(detail.delivery,'not_sent');
@@ -212,6 +233,7 @@ test('journal and manual commands share one versioned workflow on PostgreSQL', {
     const archive = unzipSync(await exportLeadJournal(db, { ...period, outcomeReason: 'duplicate_phone', limit: 1 }));
     const sheet = strFromU8(archive['xl/worksheets/sheet1.xml']);
     assert.equal((sheet.match(/<row /g) || []).length, 506);
+    assert.match(sheet, /DR-\d{4,}/);
     assert.match(sheet,/Канал решения/);
     assert.match(sheet,/Тип обращения/);
     assert.match(sheet, /t="inlineStr"><is><t xml:space="preserve">=TEXT\(1\)/);

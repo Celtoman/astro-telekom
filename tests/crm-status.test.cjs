@@ -119,7 +119,12 @@ test('unknown outcome with missing legacy history can explicitly authorize first
 
 test('found receipt finalizes delivery and unresolved result pauses a legacy pending lead without another request', async () => {
   const found = reconciliation();
-  await assert.rejects(found.review('FOUND'), error => error.getStatus() === 400);
+  const manual = reconciliation();
+  await manual.review('FOUND');
+  assert.equal(manual.lead.processingStatus, 'DELIVERED');
+  assert.equal(manual.lead.externalLeadId, null);
+  assert.equal(manual.lead.externalStatus, 'operator_verified');
+  assert.equal(manual.jobs.length, 0);
   await found.review('FOUND', { externalId: ' external-17 ' });
   assert.equal(found.lead.processingStatus, 'DELIVERED');
   assert.equal(found.lead.externalLeadId, 'external-17');

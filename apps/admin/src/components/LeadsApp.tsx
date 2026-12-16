@@ -57,6 +57,7 @@ interface AttributionSnapshot {
 }
 interface LeadSummary {
   id: string
+  reference: string
   phone: string
   address?: string
   source?: string
@@ -93,7 +94,7 @@ interface LeadDetail extends LeadSummary {
   actions: {canSend:boolean;canRecheck:boolean;canResolve:boolean;requiresBasis:boolean;restriction:string|null}
   subscriberCheck: {status:string;message?:string|null;checkedAt:string|null;contactCount?:number|null;contracts?:{maskedId:string;addresses:string[]}[]}
   delivery?:string
-  sourceLead: {delivery?:string;deliveryConfirmedAt?:string|null;id:string; phone:string; address:string|null; updatedAt:string; createdAt:string; processingStatus:string;externalLeadId:string|null}|null
+  sourceLead: {reference:string;delivery?:string;deliveryConfirmedAt?:string|null;id:string; phone:string; address:string|null; updatedAt:string; createdAt:string; processingStatus:string;externalLeadId:string|null}|null
   reviewResolution:string|null
   reviewResolvedAt:string|null
   addressCheck?: { status: string; address: string; createdAt: string }
@@ -122,7 +123,7 @@ interface LeadDetail extends LeadSummary {
 }
 
 type ReviewOutcome = "FOUND" | "ABSENT" | "UNRESOLVED"
-type ReviewInput = { outcome: ReviewOutcome; reason: string; externalId?: string }
+type ReviewInput = { outcome: ReviewOutcome; reason: string }
 const reviewLabels: Record<ReviewOutcome, string> = {
   FOUND: "Обращение найдено у получателя",
   ABSENT: "Отсутствие обращения подтверждено",
@@ -130,7 +131,7 @@ const reviewLabels: Record<ReviewOutcome, string> = {
 }
 
 interface LeadPage {
-  items: {checkResult:string;reviewResolvedAt:string|null;nextAt:string|null;groupOutcome:string|null;id:string; phone:string;address:string|null;createdAt:string;processingStatus:string;outcome:string;outcomeReason:string;delivery:string;notificationFailed:boolean;externalLeadId:string|null;reviewResolution:string|null}[]
+  items: {reference:string;checkResult:string;reviewResolvedAt:string|null;nextAt:string|null;groupOutcome:string|null;id:string; phone:string;address:string|null;createdAt:string;processingStatus:string;outcome:string;outcomeReason:string;delivery:string;notificationFailed:boolean;externalLeadId:string|null;reviewResolution:string|null}[]
   pageInfo: { limit: number; total: number; hasNextPage: boolean; nextCursor: string | null }
   periodSummary:{received:number; counts:Record<string,number>; byReason:Record<string,number>;notificationFailed:number}
 }
@@ -147,6 +148,10 @@ type DetailState =
   | { status: "ready"; lead: LeadDetail }
 
 interface OperatorCard {
+  primaryReference?: string | null
+  laterReference?: string | null
+  laterIdentical?: boolean
+  changes?: {type:string;outcome:string;createdAt:string}[]
   attempts?: number
   retryAt?: string | null
   channelMode?: string
@@ -209,6 +214,8 @@ const reasonNames: Record<string, string> = {
   address: "Тарифник отклонил адрес",
   unknown: "Нет подтверждения приёма",
   transient: "Временный сбой",
+  reopened: "Дубль на повторном рассмотрении",
+  refresh: "Проверки обновлены перед решением",
   offline: "Нет соединения",
   phone_pending: "Ожидание проверки телефона",
   contract_pending: "Ожидание проверки договора",
@@ -246,8 +253,6 @@ function OperatorActions({
   dirty: { current: boolean }
 }) {
   const [choice, choose] = useState<{ command: string; key: string } | null>(null)
-  const [externalId, setExternalId] = useState("")
-  const [received, setReceived] = useState("")
   const [ack, setAck] = useState(false)
   const reason = card.reasons.map((r) => reasonNames[r]).filter(Boolean)
   const context = selectionText(lead.interestSnapshot, lead.configurationSnapshot ?? undefined)
@@ -256,14 +261,12 @@ function OperatorActions({
   const confirm = command === "confirm_delivery"
   const title = (s: string) =>
     s === "confirm_delivery"
-      ? "Подтвердить передачу"
+      ? "Заявка есть в Тарифнике"
       : s === "close_unknown"
         ? "Завершить без подтверждения"
         : decisionLabels[s]
   function reset() {
     choose(null)
-    setReceived("")
-    setExternalId("")
     setAck(false)
     dirty.current = false
   }
@@ -291,8 +294,28 @@ function OperatorActions({
       )}
       {card.changed.length > 0 && <p>Изменено · {card.changed.map((k) => fieldNames[k]).join(", ")}</p>}
       {card.omitted.length > 0 && <p>Больше не указано · {card.omitted.map((k) => fieldNames[k]).join(", ")}</p>}
+      {card.primaryReference && <p>Исходная заявка · {card.primaryReference}</p>}
+      {card.laterReference && <p className="font-medium">После этого обращения принята {card.laterReference}.
+        {card.laterIdentical ? " Есть передача с теми же данными." : " Данные отличаются."}</p>}
       {previous && <p>Ранее выбрано · {previous}</p>}
       {card.previousComment && <p>Предыдущий вопрос · {card.previousComment}</p>}
+      {card.commands.length > 0 && !!card.changes?.length && (
+        <div className="space-y-1">
+          <p className="font-medium">Последние изменения</p>
+          {card.changes.slice(0, 3).map((change, i) => {
+            const phases: Record<string, string> = { HOUSE_RECHECK: "Дом", CONTRACT_CHECK: "Договор", ROUTE_DECISION: "Обработка" }
+            const outcomes: Record<string, string> = {
+              available: "подключение доступно", unavailable: "нет покрытия", failed: "ошибка", pending: "ожидание",
+              not_found: "действующий договор не найден", active: "действующий договор", review: "нужно решение",
+              wait: "ожидание проверки", deliver: "ожидание передачи", stop: "передача остановлена",
+            }
+            return <p className="text-muted-foreground" key={i}>
+              {dateFormatter.format(new Date(change.createdAt))} · {decisionLabels[change.outcome] ||
+                [phases[change.type], outcomes[change.outcome] || reasonNames[change.outcome] || "результат обновлён"].filter(Boolean).join(" · ")}
+            </p>
+          })}
+        </div>
+      )}
       {card.profileCount && card.profileCount > 1 ? (
         <p>Без этого профиля ожидают проверки · {card.profileCount}</p>
       ) : null}
@@ -311,40 +334,22 @@ function OperatorActions({
               ...choice,
               version: card.version,
               confirmed: true,
-              ...(confirm ? { externalId: externalId.trim() } : {}),
-              ...(confirm && received ? { acceptedAt: new Date(received + ":00+03:00").toISOString() } : {}),
               ...(ack ? { acknowledgeDuplicate: true } : {}),
             })
           }}
         >
           <p className="font-medium">{title(choice.command)}?</p>
-          {confirm && (
-            <label>
-              ID обращения в Тарифнике
-              <Input
-                required
-                value={externalId}
-                onChange={(e) => {
-                  setExternalId(e.target.value)
-                  setAck(false)
-                }}
-              />
-            </label>
-          )}
-          {confirm && (
-            <label>
-              Когда приняли в Тарифнике (МСК, если известно)
-              <Input type="datetime-local" value={received} onChange={(e) => setReceived(e.target.value)} />
-            </label>
-          )}
+          {command === "reopen_duplicate" && <p>Открыть дубль повторно можно один раз. После проверки потребуется отдельное решение о передаче.</p>}
+          {command === "refresh_checks" && <p>Обновим результаты проверок. Заявка вернётся в очередь для вашего решения.</p>}
+          {confirm && <p>Подтвердить передачу по результату сверки в личном кабинете. Повторы остановятся. Номер Тарифника вводить не нужно.</p>}
           {command === "approve_exception" && (
             <p>Основной профиль не подтвердил отсутствие договора. Исключение действует только для этой заявки.</p>
           )}
           {command === "retry_delivery" && <p>Тарифник мог уже принять заявку. Повтор создаст ещё одну попытку.</p>}
-          {(confirm || command === "retry_delivery") && (
+          {command === "retry_delivery" && (
             <label className="flex items-start gap-2">
-              <input type="checkbox" required={!confirm} checked={ack} onChange={(e) => setAck(e.target.checked)} />
-              {confirm ? "Если этот ID уже есть у того же номера, подтверждаю совпадение" : "Понимаю риск дубля"}
+              <input type="checkbox" required checked={ack} onChange={(e) => setAck(e.target.checked)} />
+              Понимаю риск дубля
             </label>
           )}
           <div className="flex flex-wrap gap-2">
@@ -953,7 +958,7 @@ export function LeadsApp({ apiUrl }: { apiUrl: string }) {
               <div className="relative min-w-0 flex-1 sm:min-w-52">
                 <Search aria-hidden="true" className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
                 <Input id="lead-search" aria-label="Поиск заявки" className="h-10 w-full pl-9" value={search}
-                  onChange={(e) => setSearch(e.target.value)} placeholder="Телефон, адрес, № заявки или Tarifnik" />
+                  onChange={(e) => setSearch(e.target.value)} placeholder="Телефон, адрес, DR или ID Тарифника" />
               </div>
               <Button size="icon" variant="outline" aria-label="Фильтры журнала" aria-controls="journal-filters" aria-expanded={filtersOpen}
                 className="relative size-10 md:hidden" onClick={() => setFiltersOpen(!filtersOpen)}>
@@ -1047,7 +1052,7 @@ export function LeadsApp({ apiUrl }: { apiUrl: string }) {
                       <TableRow key={item.id}>
                         <TableCell className="hidden sm:table-cell">
                           <strong className="block font-medium tabular-nums">{new Date(item.createdAt).toLocaleTimeString("ru-RU", {timeZone:"Europe/Moscow",hour:"2-digit",minute:"2-digit"})}</strong>
-                          <small className="text-muted-foreground">{new Date(item.createdAt).toLocaleDateString("ru-RU", {timeZone:"Europe/Moscow"})}</small>
+                          <small className="text-muted-foreground">{new Date(item.createdAt).toLocaleDateString("ru-RU", {timeZone:"Europe/Moscow"})} · {item.reference}</small>
                         </TableCell>
                         <TableCell>
                           <button
@@ -1058,7 +1063,7 @@ export function LeadsApp({ apiUrl }: { apiUrl: string }) {
                             }}
                           >
                             {phoneLabel(item.phone)}
-                            <small className="block text-xs tabular-nums sm:hidden">{dateFormatter.format(new Date(item.createdAt))}</small>
+                            <small className="block text-xs tabular-nums sm:hidden">{dateFormatter.format(new Date(item.createdAt))} · {item.reference}</small>
                           </button>
                           <small className="line-clamp-2 text-xs leading-4 whitespace-normal text-muted-foreground [overflow-wrap:anywhere] md:hidden">{item.address}</small>
                         </TableCell>
@@ -1130,7 +1135,7 @@ export function LeadsApp({ apiUrl }: { apiUrl: string }) {
               <Dialog className="flex h-full min-h-0 flex-col outline-none">
                 <header className="flex items-start justify-between gap-3 border-b p-4">
                   <div className="min-w-0">
-                    <p title={selectedLeadId} className="truncate text-xs text-muted-foreground">Заявка № {selectedLeadId}</p>
+                    <p className="text-xs text-muted-foreground">{lead ? `Заявка ${lead.reference} · ${dateFormatter.format(new Date(lead.createdAt))} МСК` : "Заявка"}</p>
                     <Heading slot="title" className="text-xl font-semibold">
                       {lead ? phoneLabel(lead.phone) : "Карточка заявки"}
                     </Heading>
@@ -1213,7 +1218,7 @@ export function LeadsApp({ apiUrl }: { apiUrl: string }) {
                       )}
                       {lead.sourceLead && (
                         <div className="rounded-lg border bg-card p-3 text-sm">
-                          <p className="mb-1 text-xs font-medium text-muted-foreground">Исходная заявка · {dateFormatter.format(new Date(lead.sourceLead.createdAt))}</p>
+                          <p className="mb-1 text-xs font-medium text-muted-foreground">Исходная заявка {lead.sourceLead.reference} · {dateFormatter.format(new Date(lead.sourceLead.createdAt))}</p>
                           <p>
                             {phoneLabel(lead.sourceLead.phone)} · {lead.sourceLead.address || "Адрес не указан"}
                           </p>
@@ -1354,15 +1359,13 @@ function DeliveryReviewForm({ review, busy, saving, onSave }: {
 }) {
   const [outcome, setOutcome] = useState<ReviewOutcome | "">("")
   const [reason, setReason] = useState("")
-  const [externalId, setExternalId] = useState("")
   if (!review || review.mode === "NONE") return null
   if (review.mode === "WAIT") return <p className="text-sm text-muted-foreground">Передача могла ещё выполняться. Обновите карточку через две минуты.</p>
   if (review.mode === "ORPHAN") return <Button variant="outline" disabled={busy} onClick={() => void onSave()}><RefreshCw data-icon="inline-start" />{saving ? "Ставим в очередь…" : "Поставить первую передачу в очередь"}</Button>
-  const needsId = outcome === "FOUND"
   return <form className="grid gap-3" onSubmit={event => {
     event.preventDefault()
-    if (!outcome || !reason.trim() || (needsId && !externalId.trim())) return
-    void onSave({ outcome, reason: reason.trim(), ...(needsId ? { externalId: externalId.trim() } : {}) })
+    if (!outcome || !reason.trim()) return
+    void onSave({ outcome, reason: reason.trim() })
   }}>
     <Alert><CircleAlert /><AlertTitle>Сверьте доставку с получателем</AlertTitle><AlertDescription>
       {presentationText("deliveryChannel", review.channel)}{review.attemptNumber != null ? " · попытка " + review.attemptNumber : ""}. Проверьте обращение в Tarifnik и результат резервного письма, если его отправляли.
@@ -1376,9 +1379,8 @@ function DeliveryReviewForm({ review, busy, saving, onSave }: {
         <option value="UNRESOLVED">{reviewLabels.UNRESOLVED} · оставить на сверке</option>
       </select>
     </Field>
-    {needsId && <Field><FieldLabel htmlFor="delivery-external-id">Внешний номер обращения</FieldLabel><Input id="delivery-external-id" value={externalId} onChange={event => setExternalId(event.target.value)} maxLength={200} required disabled={busy} /></Field>}
     <Field><FieldLabel htmlFor="delivery-review-reason">Основание решения</FieldLabel><Input id="delivery-review-reason" value={reason} onChange={event => setReason(event.target.value)} maxLength={1000} required disabled={busy} /></Field>
-    <Button type="submit" disabled={busy || !outcome || !reason.trim() || (needsId && !externalId.trim())}>{saving ? "Сохраняем…" : outcome === "ABSENT" ? "Сохранить и повторить передачу" : "Сохранить результат сверки"}</Button>
+    <Button type="submit" disabled={busy || !outcome || !reason.trim()}>{saving ? "Сохраняем…" : outcome === "ABSENT" ? "Сохранить и повторить передачу" : "Сохранить результат сверки"}</Button>
   </form>
 }
 

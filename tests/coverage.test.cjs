@@ -245,3 +245,14 @@ for (const { phase, delay, timesOut } of [
     else assert.equal(mapAddressCheckPublicResult(result, context).outcome, 'TARGET_AVAILABLE');
   });
 }
+
+test('coverage preserves a validated throttle interval without leaking upstream data', async t => {
+  const service = prepareTarifnikService(t);
+  for (const [header, expected] of [['45',45],['bad',null],['-1',null]]) {
+    global.fetch = async () => new Response('private', {status:429, headers:{'Retry-After':header}});
+    const result = await service.check({ citySlug:'kazan', suggestion });
+    assert.equal(result.status, 'ERROR');
+    assert.equal(result.retryAfter, expected);
+    assert.ok(!JSON.stringify(result).includes('private'));
+  }
+});

@@ -164,6 +164,26 @@ export type AddressCheck = $Result.DefaultSelection<Prisma.$AddressCheckPayload>
  */
 export type LeadChannel = $Result.DefaultSelection<Prisma.$LeadChannelPayload>
 /**
+ * Model LeadArchivePeriod
+ *
+ */
+export type LeadArchivePeriod = $Result.DefaultSelection<Prisma.$LeadArchivePeriodPayload>
+/**
+ * Model LeadArchiveMetric
+ *
+ */
+export type LeadArchiveMetric = $Result.DefaultSelection<Prisma.$LeadArchiveMetricPayload>
+/**
+ * Model LeadRetentionState
+ *
+ */
+export type LeadRetentionState = $Result.DefaultSelection<Prisma.$LeadRetentionStatePayload>
+/**
+ * Model LeadRetentionAudit
+ *
+ */
+export type LeadRetentionAudit = $Result.DefaultSelection<Prisma.$LeadRetentionAuditPayload>
+/**
  * Model Lead
  * 
  */
@@ -1032,6 +1052,46 @@ export class PrismaClient<
   get leadChannel(): Prisma.LeadChannelDelegate<ExtArgs, ClientOptions>;
 
   /**
+   * `prisma.leadArchivePeriod`: Exposes CRUD operations for the **LeadArchivePeriod** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more LeadArchivePeriods
+    * const leadArchivePeriods = await prisma.leadArchivePeriod.findMany()
+    * ```
+    */
+  get leadArchivePeriod(): Prisma.LeadArchivePeriodDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.leadArchiveMetric`: Exposes CRUD operations for the **LeadArchiveMetric** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more LeadArchiveMetrics
+    * const leadArchiveMetrics = await prisma.leadArchiveMetric.findMany()
+    * ```
+    */
+  get leadArchiveMetric(): Prisma.LeadArchiveMetricDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.leadRetentionState`: Exposes CRUD operations for the **LeadRetentionState** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more LeadRetentionStates
+    * const leadRetentionStates = await prisma.leadRetentionState.findMany()
+    * ```
+    */
+  get leadRetentionState(): Prisma.LeadRetentionStateDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.leadRetentionAudit`: Exposes CRUD operations for the **LeadRetentionAudit** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more LeadRetentionAudits
+    * const leadRetentionAudits = await prisma.leadRetentionAudit.findMany()
+    * ```
+    */
+  get leadRetentionAudit(): Prisma.LeadRetentionAuditDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.lead`: Exposes CRUD operations for the **Lead** model.
     * Example usage:
     * ```ts
@@ -1607,6 +1667,10 @@ export namespace Prisma {
     CityImportRun: 'CityImportRun',
     AddressCheck: 'AddressCheck',
     LeadChannel: 'LeadChannel',
+    LeadArchivePeriod: 'LeadArchivePeriod',
+    LeadArchiveMetric: 'LeadArchiveMetric',
+    LeadRetentionState: 'LeadRetentionState',
+    LeadRetentionAudit: 'LeadRetentionAudit',
     Lead: 'Lead',
     LeadDecisionEvent: 'LeadDecisionEvent',
     LeadNotification: 'LeadNotification',
@@ -1632,7 +1696,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "provider" | "site" | "metrikaRevision" | "seoTemplate" | "robotsSettings" | "sitemapExclusion" | "siteRebuild" | "contentRevision" | "sitePublication" | "sitePublicationProjection" | "sitePublicationCityProjection" | "newsArticle" | "newsCategory" | "editorialSettings" | "editorialRevision" | "mediaAsset" | "editorialPublicationItem" | "sitePublicationValidation" | "auditEvent" | "region" | "city" | "page" | "pageTemplate" | "pageTemplateBlock" | "pageBlock" | "tariff" | "tariffImportRun" | "cityImportRun" | "addressCheck" | "leadChannel" | "lead" | "leadDecisionEvent" | "leadNotification" | "leadAccessToken" | "leadDeliveryAttempt" | "leadActivityEvent" | "redirect" | "leadStatusHistory" | "user" | "session"
+      modelProps: "provider" | "site" | "metrikaRevision" | "seoTemplate" | "robotsSettings" | "sitemapExclusion" | "siteRebuild" | "contentRevision" | "sitePublication" | "sitePublicationProjection" | "sitePublicationCityProjection" | "newsArticle" | "newsCategory" | "editorialSettings" | "editorialRevision" | "mediaAsset" | "editorialPublicationItem" | "sitePublicationValidation" | "auditEvent" | "region" | "city" | "page" | "pageTemplate" | "pageTemplateBlock" | "pageBlock" | "tariff" | "tariffImportRun" | "cityImportRun" | "addressCheck" | "leadChannel" | "leadArchivePeriod" | "leadArchiveMetric" | "leadRetentionState" | "leadRetentionAudit" | "lead" | "leadDecisionEvent" | "leadNotification" | "leadAccessToken" | "leadDeliveryAttempt" | "leadActivityEvent" | "redirect" | "leadStatusHistory" | "user" | "session"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -3856,6 +3920,302 @@ export namespace Prisma {
           }
         }
       }
+      LeadArchivePeriod: {
+        payload: Prisma.$LeadArchivePeriodPayload<ExtArgs>
+        fields: Prisma.LeadArchivePeriodFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.LeadArchivePeriodFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadArchivePeriodPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.LeadArchivePeriodFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadArchivePeriodPayload>
+          }
+          findFirst: {
+            args: Prisma.LeadArchivePeriodFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadArchivePeriodPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.LeadArchivePeriodFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadArchivePeriodPayload>
+          }
+          findMany: {
+            args: Prisma.LeadArchivePeriodFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadArchivePeriodPayload>[]
+          }
+          create: {
+            args: Prisma.LeadArchivePeriodCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadArchivePeriodPayload>
+          }
+          createMany: {
+            args: Prisma.LeadArchivePeriodCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.LeadArchivePeriodCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadArchivePeriodPayload>[]
+          }
+          delete: {
+            args: Prisma.LeadArchivePeriodDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadArchivePeriodPayload>
+          }
+          update: {
+            args: Prisma.LeadArchivePeriodUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadArchivePeriodPayload>
+          }
+          deleteMany: {
+            args: Prisma.LeadArchivePeriodDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.LeadArchivePeriodUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.LeadArchivePeriodUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadArchivePeriodPayload>[]
+          }
+          upsert: {
+            args: Prisma.LeadArchivePeriodUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadArchivePeriodPayload>
+          }
+          aggregate: {
+            args: Prisma.LeadArchivePeriodAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateLeadArchivePeriod>
+          }
+          groupBy: {
+            args: Prisma.LeadArchivePeriodGroupByArgs<ExtArgs>
+            result: $Utils.Optional<LeadArchivePeriodGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.LeadArchivePeriodCountArgs<ExtArgs>
+            result: $Utils.Optional<LeadArchivePeriodCountAggregateOutputType> | number
+          }
+        }
+      }
+      LeadArchiveMetric: {
+        payload: Prisma.$LeadArchiveMetricPayload<ExtArgs>
+        fields: Prisma.LeadArchiveMetricFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.LeadArchiveMetricFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadArchiveMetricPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.LeadArchiveMetricFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadArchiveMetricPayload>
+          }
+          findFirst: {
+            args: Prisma.LeadArchiveMetricFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadArchiveMetricPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.LeadArchiveMetricFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadArchiveMetricPayload>
+          }
+          findMany: {
+            args: Prisma.LeadArchiveMetricFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadArchiveMetricPayload>[]
+          }
+          create: {
+            args: Prisma.LeadArchiveMetricCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadArchiveMetricPayload>
+          }
+          createMany: {
+            args: Prisma.LeadArchiveMetricCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.LeadArchiveMetricCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadArchiveMetricPayload>[]
+          }
+          delete: {
+            args: Prisma.LeadArchiveMetricDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadArchiveMetricPayload>
+          }
+          update: {
+            args: Prisma.LeadArchiveMetricUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadArchiveMetricPayload>
+          }
+          deleteMany: {
+            args: Prisma.LeadArchiveMetricDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.LeadArchiveMetricUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.LeadArchiveMetricUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadArchiveMetricPayload>[]
+          }
+          upsert: {
+            args: Prisma.LeadArchiveMetricUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadArchiveMetricPayload>
+          }
+          aggregate: {
+            args: Prisma.LeadArchiveMetricAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateLeadArchiveMetric>
+          }
+          groupBy: {
+            args: Prisma.LeadArchiveMetricGroupByArgs<ExtArgs>
+            result: $Utils.Optional<LeadArchiveMetricGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.LeadArchiveMetricCountArgs<ExtArgs>
+            result: $Utils.Optional<LeadArchiveMetricCountAggregateOutputType> | number
+          }
+        }
+      }
+      LeadRetentionState: {
+        payload: Prisma.$LeadRetentionStatePayload<ExtArgs>
+        fields: Prisma.LeadRetentionStateFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.LeadRetentionStateFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadRetentionStatePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.LeadRetentionStateFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadRetentionStatePayload>
+          }
+          findFirst: {
+            args: Prisma.LeadRetentionStateFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadRetentionStatePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.LeadRetentionStateFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadRetentionStatePayload>
+          }
+          findMany: {
+            args: Prisma.LeadRetentionStateFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadRetentionStatePayload>[]
+          }
+          create: {
+            args: Prisma.LeadRetentionStateCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadRetentionStatePayload>
+          }
+          createMany: {
+            args: Prisma.LeadRetentionStateCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.LeadRetentionStateCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadRetentionStatePayload>[]
+          }
+          delete: {
+            args: Prisma.LeadRetentionStateDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadRetentionStatePayload>
+          }
+          update: {
+            args: Prisma.LeadRetentionStateUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadRetentionStatePayload>
+          }
+          deleteMany: {
+            args: Prisma.LeadRetentionStateDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.LeadRetentionStateUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.LeadRetentionStateUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadRetentionStatePayload>[]
+          }
+          upsert: {
+            args: Prisma.LeadRetentionStateUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadRetentionStatePayload>
+          }
+          aggregate: {
+            args: Prisma.LeadRetentionStateAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateLeadRetentionState>
+          }
+          groupBy: {
+            args: Prisma.LeadRetentionStateGroupByArgs<ExtArgs>
+            result: $Utils.Optional<LeadRetentionStateGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.LeadRetentionStateCountArgs<ExtArgs>
+            result: $Utils.Optional<LeadRetentionStateCountAggregateOutputType> | number
+          }
+        }
+      }
+      LeadRetentionAudit: {
+        payload: Prisma.$LeadRetentionAuditPayload<ExtArgs>
+        fields: Prisma.LeadRetentionAuditFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.LeadRetentionAuditFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadRetentionAuditPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.LeadRetentionAuditFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadRetentionAuditPayload>
+          }
+          findFirst: {
+            args: Prisma.LeadRetentionAuditFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadRetentionAuditPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.LeadRetentionAuditFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadRetentionAuditPayload>
+          }
+          findMany: {
+            args: Prisma.LeadRetentionAuditFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadRetentionAuditPayload>[]
+          }
+          create: {
+            args: Prisma.LeadRetentionAuditCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadRetentionAuditPayload>
+          }
+          createMany: {
+            args: Prisma.LeadRetentionAuditCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.LeadRetentionAuditCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadRetentionAuditPayload>[]
+          }
+          delete: {
+            args: Prisma.LeadRetentionAuditDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadRetentionAuditPayload>
+          }
+          update: {
+            args: Prisma.LeadRetentionAuditUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadRetentionAuditPayload>
+          }
+          deleteMany: {
+            args: Prisma.LeadRetentionAuditDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.LeadRetentionAuditUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.LeadRetentionAuditUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadRetentionAuditPayload>[]
+          }
+          upsert: {
+            args: Prisma.LeadRetentionAuditUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadRetentionAuditPayload>
+          }
+          aggregate: {
+            args: Prisma.LeadRetentionAuditAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateLeadRetentionAudit>
+          }
+          groupBy: {
+            args: Prisma.LeadRetentionAuditGroupByArgs<ExtArgs>
+            result: $Utils.Optional<LeadRetentionAuditGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.LeadRetentionAuditCountArgs<ExtArgs>
+            result: $Utils.Optional<LeadRetentionAuditCountAggregateOutputType> | number
+          }
+        }
+      }
       Lead: {
         payload: Prisma.$LeadPayload<ExtArgs>
         fields: Prisma.LeadFieldRefs
@@ -4749,6 +5109,10 @@ export namespace Prisma {
     cityImportRun?: CityImportRunOmit
     addressCheck?: AddressCheckOmit
     leadChannel?: LeadChannelOmit
+    leadArchivePeriod?: LeadArchivePeriodOmit
+    leadArchiveMetric?: LeadArchiveMetricOmit
+    leadRetentionState?: LeadRetentionStateOmit
+    leadRetentionAudit?: LeadRetentionAuditOmit
     lead?: LeadOmit
     leadDecisionEvent?: LeadDecisionEventOmit
     leadNotification?: LeadNotificationOmit
@@ -42284,7 +42648,7 @@ export namespace Prisma {
     readonly incidentAt: FieldRef<"LeadChannel", 'DateTime'>
     readonly updatedAt: FieldRef<"LeadChannel", 'DateTime'>
   }
-    
+
 
   // Custom InputTypes
   /**
@@ -42341,31 +42705,31 @@ export namespace Prisma {
     where?: LeadChannelWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of LeadChannels to fetch.
      */
     orderBy?: LeadChannelOrderByWithRelationInput | LeadChannelOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for LeadChannels.
      */
     cursor?: LeadChannelWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` LeadChannels from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` LeadChannels.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of LeadChannels.
      */
     distinct?: LeadChannelScalarFieldEnum | LeadChannelScalarFieldEnum[]
@@ -42389,31 +42753,31 @@ export namespace Prisma {
     where?: LeadChannelWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of LeadChannels to fetch.
      */
     orderBy?: LeadChannelOrderByWithRelationInput | LeadChannelOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for LeadChannels.
      */
     cursor?: LeadChannelWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` LeadChannels from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` LeadChannels.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of LeadChannels.
      */
     distinct?: LeadChannelScalarFieldEnum | LeadChannelScalarFieldEnum[]
@@ -42437,31 +42801,31 @@ export namespace Prisma {
     where?: LeadChannelWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of LeadChannels to fetch.
      */
     orderBy?: LeadChannelOrderByWithRelationInput | LeadChannelOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for listing LeadChannels.
      */
     cursor?: LeadChannelWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` LeadChannels from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` LeadChannels.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of LeadChannels.
      */
     distinct?: LeadChannelScalarFieldEnum | LeadChannelScalarFieldEnum[]
@@ -42655,6 +43019,4223 @@ export namespace Prisma {
 
 
   /**
+   * Model LeadArchivePeriod
+   */
+
+  export type AggregateLeadArchivePeriod = {
+    _count: LeadArchivePeriodCountAggregateOutputType | null
+    _avg: LeadArchivePeriodAvgAggregateOutputType | null
+    _sum: LeadArchivePeriodSumAggregateOutputType | null
+    _min: LeadArchivePeriodMinAggregateOutputType | null
+    _max: LeadArchivePeriodMaxAggregateOutputType | null
+  }
+
+  export type LeadArchivePeriodAvgAggregateOutputType = {
+    received: number | null
+    accepted: number | null
+    phones: number | null
+  }
+
+  export type LeadArchivePeriodSumAggregateOutputType = {
+    received: number | null
+    accepted: number | null
+    phones: number | null
+  }
+
+  export type LeadArchivePeriodMinAggregateOutputType = {
+    siteId: string | null
+    window: string | null
+    grain: string | null
+    start: Date | null
+    received: number | null
+    accepted: number | null
+    phones: number | null
+    incomplete: boolean | null
+  }
+
+  export type LeadArchivePeriodMaxAggregateOutputType = {
+    siteId: string | null
+    window: string | null
+    grain: string | null
+    start: Date | null
+    received: number | null
+    accepted: number | null
+    phones: number | null
+    incomplete: boolean | null
+  }
+
+  export type LeadArchivePeriodCountAggregateOutputType = {
+    siteId: number
+    window: number
+    grain: number
+    start: number
+    received: number
+    accepted: number
+    phones: number
+    incomplete: number
+    _all: number
+  }
+
+
+  export type LeadArchivePeriodAvgAggregateInputType = {
+    received?: true
+    accepted?: true
+    phones?: true
+  }
+
+  export type LeadArchivePeriodSumAggregateInputType = {
+    received?: true
+    accepted?: true
+    phones?: true
+  }
+
+  export type LeadArchivePeriodMinAggregateInputType = {
+    siteId?: true
+    window?: true
+    grain?: true
+    start?: true
+    received?: true
+    accepted?: true
+    phones?: true
+    incomplete?: true
+  }
+
+  export type LeadArchivePeriodMaxAggregateInputType = {
+    siteId?: true
+    window?: true
+    grain?: true
+    start?: true
+    received?: true
+    accepted?: true
+    phones?: true
+    incomplete?: true
+  }
+
+  export type LeadArchivePeriodCountAggregateInputType = {
+    siteId?: true
+    window?: true
+    grain?: true
+    start?: true
+    received?: true
+    accepted?: true
+    phones?: true
+    incomplete?: true
+    _all?: true
+  }
+
+  export type LeadArchivePeriodAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which LeadArchivePeriod to aggregate.
+     */
+    where?: LeadArchivePeriodWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of LeadArchivePeriods to fetch.
+     */
+    orderBy?: LeadArchivePeriodOrderByWithRelationInput | LeadArchivePeriodOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the start position
+     */
+    cursor?: LeadArchivePeriodWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` LeadArchivePeriods from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` LeadArchivePeriods.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Count returned LeadArchivePeriods
+    **/
+    _count?: true | LeadArchivePeriodCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to average
+    **/
+    _avg?: LeadArchivePeriodAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to sum
+    **/
+    _sum?: LeadArchivePeriodSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to find the minimum value
+    **/
+    _min?: LeadArchivePeriodMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to find the maximum value
+    **/
+    _max?: LeadArchivePeriodMaxAggregateInputType
+  }
+
+  export type GetLeadArchivePeriodAggregateType<T extends LeadArchivePeriodAggregateArgs> = {
+        [P in keyof T & keyof AggregateLeadArchivePeriod]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateLeadArchivePeriod[P]>
+      : GetScalarType<T[P], AggregateLeadArchivePeriod[P]>
+  }
+
+
+
+
+  export type LeadArchivePeriodGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: LeadArchivePeriodWhereInput
+    orderBy?: LeadArchivePeriodOrderByWithAggregationInput | LeadArchivePeriodOrderByWithAggregationInput[]
+    by: LeadArchivePeriodScalarFieldEnum[] | LeadArchivePeriodScalarFieldEnum
+    having?: LeadArchivePeriodScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: LeadArchivePeriodCountAggregateInputType | true
+    _avg?: LeadArchivePeriodAvgAggregateInputType
+    _sum?: LeadArchivePeriodSumAggregateInputType
+    _min?: LeadArchivePeriodMinAggregateInputType
+    _max?: LeadArchivePeriodMaxAggregateInputType
+  }
+
+  export type LeadArchivePeriodGroupByOutputType = {
+    siteId: string
+    window: string
+    grain: string
+    start: Date
+    received: number
+    accepted: number
+    phones: number
+    incomplete: boolean
+    _count: LeadArchivePeriodCountAggregateOutputType | null
+    _avg: LeadArchivePeriodAvgAggregateOutputType | null
+    _sum: LeadArchivePeriodSumAggregateOutputType | null
+    _min: LeadArchivePeriodMinAggregateOutputType | null
+    _max: LeadArchivePeriodMaxAggregateOutputType | null
+  }
+
+  type GetLeadArchivePeriodGroupByPayload<T extends LeadArchivePeriodGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<LeadArchivePeriodGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof LeadArchivePeriodGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], LeadArchivePeriodGroupByOutputType[P]>
+            : GetScalarType<T[P], LeadArchivePeriodGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type LeadArchivePeriodSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    siteId?: boolean
+    window?: boolean
+    grain?: boolean
+    start?: boolean
+    received?: boolean
+    accepted?: boolean
+    phones?: boolean
+    incomplete?: boolean
+  }, ExtArgs["result"]["leadArchivePeriod"]>
+
+  export type LeadArchivePeriodSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    siteId?: boolean
+    window?: boolean
+    grain?: boolean
+    start?: boolean
+    received?: boolean
+    accepted?: boolean
+    phones?: boolean
+    incomplete?: boolean
+  }, ExtArgs["result"]["leadArchivePeriod"]>
+
+  export type LeadArchivePeriodSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    siteId?: boolean
+    window?: boolean
+    grain?: boolean
+    start?: boolean
+    received?: boolean
+    accepted?: boolean
+    phones?: boolean
+    incomplete?: boolean
+  }, ExtArgs["result"]["leadArchivePeriod"]>
+
+  export type LeadArchivePeriodSelectScalar = {
+    siteId?: boolean
+    window?: boolean
+    grain?: boolean
+    start?: boolean
+    received?: boolean
+    accepted?: boolean
+    phones?: boolean
+    incomplete?: boolean
+  }
+
+  export type LeadArchivePeriodOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"siteId" | "window" | "grain" | "start" | "received" | "accepted" | "phones" | "incomplete", ExtArgs["result"]["leadArchivePeriod"]>
+
+  export type $LeadArchivePeriodPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "LeadArchivePeriod"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      siteId: string
+      window: string
+      grain: string
+      start: Date
+      received: number
+      accepted: number
+      phones: number
+      incomplete: boolean
+    }, ExtArgs["result"]["leadArchivePeriod"]>
+    composites: {}
+  }
+
+  type LeadArchivePeriodGetPayload<S extends boolean | null | undefined | LeadArchivePeriodDefaultArgs> = $Result.GetResult<Prisma.$LeadArchivePeriodPayload, S>
+
+  type LeadArchivePeriodCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<LeadArchivePeriodFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: LeadArchivePeriodCountAggregateInputType | true
+    }
+
+  export interface LeadArchivePeriodDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['LeadArchivePeriod'], meta: { name: 'LeadArchivePeriod' } }
+    /**
+     * Find zero or one LeadArchivePeriod that matches the filter.
+     * @param {LeadArchivePeriodFindUniqueArgs} args - Arguments to find a LeadArchivePeriod
+     * @example
+     * // Get one LeadArchivePeriod
+     * const leadArchivePeriod = await prisma.leadArchivePeriod.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends LeadArchivePeriodFindUniqueArgs>(args: SelectSubset<T, LeadArchivePeriodFindUniqueArgs<ExtArgs>>): Prisma__LeadArchivePeriodClient<$Result.GetResult<Prisma.$LeadArchivePeriodPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one LeadArchivePeriod that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {LeadArchivePeriodFindUniqueOrThrowArgs} args - Arguments to find a LeadArchivePeriod
+     * @example
+     * // Get one LeadArchivePeriod
+     * const leadArchivePeriod = await prisma.leadArchivePeriod.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends LeadArchivePeriodFindUniqueOrThrowArgs>(args: SelectSubset<T, LeadArchivePeriodFindUniqueOrThrowArgs<ExtArgs>>): Prisma__LeadArchivePeriodClient<$Result.GetResult<Prisma.$LeadArchivePeriodPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first LeadArchivePeriod that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadArchivePeriodFindFirstArgs} args - Arguments to find a LeadArchivePeriod
+     * @example
+     * // Get one LeadArchivePeriod
+     * const leadArchivePeriod = await prisma.leadArchivePeriod.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends LeadArchivePeriodFindFirstArgs>(args?: SelectSubset<T, LeadArchivePeriodFindFirstArgs<ExtArgs>>): Prisma__LeadArchivePeriodClient<$Result.GetResult<Prisma.$LeadArchivePeriodPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first LeadArchivePeriod that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadArchivePeriodFindFirstOrThrowArgs} args - Arguments to find a LeadArchivePeriod
+     * @example
+     * // Get one LeadArchivePeriod
+     * const leadArchivePeriod = await prisma.leadArchivePeriod.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends LeadArchivePeriodFindFirstOrThrowArgs>(args?: SelectSubset<T, LeadArchivePeriodFindFirstOrThrowArgs<ExtArgs>>): Prisma__LeadArchivePeriodClient<$Result.GetResult<Prisma.$LeadArchivePeriodPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more LeadArchivePeriods that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadArchivePeriodFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all LeadArchivePeriods
+     * const leadArchivePeriods = await prisma.leadArchivePeriod.findMany()
+     *
+     * // Get first 10 LeadArchivePeriods
+     * const leadArchivePeriods = await prisma.leadArchivePeriod.findMany({ take: 10 })
+     *
+     * // Only select the `siteId`
+     * const leadArchivePeriodWithSiteIdOnly = await prisma.leadArchivePeriod.findMany({ select: { siteId: true } })
+     *
+     */
+    findMany<T extends LeadArchivePeriodFindManyArgs>(args?: SelectSubset<T, LeadArchivePeriodFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeadArchivePeriodPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a LeadArchivePeriod.
+     * @param {LeadArchivePeriodCreateArgs} args - Arguments to create a LeadArchivePeriod.
+     * @example
+     * // Create one LeadArchivePeriod
+     * const LeadArchivePeriod = await prisma.leadArchivePeriod.create({
+     *   data: {
+     *     // ... data to create a LeadArchivePeriod
+     *   }
+     * })
+     *
+     */
+    create<T extends LeadArchivePeriodCreateArgs>(args: SelectSubset<T, LeadArchivePeriodCreateArgs<ExtArgs>>): Prisma__LeadArchivePeriodClient<$Result.GetResult<Prisma.$LeadArchivePeriodPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many LeadArchivePeriods.
+     * @param {LeadArchivePeriodCreateManyArgs} args - Arguments to create many LeadArchivePeriods.
+     * @example
+     * // Create many LeadArchivePeriods
+     * const leadArchivePeriod = await prisma.leadArchivePeriod.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *
+     */
+    createMany<T extends LeadArchivePeriodCreateManyArgs>(args?: SelectSubset<T, LeadArchivePeriodCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many LeadArchivePeriods and returns the data saved in the database.
+     * @param {LeadArchivePeriodCreateManyAndReturnArgs} args - Arguments to create many LeadArchivePeriods.
+     * @example
+     * // Create many LeadArchivePeriods
+     * const leadArchivePeriod = await prisma.leadArchivePeriod.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *
+     * // Create many LeadArchivePeriods and only return the `siteId`
+     * const leadArchivePeriodWithSiteIdOnly = await prisma.leadArchivePeriod.createManyAndReturn({
+     *   select: { siteId: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     *
+     */
+    createManyAndReturn<T extends LeadArchivePeriodCreateManyAndReturnArgs>(args?: SelectSubset<T, LeadArchivePeriodCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeadArchivePeriodPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a LeadArchivePeriod.
+     * @param {LeadArchivePeriodDeleteArgs} args - Arguments to delete one LeadArchivePeriod.
+     * @example
+     * // Delete one LeadArchivePeriod
+     * const LeadArchivePeriod = await prisma.leadArchivePeriod.delete({
+     *   where: {
+     *     // ... filter to delete one LeadArchivePeriod
+     *   }
+     * })
+     *
+     */
+    delete<T extends LeadArchivePeriodDeleteArgs>(args: SelectSubset<T, LeadArchivePeriodDeleteArgs<ExtArgs>>): Prisma__LeadArchivePeriodClient<$Result.GetResult<Prisma.$LeadArchivePeriodPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one LeadArchivePeriod.
+     * @param {LeadArchivePeriodUpdateArgs} args - Arguments to update one LeadArchivePeriod.
+     * @example
+     * // Update one LeadArchivePeriod
+     * const leadArchivePeriod = await prisma.leadArchivePeriod.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     *
+     */
+    update<T extends LeadArchivePeriodUpdateArgs>(args: SelectSubset<T, LeadArchivePeriodUpdateArgs<ExtArgs>>): Prisma__LeadArchivePeriodClient<$Result.GetResult<Prisma.$LeadArchivePeriodPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more LeadArchivePeriods.
+     * @param {LeadArchivePeriodDeleteManyArgs} args - Arguments to filter LeadArchivePeriods to delete.
+     * @example
+     * // Delete a few LeadArchivePeriods
+     * const { count } = await prisma.leadArchivePeriod.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     *
+     */
+    deleteMany<T extends LeadArchivePeriodDeleteManyArgs>(args?: SelectSubset<T, LeadArchivePeriodDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more LeadArchivePeriods.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadArchivePeriodUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many LeadArchivePeriods
+     * const leadArchivePeriod = await prisma.leadArchivePeriod.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     *
+     */
+    updateMany<T extends LeadArchivePeriodUpdateManyArgs>(args: SelectSubset<T, LeadArchivePeriodUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more LeadArchivePeriods and returns the data updated in the database.
+     * @param {LeadArchivePeriodUpdateManyAndReturnArgs} args - Arguments to update many LeadArchivePeriods.
+     * @example
+     * // Update many LeadArchivePeriods
+     * const leadArchivePeriod = await prisma.leadArchivePeriod.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *
+     * // Update zero or more LeadArchivePeriods and only return the `siteId`
+     * const leadArchivePeriodWithSiteIdOnly = await prisma.leadArchivePeriod.updateManyAndReturn({
+     *   select: { siteId: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     *
+     */
+    updateManyAndReturn<T extends LeadArchivePeriodUpdateManyAndReturnArgs>(args: SelectSubset<T, LeadArchivePeriodUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeadArchivePeriodPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one LeadArchivePeriod.
+     * @param {LeadArchivePeriodUpsertArgs} args - Arguments to update or create a LeadArchivePeriod.
+     * @example
+     * // Update or create a LeadArchivePeriod
+     * const leadArchivePeriod = await prisma.leadArchivePeriod.upsert({
+     *   create: {
+     *     // ... data to create a LeadArchivePeriod
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the LeadArchivePeriod we want to update
+     *   }
+     * })
+     */
+    upsert<T extends LeadArchivePeriodUpsertArgs>(args: SelectSubset<T, LeadArchivePeriodUpsertArgs<ExtArgs>>): Prisma__LeadArchivePeriodClient<$Result.GetResult<Prisma.$LeadArchivePeriodPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of LeadArchivePeriods.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadArchivePeriodCountArgs} args - Arguments to filter LeadArchivePeriods to count.
+     * @example
+     * // Count the number of LeadArchivePeriods
+     * const count = await prisma.leadArchivePeriod.count({
+     *   where: {
+     *     // ... the filter for the LeadArchivePeriods we want to count
+     *   }
+     * })
+    **/
+    count<T extends LeadArchivePeriodCountArgs>(
+      args?: Subset<T, LeadArchivePeriodCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], LeadArchivePeriodCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a LeadArchivePeriod.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadArchivePeriodAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends LeadArchivePeriodAggregateArgs>(args: Subset<T, LeadArchivePeriodAggregateArgs>): Prisma.PrismaPromise<GetLeadArchivePeriodAggregateType<T>>
+
+    /**
+     * Group by LeadArchivePeriod.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadArchivePeriodGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     *
+    **/
+    groupBy<
+      T extends LeadArchivePeriodGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: LeadArchivePeriodGroupByArgs['orderBy'] }
+        : { orderBy?: LeadArchivePeriodGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, LeadArchivePeriodGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetLeadArchivePeriodGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the LeadArchivePeriod model
+   */
+  readonly fields: LeadArchivePeriodFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for LeadArchivePeriod.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__LeadArchivePeriodClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the LeadArchivePeriod model
+   */
+  interface LeadArchivePeriodFieldRefs {
+    readonly siteId: FieldRef<"LeadArchivePeriod", 'String'>
+    readonly window: FieldRef<"LeadArchivePeriod", 'String'>
+    readonly grain: FieldRef<"LeadArchivePeriod", 'String'>
+    readonly start: FieldRef<"LeadArchivePeriod", 'DateTime'>
+    readonly received: FieldRef<"LeadArchivePeriod", 'Int'>
+    readonly accepted: FieldRef<"LeadArchivePeriod", 'Int'>
+    readonly phones: FieldRef<"LeadArchivePeriod", 'Int'>
+    readonly incomplete: FieldRef<"LeadArchivePeriod", 'Boolean'>
+  }
+
+
+  // Custom InputTypes
+  /**
+   * LeadArchivePeriod findUnique
+   */
+  export type LeadArchivePeriodFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadArchivePeriod
+     */
+    select?: LeadArchivePeriodSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadArchivePeriod
+     */
+    omit?: LeadArchivePeriodOmit<ExtArgs> | null
+    /**
+     * Filter, which LeadArchivePeriod to fetch.
+     */
+    where: LeadArchivePeriodWhereUniqueInput
+  }
+
+  /**
+   * LeadArchivePeriod findUniqueOrThrow
+   */
+  export type LeadArchivePeriodFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadArchivePeriod
+     */
+    select?: LeadArchivePeriodSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadArchivePeriod
+     */
+    omit?: LeadArchivePeriodOmit<ExtArgs> | null
+    /**
+     * Filter, which LeadArchivePeriod to fetch.
+     */
+    where: LeadArchivePeriodWhereUniqueInput
+  }
+
+  /**
+   * LeadArchivePeriod findFirst
+   */
+  export type LeadArchivePeriodFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadArchivePeriod
+     */
+    select?: LeadArchivePeriodSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadArchivePeriod
+     */
+    omit?: LeadArchivePeriodOmit<ExtArgs> | null
+    /**
+     * Filter, which LeadArchivePeriod to fetch.
+     */
+    where?: LeadArchivePeriodWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of LeadArchivePeriods to fetch.
+     */
+    orderBy?: LeadArchivePeriodOrderByWithRelationInput | LeadArchivePeriodOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the position for searching for LeadArchivePeriods.
+     */
+    cursor?: LeadArchivePeriodWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` LeadArchivePeriods from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` LeadArchivePeriods.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     *
+     * Filter by unique combinations of LeadArchivePeriods.
+     */
+    distinct?: LeadArchivePeriodScalarFieldEnum | LeadArchivePeriodScalarFieldEnum[]
+  }
+
+  /**
+   * LeadArchivePeriod findFirstOrThrow
+   */
+  export type LeadArchivePeriodFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadArchivePeriod
+     */
+    select?: LeadArchivePeriodSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadArchivePeriod
+     */
+    omit?: LeadArchivePeriodOmit<ExtArgs> | null
+    /**
+     * Filter, which LeadArchivePeriod to fetch.
+     */
+    where?: LeadArchivePeriodWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of LeadArchivePeriods to fetch.
+     */
+    orderBy?: LeadArchivePeriodOrderByWithRelationInput | LeadArchivePeriodOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the position for searching for LeadArchivePeriods.
+     */
+    cursor?: LeadArchivePeriodWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` LeadArchivePeriods from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` LeadArchivePeriods.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     *
+     * Filter by unique combinations of LeadArchivePeriods.
+     */
+    distinct?: LeadArchivePeriodScalarFieldEnum | LeadArchivePeriodScalarFieldEnum[]
+  }
+
+  /**
+   * LeadArchivePeriod findMany
+   */
+  export type LeadArchivePeriodFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadArchivePeriod
+     */
+    select?: LeadArchivePeriodSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadArchivePeriod
+     */
+    omit?: LeadArchivePeriodOmit<ExtArgs> | null
+    /**
+     * Filter, which LeadArchivePeriods to fetch.
+     */
+    where?: LeadArchivePeriodWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of LeadArchivePeriods to fetch.
+     */
+    orderBy?: LeadArchivePeriodOrderByWithRelationInput | LeadArchivePeriodOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the position for listing LeadArchivePeriods.
+     */
+    cursor?: LeadArchivePeriodWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` LeadArchivePeriods from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` LeadArchivePeriods.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     *
+     * Filter by unique combinations of LeadArchivePeriods.
+     */
+    distinct?: LeadArchivePeriodScalarFieldEnum | LeadArchivePeriodScalarFieldEnum[]
+  }
+
+  /**
+   * LeadArchivePeriod create
+   */
+  export type LeadArchivePeriodCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadArchivePeriod
+     */
+    select?: LeadArchivePeriodSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadArchivePeriod
+     */
+    omit?: LeadArchivePeriodOmit<ExtArgs> | null
+    /**
+     * The data needed to create a LeadArchivePeriod.
+     */
+    data: XOR<LeadArchivePeriodCreateInput, LeadArchivePeriodUncheckedCreateInput>
+  }
+
+  /**
+   * LeadArchivePeriod createMany
+   */
+  export type LeadArchivePeriodCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many LeadArchivePeriods.
+     */
+    data: LeadArchivePeriodCreateManyInput | LeadArchivePeriodCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * LeadArchivePeriod createManyAndReturn
+   */
+  export type LeadArchivePeriodCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadArchivePeriod
+     */
+    select?: LeadArchivePeriodSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadArchivePeriod
+     */
+    omit?: LeadArchivePeriodOmit<ExtArgs> | null
+    /**
+     * The data used to create many LeadArchivePeriods.
+     */
+    data: LeadArchivePeriodCreateManyInput | LeadArchivePeriodCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * LeadArchivePeriod update
+   */
+  export type LeadArchivePeriodUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadArchivePeriod
+     */
+    select?: LeadArchivePeriodSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadArchivePeriod
+     */
+    omit?: LeadArchivePeriodOmit<ExtArgs> | null
+    /**
+     * The data needed to update a LeadArchivePeriod.
+     */
+    data: XOR<LeadArchivePeriodUpdateInput, LeadArchivePeriodUncheckedUpdateInput>
+    /**
+     * Choose, which LeadArchivePeriod to update.
+     */
+    where: LeadArchivePeriodWhereUniqueInput
+  }
+
+  /**
+   * LeadArchivePeriod updateMany
+   */
+  export type LeadArchivePeriodUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update LeadArchivePeriods.
+     */
+    data: XOR<LeadArchivePeriodUpdateManyMutationInput, LeadArchivePeriodUncheckedUpdateManyInput>
+    /**
+     * Filter which LeadArchivePeriods to update
+     */
+    where?: LeadArchivePeriodWhereInput
+    /**
+     * Limit how many LeadArchivePeriods to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * LeadArchivePeriod updateManyAndReturn
+   */
+  export type LeadArchivePeriodUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadArchivePeriod
+     */
+    select?: LeadArchivePeriodSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadArchivePeriod
+     */
+    omit?: LeadArchivePeriodOmit<ExtArgs> | null
+    /**
+     * The data used to update LeadArchivePeriods.
+     */
+    data: XOR<LeadArchivePeriodUpdateManyMutationInput, LeadArchivePeriodUncheckedUpdateManyInput>
+    /**
+     * Filter which LeadArchivePeriods to update
+     */
+    where?: LeadArchivePeriodWhereInput
+    /**
+     * Limit how many LeadArchivePeriods to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * LeadArchivePeriod upsert
+   */
+  export type LeadArchivePeriodUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadArchivePeriod
+     */
+    select?: LeadArchivePeriodSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadArchivePeriod
+     */
+    omit?: LeadArchivePeriodOmit<ExtArgs> | null
+    /**
+     * The filter to search for the LeadArchivePeriod to update in case it exists.
+     */
+    where: LeadArchivePeriodWhereUniqueInput
+    /**
+     * In case the LeadArchivePeriod found by the `where` argument doesn't exist, create a new LeadArchivePeriod with this data.
+     */
+    create: XOR<LeadArchivePeriodCreateInput, LeadArchivePeriodUncheckedCreateInput>
+    /**
+     * In case the LeadArchivePeriod was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<LeadArchivePeriodUpdateInput, LeadArchivePeriodUncheckedUpdateInput>
+  }
+
+  /**
+   * LeadArchivePeriod delete
+   */
+  export type LeadArchivePeriodDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadArchivePeriod
+     */
+    select?: LeadArchivePeriodSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadArchivePeriod
+     */
+    omit?: LeadArchivePeriodOmit<ExtArgs> | null
+    /**
+     * Filter which LeadArchivePeriod to delete.
+     */
+    where: LeadArchivePeriodWhereUniqueInput
+  }
+
+  /**
+   * LeadArchivePeriod deleteMany
+   */
+  export type LeadArchivePeriodDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which LeadArchivePeriods to delete
+     */
+    where?: LeadArchivePeriodWhereInput
+    /**
+     * Limit how many LeadArchivePeriods to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * LeadArchivePeriod without action
+   */
+  export type LeadArchivePeriodDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadArchivePeriod
+     */
+    select?: LeadArchivePeriodSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadArchivePeriod
+     */
+    omit?: LeadArchivePeriodOmit<ExtArgs> | null
+  }
+
+
+  /**
+   * Model LeadArchiveMetric
+   */
+
+  export type AggregateLeadArchiveMetric = {
+    _count: LeadArchiveMetricCountAggregateOutputType | null
+    _avg: LeadArchiveMetricAvgAggregateOutputType | null
+    _sum: LeadArchiveMetricSumAggregateOutputType | null
+    _min: LeadArchiveMetricMinAggregateOutputType | null
+    _max: LeadArchiveMetricMaxAggregateOutputType | null
+  }
+
+  export type LeadArchiveMetricAvgAggregateOutputType = {
+    received: number | null
+    accepted: number | null
+  }
+
+  export type LeadArchiveMetricSumAggregateOutputType = {
+    received: number | null
+    accepted: number | null
+  }
+
+  export type LeadArchiveMetricMinAggregateOutputType = {
+    siteId: string | null
+    window: string | null
+    day: Date | null
+    axis: string | null
+    bucket: string | null
+    received: number | null
+    accepted: number | null
+  }
+
+  export type LeadArchiveMetricMaxAggregateOutputType = {
+    siteId: string | null
+    window: string | null
+    day: Date | null
+    axis: string | null
+    bucket: string | null
+    received: number | null
+    accepted: number | null
+  }
+
+  export type LeadArchiveMetricCountAggregateOutputType = {
+    siteId: number
+    window: number
+    day: number
+    axis: number
+    bucket: number
+    received: number
+    accepted: number
+    _all: number
+  }
+
+
+  export type LeadArchiveMetricAvgAggregateInputType = {
+    received?: true
+    accepted?: true
+  }
+
+  export type LeadArchiveMetricSumAggregateInputType = {
+    received?: true
+    accepted?: true
+  }
+
+  export type LeadArchiveMetricMinAggregateInputType = {
+    siteId?: true
+    window?: true
+    day?: true
+    axis?: true
+    bucket?: true
+    received?: true
+    accepted?: true
+  }
+
+  export type LeadArchiveMetricMaxAggregateInputType = {
+    siteId?: true
+    window?: true
+    day?: true
+    axis?: true
+    bucket?: true
+    received?: true
+    accepted?: true
+  }
+
+  export type LeadArchiveMetricCountAggregateInputType = {
+    siteId?: true
+    window?: true
+    day?: true
+    axis?: true
+    bucket?: true
+    received?: true
+    accepted?: true
+    _all?: true
+  }
+
+  export type LeadArchiveMetricAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which LeadArchiveMetric to aggregate.
+     */
+    where?: LeadArchiveMetricWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of LeadArchiveMetrics to fetch.
+     */
+    orderBy?: LeadArchiveMetricOrderByWithRelationInput | LeadArchiveMetricOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the start position
+     */
+    cursor?: LeadArchiveMetricWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` LeadArchiveMetrics from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` LeadArchiveMetrics.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Count returned LeadArchiveMetrics
+    **/
+    _count?: true | LeadArchiveMetricCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to average
+    **/
+    _avg?: LeadArchiveMetricAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to sum
+    **/
+    _sum?: LeadArchiveMetricSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to find the minimum value
+    **/
+    _min?: LeadArchiveMetricMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to find the maximum value
+    **/
+    _max?: LeadArchiveMetricMaxAggregateInputType
+  }
+
+  export type GetLeadArchiveMetricAggregateType<T extends LeadArchiveMetricAggregateArgs> = {
+        [P in keyof T & keyof AggregateLeadArchiveMetric]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateLeadArchiveMetric[P]>
+      : GetScalarType<T[P], AggregateLeadArchiveMetric[P]>
+  }
+
+
+
+
+  export type LeadArchiveMetricGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: LeadArchiveMetricWhereInput
+    orderBy?: LeadArchiveMetricOrderByWithAggregationInput | LeadArchiveMetricOrderByWithAggregationInput[]
+    by: LeadArchiveMetricScalarFieldEnum[] | LeadArchiveMetricScalarFieldEnum
+    having?: LeadArchiveMetricScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: LeadArchiveMetricCountAggregateInputType | true
+    _avg?: LeadArchiveMetricAvgAggregateInputType
+    _sum?: LeadArchiveMetricSumAggregateInputType
+    _min?: LeadArchiveMetricMinAggregateInputType
+    _max?: LeadArchiveMetricMaxAggregateInputType
+  }
+
+  export type LeadArchiveMetricGroupByOutputType = {
+    siteId: string
+    window: string
+    day: Date
+    axis: string
+    bucket: string
+    received: number
+    accepted: number
+    _count: LeadArchiveMetricCountAggregateOutputType | null
+    _avg: LeadArchiveMetricAvgAggregateOutputType | null
+    _sum: LeadArchiveMetricSumAggregateOutputType | null
+    _min: LeadArchiveMetricMinAggregateOutputType | null
+    _max: LeadArchiveMetricMaxAggregateOutputType | null
+  }
+
+  type GetLeadArchiveMetricGroupByPayload<T extends LeadArchiveMetricGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<LeadArchiveMetricGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof LeadArchiveMetricGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], LeadArchiveMetricGroupByOutputType[P]>
+            : GetScalarType<T[P], LeadArchiveMetricGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type LeadArchiveMetricSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    siteId?: boolean
+    window?: boolean
+    day?: boolean
+    axis?: boolean
+    bucket?: boolean
+    received?: boolean
+    accepted?: boolean
+  }, ExtArgs["result"]["leadArchiveMetric"]>
+
+  export type LeadArchiveMetricSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    siteId?: boolean
+    window?: boolean
+    day?: boolean
+    axis?: boolean
+    bucket?: boolean
+    received?: boolean
+    accepted?: boolean
+  }, ExtArgs["result"]["leadArchiveMetric"]>
+
+  export type LeadArchiveMetricSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    siteId?: boolean
+    window?: boolean
+    day?: boolean
+    axis?: boolean
+    bucket?: boolean
+    received?: boolean
+    accepted?: boolean
+  }, ExtArgs["result"]["leadArchiveMetric"]>
+
+  export type LeadArchiveMetricSelectScalar = {
+    siteId?: boolean
+    window?: boolean
+    day?: boolean
+    axis?: boolean
+    bucket?: boolean
+    received?: boolean
+    accepted?: boolean
+  }
+
+  export type LeadArchiveMetricOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"siteId" | "window" | "day" | "axis" | "bucket" | "received" | "accepted", ExtArgs["result"]["leadArchiveMetric"]>
+
+  export type $LeadArchiveMetricPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "LeadArchiveMetric"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      siteId: string
+      window: string
+      day: Date
+      axis: string
+      bucket: string
+      received: number
+      accepted: number
+    }, ExtArgs["result"]["leadArchiveMetric"]>
+    composites: {}
+  }
+
+  type LeadArchiveMetricGetPayload<S extends boolean | null | undefined | LeadArchiveMetricDefaultArgs> = $Result.GetResult<Prisma.$LeadArchiveMetricPayload, S>
+
+  type LeadArchiveMetricCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<LeadArchiveMetricFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: LeadArchiveMetricCountAggregateInputType | true
+    }
+
+  export interface LeadArchiveMetricDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['LeadArchiveMetric'], meta: { name: 'LeadArchiveMetric' } }
+    /**
+     * Find zero or one LeadArchiveMetric that matches the filter.
+     * @param {LeadArchiveMetricFindUniqueArgs} args - Arguments to find a LeadArchiveMetric
+     * @example
+     * // Get one LeadArchiveMetric
+     * const leadArchiveMetric = await prisma.leadArchiveMetric.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends LeadArchiveMetricFindUniqueArgs>(args: SelectSubset<T, LeadArchiveMetricFindUniqueArgs<ExtArgs>>): Prisma__LeadArchiveMetricClient<$Result.GetResult<Prisma.$LeadArchiveMetricPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one LeadArchiveMetric that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {LeadArchiveMetricFindUniqueOrThrowArgs} args - Arguments to find a LeadArchiveMetric
+     * @example
+     * // Get one LeadArchiveMetric
+     * const leadArchiveMetric = await prisma.leadArchiveMetric.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends LeadArchiveMetricFindUniqueOrThrowArgs>(args: SelectSubset<T, LeadArchiveMetricFindUniqueOrThrowArgs<ExtArgs>>): Prisma__LeadArchiveMetricClient<$Result.GetResult<Prisma.$LeadArchiveMetricPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first LeadArchiveMetric that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadArchiveMetricFindFirstArgs} args - Arguments to find a LeadArchiveMetric
+     * @example
+     * // Get one LeadArchiveMetric
+     * const leadArchiveMetric = await prisma.leadArchiveMetric.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends LeadArchiveMetricFindFirstArgs>(args?: SelectSubset<T, LeadArchiveMetricFindFirstArgs<ExtArgs>>): Prisma__LeadArchiveMetricClient<$Result.GetResult<Prisma.$LeadArchiveMetricPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first LeadArchiveMetric that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadArchiveMetricFindFirstOrThrowArgs} args - Arguments to find a LeadArchiveMetric
+     * @example
+     * // Get one LeadArchiveMetric
+     * const leadArchiveMetric = await prisma.leadArchiveMetric.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends LeadArchiveMetricFindFirstOrThrowArgs>(args?: SelectSubset<T, LeadArchiveMetricFindFirstOrThrowArgs<ExtArgs>>): Prisma__LeadArchiveMetricClient<$Result.GetResult<Prisma.$LeadArchiveMetricPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more LeadArchiveMetrics that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadArchiveMetricFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all LeadArchiveMetrics
+     * const leadArchiveMetrics = await prisma.leadArchiveMetric.findMany()
+     *
+     * // Get first 10 LeadArchiveMetrics
+     * const leadArchiveMetrics = await prisma.leadArchiveMetric.findMany({ take: 10 })
+     *
+     * // Only select the `siteId`
+     * const leadArchiveMetricWithSiteIdOnly = await prisma.leadArchiveMetric.findMany({ select: { siteId: true } })
+     *
+     */
+    findMany<T extends LeadArchiveMetricFindManyArgs>(args?: SelectSubset<T, LeadArchiveMetricFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeadArchiveMetricPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a LeadArchiveMetric.
+     * @param {LeadArchiveMetricCreateArgs} args - Arguments to create a LeadArchiveMetric.
+     * @example
+     * // Create one LeadArchiveMetric
+     * const LeadArchiveMetric = await prisma.leadArchiveMetric.create({
+     *   data: {
+     *     // ... data to create a LeadArchiveMetric
+     *   }
+     * })
+     *
+     */
+    create<T extends LeadArchiveMetricCreateArgs>(args: SelectSubset<T, LeadArchiveMetricCreateArgs<ExtArgs>>): Prisma__LeadArchiveMetricClient<$Result.GetResult<Prisma.$LeadArchiveMetricPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many LeadArchiveMetrics.
+     * @param {LeadArchiveMetricCreateManyArgs} args - Arguments to create many LeadArchiveMetrics.
+     * @example
+     * // Create many LeadArchiveMetrics
+     * const leadArchiveMetric = await prisma.leadArchiveMetric.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *
+     */
+    createMany<T extends LeadArchiveMetricCreateManyArgs>(args?: SelectSubset<T, LeadArchiveMetricCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many LeadArchiveMetrics and returns the data saved in the database.
+     * @param {LeadArchiveMetricCreateManyAndReturnArgs} args - Arguments to create many LeadArchiveMetrics.
+     * @example
+     * // Create many LeadArchiveMetrics
+     * const leadArchiveMetric = await prisma.leadArchiveMetric.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *
+     * // Create many LeadArchiveMetrics and only return the `siteId`
+     * const leadArchiveMetricWithSiteIdOnly = await prisma.leadArchiveMetric.createManyAndReturn({
+     *   select: { siteId: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     *
+     */
+    createManyAndReturn<T extends LeadArchiveMetricCreateManyAndReturnArgs>(args?: SelectSubset<T, LeadArchiveMetricCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeadArchiveMetricPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a LeadArchiveMetric.
+     * @param {LeadArchiveMetricDeleteArgs} args - Arguments to delete one LeadArchiveMetric.
+     * @example
+     * // Delete one LeadArchiveMetric
+     * const LeadArchiveMetric = await prisma.leadArchiveMetric.delete({
+     *   where: {
+     *     // ... filter to delete one LeadArchiveMetric
+     *   }
+     * })
+     *
+     */
+    delete<T extends LeadArchiveMetricDeleteArgs>(args: SelectSubset<T, LeadArchiveMetricDeleteArgs<ExtArgs>>): Prisma__LeadArchiveMetricClient<$Result.GetResult<Prisma.$LeadArchiveMetricPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one LeadArchiveMetric.
+     * @param {LeadArchiveMetricUpdateArgs} args - Arguments to update one LeadArchiveMetric.
+     * @example
+     * // Update one LeadArchiveMetric
+     * const leadArchiveMetric = await prisma.leadArchiveMetric.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     *
+     */
+    update<T extends LeadArchiveMetricUpdateArgs>(args: SelectSubset<T, LeadArchiveMetricUpdateArgs<ExtArgs>>): Prisma__LeadArchiveMetricClient<$Result.GetResult<Prisma.$LeadArchiveMetricPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more LeadArchiveMetrics.
+     * @param {LeadArchiveMetricDeleteManyArgs} args - Arguments to filter LeadArchiveMetrics to delete.
+     * @example
+     * // Delete a few LeadArchiveMetrics
+     * const { count } = await prisma.leadArchiveMetric.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     *
+     */
+    deleteMany<T extends LeadArchiveMetricDeleteManyArgs>(args?: SelectSubset<T, LeadArchiveMetricDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more LeadArchiveMetrics.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadArchiveMetricUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many LeadArchiveMetrics
+     * const leadArchiveMetric = await prisma.leadArchiveMetric.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     *
+     */
+    updateMany<T extends LeadArchiveMetricUpdateManyArgs>(args: SelectSubset<T, LeadArchiveMetricUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more LeadArchiveMetrics and returns the data updated in the database.
+     * @param {LeadArchiveMetricUpdateManyAndReturnArgs} args - Arguments to update many LeadArchiveMetrics.
+     * @example
+     * // Update many LeadArchiveMetrics
+     * const leadArchiveMetric = await prisma.leadArchiveMetric.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *
+     * // Update zero or more LeadArchiveMetrics and only return the `siteId`
+     * const leadArchiveMetricWithSiteIdOnly = await prisma.leadArchiveMetric.updateManyAndReturn({
+     *   select: { siteId: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     *
+     */
+    updateManyAndReturn<T extends LeadArchiveMetricUpdateManyAndReturnArgs>(args: SelectSubset<T, LeadArchiveMetricUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeadArchiveMetricPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one LeadArchiveMetric.
+     * @param {LeadArchiveMetricUpsertArgs} args - Arguments to update or create a LeadArchiveMetric.
+     * @example
+     * // Update or create a LeadArchiveMetric
+     * const leadArchiveMetric = await prisma.leadArchiveMetric.upsert({
+     *   create: {
+     *     // ... data to create a LeadArchiveMetric
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the LeadArchiveMetric we want to update
+     *   }
+     * })
+     */
+    upsert<T extends LeadArchiveMetricUpsertArgs>(args: SelectSubset<T, LeadArchiveMetricUpsertArgs<ExtArgs>>): Prisma__LeadArchiveMetricClient<$Result.GetResult<Prisma.$LeadArchiveMetricPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of LeadArchiveMetrics.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadArchiveMetricCountArgs} args - Arguments to filter LeadArchiveMetrics to count.
+     * @example
+     * // Count the number of LeadArchiveMetrics
+     * const count = await prisma.leadArchiveMetric.count({
+     *   where: {
+     *     // ... the filter for the LeadArchiveMetrics we want to count
+     *   }
+     * })
+    **/
+    count<T extends LeadArchiveMetricCountArgs>(
+      args?: Subset<T, LeadArchiveMetricCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], LeadArchiveMetricCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a LeadArchiveMetric.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadArchiveMetricAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends LeadArchiveMetricAggregateArgs>(args: Subset<T, LeadArchiveMetricAggregateArgs>): Prisma.PrismaPromise<GetLeadArchiveMetricAggregateType<T>>
+
+    /**
+     * Group by LeadArchiveMetric.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadArchiveMetricGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     *
+    **/
+    groupBy<
+      T extends LeadArchiveMetricGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: LeadArchiveMetricGroupByArgs['orderBy'] }
+        : { orderBy?: LeadArchiveMetricGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, LeadArchiveMetricGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetLeadArchiveMetricGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the LeadArchiveMetric model
+   */
+  readonly fields: LeadArchiveMetricFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for LeadArchiveMetric.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__LeadArchiveMetricClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the LeadArchiveMetric model
+   */
+  interface LeadArchiveMetricFieldRefs {
+    readonly siteId: FieldRef<"LeadArchiveMetric", 'String'>
+    readonly window: FieldRef<"LeadArchiveMetric", 'String'>
+    readonly day: FieldRef<"LeadArchiveMetric", 'DateTime'>
+    readonly axis: FieldRef<"LeadArchiveMetric", 'String'>
+    readonly bucket: FieldRef<"LeadArchiveMetric", 'String'>
+    readonly received: FieldRef<"LeadArchiveMetric", 'Int'>
+    readonly accepted: FieldRef<"LeadArchiveMetric", 'Int'>
+  }
+
+
+  // Custom InputTypes
+  /**
+   * LeadArchiveMetric findUnique
+   */
+  export type LeadArchiveMetricFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadArchiveMetric
+     */
+    select?: LeadArchiveMetricSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadArchiveMetric
+     */
+    omit?: LeadArchiveMetricOmit<ExtArgs> | null
+    /**
+     * Filter, which LeadArchiveMetric to fetch.
+     */
+    where: LeadArchiveMetricWhereUniqueInput
+  }
+
+  /**
+   * LeadArchiveMetric findUniqueOrThrow
+   */
+  export type LeadArchiveMetricFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadArchiveMetric
+     */
+    select?: LeadArchiveMetricSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadArchiveMetric
+     */
+    omit?: LeadArchiveMetricOmit<ExtArgs> | null
+    /**
+     * Filter, which LeadArchiveMetric to fetch.
+     */
+    where: LeadArchiveMetricWhereUniqueInput
+  }
+
+  /**
+   * LeadArchiveMetric findFirst
+   */
+  export type LeadArchiveMetricFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadArchiveMetric
+     */
+    select?: LeadArchiveMetricSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadArchiveMetric
+     */
+    omit?: LeadArchiveMetricOmit<ExtArgs> | null
+    /**
+     * Filter, which LeadArchiveMetric to fetch.
+     */
+    where?: LeadArchiveMetricWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of LeadArchiveMetrics to fetch.
+     */
+    orderBy?: LeadArchiveMetricOrderByWithRelationInput | LeadArchiveMetricOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the position for searching for LeadArchiveMetrics.
+     */
+    cursor?: LeadArchiveMetricWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` LeadArchiveMetrics from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` LeadArchiveMetrics.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     *
+     * Filter by unique combinations of LeadArchiveMetrics.
+     */
+    distinct?: LeadArchiveMetricScalarFieldEnum | LeadArchiveMetricScalarFieldEnum[]
+  }
+
+  /**
+   * LeadArchiveMetric findFirstOrThrow
+   */
+  export type LeadArchiveMetricFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadArchiveMetric
+     */
+    select?: LeadArchiveMetricSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadArchiveMetric
+     */
+    omit?: LeadArchiveMetricOmit<ExtArgs> | null
+    /**
+     * Filter, which LeadArchiveMetric to fetch.
+     */
+    where?: LeadArchiveMetricWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of LeadArchiveMetrics to fetch.
+     */
+    orderBy?: LeadArchiveMetricOrderByWithRelationInput | LeadArchiveMetricOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the position for searching for LeadArchiveMetrics.
+     */
+    cursor?: LeadArchiveMetricWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` LeadArchiveMetrics from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` LeadArchiveMetrics.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     *
+     * Filter by unique combinations of LeadArchiveMetrics.
+     */
+    distinct?: LeadArchiveMetricScalarFieldEnum | LeadArchiveMetricScalarFieldEnum[]
+  }
+
+  /**
+   * LeadArchiveMetric findMany
+   */
+  export type LeadArchiveMetricFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadArchiveMetric
+     */
+    select?: LeadArchiveMetricSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadArchiveMetric
+     */
+    omit?: LeadArchiveMetricOmit<ExtArgs> | null
+    /**
+     * Filter, which LeadArchiveMetrics to fetch.
+     */
+    where?: LeadArchiveMetricWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of LeadArchiveMetrics to fetch.
+     */
+    orderBy?: LeadArchiveMetricOrderByWithRelationInput | LeadArchiveMetricOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the position for listing LeadArchiveMetrics.
+     */
+    cursor?: LeadArchiveMetricWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` LeadArchiveMetrics from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` LeadArchiveMetrics.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     *
+     * Filter by unique combinations of LeadArchiveMetrics.
+     */
+    distinct?: LeadArchiveMetricScalarFieldEnum | LeadArchiveMetricScalarFieldEnum[]
+  }
+
+  /**
+   * LeadArchiveMetric create
+   */
+  export type LeadArchiveMetricCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadArchiveMetric
+     */
+    select?: LeadArchiveMetricSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadArchiveMetric
+     */
+    omit?: LeadArchiveMetricOmit<ExtArgs> | null
+    /**
+     * The data needed to create a LeadArchiveMetric.
+     */
+    data: XOR<LeadArchiveMetricCreateInput, LeadArchiveMetricUncheckedCreateInput>
+  }
+
+  /**
+   * LeadArchiveMetric createMany
+   */
+  export type LeadArchiveMetricCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many LeadArchiveMetrics.
+     */
+    data: LeadArchiveMetricCreateManyInput | LeadArchiveMetricCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * LeadArchiveMetric createManyAndReturn
+   */
+  export type LeadArchiveMetricCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadArchiveMetric
+     */
+    select?: LeadArchiveMetricSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadArchiveMetric
+     */
+    omit?: LeadArchiveMetricOmit<ExtArgs> | null
+    /**
+     * The data used to create many LeadArchiveMetrics.
+     */
+    data: LeadArchiveMetricCreateManyInput | LeadArchiveMetricCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * LeadArchiveMetric update
+   */
+  export type LeadArchiveMetricUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadArchiveMetric
+     */
+    select?: LeadArchiveMetricSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadArchiveMetric
+     */
+    omit?: LeadArchiveMetricOmit<ExtArgs> | null
+    /**
+     * The data needed to update a LeadArchiveMetric.
+     */
+    data: XOR<LeadArchiveMetricUpdateInput, LeadArchiveMetricUncheckedUpdateInput>
+    /**
+     * Choose, which LeadArchiveMetric to update.
+     */
+    where: LeadArchiveMetricWhereUniqueInput
+  }
+
+  /**
+   * LeadArchiveMetric updateMany
+   */
+  export type LeadArchiveMetricUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update LeadArchiveMetrics.
+     */
+    data: XOR<LeadArchiveMetricUpdateManyMutationInput, LeadArchiveMetricUncheckedUpdateManyInput>
+    /**
+     * Filter which LeadArchiveMetrics to update
+     */
+    where?: LeadArchiveMetricWhereInput
+    /**
+     * Limit how many LeadArchiveMetrics to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * LeadArchiveMetric updateManyAndReturn
+   */
+  export type LeadArchiveMetricUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadArchiveMetric
+     */
+    select?: LeadArchiveMetricSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadArchiveMetric
+     */
+    omit?: LeadArchiveMetricOmit<ExtArgs> | null
+    /**
+     * The data used to update LeadArchiveMetrics.
+     */
+    data: XOR<LeadArchiveMetricUpdateManyMutationInput, LeadArchiveMetricUncheckedUpdateManyInput>
+    /**
+     * Filter which LeadArchiveMetrics to update
+     */
+    where?: LeadArchiveMetricWhereInput
+    /**
+     * Limit how many LeadArchiveMetrics to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * LeadArchiveMetric upsert
+   */
+  export type LeadArchiveMetricUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadArchiveMetric
+     */
+    select?: LeadArchiveMetricSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadArchiveMetric
+     */
+    omit?: LeadArchiveMetricOmit<ExtArgs> | null
+    /**
+     * The filter to search for the LeadArchiveMetric to update in case it exists.
+     */
+    where: LeadArchiveMetricWhereUniqueInput
+    /**
+     * In case the LeadArchiveMetric found by the `where` argument doesn't exist, create a new LeadArchiveMetric with this data.
+     */
+    create: XOR<LeadArchiveMetricCreateInput, LeadArchiveMetricUncheckedCreateInput>
+    /**
+     * In case the LeadArchiveMetric was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<LeadArchiveMetricUpdateInput, LeadArchiveMetricUncheckedUpdateInput>
+  }
+
+  /**
+   * LeadArchiveMetric delete
+   */
+  export type LeadArchiveMetricDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadArchiveMetric
+     */
+    select?: LeadArchiveMetricSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadArchiveMetric
+     */
+    omit?: LeadArchiveMetricOmit<ExtArgs> | null
+    /**
+     * Filter which LeadArchiveMetric to delete.
+     */
+    where: LeadArchiveMetricWhereUniqueInput
+  }
+
+  /**
+   * LeadArchiveMetric deleteMany
+   */
+  export type LeadArchiveMetricDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which LeadArchiveMetrics to delete
+     */
+    where?: LeadArchiveMetricWhereInput
+    /**
+     * Limit how many LeadArchiveMetrics to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * LeadArchiveMetric without action
+   */
+  export type LeadArchiveMetricDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadArchiveMetric
+     */
+    select?: LeadArchiveMetricSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadArchiveMetric
+     */
+    omit?: LeadArchiveMetricOmit<ExtArgs> | null
+  }
+
+
+  /**
+   * Model LeadRetentionState
+   */
+
+  export type AggregateLeadRetentionState = {
+    _count: LeadRetentionStateCountAggregateOutputType | null
+    _avg: LeadRetentionStateAvgAggregateOutputType | null
+    _sum: LeadRetentionStateSumAggregateOutputType | null
+    _min: LeadRetentionStateMinAggregateOutputType | null
+    _max: LeadRetentionStateMaxAggregateOutputType | null
+  }
+
+  export type LeadRetentionStateAvgAggregateOutputType = {
+    held: number | null
+  }
+
+  export type LeadRetentionStateSumAggregateOutputType = {
+    held: number | null
+  }
+
+  export type LeadRetentionStateMinAggregateOutputType = {
+    siteId: string | null
+    clearedBefore: Date | null
+    verifiedAt: Date | null
+    held: number | null
+  }
+
+  export type LeadRetentionStateMaxAggregateOutputType = {
+    siteId: string | null
+    clearedBefore: Date | null
+    verifiedAt: Date | null
+    held: number | null
+  }
+
+  export type LeadRetentionStateCountAggregateOutputType = {
+    siteId: number
+    clearedBefore: number
+    verifiedAt: number
+    held: number
+    _all: number
+  }
+
+
+  export type LeadRetentionStateAvgAggregateInputType = {
+    held?: true
+  }
+
+  export type LeadRetentionStateSumAggregateInputType = {
+    held?: true
+  }
+
+  export type LeadRetentionStateMinAggregateInputType = {
+    siteId?: true
+    clearedBefore?: true
+    verifiedAt?: true
+    held?: true
+  }
+
+  export type LeadRetentionStateMaxAggregateInputType = {
+    siteId?: true
+    clearedBefore?: true
+    verifiedAt?: true
+    held?: true
+  }
+
+  export type LeadRetentionStateCountAggregateInputType = {
+    siteId?: true
+    clearedBefore?: true
+    verifiedAt?: true
+    held?: true
+    _all?: true
+  }
+
+  export type LeadRetentionStateAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which LeadRetentionState to aggregate.
+     */
+    where?: LeadRetentionStateWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of LeadRetentionStates to fetch.
+     */
+    orderBy?: LeadRetentionStateOrderByWithRelationInput | LeadRetentionStateOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the start position
+     */
+    cursor?: LeadRetentionStateWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` LeadRetentionStates from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` LeadRetentionStates.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Count returned LeadRetentionStates
+    **/
+    _count?: true | LeadRetentionStateCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to average
+    **/
+    _avg?: LeadRetentionStateAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to sum
+    **/
+    _sum?: LeadRetentionStateSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to find the minimum value
+    **/
+    _min?: LeadRetentionStateMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to find the maximum value
+    **/
+    _max?: LeadRetentionStateMaxAggregateInputType
+  }
+
+  export type GetLeadRetentionStateAggregateType<T extends LeadRetentionStateAggregateArgs> = {
+        [P in keyof T & keyof AggregateLeadRetentionState]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateLeadRetentionState[P]>
+      : GetScalarType<T[P], AggregateLeadRetentionState[P]>
+  }
+
+
+
+
+  export type LeadRetentionStateGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: LeadRetentionStateWhereInput
+    orderBy?: LeadRetentionStateOrderByWithAggregationInput | LeadRetentionStateOrderByWithAggregationInput[]
+    by: LeadRetentionStateScalarFieldEnum[] | LeadRetentionStateScalarFieldEnum
+    having?: LeadRetentionStateScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: LeadRetentionStateCountAggregateInputType | true
+    _avg?: LeadRetentionStateAvgAggregateInputType
+    _sum?: LeadRetentionStateSumAggregateInputType
+    _min?: LeadRetentionStateMinAggregateInputType
+    _max?: LeadRetentionStateMaxAggregateInputType
+  }
+
+  export type LeadRetentionStateGroupByOutputType = {
+    siteId: string
+    clearedBefore: Date
+    verifiedAt: Date
+    held: number
+    _count: LeadRetentionStateCountAggregateOutputType | null
+    _avg: LeadRetentionStateAvgAggregateOutputType | null
+    _sum: LeadRetentionStateSumAggregateOutputType | null
+    _min: LeadRetentionStateMinAggregateOutputType | null
+    _max: LeadRetentionStateMaxAggregateOutputType | null
+  }
+
+  type GetLeadRetentionStateGroupByPayload<T extends LeadRetentionStateGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<LeadRetentionStateGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof LeadRetentionStateGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], LeadRetentionStateGroupByOutputType[P]>
+            : GetScalarType<T[P], LeadRetentionStateGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type LeadRetentionStateSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    siteId?: boolean
+    clearedBefore?: boolean
+    verifiedAt?: boolean
+    held?: boolean
+  }, ExtArgs["result"]["leadRetentionState"]>
+
+  export type LeadRetentionStateSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    siteId?: boolean
+    clearedBefore?: boolean
+    verifiedAt?: boolean
+    held?: boolean
+  }, ExtArgs["result"]["leadRetentionState"]>
+
+  export type LeadRetentionStateSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    siteId?: boolean
+    clearedBefore?: boolean
+    verifiedAt?: boolean
+    held?: boolean
+  }, ExtArgs["result"]["leadRetentionState"]>
+
+  export type LeadRetentionStateSelectScalar = {
+    siteId?: boolean
+    clearedBefore?: boolean
+    verifiedAt?: boolean
+    held?: boolean
+  }
+
+  export type LeadRetentionStateOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"siteId" | "clearedBefore" | "verifiedAt" | "held", ExtArgs["result"]["leadRetentionState"]>
+
+  export type $LeadRetentionStatePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "LeadRetentionState"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      siteId: string
+      clearedBefore: Date
+      verifiedAt: Date
+      held: number
+    }, ExtArgs["result"]["leadRetentionState"]>
+    composites: {}
+  }
+
+  type LeadRetentionStateGetPayload<S extends boolean | null | undefined | LeadRetentionStateDefaultArgs> = $Result.GetResult<Prisma.$LeadRetentionStatePayload, S>
+
+  type LeadRetentionStateCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<LeadRetentionStateFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: LeadRetentionStateCountAggregateInputType | true
+    }
+
+  export interface LeadRetentionStateDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['LeadRetentionState'], meta: { name: 'LeadRetentionState' } }
+    /**
+     * Find zero or one LeadRetentionState that matches the filter.
+     * @param {LeadRetentionStateFindUniqueArgs} args - Arguments to find a LeadRetentionState
+     * @example
+     * // Get one LeadRetentionState
+     * const leadRetentionState = await prisma.leadRetentionState.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends LeadRetentionStateFindUniqueArgs>(args: SelectSubset<T, LeadRetentionStateFindUniqueArgs<ExtArgs>>): Prisma__LeadRetentionStateClient<$Result.GetResult<Prisma.$LeadRetentionStatePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one LeadRetentionState that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {LeadRetentionStateFindUniqueOrThrowArgs} args - Arguments to find a LeadRetentionState
+     * @example
+     * // Get one LeadRetentionState
+     * const leadRetentionState = await prisma.leadRetentionState.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends LeadRetentionStateFindUniqueOrThrowArgs>(args: SelectSubset<T, LeadRetentionStateFindUniqueOrThrowArgs<ExtArgs>>): Prisma__LeadRetentionStateClient<$Result.GetResult<Prisma.$LeadRetentionStatePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first LeadRetentionState that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadRetentionStateFindFirstArgs} args - Arguments to find a LeadRetentionState
+     * @example
+     * // Get one LeadRetentionState
+     * const leadRetentionState = await prisma.leadRetentionState.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends LeadRetentionStateFindFirstArgs>(args?: SelectSubset<T, LeadRetentionStateFindFirstArgs<ExtArgs>>): Prisma__LeadRetentionStateClient<$Result.GetResult<Prisma.$LeadRetentionStatePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first LeadRetentionState that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadRetentionStateFindFirstOrThrowArgs} args - Arguments to find a LeadRetentionState
+     * @example
+     * // Get one LeadRetentionState
+     * const leadRetentionState = await prisma.leadRetentionState.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends LeadRetentionStateFindFirstOrThrowArgs>(args?: SelectSubset<T, LeadRetentionStateFindFirstOrThrowArgs<ExtArgs>>): Prisma__LeadRetentionStateClient<$Result.GetResult<Prisma.$LeadRetentionStatePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more LeadRetentionStates that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadRetentionStateFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all LeadRetentionStates
+     * const leadRetentionStates = await prisma.leadRetentionState.findMany()
+     *
+     * // Get first 10 LeadRetentionStates
+     * const leadRetentionStates = await prisma.leadRetentionState.findMany({ take: 10 })
+     *
+     * // Only select the `siteId`
+     * const leadRetentionStateWithSiteIdOnly = await prisma.leadRetentionState.findMany({ select: { siteId: true } })
+     *
+     */
+    findMany<T extends LeadRetentionStateFindManyArgs>(args?: SelectSubset<T, LeadRetentionStateFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeadRetentionStatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a LeadRetentionState.
+     * @param {LeadRetentionStateCreateArgs} args - Arguments to create a LeadRetentionState.
+     * @example
+     * // Create one LeadRetentionState
+     * const LeadRetentionState = await prisma.leadRetentionState.create({
+     *   data: {
+     *     // ... data to create a LeadRetentionState
+     *   }
+     * })
+     *
+     */
+    create<T extends LeadRetentionStateCreateArgs>(args: SelectSubset<T, LeadRetentionStateCreateArgs<ExtArgs>>): Prisma__LeadRetentionStateClient<$Result.GetResult<Prisma.$LeadRetentionStatePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many LeadRetentionStates.
+     * @param {LeadRetentionStateCreateManyArgs} args - Arguments to create many LeadRetentionStates.
+     * @example
+     * // Create many LeadRetentionStates
+     * const leadRetentionState = await prisma.leadRetentionState.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *
+     */
+    createMany<T extends LeadRetentionStateCreateManyArgs>(args?: SelectSubset<T, LeadRetentionStateCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many LeadRetentionStates and returns the data saved in the database.
+     * @param {LeadRetentionStateCreateManyAndReturnArgs} args - Arguments to create many LeadRetentionStates.
+     * @example
+     * // Create many LeadRetentionStates
+     * const leadRetentionState = await prisma.leadRetentionState.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *
+     * // Create many LeadRetentionStates and only return the `siteId`
+     * const leadRetentionStateWithSiteIdOnly = await prisma.leadRetentionState.createManyAndReturn({
+     *   select: { siteId: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     *
+     */
+    createManyAndReturn<T extends LeadRetentionStateCreateManyAndReturnArgs>(args?: SelectSubset<T, LeadRetentionStateCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeadRetentionStatePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a LeadRetentionState.
+     * @param {LeadRetentionStateDeleteArgs} args - Arguments to delete one LeadRetentionState.
+     * @example
+     * // Delete one LeadRetentionState
+     * const LeadRetentionState = await prisma.leadRetentionState.delete({
+     *   where: {
+     *     // ... filter to delete one LeadRetentionState
+     *   }
+     * })
+     *
+     */
+    delete<T extends LeadRetentionStateDeleteArgs>(args: SelectSubset<T, LeadRetentionStateDeleteArgs<ExtArgs>>): Prisma__LeadRetentionStateClient<$Result.GetResult<Prisma.$LeadRetentionStatePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one LeadRetentionState.
+     * @param {LeadRetentionStateUpdateArgs} args - Arguments to update one LeadRetentionState.
+     * @example
+     * // Update one LeadRetentionState
+     * const leadRetentionState = await prisma.leadRetentionState.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     *
+     */
+    update<T extends LeadRetentionStateUpdateArgs>(args: SelectSubset<T, LeadRetentionStateUpdateArgs<ExtArgs>>): Prisma__LeadRetentionStateClient<$Result.GetResult<Prisma.$LeadRetentionStatePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more LeadRetentionStates.
+     * @param {LeadRetentionStateDeleteManyArgs} args - Arguments to filter LeadRetentionStates to delete.
+     * @example
+     * // Delete a few LeadRetentionStates
+     * const { count } = await prisma.leadRetentionState.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     *
+     */
+    deleteMany<T extends LeadRetentionStateDeleteManyArgs>(args?: SelectSubset<T, LeadRetentionStateDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more LeadRetentionStates.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadRetentionStateUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many LeadRetentionStates
+     * const leadRetentionState = await prisma.leadRetentionState.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     *
+     */
+    updateMany<T extends LeadRetentionStateUpdateManyArgs>(args: SelectSubset<T, LeadRetentionStateUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more LeadRetentionStates and returns the data updated in the database.
+     * @param {LeadRetentionStateUpdateManyAndReturnArgs} args - Arguments to update many LeadRetentionStates.
+     * @example
+     * // Update many LeadRetentionStates
+     * const leadRetentionState = await prisma.leadRetentionState.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *
+     * // Update zero or more LeadRetentionStates and only return the `siteId`
+     * const leadRetentionStateWithSiteIdOnly = await prisma.leadRetentionState.updateManyAndReturn({
+     *   select: { siteId: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     *
+     */
+    updateManyAndReturn<T extends LeadRetentionStateUpdateManyAndReturnArgs>(args: SelectSubset<T, LeadRetentionStateUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeadRetentionStatePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one LeadRetentionState.
+     * @param {LeadRetentionStateUpsertArgs} args - Arguments to update or create a LeadRetentionState.
+     * @example
+     * // Update or create a LeadRetentionState
+     * const leadRetentionState = await prisma.leadRetentionState.upsert({
+     *   create: {
+     *     // ... data to create a LeadRetentionState
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the LeadRetentionState we want to update
+     *   }
+     * })
+     */
+    upsert<T extends LeadRetentionStateUpsertArgs>(args: SelectSubset<T, LeadRetentionStateUpsertArgs<ExtArgs>>): Prisma__LeadRetentionStateClient<$Result.GetResult<Prisma.$LeadRetentionStatePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of LeadRetentionStates.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadRetentionStateCountArgs} args - Arguments to filter LeadRetentionStates to count.
+     * @example
+     * // Count the number of LeadRetentionStates
+     * const count = await prisma.leadRetentionState.count({
+     *   where: {
+     *     // ... the filter for the LeadRetentionStates we want to count
+     *   }
+     * })
+    **/
+    count<T extends LeadRetentionStateCountArgs>(
+      args?: Subset<T, LeadRetentionStateCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], LeadRetentionStateCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a LeadRetentionState.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadRetentionStateAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends LeadRetentionStateAggregateArgs>(args: Subset<T, LeadRetentionStateAggregateArgs>): Prisma.PrismaPromise<GetLeadRetentionStateAggregateType<T>>
+
+    /**
+     * Group by LeadRetentionState.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadRetentionStateGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     *
+    **/
+    groupBy<
+      T extends LeadRetentionStateGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: LeadRetentionStateGroupByArgs['orderBy'] }
+        : { orderBy?: LeadRetentionStateGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, LeadRetentionStateGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetLeadRetentionStateGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the LeadRetentionState model
+   */
+  readonly fields: LeadRetentionStateFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for LeadRetentionState.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__LeadRetentionStateClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the LeadRetentionState model
+   */
+  interface LeadRetentionStateFieldRefs {
+    readonly siteId: FieldRef<"LeadRetentionState", 'String'>
+    readonly clearedBefore: FieldRef<"LeadRetentionState", 'DateTime'>
+    readonly verifiedAt: FieldRef<"LeadRetentionState", 'DateTime'>
+    readonly held: FieldRef<"LeadRetentionState", 'Int'>
+  }
+
+
+  // Custom InputTypes
+  /**
+   * LeadRetentionState findUnique
+   */
+  export type LeadRetentionStateFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadRetentionState
+     */
+    select?: LeadRetentionStateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadRetentionState
+     */
+    omit?: LeadRetentionStateOmit<ExtArgs> | null
+    /**
+     * Filter, which LeadRetentionState to fetch.
+     */
+    where: LeadRetentionStateWhereUniqueInput
+  }
+
+  /**
+   * LeadRetentionState findUniqueOrThrow
+   */
+  export type LeadRetentionStateFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadRetentionState
+     */
+    select?: LeadRetentionStateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadRetentionState
+     */
+    omit?: LeadRetentionStateOmit<ExtArgs> | null
+    /**
+     * Filter, which LeadRetentionState to fetch.
+     */
+    where: LeadRetentionStateWhereUniqueInput
+  }
+
+  /**
+   * LeadRetentionState findFirst
+   */
+  export type LeadRetentionStateFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadRetentionState
+     */
+    select?: LeadRetentionStateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadRetentionState
+     */
+    omit?: LeadRetentionStateOmit<ExtArgs> | null
+    /**
+     * Filter, which LeadRetentionState to fetch.
+     */
+    where?: LeadRetentionStateWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of LeadRetentionStates to fetch.
+     */
+    orderBy?: LeadRetentionStateOrderByWithRelationInput | LeadRetentionStateOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the position for searching for LeadRetentionStates.
+     */
+    cursor?: LeadRetentionStateWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` LeadRetentionStates from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` LeadRetentionStates.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     *
+     * Filter by unique combinations of LeadRetentionStates.
+     */
+    distinct?: LeadRetentionStateScalarFieldEnum | LeadRetentionStateScalarFieldEnum[]
+  }
+
+  /**
+   * LeadRetentionState findFirstOrThrow
+   */
+  export type LeadRetentionStateFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadRetentionState
+     */
+    select?: LeadRetentionStateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadRetentionState
+     */
+    omit?: LeadRetentionStateOmit<ExtArgs> | null
+    /**
+     * Filter, which LeadRetentionState to fetch.
+     */
+    where?: LeadRetentionStateWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of LeadRetentionStates to fetch.
+     */
+    orderBy?: LeadRetentionStateOrderByWithRelationInput | LeadRetentionStateOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the position for searching for LeadRetentionStates.
+     */
+    cursor?: LeadRetentionStateWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` LeadRetentionStates from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` LeadRetentionStates.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     *
+     * Filter by unique combinations of LeadRetentionStates.
+     */
+    distinct?: LeadRetentionStateScalarFieldEnum | LeadRetentionStateScalarFieldEnum[]
+  }
+
+  /**
+   * LeadRetentionState findMany
+   */
+  export type LeadRetentionStateFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadRetentionState
+     */
+    select?: LeadRetentionStateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadRetentionState
+     */
+    omit?: LeadRetentionStateOmit<ExtArgs> | null
+    /**
+     * Filter, which LeadRetentionStates to fetch.
+     */
+    where?: LeadRetentionStateWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of LeadRetentionStates to fetch.
+     */
+    orderBy?: LeadRetentionStateOrderByWithRelationInput | LeadRetentionStateOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the position for listing LeadRetentionStates.
+     */
+    cursor?: LeadRetentionStateWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` LeadRetentionStates from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` LeadRetentionStates.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     *
+     * Filter by unique combinations of LeadRetentionStates.
+     */
+    distinct?: LeadRetentionStateScalarFieldEnum | LeadRetentionStateScalarFieldEnum[]
+  }
+
+  /**
+   * LeadRetentionState create
+   */
+  export type LeadRetentionStateCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadRetentionState
+     */
+    select?: LeadRetentionStateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadRetentionState
+     */
+    omit?: LeadRetentionStateOmit<ExtArgs> | null
+    /**
+     * The data needed to create a LeadRetentionState.
+     */
+    data: XOR<LeadRetentionStateCreateInput, LeadRetentionStateUncheckedCreateInput>
+  }
+
+  /**
+   * LeadRetentionState createMany
+   */
+  export type LeadRetentionStateCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many LeadRetentionStates.
+     */
+    data: LeadRetentionStateCreateManyInput | LeadRetentionStateCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * LeadRetentionState createManyAndReturn
+   */
+  export type LeadRetentionStateCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadRetentionState
+     */
+    select?: LeadRetentionStateSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadRetentionState
+     */
+    omit?: LeadRetentionStateOmit<ExtArgs> | null
+    /**
+     * The data used to create many LeadRetentionStates.
+     */
+    data: LeadRetentionStateCreateManyInput | LeadRetentionStateCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * LeadRetentionState update
+   */
+  export type LeadRetentionStateUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadRetentionState
+     */
+    select?: LeadRetentionStateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadRetentionState
+     */
+    omit?: LeadRetentionStateOmit<ExtArgs> | null
+    /**
+     * The data needed to update a LeadRetentionState.
+     */
+    data: XOR<LeadRetentionStateUpdateInput, LeadRetentionStateUncheckedUpdateInput>
+    /**
+     * Choose, which LeadRetentionState to update.
+     */
+    where: LeadRetentionStateWhereUniqueInput
+  }
+
+  /**
+   * LeadRetentionState updateMany
+   */
+  export type LeadRetentionStateUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update LeadRetentionStates.
+     */
+    data: XOR<LeadRetentionStateUpdateManyMutationInput, LeadRetentionStateUncheckedUpdateManyInput>
+    /**
+     * Filter which LeadRetentionStates to update
+     */
+    where?: LeadRetentionStateWhereInput
+    /**
+     * Limit how many LeadRetentionStates to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * LeadRetentionState updateManyAndReturn
+   */
+  export type LeadRetentionStateUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadRetentionState
+     */
+    select?: LeadRetentionStateSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadRetentionState
+     */
+    omit?: LeadRetentionStateOmit<ExtArgs> | null
+    /**
+     * The data used to update LeadRetentionStates.
+     */
+    data: XOR<LeadRetentionStateUpdateManyMutationInput, LeadRetentionStateUncheckedUpdateManyInput>
+    /**
+     * Filter which LeadRetentionStates to update
+     */
+    where?: LeadRetentionStateWhereInput
+    /**
+     * Limit how many LeadRetentionStates to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * LeadRetentionState upsert
+   */
+  export type LeadRetentionStateUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadRetentionState
+     */
+    select?: LeadRetentionStateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadRetentionState
+     */
+    omit?: LeadRetentionStateOmit<ExtArgs> | null
+    /**
+     * The filter to search for the LeadRetentionState to update in case it exists.
+     */
+    where: LeadRetentionStateWhereUniqueInput
+    /**
+     * In case the LeadRetentionState found by the `where` argument doesn't exist, create a new LeadRetentionState with this data.
+     */
+    create: XOR<LeadRetentionStateCreateInput, LeadRetentionStateUncheckedCreateInput>
+    /**
+     * In case the LeadRetentionState was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<LeadRetentionStateUpdateInput, LeadRetentionStateUncheckedUpdateInput>
+  }
+
+  /**
+   * LeadRetentionState delete
+   */
+  export type LeadRetentionStateDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadRetentionState
+     */
+    select?: LeadRetentionStateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadRetentionState
+     */
+    omit?: LeadRetentionStateOmit<ExtArgs> | null
+    /**
+     * Filter which LeadRetentionState to delete.
+     */
+    where: LeadRetentionStateWhereUniqueInput
+  }
+
+  /**
+   * LeadRetentionState deleteMany
+   */
+  export type LeadRetentionStateDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which LeadRetentionStates to delete
+     */
+    where?: LeadRetentionStateWhereInput
+    /**
+     * Limit how many LeadRetentionStates to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * LeadRetentionState without action
+   */
+  export type LeadRetentionStateDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadRetentionState
+     */
+    select?: LeadRetentionStateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadRetentionState
+     */
+    omit?: LeadRetentionStateOmit<ExtArgs> | null
+  }
+
+
+  /**
+   * Model LeadRetentionAudit
+   */
+
+  export type AggregateLeadRetentionAudit = {
+    _count: LeadRetentionAuditCountAggregateOutputType | null
+    _avg: LeadRetentionAuditAvgAggregateOutputType | null
+    _sum: LeadRetentionAuditSumAggregateOutputType | null
+    _min: LeadRetentionAuditMinAggregateOutputType | null
+    _max: LeadRetentionAuditMaxAggregateOutputType | null
+  }
+
+  export type LeadRetentionAuditAvgAggregateOutputType = {
+    id: number | null
+    affected: number | null
+  }
+
+  export type LeadRetentionAuditSumAggregateOutputType = {
+    id: number | null
+    affected: number | null
+  }
+
+  export type LeadRetentionAuditMinAggregateOutputType = {
+    id: number | null
+    siteId: string | null
+    day: Date | null
+    reason: string | null
+    affected: number | null
+    createdAt: Date | null
+  }
+
+  export type LeadRetentionAuditMaxAggregateOutputType = {
+    id: number | null
+    siteId: string | null
+    day: Date | null
+    reason: string | null
+    affected: number | null
+    createdAt: Date | null
+  }
+
+  export type LeadRetentionAuditCountAggregateOutputType = {
+    id: number
+    siteId: number
+    day: number
+    reason: number
+    affected: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type LeadRetentionAuditAvgAggregateInputType = {
+    id?: true
+    affected?: true
+  }
+
+  export type LeadRetentionAuditSumAggregateInputType = {
+    id?: true
+    affected?: true
+  }
+
+  export type LeadRetentionAuditMinAggregateInputType = {
+    id?: true
+    siteId?: true
+    day?: true
+    reason?: true
+    affected?: true
+    createdAt?: true
+  }
+
+  export type LeadRetentionAuditMaxAggregateInputType = {
+    id?: true
+    siteId?: true
+    day?: true
+    reason?: true
+    affected?: true
+    createdAt?: true
+  }
+
+  export type LeadRetentionAuditCountAggregateInputType = {
+    id?: true
+    siteId?: true
+    day?: true
+    reason?: true
+    affected?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type LeadRetentionAuditAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which LeadRetentionAudit to aggregate.
+     */
+    where?: LeadRetentionAuditWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of LeadRetentionAudits to fetch.
+     */
+    orderBy?: LeadRetentionAuditOrderByWithRelationInput | LeadRetentionAuditOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the start position
+     */
+    cursor?: LeadRetentionAuditWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` LeadRetentionAudits from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` LeadRetentionAudits.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Count returned LeadRetentionAudits
+    **/
+    _count?: true | LeadRetentionAuditCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to average
+    **/
+    _avg?: LeadRetentionAuditAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to sum
+    **/
+    _sum?: LeadRetentionAuditSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to find the minimum value
+    **/
+    _min?: LeadRetentionAuditMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to find the maximum value
+    **/
+    _max?: LeadRetentionAuditMaxAggregateInputType
+  }
+
+  export type GetLeadRetentionAuditAggregateType<T extends LeadRetentionAuditAggregateArgs> = {
+        [P in keyof T & keyof AggregateLeadRetentionAudit]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateLeadRetentionAudit[P]>
+      : GetScalarType<T[P], AggregateLeadRetentionAudit[P]>
+  }
+
+
+
+
+  export type LeadRetentionAuditGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: LeadRetentionAuditWhereInput
+    orderBy?: LeadRetentionAuditOrderByWithAggregationInput | LeadRetentionAuditOrderByWithAggregationInput[]
+    by: LeadRetentionAuditScalarFieldEnum[] | LeadRetentionAuditScalarFieldEnum
+    having?: LeadRetentionAuditScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: LeadRetentionAuditCountAggregateInputType | true
+    _avg?: LeadRetentionAuditAvgAggregateInputType
+    _sum?: LeadRetentionAuditSumAggregateInputType
+    _min?: LeadRetentionAuditMinAggregateInputType
+    _max?: LeadRetentionAuditMaxAggregateInputType
+  }
+
+  export type LeadRetentionAuditGroupByOutputType = {
+    id: number
+    siteId: string
+    day: Date
+    reason: string
+    affected: number
+    createdAt: Date
+    _count: LeadRetentionAuditCountAggregateOutputType | null
+    _avg: LeadRetentionAuditAvgAggregateOutputType | null
+    _sum: LeadRetentionAuditSumAggregateOutputType | null
+    _min: LeadRetentionAuditMinAggregateOutputType | null
+    _max: LeadRetentionAuditMaxAggregateOutputType | null
+  }
+
+  type GetLeadRetentionAuditGroupByPayload<T extends LeadRetentionAuditGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<LeadRetentionAuditGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof LeadRetentionAuditGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], LeadRetentionAuditGroupByOutputType[P]>
+            : GetScalarType<T[P], LeadRetentionAuditGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type LeadRetentionAuditSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    siteId?: boolean
+    day?: boolean
+    reason?: boolean
+    affected?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["leadRetentionAudit"]>
+
+  export type LeadRetentionAuditSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    siteId?: boolean
+    day?: boolean
+    reason?: boolean
+    affected?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["leadRetentionAudit"]>
+
+  export type LeadRetentionAuditSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    siteId?: boolean
+    day?: boolean
+    reason?: boolean
+    affected?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["leadRetentionAudit"]>
+
+  export type LeadRetentionAuditSelectScalar = {
+    id?: boolean
+    siteId?: boolean
+    day?: boolean
+    reason?: boolean
+    affected?: boolean
+    createdAt?: boolean
+  }
+
+  export type LeadRetentionAuditOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "siteId" | "day" | "reason" | "affected" | "createdAt", ExtArgs["result"]["leadRetentionAudit"]>
+
+  export type $LeadRetentionAuditPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "LeadRetentionAudit"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      siteId: string
+      day: Date
+      reason: string
+      affected: number
+      createdAt: Date
+    }, ExtArgs["result"]["leadRetentionAudit"]>
+    composites: {}
+  }
+
+  type LeadRetentionAuditGetPayload<S extends boolean | null | undefined | LeadRetentionAuditDefaultArgs> = $Result.GetResult<Prisma.$LeadRetentionAuditPayload, S>
+
+  type LeadRetentionAuditCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<LeadRetentionAuditFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: LeadRetentionAuditCountAggregateInputType | true
+    }
+
+  export interface LeadRetentionAuditDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['LeadRetentionAudit'], meta: { name: 'LeadRetentionAudit' } }
+    /**
+     * Find zero or one LeadRetentionAudit that matches the filter.
+     * @param {LeadRetentionAuditFindUniqueArgs} args - Arguments to find a LeadRetentionAudit
+     * @example
+     * // Get one LeadRetentionAudit
+     * const leadRetentionAudit = await prisma.leadRetentionAudit.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends LeadRetentionAuditFindUniqueArgs>(args: SelectSubset<T, LeadRetentionAuditFindUniqueArgs<ExtArgs>>): Prisma__LeadRetentionAuditClient<$Result.GetResult<Prisma.$LeadRetentionAuditPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one LeadRetentionAudit that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {LeadRetentionAuditFindUniqueOrThrowArgs} args - Arguments to find a LeadRetentionAudit
+     * @example
+     * // Get one LeadRetentionAudit
+     * const leadRetentionAudit = await prisma.leadRetentionAudit.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends LeadRetentionAuditFindUniqueOrThrowArgs>(args: SelectSubset<T, LeadRetentionAuditFindUniqueOrThrowArgs<ExtArgs>>): Prisma__LeadRetentionAuditClient<$Result.GetResult<Prisma.$LeadRetentionAuditPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first LeadRetentionAudit that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadRetentionAuditFindFirstArgs} args - Arguments to find a LeadRetentionAudit
+     * @example
+     * // Get one LeadRetentionAudit
+     * const leadRetentionAudit = await prisma.leadRetentionAudit.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends LeadRetentionAuditFindFirstArgs>(args?: SelectSubset<T, LeadRetentionAuditFindFirstArgs<ExtArgs>>): Prisma__LeadRetentionAuditClient<$Result.GetResult<Prisma.$LeadRetentionAuditPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first LeadRetentionAudit that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadRetentionAuditFindFirstOrThrowArgs} args - Arguments to find a LeadRetentionAudit
+     * @example
+     * // Get one LeadRetentionAudit
+     * const leadRetentionAudit = await prisma.leadRetentionAudit.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends LeadRetentionAuditFindFirstOrThrowArgs>(args?: SelectSubset<T, LeadRetentionAuditFindFirstOrThrowArgs<ExtArgs>>): Prisma__LeadRetentionAuditClient<$Result.GetResult<Prisma.$LeadRetentionAuditPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more LeadRetentionAudits that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadRetentionAuditFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all LeadRetentionAudits
+     * const leadRetentionAudits = await prisma.leadRetentionAudit.findMany()
+     *
+     * // Get first 10 LeadRetentionAudits
+     * const leadRetentionAudits = await prisma.leadRetentionAudit.findMany({ take: 10 })
+     *
+     * // Only select the `id`
+     * const leadRetentionAuditWithIdOnly = await prisma.leadRetentionAudit.findMany({ select: { id: true } })
+     *
+     */
+    findMany<T extends LeadRetentionAuditFindManyArgs>(args?: SelectSubset<T, LeadRetentionAuditFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeadRetentionAuditPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a LeadRetentionAudit.
+     * @param {LeadRetentionAuditCreateArgs} args - Arguments to create a LeadRetentionAudit.
+     * @example
+     * // Create one LeadRetentionAudit
+     * const LeadRetentionAudit = await prisma.leadRetentionAudit.create({
+     *   data: {
+     *     // ... data to create a LeadRetentionAudit
+     *   }
+     * })
+     *
+     */
+    create<T extends LeadRetentionAuditCreateArgs>(args: SelectSubset<T, LeadRetentionAuditCreateArgs<ExtArgs>>): Prisma__LeadRetentionAuditClient<$Result.GetResult<Prisma.$LeadRetentionAuditPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many LeadRetentionAudits.
+     * @param {LeadRetentionAuditCreateManyArgs} args - Arguments to create many LeadRetentionAudits.
+     * @example
+     * // Create many LeadRetentionAudits
+     * const leadRetentionAudit = await prisma.leadRetentionAudit.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *
+     */
+    createMany<T extends LeadRetentionAuditCreateManyArgs>(args?: SelectSubset<T, LeadRetentionAuditCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many LeadRetentionAudits and returns the data saved in the database.
+     * @param {LeadRetentionAuditCreateManyAndReturnArgs} args - Arguments to create many LeadRetentionAudits.
+     * @example
+     * // Create many LeadRetentionAudits
+     * const leadRetentionAudit = await prisma.leadRetentionAudit.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *
+     * // Create many LeadRetentionAudits and only return the `id`
+     * const leadRetentionAuditWithIdOnly = await prisma.leadRetentionAudit.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     *
+     */
+    createManyAndReturn<T extends LeadRetentionAuditCreateManyAndReturnArgs>(args?: SelectSubset<T, LeadRetentionAuditCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeadRetentionAuditPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a LeadRetentionAudit.
+     * @param {LeadRetentionAuditDeleteArgs} args - Arguments to delete one LeadRetentionAudit.
+     * @example
+     * // Delete one LeadRetentionAudit
+     * const LeadRetentionAudit = await prisma.leadRetentionAudit.delete({
+     *   where: {
+     *     // ... filter to delete one LeadRetentionAudit
+     *   }
+     * })
+     *
+     */
+    delete<T extends LeadRetentionAuditDeleteArgs>(args: SelectSubset<T, LeadRetentionAuditDeleteArgs<ExtArgs>>): Prisma__LeadRetentionAuditClient<$Result.GetResult<Prisma.$LeadRetentionAuditPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one LeadRetentionAudit.
+     * @param {LeadRetentionAuditUpdateArgs} args - Arguments to update one LeadRetentionAudit.
+     * @example
+     * // Update one LeadRetentionAudit
+     * const leadRetentionAudit = await prisma.leadRetentionAudit.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     *
+     */
+    update<T extends LeadRetentionAuditUpdateArgs>(args: SelectSubset<T, LeadRetentionAuditUpdateArgs<ExtArgs>>): Prisma__LeadRetentionAuditClient<$Result.GetResult<Prisma.$LeadRetentionAuditPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more LeadRetentionAudits.
+     * @param {LeadRetentionAuditDeleteManyArgs} args - Arguments to filter LeadRetentionAudits to delete.
+     * @example
+     * // Delete a few LeadRetentionAudits
+     * const { count } = await prisma.leadRetentionAudit.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     *
+     */
+    deleteMany<T extends LeadRetentionAuditDeleteManyArgs>(args?: SelectSubset<T, LeadRetentionAuditDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more LeadRetentionAudits.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadRetentionAuditUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many LeadRetentionAudits
+     * const leadRetentionAudit = await prisma.leadRetentionAudit.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     *
+     */
+    updateMany<T extends LeadRetentionAuditUpdateManyArgs>(args: SelectSubset<T, LeadRetentionAuditUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more LeadRetentionAudits and returns the data updated in the database.
+     * @param {LeadRetentionAuditUpdateManyAndReturnArgs} args - Arguments to update many LeadRetentionAudits.
+     * @example
+     * // Update many LeadRetentionAudits
+     * const leadRetentionAudit = await prisma.leadRetentionAudit.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *
+     * // Update zero or more LeadRetentionAudits and only return the `id`
+     * const leadRetentionAuditWithIdOnly = await prisma.leadRetentionAudit.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     *
+     */
+    updateManyAndReturn<T extends LeadRetentionAuditUpdateManyAndReturnArgs>(args: SelectSubset<T, LeadRetentionAuditUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeadRetentionAuditPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one LeadRetentionAudit.
+     * @param {LeadRetentionAuditUpsertArgs} args - Arguments to update or create a LeadRetentionAudit.
+     * @example
+     * // Update or create a LeadRetentionAudit
+     * const leadRetentionAudit = await prisma.leadRetentionAudit.upsert({
+     *   create: {
+     *     // ... data to create a LeadRetentionAudit
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the LeadRetentionAudit we want to update
+     *   }
+     * })
+     */
+    upsert<T extends LeadRetentionAuditUpsertArgs>(args: SelectSubset<T, LeadRetentionAuditUpsertArgs<ExtArgs>>): Prisma__LeadRetentionAuditClient<$Result.GetResult<Prisma.$LeadRetentionAuditPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of LeadRetentionAudits.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadRetentionAuditCountArgs} args - Arguments to filter LeadRetentionAudits to count.
+     * @example
+     * // Count the number of LeadRetentionAudits
+     * const count = await prisma.leadRetentionAudit.count({
+     *   where: {
+     *     // ... the filter for the LeadRetentionAudits we want to count
+     *   }
+     * })
+    **/
+    count<T extends LeadRetentionAuditCountArgs>(
+      args?: Subset<T, LeadRetentionAuditCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], LeadRetentionAuditCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a LeadRetentionAudit.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadRetentionAuditAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends LeadRetentionAuditAggregateArgs>(args: Subset<T, LeadRetentionAuditAggregateArgs>): Prisma.PrismaPromise<GetLeadRetentionAuditAggregateType<T>>
+
+    /**
+     * Group by LeadRetentionAudit.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadRetentionAuditGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     *
+    **/
+    groupBy<
+      T extends LeadRetentionAuditGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: LeadRetentionAuditGroupByArgs['orderBy'] }
+        : { orderBy?: LeadRetentionAuditGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, LeadRetentionAuditGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetLeadRetentionAuditGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the LeadRetentionAudit model
+   */
+  readonly fields: LeadRetentionAuditFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for LeadRetentionAudit.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__LeadRetentionAuditClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the LeadRetentionAudit model
+   */
+  interface LeadRetentionAuditFieldRefs {
+    readonly id: FieldRef<"LeadRetentionAudit", 'Int'>
+    readonly siteId: FieldRef<"LeadRetentionAudit", 'String'>
+    readonly day: FieldRef<"LeadRetentionAudit", 'DateTime'>
+    readonly reason: FieldRef<"LeadRetentionAudit", 'String'>
+    readonly affected: FieldRef<"LeadRetentionAudit", 'Int'>
+    readonly createdAt: FieldRef<"LeadRetentionAudit", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * LeadRetentionAudit findUnique
+   */
+  export type LeadRetentionAuditFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadRetentionAudit
+     */
+    select?: LeadRetentionAuditSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadRetentionAudit
+     */
+    omit?: LeadRetentionAuditOmit<ExtArgs> | null
+    /**
+     * Filter, which LeadRetentionAudit to fetch.
+     */
+    where: LeadRetentionAuditWhereUniqueInput
+  }
+
+  /**
+   * LeadRetentionAudit findUniqueOrThrow
+   */
+  export type LeadRetentionAuditFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadRetentionAudit
+     */
+    select?: LeadRetentionAuditSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadRetentionAudit
+     */
+    omit?: LeadRetentionAuditOmit<ExtArgs> | null
+    /**
+     * Filter, which LeadRetentionAudit to fetch.
+     */
+    where: LeadRetentionAuditWhereUniqueInput
+  }
+
+  /**
+   * LeadRetentionAudit findFirst
+   */
+  export type LeadRetentionAuditFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadRetentionAudit
+     */
+    select?: LeadRetentionAuditSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadRetentionAudit
+     */
+    omit?: LeadRetentionAuditOmit<ExtArgs> | null
+    /**
+     * Filter, which LeadRetentionAudit to fetch.
+     */
+    where?: LeadRetentionAuditWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LeadRetentionAudits to fetch.
+     */
+    orderBy?: LeadRetentionAuditOrderByWithRelationInput | LeadRetentionAuditOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for LeadRetentionAudits.
+     */
+    cursor?: LeadRetentionAuditWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LeadRetentionAudits from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LeadRetentionAudits.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of LeadRetentionAudits.
+     */
+    distinct?: LeadRetentionAuditScalarFieldEnum | LeadRetentionAuditScalarFieldEnum[]
+  }
+
+  /**
+   * LeadRetentionAudit findFirstOrThrow
+   */
+  export type LeadRetentionAuditFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadRetentionAudit
+     */
+    select?: LeadRetentionAuditSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadRetentionAudit
+     */
+    omit?: LeadRetentionAuditOmit<ExtArgs> | null
+    /**
+     * Filter, which LeadRetentionAudit to fetch.
+     */
+    where?: LeadRetentionAuditWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LeadRetentionAudits to fetch.
+     */
+    orderBy?: LeadRetentionAuditOrderByWithRelationInput | LeadRetentionAuditOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for LeadRetentionAudits.
+     */
+    cursor?: LeadRetentionAuditWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LeadRetentionAudits from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LeadRetentionAudits.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of LeadRetentionAudits.
+     */
+    distinct?: LeadRetentionAuditScalarFieldEnum | LeadRetentionAuditScalarFieldEnum[]
+  }
+
+  /**
+   * LeadRetentionAudit findMany
+   */
+  export type LeadRetentionAuditFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadRetentionAudit
+     */
+    select?: LeadRetentionAuditSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadRetentionAudit
+     */
+    omit?: LeadRetentionAuditOmit<ExtArgs> | null
+    /**
+     * Filter, which LeadRetentionAudits to fetch.
+     */
+    where?: LeadRetentionAuditWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LeadRetentionAudits to fetch.
+     */
+    orderBy?: LeadRetentionAuditOrderByWithRelationInput | LeadRetentionAuditOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing LeadRetentionAudits.
+     */
+    cursor?: LeadRetentionAuditWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LeadRetentionAudits from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LeadRetentionAudits.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of LeadRetentionAudits.
+     */
+    distinct?: LeadRetentionAuditScalarFieldEnum | LeadRetentionAuditScalarFieldEnum[]
+  }
+
+  /**
+   * LeadRetentionAudit create
+   */
+  export type LeadRetentionAuditCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadRetentionAudit
+     */
+    select?: LeadRetentionAuditSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadRetentionAudit
+     */
+    omit?: LeadRetentionAuditOmit<ExtArgs> | null
+    /**
+     * The data needed to create a LeadRetentionAudit.
+     */
+    data: XOR<LeadRetentionAuditCreateInput, LeadRetentionAuditUncheckedCreateInput>
+  }
+
+  /**
+   * LeadRetentionAudit createMany
+   */
+  export type LeadRetentionAuditCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many LeadRetentionAudits.
+     */
+    data: LeadRetentionAuditCreateManyInput | LeadRetentionAuditCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * LeadRetentionAudit createManyAndReturn
+   */
+  export type LeadRetentionAuditCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadRetentionAudit
+     */
+    select?: LeadRetentionAuditSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadRetentionAudit
+     */
+    omit?: LeadRetentionAuditOmit<ExtArgs> | null
+    /**
+     * The data used to create many LeadRetentionAudits.
+     */
+    data: LeadRetentionAuditCreateManyInput | LeadRetentionAuditCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * LeadRetentionAudit update
+   */
+  export type LeadRetentionAuditUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadRetentionAudit
+     */
+    select?: LeadRetentionAuditSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadRetentionAudit
+     */
+    omit?: LeadRetentionAuditOmit<ExtArgs> | null
+    /**
+     * The data needed to update a LeadRetentionAudit.
+     */
+    data: XOR<LeadRetentionAuditUpdateInput, LeadRetentionAuditUncheckedUpdateInput>
+    /**
+     * Choose, which LeadRetentionAudit to update.
+     */
+    where: LeadRetentionAuditWhereUniqueInput
+  }
+
+  /**
+   * LeadRetentionAudit updateMany
+   */
+  export type LeadRetentionAuditUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update LeadRetentionAudits.
+     */
+    data: XOR<LeadRetentionAuditUpdateManyMutationInput, LeadRetentionAuditUncheckedUpdateManyInput>
+    /**
+     * Filter which LeadRetentionAudits to update
+     */
+    where?: LeadRetentionAuditWhereInput
+    /**
+     * Limit how many LeadRetentionAudits to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * LeadRetentionAudit updateManyAndReturn
+   */
+  export type LeadRetentionAuditUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadRetentionAudit
+     */
+    select?: LeadRetentionAuditSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadRetentionAudit
+     */
+    omit?: LeadRetentionAuditOmit<ExtArgs> | null
+    /**
+     * The data used to update LeadRetentionAudits.
+     */
+    data: XOR<LeadRetentionAuditUpdateManyMutationInput, LeadRetentionAuditUncheckedUpdateManyInput>
+    /**
+     * Filter which LeadRetentionAudits to update
+     */
+    where?: LeadRetentionAuditWhereInput
+    /**
+     * Limit how many LeadRetentionAudits to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * LeadRetentionAudit upsert
+   */
+  export type LeadRetentionAuditUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadRetentionAudit
+     */
+    select?: LeadRetentionAuditSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadRetentionAudit
+     */
+    omit?: LeadRetentionAuditOmit<ExtArgs> | null
+    /**
+     * The filter to search for the LeadRetentionAudit to update in case it exists.
+     */
+    where: LeadRetentionAuditWhereUniqueInput
+    /**
+     * In case the LeadRetentionAudit found by the `where` argument doesn't exist, create a new LeadRetentionAudit with this data.
+     */
+    create: XOR<LeadRetentionAuditCreateInput, LeadRetentionAuditUncheckedCreateInput>
+    /**
+     * In case the LeadRetentionAudit was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<LeadRetentionAuditUpdateInput, LeadRetentionAuditUncheckedUpdateInput>
+  }
+
+  /**
+   * LeadRetentionAudit delete
+   */
+  export type LeadRetentionAuditDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadRetentionAudit
+     */
+    select?: LeadRetentionAuditSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadRetentionAudit
+     */
+    omit?: LeadRetentionAuditOmit<ExtArgs> | null
+    /**
+     * Filter which LeadRetentionAudit to delete.
+     */
+    where: LeadRetentionAuditWhereUniqueInput
+  }
+
+  /**
+   * LeadRetentionAudit deleteMany
+   */
+  export type LeadRetentionAuditDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which LeadRetentionAudits to delete
+     */
+    where?: LeadRetentionAuditWhereInput
+    /**
+     * Limit how many LeadRetentionAudits to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * LeadRetentionAudit without action
+   */
+  export type LeadRetentionAuditDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadRetentionAudit
+     */
+    select?: LeadRetentionAuditSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadRetentionAudit
+     */
+    omit?: LeadRetentionAuditOmit<ExtArgs> | null
+  }
+
+
+  /**
    * Model Lead
    */
 
@@ -42667,6 +47248,7 @@ export namespace Prisma {
   }
 
   export type LeadAvgAggregateOutputType = {
+    number: number | null
     intakeVersion: number | null
     groupVersion: number | null
     repeatCount: number | null
@@ -42683,6 +47265,7 @@ export namespace Prisma {
   }
 
   export type LeadSumAggregateOutputType = {
+    number: number | null
     intakeVersion: number | null
     groupVersion: number | null
     repeatCount: number | null
@@ -42700,6 +47283,7 @@ export namespace Prisma {
 
   export type LeadMinAggregateOutputType = {
     id: string | null
+    number: number | null
     siteId: string | null
     cityId: string | null
     pageId: string | null
@@ -42786,6 +47370,7 @@ export namespace Prisma {
 
   export type LeadMaxAggregateOutputType = {
     id: string | null
+    number: number | null
     siteId: string | null
     cityId: string | null
     pageId: string | null
@@ -42872,6 +47457,7 @@ export namespace Prisma {
 
   export type LeadCountAggregateOutputType = {
     id: number
+    number: number
     siteId: number
     cityId: number
     pageId: number
@@ -42969,6 +47555,7 @@ export namespace Prisma {
 
 
   export type LeadAvgAggregateInputType = {
+    number?: true
     intakeVersion?: true
     groupVersion?: true
     repeatCount?: true
@@ -42985,6 +47572,7 @@ export namespace Prisma {
   }
 
   export type LeadSumAggregateInputType = {
+    number?: true
     intakeVersion?: true
     groupVersion?: true
     repeatCount?: true
@@ -43002,6 +47590,7 @@ export namespace Prisma {
 
   export type LeadMinAggregateInputType = {
     id?: true
+    number?: true
     siteId?: true
     cityId?: true
     pageId?: true
@@ -43088,6 +47677,7 @@ export namespace Prisma {
 
   export type LeadMaxAggregateInputType = {
     id?: true
+    number?: true
     siteId?: true
     cityId?: true
     pageId?: true
@@ -43174,6 +47764,7 @@ export namespace Prisma {
 
   export type LeadCountAggregateInputType = {
     id?: true
+    number?: true
     siteId?: true
     cityId?: true
     pageId?: true
@@ -43357,6 +47948,7 @@ export namespace Prisma {
 
   export type LeadGroupByOutputType = {
     id: string
+    number: number
     siteId: string
     cityId: string | null
     pageId: string | null
@@ -43472,6 +48064,7 @@ export namespace Prisma {
 
   export type LeadSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    number?: boolean
     siteId?: boolean
     cityId?: boolean
     pageId?: boolean
@@ -43582,6 +48175,7 @@ export namespace Prisma {
 
   export type LeadSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    number?: boolean
     siteId?: boolean
     cityId?: boolean
     pageId?: boolean
@@ -43684,6 +48278,7 @@ export namespace Prisma {
 
   export type LeadSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    number?: boolean
     siteId?: boolean
     cityId?: boolean
     pageId?: boolean
@@ -43786,6 +48381,7 @@ export namespace Prisma {
 
   export type LeadSelectScalar = {
     id?: boolean
+    number?: boolean
     siteId?: boolean
     cityId?: boolean
     pageId?: boolean
@@ -43880,7 +48476,7 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type LeadOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "siteId" | "cityId" | "pageId" | "tariffId" | "configurationSnapshot" | "intakeType" | "intakeCategory" | "intakeVersion" | "placement" | "interestSnapshot" | "launchWindow" | "intakeGroupId" | "groupVersion" | "groupOutcome" | "variantKey" | "activeVariantKey" | "repeatCount" | "lastRepeatAt" | "partnerAcceptedAt" | "groupEndedAt" | "deliveryReadyAt" | "manualAttemptAt" | "addressRefusedAt" | "checkRevision" | "checkDueAt" | "contractAttempt" | "profileIssue" | "routingReasons" | "allowedCommands" | "manualCheckStage" | "checkLeaseKey" | "recheckHouse" | "bypassPhoneCache" | "reasonCode" | "reasonLabel" | "reasonRoute" | "reasonRegistryVersion" | "comment" | "commentAnalysisVersion" | "commentAnalysisOutcome" | "commentAnalysisCategory" | "commentAnalysisEvidence" | "commentAnalysisExplanation" | "phoneCheckStatus" | "phoneCheckQc" | "phoneCheckNormalized" | "phoneCheckCheckedAt" | "phoneCheckAttempt" | "phoneCheckSource" | "phoneCheckErrorCode" | "phoneCheckNextAttemptAt" | "decisionLeaseUntil" | "decisionAttemptNumber" | "addressCheckId" | "name" | "phone" | "submissionKey" | "consentVersion" | "consentAcceptedAt" | "email" | "address" | "objectType" | "serviceType" | "source" | "utm" | "referrer" | "pageUrl" | "formName" | "timeOnSiteSeconds" | "deviceType" | "viewedPages" | "attributionSnapshot" | "processingStatus" | "duplicateReviewStartedAt" | "duplicateReviewBasis" | "reviewResolvedAt" | "reviewResolution" | "deliveryConfirmedAt" | "duplicateOfId" | "duplicateReason" | "deliveryKey" | "deliveryNextAttempt" | "deliveryNextRetryNumber" | "deliveryDueAt" | "deliveryRetryBasis" | "externalLeadId" | "externalStatus" | "contractResult" | "status" | "apiResult" | "createdAt" | "updatedAt", ExtArgs["result"]["lead"]>
+  export type LeadOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "number" | "siteId" | "cityId" | "pageId" | "tariffId" | "configurationSnapshot" | "intakeType" | "intakeCategory" | "intakeVersion" | "placement" | "interestSnapshot" | "launchWindow" | "intakeGroupId" | "groupVersion" | "groupOutcome" | "variantKey" | "activeVariantKey" | "repeatCount" | "lastRepeatAt" | "partnerAcceptedAt" | "groupEndedAt" | "deliveryReadyAt" | "manualAttemptAt" | "addressRefusedAt" | "checkRevision" | "checkDueAt" | "contractAttempt" | "profileIssue" | "routingReasons" | "allowedCommands" | "manualCheckStage" | "checkLeaseKey" | "recheckHouse" | "bypassPhoneCache" | "reasonCode" | "reasonLabel" | "reasonRoute" | "reasonRegistryVersion" | "comment" | "commentAnalysisVersion" | "commentAnalysisOutcome" | "commentAnalysisCategory" | "commentAnalysisEvidence" | "commentAnalysisExplanation" | "phoneCheckStatus" | "phoneCheckQc" | "phoneCheckNormalized" | "phoneCheckCheckedAt" | "phoneCheckAttempt" | "phoneCheckSource" | "phoneCheckErrorCode" | "phoneCheckNextAttemptAt" | "decisionLeaseUntil" | "decisionAttemptNumber" | "addressCheckId" | "name" | "phone" | "submissionKey" | "consentVersion" | "consentAcceptedAt" | "email" | "address" | "objectType" | "serviceType" | "source" | "utm" | "referrer" | "pageUrl" | "formName" | "timeOnSiteSeconds" | "deviceType" | "viewedPages" | "attributionSnapshot" | "processingStatus" | "duplicateReviewStartedAt" | "duplicateReviewBasis" | "reviewResolvedAt" | "reviewResolution" | "deliveryConfirmedAt" | "duplicateOfId" | "duplicateReason" | "deliveryKey" | "deliveryNextAttempt" | "deliveryNextRetryNumber" | "deliveryDueAt" | "deliveryRetryBasis" | "externalLeadId" | "externalStatus" | "contractResult" | "status" | "apiResult" | "createdAt" | "updatedAt", ExtArgs["result"]["lead"]>
   export type LeadInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     site?: boolean | SiteDefaultArgs<ExtArgs>
     city?: boolean | Lead$cityArgs<ExtArgs>
@@ -43933,6 +48529,7 @@ export namespace Prisma {
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
+      number: number
       siteId: string
       cityId: string | null
       pageId: string | null
@@ -44462,6 +49059,7 @@ export namespace Prisma {
    */
   interface LeadFieldRefs {
     readonly id: FieldRef<"Lead", 'String'>
+    readonly number: FieldRef<"Lead", 'Int'>
     readonly siteId: FieldRef<"Lead", 'String'>
     readonly cityId: FieldRef<"Lead", 'String'>
     readonly pageId: FieldRef<"Lead", 'String'>
@@ -56283,8 +60881,58 @@ export namespace Prisma {
   export type LeadChannelScalarFieldEnum = (typeof LeadChannelScalarFieldEnum)[keyof typeof LeadChannelScalarFieldEnum]
 
 
+  export const LeadArchivePeriodScalarFieldEnum: {
+    siteId: 'siteId',
+    window: 'window',
+    grain: 'grain',
+    start: 'start',
+    received: 'received',
+    accepted: 'accepted',
+    phones: 'phones',
+    incomplete: 'incomplete'
+  };
+
+  export type LeadArchivePeriodScalarFieldEnum = (typeof LeadArchivePeriodScalarFieldEnum)[keyof typeof LeadArchivePeriodScalarFieldEnum]
+
+
+  export const LeadArchiveMetricScalarFieldEnum: {
+    siteId: 'siteId',
+    window: 'window',
+    day: 'day',
+    axis: 'axis',
+    bucket: 'bucket',
+    received: 'received',
+    accepted: 'accepted'
+  };
+
+  export type LeadArchiveMetricScalarFieldEnum = (typeof LeadArchiveMetricScalarFieldEnum)[keyof typeof LeadArchiveMetricScalarFieldEnum]
+
+
+  export const LeadRetentionStateScalarFieldEnum: {
+    siteId: 'siteId',
+    clearedBefore: 'clearedBefore',
+    verifiedAt: 'verifiedAt',
+    held: 'held'
+  };
+
+  export type LeadRetentionStateScalarFieldEnum = (typeof LeadRetentionStateScalarFieldEnum)[keyof typeof LeadRetentionStateScalarFieldEnum]
+
+
+  export const LeadRetentionAuditScalarFieldEnum: {
+    id: 'id',
+    siteId: 'siteId',
+    day: 'day',
+    reason: 'reason',
+    affected: 'affected',
+    createdAt: 'createdAt'
+  };
+
+  export type LeadRetentionAuditScalarFieldEnum = (typeof LeadRetentionAuditScalarFieldEnum)[keyof typeof LeadRetentionAuditScalarFieldEnum]
+
+
   export const LeadScalarFieldEnum: {
     id: 'id',
+    number: 'number',
     siteId: 'siteId',
     cityId: 'cityId',
     pageId: 'pageId',
@@ -59930,11 +64578,255 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"LeadChannel"> | Date | string
   }
 
+  export type LeadArchivePeriodWhereInput = {
+    AND?: LeadArchivePeriodWhereInput | LeadArchivePeriodWhereInput[]
+    OR?: LeadArchivePeriodWhereInput[]
+    NOT?: LeadArchivePeriodWhereInput | LeadArchivePeriodWhereInput[]
+    siteId?: StringFilter<"LeadArchivePeriod"> | string
+    window?: StringFilter<"LeadArchivePeriod"> | string
+    grain?: StringFilter<"LeadArchivePeriod"> | string
+    start?: DateTimeFilter<"LeadArchivePeriod"> | Date | string
+    received?: IntFilter<"LeadArchivePeriod"> | number
+    accepted?: IntFilter<"LeadArchivePeriod"> | number
+    phones?: IntFilter<"LeadArchivePeriod"> | number
+    incomplete?: BoolFilter<"LeadArchivePeriod"> | boolean
+  }
+
+  export type LeadArchivePeriodOrderByWithRelationInput = {
+    siteId?: SortOrder
+    window?: SortOrder
+    grain?: SortOrder
+    start?: SortOrder
+    received?: SortOrder
+    accepted?: SortOrder
+    phones?: SortOrder
+    incomplete?: SortOrder
+  }
+
+  export type LeadArchivePeriodWhereUniqueInput = Prisma.AtLeast<{
+    siteId_window_grain_start?: LeadArchivePeriodSiteIdWindowGrainStartCompoundUniqueInput
+    AND?: LeadArchivePeriodWhereInput | LeadArchivePeriodWhereInput[]
+    OR?: LeadArchivePeriodWhereInput[]
+    NOT?: LeadArchivePeriodWhereInput | LeadArchivePeriodWhereInput[]
+    siteId?: StringFilter<"LeadArchivePeriod"> | string
+    window?: StringFilter<"LeadArchivePeriod"> | string
+    grain?: StringFilter<"LeadArchivePeriod"> | string
+    start?: DateTimeFilter<"LeadArchivePeriod"> | Date | string
+    received?: IntFilter<"LeadArchivePeriod"> | number
+    accepted?: IntFilter<"LeadArchivePeriod"> | number
+    phones?: IntFilter<"LeadArchivePeriod"> | number
+    incomplete?: BoolFilter<"LeadArchivePeriod"> | boolean
+  }, "siteId_window_grain_start">
+
+  export type LeadArchivePeriodOrderByWithAggregationInput = {
+    siteId?: SortOrder
+    window?: SortOrder
+    grain?: SortOrder
+    start?: SortOrder
+    received?: SortOrder
+    accepted?: SortOrder
+    phones?: SortOrder
+    incomplete?: SortOrder
+    _count?: LeadArchivePeriodCountOrderByAggregateInput
+    _avg?: LeadArchivePeriodAvgOrderByAggregateInput
+    _max?: LeadArchivePeriodMaxOrderByAggregateInput
+    _min?: LeadArchivePeriodMinOrderByAggregateInput
+    _sum?: LeadArchivePeriodSumOrderByAggregateInput
+  }
+
+  export type LeadArchivePeriodScalarWhereWithAggregatesInput = {
+    AND?: LeadArchivePeriodScalarWhereWithAggregatesInput | LeadArchivePeriodScalarWhereWithAggregatesInput[]
+    OR?: LeadArchivePeriodScalarWhereWithAggregatesInput[]
+    NOT?: LeadArchivePeriodScalarWhereWithAggregatesInput | LeadArchivePeriodScalarWhereWithAggregatesInput[]
+    siteId?: StringWithAggregatesFilter<"LeadArchivePeriod"> | string
+    window?: StringWithAggregatesFilter<"LeadArchivePeriod"> | string
+    grain?: StringWithAggregatesFilter<"LeadArchivePeriod"> | string
+    start?: DateTimeWithAggregatesFilter<"LeadArchivePeriod"> | Date | string
+    received?: IntWithAggregatesFilter<"LeadArchivePeriod"> | number
+    accepted?: IntWithAggregatesFilter<"LeadArchivePeriod"> | number
+    phones?: IntWithAggregatesFilter<"LeadArchivePeriod"> | number
+    incomplete?: BoolWithAggregatesFilter<"LeadArchivePeriod"> | boolean
+  }
+
+  export type LeadArchiveMetricWhereInput = {
+    AND?: LeadArchiveMetricWhereInput | LeadArchiveMetricWhereInput[]
+    OR?: LeadArchiveMetricWhereInput[]
+    NOT?: LeadArchiveMetricWhereInput | LeadArchiveMetricWhereInput[]
+    siteId?: StringFilter<"LeadArchiveMetric"> | string
+    window?: StringFilter<"LeadArchiveMetric"> | string
+    day?: DateTimeFilter<"LeadArchiveMetric"> | Date | string
+    axis?: StringFilter<"LeadArchiveMetric"> | string
+    bucket?: StringFilter<"LeadArchiveMetric"> | string
+    received?: IntFilter<"LeadArchiveMetric"> | number
+    accepted?: IntFilter<"LeadArchiveMetric"> | number
+  }
+
+  export type LeadArchiveMetricOrderByWithRelationInput = {
+    siteId?: SortOrder
+    window?: SortOrder
+    day?: SortOrder
+    axis?: SortOrder
+    bucket?: SortOrder
+    received?: SortOrder
+    accepted?: SortOrder
+  }
+
+  export type LeadArchiveMetricWhereUniqueInput = Prisma.AtLeast<{
+    siteId_window_day_axis_bucket?: LeadArchiveMetricSiteIdWindowDayAxisBucketCompoundUniqueInput
+    AND?: LeadArchiveMetricWhereInput | LeadArchiveMetricWhereInput[]
+    OR?: LeadArchiveMetricWhereInput[]
+    NOT?: LeadArchiveMetricWhereInput | LeadArchiveMetricWhereInput[]
+    siteId?: StringFilter<"LeadArchiveMetric"> | string
+    window?: StringFilter<"LeadArchiveMetric"> | string
+    day?: DateTimeFilter<"LeadArchiveMetric"> | Date | string
+    axis?: StringFilter<"LeadArchiveMetric"> | string
+    bucket?: StringFilter<"LeadArchiveMetric"> | string
+    received?: IntFilter<"LeadArchiveMetric"> | number
+    accepted?: IntFilter<"LeadArchiveMetric"> | number
+  }, "siteId_window_day_axis_bucket">
+
+  export type LeadArchiveMetricOrderByWithAggregationInput = {
+    siteId?: SortOrder
+    window?: SortOrder
+    day?: SortOrder
+    axis?: SortOrder
+    bucket?: SortOrder
+    received?: SortOrder
+    accepted?: SortOrder
+    _count?: LeadArchiveMetricCountOrderByAggregateInput
+    _avg?: LeadArchiveMetricAvgOrderByAggregateInput
+    _max?: LeadArchiveMetricMaxOrderByAggregateInput
+    _min?: LeadArchiveMetricMinOrderByAggregateInput
+    _sum?: LeadArchiveMetricSumOrderByAggregateInput
+  }
+
+  export type LeadArchiveMetricScalarWhereWithAggregatesInput = {
+    AND?: LeadArchiveMetricScalarWhereWithAggregatesInput | LeadArchiveMetricScalarWhereWithAggregatesInput[]
+    OR?: LeadArchiveMetricScalarWhereWithAggregatesInput[]
+    NOT?: LeadArchiveMetricScalarWhereWithAggregatesInput | LeadArchiveMetricScalarWhereWithAggregatesInput[]
+    siteId?: StringWithAggregatesFilter<"LeadArchiveMetric"> | string
+    window?: StringWithAggregatesFilter<"LeadArchiveMetric"> | string
+    day?: DateTimeWithAggregatesFilter<"LeadArchiveMetric"> | Date | string
+    axis?: StringWithAggregatesFilter<"LeadArchiveMetric"> | string
+    bucket?: StringWithAggregatesFilter<"LeadArchiveMetric"> | string
+    received?: IntWithAggregatesFilter<"LeadArchiveMetric"> | number
+    accepted?: IntWithAggregatesFilter<"LeadArchiveMetric"> | number
+  }
+
+  export type LeadRetentionStateWhereInput = {
+    AND?: LeadRetentionStateWhereInput | LeadRetentionStateWhereInput[]
+    OR?: LeadRetentionStateWhereInput[]
+    NOT?: LeadRetentionStateWhereInput | LeadRetentionStateWhereInput[]
+    siteId?: StringFilter<"LeadRetentionState"> | string
+    clearedBefore?: DateTimeFilter<"LeadRetentionState"> | Date | string
+    verifiedAt?: DateTimeFilter<"LeadRetentionState"> | Date | string
+    held?: IntFilter<"LeadRetentionState"> | number
+  }
+
+  export type LeadRetentionStateOrderByWithRelationInput = {
+    siteId?: SortOrder
+    clearedBefore?: SortOrder
+    verifiedAt?: SortOrder
+    held?: SortOrder
+  }
+
+  export type LeadRetentionStateWhereUniqueInput = Prisma.AtLeast<{
+    siteId?: string
+    AND?: LeadRetentionStateWhereInput | LeadRetentionStateWhereInput[]
+    OR?: LeadRetentionStateWhereInput[]
+    NOT?: LeadRetentionStateWhereInput | LeadRetentionStateWhereInput[]
+    clearedBefore?: DateTimeFilter<"LeadRetentionState"> | Date | string
+    verifiedAt?: DateTimeFilter<"LeadRetentionState"> | Date | string
+    held?: IntFilter<"LeadRetentionState"> | number
+  }, "siteId">
+
+  export type LeadRetentionStateOrderByWithAggregationInput = {
+    siteId?: SortOrder
+    clearedBefore?: SortOrder
+    verifiedAt?: SortOrder
+    held?: SortOrder
+    _count?: LeadRetentionStateCountOrderByAggregateInput
+    _avg?: LeadRetentionStateAvgOrderByAggregateInput
+    _max?: LeadRetentionStateMaxOrderByAggregateInput
+    _min?: LeadRetentionStateMinOrderByAggregateInput
+    _sum?: LeadRetentionStateSumOrderByAggregateInput
+  }
+
+  export type LeadRetentionStateScalarWhereWithAggregatesInput = {
+    AND?: LeadRetentionStateScalarWhereWithAggregatesInput | LeadRetentionStateScalarWhereWithAggregatesInput[]
+    OR?: LeadRetentionStateScalarWhereWithAggregatesInput[]
+    NOT?: LeadRetentionStateScalarWhereWithAggregatesInput | LeadRetentionStateScalarWhereWithAggregatesInput[]
+    siteId?: StringWithAggregatesFilter<"LeadRetentionState"> | string
+    clearedBefore?: DateTimeWithAggregatesFilter<"LeadRetentionState"> | Date | string
+    verifiedAt?: DateTimeWithAggregatesFilter<"LeadRetentionState"> | Date | string
+    held?: IntWithAggregatesFilter<"LeadRetentionState"> | number
+  }
+
+  export type LeadRetentionAuditWhereInput = {
+    AND?: LeadRetentionAuditWhereInput | LeadRetentionAuditWhereInput[]
+    OR?: LeadRetentionAuditWhereInput[]
+    NOT?: LeadRetentionAuditWhereInput | LeadRetentionAuditWhereInput[]
+    id?: IntFilter<"LeadRetentionAudit"> | number
+    siteId?: StringFilter<"LeadRetentionAudit"> | string
+    day?: DateTimeFilter<"LeadRetentionAudit"> | Date | string
+    reason?: StringFilter<"LeadRetentionAudit"> | string
+    affected?: IntFilter<"LeadRetentionAudit"> | number
+    createdAt?: DateTimeFilter<"LeadRetentionAudit"> | Date | string
+  }
+
+  export type LeadRetentionAuditOrderByWithRelationInput = {
+    id?: SortOrder
+    siteId?: SortOrder
+    day?: SortOrder
+    reason?: SortOrder
+    affected?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type LeadRetentionAuditWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    AND?: LeadRetentionAuditWhereInput | LeadRetentionAuditWhereInput[]
+    OR?: LeadRetentionAuditWhereInput[]
+    NOT?: LeadRetentionAuditWhereInput | LeadRetentionAuditWhereInput[]
+    siteId?: StringFilter<"LeadRetentionAudit"> | string
+    day?: DateTimeFilter<"LeadRetentionAudit"> | Date | string
+    reason?: StringFilter<"LeadRetentionAudit"> | string
+    affected?: IntFilter<"LeadRetentionAudit"> | number
+    createdAt?: DateTimeFilter<"LeadRetentionAudit"> | Date | string
+  }, "id">
+
+  export type LeadRetentionAuditOrderByWithAggregationInput = {
+    id?: SortOrder
+    siteId?: SortOrder
+    day?: SortOrder
+    reason?: SortOrder
+    affected?: SortOrder
+    createdAt?: SortOrder
+    _count?: LeadRetentionAuditCountOrderByAggregateInput
+    _avg?: LeadRetentionAuditAvgOrderByAggregateInput
+    _max?: LeadRetentionAuditMaxOrderByAggregateInput
+    _min?: LeadRetentionAuditMinOrderByAggregateInput
+    _sum?: LeadRetentionAuditSumOrderByAggregateInput
+  }
+
+  export type LeadRetentionAuditScalarWhereWithAggregatesInput = {
+    AND?: LeadRetentionAuditScalarWhereWithAggregatesInput | LeadRetentionAuditScalarWhereWithAggregatesInput[]
+    OR?: LeadRetentionAuditScalarWhereWithAggregatesInput[]
+    NOT?: LeadRetentionAuditScalarWhereWithAggregatesInput | LeadRetentionAuditScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"LeadRetentionAudit"> | number
+    siteId?: StringWithAggregatesFilter<"LeadRetentionAudit"> | string
+    day?: DateTimeWithAggregatesFilter<"LeadRetentionAudit"> | Date | string
+    reason?: StringWithAggregatesFilter<"LeadRetentionAudit"> | string
+    affected?: IntWithAggregatesFilter<"LeadRetentionAudit"> | number
+    createdAt?: DateTimeWithAggregatesFilter<"LeadRetentionAudit"> | Date | string
+  }
+
   export type LeadWhereInput = {
     AND?: LeadWhereInput | LeadWhereInput[]
     OR?: LeadWhereInput[]
     NOT?: LeadWhereInput | LeadWhereInput[]
     id?: StringFilter<"Lead"> | string
+    number?: IntFilter<"Lead"> | number
     siteId?: StringFilter<"Lead"> | string
     cityId?: StringNullableFilter<"Lead"> | string | null
     pageId?: StringNullableFilter<"Lead"> | string | null
@@ -60044,6 +64936,7 @@ export namespace Prisma {
 
   export type LeadOrderByWithRelationInput = {
     id?: SortOrder
+    number?: SortOrder
     siteId?: SortOrder
     cityId?: SortOrderInput | SortOrder
     pageId?: SortOrderInput | SortOrder
@@ -60153,6 +65046,7 @@ export namespace Prisma {
 
   export type LeadWhereUniqueInput = Prisma.AtLeast<{
     id?: string
+    number?: number
     activeVariantKey?: string
     submissionKey?: string
     deliveryKey?: string
@@ -60262,10 +65156,11 @@ export namespace Prisma {
     accessTokens?: LeadAccessTokenListRelationFilter
     duplicateOf?: XOR<LeadNullableScalarRelationFilter, LeadWhereInput> | null
     duplicates?: LeadListRelationFilter
-  }, "id" | "activeVariantKey" | "submissionKey" | "deliveryKey" | "intakeGroupId_groupVersion">
+  }, "id" | "number" | "activeVariantKey" | "submissionKey" | "deliveryKey" | "intakeGroupId_groupVersion">
 
   export type LeadOrderByWithAggregationInput = {
     id?: SortOrder
+    number?: SortOrder
     siteId?: SortOrder
     cityId?: SortOrderInput | SortOrder
     pageId?: SortOrderInput | SortOrder
@@ -60370,6 +65265,7 @@ export namespace Prisma {
     OR?: LeadScalarWhereWithAggregatesInput[]
     NOT?: LeadScalarWhereWithAggregatesInput | LeadScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"Lead"> | string
+    number?: IntWithAggregatesFilter<"Lead"> | number
     siteId?: StringWithAggregatesFilter<"Lead"> | string
     cityId?: StringNullableWithAggregatesFilter<"Lead"> | string | null
     pageId?: StringNullableWithAggregatesFilter<"Lead"> | string | null
@@ -64430,8 +69326,265 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type LeadArchivePeriodCreateInput = {
+    siteId: string
+    window: string
+    grain: string
+    start: Date | string
+    received: number
+    accepted: number
+    phones: number
+    incomplete?: boolean
+  }
+
+  export type LeadArchivePeriodUncheckedCreateInput = {
+    siteId: string
+    window: string
+    grain: string
+    start: Date | string
+    received: number
+    accepted: number
+    phones: number
+    incomplete?: boolean
+  }
+
+  export type LeadArchivePeriodUpdateInput = {
+    siteId?: StringFieldUpdateOperationsInput | string
+    window?: StringFieldUpdateOperationsInput | string
+    grain?: StringFieldUpdateOperationsInput | string
+    start?: DateTimeFieldUpdateOperationsInput | Date | string
+    received?: IntFieldUpdateOperationsInput | number
+    accepted?: IntFieldUpdateOperationsInput | number
+    phones?: IntFieldUpdateOperationsInput | number
+    incomplete?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type LeadArchivePeriodUncheckedUpdateInput = {
+    siteId?: StringFieldUpdateOperationsInput | string
+    window?: StringFieldUpdateOperationsInput | string
+    grain?: StringFieldUpdateOperationsInput | string
+    start?: DateTimeFieldUpdateOperationsInput | Date | string
+    received?: IntFieldUpdateOperationsInput | number
+    accepted?: IntFieldUpdateOperationsInput | number
+    phones?: IntFieldUpdateOperationsInput | number
+    incomplete?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type LeadArchivePeriodCreateManyInput = {
+    siteId: string
+    window: string
+    grain: string
+    start: Date | string
+    received: number
+    accepted: number
+    phones: number
+    incomplete?: boolean
+  }
+
+  export type LeadArchivePeriodUpdateManyMutationInput = {
+    siteId?: StringFieldUpdateOperationsInput | string
+    window?: StringFieldUpdateOperationsInput | string
+    grain?: StringFieldUpdateOperationsInput | string
+    start?: DateTimeFieldUpdateOperationsInput | Date | string
+    received?: IntFieldUpdateOperationsInput | number
+    accepted?: IntFieldUpdateOperationsInput | number
+    phones?: IntFieldUpdateOperationsInput | number
+    incomplete?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type LeadArchivePeriodUncheckedUpdateManyInput = {
+    siteId?: StringFieldUpdateOperationsInput | string
+    window?: StringFieldUpdateOperationsInput | string
+    grain?: StringFieldUpdateOperationsInput | string
+    start?: DateTimeFieldUpdateOperationsInput | Date | string
+    received?: IntFieldUpdateOperationsInput | number
+    accepted?: IntFieldUpdateOperationsInput | number
+    phones?: IntFieldUpdateOperationsInput | number
+    incomplete?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type LeadArchiveMetricCreateInput = {
+    siteId: string
+    window: string
+    day: Date | string
+    axis: string
+    bucket: string
+    received: number
+    accepted: number
+  }
+
+  export type LeadArchiveMetricUncheckedCreateInput = {
+    siteId: string
+    window: string
+    day: Date | string
+    axis: string
+    bucket: string
+    received: number
+    accepted: number
+  }
+
+  export type LeadArchiveMetricUpdateInput = {
+    siteId?: StringFieldUpdateOperationsInput | string
+    window?: StringFieldUpdateOperationsInput | string
+    day?: DateTimeFieldUpdateOperationsInput | Date | string
+    axis?: StringFieldUpdateOperationsInput | string
+    bucket?: StringFieldUpdateOperationsInput | string
+    received?: IntFieldUpdateOperationsInput | number
+    accepted?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type LeadArchiveMetricUncheckedUpdateInput = {
+    siteId?: StringFieldUpdateOperationsInput | string
+    window?: StringFieldUpdateOperationsInput | string
+    day?: DateTimeFieldUpdateOperationsInput | Date | string
+    axis?: StringFieldUpdateOperationsInput | string
+    bucket?: StringFieldUpdateOperationsInput | string
+    received?: IntFieldUpdateOperationsInput | number
+    accepted?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type LeadArchiveMetricCreateManyInput = {
+    siteId: string
+    window: string
+    day: Date | string
+    axis: string
+    bucket: string
+    received: number
+    accepted: number
+  }
+
+  export type LeadArchiveMetricUpdateManyMutationInput = {
+    siteId?: StringFieldUpdateOperationsInput | string
+    window?: StringFieldUpdateOperationsInput | string
+    day?: DateTimeFieldUpdateOperationsInput | Date | string
+    axis?: StringFieldUpdateOperationsInput | string
+    bucket?: StringFieldUpdateOperationsInput | string
+    received?: IntFieldUpdateOperationsInput | number
+    accepted?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type LeadArchiveMetricUncheckedUpdateManyInput = {
+    siteId?: StringFieldUpdateOperationsInput | string
+    window?: StringFieldUpdateOperationsInput | string
+    day?: DateTimeFieldUpdateOperationsInput | Date | string
+    axis?: StringFieldUpdateOperationsInput | string
+    bucket?: StringFieldUpdateOperationsInput | string
+    received?: IntFieldUpdateOperationsInput | number
+    accepted?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type LeadRetentionStateCreateInput = {
+    siteId: string
+    clearedBefore: Date | string
+    verifiedAt: Date | string
+    held?: number
+  }
+
+  export type LeadRetentionStateUncheckedCreateInput = {
+    siteId: string
+    clearedBefore: Date | string
+    verifiedAt: Date | string
+    held?: number
+  }
+
+  export type LeadRetentionStateUpdateInput = {
+    siteId?: StringFieldUpdateOperationsInput | string
+    clearedBefore?: DateTimeFieldUpdateOperationsInput | Date | string
+    verifiedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    held?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type LeadRetentionStateUncheckedUpdateInput = {
+    siteId?: StringFieldUpdateOperationsInput | string
+    clearedBefore?: DateTimeFieldUpdateOperationsInput | Date | string
+    verifiedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    held?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type LeadRetentionStateCreateManyInput = {
+    siteId: string
+    clearedBefore: Date | string
+    verifiedAt: Date | string
+    held?: number
+  }
+
+  export type LeadRetentionStateUpdateManyMutationInput = {
+    siteId?: StringFieldUpdateOperationsInput | string
+    clearedBefore?: DateTimeFieldUpdateOperationsInput | Date | string
+    verifiedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    held?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type LeadRetentionStateUncheckedUpdateManyInput = {
+    siteId?: StringFieldUpdateOperationsInput | string
+    clearedBefore?: DateTimeFieldUpdateOperationsInput | Date | string
+    verifiedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    held?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type LeadRetentionAuditCreateInput = {
+    siteId: string
+    day: Date | string
+    reason: string
+    affected: number
+    createdAt?: Date | string
+  }
+
+  export type LeadRetentionAuditUncheckedCreateInput = {
+    id?: number
+    siteId: string
+    day: Date | string
+    reason: string
+    affected: number
+    createdAt?: Date | string
+  }
+
+  export type LeadRetentionAuditUpdateInput = {
+    siteId?: StringFieldUpdateOperationsInput | string
+    day?: DateTimeFieldUpdateOperationsInput | Date | string
+    reason?: StringFieldUpdateOperationsInput | string
+    affected?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LeadRetentionAuditUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    siteId?: StringFieldUpdateOperationsInput | string
+    day?: DateTimeFieldUpdateOperationsInput | Date | string
+    reason?: StringFieldUpdateOperationsInput | string
+    affected?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LeadRetentionAuditCreateManyInput = {
+    id?: number
+    siteId: string
+    day: Date | string
+    reason: string
+    affected: number
+    createdAt?: Date | string
+  }
+
+  export type LeadRetentionAuditUpdateManyMutationInput = {
+    siteId?: StringFieldUpdateOperationsInput | string
+    day?: DateTimeFieldUpdateOperationsInput | Date | string
+    reason?: StringFieldUpdateOperationsInput | string
+    affected?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LeadRetentionAuditUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    siteId?: StringFieldUpdateOperationsInput | string
+    day?: DateTimeFieldUpdateOperationsInput | Date | string
+    reason?: StringFieldUpdateOperationsInput | string
+    affected?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type LeadCreateInput = {
     id?: string
+    number?: number
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
     intakeType?: string | null
     intakeCategory?: string | null
@@ -64535,6 +69688,7 @@ export namespace Prisma {
 
   export type LeadUncheckedCreateInput = {
     id?: string
+    number?: number
     siteId: string
     cityId?: string | null
     pageId?: string | null
@@ -64741,6 +69895,7 @@ export namespace Prisma {
 
   export type LeadUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
+    number?: IntFieldUpdateOperationsInput | number
     siteId?: StringFieldUpdateOperationsInput | string
     cityId?: NullableStringFieldUpdateOperationsInput | string | null
     pageId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -64844,6 +69999,7 @@ export namespace Prisma {
 
   export type LeadCreateManyInput = {
     id?: string
+    number?: number
     siteId: string
     cityId?: string | null
     pageId?: string | null
@@ -65030,6 +70186,7 @@ export namespace Prisma {
 
   export type LeadUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
+    number?: IntFieldUpdateOperationsInput | number
     siteId?: StringFieldUpdateOperationsInput | string
     cityId?: NullableStringFieldUpdateOperationsInput | string | null
     pageId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -68516,6 +73673,172 @@ export namespace Prisma {
     revision?: SortOrder
   }
 
+  export type LeadArchivePeriodSiteIdWindowGrainStartCompoundUniqueInput = {
+    siteId: string
+    window: string
+    grain: string
+    start: Date | string
+  }
+
+  export type LeadArchivePeriodCountOrderByAggregateInput = {
+    siteId?: SortOrder
+    window?: SortOrder
+    grain?: SortOrder
+    start?: SortOrder
+    received?: SortOrder
+    accepted?: SortOrder
+    phones?: SortOrder
+    incomplete?: SortOrder
+  }
+
+  export type LeadArchivePeriodAvgOrderByAggregateInput = {
+    received?: SortOrder
+    accepted?: SortOrder
+    phones?: SortOrder
+  }
+
+  export type LeadArchivePeriodMaxOrderByAggregateInput = {
+    siteId?: SortOrder
+    window?: SortOrder
+    grain?: SortOrder
+    start?: SortOrder
+    received?: SortOrder
+    accepted?: SortOrder
+    phones?: SortOrder
+    incomplete?: SortOrder
+  }
+
+  export type LeadArchivePeriodMinOrderByAggregateInput = {
+    siteId?: SortOrder
+    window?: SortOrder
+    grain?: SortOrder
+    start?: SortOrder
+    received?: SortOrder
+    accepted?: SortOrder
+    phones?: SortOrder
+    incomplete?: SortOrder
+  }
+
+  export type LeadArchivePeriodSumOrderByAggregateInput = {
+    received?: SortOrder
+    accepted?: SortOrder
+    phones?: SortOrder
+  }
+
+  export type LeadArchiveMetricSiteIdWindowDayAxisBucketCompoundUniqueInput = {
+    siteId: string
+    window: string
+    day: Date | string
+    axis: string
+    bucket: string
+  }
+
+  export type LeadArchiveMetricCountOrderByAggregateInput = {
+    siteId?: SortOrder
+    window?: SortOrder
+    day?: SortOrder
+    axis?: SortOrder
+    bucket?: SortOrder
+    received?: SortOrder
+    accepted?: SortOrder
+  }
+
+  export type LeadArchiveMetricAvgOrderByAggregateInput = {
+    received?: SortOrder
+    accepted?: SortOrder
+  }
+
+  export type LeadArchiveMetricMaxOrderByAggregateInput = {
+    siteId?: SortOrder
+    window?: SortOrder
+    day?: SortOrder
+    axis?: SortOrder
+    bucket?: SortOrder
+    received?: SortOrder
+    accepted?: SortOrder
+  }
+
+  export type LeadArchiveMetricMinOrderByAggregateInput = {
+    siteId?: SortOrder
+    window?: SortOrder
+    day?: SortOrder
+    axis?: SortOrder
+    bucket?: SortOrder
+    received?: SortOrder
+    accepted?: SortOrder
+  }
+
+  export type LeadArchiveMetricSumOrderByAggregateInput = {
+    received?: SortOrder
+    accepted?: SortOrder
+  }
+
+  export type LeadRetentionStateCountOrderByAggregateInput = {
+    siteId?: SortOrder
+    clearedBefore?: SortOrder
+    verifiedAt?: SortOrder
+    held?: SortOrder
+  }
+
+  export type LeadRetentionStateAvgOrderByAggregateInput = {
+    held?: SortOrder
+  }
+
+  export type LeadRetentionStateMaxOrderByAggregateInput = {
+    siteId?: SortOrder
+    clearedBefore?: SortOrder
+    verifiedAt?: SortOrder
+    held?: SortOrder
+  }
+
+  export type LeadRetentionStateMinOrderByAggregateInput = {
+    siteId?: SortOrder
+    clearedBefore?: SortOrder
+    verifiedAt?: SortOrder
+    held?: SortOrder
+  }
+
+  export type LeadRetentionStateSumOrderByAggregateInput = {
+    held?: SortOrder
+  }
+
+  export type LeadRetentionAuditCountOrderByAggregateInput = {
+    id?: SortOrder
+    siteId?: SortOrder
+    day?: SortOrder
+    reason?: SortOrder
+    affected?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type LeadRetentionAuditAvgOrderByAggregateInput = {
+    id?: SortOrder
+    affected?: SortOrder
+  }
+
+  export type LeadRetentionAuditMaxOrderByAggregateInput = {
+    id?: SortOrder
+    siteId?: SortOrder
+    day?: SortOrder
+    reason?: SortOrder
+    affected?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type LeadRetentionAuditMinOrderByAggregateInput = {
+    id?: SortOrder
+    siteId?: SortOrder
+    day?: SortOrder
+    reason?: SortOrder
+    affected?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type LeadRetentionAuditSumOrderByAggregateInput = {
+    id?: SortOrder
+    affected?: SortOrder
+  }
+
   export type StringNullableListFilter<$PrismaModel = never> = {
     equals?: string[] | ListStringFieldRefInput<$PrismaModel> | null
     has?: string | StringFieldRefInput<$PrismaModel> | null
@@ -68634,6 +73957,7 @@ export namespace Prisma {
 
   export type LeadCountOrderByAggregateInput = {
     id?: SortOrder
+    number?: SortOrder
     siteId?: SortOrder
     cityId?: SortOrder
     pageId?: SortOrder
@@ -68729,6 +74053,7 @@ export namespace Prisma {
   }
 
   export type LeadAvgOrderByAggregateInput = {
+    number?: SortOrder
     intakeVersion?: SortOrder
     groupVersion?: SortOrder
     repeatCount?: SortOrder
@@ -68746,6 +74071,7 @@ export namespace Prisma {
 
   export type LeadMaxOrderByAggregateInput = {
     id?: SortOrder
+    number?: SortOrder
     siteId?: SortOrder
     cityId?: SortOrder
     pageId?: SortOrder
@@ -68832,6 +74158,7 @@ export namespace Prisma {
 
   export type LeadMinOrderByAggregateInput = {
     id?: SortOrder
+    number?: SortOrder
     siteId?: SortOrder
     cityId?: SortOrder
     pageId?: SortOrder
@@ -68917,6 +74244,7 @@ export namespace Prisma {
   }
 
   export type LeadSumOrderByAggregateInput = {
+    number?: SortOrder
     intakeVersion?: SortOrder
     groupVersion?: SortOrder
     repeatCount?: SortOrder
@@ -74498,6 +79826,7 @@ export namespace Prisma {
 
   export type LeadCreateWithoutSiteInput = {
     id?: string
+    number?: number
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
     intakeType?: string | null
     intakeCategory?: string | null
@@ -74600,6 +79929,7 @@ export namespace Prisma {
 
   export type LeadUncheckedCreateWithoutSiteInput = {
     id?: string
+    number?: number
     cityId?: string | null
     pageId?: string | null
     tariffId?: string | null
@@ -75598,6 +80928,7 @@ export namespace Prisma {
     OR?: LeadScalarWhereInput[]
     NOT?: LeadScalarWhereInput | LeadScalarWhereInput[]
     id?: StringFilter<"Lead"> | string
+    number?: IntFilter<"Lead"> | number
     siteId?: StringFilter<"Lead"> | string
     cityId?: StringNullableFilter<"Lead"> | string | null
     pageId?: StringNullableFilter<"Lead"> | string | null
@@ -80871,6 +86202,7 @@ export namespace Prisma {
 
   export type LeadCreateWithoutCityInput = {
     id?: string
+    number?: number
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
     intakeType?: string | null
     intakeCategory?: string | null
@@ -80973,6 +86305,7 @@ export namespace Prisma {
 
   export type LeadUncheckedCreateWithoutCityInput = {
     id?: string
+    number?: number
     siteId: string
     pageId?: string | null
     tariffId?: string | null
@@ -81550,6 +86883,7 @@ export namespace Prisma {
 
   export type LeadCreateWithoutPageInput = {
     id?: string
+    number?: number
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
     intakeType?: string | null
     intakeCategory?: string | null
@@ -81652,6 +86986,7 @@ export namespace Prisma {
 
   export type LeadUncheckedCreateWithoutPageInput = {
     id?: string
+    number?: number
     siteId: string
     cityId?: string | null
     tariffId?: string | null
@@ -82593,6 +87928,7 @@ export namespace Prisma {
 
   export type LeadCreateWithoutTariffInput = {
     id?: string
+    number?: number
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
     intakeType?: string | null
     intakeCategory?: string | null
@@ -82695,6 +88031,7 @@ export namespace Prisma {
 
   export type LeadUncheckedCreateWithoutTariffInput = {
     id?: string
+    number?: number
     siteId: string
     cityId?: string | null
     pageId?: string | null
@@ -83801,6 +89138,7 @@ export namespace Prisma {
 
   export type LeadCreateWithoutAddressCheckInput = {
     id?: string
+    number?: number
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
     intakeType?: string | null
     intakeCategory?: string | null
@@ -83903,6 +89241,7 @@ export namespace Prisma {
 
   export type LeadUncheckedCreateWithoutAddressCheckInput = {
     id?: string
+    number?: number
     siteId: string
     cityId?: string | null
     pageId?: string | null
@@ -84676,6 +90015,7 @@ export namespace Prisma {
 
   export type LeadCreateWithoutDuplicatesInput = {
     id?: string
+    number?: number
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
     intakeType?: string | null
     intakeCategory?: string | null
@@ -84778,6 +90118,7 @@ export namespace Prisma {
 
   export type LeadUncheckedCreateWithoutDuplicatesInput = {
     id?: string
+    number?: number
     siteId: string
     cityId?: string | null
     pageId?: string | null
@@ -84885,6 +90226,7 @@ export namespace Prisma {
 
   export type LeadCreateWithoutDuplicateOfInput = {
     id?: string
+    number?: number
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
     intakeType?: string | null
     intakeCategory?: string | null
@@ -84987,6 +90329,7 @@ export namespace Prisma {
 
   export type LeadUncheckedCreateWithoutDuplicateOfInput = {
     id?: string
+    number?: number
     siteId: string
     cityId?: string | null
     pageId?: string | null
@@ -85705,6 +91048,7 @@ export namespace Prisma {
 
   export type LeadUncheckedUpdateWithoutDuplicatesInput = {
     id?: StringFieldUpdateOperationsInput | string
+    number?: IntFieldUpdateOperationsInput | number
     siteId?: StringFieldUpdateOperationsInput | string
     cityId?: NullableStringFieldUpdateOperationsInput | string | null
     pageId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -85823,6 +91167,7 @@ export namespace Prisma {
 
   export type LeadCreateWithoutDecisionEventsInput = {
     id?: string
+    number?: number
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
     intakeType?: string | null
     intakeCategory?: string | null
@@ -85925,6 +91270,7 @@ export namespace Prisma {
 
   export type LeadUncheckedCreateWithoutDecisionEventsInput = {
     id?: string
+    number?: number
     siteId: string
     cityId?: string | null
     pageId?: string | null
@@ -86145,6 +91491,7 @@ export namespace Prisma {
 
   export type LeadUncheckedUpdateWithoutDecisionEventsInput = {
     id?: StringFieldUpdateOperationsInput | string
+    number?: IntFieldUpdateOperationsInput | number
     siteId?: StringFieldUpdateOperationsInput | string
     cityId?: NullableStringFieldUpdateOperationsInput | string | null
     pageId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -86247,6 +91594,7 @@ export namespace Prisma {
 
   export type LeadCreateWithoutNotificationInput = {
     id?: string
+    number?: number
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
     intakeType?: string | null
     intakeCategory?: string | null
@@ -86349,6 +91697,7 @@ export namespace Prisma {
 
   export type LeadUncheckedCreateWithoutNotificationInput = {
     id?: string
+    number?: number
     siteId: string
     cityId?: string | null
     pageId?: string | null
@@ -86569,6 +91918,7 @@ export namespace Prisma {
 
   export type LeadUncheckedUpdateWithoutNotificationInput = {
     id?: StringFieldUpdateOperationsInput | string
+    number?: IntFieldUpdateOperationsInput | number
     siteId?: StringFieldUpdateOperationsInput | string
     cityId?: NullableStringFieldUpdateOperationsInput | string | null
     pageId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -86671,6 +92021,7 @@ export namespace Prisma {
 
   export type LeadCreateWithoutAccessTokensInput = {
     id?: string
+    number?: number
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
     intakeType?: string | null
     intakeCategory?: string | null
@@ -86773,6 +92124,7 @@ export namespace Prisma {
 
   export type LeadUncheckedCreateWithoutAccessTokensInput = {
     id?: string
+    number?: number
     siteId: string
     cityId?: string | null
     pageId?: string | null
@@ -86993,6 +92345,7 @@ export namespace Prisma {
 
   export type LeadUncheckedUpdateWithoutAccessTokensInput = {
     id?: StringFieldUpdateOperationsInput | string
+    number?: IntFieldUpdateOperationsInput | number
     siteId?: StringFieldUpdateOperationsInput | string
     cityId?: NullableStringFieldUpdateOperationsInput | string | null
     pageId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -87095,6 +92448,7 @@ export namespace Prisma {
 
   export type LeadCreateWithoutDeliveryAttemptsInput = {
     id?: string
+    number?: number
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
     intakeType?: string | null
     intakeCategory?: string | null
@@ -87197,6 +92551,7 @@ export namespace Prisma {
 
   export type LeadUncheckedCreateWithoutDeliveryAttemptsInput = {
     id?: string
+    number?: number
     siteId: string
     cityId?: string | null
     pageId?: string | null
@@ -87417,6 +92772,7 @@ export namespace Prisma {
 
   export type LeadUncheckedUpdateWithoutDeliveryAttemptsInput = {
     id?: StringFieldUpdateOperationsInput | string
+    number?: IntFieldUpdateOperationsInput | number
     siteId?: StringFieldUpdateOperationsInput | string
     cityId?: NullableStringFieldUpdateOperationsInput | string | null
     pageId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -87519,6 +92875,7 @@ export namespace Prisma {
 
   export type LeadCreateWithoutActivityEventsInput = {
     id?: string
+    number?: number
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
     intakeType?: string | null
     intakeCategory?: string | null
@@ -87621,6 +92978,7 @@ export namespace Prisma {
 
   export type LeadUncheckedCreateWithoutActivityEventsInput = {
     id?: string
+    number?: number
     siteId: string
     cityId?: string | null
     pageId?: string | null
@@ -87841,6 +93199,7 @@ export namespace Prisma {
 
   export type LeadUncheckedUpdateWithoutActivityEventsInput = {
     id?: StringFieldUpdateOperationsInput | string
+    number?: IntFieldUpdateOperationsInput | number
     siteId?: StringFieldUpdateOperationsInput | string
     cityId?: NullableStringFieldUpdateOperationsInput | string | null
     pageId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -88211,6 +93570,7 @@ export namespace Prisma {
 
   export type LeadCreateWithoutHistoryInput = {
     id?: string
+    number?: number
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
     intakeType?: string | null
     intakeCategory?: string | null
@@ -88313,6 +93673,7 @@ export namespace Prisma {
 
   export type LeadUncheckedCreateWithoutHistoryInput = {
     id?: string
+    number?: number
     siteId: string
     cityId?: string | null
     pageId?: string | null
@@ -88533,6 +93894,7 @@ export namespace Prisma {
 
   export type LeadUncheckedUpdateWithoutHistoryInput = {
     id?: StringFieldUpdateOperationsInput | string
+    number?: IntFieldUpdateOperationsInput | number
     siteId?: StringFieldUpdateOperationsInput | string
     cityId?: NullableStringFieldUpdateOperationsInput | string | null
     pageId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -89646,6 +95008,7 @@ export namespace Prisma {
 
   export type LeadCreateManySiteInput = {
     id?: string
+    number?: number
     cityId?: string | null
     pageId?: string | null
     tariffId?: string | null
@@ -90264,6 +95627,7 @@ export namespace Prisma {
 
   export type LeadUncheckedUpdateWithoutSiteInput = {
     id?: StringFieldUpdateOperationsInput | string
+    number?: IntFieldUpdateOperationsInput | number
     cityId?: NullableStringFieldUpdateOperationsInput | string | null
     pageId?: NullableStringFieldUpdateOperationsInput | string | null
     tariffId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -90366,6 +95730,7 @@ export namespace Prisma {
 
   export type LeadUncheckedUpdateManyWithoutSiteInput = {
     id?: StringFieldUpdateOperationsInput | string
+    number?: IntFieldUpdateOperationsInput | number
     cityId?: NullableStringFieldUpdateOperationsInput | string | null
     pageId?: NullableStringFieldUpdateOperationsInput | string | null
     tariffId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -91756,6 +97121,7 @@ export namespace Prisma {
 
   export type LeadCreateManyCityInput = {
     id?: string
+    number?: number
     siteId: string
     pageId?: string | null
     tariffId?: string | null
@@ -92107,6 +97473,7 @@ export namespace Prisma {
 
   export type LeadUncheckedUpdateWithoutCityInput = {
     id?: StringFieldUpdateOperationsInput | string
+    number?: IntFieldUpdateOperationsInput | number
     siteId?: StringFieldUpdateOperationsInput | string
     pageId?: NullableStringFieldUpdateOperationsInput | string | null
     tariffId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -92209,6 +97576,7 @@ export namespace Prisma {
 
   export type LeadUncheckedUpdateManyWithoutCityInput = {
     id?: StringFieldUpdateOperationsInput | string
+    number?: IntFieldUpdateOperationsInput | number
     siteId?: StringFieldUpdateOperationsInput | string
     pageId?: NullableStringFieldUpdateOperationsInput | string | null
     tariffId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -92415,6 +97783,7 @@ export namespace Prisma {
 
   export type LeadCreateManyPageInput = {
     id?: string
+    number?: number
     siteId: string
     cityId?: string | null
     tariffId?: string | null
@@ -92660,6 +98029,7 @@ export namespace Prisma {
 
   export type LeadUncheckedUpdateWithoutPageInput = {
     id?: StringFieldUpdateOperationsInput | string
+    number?: IntFieldUpdateOperationsInput | number
     siteId?: StringFieldUpdateOperationsInput | string
     cityId?: NullableStringFieldUpdateOperationsInput | string | null
     tariffId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -92762,6 +98132,7 @@ export namespace Prisma {
 
   export type LeadUncheckedUpdateManyWithoutPageInput = {
     id?: StringFieldUpdateOperationsInput | string
+    number?: IntFieldUpdateOperationsInput | number
     siteId?: StringFieldUpdateOperationsInput | string
     cityId?: NullableStringFieldUpdateOperationsInput | string | null
     tariffId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -93007,6 +98378,7 @@ export namespace Prisma {
 
   export type LeadCreateManyTariffInput = {
     id?: string
+    number?: number
     siteId: string
     cityId?: string | null
     pageId?: string | null
@@ -93204,6 +98576,7 @@ export namespace Prisma {
 
   export type LeadUncheckedUpdateWithoutTariffInput = {
     id?: StringFieldUpdateOperationsInput | string
+    number?: IntFieldUpdateOperationsInput | number
     siteId?: StringFieldUpdateOperationsInput | string
     cityId?: NullableStringFieldUpdateOperationsInput | string | null
     pageId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -93306,6 +98679,7 @@ export namespace Prisma {
 
   export type LeadUncheckedUpdateManyWithoutTariffInput = {
     id?: StringFieldUpdateOperationsInput | string
+    number?: IntFieldUpdateOperationsInput | number
     siteId?: StringFieldUpdateOperationsInput | string
     cityId?: NullableStringFieldUpdateOperationsInput | string | null
     pageId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -93502,6 +98876,7 @@ export namespace Prisma {
 
   export type LeadCreateManyAddressCheckInput = {
     id?: string
+    number?: number
     siteId: string
     cityId?: string | null
     pageId?: string | null
@@ -93699,6 +99074,7 @@ export namespace Prisma {
 
   export type LeadUncheckedUpdateWithoutAddressCheckInput = {
     id?: StringFieldUpdateOperationsInput | string
+    number?: IntFieldUpdateOperationsInput | number
     siteId?: StringFieldUpdateOperationsInput | string
     cityId?: NullableStringFieldUpdateOperationsInput | string | null
     pageId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -93801,6 +99177,7 @@ export namespace Prisma {
 
   export type LeadUncheckedUpdateManyWithoutAddressCheckInput = {
     id?: StringFieldUpdateOperationsInput | string
+    number?: IntFieldUpdateOperationsInput | number
     siteId?: StringFieldUpdateOperationsInput | string
     cityId?: NullableStringFieldUpdateOperationsInput | string | null
     pageId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -93950,6 +99327,7 @@ export namespace Prisma {
 
   export type LeadCreateManyDuplicateOfInput = {
     id?: string
+    number?: number
     siteId: string
     cityId?: string | null
     pageId?: string | null
@@ -94309,6 +99687,7 @@ export namespace Prisma {
 
   export type LeadUncheckedUpdateWithoutDuplicateOfInput = {
     id?: StringFieldUpdateOperationsInput | string
+    number?: IntFieldUpdateOperationsInput | number
     siteId?: StringFieldUpdateOperationsInput | string
     cityId?: NullableStringFieldUpdateOperationsInput | string | null
     pageId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -94411,6 +99790,7 @@ export namespace Prisma {
 
   export type LeadUncheckedUpdateManyWithoutDuplicateOfInput = {
     id?: StringFieldUpdateOperationsInput | string
+    number?: IntFieldUpdateOperationsInput | number
     siteId?: StringFieldUpdateOperationsInput | string
     cityId?: NullableStringFieldUpdateOperationsInput | string | null
     pageId?: NullableStringFieldUpdateOperationsInput | string | null

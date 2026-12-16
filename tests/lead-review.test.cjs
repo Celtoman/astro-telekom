@@ -34,6 +34,9 @@ test('D06: manual replay is throttled and reconciliation checks ID and time', ()
   assert.equal(canRetry(null, now), true);
   assert.equal(canRetry(new Date(+now - 1799999), now), false);
   assert.equal(canRetry(new Date(+now - 1800000), now), true);
+  assert.deepEqual(manualReceipt({}, now), {
+    externalLeadId: null, externalStatus: 'operator_verified', partnerAcceptedAt: null, deliveryConfirmedAt: now,
+  });
   const externalId = randomUUID();
   assert.equal(manualReceipt({ externalId }, now).partnerAcceptedAt, null);
   assert.throws(() => manualReceipt({ externalId: 'unknown' }, now));
@@ -70,4 +73,18 @@ test('D06: manual replay retains the original scope of a verified exception', ()
   });
   assert.deepEqual(authorizeReplay({ outcome: 'finish' }), {});
   assert.deepEqual(authorizeReplay(null), {});
+});
+
+test('manual transfer always has a full confirmation window and separate clocks', () => {
+  const { freshness, canReopen } = require('../apps/api/dist/lead-review-policy.js');
+  const now=new Date('2026-12-17T10:00:00Z');
+  const ago=minutes=>new Date(+now-minutes*60000);
+  assert.deepEqual(freshness(ago(44),ago(45),ago(1425),now),[]);
+  assert.deepEqual(freshness(ago(46),null,ago(1426),now),['house','contract','phone']);
+  assert.deepEqual(freshness(ago(1),ago(46),ago(1),now),['contract']);
+  const duplicate={groupOutcome:'duplicate',variantKey:'v',createdAt:ago(10079)};
+  assert.equal(canReopen(duplicate,now,false,false),true);
+  assert.equal(canReopen(duplicate,now,true,false),false);
+  assert.equal(canReopen(duplicate,now,false,true),false);
+  assert.equal(canReopen({...duplicate,createdAt:ago(10080)},now,false,false),false);
 });

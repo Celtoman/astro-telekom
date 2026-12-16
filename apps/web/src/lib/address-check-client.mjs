@@ -4,7 +4,7 @@ import { bindSuggestionLayout } from './address-suggestions-layout.mjs';
 import { fetchTariffQuote } from './tariff-quote-request.mjs';
 import { publicLinkRel } from './link-policy.mjs';
 import { formEpisode, trackGoal } from './metrika-events.mjs';
-import { checkFailed, quoteChanged, quoteFailed, readReceipt, retryMessage, submissionError } from './public-form-messages.mjs';
+import { checkFailed, quoteChanged, quoteFailed, readReceipt, retryMessage, retryAfterSeconds, retryCountdown, submissionError } from './public-form-messages.mjs';
 import { bindConsent, bindContactPhone, readLeadPhone } from './contact-phone.mjs';
 import {
   createSubmissionKey,
@@ -40,13 +40,6 @@ function parseSummary(value) {
   }
 }
 
-function retryAfterSeconds(response) {
-  const value = response.headers.get('retry-after');
-  if (!value) return null;
-  if (/^\d+$/.test(value)) return Number(value);
-  const retryAt = Date.parse(value);
-  return Number.isFinite(retryAt) ? Math.max(1, Math.ceil((retryAt - Date.now()) / 1000)) : null;
-}
 
 function suggestionErrorMessage(response) {
   if (response.status === 429) return retryMessage(retryAfterSeconds(response));
@@ -361,11 +354,17 @@ function initializeRoot(root) {
     trackGoal('address_check_completed', { ...trackingParams(), form: entryDialog ? 'address_dialog' : 'address_inline', outcome: check.outcome });
   };
 
+  let stopCoverageRetry, coverageLimit = 0, coverageKnown = false;
   const renderTechnicalError = () => {
+    stopCoverageRetry?.();
     clearResultPanels();
     const panel = resultDialog.querySelector('[data-technical-error]');
     panel.hidden = false;
     panel.querySelector('[data-technical-message]').textContent = checkFailed;
+    if (coverageLimit > Date.now()) {
+      stopCoverageRetry = retryCountdown(root.querySelector('[data-retry-check]'),
+        panel.querySelector('[data-technical-message]'), coverageLimit, coverageKnown);
+    }
     resultHeading.textContent = 'Не удалось проверить адрес';
     setResultIcon('unavailable');
     showResultDialog();
@@ -720,6 +719,7 @@ function initializeRoot(root) {
 
   const checkAddress = async () => {
     if (checkController || editing) return;
+    if (coverageLimit > Date.now()) { renderTechnicalError(); return; }
     if (!selectedSuggestion || selectedSuggestion.value !== addressInput.value.trim() || !hasHouseNumber(selectedSuggestion)) {
       setConfirmed(false);
       setAddressHint('Выберите адрес с номером дома из списка.', 'error');
@@ -762,6 +762,14 @@ function initializeRoot(root) {
           website: form.elements.website?.value || '',
         }),
       });
+      if (response.status === 429) {
+        if (!canShowCheck(requestVersion)) return;
+        const wait = retryAfterSeconds(response);
+        coverageLimit = Date.now() + (wait ?? 5) * 1000;
+        coverageKnown = wait != null;
+        renderTechnicalError();
+        return;
+      }
       if (response.status === 422) {
         if (canShowCheck(requestVersion)) {
           rejectedAddress = selectedSuggestion.value;

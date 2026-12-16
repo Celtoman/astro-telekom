@@ -1,3 +1,4 @@
+import { leadCutoff } from './lead-retention';
 import { Injectable } from '@nestjs/common';
 import { createHash, randomUUID } from 'node:crypto';
 import type { Lead, Prisma } from '../generated';
@@ -6,7 +7,7 @@ import { finishGroup, lockedLead } from './lead-group.service';
 import { classifyContract, verifiedCoverage } from './lead-recheck.service';
 import type { ContractCheckResult } from './domru-contract.service';
 import { buildAppealPayload, type AppealSubject } from './tarifnik-appeal-payload';
-import { sendVerifiedAppeal, type VerifiedResult } from './tarifnik-appeal-result';
+import { validAppealId, sendVerifiedAppeal, type VerifiedResult } from './tarifnik-appeal-result';
 import { advanceChannel, maySend, type Channel } from './lead-integration-state';
 import { LEAD_CONSENT_VERSION } from './lead-consent';
 
@@ -111,6 +112,7 @@ export class LeadTransferService {
       where: {
         intakeVersion: 2,
         groupOutcome: 'ready',
+        createdAt: { gt: leadCutoff(now) },
         deliveryDueAt: { lte: now },
         site: { slug: 'domru-site' },
         groupEndedAt: null,
@@ -153,6 +155,7 @@ export class LeadTransferService {
       const lead = await lockedLead(tx, id);
       const now = time();
       if (
+        lead.createdAt <= leadCutoff(now) ||
         lead.groupOutcome !== 'ready' ||
         lead.deliveryNextAttempt !== attempt ||
         !lead.deliveryDueAt ||
@@ -244,6 +247,7 @@ export class LeadTransferService {
       const key = { leadId: id, attemptNumber: attempt, channel: 'API' as const };
       const saved = await tx.leadDeliveryAttempt.findUnique({ where: { leadId_attemptNumber_channel: key } });
       if (!saved || saved.idempotencyKey !== token) return { skipped: true };
+      if (result.kind === 'accepted' && !validAppealId(result.id)) return { skipped: true };
       if (saved.status === 'SUCCEEDED') {
         if (result.kind === 'accepted' && lead.externalLeadId && lead.externalLeadId !== result.id) {
           const seen = await tx.leadDecisionEvent.findFirst({
@@ -335,6 +339,17 @@ export class LeadTransferService {
             },
           });
           return { conflict: true };
+        }
+        // A late API receipt adds evidence only. Keep the original confirmation and duplicate window.
+        if (lead.groupOutcome === 'delivered' && lead.externalStatus === 'operator_verified') {
+          if (!lead.externalLeadId) await tx.lead.update({ where: { id }, data: { externalLeadId: result.id } });
+          await tx.leadDecisionEvent.create({
+            data: {
+              leadId: id, type: 'LATE_API_RECEIPT', outcome: result.status, decisionSource: 'API',
+              attemptNumber: attempt, createdAt: now, evidence: { externalId: result.id },
+            },
+          });
+          return { delivered: true, enriched: true };
         }
         await finishGroup(tx, id, 'delivered', now, {
           deliveryConfirmedAt: now,

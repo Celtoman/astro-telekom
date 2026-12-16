@@ -563,8 +563,46 @@ exports.Prisma.LeadChannelScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.LeadArchivePeriodScalarFieldEnum = {
+  siteId: 'siteId',
+  window: 'window',
+  grain: 'grain',
+  start: 'start',
+  received: 'received',
+  accepted: 'accepted',
+  phones: 'phones',
+  incomplete: 'incomplete'
+};
+
+exports.Prisma.LeadArchiveMetricScalarFieldEnum = {
+  siteId: 'siteId',
+  window: 'window',
+  day: 'day',
+  axis: 'axis',
+  bucket: 'bucket',
+  received: 'received',
+  accepted: 'accepted'
+};
+
+exports.Prisma.LeadRetentionStateScalarFieldEnum = {
+  siteId: 'siteId',
+  clearedBefore: 'clearedBefore',
+  verifiedAt: 'verifiedAt',
+  held: 'held'
+};
+
+exports.Prisma.LeadRetentionAuditScalarFieldEnum = {
+  id: 'id',
+  siteId: 'siteId',
+  day: 'day',
+  reason: 'reason',
+  affected: 'affected',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.LeadScalarFieldEnum = {
   id: 'id',
+  number: 'number',
   siteId: 'siteId',
   cityId: 'cityId',
   pageId: 'pageId',
@@ -1053,6 +1091,10 @@ exports.Prisma.ModelName = {
   CityImportRun: 'CityImportRun',
   AddressCheck: 'AddressCheck',
   LeadChannel: 'LeadChannel',
+  LeadArchivePeriod: 'LeadArchivePeriod',
+  LeadArchiveMetric: 'LeadArchiveMetric',
+  LeadRetentionState: 'LeadRetentionState',
+  LeadRetentionAudit: 'LeadRetentionAudit',
   Lead: 'Lead',
   LeadDecisionEvent: 'LeadDecisionEvent',
   LeadNotification: 'LeadNotification',

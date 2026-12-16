@@ -54,6 +54,7 @@ export const typeLabels:Record<string,string>={
   callback_tariff:'Вопрос о тарифе',router:'Роутер',movix:'Приставка Movix',
 };
 export const decisionLabels:Record<string,string>={
+  reopen_duplicate:'Рассмотреть повторно',refresh_checks:'Обновить проверки',
   approve:'Разрешить передачу',approve_exception:'Разрешить исключение по профилю',finish:'Завершить без передачи',
   recheck_house:'Перепроверить дом',recheck_phone:'Перепроверить телефон',recheck_contract:'Перепроверить договор',
   confirm_delivery:'Подтвердить передачу',retry_delivery:'Повторить отправку',close_unknown:'Завершить без подтверждения',

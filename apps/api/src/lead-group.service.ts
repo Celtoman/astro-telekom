@@ -349,7 +349,8 @@ export async function finishGroup(
     (owner.groupEndedAt && !(owner.groupOutcome === 'unconfirmed' && outcome === 'delivered'))
   )
     return;
-  if (outcome === 'delivered' && (!data.externalLeadId || !data.deliveryConfirmedAt))
+  if (outcome === 'delivered' && (!data.deliveryConfirmedAt ||
+      (!data.externalLeadId && data.externalStatus !== 'operator_verified')))
     throw new Error('Missing receipt');
   await tx.lead.update({
     where: { id },

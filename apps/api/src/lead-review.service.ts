@@ -1,3 +1,6 @@
+import { reviewPolicy } from './lead-review-policy';
+import { leadCutoff } from './lead-retention';
+import { leadReference } from './lead-reference';
 import {
   BadRequestException,
   ConflictException,
@@ -37,8 +40,9 @@ export function reviewVersion(lead: Lead, source: Lead | null, latest: number) {
     .digest('hex');
 }
 
-async function loadCard(tx: Prisma.TransactionClient, id: string) {
+async function loadCard(tx: Prisma.TransactionClient, id: string, confirmation?: string) {
   const lead = await lockedLead(tx, id);
+  if (lead.createdAt <= leadCutoff(new Date())) throw new ConflictException('Срок действий по заявке истёк');
   const primary = lead.duplicateOfId
     ? await tx.lead.findFirst({
         where: { id: lead.duplicateOfId, siteId: lead.siteId, phone: lead.phone, intakeGroupId: lead.intakeGroupId },
@@ -51,7 +55,14 @@ async function loadCard(tx: Prisma.TransactionClient, id: string) {
     select: { groupVersion: true },
   });
   const comparison = primary ? compareVariants(readVariant(lead), readVariant(primary)) : { changed: [], omitted: [] };
-  const version = reviewVersion(lead, primary, last?.groupVersion ?? 0);
+  const now = new Date();
+  const issued = confirmation ? Number.parseInt(confirmation.slice(0,12),16) : 0;
+  const valid = issued > 0 && issued <= +now && +now - issued < 900000;
+  const stamp = (valid ? issued : +now).toString(16).padStart(12,'0');
+  const policy = await reviewPolicy(tx,lead,now,valid ? Math.max(0, 15 - (+now - issued) / 60000) : 15);
+  const version = stamp + createHash('sha256')
+    .update(JSON.stringify([stamp,reviewVersion(lead,primary,last?.groupVersion ?? 0),policy.later,policy.commands]))
+    .digest('hex').slice(0,52);
   const channel =
     lead.groupOutcome === 'ready' ? await tx.leadChannel.findUnique({ where: { siteId: lead.siteId } }) : null;
   const state = channel?.state as { mode?: string; next?: number } | null;
@@ -71,8 +82,11 @@ async function loadCard(tx: Prisma.TransactionClient, id: string) {
     : 0;
   return {
     lead,
+    policy,
     card: {
       id,
+      reference: leadReference(lead.number),
+      primaryReference: primary ? leadReference(primary.number) : null,
       version,
       attempts,
       profileCount,
@@ -81,12 +95,10 @@ async function loadCard(tx: Prisma.TransactionClient, id: string) {
       updatedAt: lead.updatedAt,
       ...comparison,
       primaryId: primary?.id ?? null,
-      commands:
-        lead.groupOutcome === 'unconfirmed'
-          ? ['confirm_delivery']
-          : (lead.groupOutcome === 'review' || lead.groupOutcome === 'reconcile') && !lead.groupEndedAt
-            ? lead.allowedCommands
-            : [],
+      commands: policy.commands,
+      laterReference: policy.later.length ? leadReference(policy.later[0].number) : null,
+      laterIdentical: policy.identical,
+      changes: policy.changes,
       manualAttemptAt: lead.manualAttemptAt,
       previousComment: primary?.comment,
       previousInterest: primary?.interestSnapshot,
@@ -124,7 +136,7 @@ export class LeadReviewService {
       .digest('hex');
     return this.db
       .$transaction(async (tx) => {
-        const { lead, card } = await loadCard(tx, id);
+        const { lead, card, policy } = await loadCard(tx, id, body.version);
         const prior = await tx.leadDecisionEvent.findUnique({ where: { commandKey: body.key } });
         if (prior) {
           const priorDigest = (prior.evidence as { digest?: string } | null)?.digest;
@@ -143,7 +155,21 @@ export class LeadReviewService {
         }
         const now = new Date();
         const resolution = { reviewResolvedAt: now, reviewResolution: body.command };
-        if (
+        if (body.command === 'reopen_duplicate' || body.command === 'refresh_checks') {
+          const reopening = body.command === 'reopen_duplicate';
+          await tx.lead.update({
+            where: { id },
+            data: {
+              groupOutcome:'pending',groupEndedAt:null,activeVariantKey:lead.variantKey,
+              routingReasons:[reopening || policy.reopened ? 'reopened' : 'refresh'],
+              processingStatus:'DECISION_PENDING',checkDueAt:now,checkRevision:{increment:1},
+              phoneCheckAttempt:0,contractAttempt:0,manualCheckStage:null,
+              bypassPhoneCache:policy.refresh.includes('phone'),
+              recheckHouse:policy.refresh.includes('house'),
+              allowedCommands:[],profileIssue:null,reviewResolution:null,reviewResolvedAt:null,
+            },
+          });
+        } else if (
           body.command === 'confirm_delivery' ||
           body.command === 'close_unknown' ||
           body.command === 'retry_delivery'

@@ -1,3 +1,4 @@
+import { leadReference } from './lead-reference';
 import { exportLeadJournal } from './lead-journal-export';
 import { StreamableFile, Header } from '@nestjs/common';
 import { LeadJournalQuery, readLeadJournal } from './lead-journal';
@@ -93,6 +94,7 @@ type ReviewLead = Parameters<typeof deliveryReview>[0] & {
   reviewResolvedAt: Date | null;
 };
 type SourceLead = Parameters<typeof deliveryReview>[0] & {
+  deliveryConfirmedAt?: Date | null;
   siteId: string;
   externalStatus: string | null;
   externalLeadId: string | null;
@@ -100,6 +102,7 @@ type SourceLead = Parameters<typeof deliveryReview>[0] & {
 
 export function journalDelivery(lead: SourceLead & {groupOutcome?:string|null}) {
   if(lead.processingStatus==='DELIVERED'){
+    if (lead.externalStatus === 'operator_verified' && lead.deliveryConfirmedAt) return 'accepted';
     return lead.externalLeadId?.trim() && ['created','created_duplicate','operator_verified'].includes(lead.externalStatus??'')
       ? 'accepted':'unknown';
   }
@@ -365,6 +368,7 @@ export class CrmLeadsController {
     if(operatorReview && +operatorReview.updatedAt!==+lead.updatedAt) throw new ConflictException('Данные изменились. Обновите заявку.');
     return {
       id: lead.id,
+      reference: leadReference(lead.number),
       phone: lead.phone,
       address: lead.address,
       createdAt: lead.createdAt,
@@ -382,6 +386,7 @@ export class CrmLeadsController {
         delivery:journalDelivery(source),
         deliveryConfirmedAt:source.deliveryConfirmedAt,
         id: source.id,
+        reference: leadReference(source.number),
         phone: source.phone,
         address: source.address,
         createdAt: source.createdAt,
@@ -698,7 +703,7 @@ export class CrmLeadsController {
     const externalId = body?.externalId?.trim();
     if (!reason || !['FOUND', 'ABSENT', 'UNRESOLVED'].includes(body.outcome))
       throw new BadRequestException('Укажите результат и основание сверки');
-    if (body.outcome === 'FOUND' ? !externalId : externalId)
+    if (body.outcome !== 'FOUND' && externalId)
       throw new BadRequestException('Внешний номер нужен только для найденной заявки');
     const result = await this.prisma.$transaction(async (tx) => {
       const lead = await tx.lead.findUnique({
@@ -729,7 +734,7 @@ export class CrmLeadsController {
           processingStatus: status,
           updatedAt: now,
           ...(body.outcome === 'FOUND'
-            ? { externalLeadId: externalId, externalStatus: 'operator_verified', deliveryConfirmedAt: now }
+            ? { externalLeadId: externalId || lead.externalLeadId || null, externalStatus: 'operator_verified', deliveryConfirmedAt: now }
             : {}),
           ...(body.outcome === 'ABSENT'
             ? {
@@ -746,6 +751,7 @@ export class CrmLeadsController {
         data: {
           leadId: id,
           type: 'DELIVERY_RECONCILIATION',
+          decisionSource: 'ADMIN',
           outcome: body.outcome,
           actorId: request.user?.id || 'service:admin-token',
           attemptNumber: review.attemptNumber,

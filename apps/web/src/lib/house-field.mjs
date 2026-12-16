@@ -1,6 +1,7 @@
 import { createHouseCheck, tabHouse } from './verified-house.mjs';
 import { cityContext } from './city-context.mjs';
 import { hasHouseNumber, normalizeRussianPhone } from './address-check-flow.mjs';
+import { retryAfterSeconds, retryCountdown } from './public-form-messages.mjs';
 import { trackGoal } from './metrika-events.mjs';
 
 const messages = {
@@ -28,6 +29,13 @@ export function bindHouseField(form, { apiUrl, siteSlug, kind, onChange = () => 
     contact.href = href;
     contact.textContent = 'Отдел подключений · ' + (form.dataset.connectionPhone || phoneLink.querySelector('strong')?.textContent || href.slice(4));
   }
+  let coverageUntil = 0, coverageKnown = false;
+  let stopRetry, stopSearch, searchLimit = 0, searchKnown = false;
+  const searchRetry = get('search-retry'), mobileRetry = get('mobile-retry');
+  const searchPhone = get('search-phone'), mobilePhone = get('mobile-phone');
+  for (const link of [searchPhone, mobilePhone]) {
+    if (contact.hasAttribute('href')) { link.href = contact.href; link.textContent = contact.textContent; }
+  }
   let state = 'idle', selected, current, session, checker, context, suggestionController, debounce;
   let activeIndex = -1, choices = [], editing = false;
   const mobileQuery = window.matchMedia('(max-width: 620px)');
@@ -42,11 +50,15 @@ export function bindHouseField(form, { apiUrl, siteSlug, kind, onChange = () => 
     method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' },
     signal: AbortSignal.any([signal, AbortSignal.timeout(timeout)]),
     body: JSON.stringify({ siteSlug, citySlug: context || undefined, ...body, website: '' }),
-  }).then(response => { if (!response.ok) throw new Error('address'); return response.json(); });
+  }).then(response => { if (!response.ok) throw Object.assign(new Error('address'), {
+    status: response.status, retryAfter: retryAfterSeconds(response),
+  }); return response.json(); });
   const checking = () => state === 'checking' || state === 'slow';
-  const unavailable = () => ['empty','alternatives','failure'].includes(state);
+  const unavailable = () => ['empty','alternatives','failure','limited'].includes(state);
   const closeOptions = () => {
     clearTimeout(debounce);
+    stopSearch?.();
+    searchRetry.hidden = mobileRetry.hidden = searchPhone.hidden = mobilePhone.hidden = true;
     suggestionController?.abort();
     activeIndex = -1; choices = [];
     list.hidden = mobileList.hidden = true;
@@ -55,13 +67,20 @@ export function bindHouseField(form, { apiUrl, siteSlug, kind, onChange = () => 
       field.removeAttribute('aria-activedescendant');
     }
   };
-  function render({ state: next, result }) {
+  function render({ state: next, result, retryAfter }) {
+    stopRetry?.();
     state = next;
     current = result;
     if (state === 'available') input.value = result.address;
     box.dataset.state = state;
     clear.hidden = !input.value;
-    hint.textContent = messages[state];
+    hint.textContent = messages[state] || '';
+    if (state === 'select') selected = null;
+    if (state === 'limited') {
+      coverageUntil = Date.now() + (retryAfter ?? 5) * 1000;
+      coverageKnown = retryAfter != null;
+      stopRetry = retryCountdown(retry, hint, coverageUntil, coverageKnown);
+    }
     input.setAttribute('aria-invalid', String(state === 'required' || state === 'select'));
     if (state === 'available' || unavailable()) input.scrollLeft = 0;
     submit.hidden = unavailable();
@@ -69,7 +88,7 @@ export function bindHouseField(form, { apiUrl, siteSlug, kind, onChange = () => 
     const editingOther = [phone, form.elements.comment].some(field => field?.value && document.activeElement === field);
     reveal.hidden = !unavailable() || !editingOther;
     answer.hidden = !unavailable() || !reveal.hidden;
-    retry.hidden = state !== 'failure' || !selected;
+    retry.hidden = !['failure', 'limited'].includes(state) || !selected;
     contact.hidden = state === 'alternatives' || !contact.hasAttribute('href');
     providers.hidden = offers.hidden = state !== 'alternatives';
     if (state === 'alternatives') {
@@ -91,6 +110,10 @@ export function bindHouseField(form, { apiUrl, siteSlug, kind, onChange = () => 
       selected = null; input.value = ''; editing = false;
       session = tabHouse(siteSlug, context);
       checker = createHouseCheck(session, async (suggestion, signal) => {
+        const remaining = coverageUntil - Date.now();
+        if (remaining > 0) throw Object.assign(new Error('limited'), {
+          status: 429, retryAfter: coverageKnown ? Math.ceil(remaining / 1000) : null,
+        });
         trackGoal('address_check_started', { form: kind });
         const raw = await lookup('/address-checks', { address: suggestion.value, suggestion,
           objectType: 'apartment', addressSession: session.id }, signal, 35000);
@@ -137,6 +160,14 @@ export function bindHouseField(form, { apiUrl, siteSlug, kind, onChange = () => 
     const note = sheetMode ? message : hint;
     const query = field.value.trim();
     if (query.length < 3) { note.textContent = messages.idle; return; }
+    function offerRetry() {
+      const button = sheetMode ? mobileRetry : searchRetry;
+      const link = sheetMode ? mobilePhone : searchPhone;
+      button.hidden = false;
+      link.hidden = !link.hasAttribute('href');
+      if (searchLimit > Date.now()) stopSearch = retryCountdown(button, note, searchLimit, searchKnown);
+    }
+    if (searchLimit > Date.now()) { offerRetry(); return; }
     const controller = suggestionController = new AbortController();
     debounce = setTimeout(async () => {
       note.textContent = 'Ищем адрес…';
@@ -156,8 +187,14 @@ export function bindHouseField(form, { apiUrl, siteSlug, kind, onChange = () => 
         results.hidden = !choices.length;
         field.setAttribute('aria-expanded', String(!!choices.length));
         note.textContent = choices.length ? 'Выберите адрес из списка' : 'Адрес не найден. Уточните город, улицу и дом.';
-      } catch {
-        if (!controller.signal.aborted) note.textContent = 'Не удалось найти адрес. Повторите поиск.';
+      } catch (error) {
+        if (controller.signal.aborted) return;
+        note.textContent = 'Не удалось найти адрес. Повторите поиск.';
+        if (error?.status === 429) {
+          searchKnown = error.retryAfter != null;
+          searchLimit = Date.now() + (error.retryAfter ?? 5) * 1000;
+        }
+        offerRetry();
       }
     }, 250);
   }
@@ -205,7 +242,9 @@ export function bindHouseField(form, { apiUrl, siteSlug, kind, onChange = () => 
   sheet.addEventListener('close', closeOptions);
   clear.addEventListener('click', () => { reset(); edit(); });
   get('other').addEventListener('click', () => { reset(); edit(); });
-  retry.addEventListener('click', () => { if (selected) void checker.choose(selected); });
+  searchRetry.addEventListener('click', () => { input.focus(); suggest(input); });
+  mobileRetry.addEventListener('click', () => { mobile.focus(); suggest(mobile); });
+  retry.addEventListener('click', () => { if (!retry.disabled && selected) void checker.choose(selected); });
   reveal.addEventListener('click', () => {
     reveal.hidden = true; answer.hidden = false; answer.scrollIntoView({block:'nearest'});
   });

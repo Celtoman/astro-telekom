@@ -7,7 +7,7 @@ const { join } = require('node:path');
 const { setTimeout: delay } = require('node:timers/promises');
 
 test(
-  '0094 and 0095 preserve historical leads and purge detaches newer duplicates on PostgreSQL',
+  '0094–0097 preserve historical leads and purge detaches newer duplicates on PostgreSQL',
   {
     skip: process.env.LEAD_INTAKE_POSTGRES !== '1' && 'Set LEAD_INTAKE_POSTGRES=1 for the isolated migration test',
     timeout: 180000,
@@ -58,7 +58,7 @@ test(
     const earlier = readdirSync(root)
       .filter((dir) => /^\d{4}_/.test(dir) && dir < '0094')
       .sort();
-    const migration = load('0094_lead_intake_context') + '\n' + load('0095_lead_groups_and_review');
+    const migration = load('0094_lead_intake_context') + '\n' + load('0095_lead_groups_and_review') + '\n' + load('0096_lead_number') + '\n' + load('0097_lead_retention');
     sql('history', earlier.map(load).join('\n'));
     sql('postgres', 'CREATE DATABASE clean TEMPLATE history;');
     sql('clean', migration);
@@ -87,6 +87,9 @@ test(
     const before = sql('history', readLegacy);
     sql('history', migration);
     assert.equal(sql('history', readLegacy), before);
+    assert.equal(sql('history', 'SELECT string_agg(id || number,\',\' ORDER BY number) FROM "Lead"'), 'a1,b2,c3,d4');
+    assert.equal(sql('clean', `SELECT nextval('"Lead_number_seq"')`), '1');
+    assert.equal(sql('history', `SELECT nextval('"Lead_number_seq"')`), '5');
     const prior = process.env;
     t.after(() => {
       process.env = prior;
@@ -94,7 +97,7 @@ test(
     process.env = {
       ...prior,
       DATABASE_URL: `postgresql://postgres:${password}@127.0.0.1:${port}/history`,
-      PII_RETENTION_DAYS: '30',
+      PII_RETENTION_DAYS: '366',
       PII_RETENTION_BATCH_SIZE: '50',
     };
     const { PrismaService } = require('../apps/api/dist/prisma.service.js');
@@ -110,9 +113,40 @@ test(
       assert.equal(await db.leadNotification.count(), 0);
       assert.equal(await db.leadDeliveryAttempt.count(), 0);
       await db.lead.update({ where: { id: 'b' }, data: { interestSnapshot: { modelName: 'Fixture' } } });
-      const result = await new PiiRetentionService(db).purge(new Date('2026-12-16T08:00:00Z'));
+      const retention = new PiiRetentionService(db);
+      assert.equal((await retention.purge(new Date('2027-10-01T23:59:59Z'))).deleted.leads, 0);
+      const result = await retention.purge(new Date('2027-10-02T00:00:00Z'));
+      const totals = await db.$queryRaw`SELECT * FROM "LeadCalendarTotals" WHERE grain='year' AND "siteId"='s'`;
+      assert.equal(totals.length,1);
+      assert.equal(totals[0].received,4);
+      assert.equal(totals[0].phones,1);
+      const periods = await db.leadArchivePeriod.findMany();
+      assert.equal(periods.length,5);
+      assert.equal(periods.find(p=>p.grain==='day').phones,1);
+      assert.equal(periods.find(p=>p.grain==='year').phones,0);
+      assert.doesNotMatch(JSON.stringify(periods),/79000000000|verified|Fixture/);
+      assert.equal((await retention.purge(new Date('2027-10-02T00:00:01Z'))).deleted.leads,0);
+      assert.ok(await db.leadRetentionState.findUnique({where:{siteId:'s'}}));
       assert.equal(result.deleted.leads, 2);
       assert.equal(result.deleted.addressChecks, 1);
+      await db.leadArchivePeriod.updateMany({where:{grain:'day'},data:{received:998}});
+      await retention.purge(new Date('2027-10-02T00:01:00Z'));
+      assert.equal((await db.leadArchivePeriod.findFirst({where:{grain:'day'}})).received,2);
+      assert.equal(await db.leadRetentionAudit.count({where:{reason:'REPAIRED'}}),1);
+      // Exercise a partial batch on another day and an unrecoverable disagreement.
+      await db.lead.createMany({data:['x','y'].map(id=>({
+        id,siteId:'s',phone:'79000000018',createdAt:new Date('2026-10-03T08:30:00Z')
+      }))});
+      process.env.PII_RETENTION_BATCH_SIZE = '1';
+      assert.equal((await retention.purge(new Date('2027-10-04T08:31:00Z'))).deleted.leads,1);
+      await db.leadArchiveMetric.updateMany({where:{day:new Date('2026-10-03'),axis:'city'},data:{received:7}});
+      assert.equal((await retention.purge(new Date('2027-10-05T08:31:00Z'))).deleted.leads,0);
+      assert.equal((await db.leadRetentionState.findUnique({where:{siteId:'s'}})).held,1);
+      assert.equal((await retention.purge(new Date('2027-10-11T08:30:00Z'))).deleted.leads,1);
+      assert.equal(await db.leadRetentionAudit.count({where:{reason:'INCOMPLETE'}}),1);
+      const badYear = await db.$queryRaw`SELECT * FROM "LeadCalendarTotals" WHERE grain='year'`;
+      assert.equal(badYear[0].phones,null);
+      process.env.PII_RETENTION_BATCH_SIZE = '50';
       assert.equal(result.detachedDuplicates, 1);
       assert.equal(await db.leadDecisionEvent.count(), 0);
       assert.equal((await db.lead.findUnique({ where: { id: 'c' } })).duplicateOfId, null);
@@ -141,9 +175,11 @@ test(
       const body = { ...item.input, addressSession, addressProof: check.addressProof, addressCheckId: check.checkId };
       const [one, two] = await Promise.all([controller.create(body, {}), controller.create(body, {})]);
       assert.equal(one.id, two.id);
+      assert.equal('number' in one || 'reference' in one,false);
       assert.equal(await db.lead.count({ where: { submissionKey: body.submissionKey } }), 1);
       assert.equal(await db.leadDecisionEvent.count({ where: { leadId: one.id } }), 1);
       const inserted = await db.lead.findUniqueOrThrow({ where: { id: one.id } });
+      assert.ok(inserted.number > 5);
       assert.equal(inserted.intakeType, 'callback');
       assert.equal(inserted.comment, item.input.comment);
       assert.equal(inserted.cityId, 'c');
@@ -300,6 +336,30 @@ test(
       assert.equal((await delivery.record(another, 3, successful.idempotencyKey, conflicting, clock)).conflict, true);
       assert.equal((await row(another)).externalLeadId, external);
       assert.equal(await db.leadDecisionEvent.count({ where: { leadId: another, type: 'RECEIPT_CONFLICT' } }), 1);
+      // A completed original may have one duplicate reopened, never auto-delivered.
+      const originalId = await fresh('79990000062');
+      await checksV2.run(originalId,1,time);
+      await db.$transaction(tx=>finishGroup(tx,originalId,'delivered',new Date(),{
+        externalLeadId:randomUUID(),deliveryConfirmedAt:new Date(),externalStatus:'created',
+      }));
+      const copyId = await fresh('79990000062');
+      const duplicateCard=await review.card(copyId);
+      assert.deepEqual(duplicateCard.commands,['reopen_duplicate']);
+      const reopen={key:randomUUID(),confirmed:true,version:duplicateCard.version,command:'reopen_duplicate'};
+      await review.execute(copyId,reopen,reviewer);
+      await assert.rejects(review.execute(copyId,{...reopen,key:randomUUID()},reviewer),e=>e.getStatus()===409);
+      await checksV2.run(copyId,(await row(copyId)).checkRevision,time);
+      const reconsidered=await review.card(copyId);
+      assert.deepEqual(reconsidered.commands,['approve','finish']);
+      assert.equal((await row(copyId)).deliveryReadyAt,null);
+      await db.leadDecisionEvent.updateMany({where:{leadId:copyId,type:'CONTRACT_CHECK'},
+        data:{createdAt:new Date(Date.now()-46*60000)}});
+      const stale=await review.card(copyId);
+      assert.deepEqual(stale.commands,['refresh_checks','finish']);
+      await assert.rejects(review.execute(copyId,{...reopen,key:randomUUID(),command:'approve',
+        version:reconsidered.version},reviewer),e=>e.getStatus()===409);
+      await review.execute(copyId,{...reopen,key:randomUUID(),command:'finish',version:stale.version},reviewer);
+      assert.deepEqual((await review.card(copyId)).commands,[]);
       const invalid = await fresh('79990000072', 'Списали деньги');
       const activeChecks = new LeadRecheckService(
         db,
@@ -369,7 +429,21 @@ test(
         externalId: external,
       };
       await assert.rejects(review.execute(missed, receipt, reviewer), (e) => e.getStatus() === 409);
-      await review.execute(missed, { ...receipt, externalId: randomUUID() }, reviewer);
+      const { externalId: ignored, ...withoutId } = receipt;
+      await review.execute(missed, withoutId, reviewer);
+      const verified = await row(missed);
+      assert.equal(verified.externalLeadId, null);
+      assert.equal(verified.externalStatus, 'operator_verified');
+      const attempt = await db.leadDeliveryAttempt.findFirstOrThrow({ where:{leadId:missed,attemptNumber:3} });
+      const lateReceipt = { kind:'accepted', id:randomUUID(), status:'created' };
+      const lateTime = new Date(+verified.deliveryConfirmedAt + 120000);
+      await lost.record(missed,3,attempt.idempotencyKey,lateReceipt,lateTime);
+      const enriched = await row(missed);
+      assert.equal(enriched.externalLeadId,lateReceipt.id);
+      assert.equal(enriched.externalStatus,'operator_verified');
+      assert.equal(+enriched.deliveryConfirmedAt,+verified.deliveryConfirmedAt);
+      assert.equal(+enriched.groupEndedAt,+verified.groupEndedAt);
+      assert.equal(await db.leadDecisionEvent.count({where:{leadId:missed,type:'GROUP_RESULT',outcome:'delivered'}}),1);
       assert.equal((await row(missed)).groupOutcome, 'delivered');
       assert.equal((await row(awaitingReceipt)).groupOutcome, 'duplicate');
       assert.deepEqual((await review.card(awaitingReceipt)).commands, []);
@@ -571,6 +645,7 @@ test(
       const date = new Date(Date.now() + 10800000).toISOString().slice(0, 10);
       const filters = { from: date, to: date, limit: 100 };
       const list = await readLeadJournal(db, filters);
+      assert.equal(list.items.find((item) => item.id === missed).outcomeReason, 'operator_verified');
       assert.equal(list.items.find((item) => item.id === cancel.id).outcomeReason, 'customer_refusal');
       assert.equal(list.items.find((item) => item.id === another).delivery, 'accepted');
       const bytes = await exportLeadJournal(db, filters);

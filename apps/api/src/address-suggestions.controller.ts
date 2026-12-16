@@ -1,3 +1,4 @@
+import { withThrottle } from './address-throttle';
 import { BadRequestException, Body, Controller, Post, Req, Res } from '@nestjs/common';
 import { DadataLocationBoost, DadataService } from './dadata.service';
 import { PrismaService } from './prisma.service';
@@ -15,6 +16,7 @@ interface AddressSuggestionRequest {
 }
 
 interface AddressSuggestionReply {
+  header?(name: string, value: string): unknown;
   setCookie(name: string, value: string, options: Record<string, unknown>): void;
 }
 
@@ -57,7 +59,7 @@ export class AddressSuggestionsController {
       });
       if (location) boost = { kladrId: location.kladrId };
     }
-    const suggestions = await this.dadata.suggest(body.query.trim(), boost);
+    const suggestions = await withThrottle(this.dadata.suggest(body.query.trim(), boost), response);
     return { suggestions };
   }
 }

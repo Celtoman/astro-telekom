@@ -7,7 +7,7 @@ const redisUrl = process.env.REDIS_URL || 'redis://localhost:6379';
 const apiUrl = process.env.API_URL || 'http://localhost:3000/api/v1';
 const adminToken = process.env.ADMIN_API_TOKEN;
 const piiRetentionDays = Number(process.env.PII_RETENTION_DAYS);
-const hasValidPiiRetention = Number.isSafeInteger(piiRetentionDays) && piiRetentionDays > 0 && piiRetentionDays <= 3_650;
+const hasValidPiiRetention = Number.isSafeInteger(piiRetentionDays) && piiRetentionDays === 366;
 const connection = new IORedis(redisUrl, { maxRetriesPerRequest: null });
 const maintenanceQueue = new Queue('maintenance', { connection });
 await retirePublicationScheduler(maintenanceQueue);
@@ -159,7 +159,7 @@ if (hasValidPiiRetention) {
     { name: 'pii-retention', data: {}, opts: { attempts: 3, backoff: { type: 'exponential', delay: 60_000 }, removeOnComplete: 30, removeOnFail: 100 } },
   );
 } else {
-  console.warn('[worker] PII_RETENTION_DAYS is missing or invalid; retention scheduler is disabled');
+  console.warn('[worker] PII_RETENTION_DAYS must be 366; retention scheduler is disabled');
 }
 
 for (const worker of [importWorker, rebuildWorker, leadDecisionWorker, leadDeliveryWorker, leadNotificationWorker, maintenanceWorker]) {

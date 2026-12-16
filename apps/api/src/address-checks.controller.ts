@@ -1,4 +1,5 @@
-import { BadRequestException, Body, Controller, Post, UnprocessableEntityException } from '@nestjs/common';
+import { BadRequestException, Body, Controller, Post, Res, UnprocessableEntityException } from '@nestjs/common';
+import { addressLimit, withThrottle, type ThrottleReply } from './address-throttle';
 import { CoverageService } from './coverage.service';
 import { PrismaService } from './prisma.service';
 import { AddressCheckDto } from './public.dto';
@@ -18,7 +19,7 @@ export class AddressChecksController {
   ) {}
 
   @Post()
-  async check(@Body() body: AddressCheckDto) {
+  async check(@Body() body: AddressCheckDto, @Res({ passthrough: true }) reply?: ThrottleReply) {
     if (body.website) throw new BadRequestException('Некорректный запрос');
     if (typeof body.address !== 'string' || !body.address.trim()) {
       throw new BadRequestException('Адрес обязателен');
@@ -38,7 +39,7 @@ export class AddressChecksController {
     const page = global?.page ?? (serving ? serving.page : body.pageSlug && city ? await this.prisma.page.findFirst({ where: { cityId: city.id, slug: body.pageSlug, status: 'PUBLISHED' } }) : null);
     if (body.pageSlug && !page) throw new BadRequestException('Страница недоступна');
     const selectedSuggestion = readDadataSuggestion(body.suggestion);
-    const normalizedSuggestion = selectedSuggestion ? await this.dadata.clean(selectedSuggestion) : null;
+    const normalizedSuggestion = selectedSuggestion ? await withThrottle(this.dadata.clean(selectedSuggestion), reply) : null;
     const normalizedHouse = normalizedSuggestion && typeof normalizedSuggestion.data.house === 'string'
       ? normalizedSuggestion.data.house.trim()
       : '';
@@ -64,6 +65,7 @@ export class AddressChecksController {
       citySlug: city.slug,
       objectType: body.objectType ?? 'apartment',
     });
+    if (result.retryAfter !== undefined) addressLimit(reply, result.retryAfter);
     const evidence = body.addressSession && normalizedSuggestion
       ? addressEvidence({ siteId: site.id, cityId: city.id, address: normalizedAddress, objectType: body.objectType ?? 'apartment' },
         normalizedSuggestion, body.addressSession, result.status === 'AVAILABLE') : null;

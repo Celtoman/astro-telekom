@@ -855,8 +855,53 @@ model LeadChannel {
   updatedAt  DateTime  @updatedAt
 }
 
+// Archived counts only. Phones represent numbers whose last source row in this interval was purged.
+model LeadArchivePeriod {
+  siteId     String
+  window     String
+  grain      String
+  start      DateTime @db.Date
+  received   Int
+  accepted   Int
+  phones     Int
+  incomplete Boolean  @default(false)
+
+  @@id([siteId, window, grain, start])
+}
+
+model LeadArchiveMetric {
+  siteId   String
+  window   String
+  day      DateTime @db.Date
+  axis     String
+  bucket   String
+  received Int
+  accepted Int
+
+  @@id([siteId, window, day, axis, bucket])
+}
+
+model LeadRetentionState {
+  siteId        String   @id
+  clearedBefore DateTime
+  verifiedAt    DateTime
+  held          Int      @default(0)
+}
+
+model LeadRetentionAudit {
+  id        Int      @id @default(autoincrement())
+  siteId    String
+  day       DateTime @db.Date
+  reason    String
+  affected  Int
+  createdAt DateTime @default(now())
+
+  @@index([siteId, createdAt])
+}
+
 model Lead {
   id                         String                @id @default(cuid())
+  number                     Int                   @unique @default(autoincrement())
   siteId                     String
   cityId                     String?
   pageId                     String?

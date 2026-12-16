@@ -75,3 +75,34 @@ test('verified callback adapter sends the proof, placement and selected model wi
   for(const key of Object.keys(payload).filter(k=>k!=='price')) assert.equal(data[key],payload[key],key);
   assert.equal(data.price,undefined);
 });
+
+test('house selection separates 422, throttling and failures without automatic retries', async () => {
+  const states=[];
+  let requests=0;
+  const check=createHouseCheck(createHouseSession(memory(),'site','city'),async item=>{
+    requests++;
+    throw Object.assign(new Error(),{status:item.status,retryAfter:13});
+  },state=>states.push(state));
+  for (const [status,state] of [[422,'select'],[429,'limited'],[503,'failure']]) {
+    await check.choose({value:'A',data:{house:'1'},status});
+    assert.equal(states.at(-1).state,state);
+    if(status===429) assert.equal(states.at(-1).retryAfter,13);
+  }
+  assert.equal(requests,3);
+});
+
+test('countdown enables a manual retry only after the deadline and can be cancelled', async t => {
+  const { retryCountdown, retryAfterSeconds }=await import('../apps/web/src/lib/public-form-messages.mjs');
+  t.mock.timers.enable({apis:['Date','setTimeout'], now:1000});
+  const button={}, label={};
+  const stop=retryCountdown(button,label,3000,true);
+  assert.equal(button.disabled,true);
+  assert.match(label.textContent,/2 секунды/);
+  t.mock.timers.tick(1000);
+  assert.match(label.textContent,/1 секунду/);
+  t.mock.timers.tick(1000);
+  assert.equal(button.disabled,false);
+  stop();
+  assert.equal(retryAfterSeconds({headers:{get:()=>'-1'}}),null);
+  assert.equal(retryAfterSeconds({headers:{get:()=>'21'}}),21);
+});
