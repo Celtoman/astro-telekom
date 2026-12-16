@@ -76,7 +76,7 @@ export function renderTariffCardGrid(
     const gamePanel = game ? `<div class="collection-game">${icon('joystick', 20)}<div><strong>${game.title}</strong><p>${game.bonus}</p></div></div>` : '';
     const services = cardServices.map(([code, image]) => {
       const service = tariff.services?.find(item => item.code === code && item.status === 'INCLUDED');
-      return service ? `<li>${icon(image + (gaming ? '-dark' : ''), 18)}<span>${e(service.title)}</span></li>` : '';
+      return service ? `<li>${icon(image + (gaming ? '-dark' : ''), 16)}<span>${e(service.title)}</span></li>` : '';
     }).join('');
 
     const subscriptions = (tariff.cinemas ?? []).map(cinema =>
@@ -87,7 +87,7 @@ export function renderTariffCardGrid(
     const installments = (tariff.equipment ?? []).map(item => {
       const offer = item.options.find(option => option.kind === 'INSTALLMENT' && option.months && option.amount > 0);
       if (!offer?.months) return '';
-      return `<li>${icon(item.code + (gaming ? '-dark' : ''), 22)}<span>${e(item.code === 'router' ? 'Wi-Fi роутер' : item.title)}</span><div><strong>${e(withoutPeriod(offer.amountLabel))}</strong><span>на ${offer.months} ${monthNames[plural.select(offer.months)]}</span></div></li>`;
+      return `<li>${icon(item.code + (gaming ? '-dark' : ''), 20)}<span>${e(item.code === 'router' ? 'Wi-Fi роутер' : item.title)}</span><div><strong>${e(withoutPeriod(offer.amountLabel))}</strong><span>на ${offer.months} ${monthNames[plural.select(offer.months)]}</span></div></li>`;
     }).join('');
 
     const internet = tariff.speedMbps != null && tariff.speedMbps > 0
@@ -99,11 +99,13 @@ export function renderTariffCardGrid(
     const connection = tariff.connection?.replace(/ ₽$/, ' ₽ разово');
 
     return `<article class="collection-card${gaming ? ' collection-card-gaming' : ''}" data-collection-card${tariff.sku ? ` data-tariff-sku="${e(tariff.sku)}" data-base-price="${e(tariff.pricing.standardAmount ?? tariff.pricing.currentAmount)}" data-visible-price="${e(tariff.pricing.currentAmount)}"` : ''} data-service-type="${e(tariff.serviceType)}" data-speed="${e(tariff.speedMbps)}" data-gaming="${gaming}" data-cinemas="${Boolean(subscriptions)}"${index >= data.initialCount ? ' data-collection-overflow' + (!options.interactive ? ' hidden' : '') : ''}>
-      <div class="collection-card-level">${tariff.badge ? `<span class="collection-badge">${e(tariff.badge)}</span>` : ''}</div>
-      <div class="collection-card-level collection-heading"><h3>${e(tariff.name)}</h3>${tariff.subtitle ? `<p>${e(tariff.subtitle)}</p>` : ''}</div>
-      <div class="collection-card-level">${internet || television ? `<div class="collection-metrics">${internet}${television}</div>` : ''}</div>
-      <div class="collection-card-level collection-content">${gamePanel}${subscriptions ? `<div class="collection-subscriptions"><strong>${selection ? 'Подписки в тарифе' : 'Доступные кинотеатры'}</strong><div>${subscriptions}</div>${selection}</div>` : ''}${services ? `<ul class="collection-services">${services}</ul>` : ''}</div>
-      <div class="collection-card-level collection-equipment">${installments ? `<strong>Оборудование в рассрочку</strong><ul>${installments}</ul>` : ''}</div>
+      <div class="collection-summary">
+        <div class="collection-card-level">${tariff.badge ? `<span class="collection-badge">${e(tariff.badge)}</span>` : ''}</div>
+        <div class="collection-card-level collection-heading"><h3>${e(tariff.name)}</h3>${tariff.subtitle ? `<p>${e(tariff.subtitle)}</p>` : ''}</div>
+        <div class="collection-card-level">${internet || television ? `<div class="collection-metrics">${internet}${television}</div>` : ''}</div>
+        <div class="collection-card-level collection-content">${gamePanel}${subscriptions ? `<div class="collection-subscriptions"><strong>${selection ? 'Подписки в тарифе' : 'Доступные кинотеатры'}</strong><div>${subscriptions}</div>${selection}</div>` : ''}${services ? `<ul class="collection-services">${services}</ul>` : ''}</div>
+        <div class="collection-card-level collection-equipment">${installments ? `<strong>Оборудование в рассрочку</strong><ul>${installments}</ul>` : ''}</div>
+      </div>
       <div class="collection-card-level collection-price"><span>Абонентская плата</span><strong>${e(withoutPeriod(tariff.price))}</strong>${connection ? `<p>${e(connection)}</p>` : ''}</div>
       <div class="collection-actions"><button type="button" class="collection-connect" ${connect} aria-label="${e(data.connectButtonText)}: ${e(tariff.name)}">${e(data.connectButtonText)}</button><a class="collection-details" ${details} aria-label="${e(data.detailsButtonText)}: ${e(tariff.name)}">${e(data.detailsButtonText)}</a></div>
     </article>`;
