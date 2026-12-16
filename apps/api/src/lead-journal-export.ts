@@ -1,6 +1,6 @@
 import { strToU8, zipSync } from 'fflate';
 import { LeadJournalQuery, visitExportRows } from './lead-journal';
-import { deliveryLabels, outcomeLabels, outcomeReasonLabels, stageLabels } from './lead-journal-labels';
+import { checkLabels, typeLabels, decisionLabels, deliveryLabels, outcomeLabels, outcomeReasonLabels, stageLabels } from './lead-journal-labels';
 import { classifyLeadReason } from './lead-reasons';
 import { PrismaService } from './prisma.service';
 
@@ -20,7 +20,9 @@ function row(cells: Cell[], index: number) {
     `<row r="${index}">` +
     cells
       .map((v, i) => {
-        const ref = String.fromCharCode(65 + i) + index;
+        let col=i+1, letters='';
+        while(col>0){col--;letters=String.fromCharCode(65+col%26)+letters;col=Math.floor(col/26);}
+        const ref=letters+index;
         if (v instanceof Date) return `<c r="${ref}" s="1"><v>${(v.getTime() + 10800000) / 86400000 + 25569}</v></c>`;
         if (typeof v === 'number') return `<c r="${ref}"><v>${v}</v></c>`;
         return `<c r="${ref}" t="inlineStr"><is><t xml:space="preserve">${xml(v || '')}</t></is></c>`;
@@ -28,6 +30,14 @@ function row(cells: Cell[], index: number) {
       .join('') +
     '</row>'
   );
+}
+function fields(raw:string|null){
+  if(!raw)return null;
+  const labels:Record<string,string>={houseKey:'Дом',tariff:'Тариф',equipment:'Оборудование',services:'Услуги',comment:'Вопрос'};
+  try{
+    const list=JSON.parse(raw);
+    return Array.isArray(list) ? list.map(key=>labels[key]).filter(Boolean).join(', '):null;
+  }catch{return null;}
 }
 const asDate = (v: string | null) => (v ? new Date(v) : null);
 export async function exportLeadJournal(db: PrismaService, filters: LeadJournalQuery) {
@@ -52,6 +62,8 @@ export async function exportLeadJournal(db: PrismaService, filters: LeadJournalQ
         'Оповещение',
         'Основание решения',
         'Решение, МСК',
+        'Тип обращения','Место вызова','Интерес','Город дома','Канал решения','Действие','Исходная заявка',
+        'Обращений','Следующий шаг, МСК','Страница входа','UTM входа','Принята партнёром, МСК','Изменено','Больше не указано',
       ],
       1,
     ),
@@ -71,12 +83,10 @@ export async function exportLeadJournal(db: PrismaService, filters: LeadJournalQ
               l.pageUrl,
               l.source,
               outcomeLabels[l.outcome],
-              l.processingStatus === 'AWAITING_MANUAL_SEND' || l.outcome === 'accepted'
-                ? 'Проверки пройдены'
-                : outcomeReasonLabels[l.outcomeReason],
+              checkLabels[l.checkResult] || 'Нет данных',
               stageLabels[l.stage],
-              outcomeReasonLabels[l.outcomeReason],
-              deliveryLabels[l.delivery],
+              l.outcomeReason==='manual_resolution' ? checkLabels[l.checkResult] : outcomeReasonLabels[l.outcomeReason],
+              l.outcome==='resolved' && l.delivery==='not_sent' ? 'Без передачи' : deliveryLabels[l.delivery],
               outcomeReasonLabels[l.externalStatus || ''] || '',
               l.externalLeadId,
               asDate(l.deliveryConfirmedAt),
@@ -91,8 +101,10 @@ export async function exportLeadJournal(db: PrismaService, filters: LeadJournalQ
                       RETRYING: 'Повтор',
                     } as Record<string, string>
                   )[l.notificationStatus || ''] || 'Нет данных',
-              l.reviewResolution,
-              asDate(l.reviewResolvedAt),
+              l.reviewResolution ? decisionLabels[l.reviewResolution] || l.reviewResolution : null,
+              asDate(l.ownerAt || l.reviewResolvedAt),
+              typeLabels[l.intakeType || ''] || null,l.placement,l.interest,l.cityName,l.decisionSource,
+              decisionLabels[l.ownerCommand||'']||null,l.primaryId,l.repeatCount,asDate(l.nextAt),l.firstPage,l.firstUtm,asDate(l.partnerAcceptedAt),fields(l.changedFields),fields(l.omittedFields),
             ],
             dataRows.length + 1,
           ),
@@ -149,7 +161,7 @@ export async function exportLeadJournal(db: PrismaService, filters: LeadJournalQ
     'xl/styles.xml': `<styleSheet xmlns="${main}"><numFmts count="1"><numFmt numFmtId="164" formatCode="dd.mm.yyyy hh:mm"/></numFmts><fonts count="1"><font><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="2"><xf xfId="0"/><xf xfId="0" numFmtId="164" applyNumberFormat="1"/></cellXfs></styleSheet>`,
     'xl/worksheets/sheet1.xml': sheet(
       dataRows.join(''),
-      [22, 32, 20, 36, 22, 32, 24, 24, 28, 24, 32, 26, 24, 24, 22, 22, 36, 22],
+      [22, 32, 20, 36, 22, 32, 24, 24, 28, 24, 32, 26, 24, 24, 22, 22, 36, 22, 28,24,32,24,18,35,32,12,22,44,40,28,32,32],
     ),
     'xl/worksheets/sheet2.xml': sheet(summaryRows.map((r, i) => row(r, i + 1)).join(''), [36, 48]),
   };

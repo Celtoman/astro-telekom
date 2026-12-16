@@ -2,6 +2,7 @@ import { Injectable, Logger, OnModuleDestroy } from '@nestjs/common';
 import { Queue } from 'bullmq';
 import IORedis from 'ioredis';
 import { Prisma, type LeadProcessingStatus } from '../generated';
+import { LeadTransferService } from './lead-transfer.service';
 import { PrismaService } from './prisma.service';
 import { NotificationsService } from './notifications.service';
 import { makeDeliveryKey, normalizePhone } from './lead-utils';
@@ -34,9 +35,12 @@ export class LeadDeliveryService implements OnModuleDestroy {
   private readonly logger = new Logger(LeadDeliveryService.name);
   private readonly queue: Queue | null;
   private readonly redis: IORedis | null;
+  private wakeTimer?:ReturnType<typeof setTimeout>;
+  private stopping=false;
   private recoveryCursor: RecoveryCursor | null = null;
 
-  constructor(private readonly prisma: PrismaService, private readonly notifications: NotificationsService) {
+  constructor(private readonly prisma: PrismaService, private readonly notifications: NotificationsService,
+    private readonly verified: LeadTransferService) {
     const redisUrl = process.env.REDIS_URL;
     if (redisUrl) {
       this.redis = new IORedis(redisUrl, { maxRetriesPerRequest: 1, enableOfflineQueue: false });
@@ -48,6 +52,8 @@ export class LeadDeliveryService implements OnModuleDestroy {
   }
 
   async onModuleDestroy() {
+    this.stopping=true;
+    clearTimeout(this.wakeTimer);
     await this.queue?.close();
     await this.redis?.quit();
   }
@@ -126,11 +132,22 @@ export class LeadDeliveryService implements OnModuleDestroy {
     }
   }
 
+  // Timers only accelerate recovery. SQL retains the right to send.
+  async wakeVerified() {
+    if(this.stopping || process.env.LEAD_TRANSFER_V2!=='true')return;
+    try{
+      const [row]=await this.verified.due(new Date());
+      if(row?.deliveryNextAttempt && row.deliveryNextRetryNumber){
+        await this.restoreDueJob(row.id,row.deliveryNextAttempt,row.deliveryNextRetryNumber);
+      }
+    }catch{this.logger.error('Could not wake verified delivery');}
+  }
+
   async reconcileDue(now = new Date()) {
     const cursor = this.recoveryCursor;
     const rows = await this.prisma.lead.findMany({
       where: {
-        processingStatus: 'PENDING', deliveryDueAt: { lte: now }, deliveryNextAttempt: { gt: 0 },
+        intakeVersion: null, processingStatus: 'PENDING', deliveryDueAt: { lte: now }, deliveryNextAttempt: { gt: 0 },
         OR: [
           { deliveryRetryBasis: 'OPERATOR_VERIFIED_ABSENT', deliveryNextRetryNumber: 1 },
           { deliveryRetryBasis: 'MANUAL_FIRST_SEND', deliveryNextAttempt: 1, deliveryNextRetryNumber: 1 },
@@ -160,6 +177,15 @@ export class LeadDeliveryService implements OnModuleDestroy {
         this.logger.error(`Could not reconcile delivery for lead ${row.id}, attempt ${row.deliveryNextAttempt}`);
       }
     }
+    if(process.env.LEAD_TRANSFER_V2==='true'){
+      for(const row of await this.verified.due(now)){
+        counts.scanned++;
+        try{
+          if(!row.deliveryNextAttempt || !row.deliveryNextRetryNumber) throw new Error('Missing attempt');
+          counts[await this.restoreDueJob(row.id,row.deliveryNextAttempt,row.deliveryNextRetryNumber)]++;
+        }catch{counts.errors++;}
+      }
+    }
     return counts;
   }
 
@@ -175,6 +201,15 @@ export class LeadDeliveryService implements OnModuleDestroy {
       },
     });
     if (!lead) return { skipped: true, reason: 'lead_not_found' };
+    if(lead.intakeVersion===2 && process.env.LEAD_TRANSFER_V2==='true'){
+      const result=await this.verified.run(leadId,attemptNumber);
+      const delay=await this.verified.wakeDelay(lead.siteId,new Date());
+      if(delay!==null && !this.stopping){
+        clearTimeout(this.wakeTimer);
+        this.wakeTimer=setTimeout(()=>void this.wakeVerified(),delay).unref();
+      }
+      return result;
+    }
     if (lead.intakeVersion != null) return { skipped: true, reason: 'intake_pending_policy' };
     if (lead.processingStatus !== 'PENDING') return { skipped: true, reason: lead.processingStatus };
     const previous = lead.deliveryAttempts[0];

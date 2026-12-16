@@ -9,7 +9,7 @@ test('comment analyzer skips absent comments and is deterministic for a fixed ve
   assert.equal(analyzeLeadComment(undefined, 'new_connection'), null);
   assert.equal(analyzeLeadComment('   ', 'new_connection'), null);
   const first = analyzeLeadComment('Нужно подключить интернет, но списали деньги', 'new_connection');
-  assert.equal(LEAD_COMMENT_RULES_VERSION, 1);
+  assert.equal(LEAD_COMMENT_RULES_VERSION, 2);
   assert.deepEqual(first, analyzeLeadComment('Нужно подключить интернет, но списали деньги', 'new_connection'));
   assert.equal(first.outcome, 'MANUAL_REVIEW');
   assert.deepEqual(first.evidence.map(({ category, fragment }) => [category, fragment]), [
@@ -74,4 +74,92 @@ test('public DTO bounds optional customer comments and rejects non-strings', asy
   assert.equal((await pipe.transform({ ...body, comment: question }, metadata)).comment, question);
   await assert.rejects(pipe.transform({ ...body, comment: question + '!' }, metadata), (error) => error.getStatus() === 400);
   await assert.rejects(pipe.transform({ ...body, comment: 42 }, metadata), (error) => error.getStatus() === 400);
+});
+
+test('D01: both intake reasons classify 42 audit phrases, 7 follow-ups and mixed cases without losing the source', () => {
+  const cases = [
+    ["Хочу подключить интернет", 'new_connection'],
+    ["Хочу подключиться", 'new_connection'],
+    ["Новое подключение", 'new_connection'],
+    ["Нужно подключить интернет", 'new_connection'],
+    ["Сколько стоит подключение?", 'new_connection'],
+    ["Можно подключить в субботу?", 'new_connection'],
+    ["Перезвоните после 18:00", 'new_connection'],
+    ["Как получить роутер?", 'new_connection'],
+    ["Как получить приставку?", 'new_connection'],
+    ["Интересует тариф Гига+ 1000", 'new_connection'],
+    ["Нужны интернет и ТВ", 'new_connection'],
+    ["Есть рассрочка на роутер?", 'new_connection'],
+    ["Не звоните", 'customer_refusal'],
+    ["Не звоните мне", 'customer_refusal'],
+    ["Прошу не звонить", 'customer_refusal'],
+    ["Не перезванивайте", 'customer_refusal'],
+    ["Отмените эту заявку", 'customer_refusal'],
+    ["Заявку оставил по ошибке, не звоните", 'customer_refusal'],
+    ["Не работает интернет", 'technical_problem'],
+    ["Списали деньги", 'billing'],
+    ["Хочу расторгнуть договор", 'cancellation'],
+    ["Где оплатить счёт?", 'billing'],
+    ["Как узнать номер лицевого счёта?", 'billing'],
+    ["Сменить действующий тариф", 'support'],
+    ["Я уже абонент, роутер сломался", 'technical_problem'],
+    ["Нет сигнала на приставке", 'technical_problem'],
+    ["У меня уже три дня не работает интернет", 'technical_problem'],
+    ["Почему списали деньги?", 'billing'],
+    ["Как вернуть оборудование?", 'support'],
+    ["Подключите меня к техподдержке", 'support'],
+    ["Не работает интернет у другого провайдера, хочу подключиться к Дом.ру", 'new_connection'],
+    ["Хочу подключить интернет, но списали деньги", 'billing'],
+    ["Переезжаю", 'relocation'],
+    ["Переезжаю, хочу новое подключение", 'relocation'],
+    ["Не звоните до 18:00", 'timing'],
+    ["Не перезванивайте сегодня, лучше завтра", 'timing'],
+    ["Не хочу подключить интернет", 'ambiguous'],
+    ["У меня сейчас Ростелеком, интернет постоянно пропадает. Хочу подключить Дом.ру", 'new_connection'],
+    ["Хочу сменить тариф", 'support'],
+    ["Нужно подключить второй адрес", 'new_connection'],
+    ["Не работает интернет, хочу сменить провайдера", 'new_connection'],
+    ["Подключить интернет и расторгнуть договор у другого провайдера", 'new_connection'],
+    ["Жду звонка", 'formal'],
+    ["Мне не перезвонили", 'follow_up'],
+    ["Когда со мной свяжутся?", 'follow_up'],
+    ["Пропустил звонок, перезвоните ещё раз", 'follow_up'],
+    ["Не перезванивайте", 'customer_refusal'],
+    ["Не перезванивайте до 18:00", 'timing'],
+    ["Мне не перезвонили. Больше не звоните.", 'customer_refusal'],
+    ["  НЕ   звоните!  ", 'customer_refusal'],
+    ["Я передумал, отмените заявку", 'customer_refusal'],
+    ["Не отменяйте заявку", 'ambiguous'],
+    ["Жду звонка, мне так и не перезвонили", 'follow_up'],
+    ["Не звоните до 18:00, потом позвоните", 'timing'],
+    ["Прошу не звонить до завтра", 'timing'],
+    ["Не звaните", 'ambiguous'],
+    ["Не звоните, но хочу подключиться", 'ambiguous'],
+    ["Не работает интернет у другого провайдера, хочу подключиться к Дом.ру. Почему списали деньги?", 'billing'],
+    ["Не хочу отключить интернет", null],
+    ["Интернет не работает\nХочу подключиться", 'technical_problem'],
+    ["Не звоните после 19", 'timing'],
+    ["Не звоните?", 'ambiguous'],
+    ["Не звоните, пожалуйста", 'customer_refusal'],
+    ["Не звоните до 18:00. Отмените эту заявку", 'ambiguous'],
+    ["Жду звонка 17 декабря в 18:10", 'timing'],
+    ["Перезвоните, я пропустил ваш звонок", 'follow_up'],
+    ["Я не хочу подключаться", 'ambiguous'],
+    ["Не звоните, звоните завтра", 'ambiguous'],
+    ["Жду звонка. Интернет не работает", 'technical_problem'],
+  ];
+  for (const reason of ['callback_consultation', 'new_connection']) {
+    for (const [source, category] of cases) {
+      const result = analyzeLeadComment(source, reason);
+      const review = category && !['new_connection', 'formal', 'timing', 'follow_up'].includes(category);
+      assert.equal(result.version, 2);
+      assert.equal(result.category, category, source);
+      assert.equal(result.outcome, review ? 'MANUAL_REVIEW' : 'CLEAR', source);
+      if (category) assert.ok(result.evidence.some(item => item.category === category), source);
+      for (const item of result.evidence) {
+        assert.ok(item.fragment.length > 0);
+        assert.equal(source.slice(item.start, item.end), item.fragment);
+      }
+    }
+  }
 });

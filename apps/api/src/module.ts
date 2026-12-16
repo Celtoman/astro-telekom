@@ -78,6 +78,9 @@ import { AdminVariableMigrationController } from './admin-variable-migration.con
 import { WorkingVariableUsagesService } from './working-variable-usages.service';
 import { SiteValuesService } from './site-values.service';
 import { CityReadinessService } from './city-readiness.service';
+import { LeadTransferService } from './lead-transfer.service';
+import { LeadReviewService } from './lead-review.service';
+import { LeadRecheckService } from './lead-recheck.service';
 import { LeadDecisionService } from './lead-decision.service';
 import { LeadDecisionController } from './lead-decision.controller';
 import { SeoTemplateService } from './seo-template.service';
@@ -143,6 +146,6 @@ import { CodeReleaseService } from './code-release.service';
     AdminTariffTemplateController,
     AdminPageTemplatesController,
   ],
-  providers: [RobotsSettingsService, RobotsPublicationService, MetrikaSettingsService, NewsImportService, EditorialStoreService, EditorialPublicationService, EditorialMediaRegistryService, EditorialMediaService, PrismaService, HealthService, ReleaseReadinessService, PiiRetentionService, NotificationsService, LeadNotificationOutboxService, AuthService, AdminTokenGuard, CoverageService, DadataService, SiteCatalogService, SitemapService, PublicationWorkflowService, FaqCookieService, CodeReleaseService, SeoTemplateService, SiteValuesService, WorkingVariableUsagesService, CityReadinessService, RebuildQueueService, TariffImportService, TariffPurgeService, DomruContractService, LeadDecisionService, LeadDeliveryService, CityImportService, LeadAccessService, RedirectService],
+  providers: [RobotsSettingsService, RobotsPublicationService, MetrikaSettingsService, NewsImportService, EditorialStoreService, EditorialPublicationService, EditorialMediaRegistryService, EditorialMediaService, PrismaService, HealthService, ReleaseReadinessService, PiiRetentionService, NotificationsService, LeadNotificationOutboxService, AuthService, AdminTokenGuard, CoverageService, DadataService, SiteCatalogService, SitemapService, PublicationWorkflowService, FaqCookieService, CodeReleaseService, SeoTemplateService, SiteValuesService, WorkingVariableUsagesService, CityReadinessService, RebuildQueueService, TariffImportService, TariffPurgeService, DomruContractService, LeadTransferService, LeadRecheckService, LeadReviewService, LeadDecisionService, LeadDeliveryService, CityImportService, LeadAccessService, RedirectService],
 })
 export class AppModule {}

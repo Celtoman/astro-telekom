@@ -12,6 +12,8 @@ import { LeadAccessService } from './lead-access.service';
 import { LeadNotificationOutboxService } from './lead-notification-outbox.service';
 import { LEAD_REASONS } from './lead-reasons';
 import { analyzeLeadComment, LEAD_COMMENT_RULES_VERSION } from './lead-comment-analyzer';
+import { LeadReviewDto } from './lead-review.dto';
+import { LeadReviewService } from './lead-review.service';
 import { LeadDecisionService } from './lead-decision.service';
 
 type LeadStatus = 'NEW' | 'IN_PROGRESS' | 'CALL_LATER' | 'CONNECTED' | 'REJECTED';
@@ -84,6 +86,7 @@ function deliveryReview(lead: {
 }
 
 type ReviewLead = Parameters<typeof deliveryReview>[0] & {
+  intakeVersion?: number | null;
   siteId: string;
   duplicateReviewStartedAt: Date | null;
   duplicateReviewBasis: string | null;
@@ -95,7 +98,23 @@ type SourceLead = Parameters<typeof deliveryReview>[0] & {
   externalLeadId: string | null;
 };
 
+export function journalDelivery(lead: SourceLead & {groupOutcome?:string|null}) {
+  if(lead.processingStatus==='DELIVERED'){
+    return lead.externalLeadId?.trim() && ['created','created_duplicate','operator_verified'].includes(lead.externalStatus??'')
+      ? 'accepted':'unknown';
+  }
+  if(lead.groupOutcome==='sending' || lead.groupOutcome==='ready' ||
+    (lead.processingStatus==='PENDING' && lead.deliveryNextAttempt))return 'queued';
+  if(lead.groupOutcome==='unconfirmed' || lead.groupOutcome==='reconcile' ||
+    deliveryReview(lead).mode!=='NONE' || lead.processingStatus.includes('OUTCOME_UNKNOWN'))return 'unknown';
+  return 'not_sent';
+}
+
 function journalActions(lead: ReviewLead, source: SourceLead | null) {
+  if (lead.intakeVersion != null) {
+    return { canResolve: false, canRecheck: false, canSend: false, requiresBasis: false,
+      restriction: 'Для новой формы прежние действия недоступны' };
+  }
   const isReady = lead.processingStatus === 'AWAITING_MANUAL_SEND';
   const review = deliveryReview(lead);
   const canResolve =
@@ -169,6 +188,7 @@ export class CrmLeadsController {
     private readonly leadAccess: LeadAccessService,
     private readonly notifications: LeadNotificationOutboxService,
     private readonly decisions: LeadDecisionService,
+    private readonly reviews: LeadReviewService,
   ) {}
 
   @Get()
@@ -341,6 +361,8 @@ export class CrmLeadsController {
     });
     if (!lead) throw new NotFoundException('Заявка не найдена');
     const source = lead.duplicateOf?.siteId === lead.siteId ? lead.duplicateOf : null;
+    const operatorReview=lead.intakeVersion===2 && lead.intakeGroupId ? await this.reviews.card(id):null;
+    if(operatorReview && +operatorReview.updatedAt!==+lead.updatedAt) throw new ConflictException('Данные изменились. Обновите заявку.');
     return {
       id: lead.id,
       phone: lead.phone,
@@ -354,7 +376,11 @@ export class CrmLeadsController {
       reviewResolution: lead.reviewResolution,
       reviewResolvedAt: lead.reviewResolvedAt,
       duplicateReason: lead.duplicateReason,
+      delivery:journalDelivery(lead),
+      operatorReview, intakeType:lead.intakeType,placement:lead.placement,interestSnapshot:lead.interestSnapshot,
       sourceLead: source && {
+        delivery:journalDelivery(source),
+        deliveryConfirmedAt:source.deliveryConfirmedAt,
         id: source.id,
         phone: source.phone,
         address: source.address,
@@ -365,7 +391,7 @@ export class CrmLeadsController {
         externalStatus: source.externalStatus,
         deliveryReview: deliveryReview(source),
       },
-      actions: journalActions(lead, source),
+      actions: lead.intakeVersion===2 ? {canRecheck:false,canSend:false,canResolve:false,requiresBasis:false,restriction:null} : journalActions(lead, source),
       deliveryReview: deliveryReview(lead),
       deliveryAttempts: lead.deliveryAttempts,
       phoneCheck: {
@@ -378,7 +404,7 @@ export class CrmLeadsController {
       },
       subscriberCheck: {
         ...contractEvidence(lead.contractResult),
-        checkedAt: lead.decisionEvents.find((e) => e.type === 'SUBSCRIBER_CHECK')?.createdAt ?? null,
+        checkedAt: lead.decisionEvents.find((e) => e.type === 'SUBSCRIBER_CHECK' || e.type==='CONTRACT_CHECK')?.createdAt ?? null,
       },
       notification: lead.notification,
       pageUrl: lead.pageUrl,
@@ -416,6 +442,17 @@ export class CrmLeadsController {
     };
   }
 
+  @Get(':id/operator-review')
+  @Header('Cache-Control', 'no-store')
+  reviewCard(@Param('id') id:string) {
+    return this.reviews.card(id);
+  }
+
+  @Post(':id/operator-review')
+  reviewCommand(@Param('id') id:string, @Body() body:LeadReviewDto, @Req() req:{user?:{id:string}}) {
+    return this.reviews.execute(id,body,{id:req.user?.id || '',channel:'ADMIN'});
+  }
+
   @Post(':id/duplicate-review/recheck')
   recheckDuplicate(@Param('id') id: string, @Body() body: JournalCommandDto, @Req() req: { user?: { id: string } }) {
     return this.journalCommand(id, 'recheck', body, req.user?.id);
@@ -449,6 +486,7 @@ export class CrmLeadsController {
         },
       });
       if (!lead) throw new NotFoundException('Заявка не найдена');
+      if (lead.intakeVersion != null) throw new ConflictException('Используйте актуальные действия заявки');
       this.checkReviewVersion(lead.updatedAt, body);
       if (lead.reviewResolvedAt) throw new ConflictException('Разбор уже завершён');
       const now = new Date(Math.max(Date.now(), lead.updatedAt.getTime() + 1));
@@ -520,6 +558,7 @@ export class CrmLeadsController {
     const attemptNumber = await this.prisma.$transaction(async (tx) => {
       const lead = await tx.lead.findUnique({ where: { id, site: { slug: 'domru-site' } } });
       if (!lead) throw new NotFoundException('Заявка не найдена');
+      if (lead.intakeVersion != null) throw new ConflictException('Используйте актуальные действия заявки');
       if (
         lead.processingStatus !== 'PHONE_CHECK_FAILED' ||
         lead.phoneCheckStatus !== 'FAILED' ||
@@ -571,6 +610,7 @@ export class CrmLeadsController {
     return this.prisma.$transaction(async (tx) => {
       const lead = await tx.lead.findUnique({ where: { id, site: { slug: 'domru-site' } } });
       if (!lead) throw new NotFoundException('Заявка не найдена');
+      if (lead.intakeVersion != null) throw new ConflictException('Используйте актуальные действия заявки');
       const analysis = analyzeLeadComment(lead.comment, lead.reasonCode || undefined);
       if (!analysis) throw new BadRequestException('У заявки нет комментария для анализа');
       if (lead.commentAnalysisVersion !== null && lead.commentAnalysisVersion >= analysis.version) {
@@ -622,6 +662,7 @@ export class CrmLeadsController {
         include: { deliveryAttempts: { select: reviewAttemptFields } },
       });
       if (!lead) throw new NotFoundException('Заявка не найдена');
+      if (lead.intakeVersion != null) throw new ConflictException('Используйте актуальные действия заявки');
       this.checkReviewVersion(lead.updatedAt, body);
       if (deliveryReview(lead).mode !== 'ORPHAN')
         throw new BadRequestException('Прямой повтор доступен только до первой передачи');
@@ -665,6 +706,7 @@ export class CrmLeadsController {
         include: { deliveryAttempts: { select: reviewAttemptFields } },
       });
       if (!lead) throw new NotFoundException('Заявка не найдена');
+      if (lead.intakeVersion != null) throw new ConflictException('Используйте актуальные действия заявки');
       this.checkReviewVersion(lead.updatedAt, body);
       const review = deliveryReview(lead);
       if (review.mode !== 'RECONCILE') throw new BadRequestException('Для этой заявки сверка сейчас недоступна');

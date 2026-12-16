@@ -147,6 +147,8 @@ test('journal and manual commands share one versioned workflow on PostgreSQL', {
     assert.equal(detail.actions.canSend, true);
     assert.equal(detail.actions.canResolve, true);
     assert.equal(detail.sourceLead.externalLeadId, 'TEST-1');
+    assert.equal(detail.sourceLead.delivery,'accepted');
+    assert.equal(detail.delivery,'not_sent');
     assert.equal(detail.subscriberCheck.status, 'NOT_FOUND');
     await db.lead.update({ where: { id: parent.id }, data: { contractResult: {
       status: 'ACTIVE', active: true, response: { contacts: [
@@ -167,7 +169,11 @@ test('journal and manual commands share one versioned workflow on PostgreSQL', {
       crm.resolveReview(child.id, { ...body, reason: 'Подтверждён дубль' }, admin),
     ]);
     assert.deepEqual([closed.status, repeated.status].sort(), ['fulfilled', 'rejected']);
-    assert.equal((await list({ outcome: 'resolved' })).items[0].id, child.id);
+    const resolved = (await list({ outcome: 'resolved' })).items[0];
+    assert.equal(resolved.id,child.id);
+    assert.equal(resolved.checkResult,'passed');
+    assert.equal(resolved.stage,'delivery');
+    assert.equal(resolved.delivery,'not_sent');
     await assert.rejects(crm.sendDuplicate(child.id, await version(child.id), admin), (e) => e.getStatus() === 409);
     await db.lead.update({ where: { id: child.id }, data: { phoneCheckStatus: 'PASSED', contractResult: { status: 'NOT_FOUND', active: false, response: { contacts: [], trace: 'repeat' } } } });
     assert.equal((await list({ outcome: 'resolved' })).pageInfo.total, 1);
@@ -206,6 +212,8 @@ test('journal and manual commands share one versioned workflow on PostgreSQL', {
     const archive = unzipSync(await exportLeadJournal(db, { ...period, outcomeReason: 'duplicate_phone', limit: 1 }));
     const sheet = strFromU8(archive['xl/worksheets/sheet1.xml']);
     assert.equal((sheet.match(/<row /g) || []).length, 506);
+    assert.match(sheet,/Канал решения/);
+    assert.match(sheet,/Тип обращения/);
     assert.match(sheet, /t="inlineStr"><is><t xml:space="preserve">=TEXT\(1\)/);
     assert.match(strFromU8(archive['xl/worksheets/sheet2.xml']), /Выгружено заявок/);
     const third = await makeDuplicate();

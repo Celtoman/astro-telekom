@@ -1,4 +1,4 @@
-export const LEAD_COMMENT_RULES_VERSION = 1;
+export const LEAD_COMMENT_RULES_VERSION = 2;
 
 export type LeadCommentCategory =
   | 'technical_problem'
@@ -6,7 +6,8 @@ export type LeadCommentCategory =
   | 'cancellation'
   | 'complaint'
   | 'relocation'
-  | 'new_connection';
+  | 'new_connection'
+  | 'support' | 'follow_up' | 'timing' | 'ambiguous' | 'formal' | 'customer_refusal';
 
 export type LeadCommentOutcome = 'CLEAR' | 'WARNING' | 'MANUAL_REVIEW';
 
@@ -44,8 +45,67 @@ function isNegated(comment: string, start: number): boolean {
   return /(?:^|[^\p{L}\p{N}])(?:не|нет|без)\s+(?:(?:хочу|нужно|планирую)\s+)?$/iu.test(before);
 }
 
-function determineOutcome(categories: Set<LeadCommentCategory>, reasonCode?: string): LeadCommentOutcome {
+// An explicit cancellation must describe this request in full. Uncertain fragments
+// are retained for review, never interpreted as an instruction to cancel other leads.
+const refusal = /^(?:(?:прошу|пожалуйста|больше|прошу вас|прошу больше|пожалуйста больше) )?не (?:звоните|звонить|перезванивайте|перезванивать)(?: мне)?(?: пожалуйста)?$/u;
+const cancellation = /^(?:(?:я )?передумал[а]? |прошу )?(?:отмените|отменить) (?:эту |мою )?заявку(?: пожалуйста)?$/u;
+const formal = new Set(['жду звонка', 'перезвоните', 'позвоните', 'перезвоните мне', 'позвоните мне', 'спасибо']);
+
+function wholeMessage(comment: string): LeadCommentCategory | null {
+  const clean = comment.toLowerCase().replace(/ё/g, 'е').trim().replace(/[,.!;]+$/u, '').replace(/[,\s]+/gu, ' ');
+  if (refusal.test(clean) || cancellation.test(clean)
+    || /^(?:заявку оставил[а]? по ошибке|мне не перезвонили)[. ]+?(?:больше )?не звоните$/u.test(clean)) {
+    return 'customer_refusal';
+  }
+  if (formal.has(clean)) return 'formal';
+  return null;
+}
+
+const extraSignals: Array<[LeadCommentCategory, RegExp]> = [
+  ['billing', /оплатить сч[её]т|лицевого сч[её]та/giu],
+  ['support', /(?:сменить|изменить|поменять) (?:действующий )?тариф|вернуть оборудование|техподдержк[ауие]/giu],
+  ['technical_problem', /роутер сломался|нет сигнала на приставке|интернет постоянно пропадает/giu],
+  ['follow_up', /не перезвонили|когда (?:же )?(?:со мной свяжутся|мне перезвонят|ждать звонка)|пропустил[а]? (?:ваш )?звонок|перезвоните ещ[её] раз/giu],
+  ['timing', /не\s+(?:пере)?зв(?:оните|онить|анивайте|анивать)\s+(?:до|после|сегодня|завтра|в\s+\d+)|жду звонка\s+\d+/giu],
+  ['new_connection', /подключени[ея]|можно подключить|(?:пере)?звоните после|как получить (?:роутер|приставку)|интересует тариф|нужны интернет|рассрочка на роутер|подключить (?:дом\.ру|второй адрес)|сменить провайдера/giu],
+  ['ambiguous', /не\s+(?:хочу|нужно|надо)\s+подключ[а-яё]*|не отменяйте заявку|(?:отмените|отменить)\s+(?:эту )?заявку|не\s+(?:пере)?зв[оoaа]н(?:ите|ить|ивайте|ивать)(?!\s+(?:до|после|сегодня|завтра|в\s+\d+))/giu],
+];
+
+function intakeSignals(comment: string, evidence: LeadCommentEvidence[]) {
+  const full = wholeMessage(comment);
+  if (full) {
+    const fragment = comment.trim(), start = comment.indexOf(fragment);
+    return [{ category: full, fragment, start, end: start + fragment.length }];
+  }
+  const signals = [...evidence];
+  for (const [category, pattern] of extraSignals) {
+    const bounded = new RegExp('(?<![\\p{L}\\p{N}])(?:' + pattern.source.replaceAll(' ', '\\s+') + ')(?![\\p{L}\\p{N}])', 'giu');
+    for (const match of comment.matchAll(bounded)) {
+      const start = match.index, end = start + match[0].length;
+      if (category !== 'ambiguous' && category !== 'timing' && isNegated(comment, start)) continue;
+      if (signals.some(item => item.start <= start && end <= item.end)) continue;
+      signals.push({ category, fragment: match[0], start, end });
+    }
+  }
+  // Only ignore an issue explicitly attributed to the old provider. Unrelated
+  // evidence (including a second complaint) stays in the same decision.
+  if (!signals.some(signal => signal.category === 'new_connection')) return signals;
+  return signals.filter(signal => {
+    if (signal.category !== 'technical_problem' && signal.category !== 'cancellation') return true;
+    const before = comment.slice(0, signal.start);
+    const after = comment.slice(signal.end);
+    if (/дом[. ]?ру\s*[:,—-]?\s*$/iu.test(before) || /^(?:\s+у)?\s+дом[. ]?ру/iu.test(after)) return true;
+    return !(/^\s+у другого провайдера(?![\p{L}\p{N}])/iu.test(after)
+      || /у меня сейчас ростелеком,\s*$/iu.test(before)
+      || /^\s*,\s*хочу сменить провайдера(?![\p{L}\p{N}])/iu.test(after));
+  });
+}
+
+function determineOutcome(categories: Set<LeadCommentCategory>, reasonCode: string | undefined, version: 1 | 2): LeadCommentOutcome {
   if (reasonCode === 'relocation' || reasonCode === 'other') return 'MANUAL_REVIEW';
+  if (version === 2 && (reasonCode === 'new_connection' || reasonCode === 'callback_consultation')) {
+    return [...categories].some(needsReview) ? 'MANUAL_REVIEW' : 'CLEAR';
+  }
   if (!categories.size) return 'CLEAR';
   const hasNewConnection = categories.has('new_connection');
   const nonSales = [...categories].filter((category) => category !== 'new_connection');
@@ -62,11 +122,15 @@ function determineOutcome(categories: Set<LeadCommentCategory>, reasonCode?: str
   return 'MANUAL_REVIEW';
 }
 
-export function analyzeLeadComment(input: string | null | undefined, reasonCode?: string): LeadCommentAnalysis | null {
-  const comment = input?.trim();
-  if (!comment) return null;
+function needsReview(category: LeadCommentCategory) {
+  return !['new_connection', 'formal', 'timing', 'follow_up'].includes(category);
+}
 
-  const evidence: LeadCommentEvidence[] = [];
+export function analyzeLeadComment(input: string | null | undefined, reasonCode?: string, version: 1 | 2 = LEAD_COMMENT_RULES_VERSION): LeadCommentAnalysis | null {
+  const comment = input;
+  if (!comment?.trim()) return null;
+
+  let evidence: LeadCommentEvidence[] = [];
   for (const rule of RULES) {
     for (const phrase of rule.phrases) {
       for (const match of comment.matchAll(phrasePattern(phrase))) {
@@ -79,21 +143,28 @@ export function analyzeLeadComment(input: string | null | undefined, reasonCode?
       }
     }
   }
+  if (version === 2 && (reasonCode === 'callback_consultation' || reasonCode === 'new_connection')) {
+    evidence = intakeSignals(comment, evidence);
+  }
   evidence.sort((left, right) => left.start - right.start || left.end - right.end || left.category.localeCompare(right.category));
   const categories = new Set(evidence.map((item) => item.category));
-  const outcome = determineOutcome(categories, reasonCode);
-  const category = (outcome === 'MANUAL_REVIEW' ? evidence.find((item) => item.category !== 'new_connection') : null)?.category
+  const outcome = determineOutcome(categories, reasonCode, version);
+  const category = (outcome === 'MANUAL_REVIEW' ? evidence.find((item) => needsReview(item.category)) : null)?.category
+    ?? evidence.find(item => item.category === 'follow_up')?.category
     ?? evidence[0]?.category ?? null;
-  const explanation = outcome === 'WARNING'
-    ? 'Найдено упоминание жалобы: оператору следует прочитать комментарий, автоматический отказ не применяется.'
-    : outcome === 'MANUAL_REVIEW' && !reasonCode
-      ? 'Комментарий указывает на несбытовое обращение без структурированной причины; требуется ручная проверка.'
-      : outcome === 'MANUAL_REVIEW' && (reasonCode === 'relocation' || reasonCode === 'other')
-        ? 'Причина обращения требует ручного решения; автоматическая передача не запускается.'
-        : outcome === 'MANUAL_REVIEW'
-          ? 'Найдено противоречие между причиной обращения и комментарием; требуется ручная проверка без автоматической передачи.'
-          : evidence.length
-            ? 'Значимые фрагменты согласуются с причиной обращения; автоматический отказ не применяется.'
-            : 'Значимых сигналов в комментарии не найдено.';
-  return { version: LEAD_COMMENT_RULES_VERSION, outcome, category, evidence, explanation };
+  let explanation = evidence.length
+    ? 'Значимые фрагменты согласуются с причиной обращения, автоматический отказ не применяется.'
+    : 'Значимых сигналов в комментарии не найдено.';
+  if (category === 'customer_refusal') {
+    explanation = 'Клиент отменил это обращение или прямо попросил не звонить.';
+  } else if (outcome === 'WARNING') {
+    explanation = 'Найдено упоминание жалобы. Оператору следует прочитать комментарий.';
+  } else if (outcome === 'MANUAL_REVIEW') {
+    explanation = !reasonCode
+      ? 'Комментарий указывает на несбытовое обращение без структурированной причины. Требуется ручная проверка.'
+      : reasonCode === 'relocation' || reasonCode === 'other'
+        ? 'Причина обращения требует ручного решения, автоматическая передача не запускается.'
+        : 'Найдено противоречие между причиной обращения и комментарием. Требуется ручная проверка без автоматической передачи.';
+  }
+  return { version, outcome, category, evidence, explanation };
 }

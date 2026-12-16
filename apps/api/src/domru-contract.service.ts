@@ -5,6 +5,7 @@ import { defaultDomruProfileCatalog, type DomruAddressLocation } from './domru-p
 export interface ContractCheckResult {
   status: 'ACTIVE' | 'NOT_FOUND' | 'REGIONAL_NOT_FOUND' | 'ERROR' | 'NOT_CONFIGURED';
   active: boolean | null;
+  reason?: 'PROFILE_MISSING';
   response?: unknown;
   message?: string;
 }
@@ -50,7 +51,7 @@ export class DomruContractService {
     }
     const profile = defaultDomruProfileCatalog.resolve(location, { regionalFallback: true });
     if (!profile) {
-      return { status: 'NOT_CONFIGURED', active: null, message: 'Для адреса заявки не найден профиль проверки договора Дом.ру' };
+      return { status: 'NOT_CONFIGURED', active: null, reason: 'PROFILE_MISSING', message: 'Для адреса заявки не найден профиль проверки договора Дом.ру' };
     }
     const normalizedPhone = normalizePhone(phone);
     if (!/^79\d{9}$/u.test(normalizedPhone)) {

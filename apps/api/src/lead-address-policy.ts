@@ -11,7 +11,7 @@ export function isHouse(suggestion: DadataSuggestion | null): suggestion is Dada
     && ![data.flat, data.room, data.flat_fias_id, data.room_fias_id].some(value => String(value ?? '').trim());
 }
 
-function houseKey(cityId: string, objectType: string, suggestion: DadataSuggestion) {
+export function houseKey(cityId: string, objectType: string, suggestion: DadataSuggestion) {
   const field = (name: string) => normalizeAddress(String(suggestion.data[name] ?? ''));
   const location = field('house_fias_id') || field('street_fias_id') || normalizeAddress(suggestion.unrestricted_value);
   return digest('house-v1', cityId, objectType, location, field('house_type'), field('house'),

@@ -6,6 +6,7 @@ import type { CreateLeadDto } from './public.dto';
 import { LEAD_CONSENT_VERSION } from './lead-consent';
 import { classifyLeadReason } from './lead-reasons';
 import { normalizePhone } from './lead-utils';
+import { registerGroup } from './lead-group.service';
 import { analyzeLeadComment } from './lead-comment-analyzer';
 import { buildLeadAttribution } from './lead-attribution';
 import { configurationSnapshot, quoteFingerprint, quoteTariffConfiguration } from './tariff-configuration.service';
@@ -149,6 +150,11 @@ export async function createVerifiedLead(prisma: PrismaService, b: CreateLeadDto
   const analysis = analyzeLeadComment(b.comment, b.reasonCode);
   try {
     return await prisma.$transaction(async tx => {
+      const group = await registerGroup(tx, {
+        siteId: site.id, cityId: city.id, city, phone, launchWindow: 'PRELAUNCH', addressCheck,
+        comment: b.comment ?? null, commentAnalysisCategory: analysis?.category ?? null,
+        configurationSnapshot: configuration, interestSnapshot: interest,
+      });
       checkProof();
       const row = await tx.lead.create({ data: {
         siteId: site.id, cityId: city.id, pageId: page?.id, tariffId, configurationSnapshot: configuration,
@@ -165,11 +171,12 @@ export async function createVerifiedLead(prisma: PrismaService, b: CreateLeadDto
           ...(type === 'movix' ? { movixInterest: { version: 1, ...interest } } : {}),
           ...(type === 'callback_tariff' ? { callbackInterest: { version: 1, tariffName: interest!.tariffName, cityName: interest!.offerCity } } : {}),
         } as Prisma.InputJsonObject,
-        processingStatus: 'DECISION_PENDING', phoneCheckStatus: 'PENDING', deliveryKey: randomUUID(),
+        ...group, phoneCheckStatus: group.groupEndedAt ? 'SKIPPED' : 'PENDING', deliveryKey: randomUUID(),
         apiResult: { status: addressCheck.status, response: addressCheck.response } as Prisma.InputJsonObject,
       } });
-      await tx.leadDecisionEvent.create({ data: { leadId: row.id, type: 'INTAKE', outcome: 'DECISION_PENDING',
-        toStatus: 'DECISION_PENDING', ruleVersion: 2, decisionSource: 'WEB', reasonCode: reason.code } });
+      await tx.leadDecisionEvent.create({ data: { leadId: row.id, type: 'INTAKE', outcome: group.processingStatus,
+        evidence: { groupVersion: group.groupVersion, groupOutcome: group.groupOutcome },
+        toStatus: group.processingStatus, ruleVersion: 2, decisionSource: 'WEB', reasonCode: reason.code } });
       return receipt(row);
     });
   } catch (error) {

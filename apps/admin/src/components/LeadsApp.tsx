@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import { Ban, CheckCircle2, CircleAlert, Download, Inbox, RefreshCw, Search, SlidersHorizontal, TriangleAlert, X } from "lucide-react"
 import { Dialog, Heading, Modal, ModalOverlay } from "react-aria-components"
-import { outcomeLabels, outcomeReasonLabels, stageLabels, deliveryLabels } from "../../../api/src/lead-journal-labels"
+import { outcomeLabels, outcomeReasonLabels, stageLabels, deliveryLabels, decisionLabels, typeLabels, checkLabels } from "../../../api/src/lead-journal-labels"
 import { AdminApiError, requestJson, requestSession } from "../lib/admin-api.mjs"
 import { statusPresentation, type StatusKind } from "../lib/status-presentation.mjs"
 import { AdminShell } from "./AdminShell"
@@ -35,7 +35,7 @@ interface ConfigurationSnapshot {
 }
 interface LeadHistory { id: string; fromStatus?: LeadStatus; toStatus: LeadStatus; comment?: string; actorId?: string; createdAt: string }
 interface DeliveryAttempt { id: string; attemptNumber: number; channel: string; status: string; error?: string; nextAttemptAt?: string; createdAt: string }
-interface LeadDecisionEvent { id: string; type: string; outcome: string; attemptNumber?: number | null; actorId?: string | null; evidence?: Record<string, unknown> | null; createdAt: string }
+interface LeadDecisionEvent { decisionSource?:string|null; id: string; type: string; outcome: string; attemptNumber?: number | null; actorId?: string | null; evidence?: Record<string, unknown> | null; createdAt: string }
 interface LeadNotification { id: string; status: string; attempts: number; maxAttempts: number; transport?: string; errorCode?: string; httpStatus?: number; providerMessageId?: string; updatedAt: string }
 interface ActivityEvent { id: string; type: string; createdAt: string }
 interface LeadReasonOption { code: string; label: string; route: "SALES" | "NON_SALES" | "MANUAL"; version: number }
@@ -85,10 +85,15 @@ interface LeadSummary {
   duplicateReason?: string
 }
 interface LeadDetail extends LeadSummary {
+  operatorReview?:OperatorCard|null
+  intakeType?:string
+  placement?:string
+  interestSnapshot?:Interest
   attributionSnapshot?: AttributionSnapshot | null
   actions: {canSend:boolean;canRecheck:boolean;canResolve:boolean;requiresBasis:boolean;restriction:string|null}
   subscriberCheck: {status:string;message?:string|null;checkedAt:string|null;contactCount?:number|null;contracts?:{maskedId:string;addresses:string[]}[]}
-  sourceLead: {id:string; phone:string; address:string|null; updatedAt:string; createdAt:string; processingStatus:string;externalLeadId:string|null}|null
+  delivery?:string
+  sourceLead: {delivery?:string;deliveryConfirmedAt?:string|null;id:string; phone:string; address:string|null; updatedAt:string; createdAt:string; processingStatus:string;externalLeadId:string|null}|null
   reviewResolution:string|null
   reviewResolvedAt:string|null
   addressCheck?: { status: string; address: string; createdAt: string }
@@ -125,7 +130,7 @@ const reviewLabels: Record<ReviewOutcome, string> = {
 }
 
 interface LeadPage {
-  items: {id:string; phone:string;address:string|null;createdAt:string;processingStatus:string;outcome:string;outcomeReason:string;delivery:string;notificationFailed:boolean;externalLeadId:string|null;reviewResolution:string|null}[]
+  items: {checkResult:string;reviewResolvedAt:string|null;nextAt:string|null;groupOutcome:string|null;id:string; phone:string;address:string|null;createdAt:string;processingStatus:string;outcome:string;outcomeReason:string;delivery:string;notificationFailed:boolean;externalLeadId:string|null;reviewResolution:string|null}[]
   pageInfo: { limit: number; total: number; hasNextPage: boolean; nextCursor: string | null }
   periodSummary:{received:number; counts:Record<string,number>; byReason:Record<string,number>;notificationFailed:number}
 }
@@ -140,6 +145,238 @@ type DetailState =
   | { status: "loading" }
   | { status: "error"; message: string }
   | { status: "ready"; lead: LeadDetail }
+
+interface OperatorCard {
+  attempts?: number
+  retryAt?: string | null
+  channelMode?: string
+  profileCount?: number
+  version: string
+  commands: string[]
+  outcome: string
+  reasons: string[]
+  count: number
+  nextAt: string | null
+  firstAt: string
+  lastAt: string
+  changed: string[]
+  omitted: string[]
+  previousComment?: string
+  previousInterest?: Interest
+  previousConfiguration?: ConfigurationSnapshot
+  manualAttemptAt?: string
+}
+interface Interest {
+  tariffName?: string
+  modelName?: string
+  offerCity?: string
+  connectionCity?: string
+}
+const workflowNames: Record<string, string> = {
+  pending: "Проверяем заявку",
+  waiting: "Ждём результата первой заявки",
+  duplicate: "Повтор без передачи",
+  review: "Требуется решение",
+  ready: "Ожидает передачи",
+  sending: "Идёт передача",
+  delivered: "Принята Тарифником",
+  customer_refusal: "Клиент отменил обращение",
+  inherited: "Повтор после блокировки",
+  unconfirmed: "Передача не подтверждена",
+  closed: "Завершена без передачи",
+  reconcile: "Сверьте передачу в Тарифнике",
+  invalid_phone: "Телефон не подтверждён",
+  active_contract: "Действующий договор",
+  no_coverage: "Нет покрытия",
+}
+const reasonNames: Record<string, string> = {
+  comment: "Проверьте текст обращения",
+  changed: "Изменились условия",
+  closed: "Прошлую заявку закрыли без передачи",
+  unconfirmed: "Предыдущая передача не подтверждена",
+  follow_up: "Клиент не дождался звонка",
+  regional_not_found: "Использован резервный профиль",
+  missing_profile: "Нет профиля для проверки договора",
+  contract_failed: "Сбой проверки договора",
+  phone_failed: "Сбой проверки телефона",
+  house_failed: "Не удалось проверить дом",
+  address_refused: "Тарифник отклонил адрес",
+  review: "Партнёр отклонил данные",
+  config: "Проблема настройки интеграции",
+  missing_context: "Не хватает данных обращения",
+  comment_length: "Превышен размер описания",
+  coverage: "Проверьте покрытие дома",
+  address: "Тарифник отклонил адрес",
+  unknown: "Нет подтверждения приёма",
+  transient: "Временный сбой",
+  offline: "Нет соединения",
+  phone_pending: "Ожидание проверки телефона",
+  contract_pending: "Ожидание проверки договора",
+}
+const fieldNames: Record<string, string> = {
+  houseKey: "дом",
+  tariff: "тариф",
+  equipment: "оборудование",
+  services: "услуги",
+  comment: "вопрос",
+}
+function selectionText(interest?: Interest, config?: ConfigurationSnapshot) {
+  return [
+    interest?.modelName,
+    interest?.tariffName,
+    interest?.offerCity,
+    config?.tariff?.name,
+    ...(config?.components || []).map((c) => [c.title, c.methodTitle].filter(Boolean).join(" · ")),
+  ]
+    .filter(Boolean)
+    .join(", ")
+}
+
+function OperatorActions({
+  lead,
+  card,
+  busy,
+  submit,
+  dirty,
+}: {
+  lead: LeadDetail
+  card: OperatorCard
+  busy: boolean
+  submit: (path: string, body: Record<string, unknown>) => Promise<void>
+  dirty: { current: boolean }
+}) {
+  const [choice, choose] = useState<{ command: string; key: string } | null>(null)
+  const [externalId, setExternalId] = useState("")
+  const [received, setReceived] = useState("")
+  const [ack, setAck] = useState(false)
+  const reason = card.reasons.map((r) => reasonNames[r]).filter(Boolean)
+  const context = selectionText(lead.interestSnapshot, lead.configurationSnapshot ?? undefined)
+  const previous = selectionText(card.previousInterest, card.previousConfiguration)
+  const command = choice?.command
+  const confirm = command === "confirm_delivery"
+  const title = (s: string) =>
+    s === "confirm_delivery"
+      ? "Подтвердить передачу"
+      : s === "close_unknown"
+        ? "Завершить без подтверждения"
+        : decisionLabels[s]
+  function reset() {
+    choose(null)
+    setReceived("")
+    setExternalId("")
+    setAck(false)
+    dirty.current = false
+  }
+  return (
+    <div className="grid gap-2 text-sm [overflow-wrap:anywhere]">
+      <p>
+        {typeLabels[lead.intakeType ?? ""]}{" "}
+        {lead.placement &&
+          "· " +
+            (({ inline: "На странице", modal: "В окне" } as Record<string, string>)[lead.placement] ||
+              lead.placement)}{" "}
+        {context && "· " + context}
+      </p>
+      {lead.interestSnapshot?.connectionCity &&
+        lead.interestSnapshot.connectionCity !== lead.interestSnapshot.offerCity && (
+          <p>Город подключения · {lead.interestSnapshot.connectionCity}</p>
+        )}
+      {lead.comment && <p className="whitespace-pre-wrap">{lead.comment}</p>}
+      {reason.length > 0 && <p className="font-medium">{reason.join(" · ")}</p>}
+      {card.count > 1 && (
+        <p>
+          Обращений · {card.count}. Первое {dateFormatter.format(new Date(card.firstAt))}, последнее{" "}
+          {dateFormatter.format(new Date(card.lastAt))}
+        </p>
+      )}
+      {card.changed.length > 0 && <p>Изменено · {card.changed.map((k) => fieldNames[k]).join(", ")}</p>}
+      {card.omitted.length > 0 && <p>Больше не указано · {card.omitted.map((k) => fieldNames[k]).join(", ")}</p>}
+      {previous && <p>Ранее выбрано · {previous}</p>}
+      {card.previousComment && <p>Предыдущий вопрос · {card.previousComment}</p>}
+      {card.profileCount && card.profileCount > 1 ? (
+        <p>Без этого профиля ожидают проверки · {card.profileCount}</p>
+      ) : null}
+      {card.channelMode === "config" && <p>Передача приостановлена до исправления ключа или кампании.</p>}
+      {card.channelMode === "paused" && <p>Передача приостановлена. Ожидается проверка канала.</p>}
+      {!!card.attempts && <p>Попыток передачи · {card.attempts}</p>}
+      {card.retryAt && <p>Повтор вручную доступен с {dateFormatter.format(new Date(card.retryAt))}</p>}
+      {card.nextAt && <p>Следующий шаг · {dateFormatter.format(new Date(card.nextAt))}</p>}
+      {card.manualAttemptAt && <p>Последняя ручная попытка · {dateFormatter.format(new Date(card.manualAttemptAt))}</p>}
+      {choice ? (
+        <form
+          className="grid gap-3 rounded-lg border bg-card p-3"
+          onSubmit={(e) => {
+            e.preventDefault()
+            void submit("operator-review", {
+              ...choice,
+              version: card.version,
+              confirmed: true,
+              ...(confirm ? { externalId: externalId.trim() } : {}),
+              ...(confirm && received ? { acceptedAt: new Date(received + ":00+03:00").toISOString() } : {}),
+              ...(ack ? { acknowledgeDuplicate: true } : {}),
+            })
+          }}
+        >
+          <p className="font-medium">{title(choice.command)}?</p>
+          {confirm && (
+            <label>
+              ID обращения в Тарифнике
+              <Input
+                required
+                value={externalId}
+                onChange={(e) => {
+                  setExternalId(e.target.value)
+                  setAck(false)
+                }}
+              />
+            </label>
+          )}
+          {confirm && (
+            <label>
+              Когда приняли в Тарифнике (МСК, если известно)
+              <Input type="datetime-local" value={received} onChange={(e) => setReceived(e.target.value)} />
+            </label>
+          )}
+          {command === "approve_exception" && (
+            <p>Основной профиль не подтвердил отсутствие договора. Исключение действует только для этой заявки.</p>
+          )}
+          {command === "retry_delivery" && <p>Тарифник мог уже принять заявку. Повтор создаст ещё одну попытку.</p>}
+          {(confirm || command === "retry_delivery") && (
+            <label className="flex items-start gap-2">
+              <input type="checkbox" required={!confirm} checked={ack} onChange={(e) => setAck(e.target.checked)} />
+              {confirm ? "Если этот ID уже есть у того же номера, подтверждаю совпадение" : "Понимаю риск дубля"}
+            </label>
+          )}
+          <div className="flex flex-wrap gap-2">
+            <Button type="submit" disabled={busy}>
+              Подтвердить действие
+            </Button>
+            <Button type="button" variant="outline" disabled={busy} onClick={reset}>
+              Назад
+            </Button>
+          </div>
+        </form>
+      ) : (
+        <div className="flex flex-wrap gap-2">
+          {card.commands.map((c) => (
+            <Button
+              className="min-h-11 h-auto whitespace-normal"
+              key={c}
+              variant={c === "finish" || c === "close_unknown" ? "outline" : "default"}
+              disabled={busy || (c === "retry_delivery" && !!card.retryAt && Date.parse(card.retryAt) > Date.now())}
+              onClick={() => {
+                dirty.current = true
+                choose({ command: c, key: crypto.randomUUID() })
+              }}
+            >
+              {title(c)}
+            </Button>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
 
 const metrics = [
   { key: "", label: "Поступило", icon: Inbox, tone: "bg-slate-100 text-slate-600" },
@@ -158,8 +395,8 @@ function JournalStatus({ tone, children }: { tone: string; children: ReactNode }
     accepted: "bg-emerald-50 text-emerald-800", review: "bg-amber-50 text-amber-900",
     processing: "bg-blue-50 text-blue-800", blocked: "bg-rose-50 text-rose-900",
   }
-  return <span className={`inline-flex max-w-full items-baseline gap-1.5 rounded-md px-2 py-1 text-[12px] leading-4 font-medium ${colors[tone] || "bg-muted text-secondary-foreground"}`}>
-    <span aria-hidden="true" className="size-1.5 shrink-0 self-center rounded-full bg-current" />{children}
+  return <span className={`inline-flex max-w-full items-baseline gap-1.5 rounded-md px-1 py-1 sm:px-2 text-[12px] leading-4 font-medium ${colors[tone] || "bg-muted text-secondary-foreground"}`}>
+    <span aria-hidden="true" className="hidden size-1.5 shrink-0 self-center rounded-full bg-current sm:block" /><span className="min-w-0 whitespace-normal [overflow-wrap:anywhere]">{children}</span>
   </span>
 }
 
@@ -184,7 +421,14 @@ function reasonRouteExplanation(route: string | null | undefined, version: numbe
   return "Историческая заявка без снимка причины."
 }
 
+const eventNames:Record<string,string>={
+  OWNER_DECISION:"Решение оператора",TRANSFER:"Передача в Тарифник",RECEIPT_CONFLICT:"Требуется сверка двух ID",
+  GROUP_RESULT:"Итог обращения",GROUP_RELEASE:"Проверка повтора",CHANNEL:"Канал передачи",
+  PROFILE_RESOLVED:"Восстановлен профиль",QUEUE_AGE:"Повторная проверка из-за задержки",
+  PHONE_CACHE:"Сохранённая проверка телефона",CONTRACT_CHECK:"Проверка договора",HOUSE_RECHECK:"Проверка дома",
+}
 function decisionEventTitle(event: LeadDecisionEvent) {
+  if(eventNames[event.type])return eventNames[event.type]
   if(event.type==="MANUAL_REVIEW") return ({recheck:"Повторная проверка дубля",send:"Ручная отправка в Tarifnik",resolve:"Завершено без передачи"} as Record<string,string>)[event.outcome]||"Ручной разбор"
   if (event.type === "DELIVERY_RECONCILIATION") return "Сверка доставки · " + (reviewLabels[event.outcome as ReviewOutcome] ?? "Результат не распознан")
   if (event.type === "PHONE_CHECK") return `Проверка телефона · попытка ${event.attemptNumber ?? "—"}`
@@ -196,6 +440,18 @@ function decisionEventTitle(event: LeadDecisionEvent) {
 }
 
 function decisionEventExplanation(event: LeadDecisionEvent) {
+  if(event.type==="RECEIPT_CONFLICT")return "Сохранён "+event.evidence?.previousId+" · Получен "+event.evidence?.receivedId
+  if(event.type==="OWNER_DECISION")return decisionLabels[event.outcome]+" · "+(event.decisionSource==="TELEGRAM"?"Telegram":"Админка")
+  const outcomes:Record<string,string>={
+    valid:"Телефон подтверждён",invalid:"Номер не подтверждён",failed:"Проверка не удалась",available:"Подключение доступно",
+    unavailable:"Нет покрытия",not_found:"Договор не найден",active:"Действующий договор",accepted:"Приём подтверждён",
+    unknown:"Нет подтверждения приёма",limited:"Превышен лимит запросов",offline:"Соединение не установлено",
+    transient:"Временный сбой",address:"Отклонён адрес",config:"Ошибка настройки",PAUSED:"Передача приостановлена",
+    RESUMED:"Передача возобновлена",RECHECK:"Запущена проверка",HOUSE_CONTRACT:"Дом и договор",FULL_RECHECK:"Все проверки",
+    wait:"Ожидание",deliver:"Передача разрешена",stop:"Обработка остановлена",first:"Новое обращение",
+  }
+  if(eventNames[event.type] || (event.type==="ROUTE_DECISION" && outcomes[event.outcome]) ||
+    (event.type==="PHONE_CHECK" && outcomes[event.outcome]))return outcomes[event.outcome]||workflowNames[event.outcome]||reasonNames[event.outcome]||"Результат сохранён"
   if(event.type==="MANUAL_REVIEW")return typeof event.evidence?.reason==="string" ? event.evidence.reason : "Решение владельца"
   const evidence = event.evidence || {}
   if (event.type === "DELIVERY_RECONCILIATION") {
@@ -229,6 +485,12 @@ const commentCategoryLabels: Record<string, string> = {
   complaint: "Жалоба или претензия",
   relocation: "Переезд",
   new_connection: "Новое подключение",
+  support: "Обслуживание действующего договора",
+  ambiguous: "Нужно уточнить смысл обращения",
+  follow_up: "Клиент ожидает повторного звонка",
+  timing: "Ограничение времени звонка",
+  formal: "Формальная реплика",
+  customer_refusal: "Клиент отменил обращение или просит не звонить",
 }
 
 function isCommentEvidence(value: unknown): value is CommentEvidence {
@@ -356,7 +618,8 @@ export function LeadsApp({ apiUrl }: { apiUrl: string }) {
 
   // Keep the result of an asynchronous check visible while its card is open.
   const processingLead = detail.status === "ready" &&
-    ["DECISION_PENDING", "DECISION_RUNNING", "PHONE_CHECK_RETRY", "PENDING"].includes(detail.lead.processingStatus)
+    (["DECISION_PENDING", "DECISION_RUNNING", "PHONE_CHECK_RETRY", "PENDING"].includes(detail.lead.processingStatus) ||
+      Boolean(detail.lead.operatorReview?.commands.length))
     ? detail.lead : null
   useEffect(() => {
     if (!processingLead || busy) return
@@ -368,7 +631,7 @@ export function LeadsApp({ apiUrl }: { apiUrl: string }) {
       try {
         if (!dirty.current && document.visibilityState === "visible") {
           const updated = await requestJson<LeadDetail>(apiUrl, "/crm/leads/" + encodeURIComponent(id) + "/journal")
-          if (current() && !dirty.current && updated.updatedAt !== processingLead?.updatedAt) {
+          if (current() && !dirty.current && (updated.updatedAt !== processingLead?.updatedAt || JSON.stringify(updated.operatorReview)!==JSON.stringify(processingLead?.operatorReview))) {
             setDetail({ status: "ready", lead: updated })
             setListRevision((v) => v + 1)
             return
@@ -755,12 +1018,15 @@ export function LeadsApp({ apiUrl }: { apiUrl: string }) {
                 <AlertDescription>{listError}</AlertDescription>
               </Alert>
             )}
+            <Button variant="outline" className="mx-3 my-2 sm:hidden" onClick={()=>{setSort(sort==="desc"?"asc":"desc");setCursorStack([""])}}>
+              {sort==="desc"?"Сначала новые":"Сначала старые"} ↕
+            </Button>
             <div aria-busy={listBusy}>
               {leadPage.items.length ? (
                 <Table className="w-full table-fixed text-sm [&_td]:px-2 [&_td]:py-3 [&_th]:px-2 sm:[&_td]:px-4 sm:[&_th]:px-4">
                   <TableHeader className="bg-muted/55">
                     <TableRow>
-                      <TableHead className="hidden w-[13%] sm:table-cell" aria-sort={sort === "desc" ? "descending" : "ascending"}>
+                      <TableHead className="hidden w-[18%] sm:table-cell lg:w-[13%]" aria-sort={sort === "desc" ? "descending" : "ascending"}>
                         <button
                           onClick={() => {
                             setSort(sort === "desc" ? "asc" : "desc")
@@ -771,9 +1037,9 @@ export function LeadsApp({ apiUrl }: { apiUrl: string }) {
                         </button>
                       </TableHead>
                       <TableHead className="w-[36%] sm:w-[24%] md:w-[20%]">Телефон</TableHead>
-                      <TableHead className="hidden w-[23%] md:table-cell">Адрес подключения</TableHead>
+                      <TableHead className="hidden w-[23%] whitespace-normal md:table-cell">Адрес подключения</TableHead>
                       <TableHead>Проверки</TableHead>
-                      <TableHead>Доставка<span className="hidden sm:inline"> в Tarifnik</span></TableHead>
+                      <TableHead className="whitespace-normal">Доставка<span className="hidden lg:inline"> в Tarifnik</span></TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -792,26 +1058,30 @@ export function LeadsApp({ apiUrl }: { apiUrl: string }) {
                             }}
                           >
                             {phoneLabel(item.phone)}
+                            <small className="block text-xs tabular-nums sm:hidden">{dateFormatter.format(new Date(item.createdAt))}</small>
                           </button>
-                          <small className="block text-xs leading-4 whitespace-normal text-muted-foreground md:hidden">{item.address}</small>
+                          <small className="line-clamp-2 text-xs leading-4 whitespace-normal text-muted-foreground [overflow-wrap:anywhere] md:hidden">{item.address}</small>
                         </TableCell>
-                        <TableCell className="hidden whitespace-normal md:table-cell">
+                        <TableCell className="hidden whitespace-normal [overflow-wrap:anywhere] md:table-cell">
                           {item.address || "Не указан"}
                         </TableCell>
                         <TableCell className="whitespace-normal">
                           <JournalStatus tone={item.processingStatus === "AWAITING_MANUAL_SEND" ? "accepted" : item.outcome}>
-                            {item.processingStatus === "AWAITING_MANUAL_SEND" || item.outcome === "accepted" ? "Пройдены" :
+                            {(item.reviewResolvedAt || item.checkResult==="passed" || (item.outcome==="review" && item.checkResult!=="missing")) && checkLabels[item.checkResult] ? checkLabels[item.checkResult] :
+                              item.processingStatus === "AWAITING_MANUAL_SEND" || item.outcome === "accepted" ? "Пройдены" :
                               ({ blocked: "Остановлена", review: "Нужна проверка", processing: "В процессе", resolved: "Разобрано" } as Record<string,string>)[item.outcome]}
                           </JournalStatus>
                           {item.outcome === "blocked" || item.outcome === "review" ? <small className="mt-1 block leading-4 text-muted-foreground">{outcomeReasonLabels[item.outcomeReason]}</small> : null}
                         </TableCell>
                         <TableCell className="whitespace-normal">
                           <JournalStatus tone={item.delivery === "accepted" ? "accepted" : item.delivery === "unknown" || item.outcomeReason === "awaiting_send" ? "review" : "neutral"}>
-                            {item.outcome === "resolved" ? "Без передачи" : item.outcomeReason === "awaiting_send" ? "Ожидает решения" : deliveryLabels[item.delivery]}
+                            {item.delivery==="unknown" ? <><span className="sm:hidden">Нет данных о приёме</span><span className="hidden sm:inline">{deliveryLabels.unknown}</span></> : item.outcome === "resolved" ? "Без передачи" : item.outcomeReason === "awaiting_send" ? "Ожидает решения" : item.delivery==="not_sent" ? <><span className="sm:hidden">Не ушла</span><span className="hidden sm:inline">{deliveryLabels[item.delivery]}</span></> : deliveryLabels[item.delivery]}
                           </JournalStatus>
-                          <small className="block text-muted-foreground">
-                            {item.reviewResolution || [item.externalLeadId,item.outcome==="accepted"?outcomeReasonLabels[item.outcomeReason]:""].filter(Boolean).join(" · ")}
+                          <small className="block text-muted-foreground [overflow-wrap:anywhere]">
+                            {decisionLabels[item.reviewResolution??""] || item.reviewResolution || [item.externalLeadId,item.outcome==="accepted"?outcomeReasonLabels[item.outcomeReason]:""].filter(Boolean).join(" · ")}
                           </small>
+                          {item.nextAt && item.outcome==="processing" && <small className="block whitespace-normal">Далее · {dateFormatter.format(new Date(item.nextAt))}</small>}
+                          {item.reviewResolvedAt && <small className="block whitespace-normal">{dateFormatter.format(new Date(item.reviewResolvedAt))}</small>}
                           {item.notificationFailed && <small className="block">Сбой оповещения</small>}
                         </TableCell>
                       </TableRow>
@@ -870,7 +1140,7 @@ export function LeadsApp({ apiUrl }: { apiUrl: string }) {
                     <X />
                   </Button>
                 </header>
-                <nav aria-label="Разделы заявки" className="flex shrink-0 gap-1 overflow-x-auto border-b px-3 py-1.5 sm:px-6">
+                <nav aria-label="Разделы заявки" className="flex shrink-0 gap-0 overflow-x-auto border-b px-1 py-1.5 sm:gap-1 sm:px-6 max-sm:[&_button]:px-1.5">
                   {["Обработка", "Обращение", "Сессия", "История"].map((t) => (
                     <Button
                       key={t}
@@ -917,17 +1187,21 @@ export function LeadsApp({ apiUrl }: { apiUrl: string }) {
                   {lead && tab === "Обработка" && (
                     <section className={`mb-4 grid gap-2 rounded-xl border p-4 ${lead.processingStatus === "DUPLICATE_SUPPRESSED" || lead.processingStatus === "AWAITING_MANUAL_SEND" ? "border-amber-200 bg-amber-50/60" : "border-slate-200 bg-slate-50"}`}>
                       <h2 className="font-semibold">
-                        {lead.reviewResolvedAt
+                        {lead.operatorReview ? workflowNames[lead.operatorReview.outcome] : lead.reviewResolvedAt
                           ? "Разобрано без передачи"
                           : lead.processingStatus === "AWAITING_MANUAL_SEND"
                             ? "Проверки пройдены · ожидает вашего решения"
                             : presentationText("leadProcessingStatus", lead.processingStatus)}
                       </h2>
+                      {lead.delivery && <p className="text-sm">Доставка этой заявки · {deliveryLabels[lead.delivery]}</p>}
                       {lead.reviewResolvedAt && (
                         <p>
-                          {lead.reviewResolution} · {dateFormatter.format(new Date(lead.reviewResolvedAt))}
+                          {decisionLabels[lead.reviewResolution??""]||lead.reviewResolution} · {dateFormatter.format(new Date(lead.reviewResolvedAt))}
                         </p>
                       )}
+                      {lead.decisionEvents.filter(e=>e.type==="RECEIPT_CONFLICT").map(event=><Alert key={event.id} variant="destructive">
+                        <AlertTitle>Сверьте ID в Тарифнике</AlertTitle><AlertDescription className="break-all">{decisionEventExplanation(event)}</AlertDescription>
+                      </Alert>)}
                       {lead.duplicateReason && (
                         <p>
                           {lead.duplicateReason === "phone_24h"
@@ -945,7 +1219,10 @@ export function LeadsApp({ apiUrl }: { apiUrl: string }) {
                           </p>
                           <p>
                             {presentationText("leadProcessingStatus", lead.sourceLead.processingStatus)}{" "}
-                            {lead.sourceLead.externalLeadId && "· № " + lead.sourceLead.externalLeadId}
+                            </p>
+                          <p className="[overflow-wrap:anywhere]">Доставка исходной заявки · {deliveryLabels[lead.sourceLead.delivery??""]||"Нет подтверждения"}
+                            {lead.sourceLead.delivery==="accepted" && lead.sourceLead.deliveryConfirmedAt && " · "+dateFormatter.format(new Date(lead.sourceLead.deliveryConfirmedAt))}
+                            {lead.sourceLead.delivery==="accepted" && lead.sourceLead.externalLeadId && "· № " + lead.sourceLead.externalLeadId}
                           </p>
                           <Button
                             variant="link"
@@ -961,8 +1238,8 @@ export function LeadsApp({ apiUrl }: { apiUrl: string }) {
                           </Button>
                         </div>
                       )}
-                      {lead.actions.restriction && <p className="text-sm">{lead.actions.restriction}</p>}
-                      {!intent ? (
+                      {!lead.operatorReview && lead.actions.restriction && <p className="text-sm">{lead.actions.restriction}</p>}
+                      {lead.operatorReview ? <OperatorActions key={lead.operatorReview.version} lead={lead} card={lead.operatorReview} busy={!!busy} submit={command} dirty={dirty} /> : !intent ? (
                         <div className="flex flex-wrap gap-2">
                           {lead.actions.canRecheck &&
                             actionButton("Проверить заново", "duplicate-review/recheck", lead.actions.requiresBasis)}
@@ -1130,8 +1407,8 @@ function LeadDetailCard({ tab, detail, busy, deliveryRetryBusy, notificationRetr
   const rubles = (amount: number) => `${new Intl.NumberFormat("ru-RU").format(amount)} ₽`
   const addressStatus = lead.addressCheck?.status
   const contractStatus=lead.subscriberCheck.status
-  const canRetryPhoneCheck = lead.processingStatus === "PHONE_CHECK_FAILED" && lead.phoneCheckStatus === "FAILED" && lead.phoneCheckQc == null
-  const canReanalyzeComment = Boolean(lead.comment) && (lead.commentAnalysisVersion ?? 0) < lead.commentAnalysisLatestVersion
+  const canRetryPhoneCheck = !lead.operatorReview && lead.processingStatus === "PHONE_CHECK_FAILED" && lead.phoneCheckStatus === "FAILED" && lead.phoneCheckQc == null
+  const canReanalyzeComment = !lead.operatorReview && Boolean(lead.comment) && (lead.commentAnalysisVersion ?? 0) < lead.commentAnalysisLatestVersion
   const canRetryNotification = lead.notification?.status === "FAILED"
   const externalLead = lead.externalLeadId
     ? `${lead.externalLeadId} · ${presentationText("externalLeadStatus", lead.externalStatus, "Статус Tarifnik не распознан")}`
@@ -1140,7 +1417,7 @@ function LeadDetailCard({ tab, detail, busy, deliveryRetryBusy, notificationRetr
   return <Card className="gap-0 rounded-none bg-transparent py-0 ring-0">
     <CardContent className="flex flex-col gap-5 px-0">
       {tab==="Обработка"&&<>
-      <section className="flex flex-col gap-3"><h2 className="font-heading text-sm font-medium">Проверки и доставка</h2><dl className="grid gap-2 text-sm"><DetailRow label="Обработка" value={<StatusBadge kind="leadProcessingStatus" value={lead.processingStatus} />} description={processingPresentation.description} /><DetailRow label="Проверка адреса" value={presentationText("addressCheckStatus", addressStatus, "Результат проверки адреса отсутствует")} />{lead.addressCheck?.address && <DetailRow label="Проверенный адрес" value={lead.addressCheck.address} />}<DetailRow label="Статус договора" value={presentationText("contractStatus", contractStatus, "Результат проверки договора отсутствует")} /><DetailRow label="Внешняя заявка" value={externalLead} /></dl><DeliveryReviewForm key={lead.id + lead.updatedAt} review={lead.deliveryReview} busy={busy} saving={deliveryRetryBusy} onSave={onRetryDelivery} />{lead.duplicateOf ? <Alert><CircleAlert /><AlertTitle>Повторная заявка {lead.duplicateOf.id}</AlertTitle><AlertDescription>{statusPresentation("duplicateReason", lead.duplicateReason).description}</AlertDescription></Alert> : null}</section>
+      <section className="flex flex-col gap-3"><h2 className="font-heading text-sm font-medium">Проверки и доставка</h2><dl className="grid gap-2 text-sm"><DetailRow label="Обработка" value={<StatusBadge kind="leadProcessingStatus" value={lead.processingStatus} />} description={processingPresentation.description} /><DetailRow label="Проверка адреса" value={presentationText("addressCheckStatus", addressStatus, "Результат проверки адреса отсутствует")} />{lead.addressCheck?.address && <DetailRow label="Проверенный адрес" value={lead.addressCheck.address} />}<DetailRow label="Статус договора" value={presentationText("contractStatus", contractStatus, "Результат проверки договора отсутствует")} /><DetailRow label="Внешняя заявка" value={externalLead} /></dl>{!lead.operatorReview && <DeliveryReviewForm key={lead.id + lead.updatedAt} review={lead.deliveryReview} busy={busy} saving={deliveryRetryBusy} onSave={onRetryDelivery} />}{lead.duplicateOf ? <Alert><CircleAlert /><AlertTitle>Повторная заявка {lead.duplicateOf.id}</AlertTitle><AlertDescription>{statusPresentation("duplicateReason", lead.duplicateReason).description}</AlertDescription></Alert> : null}</section>
       <details className="rounded-md border p-3"><summary className="cursor-pointer font-medium">Проверка телефона · {presentationText("phoneCheckStatus",lead.phoneCheckStatus,"Нет данных")}</summary><div className="mt-3 space-y-3"><dl className="grid gap-2 text-sm"><DetailRow label="Статус" value={lead.phoneCheckStatus ? <StatusBadge kind="phoneCheckStatus" value={lead.phoneCheckStatus} /> : "Для исторической заявки не проводилась"} /><DetailRow label="Телефон из формы" value={lead.phone} /><DetailRow label="Телефон после проверки" value={lead.phoneCheckNormalized} /><DetailRow label="Код качества DaData" value={lead.phoneCheckQc == null ? undefined : String(lead.phoneCheckQc)} /><DetailRow label="Попытка" value={lead.phoneCheckAttempt == null ? undefined : String(lead.phoneCheckAttempt)} /><DetailRow label="Результат получен" value={lead.phoneCheckCheckedAt ? dateFormatter.format(new Date(lead.phoneCheckCheckedAt)) : undefined} /><DetailRow label="Источник" value={lead.phoneCheckSource === "CACHE" ? "Результат предыдущей проверки за 24 часа" : lead.phoneCheckSource === "API" ? "DaData Phone" : undefined} /><DetailRow label="Следующая попытка" value={lead.phoneCheckNextAttemptAt ? dateFormatter.format(new Date(lead.phoneCheckNextAttemptAt)) : undefined} /><DetailRow label="Технический код" value={lead.phoneCheckErrorCode} /></dl>{canRetryPhoneCheck ? <Button variant="outline" disabled={busy} onClick={() => void onRetryPhoneCheck()}><RefreshCw data-icon="inline-start" />{phoneRetryBusy ? "Ставим в очередь…" : "Повторить проверку телефона"}</Button> : null}</div></details>
       <section><h2 className="font-heading text-sm font-medium">Проверка абонента и решение</h2><dl className="mt-2 grid gap-2 text-sm"><DetailRow label="Ответ Дом.ру" description={lead.subscriberCheck.message||undefined} value={presentationText("contractStatus",contractStatus,"Сохранённого результата нет")}/>{lead.subscriberCheck.checkedAt&&<DetailRow label="Проверено, МСК" value={dateFormatter.format(new Date(lead.subscriberCheck.checkedAt))}/>} {lead.subscriberCheck.contactCount!=null&&<DetailRow label="Контактных записей" value={String(lead.subscriberCheck.contactCount)}/>}</dl>{lead.subscriberCheck.contracts?.map((c,i)=><dl key={i} className="mt-2 grid gap-2 rounded-md border p-3 text-sm"><DetailRow label="Договор" value={c.maskedId}/><DetailRow label="Адрес по данным Дом.ру" value={c.addresses.join(" · ")||"Не получен"}/><DetailRow label="Адрес из заявки" value={lead.address}/></dl>)}</section>
       <details className="rounded-md border p-3" open={lead.notification?.status==="FAILED"}><summary className="cursor-pointer font-medium">Оповещение оператора · {presentationText("leadNotificationStatus",lead.notification?.status,"Нет данных")}</summary><div className="mt-3 space-y-3"><dl className="grid gap-2 text-sm"><DetailRow label="Статус" value={lead.notification ? <StatusBadge kind="leadNotificationStatus" value={lead.notification.status} /> : "Нет записи"} /><DetailRow label="Канал" value={presentationText("notificationTransport", lead.notification?.transport, "Еще не выбран")} /><DetailRow label="Попытки" value={lead.notification ? `${lead.notification.attempts} из ${lead.notification.maxAttempts}` : "—"} /></dl>{canRetryNotification ? <Button variant="outline" disabled={busy} onClick={() => void onRetryNotification()}><RefreshCw data-icon="inline-start" />{notificationRetryBusy ? "Ставим в очередь…" : "Повторить оповещение"}</Button> : null}{lead.notification?.errorCode ? <details className="text-sm"><summary className="cursor-pointer text-muted-foreground">Техническая информация</summary><p className="mt-1 break-words text-destructive">Код: {lead.notification.errorCode}{lead.notification.httpStatus ? ` · HTTP ${lead.notification.httpStatus}` : ""}</p></details> : null}</div></details>

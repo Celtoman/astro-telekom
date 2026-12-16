@@ -5,6 +5,7 @@ import { Prisma } from '../generated';
 import { PrismaService } from './prisma.service';
 import { DadataService, type DadataPhoneCheck } from './dadata.service';
 import { DomruContractService } from './domru-contract.service';
+import { LeadRecheckService } from './lead-recheck.service';
 import { LeadDeliveryService } from './lead-delivery.service';
 import { readTarifnikCoverageSnapshot } from './coverage.service';
 
@@ -40,6 +41,7 @@ export class LeadDecisionService implements OnModuleDestroy {
     private readonly dadata: DadataService,
     private readonly contract: DomruContractService,
     private readonly delivery: LeadDeliveryService,
+    private readonly verified: LeadRecheckService,
   ) {
     const redisUrl = process.env.REDIS_URL;
     if (redisUrl) {
@@ -156,6 +158,14 @@ export class LeadDecisionService implements OnModuleDestroy {
         this.logger.error(`Could not reconcile decision for lead ${row.id}`);
       }
     }
+    if (process.env.LEAD_PROCESSING_V2 === 'true') {
+      await this.verified.resumeProfiles();
+      for (const row of await this.verified.due(now)) {
+        counts.scanned++;
+        try { counts[await this.restoreDecision(row.id, row.checkRevision ?? 1)]++; }
+        catch { counts.errors++; }
+      }
+    }
     counts.queued = counts.created + counts.reactivated;
     return counts;
   }
@@ -166,6 +176,13 @@ export class LeadDecisionService implements OnModuleDestroy {
       include: { city: { select: { id: true } }, addressCheck: true },
     });
     if (!lead) return { skipped: true, reason: 'lead_not_found' };
+    if (lead.intakeVersion === 2 && process.env.LEAD_PROCESSING_V2 === 'true') {
+      const result = await this.verified.run(lead.id,attemptNumber);
+      if ('action' in result && result.action === 'deliver' && process.env.LEAD_TRANSFER_V2 === 'true') {
+        await this.delivery.wakeVerified();
+      }
+      return result;
+    }
     if (lead.intakeVersion != null) return { skipped: true, reason: 'intake_pending_policy' };
     const now = new Date();
     const canRecoverLease = lead.processingStatus === 'DECISION_RUNNING' && Boolean(lead.decisionLeaseUntil && lead.decisionLeaseUntil < now);

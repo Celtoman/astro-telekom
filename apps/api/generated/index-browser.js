@@ -552,6 +552,17 @@ exports.Prisma.AddressCheckScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.LeadChannelScalarFieldEnum = {
+  siteId: 'siteId',
+  state: 'state',
+  revision: 'revision',
+  lease: 'lease',
+  leaseUntil: 'leaseUntil',
+  incidentId: 'incidentId',
+  incidentAt: 'incidentAt',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.LeadScalarFieldEnum = {
   id: 'id',
   siteId: 'siteId',
@@ -565,6 +576,28 @@ exports.Prisma.LeadScalarFieldEnum = {
   placement: 'placement',
   interestSnapshot: 'interestSnapshot',
   launchWindow: 'launchWindow',
+  intakeGroupId: 'intakeGroupId',
+  groupVersion: 'groupVersion',
+  groupOutcome: 'groupOutcome',
+  variantKey: 'variantKey',
+  activeVariantKey: 'activeVariantKey',
+  repeatCount: 'repeatCount',
+  lastRepeatAt: 'lastRepeatAt',
+  partnerAcceptedAt: 'partnerAcceptedAt',
+  groupEndedAt: 'groupEndedAt',
+  deliveryReadyAt: 'deliveryReadyAt',
+  manualAttemptAt: 'manualAttemptAt',
+  addressRefusedAt: 'addressRefusedAt',
+  checkRevision: 'checkRevision',
+  checkDueAt: 'checkDueAt',
+  contractAttempt: 'contractAttempt',
+  profileIssue: 'profileIssue',
+  routingReasons: 'routingReasons',
+  allowedCommands: 'allowedCommands',
+  manualCheckStage: 'manualCheckStage',
+  checkLeaseKey: 'checkLeaseKey',
+  recheckHouse: 'recheckHouse',
+  bypassPhoneCache: 'bypassPhoneCache',
   reasonCode: 'reasonCode',
   reasonLabel: 'reasonLabel',
   reasonRoute: 'reasonRoute',
@@ -638,6 +671,7 @@ exports.Prisma.LeadDecisionEventScalarFieldEnum = {
   fromStatus: 'fromStatus',
   toStatus: 'toStatus',
   decisionSource: 'decisionSource',
+  commandKey: 'commandKey',
   evidence: 'evidence',
   createdAt: 'createdAt'
 };
@@ -1018,6 +1052,7 @@ exports.Prisma.ModelName = {
   TariffImportRun: 'TariffImportRun',
   CityImportRun: 'CityImportRun',
   AddressCheck: 'AddressCheck',
+  LeadChannel: 'LeadChannel',
   Lead: 'Lead',
   LeadDecisionEvent: 'LeadDecisionEvent',
   LeadNotification: 'LeadNotification',

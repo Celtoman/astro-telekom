@@ -159,6 +159,11 @@ export type CityImportRun = $Result.DefaultSelection<Prisma.$CityImportRunPayloa
  */
 export type AddressCheck = $Result.DefaultSelection<Prisma.$AddressCheckPayload>
 /**
+ * Model LeadChannel
+ *
+ */
+export type LeadChannel = $Result.DefaultSelection<Prisma.$LeadChannelPayload>
+/**
  * Model Lead
  * 
  */
@@ -1017,6 +1022,16 @@ export class PrismaClient<
   get addressCheck(): Prisma.AddressCheckDelegate<ExtArgs, ClientOptions>;
 
   /**
+   * `prisma.leadChannel`: Exposes CRUD operations for the **LeadChannel** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more LeadChannels
+    * const leadChannels = await prisma.leadChannel.findMany()
+    * ```
+    */
+  get leadChannel(): Prisma.LeadChannelDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.lead`: Exposes CRUD operations for the **Lead** model.
     * Example usage:
     * ```ts
@@ -1591,6 +1606,7 @@ export namespace Prisma {
     TariffImportRun: 'TariffImportRun',
     CityImportRun: 'CityImportRun',
     AddressCheck: 'AddressCheck',
+    LeadChannel: 'LeadChannel',
     Lead: 'Lead',
     LeadDecisionEvent: 'LeadDecisionEvent',
     LeadNotification: 'LeadNotification',
@@ -1616,7 +1632,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "provider" | "site" | "metrikaRevision" | "seoTemplate" | "robotsSettings" | "sitemapExclusion" | "siteRebuild" | "contentRevision" | "sitePublication" | "sitePublicationProjection" | "sitePublicationCityProjection" | "newsArticle" | "newsCategory" | "editorialSettings" | "editorialRevision" | "mediaAsset" | "editorialPublicationItem" | "sitePublicationValidation" | "auditEvent" | "region" | "city" | "page" | "pageTemplate" | "pageTemplateBlock" | "pageBlock" | "tariff" | "tariffImportRun" | "cityImportRun" | "addressCheck" | "lead" | "leadDecisionEvent" | "leadNotification" | "leadAccessToken" | "leadDeliveryAttempt" | "leadActivityEvent" | "redirect" | "leadStatusHistory" | "user" | "session"
+      modelProps: "provider" | "site" | "metrikaRevision" | "seoTemplate" | "robotsSettings" | "sitemapExclusion" | "siteRebuild" | "contentRevision" | "sitePublication" | "sitePublicationProjection" | "sitePublicationCityProjection" | "newsArticle" | "newsCategory" | "editorialSettings" | "editorialRevision" | "mediaAsset" | "editorialPublicationItem" | "sitePublicationValidation" | "auditEvent" | "region" | "city" | "page" | "pageTemplate" | "pageTemplateBlock" | "pageBlock" | "tariff" | "tariffImportRun" | "cityImportRun" | "addressCheck" | "leadChannel" | "lead" | "leadDecisionEvent" | "leadNotification" | "leadAccessToken" | "leadDeliveryAttempt" | "leadActivityEvent" | "redirect" | "leadStatusHistory" | "user" | "session"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -3766,6 +3782,80 @@ export namespace Prisma {
           }
         }
       }
+      LeadChannel: {
+        payload: Prisma.$LeadChannelPayload<ExtArgs>
+        fields: Prisma.LeadChannelFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.LeadChannelFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadChannelPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.LeadChannelFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadChannelPayload>
+          }
+          findFirst: {
+            args: Prisma.LeadChannelFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadChannelPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.LeadChannelFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadChannelPayload>
+          }
+          findMany: {
+            args: Prisma.LeadChannelFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadChannelPayload>[]
+          }
+          create: {
+            args: Prisma.LeadChannelCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadChannelPayload>
+          }
+          createMany: {
+            args: Prisma.LeadChannelCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.LeadChannelCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadChannelPayload>[]
+          }
+          delete: {
+            args: Prisma.LeadChannelDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadChannelPayload>
+          }
+          update: {
+            args: Prisma.LeadChannelUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadChannelPayload>
+          }
+          deleteMany: {
+            args: Prisma.LeadChannelDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.LeadChannelUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.LeadChannelUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadChannelPayload>[]
+          }
+          upsert: {
+            args: Prisma.LeadChannelUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$LeadChannelPayload>
+          }
+          aggregate: {
+            args: Prisma.LeadChannelAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateLeadChannel>
+          }
+          groupBy: {
+            args: Prisma.LeadChannelGroupByArgs<ExtArgs>
+            result: $Utils.Optional<LeadChannelGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.LeadChannelCountArgs<ExtArgs>
+            result: $Utils.Optional<LeadChannelCountAggregateOutputType> | number
+          }
+        }
+      }
       Lead: {
         payload: Prisma.$LeadPayload<ExtArgs>
         fields: Prisma.LeadFieldRefs
@@ -4658,6 +4748,7 @@ export namespace Prisma {
     tariffImportRun?: TariffImportRunOmit
     cityImportRun?: CityImportRunOmit
     addressCheck?: AddressCheckOmit
+    leadChannel?: LeadChannelOmit
     lead?: LeadOmit
     leadDecisionEvent?: LeadDecisionEventOmit
     leadNotification?: LeadNotificationOmit
@@ -41033,7 +41124,7 @@ export namespace Prisma {
     readonly sourceContext: FieldRef<"AddressCheck", 'Json'>
     readonly createdAt: FieldRef<"AddressCheck", 'DateTime'>
   }
-    
+
 
   // Custom InputTypes
   /**
@@ -41102,31 +41193,31 @@ export namespace Prisma {
     where?: AddressCheckWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of AddressChecks to fetch.
      */
     orderBy?: AddressCheckOrderByWithRelationInput | AddressCheckOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for AddressChecks.
      */
     cursor?: AddressCheckWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` AddressChecks from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` AddressChecks.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of AddressChecks.
      */
     distinct?: AddressCheckScalarFieldEnum | AddressCheckScalarFieldEnum[]
@@ -41154,31 +41245,31 @@ export namespace Prisma {
     where?: AddressCheckWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of AddressChecks to fetch.
      */
     orderBy?: AddressCheckOrderByWithRelationInput | AddressCheckOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for searching for AddressChecks.
      */
     cursor?: AddressCheckWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` AddressChecks from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` AddressChecks.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of AddressChecks.
      */
     distinct?: AddressCheckScalarFieldEnum | AddressCheckScalarFieldEnum[]
@@ -41206,31 +41297,31 @@ export namespace Prisma {
     where?: AddressCheckWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
+     *
      * Determine the order of AddressChecks to fetch.
      */
     orderBy?: AddressCheckOrderByWithRelationInput | AddressCheckOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
+     *
      * Sets the position for listing AddressChecks.
      */
     cursor?: AddressCheckWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Take `±n` AddressChecks from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
+     *
      * Skip the first `n` AddressChecks.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
+     *
      * Filter by unique combinations of AddressChecks.
      */
     distinct?: AddressCheckScalarFieldEnum | AddressCheckScalarFieldEnum[]
@@ -41495,6 +41586,1075 @@ export namespace Prisma {
 
 
   /**
+   * Model LeadChannel
+   */
+
+  export type AggregateLeadChannel = {
+    _count: LeadChannelCountAggregateOutputType | null
+    _avg: LeadChannelAvgAggregateOutputType | null
+    _sum: LeadChannelSumAggregateOutputType | null
+    _min: LeadChannelMinAggregateOutputType | null
+    _max: LeadChannelMaxAggregateOutputType | null
+  }
+
+  export type LeadChannelAvgAggregateOutputType = {
+    revision: number | null
+  }
+
+  export type LeadChannelSumAggregateOutputType = {
+    revision: number | null
+  }
+
+  export type LeadChannelMinAggregateOutputType = {
+    siteId: string | null
+    revision: number | null
+    lease: string | null
+    leaseUntil: Date | null
+    incidentId: string | null
+    incidentAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type LeadChannelMaxAggregateOutputType = {
+    siteId: string | null
+    revision: number | null
+    lease: string | null
+    leaseUntil: Date | null
+    incidentId: string | null
+    incidentAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type LeadChannelCountAggregateOutputType = {
+    siteId: number
+    state: number
+    revision: number
+    lease: number
+    leaseUntil: number
+    incidentId: number
+    incidentAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type LeadChannelAvgAggregateInputType = {
+    revision?: true
+  }
+
+  export type LeadChannelSumAggregateInputType = {
+    revision?: true
+  }
+
+  export type LeadChannelMinAggregateInputType = {
+    siteId?: true
+    revision?: true
+    lease?: true
+    leaseUntil?: true
+    incidentId?: true
+    incidentAt?: true
+    updatedAt?: true
+  }
+
+  export type LeadChannelMaxAggregateInputType = {
+    siteId?: true
+    revision?: true
+    lease?: true
+    leaseUntil?: true
+    incidentId?: true
+    incidentAt?: true
+    updatedAt?: true
+  }
+
+  export type LeadChannelCountAggregateInputType = {
+    siteId?: true
+    state?: true
+    revision?: true
+    lease?: true
+    leaseUntil?: true
+    incidentId?: true
+    incidentAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type LeadChannelAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which LeadChannel to aggregate.
+     */
+    where?: LeadChannelWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of LeadChannels to fetch.
+     */
+    orderBy?: LeadChannelOrderByWithRelationInput | LeadChannelOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the start position
+     */
+    cursor?: LeadChannelWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` LeadChannels from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` LeadChannels.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Count returned LeadChannels
+    **/
+    _count?: true | LeadChannelCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to average
+    **/
+    _avg?: LeadChannelAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to sum
+    **/
+    _sum?: LeadChannelSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to find the minimum value
+    **/
+    _min?: LeadChannelMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to find the maximum value
+    **/
+    _max?: LeadChannelMaxAggregateInputType
+  }
+
+  export type GetLeadChannelAggregateType<T extends LeadChannelAggregateArgs> = {
+        [P in keyof T & keyof AggregateLeadChannel]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateLeadChannel[P]>
+      : GetScalarType<T[P], AggregateLeadChannel[P]>
+  }
+
+
+
+
+  export type LeadChannelGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: LeadChannelWhereInput
+    orderBy?: LeadChannelOrderByWithAggregationInput | LeadChannelOrderByWithAggregationInput[]
+    by: LeadChannelScalarFieldEnum[] | LeadChannelScalarFieldEnum
+    having?: LeadChannelScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: LeadChannelCountAggregateInputType | true
+    _avg?: LeadChannelAvgAggregateInputType
+    _sum?: LeadChannelSumAggregateInputType
+    _min?: LeadChannelMinAggregateInputType
+    _max?: LeadChannelMaxAggregateInputType
+  }
+
+  export type LeadChannelGroupByOutputType = {
+    siteId: string
+    state: JsonValue
+    revision: number
+    lease: string | null
+    leaseUntil: Date | null
+    incidentId: string | null
+    incidentAt: Date | null
+    updatedAt: Date
+    _count: LeadChannelCountAggregateOutputType | null
+    _avg: LeadChannelAvgAggregateOutputType | null
+    _sum: LeadChannelSumAggregateOutputType | null
+    _min: LeadChannelMinAggregateOutputType | null
+    _max: LeadChannelMaxAggregateOutputType | null
+  }
+
+  type GetLeadChannelGroupByPayload<T extends LeadChannelGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<LeadChannelGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof LeadChannelGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], LeadChannelGroupByOutputType[P]>
+            : GetScalarType<T[P], LeadChannelGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type LeadChannelSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    siteId?: boolean
+    state?: boolean
+    revision?: boolean
+    lease?: boolean
+    leaseUntil?: boolean
+    incidentId?: boolean
+    incidentAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["leadChannel"]>
+
+  export type LeadChannelSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    siteId?: boolean
+    state?: boolean
+    revision?: boolean
+    lease?: boolean
+    leaseUntil?: boolean
+    incidentId?: boolean
+    incidentAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["leadChannel"]>
+
+  export type LeadChannelSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    siteId?: boolean
+    state?: boolean
+    revision?: boolean
+    lease?: boolean
+    leaseUntil?: boolean
+    incidentId?: boolean
+    incidentAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["leadChannel"]>
+
+  export type LeadChannelSelectScalar = {
+    siteId?: boolean
+    state?: boolean
+    revision?: boolean
+    lease?: boolean
+    leaseUntil?: boolean
+    incidentId?: boolean
+    incidentAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type LeadChannelOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"siteId" | "state" | "revision" | "lease" | "leaseUntil" | "incidentId" | "incidentAt" | "updatedAt", ExtArgs["result"]["leadChannel"]>
+
+  export type $LeadChannelPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "LeadChannel"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      siteId: string
+      state: Prisma.JsonValue
+      revision: number
+      lease: string | null
+      leaseUntil: Date | null
+      incidentId: string | null
+      incidentAt: Date | null
+      updatedAt: Date
+    }, ExtArgs["result"]["leadChannel"]>
+    composites: {}
+  }
+
+  type LeadChannelGetPayload<S extends boolean | null | undefined | LeadChannelDefaultArgs> = $Result.GetResult<Prisma.$LeadChannelPayload, S>
+
+  type LeadChannelCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<LeadChannelFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: LeadChannelCountAggregateInputType | true
+    }
+
+  export interface LeadChannelDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['LeadChannel'], meta: { name: 'LeadChannel' } }
+    /**
+     * Find zero or one LeadChannel that matches the filter.
+     * @param {LeadChannelFindUniqueArgs} args - Arguments to find a LeadChannel
+     * @example
+     * // Get one LeadChannel
+     * const leadChannel = await prisma.leadChannel.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends LeadChannelFindUniqueArgs>(args: SelectSubset<T, LeadChannelFindUniqueArgs<ExtArgs>>): Prisma__LeadChannelClient<$Result.GetResult<Prisma.$LeadChannelPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one LeadChannel that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {LeadChannelFindUniqueOrThrowArgs} args - Arguments to find a LeadChannel
+     * @example
+     * // Get one LeadChannel
+     * const leadChannel = await prisma.leadChannel.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends LeadChannelFindUniqueOrThrowArgs>(args: SelectSubset<T, LeadChannelFindUniqueOrThrowArgs<ExtArgs>>): Prisma__LeadChannelClient<$Result.GetResult<Prisma.$LeadChannelPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first LeadChannel that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadChannelFindFirstArgs} args - Arguments to find a LeadChannel
+     * @example
+     * // Get one LeadChannel
+     * const leadChannel = await prisma.leadChannel.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends LeadChannelFindFirstArgs>(args?: SelectSubset<T, LeadChannelFindFirstArgs<ExtArgs>>): Prisma__LeadChannelClient<$Result.GetResult<Prisma.$LeadChannelPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first LeadChannel that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadChannelFindFirstOrThrowArgs} args - Arguments to find a LeadChannel
+     * @example
+     * // Get one LeadChannel
+     * const leadChannel = await prisma.leadChannel.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends LeadChannelFindFirstOrThrowArgs>(args?: SelectSubset<T, LeadChannelFindFirstOrThrowArgs<ExtArgs>>): Prisma__LeadChannelClient<$Result.GetResult<Prisma.$LeadChannelPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more LeadChannels that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadChannelFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all LeadChannels
+     * const leadChannels = await prisma.leadChannel.findMany()
+     *
+     * // Get first 10 LeadChannels
+     * const leadChannels = await prisma.leadChannel.findMany({ take: 10 })
+     *
+     * // Only select the `siteId`
+     * const leadChannelWithSiteIdOnly = await prisma.leadChannel.findMany({ select: { siteId: true } })
+     *
+     */
+    findMany<T extends LeadChannelFindManyArgs>(args?: SelectSubset<T, LeadChannelFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeadChannelPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a LeadChannel.
+     * @param {LeadChannelCreateArgs} args - Arguments to create a LeadChannel.
+     * @example
+     * // Create one LeadChannel
+     * const LeadChannel = await prisma.leadChannel.create({
+     *   data: {
+     *     // ... data to create a LeadChannel
+     *   }
+     * })
+     *
+     */
+    create<T extends LeadChannelCreateArgs>(args: SelectSubset<T, LeadChannelCreateArgs<ExtArgs>>): Prisma__LeadChannelClient<$Result.GetResult<Prisma.$LeadChannelPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many LeadChannels.
+     * @param {LeadChannelCreateManyArgs} args - Arguments to create many LeadChannels.
+     * @example
+     * // Create many LeadChannels
+     * const leadChannel = await prisma.leadChannel.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *
+     */
+    createMany<T extends LeadChannelCreateManyArgs>(args?: SelectSubset<T, LeadChannelCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many LeadChannels and returns the data saved in the database.
+     * @param {LeadChannelCreateManyAndReturnArgs} args - Arguments to create many LeadChannels.
+     * @example
+     * // Create many LeadChannels
+     * const leadChannel = await prisma.leadChannel.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *
+     * // Create many LeadChannels and only return the `siteId`
+     * const leadChannelWithSiteIdOnly = await prisma.leadChannel.createManyAndReturn({
+     *   select: { siteId: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     *
+     */
+    createManyAndReturn<T extends LeadChannelCreateManyAndReturnArgs>(args?: SelectSubset<T, LeadChannelCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeadChannelPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a LeadChannel.
+     * @param {LeadChannelDeleteArgs} args - Arguments to delete one LeadChannel.
+     * @example
+     * // Delete one LeadChannel
+     * const LeadChannel = await prisma.leadChannel.delete({
+     *   where: {
+     *     // ... filter to delete one LeadChannel
+     *   }
+     * })
+     *
+     */
+    delete<T extends LeadChannelDeleteArgs>(args: SelectSubset<T, LeadChannelDeleteArgs<ExtArgs>>): Prisma__LeadChannelClient<$Result.GetResult<Prisma.$LeadChannelPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one LeadChannel.
+     * @param {LeadChannelUpdateArgs} args - Arguments to update one LeadChannel.
+     * @example
+     * // Update one LeadChannel
+     * const leadChannel = await prisma.leadChannel.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     *
+     */
+    update<T extends LeadChannelUpdateArgs>(args: SelectSubset<T, LeadChannelUpdateArgs<ExtArgs>>): Prisma__LeadChannelClient<$Result.GetResult<Prisma.$LeadChannelPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more LeadChannels.
+     * @param {LeadChannelDeleteManyArgs} args - Arguments to filter LeadChannels to delete.
+     * @example
+     * // Delete a few LeadChannels
+     * const { count } = await prisma.leadChannel.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     *
+     */
+    deleteMany<T extends LeadChannelDeleteManyArgs>(args?: SelectSubset<T, LeadChannelDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more LeadChannels.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadChannelUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many LeadChannels
+     * const leadChannel = await prisma.leadChannel.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     *
+     */
+    updateMany<T extends LeadChannelUpdateManyArgs>(args: SelectSubset<T, LeadChannelUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more LeadChannels and returns the data updated in the database.
+     * @param {LeadChannelUpdateManyAndReturnArgs} args - Arguments to update many LeadChannels.
+     * @example
+     * // Update many LeadChannels
+     * const leadChannel = await prisma.leadChannel.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *
+     * // Update zero or more LeadChannels and only return the `siteId`
+     * const leadChannelWithSiteIdOnly = await prisma.leadChannel.updateManyAndReturn({
+     *   select: { siteId: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     *
+     */
+    updateManyAndReturn<T extends LeadChannelUpdateManyAndReturnArgs>(args: SelectSubset<T, LeadChannelUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeadChannelPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one LeadChannel.
+     * @param {LeadChannelUpsertArgs} args - Arguments to update or create a LeadChannel.
+     * @example
+     * // Update or create a LeadChannel
+     * const leadChannel = await prisma.leadChannel.upsert({
+     *   create: {
+     *     // ... data to create a LeadChannel
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the LeadChannel we want to update
+     *   }
+     * })
+     */
+    upsert<T extends LeadChannelUpsertArgs>(args: SelectSubset<T, LeadChannelUpsertArgs<ExtArgs>>): Prisma__LeadChannelClient<$Result.GetResult<Prisma.$LeadChannelPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of LeadChannels.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadChannelCountArgs} args - Arguments to filter LeadChannels to count.
+     * @example
+     * // Count the number of LeadChannels
+     * const count = await prisma.leadChannel.count({
+     *   where: {
+     *     // ... the filter for the LeadChannels we want to count
+     *   }
+     * })
+    **/
+    count<T extends LeadChannelCountArgs>(
+      args?: Subset<T, LeadChannelCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], LeadChannelCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a LeadChannel.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadChannelAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends LeadChannelAggregateArgs>(args: Subset<T, LeadChannelAggregateArgs>): Prisma.PrismaPromise<GetLeadChannelAggregateType<T>>
+
+    /**
+     * Group by LeadChannel.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {LeadChannelGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     *
+    **/
+    groupBy<
+      T extends LeadChannelGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: LeadChannelGroupByArgs['orderBy'] }
+        : { orderBy?: LeadChannelGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, LeadChannelGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetLeadChannelGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the LeadChannel model
+   */
+  readonly fields: LeadChannelFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for LeadChannel.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__LeadChannelClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the LeadChannel model
+   */
+  interface LeadChannelFieldRefs {
+    readonly siteId: FieldRef<"LeadChannel", 'String'>
+    readonly state: FieldRef<"LeadChannel", 'Json'>
+    readonly revision: FieldRef<"LeadChannel", 'Int'>
+    readonly lease: FieldRef<"LeadChannel", 'String'>
+    readonly leaseUntil: FieldRef<"LeadChannel", 'DateTime'>
+    readonly incidentId: FieldRef<"LeadChannel", 'String'>
+    readonly incidentAt: FieldRef<"LeadChannel", 'DateTime'>
+    readonly updatedAt: FieldRef<"LeadChannel", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * LeadChannel findUnique
+   */
+  export type LeadChannelFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadChannel
+     */
+    select?: LeadChannelSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadChannel
+     */
+    omit?: LeadChannelOmit<ExtArgs> | null
+    /**
+     * Filter, which LeadChannel to fetch.
+     */
+    where: LeadChannelWhereUniqueInput
+  }
+
+  /**
+   * LeadChannel findUniqueOrThrow
+   */
+  export type LeadChannelFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadChannel
+     */
+    select?: LeadChannelSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadChannel
+     */
+    omit?: LeadChannelOmit<ExtArgs> | null
+    /**
+     * Filter, which LeadChannel to fetch.
+     */
+    where: LeadChannelWhereUniqueInput
+  }
+
+  /**
+   * LeadChannel findFirst
+   */
+  export type LeadChannelFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadChannel
+     */
+    select?: LeadChannelSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadChannel
+     */
+    omit?: LeadChannelOmit<ExtArgs> | null
+    /**
+     * Filter, which LeadChannel to fetch.
+     */
+    where?: LeadChannelWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LeadChannels to fetch.
+     */
+    orderBy?: LeadChannelOrderByWithRelationInput | LeadChannelOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for LeadChannels.
+     */
+    cursor?: LeadChannelWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LeadChannels from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LeadChannels.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of LeadChannels.
+     */
+    distinct?: LeadChannelScalarFieldEnum | LeadChannelScalarFieldEnum[]
+  }
+
+  /**
+   * LeadChannel findFirstOrThrow
+   */
+  export type LeadChannelFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadChannel
+     */
+    select?: LeadChannelSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadChannel
+     */
+    omit?: LeadChannelOmit<ExtArgs> | null
+    /**
+     * Filter, which LeadChannel to fetch.
+     */
+    where?: LeadChannelWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LeadChannels to fetch.
+     */
+    orderBy?: LeadChannelOrderByWithRelationInput | LeadChannelOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for LeadChannels.
+     */
+    cursor?: LeadChannelWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LeadChannels from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LeadChannels.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of LeadChannels.
+     */
+    distinct?: LeadChannelScalarFieldEnum | LeadChannelScalarFieldEnum[]
+  }
+
+  /**
+   * LeadChannel findMany
+   */
+  export type LeadChannelFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadChannel
+     */
+    select?: LeadChannelSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadChannel
+     */
+    omit?: LeadChannelOmit<ExtArgs> | null
+    /**
+     * Filter, which LeadChannels to fetch.
+     */
+    where?: LeadChannelWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of LeadChannels to fetch.
+     */
+    orderBy?: LeadChannelOrderByWithRelationInput | LeadChannelOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing LeadChannels.
+     */
+    cursor?: LeadChannelWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` LeadChannels from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` LeadChannels.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of LeadChannels.
+     */
+    distinct?: LeadChannelScalarFieldEnum | LeadChannelScalarFieldEnum[]
+  }
+
+  /**
+   * LeadChannel create
+   */
+  export type LeadChannelCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadChannel
+     */
+    select?: LeadChannelSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadChannel
+     */
+    omit?: LeadChannelOmit<ExtArgs> | null
+    /**
+     * The data needed to create a LeadChannel.
+     */
+    data: XOR<LeadChannelCreateInput, LeadChannelUncheckedCreateInput>
+  }
+
+  /**
+   * LeadChannel createMany
+   */
+  export type LeadChannelCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many LeadChannels.
+     */
+    data: LeadChannelCreateManyInput | LeadChannelCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * LeadChannel createManyAndReturn
+   */
+  export type LeadChannelCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadChannel
+     */
+    select?: LeadChannelSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadChannel
+     */
+    omit?: LeadChannelOmit<ExtArgs> | null
+    /**
+     * The data used to create many LeadChannels.
+     */
+    data: LeadChannelCreateManyInput | LeadChannelCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * LeadChannel update
+   */
+  export type LeadChannelUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadChannel
+     */
+    select?: LeadChannelSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadChannel
+     */
+    omit?: LeadChannelOmit<ExtArgs> | null
+    /**
+     * The data needed to update a LeadChannel.
+     */
+    data: XOR<LeadChannelUpdateInput, LeadChannelUncheckedUpdateInput>
+    /**
+     * Choose, which LeadChannel to update.
+     */
+    where: LeadChannelWhereUniqueInput
+  }
+
+  /**
+   * LeadChannel updateMany
+   */
+  export type LeadChannelUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update LeadChannels.
+     */
+    data: XOR<LeadChannelUpdateManyMutationInput, LeadChannelUncheckedUpdateManyInput>
+    /**
+     * Filter which LeadChannels to update
+     */
+    where?: LeadChannelWhereInput
+    /**
+     * Limit how many LeadChannels to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * LeadChannel updateManyAndReturn
+   */
+  export type LeadChannelUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadChannel
+     */
+    select?: LeadChannelSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadChannel
+     */
+    omit?: LeadChannelOmit<ExtArgs> | null
+    /**
+     * The data used to update LeadChannels.
+     */
+    data: XOR<LeadChannelUpdateManyMutationInput, LeadChannelUncheckedUpdateManyInput>
+    /**
+     * Filter which LeadChannels to update
+     */
+    where?: LeadChannelWhereInput
+    /**
+     * Limit how many LeadChannels to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * LeadChannel upsert
+   */
+  export type LeadChannelUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadChannel
+     */
+    select?: LeadChannelSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadChannel
+     */
+    omit?: LeadChannelOmit<ExtArgs> | null
+    /**
+     * The filter to search for the LeadChannel to update in case it exists.
+     */
+    where: LeadChannelWhereUniqueInput
+    /**
+     * In case the LeadChannel found by the `where` argument doesn't exist, create a new LeadChannel with this data.
+     */
+    create: XOR<LeadChannelCreateInput, LeadChannelUncheckedCreateInput>
+    /**
+     * In case the LeadChannel was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<LeadChannelUpdateInput, LeadChannelUncheckedUpdateInput>
+  }
+
+  /**
+   * LeadChannel delete
+   */
+  export type LeadChannelDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadChannel
+     */
+    select?: LeadChannelSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadChannel
+     */
+    omit?: LeadChannelOmit<ExtArgs> | null
+    /**
+     * Filter which LeadChannel to delete.
+     */
+    where: LeadChannelWhereUniqueInput
+  }
+
+  /**
+   * LeadChannel deleteMany
+   */
+  export type LeadChannelDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which LeadChannels to delete
+     */
+    where?: LeadChannelWhereInput
+    /**
+     * Limit how many LeadChannels to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * LeadChannel without action
+   */
+  export type LeadChannelDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the LeadChannel
+     */
+    select?: LeadChannelSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the LeadChannel
+     */
+    omit?: LeadChannelOmit<ExtArgs> | null
+  }
+
+
+  /**
    * Model Lead
    */
 
@@ -41508,6 +42668,10 @@ export namespace Prisma {
 
   export type LeadAvgAggregateOutputType = {
     intakeVersion: number | null
+    groupVersion: number | null
+    repeatCount: number | null
+    checkRevision: number | null
+    contractAttempt: number | null
     reasonRegistryVersion: number | null
     commentAnalysisVersion: number | null
     phoneCheckQc: number | null
@@ -41520,6 +42684,10 @@ export namespace Prisma {
 
   export type LeadSumAggregateOutputType = {
     intakeVersion: number | null
+    groupVersion: number | null
+    repeatCount: number | null
+    checkRevision: number | null
+    contractAttempt: number | null
     reasonRegistryVersion: number | null
     commentAnalysisVersion: number | null
     phoneCheckQc: number | null
@@ -41541,6 +42709,26 @@ export namespace Prisma {
     intakeVersion: number | null
     placement: string | null
     launchWindow: string | null
+    intakeGroupId: string | null
+    groupVersion: number | null
+    groupOutcome: string | null
+    variantKey: string | null
+    activeVariantKey: string | null
+    repeatCount: number | null
+    lastRepeatAt: Date | null
+    partnerAcceptedAt: Date | null
+    groupEndedAt: Date | null
+    deliveryReadyAt: Date | null
+    manualAttemptAt: Date | null
+    addressRefusedAt: Date | null
+    checkRevision: number | null
+    checkDueAt: Date | null
+    contractAttempt: number | null
+    profileIssue: string | null
+    manualCheckStage: string | null
+    checkLeaseKey: string | null
+    recheckHouse: boolean | null
+    bypassPhoneCache: boolean | null
     reasonCode: string | null
     reasonLabel: string | null
     reasonRoute: string | null
@@ -41607,6 +42795,26 @@ export namespace Prisma {
     intakeVersion: number | null
     placement: string | null
     launchWindow: string | null
+    intakeGroupId: string | null
+    groupVersion: number | null
+    groupOutcome: string | null
+    variantKey: string | null
+    activeVariantKey: string | null
+    repeatCount: number | null
+    lastRepeatAt: Date | null
+    partnerAcceptedAt: Date | null
+    groupEndedAt: Date | null
+    deliveryReadyAt: Date | null
+    manualAttemptAt: Date | null
+    addressRefusedAt: Date | null
+    checkRevision: number | null
+    checkDueAt: Date | null
+    contractAttempt: number | null
+    profileIssue: string | null
+    manualCheckStage: string | null
+    checkLeaseKey: string | null
+    recheckHouse: boolean | null
+    bypassPhoneCache: boolean | null
     reasonCode: string | null
     reasonLabel: string | null
     reasonRoute: string | null
@@ -41675,6 +42883,28 @@ export namespace Prisma {
     placement: number
     interestSnapshot: number
     launchWindow: number
+    intakeGroupId: number
+    groupVersion: number
+    groupOutcome: number
+    variantKey: number
+    activeVariantKey: number
+    repeatCount: number
+    lastRepeatAt: number
+    partnerAcceptedAt: number
+    groupEndedAt: number
+    deliveryReadyAt: number
+    manualAttemptAt: number
+    addressRefusedAt: number
+    checkRevision: number
+    checkDueAt: number
+    contractAttempt: number
+    profileIssue: number
+    routingReasons: number
+    allowedCommands: number
+    manualCheckStage: number
+    checkLeaseKey: number
+    recheckHouse: number
+    bypassPhoneCache: number
     reasonCode: number
     reasonLabel: number
     reasonRoute: number
@@ -41740,6 +42970,10 @@ export namespace Prisma {
 
   export type LeadAvgAggregateInputType = {
     intakeVersion?: true
+    groupVersion?: true
+    repeatCount?: true
+    checkRevision?: true
+    contractAttempt?: true
     reasonRegistryVersion?: true
     commentAnalysisVersion?: true
     phoneCheckQc?: true
@@ -41752,6 +42986,10 @@ export namespace Prisma {
 
   export type LeadSumAggregateInputType = {
     intakeVersion?: true
+    groupVersion?: true
+    repeatCount?: true
+    checkRevision?: true
+    contractAttempt?: true
     reasonRegistryVersion?: true
     commentAnalysisVersion?: true
     phoneCheckQc?: true
@@ -41773,6 +43011,26 @@ export namespace Prisma {
     intakeVersion?: true
     placement?: true
     launchWindow?: true
+    intakeGroupId?: true
+    groupVersion?: true
+    groupOutcome?: true
+    variantKey?: true
+    activeVariantKey?: true
+    repeatCount?: true
+    lastRepeatAt?: true
+    partnerAcceptedAt?: true
+    groupEndedAt?: true
+    deliveryReadyAt?: true
+    manualAttemptAt?: true
+    addressRefusedAt?: true
+    checkRevision?: true
+    checkDueAt?: true
+    contractAttempt?: true
+    profileIssue?: true
+    manualCheckStage?: true
+    checkLeaseKey?: true
+    recheckHouse?: true
+    bypassPhoneCache?: true
     reasonCode?: true
     reasonLabel?: true
     reasonRoute?: true
@@ -41839,6 +43097,26 @@ export namespace Prisma {
     intakeVersion?: true
     placement?: true
     launchWindow?: true
+    intakeGroupId?: true
+    groupVersion?: true
+    groupOutcome?: true
+    variantKey?: true
+    activeVariantKey?: true
+    repeatCount?: true
+    lastRepeatAt?: true
+    partnerAcceptedAt?: true
+    groupEndedAt?: true
+    deliveryReadyAt?: true
+    manualAttemptAt?: true
+    addressRefusedAt?: true
+    checkRevision?: true
+    checkDueAt?: true
+    contractAttempt?: true
+    profileIssue?: true
+    manualCheckStage?: true
+    checkLeaseKey?: true
+    recheckHouse?: true
+    bypassPhoneCache?: true
     reasonCode?: true
     reasonLabel?: true
     reasonRoute?: true
@@ -41907,6 +43185,28 @@ export namespace Prisma {
     placement?: true
     interestSnapshot?: true
     launchWindow?: true
+    intakeGroupId?: true
+    groupVersion?: true
+    groupOutcome?: true
+    variantKey?: true
+    activeVariantKey?: true
+    repeatCount?: true
+    lastRepeatAt?: true
+    partnerAcceptedAt?: true
+    groupEndedAt?: true
+    deliveryReadyAt?: true
+    manualAttemptAt?: true
+    addressRefusedAt?: true
+    checkRevision?: true
+    checkDueAt?: true
+    contractAttempt?: true
+    profileIssue?: true
+    routingReasons?: true
+    allowedCommands?: true
+    manualCheckStage?: true
+    checkLeaseKey?: true
+    recheckHouse?: true
+    bypassPhoneCache?: true
     reasonCode?: true
     reasonLabel?: true
     reasonRoute?: true
@@ -42068,6 +43368,28 @@ export namespace Prisma {
     placement: string | null
     interestSnapshot: JsonValue | null
     launchWindow: string | null
+    intakeGroupId: string | null
+    groupVersion: number | null
+    groupOutcome: string | null
+    variantKey: string | null
+    activeVariantKey: string | null
+    repeatCount: number | null
+    lastRepeatAt: Date | null
+    partnerAcceptedAt: Date | null
+    groupEndedAt: Date | null
+    deliveryReadyAt: Date | null
+    manualAttemptAt: Date | null
+    addressRefusedAt: Date | null
+    checkRevision: number | null
+    checkDueAt: Date | null
+    contractAttempt: number | null
+    profileIssue: string | null
+    routingReasons: string[]
+    allowedCommands: string[]
+    manualCheckStage: string | null
+    checkLeaseKey: string | null
+    recheckHouse: boolean | null
+    bypassPhoneCache: boolean | null
     reasonCode: string | null
     reasonLabel: string | null
     reasonRoute: string | null
@@ -42161,6 +43483,28 @@ export namespace Prisma {
     placement?: boolean
     interestSnapshot?: boolean
     launchWindow?: boolean
+    intakeGroupId?: boolean
+    groupVersion?: boolean
+    groupOutcome?: boolean
+    variantKey?: boolean
+    activeVariantKey?: boolean
+    repeatCount?: boolean
+    lastRepeatAt?: boolean
+    partnerAcceptedAt?: boolean
+    groupEndedAt?: boolean
+    deliveryReadyAt?: boolean
+    manualAttemptAt?: boolean
+    addressRefusedAt?: boolean
+    checkRevision?: boolean
+    checkDueAt?: boolean
+    contractAttempt?: boolean
+    profileIssue?: boolean
+    routingReasons?: boolean
+    allowedCommands?: boolean
+    manualCheckStage?: boolean
+    checkLeaseKey?: boolean
+    recheckHouse?: boolean
+    bypassPhoneCache?: boolean
     reasonCode?: boolean
     reasonLabel?: boolean
     reasonRoute?: boolean
@@ -42249,6 +43593,28 @@ export namespace Prisma {
     placement?: boolean
     interestSnapshot?: boolean
     launchWindow?: boolean
+    intakeGroupId?: boolean
+    groupVersion?: boolean
+    groupOutcome?: boolean
+    variantKey?: boolean
+    activeVariantKey?: boolean
+    repeatCount?: boolean
+    lastRepeatAt?: boolean
+    partnerAcceptedAt?: boolean
+    groupEndedAt?: boolean
+    deliveryReadyAt?: boolean
+    manualAttemptAt?: boolean
+    addressRefusedAt?: boolean
+    checkRevision?: boolean
+    checkDueAt?: boolean
+    contractAttempt?: boolean
+    profileIssue?: boolean
+    routingReasons?: boolean
+    allowedCommands?: boolean
+    manualCheckStage?: boolean
+    checkLeaseKey?: boolean
+    recheckHouse?: boolean
+    bypassPhoneCache?: boolean
     reasonCode?: boolean
     reasonLabel?: boolean
     reasonRoute?: boolean
@@ -42329,6 +43695,28 @@ export namespace Prisma {
     placement?: boolean
     interestSnapshot?: boolean
     launchWindow?: boolean
+    intakeGroupId?: boolean
+    groupVersion?: boolean
+    groupOutcome?: boolean
+    variantKey?: boolean
+    activeVariantKey?: boolean
+    repeatCount?: boolean
+    lastRepeatAt?: boolean
+    partnerAcceptedAt?: boolean
+    groupEndedAt?: boolean
+    deliveryReadyAt?: boolean
+    manualAttemptAt?: boolean
+    addressRefusedAt?: boolean
+    checkRevision?: boolean
+    checkDueAt?: boolean
+    contractAttempt?: boolean
+    profileIssue?: boolean
+    routingReasons?: boolean
+    allowedCommands?: boolean
+    manualCheckStage?: boolean
+    checkLeaseKey?: boolean
+    recheckHouse?: boolean
+    bypassPhoneCache?: boolean
     reasonCode?: boolean
     reasonLabel?: boolean
     reasonRoute?: boolean
@@ -42409,6 +43797,28 @@ export namespace Prisma {
     placement?: boolean
     interestSnapshot?: boolean
     launchWindow?: boolean
+    intakeGroupId?: boolean
+    groupVersion?: boolean
+    groupOutcome?: boolean
+    variantKey?: boolean
+    activeVariantKey?: boolean
+    repeatCount?: boolean
+    lastRepeatAt?: boolean
+    partnerAcceptedAt?: boolean
+    groupEndedAt?: boolean
+    deliveryReadyAt?: boolean
+    manualAttemptAt?: boolean
+    addressRefusedAt?: boolean
+    checkRevision?: boolean
+    checkDueAt?: boolean
+    contractAttempt?: boolean
+    profileIssue?: boolean
+    routingReasons?: boolean
+    allowedCommands?: boolean
+    manualCheckStage?: boolean
+    checkLeaseKey?: boolean
+    recheckHouse?: boolean
+    bypassPhoneCache?: boolean
     reasonCode?: boolean
     reasonLabel?: boolean
     reasonRoute?: boolean
@@ -42470,7 +43880,7 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type LeadOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "siteId" | "cityId" | "pageId" | "tariffId" | "configurationSnapshot" | "intakeType" | "intakeCategory" | "intakeVersion" | "placement" | "interestSnapshot" | "launchWindow" | "reasonCode" | "reasonLabel" | "reasonRoute" | "reasonRegistryVersion" | "comment" | "commentAnalysisVersion" | "commentAnalysisOutcome" | "commentAnalysisCategory" | "commentAnalysisEvidence" | "commentAnalysisExplanation" | "phoneCheckStatus" | "phoneCheckQc" | "phoneCheckNormalized" | "phoneCheckCheckedAt" | "phoneCheckAttempt" | "phoneCheckSource" | "phoneCheckErrorCode" | "phoneCheckNextAttemptAt" | "decisionLeaseUntil" | "decisionAttemptNumber" | "addressCheckId" | "name" | "phone" | "submissionKey" | "consentVersion" | "consentAcceptedAt" | "email" | "address" | "objectType" | "serviceType" | "source" | "utm" | "referrer" | "pageUrl" | "formName" | "timeOnSiteSeconds" | "deviceType" | "viewedPages" | "attributionSnapshot" | "processingStatus" | "duplicateReviewStartedAt" | "duplicateReviewBasis" | "reviewResolvedAt" | "reviewResolution" | "deliveryConfirmedAt" | "duplicateOfId" | "duplicateReason" | "deliveryKey" | "deliveryNextAttempt" | "deliveryNextRetryNumber" | "deliveryDueAt" | "deliveryRetryBasis" | "externalLeadId" | "externalStatus" | "contractResult" | "status" | "apiResult" | "createdAt" | "updatedAt", ExtArgs["result"]["lead"]>
+  export type LeadOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "siteId" | "cityId" | "pageId" | "tariffId" | "configurationSnapshot" | "intakeType" | "intakeCategory" | "intakeVersion" | "placement" | "interestSnapshot" | "launchWindow" | "intakeGroupId" | "groupVersion" | "groupOutcome" | "variantKey" | "activeVariantKey" | "repeatCount" | "lastRepeatAt" | "partnerAcceptedAt" | "groupEndedAt" | "deliveryReadyAt" | "manualAttemptAt" | "addressRefusedAt" | "checkRevision" | "checkDueAt" | "contractAttempt" | "profileIssue" | "routingReasons" | "allowedCommands" | "manualCheckStage" | "checkLeaseKey" | "recheckHouse" | "bypassPhoneCache" | "reasonCode" | "reasonLabel" | "reasonRoute" | "reasonRegistryVersion" | "comment" | "commentAnalysisVersion" | "commentAnalysisOutcome" | "commentAnalysisCategory" | "commentAnalysisEvidence" | "commentAnalysisExplanation" | "phoneCheckStatus" | "phoneCheckQc" | "phoneCheckNormalized" | "phoneCheckCheckedAt" | "phoneCheckAttempt" | "phoneCheckSource" | "phoneCheckErrorCode" | "phoneCheckNextAttemptAt" | "decisionLeaseUntil" | "decisionAttemptNumber" | "addressCheckId" | "name" | "phone" | "submissionKey" | "consentVersion" | "consentAcceptedAt" | "email" | "address" | "objectType" | "serviceType" | "source" | "utm" | "referrer" | "pageUrl" | "formName" | "timeOnSiteSeconds" | "deviceType" | "viewedPages" | "attributionSnapshot" | "processingStatus" | "duplicateReviewStartedAt" | "duplicateReviewBasis" | "reviewResolvedAt" | "reviewResolution" | "deliveryConfirmedAt" | "duplicateOfId" | "duplicateReason" | "deliveryKey" | "deliveryNextAttempt" | "deliveryNextRetryNumber" | "deliveryDueAt" | "deliveryRetryBasis" | "externalLeadId" | "externalStatus" | "contractResult" | "status" | "apiResult" | "createdAt" | "updatedAt", ExtArgs["result"]["lead"]>
   export type LeadInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     site?: boolean | SiteDefaultArgs<ExtArgs>
     city?: boolean | Lead$cityArgs<ExtArgs>
@@ -42534,6 +43944,28 @@ export namespace Prisma {
       placement: string | null
       interestSnapshot: Prisma.JsonValue | null
       launchWindow: string | null
+      intakeGroupId: string | null
+      groupVersion: number | null
+      groupOutcome: string | null
+      variantKey: string | null
+      activeVariantKey: string | null
+      repeatCount: number | null
+      lastRepeatAt: Date | null
+      partnerAcceptedAt: Date | null
+      groupEndedAt: Date | null
+      deliveryReadyAt: Date | null
+      manualAttemptAt: Date | null
+      addressRefusedAt: Date | null
+      checkRevision: number | null
+      checkDueAt: Date | null
+      contractAttempt: number | null
+      profileIssue: string | null
+      routingReasons: string[]
+      allowedCommands: string[]
+      manualCheckStage: string | null
+      checkLeaseKey: string | null
+      recheckHouse: boolean | null
+      bypassPhoneCache: boolean | null
       reasonCode: string | null
       reasonLabel: string | null
       reasonRoute: string | null
@@ -43041,6 +44473,28 @@ export namespace Prisma {
     readonly placement: FieldRef<"Lead", 'String'>
     readonly interestSnapshot: FieldRef<"Lead", 'Json'>
     readonly launchWindow: FieldRef<"Lead", 'String'>
+    readonly intakeGroupId: FieldRef<"Lead", 'String'>
+    readonly groupVersion: FieldRef<"Lead", 'Int'>
+    readonly groupOutcome: FieldRef<"Lead", 'String'>
+    readonly variantKey: FieldRef<"Lead", 'String'>
+    readonly activeVariantKey: FieldRef<"Lead", 'String'>
+    readonly repeatCount: FieldRef<"Lead", 'Int'>
+    readonly lastRepeatAt: FieldRef<"Lead", 'DateTime'>
+    readonly partnerAcceptedAt: FieldRef<"Lead", 'DateTime'>
+    readonly groupEndedAt: FieldRef<"Lead", 'DateTime'>
+    readonly deliveryReadyAt: FieldRef<"Lead", 'DateTime'>
+    readonly manualAttemptAt: FieldRef<"Lead", 'DateTime'>
+    readonly addressRefusedAt: FieldRef<"Lead", 'DateTime'>
+    readonly checkRevision: FieldRef<"Lead", 'Int'>
+    readonly checkDueAt: FieldRef<"Lead", 'DateTime'>
+    readonly contractAttempt: FieldRef<"Lead", 'Int'>
+    readonly profileIssue: FieldRef<"Lead", 'String'>
+    readonly routingReasons: FieldRef<"Lead", 'String[]'>
+    readonly allowedCommands: FieldRef<"Lead", 'String[]'>
+    readonly manualCheckStage: FieldRef<"Lead", 'String'>
+    readonly checkLeaseKey: FieldRef<"Lead", 'String'>
+    readonly recheckHouse: FieldRef<"Lead", 'Boolean'>
+    readonly bypassPhoneCache: FieldRef<"Lead", 'Boolean'>
     readonly reasonCode: FieldRef<"Lead", 'String'>
     readonly reasonLabel: FieldRef<"Lead", 'String'>
     readonly reasonRoute: FieldRef<"Lead", 'String'>
@@ -43811,6 +45265,7 @@ export namespace Prisma {
     fromStatus: $Enums.LeadProcessingStatus | null
     toStatus: $Enums.LeadProcessingStatus | null
     decisionSource: string | null
+    commandKey: string | null
     createdAt: Date | null
   }
 
@@ -43826,6 +45281,7 @@ export namespace Prisma {
     fromStatus: $Enums.LeadProcessingStatus | null
     toStatus: $Enums.LeadProcessingStatus | null
     decisionSource: string | null
+    commandKey: string | null
     createdAt: Date | null
   }
 
@@ -43841,6 +45297,7 @@ export namespace Prisma {
     fromStatus: number
     toStatus: number
     decisionSource: number
+    commandKey: number
     evidence: number
     createdAt: number
     _all: number
@@ -43869,6 +45326,7 @@ export namespace Prisma {
     fromStatus?: true
     toStatus?: true
     decisionSource?: true
+    commandKey?: true
     createdAt?: true
   }
 
@@ -43884,6 +45342,7 @@ export namespace Prisma {
     fromStatus?: true
     toStatus?: true
     decisionSource?: true
+    commandKey?: true
     createdAt?: true
   }
 
@@ -43899,6 +45358,7 @@ export namespace Prisma {
     fromStatus?: true
     toStatus?: true
     decisionSource?: true
+    commandKey?: true
     evidence?: true
     createdAt?: true
     _all?: true
@@ -44002,6 +45462,7 @@ export namespace Prisma {
     fromStatus: $Enums.LeadProcessingStatus | null
     toStatus: $Enums.LeadProcessingStatus | null
     decisionSource: string | null
+    commandKey: string | null
     evidence: JsonValue | null
     createdAt: Date
     _count: LeadDecisionEventCountAggregateOutputType | null
@@ -44037,6 +45498,7 @@ export namespace Prisma {
     fromStatus?: boolean
     toStatus?: boolean
     decisionSource?: boolean
+    commandKey?: boolean
     evidence?: boolean
     createdAt?: boolean
     lead?: boolean | LeadDefaultArgs<ExtArgs>
@@ -44054,6 +45516,7 @@ export namespace Prisma {
     fromStatus?: boolean
     toStatus?: boolean
     decisionSource?: boolean
+    commandKey?: boolean
     evidence?: boolean
     createdAt?: boolean
     lead?: boolean | LeadDefaultArgs<ExtArgs>
@@ -44071,6 +45534,7 @@ export namespace Prisma {
     fromStatus?: boolean
     toStatus?: boolean
     decisionSource?: boolean
+    commandKey?: boolean
     evidence?: boolean
     createdAt?: boolean
     lead?: boolean | LeadDefaultArgs<ExtArgs>
@@ -44088,11 +45552,12 @@ export namespace Prisma {
     fromStatus?: boolean
     toStatus?: boolean
     decisionSource?: boolean
+    commandKey?: boolean
     evidence?: boolean
     createdAt?: boolean
   }
 
-  export type LeadDecisionEventOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "leadId" | "type" | "outcome" | "attemptNumber" | "actorId" | "ruleVersion" | "reasonCode" | "fromStatus" | "toStatus" | "decisionSource" | "evidence" | "createdAt", ExtArgs["result"]["leadDecisionEvent"]>
+  export type LeadDecisionEventOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "leadId" | "type" | "outcome" | "attemptNumber" | "actorId" | "ruleVersion" | "reasonCode" | "fromStatus" | "toStatus" | "decisionSource" | "commandKey" | "evidence" | "createdAt", ExtArgs["result"]["leadDecisionEvent"]>
   export type LeadDecisionEventInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     lead?: boolean | LeadDefaultArgs<ExtArgs>
   }
@@ -44120,6 +45585,7 @@ export namespace Prisma {
       fromStatus: $Enums.LeadProcessingStatus | null
       toStatus: $Enums.LeadProcessingStatus | null
       decisionSource: string | null
+      commandKey: string | null
       evidence: Prisma.JsonValue | null
       createdAt: Date
     }, ExtArgs["result"]["leadDecisionEvent"]>
@@ -44557,6 +46023,7 @@ export namespace Prisma {
     readonly fromStatus: FieldRef<"LeadDecisionEvent", 'LeadProcessingStatus'>
     readonly toStatus: FieldRef<"LeadDecisionEvent", 'LeadProcessingStatus'>
     readonly decisionSource: FieldRef<"LeadDecisionEvent", 'String'>
+    readonly commandKey: FieldRef<"LeadDecisionEvent", 'String'>
     readonly evidence: FieldRef<"LeadDecisionEvent", 'Json'>
     readonly createdAt: FieldRef<"LeadDecisionEvent", 'DateTime'>
   }
@@ -54802,6 +56269,20 @@ export namespace Prisma {
   export type AddressCheckScalarFieldEnum = (typeof AddressCheckScalarFieldEnum)[keyof typeof AddressCheckScalarFieldEnum]
 
 
+  export const LeadChannelScalarFieldEnum: {
+    siteId: 'siteId',
+    state: 'state',
+    revision: 'revision',
+    lease: 'lease',
+    leaseUntil: 'leaseUntil',
+    incidentId: 'incidentId',
+    incidentAt: 'incidentAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type LeadChannelScalarFieldEnum = (typeof LeadChannelScalarFieldEnum)[keyof typeof LeadChannelScalarFieldEnum]
+
+
   export const LeadScalarFieldEnum: {
     id: 'id',
     siteId: 'siteId',
@@ -54815,6 +56296,28 @@ export namespace Prisma {
     placement: 'placement',
     interestSnapshot: 'interestSnapshot',
     launchWindow: 'launchWindow',
+    intakeGroupId: 'intakeGroupId',
+    groupVersion: 'groupVersion',
+    groupOutcome: 'groupOutcome',
+    variantKey: 'variantKey',
+    activeVariantKey: 'activeVariantKey',
+    repeatCount: 'repeatCount',
+    lastRepeatAt: 'lastRepeatAt',
+    partnerAcceptedAt: 'partnerAcceptedAt',
+    groupEndedAt: 'groupEndedAt',
+    deliveryReadyAt: 'deliveryReadyAt',
+    manualAttemptAt: 'manualAttemptAt',
+    addressRefusedAt: 'addressRefusedAt',
+    checkRevision: 'checkRevision',
+    checkDueAt: 'checkDueAt',
+    contractAttempt: 'contractAttempt',
+    profileIssue: 'profileIssue',
+    routingReasons: 'routingReasons',
+    allowedCommands: 'allowedCommands',
+    manualCheckStage: 'manualCheckStage',
+    checkLeaseKey: 'checkLeaseKey',
+    recheckHouse: 'recheckHouse',
+    bypassPhoneCache: 'bypassPhoneCache',
     reasonCode: 'reasonCode',
     reasonLabel: 'reasonLabel',
     reasonRoute: 'reasonRoute',
@@ -54891,6 +56394,7 @@ export namespace Prisma {
     fromStatus: 'fromStatus',
     toStatus: 'toStatus',
     decisionSource: 'decisionSource',
+    commandKey: 'commandKey',
     evidence: 'evidence',
     createdAt: 'createdAt'
   };
@@ -58357,6 +59861,75 @@ export namespace Prisma {
     createdAt?: DateTimeWithAggregatesFilter<"AddressCheck"> | Date | string
   }
 
+  export type LeadChannelWhereInput = {
+    AND?: LeadChannelWhereInput | LeadChannelWhereInput[]
+    OR?: LeadChannelWhereInput[]
+    NOT?: LeadChannelWhereInput | LeadChannelWhereInput[]
+    siteId?: StringFilter<"LeadChannel"> | string
+    state?: JsonFilter<"LeadChannel">
+    revision?: IntFilter<"LeadChannel"> | number
+    lease?: StringNullableFilter<"LeadChannel"> | string | null
+    leaseUntil?: DateTimeNullableFilter<"LeadChannel"> | Date | string | null
+    incidentId?: StringNullableFilter<"LeadChannel"> | string | null
+    incidentAt?: DateTimeNullableFilter<"LeadChannel"> | Date | string | null
+    updatedAt?: DateTimeFilter<"LeadChannel"> | Date | string
+  }
+
+  export type LeadChannelOrderByWithRelationInput = {
+    siteId?: SortOrder
+    state?: SortOrder
+    revision?: SortOrder
+    lease?: SortOrderInput | SortOrder
+    leaseUntil?: SortOrderInput | SortOrder
+    incidentId?: SortOrderInput | SortOrder
+    incidentAt?: SortOrderInput | SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type LeadChannelWhereUniqueInput = Prisma.AtLeast<{
+    siteId?: string
+    AND?: LeadChannelWhereInput | LeadChannelWhereInput[]
+    OR?: LeadChannelWhereInput[]
+    NOT?: LeadChannelWhereInput | LeadChannelWhereInput[]
+    state?: JsonFilter<"LeadChannel">
+    revision?: IntFilter<"LeadChannel"> | number
+    lease?: StringNullableFilter<"LeadChannel"> | string | null
+    leaseUntil?: DateTimeNullableFilter<"LeadChannel"> | Date | string | null
+    incidentId?: StringNullableFilter<"LeadChannel"> | string | null
+    incidentAt?: DateTimeNullableFilter<"LeadChannel"> | Date | string | null
+    updatedAt?: DateTimeFilter<"LeadChannel"> | Date | string
+  }, "siteId">
+
+  export type LeadChannelOrderByWithAggregationInput = {
+    siteId?: SortOrder
+    state?: SortOrder
+    revision?: SortOrder
+    lease?: SortOrderInput | SortOrder
+    leaseUntil?: SortOrderInput | SortOrder
+    incidentId?: SortOrderInput | SortOrder
+    incidentAt?: SortOrderInput | SortOrder
+    updatedAt?: SortOrder
+    _count?: LeadChannelCountOrderByAggregateInput
+    _avg?: LeadChannelAvgOrderByAggregateInput
+    _max?: LeadChannelMaxOrderByAggregateInput
+    _min?: LeadChannelMinOrderByAggregateInput
+    _sum?: LeadChannelSumOrderByAggregateInput
+  }
+
+  export type LeadChannelScalarWhereWithAggregatesInput = {
+    AND?: LeadChannelScalarWhereWithAggregatesInput | LeadChannelScalarWhereWithAggregatesInput[]
+    OR?: LeadChannelScalarWhereWithAggregatesInput[]
+    NOT?: LeadChannelScalarWhereWithAggregatesInput | LeadChannelScalarWhereWithAggregatesInput[]
+    siteId?: StringWithAggregatesFilter<"LeadChannel"> | string
+    state?: JsonWithAggregatesFilter<"LeadChannel">
+    revision?: IntWithAggregatesFilter<"LeadChannel"> | number
+    lease?: StringNullableWithAggregatesFilter<"LeadChannel"> | string | null
+    leaseUntil?: DateTimeNullableWithAggregatesFilter<"LeadChannel"> | Date | string | null
+    incidentId?: StringNullableWithAggregatesFilter<"LeadChannel"> | string | null
+    incidentAt?: DateTimeNullableWithAggregatesFilter<"LeadChannel"> | Date | string | null
+    updatedAt?: DateTimeWithAggregatesFilter<"LeadChannel"> | Date | string
+  }
+
   export type LeadWhereInput = {
     AND?: LeadWhereInput | LeadWhereInput[]
     OR?: LeadWhereInput[]
@@ -58373,6 +59946,28 @@ export namespace Prisma {
     placement?: StringNullableFilter<"Lead"> | string | null
     interestSnapshot?: JsonNullableFilter<"Lead">
     launchWindow?: StringNullableFilter<"Lead"> | string | null
+    intakeGroupId?: StringNullableFilter<"Lead"> | string | null
+    groupVersion?: IntNullableFilter<"Lead"> | number | null
+    groupOutcome?: StringNullableFilter<"Lead"> | string | null
+    variantKey?: StringNullableFilter<"Lead"> | string | null
+    activeVariantKey?: StringNullableFilter<"Lead"> | string | null
+    repeatCount?: IntNullableFilter<"Lead"> | number | null
+    lastRepeatAt?: DateTimeNullableFilter<"Lead"> | Date | string | null
+    partnerAcceptedAt?: DateTimeNullableFilter<"Lead"> | Date | string | null
+    groupEndedAt?: DateTimeNullableFilter<"Lead"> | Date | string | null
+    deliveryReadyAt?: DateTimeNullableFilter<"Lead"> | Date | string | null
+    manualAttemptAt?: DateTimeNullableFilter<"Lead"> | Date | string | null
+    addressRefusedAt?: DateTimeNullableFilter<"Lead"> | Date | string | null
+    checkRevision?: IntNullableFilter<"Lead"> | number | null
+    checkDueAt?: DateTimeNullableFilter<"Lead"> | Date | string | null
+    contractAttempt?: IntNullableFilter<"Lead"> | number | null
+    profileIssue?: StringNullableFilter<"Lead"> | string | null
+    routingReasons?: StringNullableListFilter<"Lead">
+    allowedCommands?: StringNullableListFilter<"Lead">
+    manualCheckStage?: StringNullableFilter<"Lead"> | string | null
+    checkLeaseKey?: StringNullableFilter<"Lead"> | string | null
+    recheckHouse?: BoolNullableFilter<"Lead"> | boolean | null
+    bypassPhoneCache?: BoolNullableFilter<"Lead"> | boolean | null
     reasonCode?: StringNullableFilter<"Lead"> | string | null
     reasonLabel?: StringNullableFilter<"Lead"> | string | null
     reasonRoute?: StringNullableFilter<"Lead"> | string | null
@@ -58460,6 +60055,28 @@ export namespace Prisma {
     placement?: SortOrderInput | SortOrder
     interestSnapshot?: SortOrderInput | SortOrder
     launchWindow?: SortOrderInput | SortOrder
+    intakeGroupId?: SortOrderInput | SortOrder
+    groupVersion?: SortOrderInput | SortOrder
+    groupOutcome?: SortOrderInput | SortOrder
+    variantKey?: SortOrderInput | SortOrder
+    activeVariantKey?: SortOrderInput | SortOrder
+    repeatCount?: SortOrderInput | SortOrder
+    lastRepeatAt?: SortOrderInput | SortOrder
+    partnerAcceptedAt?: SortOrderInput | SortOrder
+    groupEndedAt?: SortOrderInput | SortOrder
+    deliveryReadyAt?: SortOrderInput | SortOrder
+    manualAttemptAt?: SortOrderInput | SortOrder
+    addressRefusedAt?: SortOrderInput | SortOrder
+    checkRevision?: SortOrderInput | SortOrder
+    checkDueAt?: SortOrderInput | SortOrder
+    contractAttempt?: SortOrderInput | SortOrder
+    profileIssue?: SortOrderInput | SortOrder
+    routingReasons?: SortOrder
+    allowedCommands?: SortOrder
+    manualCheckStage?: SortOrderInput | SortOrder
+    checkLeaseKey?: SortOrderInput | SortOrder
+    recheckHouse?: SortOrderInput | SortOrder
+    bypassPhoneCache?: SortOrderInput | SortOrder
     reasonCode?: SortOrderInput | SortOrder
     reasonLabel?: SortOrderInput | SortOrder
     reasonRoute?: SortOrderInput | SortOrder
@@ -58536,8 +60153,10 @@ export namespace Prisma {
 
   export type LeadWhereUniqueInput = Prisma.AtLeast<{
     id?: string
+    activeVariantKey?: string
     submissionKey?: string
     deliveryKey?: string
+    intakeGroupId_groupVersion?: LeadIntakeGroupIdGroupVersionCompoundUniqueInput
     AND?: LeadWhereInput | LeadWhereInput[]
     OR?: LeadWhereInput[]
     NOT?: LeadWhereInput | LeadWhereInput[]
@@ -58552,6 +60171,27 @@ export namespace Prisma {
     placement?: StringNullableFilter<"Lead"> | string | null
     interestSnapshot?: JsonNullableFilter<"Lead">
     launchWindow?: StringNullableFilter<"Lead"> | string | null
+    intakeGroupId?: StringNullableFilter<"Lead"> | string | null
+    groupVersion?: IntNullableFilter<"Lead"> | number | null
+    groupOutcome?: StringNullableFilter<"Lead"> | string | null
+    variantKey?: StringNullableFilter<"Lead"> | string | null
+    repeatCount?: IntNullableFilter<"Lead"> | number | null
+    lastRepeatAt?: DateTimeNullableFilter<"Lead"> | Date | string | null
+    partnerAcceptedAt?: DateTimeNullableFilter<"Lead"> | Date | string | null
+    groupEndedAt?: DateTimeNullableFilter<"Lead"> | Date | string | null
+    deliveryReadyAt?: DateTimeNullableFilter<"Lead"> | Date | string | null
+    manualAttemptAt?: DateTimeNullableFilter<"Lead"> | Date | string | null
+    addressRefusedAt?: DateTimeNullableFilter<"Lead"> | Date | string | null
+    checkRevision?: IntNullableFilter<"Lead"> | number | null
+    checkDueAt?: DateTimeNullableFilter<"Lead"> | Date | string | null
+    contractAttempt?: IntNullableFilter<"Lead"> | number | null
+    profileIssue?: StringNullableFilter<"Lead"> | string | null
+    routingReasons?: StringNullableListFilter<"Lead">
+    allowedCommands?: StringNullableListFilter<"Lead">
+    manualCheckStage?: StringNullableFilter<"Lead"> | string | null
+    checkLeaseKey?: StringNullableFilter<"Lead"> | string | null
+    recheckHouse?: BoolNullableFilter<"Lead"> | boolean | null
+    bypassPhoneCache?: BoolNullableFilter<"Lead"> | boolean | null
     reasonCode?: StringNullableFilter<"Lead"> | string | null
     reasonLabel?: StringNullableFilter<"Lead"> | string | null
     reasonRoute?: StringNullableFilter<"Lead"> | string | null
@@ -58622,7 +60262,7 @@ export namespace Prisma {
     accessTokens?: LeadAccessTokenListRelationFilter
     duplicateOf?: XOR<LeadNullableScalarRelationFilter, LeadWhereInput> | null
     duplicates?: LeadListRelationFilter
-  }, "id" | "submissionKey" | "deliveryKey">
+  }, "id" | "activeVariantKey" | "submissionKey" | "deliveryKey" | "intakeGroupId_groupVersion">
 
   export type LeadOrderByWithAggregationInput = {
     id?: SortOrder
@@ -58637,6 +60277,28 @@ export namespace Prisma {
     placement?: SortOrderInput | SortOrder
     interestSnapshot?: SortOrderInput | SortOrder
     launchWindow?: SortOrderInput | SortOrder
+    intakeGroupId?: SortOrderInput | SortOrder
+    groupVersion?: SortOrderInput | SortOrder
+    groupOutcome?: SortOrderInput | SortOrder
+    variantKey?: SortOrderInput | SortOrder
+    activeVariantKey?: SortOrderInput | SortOrder
+    repeatCount?: SortOrderInput | SortOrder
+    lastRepeatAt?: SortOrderInput | SortOrder
+    partnerAcceptedAt?: SortOrderInput | SortOrder
+    groupEndedAt?: SortOrderInput | SortOrder
+    deliveryReadyAt?: SortOrderInput | SortOrder
+    manualAttemptAt?: SortOrderInput | SortOrder
+    addressRefusedAt?: SortOrderInput | SortOrder
+    checkRevision?: SortOrderInput | SortOrder
+    checkDueAt?: SortOrderInput | SortOrder
+    contractAttempt?: SortOrderInput | SortOrder
+    profileIssue?: SortOrderInput | SortOrder
+    routingReasons?: SortOrder
+    allowedCommands?: SortOrder
+    manualCheckStage?: SortOrderInput | SortOrder
+    checkLeaseKey?: SortOrderInput | SortOrder
+    recheckHouse?: SortOrderInput | SortOrder
+    bypassPhoneCache?: SortOrderInput | SortOrder
     reasonCode?: SortOrderInput | SortOrder
     reasonLabel?: SortOrderInput | SortOrder
     reasonRoute?: SortOrderInput | SortOrder
@@ -58719,6 +60381,28 @@ export namespace Prisma {
     placement?: StringNullableWithAggregatesFilter<"Lead"> | string | null
     interestSnapshot?: JsonNullableWithAggregatesFilter<"Lead">
     launchWindow?: StringNullableWithAggregatesFilter<"Lead"> | string | null
+    intakeGroupId?: StringNullableWithAggregatesFilter<"Lead"> | string | null
+    groupVersion?: IntNullableWithAggregatesFilter<"Lead"> | number | null
+    groupOutcome?: StringNullableWithAggregatesFilter<"Lead"> | string | null
+    variantKey?: StringNullableWithAggregatesFilter<"Lead"> | string | null
+    activeVariantKey?: StringNullableWithAggregatesFilter<"Lead"> | string | null
+    repeatCount?: IntNullableWithAggregatesFilter<"Lead"> | number | null
+    lastRepeatAt?: DateTimeNullableWithAggregatesFilter<"Lead"> | Date | string | null
+    partnerAcceptedAt?: DateTimeNullableWithAggregatesFilter<"Lead"> | Date | string | null
+    groupEndedAt?: DateTimeNullableWithAggregatesFilter<"Lead"> | Date | string | null
+    deliveryReadyAt?: DateTimeNullableWithAggregatesFilter<"Lead"> | Date | string | null
+    manualAttemptAt?: DateTimeNullableWithAggregatesFilter<"Lead"> | Date | string | null
+    addressRefusedAt?: DateTimeNullableWithAggregatesFilter<"Lead"> | Date | string | null
+    checkRevision?: IntNullableWithAggregatesFilter<"Lead"> | number | null
+    checkDueAt?: DateTimeNullableWithAggregatesFilter<"Lead"> | Date | string | null
+    contractAttempt?: IntNullableWithAggregatesFilter<"Lead"> | number | null
+    profileIssue?: StringNullableWithAggregatesFilter<"Lead"> | string | null
+    routingReasons?: StringNullableListFilter<"Lead">
+    allowedCommands?: StringNullableListFilter<"Lead">
+    manualCheckStage?: StringNullableWithAggregatesFilter<"Lead"> | string | null
+    checkLeaseKey?: StringNullableWithAggregatesFilter<"Lead"> | string | null
+    recheckHouse?: BoolNullableWithAggregatesFilter<"Lead"> | boolean | null
+    bypassPhoneCache?: BoolNullableWithAggregatesFilter<"Lead"> | boolean | null
     reasonCode?: StringNullableWithAggregatesFilter<"Lead"> | string | null
     reasonLabel?: StringNullableWithAggregatesFilter<"Lead"> | string | null
     reasonRoute?: StringNullableWithAggregatesFilter<"Lead"> | string | null
@@ -58795,6 +60479,7 @@ export namespace Prisma {
     fromStatus?: EnumLeadProcessingStatusNullableFilter<"LeadDecisionEvent"> | $Enums.LeadProcessingStatus | null
     toStatus?: EnumLeadProcessingStatusNullableFilter<"LeadDecisionEvent"> | $Enums.LeadProcessingStatus | null
     decisionSource?: StringNullableFilter<"LeadDecisionEvent"> | string | null
+    commandKey?: StringNullableFilter<"LeadDecisionEvent"> | string | null
     evidence?: JsonNullableFilter<"LeadDecisionEvent">
     createdAt?: DateTimeFilter<"LeadDecisionEvent"> | Date | string
     lead?: XOR<LeadScalarRelationFilter, LeadWhereInput>
@@ -58812,6 +60497,7 @@ export namespace Prisma {
     fromStatus?: SortOrderInput | SortOrder
     toStatus?: SortOrderInput | SortOrder
     decisionSource?: SortOrderInput | SortOrder
+    commandKey?: SortOrderInput | SortOrder
     evidence?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     lead?: LeadOrderByWithRelationInput
@@ -58819,6 +60505,7 @@ export namespace Prisma {
 
   export type LeadDecisionEventWhereUniqueInput = Prisma.AtLeast<{
     id?: string
+    commandKey?: string
     AND?: LeadDecisionEventWhereInput | LeadDecisionEventWhereInput[]
     OR?: LeadDecisionEventWhereInput[]
     NOT?: LeadDecisionEventWhereInput | LeadDecisionEventWhereInput[]
@@ -58835,7 +60522,7 @@ export namespace Prisma {
     evidence?: JsonNullableFilter<"LeadDecisionEvent">
     createdAt?: DateTimeFilter<"LeadDecisionEvent"> | Date | string
     lead?: XOR<LeadScalarRelationFilter, LeadWhereInput>
-  }, "id">
+  }, "id" | "commandKey">
 
   export type LeadDecisionEventOrderByWithAggregationInput = {
     id?: SortOrder
@@ -58849,6 +60536,7 @@ export namespace Prisma {
     fromStatus?: SortOrderInput | SortOrder
     toStatus?: SortOrderInput | SortOrder
     decisionSource?: SortOrderInput | SortOrder
+    commandKey?: SortOrderInput | SortOrder
     evidence?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     _count?: LeadDecisionEventCountOrderByAggregateInput
@@ -58873,6 +60561,7 @@ export namespace Prisma {
     fromStatus?: EnumLeadProcessingStatusNullableWithAggregatesFilter<"LeadDecisionEvent"> | $Enums.LeadProcessingStatus | null
     toStatus?: EnumLeadProcessingStatusNullableWithAggregatesFilter<"LeadDecisionEvent"> | $Enums.LeadProcessingStatus | null
     decisionSource?: StringNullableWithAggregatesFilter<"LeadDecisionEvent"> | string | null
+    commandKey?: StringNullableWithAggregatesFilter<"LeadDecisionEvent"> | string | null
     evidence?: JsonNullableWithAggregatesFilter<"LeadDecisionEvent">
     createdAt?: DateTimeWithAggregatesFilter<"LeadDecisionEvent"> | Date | string
   }
@@ -62664,6 +64353,83 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type LeadChannelCreateInput = {
+    siteId: string
+    state: JsonNullValueInput | InputJsonValue
+    revision?: number
+    lease?: string | null
+    leaseUntil?: Date | string | null
+    incidentId?: string | null
+    incidentAt?: Date | string | null
+    updatedAt?: Date | string
+  }
+
+  export type LeadChannelUncheckedCreateInput = {
+    siteId: string
+    state: JsonNullValueInput | InputJsonValue
+    revision?: number
+    lease?: string | null
+    leaseUntil?: Date | string | null
+    incidentId?: string | null
+    incidentAt?: Date | string | null
+    updatedAt?: Date | string
+  }
+
+  export type LeadChannelUpdateInput = {
+    siteId?: StringFieldUpdateOperationsInput | string
+    state?: JsonNullValueInput | InputJsonValue
+    revision?: IntFieldUpdateOperationsInput | number
+    lease?: NullableStringFieldUpdateOperationsInput | string | null
+    leaseUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    incidentId?: NullableStringFieldUpdateOperationsInput | string | null
+    incidentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LeadChannelUncheckedUpdateInput = {
+    siteId?: StringFieldUpdateOperationsInput | string
+    state?: JsonNullValueInput | InputJsonValue
+    revision?: IntFieldUpdateOperationsInput | number
+    lease?: NullableStringFieldUpdateOperationsInput | string | null
+    leaseUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    incidentId?: NullableStringFieldUpdateOperationsInput | string | null
+    incidentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LeadChannelCreateManyInput = {
+    siteId: string
+    state: JsonNullValueInput | InputJsonValue
+    revision?: number
+    lease?: string | null
+    leaseUntil?: Date | string | null
+    incidentId?: string | null
+    incidentAt?: Date | string | null
+    updatedAt?: Date | string
+  }
+
+  export type LeadChannelUpdateManyMutationInput = {
+    siteId?: StringFieldUpdateOperationsInput | string
+    state?: JsonNullValueInput | InputJsonValue
+    revision?: IntFieldUpdateOperationsInput | number
+    lease?: NullableStringFieldUpdateOperationsInput | string | null
+    leaseUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    incidentId?: NullableStringFieldUpdateOperationsInput | string | null
+    incidentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LeadChannelUncheckedUpdateManyInput = {
+    siteId?: StringFieldUpdateOperationsInput | string
+    state?: JsonNullValueInput | InputJsonValue
+    revision?: IntFieldUpdateOperationsInput | number
+    lease?: NullableStringFieldUpdateOperationsInput | string | null
+    leaseUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    incidentId?: NullableStringFieldUpdateOperationsInput | string | null
+    incidentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type LeadCreateInput = {
     id?: string
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
@@ -62673,6 +64439,28 @@ export namespace Prisma {
     placement?: string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: string | null
+    intakeGroupId?: string | null
+    groupVersion?: number | null
+    groupOutcome?: string | null
+    variantKey?: string | null
+    activeVariantKey?: string | null
+    repeatCount?: number | null
+    lastRepeatAt?: Date | string | null
+    partnerAcceptedAt?: Date | string | null
+    groupEndedAt?: Date | string | null
+    deliveryReadyAt?: Date | string | null
+    manualAttemptAt?: Date | string | null
+    addressRefusedAt?: Date | string | null
+    checkRevision?: number | null
+    checkDueAt?: Date | string | null
+    contractAttempt?: number | null
+    profileIssue?: string | null
+    routingReasons?: LeadCreateroutingReasonsInput | string[]
+    allowedCommands?: LeadCreateallowedCommandsInput | string[]
+    manualCheckStage?: string | null
+    checkLeaseKey?: string | null
+    recheckHouse?: boolean | null
+    bypassPhoneCache?: boolean | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -62758,6 +64546,28 @@ export namespace Prisma {
     placement?: string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: string | null
+    intakeGroupId?: string | null
+    groupVersion?: number | null
+    groupOutcome?: string | null
+    variantKey?: string | null
+    activeVariantKey?: string | null
+    repeatCount?: number | null
+    lastRepeatAt?: Date | string | null
+    partnerAcceptedAt?: Date | string | null
+    groupEndedAt?: Date | string | null
+    deliveryReadyAt?: Date | string | null
+    manualAttemptAt?: Date | string | null
+    addressRefusedAt?: Date | string | null
+    checkRevision?: number | null
+    checkDueAt?: Date | string | null
+    contractAttempt?: number | null
+    profileIssue?: string | null
+    routingReasons?: LeadCreateroutingReasonsInput | string[]
+    allowedCommands?: LeadCreateallowedCommandsInput | string[]
+    manualCheckStage?: string | null
+    checkLeaseKey?: string | null
+    recheckHouse?: boolean | null
+    bypassPhoneCache?: boolean | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -62835,6 +64645,28 @@ export namespace Prisma {
     placement?: NullableStringFieldUpdateOperationsInput | string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    groupVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    groupOutcome?: NullableStringFieldUpdateOperationsInput | string | null
+    variantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    activeVariantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    repeatCount?: NullableIntFieldUpdateOperationsInput | number | null
+    lastRepeatAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    partnerAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    groupEndedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryReadyAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    manualAttemptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    addressRefusedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkRevision?: NullableIntFieldUpdateOperationsInput | number | null
+    checkDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contractAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    profileIssue?: NullableStringFieldUpdateOperationsInput | string | null
+    routingReasons?: LeadUpdateroutingReasonsInput | string[]
+    allowedCommands?: LeadUpdateallowedCommandsInput | string[]
+    manualCheckStage?: NullableStringFieldUpdateOperationsInput | string | null
+    checkLeaseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    recheckHouse?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    bypassPhoneCache?: NullableBoolFieldUpdateOperationsInput | boolean | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -62920,6 +64752,28 @@ export namespace Prisma {
     placement?: NullableStringFieldUpdateOperationsInput | string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    groupVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    groupOutcome?: NullableStringFieldUpdateOperationsInput | string | null
+    variantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    activeVariantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    repeatCount?: NullableIntFieldUpdateOperationsInput | number | null
+    lastRepeatAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    partnerAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    groupEndedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryReadyAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    manualAttemptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    addressRefusedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkRevision?: NullableIntFieldUpdateOperationsInput | number | null
+    checkDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contractAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    profileIssue?: NullableStringFieldUpdateOperationsInput | string | null
+    routingReasons?: LeadUpdateroutingReasonsInput | string[]
+    allowedCommands?: LeadUpdateallowedCommandsInput | string[]
+    manualCheckStage?: NullableStringFieldUpdateOperationsInput | string | null
+    checkLeaseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    recheckHouse?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    bypassPhoneCache?: NullableBoolFieldUpdateOperationsInput | boolean | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -63001,6 +64855,28 @@ export namespace Prisma {
     placement?: string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: string | null
+    intakeGroupId?: string | null
+    groupVersion?: number | null
+    groupOutcome?: string | null
+    variantKey?: string | null
+    activeVariantKey?: string | null
+    repeatCount?: number | null
+    lastRepeatAt?: Date | string | null
+    partnerAcceptedAt?: Date | string | null
+    groupEndedAt?: Date | string | null
+    deliveryReadyAt?: Date | string | null
+    manualAttemptAt?: Date | string | null
+    addressRefusedAt?: Date | string | null
+    checkRevision?: number | null
+    checkDueAt?: Date | string | null
+    contractAttempt?: number | null
+    profileIssue?: string | null
+    routingReasons?: LeadCreateroutingReasonsInput | string[]
+    allowedCommands?: LeadCreateallowedCommandsInput | string[]
+    manualCheckStage?: string | null
+    checkLeaseKey?: string | null
+    recheckHouse?: boolean | null
+    bypassPhoneCache?: boolean | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -63071,6 +64947,28 @@ export namespace Prisma {
     placement?: NullableStringFieldUpdateOperationsInput | string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    groupVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    groupOutcome?: NullableStringFieldUpdateOperationsInput | string | null
+    variantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    activeVariantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    repeatCount?: NullableIntFieldUpdateOperationsInput | number | null
+    lastRepeatAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    partnerAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    groupEndedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryReadyAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    manualAttemptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    addressRefusedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkRevision?: NullableIntFieldUpdateOperationsInput | number | null
+    checkDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contractAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    profileIssue?: NullableStringFieldUpdateOperationsInput | string | null
+    routingReasons?: LeadUpdateroutingReasonsInput | string[]
+    allowedCommands?: LeadUpdateallowedCommandsInput | string[]
+    manualCheckStage?: NullableStringFieldUpdateOperationsInput | string | null
+    checkLeaseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    recheckHouse?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    bypassPhoneCache?: NullableBoolFieldUpdateOperationsInput | boolean | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -63143,6 +65041,28 @@ export namespace Prisma {
     placement?: NullableStringFieldUpdateOperationsInput | string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    groupVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    groupOutcome?: NullableStringFieldUpdateOperationsInput | string | null
+    variantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    activeVariantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    repeatCount?: NullableIntFieldUpdateOperationsInput | number | null
+    lastRepeatAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    partnerAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    groupEndedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryReadyAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    manualAttemptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    addressRefusedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkRevision?: NullableIntFieldUpdateOperationsInput | number | null
+    checkDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contractAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    profileIssue?: NullableStringFieldUpdateOperationsInput | string | null
+    routingReasons?: LeadUpdateroutingReasonsInput | string[]
+    allowedCommands?: LeadUpdateallowedCommandsInput | string[]
+    manualCheckStage?: NullableStringFieldUpdateOperationsInput | string | null
+    checkLeaseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    recheckHouse?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    bypassPhoneCache?: NullableBoolFieldUpdateOperationsInput | boolean | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -63215,6 +65135,7 @@ export namespace Prisma {
     fromStatus?: $Enums.LeadProcessingStatus | null
     toStatus?: $Enums.LeadProcessingStatus | null
     decisionSource?: string | null
+    commandKey?: string | null
     evidence?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     lead: LeadCreateNestedOneWithoutDecisionEventsInput
@@ -63232,6 +65153,7 @@ export namespace Prisma {
     fromStatus?: $Enums.LeadProcessingStatus | null
     toStatus?: $Enums.LeadProcessingStatus | null
     decisionSource?: string | null
+    commandKey?: string | null
     evidence?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
   }
@@ -63247,6 +65169,7 @@ export namespace Prisma {
     fromStatus?: NullableEnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus | null
     toStatus?: NullableEnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus | null
     decisionSource?: NullableStringFieldUpdateOperationsInput | string | null
+    commandKey?: NullableStringFieldUpdateOperationsInput | string | null
     evidence?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lead?: LeadUpdateOneRequiredWithoutDecisionEventsNestedInput
@@ -63264,6 +65187,7 @@ export namespace Prisma {
     fromStatus?: NullableEnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus | null
     toStatus?: NullableEnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus | null
     decisionSource?: NullableStringFieldUpdateOperationsInput | string | null
+    commandKey?: NullableStringFieldUpdateOperationsInput | string | null
     evidence?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -63280,6 +65204,7 @@ export namespace Prisma {
     fromStatus?: $Enums.LeadProcessingStatus | null
     toStatus?: $Enums.LeadProcessingStatus | null
     decisionSource?: string | null
+    commandKey?: string | null
     evidence?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
   }
@@ -63295,6 +65220,7 @@ export namespace Prisma {
     fromStatus?: NullableEnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus | null
     toStatus?: NullableEnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus | null
     decisionSource?: NullableStringFieldUpdateOperationsInput | string | null
+    commandKey?: NullableStringFieldUpdateOperationsInput | string | null
     evidence?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -63311,6 +65237,7 @@ export namespace Prisma {
     fromStatus?: NullableEnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus | null
     toStatus?: NullableEnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus | null
     decisionSource?: NullableStringFieldUpdateOperationsInput | string | null
+    commandKey?: NullableStringFieldUpdateOperationsInput | string | null
     evidence?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -66550,6 +68477,58 @@ export namespace Prisma {
     _max?: NestedEnumAddressCheckStatusFilter<$PrismaModel>
   }
 
+  export type LeadChannelCountOrderByAggregateInput = {
+    siteId?: SortOrder
+    state?: SortOrder
+    revision?: SortOrder
+    lease?: SortOrder
+    leaseUntil?: SortOrder
+    incidentId?: SortOrder
+    incidentAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type LeadChannelAvgOrderByAggregateInput = {
+    revision?: SortOrder
+  }
+
+  export type LeadChannelMaxOrderByAggregateInput = {
+    siteId?: SortOrder
+    revision?: SortOrder
+    lease?: SortOrder
+    leaseUntil?: SortOrder
+    incidentId?: SortOrder
+    incidentAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type LeadChannelMinOrderByAggregateInput = {
+    siteId?: SortOrder
+    revision?: SortOrder
+    lease?: SortOrder
+    leaseUntil?: SortOrder
+    incidentId?: SortOrder
+    incidentAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type LeadChannelSumOrderByAggregateInput = {
+    revision?: SortOrder
+  }
+
+  export type StringNullableListFilter<$PrismaModel = never> = {
+    equals?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    has?: string | StringFieldRefInput<$PrismaModel> | null
+    hasEvery?: string[] | ListStringFieldRefInput<$PrismaModel>
+    hasSome?: string[] | ListStringFieldRefInput<$PrismaModel>
+    isEmpty?: boolean
+  }
+
+  export type BoolNullableFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel> | null
+    not?: NestedBoolNullableFilter<$PrismaModel> | boolean | null
+  }
+
   export type EnumLeadPhoneCheckStatusNullableFilter<$PrismaModel = never> = {
     equals?: $Enums.LeadPhoneCheckStatus | EnumLeadPhoneCheckStatusFieldRefInput<$PrismaModel> | null
     in?: $Enums.LeadPhoneCheckStatus[] | ListEnumLeadPhoneCheckStatusFieldRefInput<$PrismaModel> | null
@@ -66648,6 +68627,11 @@ export namespace Prisma {
     _count?: SortOrder
   }
 
+  export type LeadIntakeGroupIdGroupVersionCompoundUniqueInput = {
+    intakeGroupId: string
+    groupVersion: number
+  }
+
   export type LeadCountOrderByAggregateInput = {
     id?: SortOrder
     siteId?: SortOrder
@@ -66661,6 +68645,28 @@ export namespace Prisma {
     placement?: SortOrder
     interestSnapshot?: SortOrder
     launchWindow?: SortOrder
+    intakeGroupId?: SortOrder
+    groupVersion?: SortOrder
+    groupOutcome?: SortOrder
+    variantKey?: SortOrder
+    activeVariantKey?: SortOrder
+    repeatCount?: SortOrder
+    lastRepeatAt?: SortOrder
+    partnerAcceptedAt?: SortOrder
+    groupEndedAt?: SortOrder
+    deliveryReadyAt?: SortOrder
+    manualAttemptAt?: SortOrder
+    addressRefusedAt?: SortOrder
+    checkRevision?: SortOrder
+    checkDueAt?: SortOrder
+    contractAttempt?: SortOrder
+    profileIssue?: SortOrder
+    routingReasons?: SortOrder
+    allowedCommands?: SortOrder
+    manualCheckStage?: SortOrder
+    checkLeaseKey?: SortOrder
+    recheckHouse?: SortOrder
+    bypassPhoneCache?: SortOrder
     reasonCode?: SortOrder
     reasonLabel?: SortOrder
     reasonRoute?: SortOrder
@@ -66724,6 +68730,10 @@ export namespace Prisma {
 
   export type LeadAvgOrderByAggregateInput = {
     intakeVersion?: SortOrder
+    groupVersion?: SortOrder
+    repeatCount?: SortOrder
+    checkRevision?: SortOrder
+    contractAttempt?: SortOrder
     reasonRegistryVersion?: SortOrder
     commentAnalysisVersion?: SortOrder
     phoneCheckQc?: SortOrder
@@ -66745,6 +68755,26 @@ export namespace Prisma {
     intakeVersion?: SortOrder
     placement?: SortOrder
     launchWindow?: SortOrder
+    intakeGroupId?: SortOrder
+    groupVersion?: SortOrder
+    groupOutcome?: SortOrder
+    variantKey?: SortOrder
+    activeVariantKey?: SortOrder
+    repeatCount?: SortOrder
+    lastRepeatAt?: SortOrder
+    partnerAcceptedAt?: SortOrder
+    groupEndedAt?: SortOrder
+    deliveryReadyAt?: SortOrder
+    manualAttemptAt?: SortOrder
+    addressRefusedAt?: SortOrder
+    checkRevision?: SortOrder
+    checkDueAt?: SortOrder
+    contractAttempt?: SortOrder
+    profileIssue?: SortOrder
+    manualCheckStage?: SortOrder
+    checkLeaseKey?: SortOrder
+    recheckHouse?: SortOrder
+    bypassPhoneCache?: SortOrder
     reasonCode?: SortOrder
     reasonLabel?: SortOrder
     reasonRoute?: SortOrder
@@ -66811,6 +68841,26 @@ export namespace Prisma {
     intakeVersion?: SortOrder
     placement?: SortOrder
     launchWindow?: SortOrder
+    intakeGroupId?: SortOrder
+    groupVersion?: SortOrder
+    groupOutcome?: SortOrder
+    variantKey?: SortOrder
+    activeVariantKey?: SortOrder
+    repeatCount?: SortOrder
+    lastRepeatAt?: SortOrder
+    partnerAcceptedAt?: SortOrder
+    groupEndedAt?: SortOrder
+    deliveryReadyAt?: SortOrder
+    manualAttemptAt?: SortOrder
+    addressRefusedAt?: SortOrder
+    checkRevision?: SortOrder
+    checkDueAt?: SortOrder
+    contractAttempt?: SortOrder
+    profileIssue?: SortOrder
+    manualCheckStage?: SortOrder
+    checkLeaseKey?: SortOrder
+    recheckHouse?: SortOrder
+    bypassPhoneCache?: SortOrder
     reasonCode?: SortOrder
     reasonLabel?: SortOrder
     reasonRoute?: SortOrder
@@ -66868,6 +68918,10 @@ export namespace Prisma {
 
   export type LeadSumOrderByAggregateInput = {
     intakeVersion?: SortOrder
+    groupVersion?: SortOrder
+    repeatCount?: SortOrder
+    checkRevision?: SortOrder
+    contractAttempt?: SortOrder
     reasonRegistryVersion?: SortOrder
     commentAnalysisVersion?: SortOrder
     phoneCheckQc?: SortOrder
@@ -66876,6 +68930,14 @@ export namespace Prisma {
     timeOnSiteSeconds?: SortOrder
     deliveryNextAttempt?: SortOrder
     deliveryNextRetryNumber?: SortOrder
+  }
+
+  export type BoolNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel> | null
+    not?: NestedBoolNullableWithAggregatesFilter<$PrismaModel> | boolean | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedBoolNullableFilter<$PrismaModel>
+    _max?: NestedBoolNullableFilter<$PrismaModel>
   }
 
   export type EnumLeadPhoneCheckStatusNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -66942,6 +69004,7 @@ export namespace Prisma {
     fromStatus?: SortOrder
     toStatus?: SortOrder
     decisionSource?: SortOrder
+    commandKey?: SortOrder
     evidence?: SortOrder
     createdAt?: SortOrder
   }
@@ -66963,6 +69026,7 @@ export namespace Prisma {
     fromStatus?: SortOrder
     toStatus?: SortOrder
     decisionSource?: SortOrder
+    commandKey?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -66978,6 +69042,7 @@ export namespace Prisma {
     fromStatus?: SortOrder
     toStatus?: SortOrder
     decisionSource?: SortOrder
+    commandKey?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -70182,6 +72247,14 @@ export namespace Prisma {
     deleteMany?: LeadScalarWhereInput | LeadScalarWhereInput[]
   }
 
+  export type LeadCreateroutingReasonsInput = {
+    set: string[]
+  }
+
+  export type LeadCreateallowedCommandsInput = {
+    set: string[]
+  }
+
   export type SiteCreateNestedOneWithoutLeadsInput = {
     create?: XOR<SiteCreateWithoutLeadsInput, SiteUncheckedCreateWithoutLeadsInput>
     connectOrCreate?: SiteCreateOrConnectWithoutLeadsInput
@@ -70312,6 +72385,20 @@ export namespace Prisma {
     connectOrCreate?: LeadCreateOrConnectWithoutDuplicateOfInput | LeadCreateOrConnectWithoutDuplicateOfInput[]
     createMany?: LeadCreateManyDuplicateOfInputEnvelope
     connect?: LeadWhereUniqueInput | LeadWhereUniqueInput[]
+  }
+
+  export type LeadUpdateroutingReasonsInput = {
+    set?: string[]
+    push?: string | string[]
+  }
+
+  export type LeadUpdateallowedCommandsInput = {
+    set?: string[]
+    push?: string | string[]
+  }
+
+  export type NullableBoolFieldUpdateOperationsInput = {
+    set?: boolean | null
   }
 
   export type NullableEnumLeadPhoneCheckStatusFieldUpdateOperationsInput = {
@@ -71724,6 +73811,11 @@ export namespace Prisma {
     _max?: NestedEnumAddressCheckStatusFilter<$PrismaModel>
   }
 
+  export type NestedBoolNullableFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel> | null
+    not?: NestedBoolNullableFilter<$PrismaModel> | boolean | null
+  }
+
   export type NestedEnumLeadPhoneCheckStatusNullableFilter<$PrismaModel = never> = {
     equals?: $Enums.LeadPhoneCheckStatus | EnumLeadPhoneCheckStatusFieldRefInput<$PrismaModel> | null
     in?: $Enums.LeadPhoneCheckStatus[] | ListEnumLeadPhoneCheckStatusFieldRefInput<$PrismaModel> | null
@@ -71750,6 +73842,14 @@ export namespace Prisma {
     in?: $Enums.LeadStatus[] | ListEnumLeadStatusFieldRefInput<$PrismaModel>
     notIn?: $Enums.LeadStatus[] | ListEnumLeadStatusFieldRefInput<$PrismaModel>
     not?: NestedEnumLeadStatusFilter<$PrismaModel> | $Enums.LeadStatus
+  }
+
+  export type NestedBoolNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel> | null
+    not?: NestedBoolNullableWithAggregatesFilter<$PrismaModel> | boolean | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedBoolNullableFilter<$PrismaModel>
+    _max?: NestedBoolNullableFilter<$PrismaModel>
   }
 
   export type NestedEnumLeadPhoneCheckStatusNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -72405,6 +74505,28 @@ export namespace Prisma {
     placement?: string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: string | null
+    intakeGroupId?: string | null
+    groupVersion?: number | null
+    groupOutcome?: string | null
+    variantKey?: string | null
+    activeVariantKey?: string | null
+    repeatCount?: number | null
+    lastRepeatAt?: Date | string | null
+    partnerAcceptedAt?: Date | string | null
+    groupEndedAt?: Date | string | null
+    deliveryReadyAt?: Date | string | null
+    manualAttemptAt?: Date | string | null
+    addressRefusedAt?: Date | string | null
+    checkRevision?: number | null
+    checkDueAt?: Date | string | null
+    contractAttempt?: number | null
+    profileIssue?: string | null
+    routingReasons?: LeadCreateroutingReasonsInput | string[]
+    allowedCommands?: LeadCreateallowedCommandsInput | string[]
+    manualCheckStage?: string | null
+    checkLeaseKey?: string | null
+    recheckHouse?: boolean | null
+    bypassPhoneCache?: boolean | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -72488,6 +74610,28 @@ export namespace Prisma {
     placement?: string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: string | null
+    intakeGroupId?: string | null
+    groupVersion?: number | null
+    groupOutcome?: string | null
+    variantKey?: string | null
+    activeVariantKey?: string | null
+    repeatCount?: number | null
+    lastRepeatAt?: Date | string | null
+    partnerAcceptedAt?: Date | string | null
+    groupEndedAt?: Date | string | null
+    deliveryReadyAt?: Date | string | null
+    manualAttemptAt?: Date | string | null
+    addressRefusedAt?: Date | string | null
+    checkRevision?: number | null
+    checkDueAt?: Date | string | null
+    contractAttempt?: number | null
+    profileIssue?: string | null
+    routingReasons?: LeadCreateroutingReasonsInput | string[]
+    allowedCommands?: LeadCreateallowedCommandsInput | string[]
+    manualCheckStage?: string | null
+    checkLeaseKey?: string | null
+    recheckHouse?: boolean | null
+    bypassPhoneCache?: boolean | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -73465,6 +75609,28 @@ export namespace Prisma {
     placement?: StringNullableFilter<"Lead"> | string | null
     interestSnapshot?: JsonNullableFilter<"Lead">
     launchWindow?: StringNullableFilter<"Lead"> | string | null
+    intakeGroupId?: StringNullableFilter<"Lead"> | string | null
+    groupVersion?: IntNullableFilter<"Lead"> | number | null
+    groupOutcome?: StringNullableFilter<"Lead"> | string | null
+    variantKey?: StringNullableFilter<"Lead"> | string | null
+    activeVariantKey?: StringNullableFilter<"Lead"> | string | null
+    repeatCount?: IntNullableFilter<"Lead"> | number | null
+    lastRepeatAt?: DateTimeNullableFilter<"Lead"> | Date | string | null
+    partnerAcceptedAt?: DateTimeNullableFilter<"Lead"> | Date | string | null
+    groupEndedAt?: DateTimeNullableFilter<"Lead"> | Date | string | null
+    deliveryReadyAt?: DateTimeNullableFilter<"Lead"> | Date | string | null
+    manualAttemptAt?: DateTimeNullableFilter<"Lead"> | Date | string | null
+    addressRefusedAt?: DateTimeNullableFilter<"Lead"> | Date | string | null
+    checkRevision?: IntNullableFilter<"Lead"> | number | null
+    checkDueAt?: DateTimeNullableFilter<"Lead"> | Date | string | null
+    contractAttempt?: IntNullableFilter<"Lead"> | number | null
+    profileIssue?: StringNullableFilter<"Lead"> | string | null
+    routingReasons?: StringNullableListFilter<"Lead">
+    allowedCommands?: StringNullableListFilter<"Lead">
+    manualCheckStage?: StringNullableFilter<"Lead"> | string | null
+    checkLeaseKey?: StringNullableFilter<"Lead"> | string | null
+    recheckHouse?: BoolNullableFilter<"Lead"> | boolean | null
+    bypassPhoneCache?: BoolNullableFilter<"Lead"> | boolean | null
     reasonCode?: StringNullableFilter<"Lead"> | string | null
     reasonLabel?: StringNullableFilter<"Lead"> | string | null
     reasonRoute?: StringNullableFilter<"Lead"> | string | null
@@ -78712,6 +80878,28 @@ export namespace Prisma {
     placement?: string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: string | null
+    intakeGroupId?: string | null
+    groupVersion?: number | null
+    groupOutcome?: string | null
+    variantKey?: string | null
+    activeVariantKey?: string | null
+    repeatCount?: number | null
+    lastRepeatAt?: Date | string | null
+    partnerAcceptedAt?: Date | string | null
+    groupEndedAt?: Date | string | null
+    deliveryReadyAt?: Date | string | null
+    manualAttemptAt?: Date | string | null
+    addressRefusedAt?: Date | string | null
+    checkRevision?: number | null
+    checkDueAt?: Date | string | null
+    contractAttempt?: number | null
+    profileIssue?: string | null
+    routingReasons?: LeadCreateroutingReasonsInput | string[]
+    allowedCommands?: LeadCreateallowedCommandsInput | string[]
+    manualCheckStage?: string | null
+    checkLeaseKey?: string | null
+    recheckHouse?: boolean | null
+    bypassPhoneCache?: boolean | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -78795,6 +80983,28 @@ export namespace Prisma {
     placement?: string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: string | null
+    intakeGroupId?: string | null
+    groupVersion?: number | null
+    groupOutcome?: string | null
+    variantKey?: string | null
+    activeVariantKey?: string | null
+    repeatCount?: number | null
+    lastRepeatAt?: Date | string | null
+    partnerAcceptedAt?: Date | string | null
+    groupEndedAt?: Date | string | null
+    deliveryReadyAt?: Date | string | null
+    manualAttemptAt?: Date | string | null
+    addressRefusedAt?: Date | string | null
+    checkRevision?: number | null
+    checkDueAt?: Date | string | null
+    contractAttempt?: number | null
+    profileIssue?: string | null
+    routingReasons?: LeadCreateroutingReasonsInput | string[]
+    allowedCommands?: LeadCreateallowedCommandsInput | string[]
+    manualCheckStage?: string | null
+    checkLeaseKey?: string | null
+    recheckHouse?: boolean | null
+    bypassPhoneCache?: boolean | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -79347,6 +81557,28 @@ export namespace Prisma {
     placement?: string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: string | null
+    intakeGroupId?: string | null
+    groupVersion?: number | null
+    groupOutcome?: string | null
+    variantKey?: string | null
+    activeVariantKey?: string | null
+    repeatCount?: number | null
+    lastRepeatAt?: Date | string | null
+    partnerAcceptedAt?: Date | string | null
+    groupEndedAt?: Date | string | null
+    deliveryReadyAt?: Date | string | null
+    manualAttemptAt?: Date | string | null
+    addressRefusedAt?: Date | string | null
+    checkRevision?: number | null
+    checkDueAt?: Date | string | null
+    contractAttempt?: number | null
+    profileIssue?: string | null
+    routingReasons?: LeadCreateroutingReasonsInput | string[]
+    allowedCommands?: LeadCreateallowedCommandsInput | string[]
+    manualCheckStage?: string | null
+    checkLeaseKey?: string | null
+    recheckHouse?: boolean | null
+    bypassPhoneCache?: boolean | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -79430,6 +81662,28 @@ export namespace Prisma {
     placement?: string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: string | null
+    intakeGroupId?: string | null
+    groupVersion?: number | null
+    groupOutcome?: string | null
+    variantKey?: string | null
+    activeVariantKey?: string | null
+    repeatCount?: number | null
+    lastRepeatAt?: Date | string | null
+    partnerAcceptedAt?: Date | string | null
+    groupEndedAt?: Date | string | null
+    deliveryReadyAt?: Date | string | null
+    manualAttemptAt?: Date | string | null
+    addressRefusedAt?: Date | string | null
+    checkRevision?: number | null
+    checkDueAt?: Date | string | null
+    contractAttempt?: number | null
+    profileIssue?: string | null
+    routingReasons?: LeadCreateroutingReasonsInput | string[]
+    allowedCommands?: LeadCreateallowedCommandsInput | string[]
+    manualCheckStage?: string | null
+    checkLeaseKey?: string | null
+    recheckHouse?: boolean | null
+    bypassPhoneCache?: boolean | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -80346,6 +82600,28 @@ export namespace Prisma {
     placement?: string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: string | null
+    intakeGroupId?: string | null
+    groupVersion?: number | null
+    groupOutcome?: string | null
+    variantKey?: string | null
+    activeVariantKey?: string | null
+    repeatCount?: number | null
+    lastRepeatAt?: Date | string | null
+    partnerAcceptedAt?: Date | string | null
+    groupEndedAt?: Date | string | null
+    deliveryReadyAt?: Date | string | null
+    manualAttemptAt?: Date | string | null
+    addressRefusedAt?: Date | string | null
+    checkRevision?: number | null
+    checkDueAt?: Date | string | null
+    contractAttempt?: number | null
+    profileIssue?: string | null
+    routingReasons?: LeadCreateroutingReasonsInput | string[]
+    allowedCommands?: LeadCreateallowedCommandsInput | string[]
+    manualCheckStage?: string | null
+    checkLeaseKey?: string | null
+    recheckHouse?: boolean | null
+    bypassPhoneCache?: boolean | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -80429,6 +82705,28 @@ export namespace Prisma {
     placement?: string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: string | null
+    intakeGroupId?: string | null
+    groupVersion?: number | null
+    groupOutcome?: string | null
+    variantKey?: string | null
+    activeVariantKey?: string | null
+    repeatCount?: number | null
+    lastRepeatAt?: Date | string | null
+    partnerAcceptedAt?: Date | string | null
+    groupEndedAt?: Date | string | null
+    deliveryReadyAt?: Date | string | null
+    manualAttemptAt?: Date | string | null
+    addressRefusedAt?: Date | string | null
+    checkRevision?: number | null
+    checkDueAt?: Date | string | null
+    contractAttempt?: number | null
+    profileIssue?: string | null
+    routingReasons?: LeadCreateroutingReasonsInput | string[]
+    allowedCommands?: LeadCreateallowedCommandsInput | string[]
+    manualCheckStage?: string | null
+    checkLeaseKey?: string | null
+    recheckHouse?: boolean | null
+    bypassPhoneCache?: boolean | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -81510,6 +83808,28 @@ export namespace Prisma {
     placement?: string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: string | null
+    intakeGroupId?: string | null
+    groupVersion?: number | null
+    groupOutcome?: string | null
+    variantKey?: string | null
+    activeVariantKey?: string | null
+    repeatCount?: number | null
+    lastRepeatAt?: Date | string | null
+    partnerAcceptedAt?: Date | string | null
+    groupEndedAt?: Date | string | null
+    deliveryReadyAt?: Date | string | null
+    manualAttemptAt?: Date | string | null
+    addressRefusedAt?: Date | string | null
+    checkRevision?: number | null
+    checkDueAt?: Date | string | null
+    contractAttempt?: number | null
+    profileIssue?: string | null
+    routingReasons?: LeadCreateroutingReasonsInput | string[]
+    allowedCommands?: LeadCreateallowedCommandsInput | string[]
+    manualCheckStage?: string | null
+    checkLeaseKey?: string | null
+    recheckHouse?: boolean | null
+    bypassPhoneCache?: boolean | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -81594,6 +83914,28 @@ export namespace Prisma {
     placement?: string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: string | null
+    intakeGroupId?: string | null
+    groupVersion?: number | null
+    groupOutcome?: string | null
+    variantKey?: string | null
+    activeVariantKey?: string | null
+    repeatCount?: number | null
+    lastRepeatAt?: Date | string | null
+    partnerAcceptedAt?: Date | string | null
+    groupEndedAt?: Date | string | null
+    deliveryReadyAt?: Date | string | null
+    manualAttemptAt?: Date | string | null
+    addressRefusedAt?: Date | string | null
+    checkRevision?: number | null
+    checkDueAt?: Date | string | null
+    contractAttempt?: number | null
+    profileIssue?: string | null
+    routingReasons?: LeadCreateroutingReasonsInput | string[]
+    allowedCommands?: LeadCreateallowedCommandsInput | string[]
+    manualCheckStage?: string | null
+    checkLeaseKey?: string | null
+    recheckHouse?: boolean | null
+    bypassPhoneCache?: boolean | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -82174,6 +84516,7 @@ export namespace Prisma {
     fromStatus?: $Enums.LeadProcessingStatus | null
     toStatus?: $Enums.LeadProcessingStatus | null
     decisionSource?: string | null
+    commandKey?: string | null
     evidence?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
   }
@@ -82189,6 +84532,7 @@ export namespace Prisma {
     fromStatus?: $Enums.LeadProcessingStatus | null
     toStatus?: $Enums.LeadProcessingStatus | null
     decisionSource?: string | null
+    commandKey?: string | null
     evidence?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
   }
@@ -82339,6 +84683,28 @@ export namespace Prisma {
     placement?: string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: string | null
+    intakeGroupId?: string | null
+    groupVersion?: number | null
+    groupOutcome?: string | null
+    variantKey?: string | null
+    activeVariantKey?: string | null
+    repeatCount?: number | null
+    lastRepeatAt?: Date | string | null
+    partnerAcceptedAt?: Date | string | null
+    groupEndedAt?: Date | string | null
+    deliveryReadyAt?: Date | string | null
+    manualAttemptAt?: Date | string | null
+    addressRefusedAt?: Date | string | null
+    checkRevision?: number | null
+    checkDueAt?: Date | string | null
+    contractAttempt?: number | null
+    profileIssue?: string | null
+    routingReasons?: LeadCreateroutingReasonsInput | string[]
+    allowedCommands?: LeadCreateallowedCommandsInput | string[]
+    manualCheckStage?: string | null
+    checkLeaseKey?: string | null
+    recheckHouse?: boolean | null
+    bypassPhoneCache?: boolean | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -82423,6 +84789,28 @@ export namespace Prisma {
     placement?: string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: string | null
+    intakeGroupId?: string | null
+    groupVersion?: number | null
+    groupOutcome?: string | null
+    variantKey?: string | null
+    activeVariantKey?: string | null
+    repeatCount?: number | null
+    lastRepeatAt?: Date | string | null
+    partnerAcceptedAt?: Date | string | null
+    groupEndedAt?: Date | string | null
+    deliveryReadyAt?: Date | string | null
+    manualAttemptAt?: Date | string | null
+    addressRefusedAt?: Date | string | null
+    checkRevision?: number | null
+    checkDueAt?: Date | string | null
+    contractAttempt?: number | null
+    profileIssue?: string | null
+    routingReasons?: LeadCreateroutingReasonsInput | string[]
+    allowedCommands?: LeadCreateallowedCommandsInput | string[]
+    manualCheckStage?: string | null
+    checkLeaseKey?: string | null
+    recheckHouse?: boolean | null
+    bypassPhoneCache?: boolean | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -82504,6 +84892,28 @@ export namespace Prisma {
     placement?: string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: string | null
+    intakeGroupId?: string | null
+    groupVersion?: number | null
+    groupOutcome?: string | null
+    variantKey?: string | null
+    activeVariantKey?: string | null
+    repeatCount?: number | null
+    lastRepeatAt?: Date | string | null
+    partnerAcceptedAt?: Date | string | null
+    groupEndedAt?: Date | string | null
+    deliveryReadyAt?: Date | string | null
+    manualAttemptAt?: Date | string | null
+    addressRefusedAt?: Date | string | null
+    checkRevision?: number | null
+    checkDueAt?: Date | string | null
+    contractAttempt?: number | null
+    profileIssue?: string | null
+    routingReasons?: LeadCreateroutingReasonsInput | string[]
+    allowedCommands?: LeadCreateallowedCommandsInput | string[]
+    manualCheckStage?: string | null
+    checkLeaseKey?: string | null
+    recheckHouse?: boolean | null
+    bypassPhoneCache?: boolean | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -82588,6 +84998,28 @@ export namespace Prisma {
     placement?: string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: string | null
+    intakeGroupId?: string | null
+    groupVersion?: number | null
+    groupOutcome?: string | null
+    variantKey?: string | null
+    activeVariantKey?: string | null
+    repeatCount?: number | null
+    lastRepeatAt?: Date | string | null
+    partnerAcceptedAt?: Date | string | null
+    groupEndedAt?: Date | string | null
+    deliveryReadyAt?: Date | string | null
+    manualAttemptAt?: Date | string | null
+    addressRefusedAt?: Date | string | null
+    checkRevision?: number | null
+    checkDueAt?: Date | string | null
+    contractAttempt?: number | null
+    profileIssue?: string | null
+    routingReasons?: LeadCreateroutingReasonsInput | string[]
+    allowedCommands?: LeadCreateallowedCommandsInput | string[]
+    manualCheckStage?: string | null
+    checkLeaseKey?: string | null
+    recheckHouse?: boolean | null
+    bypassPhoneCache?: boolean | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -83019,6 +85451,7 @@ export namespace Prisma {
     fromStatus?: EnumLeadProcessingStatusNullableFilter<"LeadDecisionEvent"> | $Enums.LeadProcessingStatus | null
     toStatus?: EnumLeadProcessingStatusNullableFilter<"LeadDecisionEvent"> | $Enums.LeadProcessingStatus | null
     decisionSource?: StringNullableFilter<"LeadDecisionEvent"> | string | null
+    commandKey?: StringNullableFilter<"LeadDecisionEvent"> | string | null
     evidence?: JsonNullableFilter<"LeadDecisionEvent">
     createdAt?: DateTimeFilter<"LeadDecisionEvent"> | Date | string
   }
@@ -83177,6 +85610,28 @@ export namespace Prisma {
     placement?: NullableStringFieldUpdateOperationsInput | string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    groupVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    groupOutcome?: NullableStringFieldUpdateOperationsInput | string | null
+    variantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    activeVariantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    repeatCount?: NullableIntFieldUpdateOperationsInput | number | null
+    lastRepeatAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    partnerAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    groupEndedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryReadyAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    manualAttemptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    addressRefusedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkRevision?: NullableIntFieldUpdateOperationsInput | number | null
+    checkDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contractAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    profileIssue?: NullableStringFieldUpdateOperationsInput | string | null
+    routingReasons?: LeadUpdateroutingReasonsInput | string[]
+    allowedCommands?: LeadUpdateallowedCommandsInput | string[]
+    manualCheckStage?: NullableStringFieldUpdateOperationsInput | string | null
+    checkLeaseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    recheckHouse?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    bypassPhoneCache?: NullableBoolFieldUpdateOperationsInput | boolean | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -83261,6 +85716,28 @@ export namespace Prisma {
     placement?: NullableStringFieldUpdateOperationsInput | string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    groupVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    groupOutcome?: NullableStringFieldUpdateOperationsInput | string | null
+    variantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    activeVariantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    repeatCount?: NullableIntFieldUpdateOperationsInput | number | null
+    lastRepeatAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    partnerAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    groupEndedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryReadyAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    manualAttemptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    addressRefusedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkRevision?: NullableIntFieldUpdateOperationsInput | number | null
+    checkDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contractAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    profileIssue?: NullableStringFieldUpdateOperationsInput | string | null
+    routingReasons?: LeadUpdateroutingReasonsInput | string[]
+    allowedCommands?: LeadUpdateallowedCommandsInput | string[]
+    manualCheckStage?: NullableStringFieldUpdateOperationsInput | string | null
+    checkLeaseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    recheckHouse?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    bypassPhoneCache?: NullableBoolFieldUpdateOperationsInput | boolean | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -83353,6 +85830,28 @@ export namespace Prisma {
     placement?: string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: string | null
+    intakeGroupId?: string | null
+    groupVersion?: number | null
+    groupOutcome?: string | null
+    variantKey?: string | null
+    activeVariantKey?: string | null
+    repeatCount?: number | null
+    lastRepeatAt?: Date | string | null
+    partnerAcceptedAt?: Date | string | null
+    groupEndedAt?: Date | string | null
+    deliveryReadyAt?: Date | string | null
+    manualAttemptAt?: Date | string | null
+    addressRefusedAt?: Date | string | null
+    checkRevision?: number | null
+    checkDueAt?: Date | string | null
+    contractAttempt?: number | null
+    profileIssue?: string | null
+    routingReasons?: LeadCreateroutingReasonsInput | string[]
+    allowedCommands?: LeadCreateallowedCommandsInput | string[]
+    manualCheckStage?: string | null
+    checkLeaseKey?: string | null
+    recheckHouse?: boolean | null
+    bypassPhoneCache?: boolean | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -83437,6 +85936,28 @@ export namespace Prisma {
     placement?: string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: string | null
+    intakeGroupId?: string | null
+    groupVersion?: number | null
+    groupOutcome?: string | null
+    variantKey?: string | null
+    activeVariantKey?: string | null
+    repeatCount?: number | null
+    lastRepeatAt?: Date | string | null
+    partnerAcceptedAt?: Date | string | null
+    groupEndedAt?: Date | string | null
+    deliveryReadyAt?: Date | string | null
+    manualAttemptAt?: Date | string | null
+    addressRefusedAt?: Date | string | null
+    checkRevision?: number | null
+    checkDueAt?: Date | string | null
+    contractAttempt?: number | null
+    profileIssue?: string | null
+    routingReasons?: LeadCreateroutingReasonsInput | string[]
+    allowedCommands?: LeadCreateallowedCommandsInput | string[]
+    manualCheckStage?: string | null
+    checkLeaseKey?: string | null
+    recheckHouse?: boolean | null
+    bypassPhoneCache?: boolean | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -83529,6 +86050,28 @@ export namespace Prisma {
     placement?: NullableStringFieldUpdateOperationsInput | string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    groupVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    groupOutcome?: NullableStringFieldUpdateOperationsInput | string | null
+    variantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    activeVariantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    repeatCount?: NullableIntFieldUpdateOperationsInput | number | null
+    lastRepeatAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    partnerAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    groupEndedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryReadyAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    manualAttemptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    addressRefusedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkRevision?: NullableIntFieldUpdateOperationsInput | number | null
+    checkDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contractAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    profileIssue?: NullableStringFieldUpdateOperationsInput | string | null
+    routingReasons?: LeadUpdateroutingReasonsInput | string[]
+    allowedCommands?: LeadUpdateallowedCommandsInput | string[]
+    manualCheckStage?: NullableStringFieldUpdateOperationsInput | string | null
+    checkLeaseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    recheckHouse?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    bypassPhoneCache?: NullableBoolFieldUpdateOperationsInput | boolean | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -83613,6 +86156,28 @@ export namespace Prisma {
     placement?: NullableStringFieldUpdateOperationsInput | string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    groupVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    groupOutcome?: NullableStringFieldUpdateOperationsInput | string | null
+    variantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    activeVariantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    repeatCount?: NullableIntFieldUpdateOperationsInput | number | null
+    lastRepeatAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    partnerAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    groupEndedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryReadyAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    manualAttemptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    addressRefusedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkRevision?: NullableIntFieldUpdateOperationsInput | number | null
+    checkDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contractAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    profileIssue?: NullableStringFieldUpdateOperationsInput | string | null
+    routingReasons?: LeadUpdateroutingReasonsInput | string[]
+    allowedCommands?: LeadUpdateallowedCommandsInput | string[]
+    manualCheckStage?: NullableStringFieldUpdateOperationsInput | string | null
+    checkLeaseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    recheckHouse?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    bypassPhoneCache?: NullableBoolFieldUpdateOperationsInput | boolean | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -83689,6 +86254,28 @@ export namespace Prisma {
     placement?: string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: string | null
+    intakeGroupId?: string | null
+    groupVersion?: number | null
+    groupOutcome?: string | null
+    variantKey?: string | null
+    activeVariantKey?: string | null
+    repeatCount?: number | null
+    lastRepeatAt?: Date | string | null
+    partnerAcceptedAt?: Date | string | null
+    groupEndedAt?: Date | string | null
+    deliveryReadyAt?: Date | string | null
+    manualAttemptAt?: Date | string | null
+    addressRefusedAt?: Date | string | null
+    checkRevision?: number | null
+    checkDueAt?: Date | string | null
+    contractAttempt?: number | null
+    profileIssue?: string | null
+    routingReasons?: LeadCreateroutingReasonsInput | string[]
+    allowedCommands?: LeadCreateallowedCommandsInput | string[]
+    manualCheckStage?: string | null
+    checkLeaseKey?: string | null
+    recheckHouse?: boolean | null
+    bypassPhoneCache?: boolean | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -83773,6 +86360,28 @@ export namespace Prisma {
     placement?: string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: string | null
+    intakeGroupId?: string | null
+    groupVersion?: number | null
+    groupOutcome?: string | null
+    variantKey?: string | null
+    activeVariantKey?: string | null
+    repeatCount?: number | null
+    lastRepeatAt?: Date | string | null
+    partnerAcceptedAt?: Date | string | null
+    groupEndedAt?: Date | string | null
+    deliveryReadyAt?: Date | string | null
+    manualAttemptAt?: Date | string | null
+    addressRefusedAt?: Date | string | null
+    checkRevision?: number | null
+    checkDueAt?: Date | string | null
+    contractAttempt?: number | null
+    profileIssue?: string | null
+    routingReasons?: LeadCreateroutingReasonsInput | string[]
+    allowedCommands?: LeadCreateallowedCommandsInput | string[]
+    manualCheckStage?: string | null
+    checkLeaseKey?: string | null
+    recheckHouse?: boolean | null
+    bypassPhoneCache?: boolean | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -83865,6 +86474,28 @@ export namespace Prisma {
     placement?: NullableStringFieldUpdateOperationsInput | string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    groupVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    groupOutcome?: NullableStringFieldUpdateOperationsInput | string | null
+    variantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    activeVariantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    repeatCount?: NullableIntFieldUpdateOperationsInput | number | null
+    lastRepeatAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    partnerAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    groupEndedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryReadyAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    manualAttemptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    addressRefusedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkRevision?: NullableIntFieldUpdateOperationsInput | number | null
+    checkDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contractAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    profileIssue?: NullableStringFieldUpdateOperationsInput | string | null
+    routingReasons?: LeadUpdateroutingReasonsInput | string[]
+    allowedCommands?: LeadUpdateallowedCommandsInput | string[]
+    manualCheckStage?: NullableStringFieldUpdateOperationsInput | string | null
+    checkLeaseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    recheckHouse?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    bypassPhoneCache?: NullableBoolFieldUpdateOperationsInput | boolean | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -83949,6 +86580,28 @@ export namespace Prisma {
     placement?: NullableStringFieldUpdateOperationsInput | string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    groupVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    groupOutcome?: NullableStringFieldUpdateOperationsInput | string | null
+    variantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    activeVariantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    repeatCount?: NullableIntFieldUpdateOperationsInput | number | null
+    lastRepeatAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    partnerAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    groupEndedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryReadyAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    manualAttemptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    addressRefusedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkRevision?: NullableIntFieldUpdateOperationsInput | number | null
+    checkDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contractAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    profileIssue?: NullableStringFieldUpdateOperationsInput | string | null
+    routingReasons?: LeadUpdateroutingReasonsInput | string[]
+    allowedCommands?: LeadUpdateallowedCommandsInput | string[]
+    manualCheckStage?: NullableStringFieldUpdateOperationsInput | string | null
+    checkLeaseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    recheckHouse?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    bypassPhoneCache?: NullableBoolFieldUpdateOperationsInput | boolean | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -84025,6 +86678,28 @@ export namespace Prisma {
     placement?: string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: string | null
+    intakeGroupId?: string | null
+    groupVersion?: number | null
+    groupOutcome?: string | null
+    variantKey?: string | null
+    activeVariantKey?: string | null
+    repeatCount?: number | null
+    lastRepeatAt?: Date | string | null
+    partnerAcceptedAt?: Date | string | null
+    groupEndedAt?: Date | string | null
+    deliveryReadyAt?: Date | string | null
+    manualAttemptAt?: Date | string | null
+    addressRefusedAt?: Date | string | null
+    checkRevision?: number | null
+    checkDueAt?: Date | string | null
+    contractAttempt?: number | null
+    profileIssue?: string | null
+    routingReasons?: LeadCreateroutingReasonsInput | string[]
+    allowedCommands?: LeadCreateallowedCommandsInput | string[]
+    manualCheckStage?: string | null
+    checkLeaseKey?: string | null
+    recheckHouse?: boolean | null
+    bypassPhoneCache?: boolean | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -84109,6 +86784,28 @@ export namespace Prisma {
     placement?: string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: string | null
+    intakeGroupId?: string | null
+    groupVersion?: number | null
+    groupOutcome?: string | null
+    variantKey?: string | null
+    activeVariantKey?: string | null
+    repeatCount?: number | null
+    lastRepeatAt?: Date | string | null
+    partnerAcceptedAt?: Date | string | null
+    groupEndedAt?: Date | string | null
+    deliveryReadyAt?: Date | string | null
+    manualAttemptAt?: Date | string | null
+    addressRefusedAt?: Date | string | null
+    checkRevision?: number | null
+    checkDueAt?: Date | string | null
+    contractAttempt?: number | null
+    profileIssue?: string | null
+    routingReasons?: LeadCreateroutingReasonsInput | string[]
+    allowedCommands?: LeadCreateallowedCommandsInput | string[]
+    manualCheckStage?: string | null
+    checkLeaseKey?: string | null
+    recheckHouse?: boolean | null
+    bypassPhoneCache?: boolean | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -84201,6 +86898,28 @@ export namespace Prisma {
     placement?: NullableStringFieldUpdateOperationsInput | string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    groupVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    groupOutcome?: NullableStringFieldUpdateOperationsInput | string | null
+    variantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    activeVariantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    repeatCount?: NullableIntFieldUpdateOperationsInput | number | null
+    lastRepeatAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    partnerAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    groupEndedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryReadyAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    manualAttemptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    addressRefusedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkRevision?: NullableIntFieldUpdateOperationsInput | number | null
+    checkDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contractAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    profileIssue?: NullableStringFieldUpdateOperationsInput | string | null
+    routingReasons?: LeadUpdateroutingReasonsInput | string[]
+    allowedCommands?: LeadUpdateallowedCommandsInput | string[]
+    manualCheckStage?: NullableStringFieldUpdateOperationsInput | string | null
+    checkLeaseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    recheckHouse?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    bypassPhoneCache?: NullableBoolFieldUpdateOperationsInput | boolean | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -84285,6 +87004,28 @@ export namespace Prisma {
     placement?: NullableStringFieldUpdateOperationsInput | string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    groupVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    groupOutcome?: NullableStringFieldUpdateOperationsInput | string | null
+    variantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    activeVariantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    repeatCount?: NullableIntFieldUpdateOperationsInput | number | null
+    lastRepeatAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    partnerAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    groupEndedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryReadyAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    manualAttemptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    addressRefusedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkRevision?: NullableIntFieldUpdateOperationsInput | number | null
+    checkDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contractAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    profileIssue?: NullableStringFieldUpdateOperationsInput | string | null
+    routingReasons?: LeadUpdateroutingReasonsInput | string[]
+    allowedCommands?: LeadUpdateallowedCommandsInput | string[]
+    manualCheckStage?: NullableStringFieldUpdateOperationsInput | string | null
+    checkLeaseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    recheckHouse?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    bypassPhoneCache?: NullableBoolFieldUpdateOperationsInput | boolean | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -84361,6 +87102,28 @@ export namespace Prisma {
     placement?: string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: string | null
+    intakeGroupId?: string | null
+    groupVersion?: number | null
+    groupOutcome?: string | null
+    variantKey?: string | null
+    activeVariantKey?: string | null
+    repeatCount?: number | null
+    lastRepeatAt?: Date | string | null
+    partnerAcceptedAt?: Date | string | null
+    groupEndedAt?: Date | string | null
+    deliveryReadyAt?: Date | string | null
+    manualAttemptAt?: Date | string | null
+    addressRefusedAt?: Date | string | null
+    checkRevision?: number | null
+    checkDueAt?: Date | string | null
+    contractAttempt?: number | null
+    profileIssue?: string | null
+    routingReasons?: LeadCreateroutingReasonsInput | string[]
+    allowedCommands?: LeadCreateallowedCommandsInput | string[]
+    manualCheckStage?: string | null
+    checkLeaseKey?: string | null
+    recheckHouse?: boolean | null
+    bypassPhoneCache?: boolean | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -84445,6 +87208,28 @@ export namespace Prisma {
     placement?: string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: string | null
+    intakeGroupId?: string | null
+    groupVersion?: number | null
+    groupOutcome?: string | null
+    variantKey?: string | null
+    activeVariantKey?: string | null
+    repeatCount?: number | null
+    lastRepeatAt?: Date | string | null
+    partnerAcceptedAt?: Date | string | null
+    groupEndedAt?: Date | string | null
+    deliveryReadyAt?: Date | string | null
+    manualAttemptAt?: Date | string | null
+    addressRefusedAt?: Date | string | null
+    checkRevision?: number | null
+    checkDueAt?: Date | string | null
+    contractAttempt?: number | null
+    profileIssue?: string | null
+    routingReasons?: LeadCreateroutingReasonsInput | string[]
+    allowedCommands?: LeadCreateallowedCommandsInput | string[]
+    manualCheckStage?: string | null
+    checkLeaseKey?: string | null
+    recheckHouse?: boolean | null
+    bypassPhoneCache?: boolean | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -84537,6 +87322,28 @@ export namespace Prisma {
     placement?: NullableStringFieldUpdateOperationsInput | string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    groupVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    groupOutcome?: NullableStringFieldUpdateOperationsInput | string | null
+    variantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    activeVariantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    repeatCount?: NullableIntFieldUpdateOperationsInput | number | null
+    lastRepeatAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    partnerAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    groupEndedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryReadyAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    manualAttemptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    addressRefusedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkRevision?: NullableIntFieldUpdateOperationsInput | number | null
+    checkDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contractAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    profileIssue?: NullableStringFieldUpdateOperationsInput | string | null
+    routingReasons?: LeadUpdateroutingReasonsInput | string[]
+    allowedCommands?: LeadUpdateallowedCommandsInput | string[]
+    manualCheckStage?: NullableStringFieldUpdateOperationsInput | string | null
+    checkLeaseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    recheckHouse?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    bypassPhoneCache?: NullableBoolFieldUpdateOperationsInput | boolean | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -84621,6 +87428,28 @@ export namespace Prisma {
     placement?: NullableStringFieldUpdateOperationsInput | string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    groupVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    groupOutcome?: NullableStringFieldUpdateOperationsInput | string | null
+    variantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    activeVariantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    repeatCount?: NullableIntFieldUpdateOperationsInput | number | null
+    lastRepeatAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    partnerAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    groupEndedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryReadyAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    manualAttemptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    addressRefusedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkRevision?: NullableIntFieldUpdateOperationsInput | number | null
+    checkDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contractAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    profileIssue?: NullableStringFieldUpdateOperationsInput | string | null
+    routingReasons?: LeadUpdateroutingReasonsInput | string[]
+    allowedCommands?: LeadUpdateallowedCommandsInput | string[]
+    manualCheckStage?: NullableStringFieldUpdateOperationsInput | string | null
+    checkLeaseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    recheckHouse?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    bypassPhoneCache?: NullableBoolFieldUpdateOperationsInput | boolean | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -84697,6 +87526,28 @@ export namespace Prisma {
     placement?: string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: string | null
+    intakeGroupId?: string | null
+    groupVersion?: number | null
+    groupOutcome?: string | null
+    variantKey?: string | null
+    activeVariantKey?: string | null
+    repeatCount?: number | null
+    lastRepeatAt?: Date | string | null
+    partnerAcceptedAt?: Date | string | null
+    groupEndedAt?: Date | string | null
+    deliveryReadyAt?: Date | string | null
+    manualAttemptAt?: Date | string | null
+    addressRefusedAt?: Date | string | null
+    checkRevision?: number | null
+    checkDueAt?: Date | string | null
+    contractAttempt?: number | null
+    profileIssue?: string | null
+    routingReasons?: LeadCreateroutingReasonsInput | string[]
+    allowedCommands?: LeadCreateallowedCommandsInput | string[]
+    manualCheckStage?: string | null
+    checkLeaseKey?: string | null
+    recheckHouse?: boolean | null
+    bypassPhoneCache?: boolean | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -84781,6 +87632,28 @@ export namespace Prisma {
     placement?: string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: string | null
+    intakeGroupId?: string | null
+    groupVersion?: number | null
+    groupOutcome?: string | null
+    variantKey?: string | null
+    activeVariantKey?: string | null
+    repeatCount?: number | null
+    lastRepeatAt?: Date | string | null
+    partnerAcceptedAt?: Date | string | null
+    groupEndedAt?: Date | string | null
+    deliveryReadyAt?: Date | string | null
+    manualAttemptAt?: Date | string | null
+    addressRefusedAt?: Date | string | null
+    checkRevision?: number | null
+    checkDueAt?: Date | string | null
+    contractAttempt?: number | null
+    profileIssue?: string | null
+    routingReasons?: LeadCreateroutingReasonsInput | string[]
+    allowedCommands?: LeadCreateallowedCommandsInput | string[]
+    manualCheckStage?: string | null
+    checkLeaseKey?: string | null
+    recheckHouse?: boolean | null
+    bypassPhoneCache?: boolean | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -84873,6 +87746,28 @@ export namespace Prisma {
     placement?: NullableStringFieldUpdateOperationsInput | string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    groupVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    groupOutcome?: NullableStringFieldUpdateOperationsInput | string | null
+    variantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    activeVariantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    repeatCount?: NullableIntFieldUpdateOperationsInput | number | null
+    lastRepeatAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    partnerAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    groupEndedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryReadyAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    manualAttemptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    addressRefusedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkRevision?: NullableIntFieldUpdateOperationsInput | number | null
+    checkDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contractAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    profileIssue?: NullableStringFieldUpdateOperationsInput | string | null
+    routingReasons?: LeadUpdateroutingReasonsInput | string[]
+    allowedCommands?: LeadUpdateallowedCommandsInput | string[]
+    manualCheckStage?: NullableStringFieldUpdateOperationsInput | string | null
+    checkLeaseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    recheckHouse?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    bypassPhoneCache?: NullableBoolFieldUpdateOperationsInput | boolean | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -84957,6 +87852,28 @@ export namespace Prisma {
     placement?: NullableStringFieldUpdateOperationsInput | string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    groupVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    groupOutcome?: NullableStringFieldUpdateOperationsInput | string | null
+    variantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    activeVariantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    repeatCount?: NullableIntFieldUpdateOperationsInput | number | null
+    lastRepeatAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    partnerAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    groupEndedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryReadyAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    manualAttemptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    addressRefusedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkRevision?: NullableIntFieldUpdateOperationsInput | number | null
+    checkDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contractAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    profileIssue?: NullableStringFieldUpdateOperationsInput | string | null
+    routingReasons?: LeadUpdateroutingReasonsInput | string[]
+    allowedCommands?: LeadUpdateallowedCommandsInput | string[]
+    manualCheckStage?: NullableStringFieldUpdateOperationsInput | string | null
+    checkLeaseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    recheckHouse?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    bypassPhoneCache?: NullableBoolFieldUpdateOperationsInput | boolean | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -85301,6 +88218,28 @@ export namespace Prisma {
     placement?: string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: string | null
+    intakeGroupId?: string | null
+    groupVersion?: number | null
+    groupOutcome?: string | null
+    variantKey?: string | null
+    activeVariantKey?: string | null
+    repeatCount?: number | null
+    lastRepeatAt?: Date | string | null
+    partnerAcceptedAt?: Date | string | null
+    groupEndedAt?: Date | string | null
+    deliveryReadyAt?: Date | string | null
+    manualAttemptAt?: Date | string | null
+    addressRefusedAt?: Date | string | null
+    checkRevision?: number | null
+    checkDueAt?: Date | string | null
+    contractAttempt?: number | null
+    profileIssue?: string | null
+    routingReasons?: LeadCreateroutingReasonsInput | string[]
+    allowedCommands?: LeadCreateallowedCommandsInput | string[]
+    manualCheckStage?: string | null
+    checkLeaseKey?: string | null
+    recheckHouse?: boolean | null
+    bypassPhoneCache?: boolean | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -85385,6 +88324,28 @@ export namespace Prisma {
     placement?: string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: string | null
+    intakeGroupId?: string | null
+    groupVersion?: number | null
+    groupOutcome?: string | null
+    variantKey?: string | null
+    activeVariantKey?: string | null
+    repeatCount?: number | null
+    lastRepeatAt?: Date | string | null
+    partnerAcceptedAt?: Date | string | null
+    groupEndedAt?: Date | string | null
+    deliveryReadyAt?: Date | string | null
+    manualAttemptAt?: Date | string | null
+    addressRefusedAt?: Date | string | null
+    checkRevision?: number | null
+    checkDueAt?: Date | string | null
+    contractAttempt?: number | null
+    profileIssue?: string | null
+    routingReasons?: LeadCreateroutingReasonsInput | string[]
+    allowedCommands?: LeadCreateallowedCommandsInput | string[]
+    manualCheckStage?: string | null
+    checkLeaseKey?: string | null
+    recheckHouse?: boolean | null
+    bypassPhoneCache?: boolean | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -85477,6 +88438,28 @@ export namespace Prisma {
     placement?: NullableStringFieldUpdateOperationsInput | string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    groupVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    groupOutcome?: NullableStringFieldUpdateOperationsInput | string | null
+    variantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    activeVariantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    repeatCount?: NullableIntFieldUpdateOperationsInput | number | null
+    lastRepeatAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    partnerAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    groupEndedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryReadyAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    manualAttemptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    addressRefusedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkRevision?: NullableIntFieldUpdateOperationsInput | number | null
+    checkDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contractAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    profileIssue?: NullableStringFieldUpdateOperationsInput | string | null
+    routingReasons?: LeadUpdateroutingReasonsInput | string[]
+    allowedCommands?: LeadUpdateallowedCommandsInput | string[]
+    manualCheckStage?: NullableStringFieldUpdateOperationsInput | string | null
+    checkLeaseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    recheckHouse?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    bypassPhoneCache?: NullableBoolFieldUpdateOperationsInput | boolean | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -85561,6 +88544,28 @@ export namespace Prisma {
     placement?: NullableStringFieldUpdateOperationsInput | string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    groupVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    groupOutcome?: NullableStringFieldUpdateOperationsInput | string | null
+    variantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    activeVariantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    repeatCount?: NullableIntFieldUpdateOperationsInput | number | null
+    lastRepeatAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    partnerAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    groupEndedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryReadyAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    manualAttemptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    addressRefusedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkRevision?: NullableIntFieldUpdateOperationsInput | number | null
+    checkDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contractAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    profileIssue?: NullableStringFieldUpdateOperationsInput | string | null
+    routingReasons?: LeadUpdateroutingReasonsInput | string[]
+    allowedCommands?: LeadUpdateallowedCommandsInput | string[]
+    manualCheckStage?: NullableStringFieldUpdateOperationsInput | string | null
+    checkLeaseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    recheckHouse?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    bypassPhoneCache?: NullableBoolFieldUpdateOperationsInput | boolean | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -86651,6 +89656,28 @@ export namespace Prisma {
     placement?: string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: string | null
+    intakeGroupId?: string | null
+    groupVersion?: number | null
+    groupOutcome?: string | null
+    variantKey?: string | null
+    activeVariantKey?: string | null
+    repeatCount?: number | null
+    lastRepeatAt?: Date | string | null
+    partnerAcceptedAt?: Date | string | null
+    groupEndedAt?: Date | string | null
+    deliveryReadyAt?: Date | string | null
+    manualAttemptAt?: Date | string | null
+    addressRefusedAt?: Date | string | null
+    checkRevision?: number | null
+    checkDueAt?: Date | string | null
+    contractAttempt?: number | null
+    profileIssue?: string | null
+    routingReasons?: LeadCreateroutingReasonsInput | string[]
+    allowedCommands?: LeadCreateallowedCommandsInput | string[]
+    manualCheckStage?: string | null
+    checkLeaseKey?: string | null
+    recheckHouse?: boolean | null
+    bypassPhoneCache?: boolean | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -87142,6 +90169,28 @@ export namespace Prisma {
     placement?: NullableStringFieldUpdateOperationsInput | string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    groupVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    groupOutcome?: NullableStringFieldUpdateOperationsInput | string | null
+    variantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    activeVariantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    repeatCount?: NullableIntFieldUpdateOperationsInput | number | null
+    lastRepeatAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    partnerAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    groupEndedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryReadyAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    manualAttemptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    addressRefusedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkRevision?: NullableIntFieldUpdateOperationsInput | number | null
+    checkDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contractAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    profileIssue?: NullableStringFieldUpdateOperationsInput | string | null
+    routingReasons?: LeadUpdateroutingReasonsInput | string[]
+    allowedCommands?: LeadUpdateallowedCommandsInput | string[]
+    manualCheckStage?: NullableStringFieldUpdateOperationsInput | string | null
+    checkLeaseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    recheckHouse?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    bypassPhoneCache?: NullableBoolFieldUpdateOperationsInput | boolean | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -87225,6 +90274,28 @@ export namespace Prisma {
     placement?: NullableStringFieldUpdateOperationsInput | string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    groupVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    groupOutcome?: NullableStringFieldUpdateOperationsInput | string | null
+    variantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    activeVariantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    repeatCount?: NullableIntFieldUpdateOperationsInput | number | null
+    lastRepeatAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    partnerAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    groupEndedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryReadyAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    manualAttemptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    addressRefusedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkRevision?: NullableIntFieldUpdateOperationsInput | number | null
+    checkDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contractAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    profileIssue?: NullableStringFieldUpdateOperationsInput | string | null
+    routingReasons?: LeadUpdateroutingReasonsInput | string[]
+    allowedCommands?: LeadUpdateallowedCommandsInput | string[]
+    manualCheckStage?: NullableStringFieldUpdateOperationsInput | string | null
+    checkLeaseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    recheckHouse?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    bypassPhoneCache?: NullableBoolFieldUpdateOperationsInput | boolean | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -87305,6 +90376,28 @@ export namespace Prisma {
     placement?: NullableStringFieldUpdateOperationsInput | string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    groupVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    groupOutcome?: NullableStringFieldUpdateOperationsInput | string | null
+    variantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    activeVariantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    repeatCount?: NullableIntFieldUpdateOperationsInput | number | null
+    lastRepeatAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    partnerAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    groupEndedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryReadyAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    manualAttemptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    addressRefusedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkRevision?: NullableIntFieldUpdateOperationsInput | number | null
+    checkDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contractAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    profileIssue?: NullableStringFieldUpdateOperationsInput | string | null
+    routingReasons?: LeadUpdateroutingReasonsInput | string[]
+    allowedCommands?: LeadUpdateallowedCommandsInput | string[]
+    manualCheckStage?: NullableStringFieldUpdateOperationsInput | string | null
+    checkLeaseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    recheckHouse?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    bypassPhoneCache?: NullableBoolFieldUpdateOperationsInput | boolean | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -88673,6 +91766,28 @@ export namespace Prisma {
     placement?: string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: string | null
+    intakeGroupId?: string | null
+    groupVersion?: number | null
+    groupOutcome?: string | null
+    variantKey?: string | null
+    activeVariantKey?: string | null
+    repeatCount?: number | null
+    lastRepeatAt?: Date | string | null
+    partnerAcceptedAt?: Date | string | null
+    groupEndedAt?: Date | string | null
+    deliveryReadyAt?: Date | string | null
+    manualAttemptAt?: Date | string | null
+    addressRefusedAt?: Date | string | null
+    checkRevision?: number | null
+    checkDueAt?: Date | string | null
+    contractAttempt?: number | null
+    profileIssue?: string | null
+    routingReasons?: LeadCreateroutingReasonsInput | string[]
+    allowedCommands?: LeadCreateallowedCommandsInput | string[]
+    manualCheckStage?: string | null
+    checkLeaseKey?: string | null
+    recheckHouse?: boolean | null
+    bypassPhoneCache?: boolean | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -88897,6 +92012,28 @@ export namespace Prisma {
     placement?: NullableStringFieldUpdateOperationsInput | string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    groupVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    groupOutcome?: NullableStringFieldUpdateOperationsInput | string | null
+    variantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    activeVariantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    repeatCount?: NullableIntFieldUpdateOperationsInput | number | null
+    lastRepeatAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    partnerAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    groupEndedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryReadyAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    manualAttemptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    addressRefusedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkRevision?: NullableIntFieldUpdateOperationsInput | number | null
+    checkDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contractAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    profileIssue?: NullableStringFieldUpdateOperationsInput | string | null
+    routingReasons?: LeadUpdateroutingReasonsInput | string[]
+    allowedCommands?: LeadUpdateallowedCommandsInput | string[]
+    manualCheckStage?: NullableStringFieldUpdateOperationsInput | string | null
+    checkLeaseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    recheckHouse?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    bypassPhoneCache?: NullableBoolFieldUpdateOperationsInput | boolean | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -88980,6 +92117,28 @@ export namespace Prisma {
     placement?: NullableStringFieldUpdateOperationsInput | string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    groupVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    groupOutcome?: NullableStringFieldUpdateOperationsInput | string | null
+    variantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    activeVariantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    repeatCount?: NullableIntFieldUpdateOperationsInput | number | null
+    lastRepeatAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    partnerAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    groupEndedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryReadyAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    manualAttemptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    addressRefusedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkRevision?: NullableIntFieldUpdateOperationsInput | number | null
+    checkDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contractAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    profileIssue?: NullableStringFieldUpdateOperationsInput | string | null
+    routingReasons?: LeadUpdateroutingReasonsInput | string[]
+    allowedCommands?: LeadUpdateallowedCommandsInput | string[]
+    manualCheckStage?: NullableStringFieldUpdateOperationsInput | string | null
+    checkLeaseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    recheckHouse?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    bypassPhoneCache?: NullableBoolFieldUpdateOperationsInput | boolean | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -89060,6 +92219,28 @@ export namespace Prisma {
     placement?: NullableStringFieldUpdateOperationsInput | string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    groupVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    groupOutcome?: NullableStringFieldUpdateOperationsInput | string | null
+    variantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    activeVariantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    repeatCount?: NullableIntFieldUpdateOperationsInput | number | null
+    lastRepeatAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    partnerAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    groupEndedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryReadyAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    manualAttemptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    addressRefusedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkRevision?: NullableIntFieldUpdateOperationsInput | number | null
+    checkDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contractAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    profileIssue?: NullableStringFieldUpdateOperationsInput | string | null
+    routingReasons?: LeadUpdateroutingReasonsInput | string[]
+    allowedCommands?: LeadUpdateallowedCommandsInput | string[]
+    manualCheckStage?: NullableStringFieldUpdateOperationsInput | string | null
+    checkLeaseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    recheckHouse?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    bypassPhoneCache?: NullableBoolFieldUpdateOperationsInput | boolean | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -89244,6 +92425,28 @@ export namespace Prisma {
     placement?: string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: string | null
+    intakeGroupId?: string | null
+    groupVersion?: number | null
+    groupOutcome?: string | null
+    variantKey?: string | null
+    activeVariantKey?: string | null
+    repeatCount?: number | null
+    lastRepeatAt?: Date | string | null
+    partnerAcceptedAt?: Date | string | null
+    groupEndedAt?: Date | string | null
+    deliveryReadyAt?: Date | string | null
+    manualAttemptAt?: Date | string | null
+    addressRefusedAt?: Date | string | null
+    checkRevision?: number | null
+    checkDueAt?: Date | string | null
+    contractAttempt?: number | null
+    profileIssue?: string | null
+    routingReasons?: LeadCreateroutingReasonsInput | string[]
+    allowedCommands?: LeadCreateallowedCommandsInput | string[]
+    manualCheckStage?: string | null
+    checkLeaseKey?: string | null
+    recheckHouse?: boolean | null
+    bypassPhoneCache?: boolean | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -89362,6 +92565,28 @@ export namespace Prisma {
     placement?: NullableStringFieldUpdateOperationsInput | string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    groupVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    groupOutcome?: NullableStringFieldUpdateOperationsInput | string | null
+    variantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    activeVariantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    repeatCount?: NullableIntFieldUpdateOperationsInput | number | null
+    lastRepeatAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    partnerAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    groupEndedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryReadyAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    manualAttemptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    addressRefusedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkRevision?: NullableIntFieldUpdateOperationsInput | number | null
+    checkDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contractAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    profileIssue?: NullableStringFieldUpdateOperationsInput | string | null
+    routingReasons?: LeadUpdateroutingReasonsInput | string[]
+    allowedCommands?: LeadUpdateallowedCommandsInput | string[]
+    manualCheckStage?: NullableStringFieldUpdateOperationsInput | string | null
+    checkLeaseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    recheckHouse?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    bypassPhoneCache?: NullableBoolFieldUpdateOperationsInput | boolean | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -89445,6 +92670,28 @@ export namespace Prisma {
     placement?: NullableStringFieldUpdateOperationsInput | string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    groupVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    groupOutcome?: NullableStringFieldUpdateOperationsInput | string | null
+    variantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    activeVariantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    repeatCount?: NullableIntFieldUpdateOperationsInput | number | null
+    lastRepeatAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    partnerAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    groupEndedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryReadyAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    manualAttemptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    addressRefusedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkRevision?: NullableIntFieldUpdateOperationsInput | number | null
+    checkDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contractAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    profileIssue?: NullableStringFieldUpdateOperationsInput | string | null
+    routingReasons?: LeadUpdateroutingReasonsInput | string[]
+    allowedCommands?: LeadUpdateallowedCommandsInput | string[]
+    manualCheckStage?: NullableStringFieldUpdateOperationsInput | string | null
+    checkLeaseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    recheckHouse?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    bypassPhoneCache?: NullableBoolFieldUpdateOperationsInput | boolean | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -89525,6 +92772,28 @@ export namespace Prisma {
     placement?: NullableStringFieldUpdateOperationsInput | string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    groupVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    groupOutcome?: NullableStringFieldUpdateOperationsInput | string | null
+    variantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    activeVariantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    repeatCount?: NullableIntFieldUpdateOperationsInput | number | null
+    lastRepeatAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    partnerAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    groupEndedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryReadyAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    manualAttemptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    addressRefusedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkRevision?: NullableIntFieldUpdateOperationsInput | number | null
+    checkDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contractAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    profileIssue?: NullableStringFieldUpdateOperationsInput | string | null
+    routingReasons?: LeadUpdateroutingReasonsInput | string[]
+    allowedCommands?: LeadUpdateallowedCommandsInput | string[]
+    manualCheckStage?: NullableStringFieldUpdateOperationsInput | string | null
+    checkLeaseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    recheckHouse?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    bypassPhoneCache?: NullableBoolFieldUpdateOperationsInput | boolean | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -89748,6 +93017,28 @@ export namespace Prisma {
     placement?: string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: string | null
+    intakeGroupId?: string | null
+    groupVersion?: number | null
+    groupOutcome?: string | null
+    variantKey?: string | null
+    activeVariantKey?: string | null
+    repeatCount?: number | null
+    lastRepeatAt?: Date | string | null
+    partnerAcceptedAt?: Date | string | null
+    groupEndedAt?: Date | string | null
+    deliveryReadyAt?: Date | string | null
+    manualAttemptAt?: Date | string | null
+    addressRefusedAt?: Date | string | null
+    checkRevision?: number | null
+    checkDueAt?: Date | string | null
+    contractAttempt?: number | null
+    profileIssue?: string | null
+    routingReasons?: LeadCreateroutingReasonsInput | string[]
+    allowedCommands?: LeadCreateallowedCommandsInput | string[]
+    manualCheckStage?: string | null
+    checkLeaseKey?: string | null
+    recheckHouse?: boolean | null
+    bypassPhoneCache?: boolean | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -89818,6 +93109,28 @@ export namespace Prisma {
     placement?: NullableStringFieldUpdateOperationsInput | string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    groupVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    groupOutcome?: NullableStringFieldUpdateOperationsInput | string | null
+    variantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    activeVariantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    repeatCount?: NullableIntFieldUpdateOperationsInput | number | null
+    lastRepeatAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    partnerAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    groupEndedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryReadyAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    manualAttemptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    addressRefusedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkRevision?: NullableIntFieldUpdateOperationsInput | number | null
+    checkDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contractAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    profileIssue?: NullableStringFieldUpdateOperationsInput | string | null
+    routingReasons?: LeadUpdateroutingReasonsInput | string[]
+    allowedCommands?: LeadUpdateallowedCommandsInput | string[]
+    manualCheckStage?: NullableStringFieldUpdateOperationsInput | string | null
+    checkLeaseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    recheckHouse?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    bypassPhoneCache?: NullableBoolFieldUpdateOperationsInput | boolean | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -89901,6 +93214,28 @@ export namespace Prisma {
     placement?: NullableStringFieldUpdateOperationsInput | string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    groupVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    groupOutcome?: NullableStringFieldUpdateOperationsInput | string | null
+    variantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    activeVariantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    repeatCount?: NullableIntFieldUpdateOperationsInput | number | null
+    lastRepeatAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    partnerAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    groupEndedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryReadyAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    manualAttemptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    addressRefusedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkRevision?: NullableIntFieldUpdateOperationsInput | number | null
+    checkDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contractAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    profileIssue?: NullableStringFieldUpdateOperationsInput | string | null
+    routingReasons?: LeadUpdateroutingReasonsInput | string[]
+    allowedCommands?: LeadUpdateallowedCommandsInput | string[]
+    manualCheckStage?: NullableStringFieldUpdateOperationsInput | string | null
+    checkLeaseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    recheckHouse?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    bypassPhoneCache?: NullableBoolFieldUpdateOperationsInput | boolean | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -89981,6 +93316,28 @@ export namespace Prisma {
     placement?: NullableStringFieldUpdateOperationsInput | string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    groupVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    groupOutcome?: NullableStringFieldUpdateOperationsInput | string | null
+    variantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    activeVariantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    repeatCount?: NullableIntFieldUpdateOperationsInput | number | null
+    lastRepeatAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    partnerAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    groupEndedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryReadyAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    manualAttemptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    addressRefusedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkRevision?: NullableIntFieldUpdateOperationsInput | number | null
+    checkDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contractAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    profileIssue?: NullableStringFieldUpdateOperationsInput | string | null
+    routingReasons?: LeadUpdateroutingReasonsInput | string[]
+    allowedCommands?: LeadUpdateallowedCommandsInput | string[]
+    manualCheckStage?: NullableStringFieldUpdateOperationsInput | string | null
+    checkLeaseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    recheckHouse?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    bypassPhoneCache?: NullableBoolFieldUpdateOperationsInput | boolean | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -90156,6 +93513,28 @@ export namespace Prisma {
     placement?: string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: string | null
+    intakeGroupId?: string | null
+    groupVersion?: number | null
+    groupOutcome?: string | null
+    variantKey?: string | null
+    activeVariantKey?: string | null
+    repeatCount?: number | null
+    lastRepeatAt?: Date | string | null
+    partnerAcceptedAt?: Date | string | null
+    groupEndedAt?: Date | string | null
+    deliveryReadyAt?: Date | string | null
+    manualAttemptAt?: Date | string | null
+    addressRefusedAt?: Date | string | null
+    checkRevision?: number | null
+    checkDueAt?: Date | string | null
+    contractAttempt?: number | null
+    profileIssue?: string | null
+    routingReasons?: LeadCreateroutingReasonsInput | string[]
+    allowedCommands?: LeadCreateallowedCommandsInput | string[]
+    manualCheckStage?: string | null
+    checkLeaseKey?: string | null
+    recheckHouse?: boolean | null
+    bypassPhoneCache?: boolean | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -90225,6 +93604,28 @@ export namespace Prisma {
     placement?: NullableStringFieldUpdateOperationsInput | string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    groupVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    groupOutcome?: NullableStringFieldUpdateOperationsInput | string | null
+    variantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    activeVariantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    repeatCount?: NullableIntFieldUpdateOperationsInput | number | null
+    lastRepeatAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    partnerAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    groupEndedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryReadyAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    manualAttemptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    addressRefusedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkRevision?: NullableIntFieldUpdateOperationsInput | number | null
+    checkDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contractAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    profileIssue?: NullableStringFieldUpdateOperationsInput | string | null
+    routingReasons?: LeadUpdateroutingReasonsInput | string[]
+    allowedCommands?: LeadUpdateallowedCommandsInput | string[]
+    manualCheckStage?: NullableStringFieldUpdateOperationsInput | string | null
+    checkLeaseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    recheckHouse?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    bypassPhoneCache?: NullableBoolFieldUpdateOperationsInput | boolean | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -90309,6 +93710,28 @@ export namespace Prisma {
     placement?: NullableStringFieldUpdateOperationsInput | string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    groupVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    groupOutcome?: NullableStringFieldUpdateOperationsInput | string | null
+    variantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    activeVariantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    repeatCount?: NullableIntFieldUpdateOperationsInput | number | null
+    lastRepeatAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    partnerAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    groupEndedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryReadyAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    manualAttemptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    addressRefusedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkRevision?: NullableIntFieldUpdateOperationsInput | number | null
+    checkDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contractAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    profileIssue?: NullableStringFieldUpdateOperationsInput | string | null
+    routingReasons?: LeadUpdateroutingReasonsInput | string[]
+    allowedCommands?: LeadUpdateallowedCommandsInput | string[]
+    manualCheckStage?: NullableStringFieldUpdateOperationsInput | string | null
+    checkLeaseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    recheckHouse?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    bypassPhoneCache?: NullableBoolFieldUpdateOperationsInput | boolean | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -90389,6 +93812,28 @@ export namespace Prisma {
     placement?: NullableStringFieldUpdateOperationsInput | string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    groupVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    groupOutcome?: NullableStringFieldUpdateOperationsInput | string | null
+    variantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    activeVariantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    repeatCount?: NullableIntFieldUpdateOperationsInput | number | null
+    lastRepeatAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    partnerAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    groupEndedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryReadyAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    manualAttemptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    addressRefusedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkRevision?: NullableIntFieldUpdateOperationsInput | number | null
+    checkDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contractAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    profileIssue?: NullableStringFieldUpdateOperationsInput | string | null
+    routingReasons?: LeadUpdateroutingReasonsInput | string[]
+    allowedCommands?: LeadUpdateallowedCommandsInput | string[]
+    manualCheckStage?: NullableStringFieldUpdateOperationsInput | string | null
+    checkLeaseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    recheckHouse?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    bypassPhoneCache?: NullableBoolFieldUpdateOperationsInput | boolean | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -90469,6 +93914,7 @@ export namespace Prisma {
     fromStatus?: $Enums.LeadProcessingStatus | null
     toStatus?: $Enums.LeadProcessingStatus | null
     decisionSource?: string | null
+    commandKey?: string | null
     evidence?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
   }
@@ -90515,6 +93961,28 @@ export namespace Prisma {
     placement?: string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: string | null
+    intakeGroupId?: string | null
+    groupVersion?: number | null
+    groupOutcome?: string | null
+    variantKey?: string | null
+    activeVariantKey?: string | null
+    repeatCount?: number | null
+    lastRepeatAt?: Date | string | null
+    partnerAcceptedAt?: Date | string | null
+    groupEndedAt?: Date | string | null
+    deliveryReadyAt?: Date | string | null
+    manualAttemptAt?: Date | string | null
+    addressRefusedAt?: Date | string | null
+    checkRevision?: number | null
+    checkDueAt?: Date | string | null
+    contractAttempt?: number | null
+    profileIssue?: string | null
+    routingReasons?: LeadCreateroutingReasonsInput | string[]
+    allowedCommands?: LeadCreateallowedCommandsInput | string[]
+    manualCheckStage?: string | null
+    checkLeaseKey?: string | null
+    recheckHouse?: boolean | null
+    bypassPhoneCache?: boolean | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -90613,6 +94081,7 @@ export namespace Prisma {
     fromStatus?: NullableEnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus | null
     toStatus?: NullableEnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus | null
     decisionSource?: NullableStringFieldUpdateOperationsInput | string | null
+    commandKey?: NullableStringFieldUpdateOperationsInput | string | null
     evidence?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -90628,6 +94097,7 @@ export namespace Prisma {
     fromStatus?: NullableEnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus | null
     toStatus?: NullableEnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus | null
     decisionSource?: NullableStringFieldUpdateOperationsInput | string | null
+    commandKey?: NullableStringFieldUpdateOperationsInput | string | null
     evidence?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -90643,6 +94113,7 @@ export namespace Prisma {
     fromStatus?: NullableEnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus | null
     toStatus?: NullableEnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus | null
     decisionSource?: NullableStringFieldUpdateOperationsInput | string | null
+    commandKey?: NullableStringFieldUpdateOperationsInput | string | null
     evidence?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -90743,6 +94214,28 @@ export namespace Prisma {
     placement?: NullableStringFieldUpdateOperationsInput | string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    groupVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    groupOutcome?: NullableStringFieldUpdateOperationsInput | string | null
+    variantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    activeVariantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    repeatCount?: NullableIntFieldUpdateOperationsInput | number | null
+    lastRepeatAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    partnerAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    groupEndedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryReadyAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    manualAttemptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    addressRefusedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkRevision?: NullableIntFieldUpdateOperationsInput | number | null
+    checkDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contractAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    profileIssue?: NullableStringFieldUpdateOperationsInput | string | null
+    routingReasons?: LeadUpdateroutingReasonsInput | string[]
+    allowedCommands?: LeadUpdateallowedCommandsInput | string[]
+    manualCheckStage?: NullableStringFieldUpdateOperationsInput | string | null
+    checkLeaseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    recheckHouse?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    bypassPhoneCache?: NullableBoolFieldUpdateOperationsInput | boolean | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -90827,6 +94320,28 @@ export namespace Prisma {
     placement?: NullableStringFieldUpdateOperationsInput | string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    groupVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    groupOutcome?: NullableStringFieldUpdateOperationsInput | string | null
+    variantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    activeVariantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    repeatCount?: NullableIntFieldUpdateOperationsInput | number | null
+    lastRepeatAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    partnerAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    groupEndedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryReadyAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    manualAttemptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    addressRefusedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkRevision?: NullableIntFieldUpdateOperationsInput | number | null
+    checkDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contractAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    profileIssue?: NullableStringFieldUpdateOperationsInput | string | null
+    routingReasons?: LeadUpdateroutingReasonsInput | string[]
+    allowedCommands?: LeadUpdateallowedCommandsInput | string[]
+    manualCheckStage?: NullableStringFieldUpdateOperationsInput | string | null
+    checkLeaseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    recheckHouse?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    bypassPhoneCache?: NullableBoolFieldUpdateOperationsInput | boolean | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -90907,6 +94422,28 @@ export namespace Prisma {
     placement?: NullableStringFieldUpdateOperationsInput | string | null
     interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
     launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    groupVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    groupOutcome?: NullableStringFieldUpdateOperationsInput | string | null
+    variantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    activeVariantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    repeatCount?: NullableIntFieldUpdateOperationsInput | number | null
+    lastRepeatAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    partnerAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    groupEndedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryReadyAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    manualAttemptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    addressRefusedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkRevision?: NullableIntFieldUpdateOperationsInput | number | null
+    checkDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contractAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    profileIssue?: NullableStringFieldUpdateOperationsInput | string | null
+    routingReasons?: LeadUpdateroutingReasonsInput | string[]
+    allowedCommands?: LeadUpdateallowedCommandsInput | string[]
+    manualCheckStage?: NullableStringFieldUpdateOperationsInput | string | null
+    checkLeaseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    recheckHouse?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    bypassPhoneCache?: NullableBoolFieldUpdateOperationsInput | boolean | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null

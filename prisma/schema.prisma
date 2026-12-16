@@ -827,6 +827,17 @@ model AddressCheck {
   @@index([createdAt])
 }
 
+model LeadChannel {
+  siteId String @id
+  state Json
+  revision Int @default(1)
+  lease String?
+  leaseUntil DateTime?
+  incidentId String?
+  incidentAt DateTime?
+  updatedAt DateTime @updatedAt
+}
+
 model Lead {
   id              String   @id @default(cuid())
   siteId          String
@@ -840,6 +851,28 @@ model Lead {
   placement       String?
   interestSnapshot Json?
   launchWindow    String?
+  intakeGroupId   String?
+  groupVersion    Int?
+  groupOutcome    String?
+  variantKey      String?
+  activeVariantKey String? @unique
+  repeatCount     Int?
+  lastRepeatAt    DateTime?
+  partnerAcceptedAt DateTime?
+  groupEndedAt    DateTime?
+  deliveryReadyAt DateTime?
+  manualAttemptAt DateTime?
+  addressRefusedAt DateTime?
+  checkRevision    Int?
+  checkDueAt       DateTime?
+  contractAttempt  Int?
+  profileIssue     String?
+  routingReasons   String[] @default([])
+  allowedCommands  String[] @default([])
+  manualCheckStage String?
+  checkLeaseKey    String?
+  recheckHouse     Boolean?
+  bypassPhoneCache Boolean?
   reasonCode      String?
   reasonLabel     String?
   reasonRoute     String?
@@ -916,6 +949,10 @@ model Lead {
   @@index([processingStatus, createdAt])
   @@index([siteId, phone, createdAt])
   @@index([siteId, phone, deliveryConfirmedAt])
+  @@unique([intakeGroupId, groupVersion])
+  @@index([groupOutcome, checkDueAt])
+  @@index([profileIssue, groupOutcome])
+  @@index([siteId, phone, launchWindow, groupEndedAt])
   @@index([siteId, reasonCode, createdAt])
   @@index([phone, phoneCheckCheckedAt])
   @@index([processingStatus, phoneCheckNextAttemptAt])
@@ -937,6 +974,7 @@ model LeadDecisionEvent {
   fromStatus    LeadProcessingStatus?
   toStatus      LeadProcessingStatus?
   decisionSource String?
+  commandKey String? @unique
   evidence      Json?
   createdAt     DateTime @default(now())
   lead          Lead     @relation(fields: [leadId], references: [id], onDelete: Cascade)

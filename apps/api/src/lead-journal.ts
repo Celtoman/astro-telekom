@@ -14,6 +14,7 @@ const reasons = {
     'subscriber',
     'no_coverage',
     'non_sales',
+    'customer_refusal',
   ],
   review: [
     'awaiting_send',
@@ -25,7 +26,7 @@ const reasons = {
     'manual',
   ],
   processing: ['checking', 'delivery_pending'],
-  resolved: ['manual_resolution'],
+  resolved: ['manual_resolution','unconfirmed'],
 };
 export class LeadJournalQuery extends CursorPageQueryDto {
   @IsOptional() @Matches(/^\d{4}-\d{2}-\d{2}$/) from?: string;
@@ -56,6 +57,23 @@ export function journalPeriod(from?: string, to?: string) {
 }
 
 type JournalRow = {
+  checkResult:string;
+  intakeType:string|null;
+  placement:string|null;
+  interest:string|null;
+  cityName:string|null;
+  groupOutcome:string|null;
+  decisionSource:string|null;
+  ownerCommand:string|null;
+  ownerAt:string|null;
+  firstPage:string|null;
+  firstUtm:string|null;
+  partnerAcceptedAt:string|null;
+  changedFields:string|null;
+  omittedFields:string|null;
+  primaryId:string|null;
+  repeatCount:number|null;
+  nextAt:string|null;
   id: string;
   createdAt: string;
   phone: string;
@@ -122,19 +140,49 @@ function journalSql(query: LeadJournalQuery, now: Date) {
       SELECT l.id,l."createdAt",l."updatedAt",l.phone,l.address,l."formName",l."pageUrl",l.source,n.status AS "notificationStatus",l.status,l."reasonCode",l."duplicateReason",
         l."processingStatus" AS ps,l."phoneCheckStatus",l."deliveryNextAttempt",l."externalStatus",l."externalLeadId",
         l."deliveryConfirmedAt",l."reviewResolution",l."reviewResolvedAt",
+        l."partnerAcceptedAt",e.evidence->>'changed' AS "changedFields",e.evidence->>'omitted' AS "omittedFields",
+        l."groupOutcome",l."intakeType",l.placement,l."repeatCount",l."duplicateOfId" AS "primaryId",
+        l."attributionSnapshot"->'firstTouch'->>'url' AS "firstPage",
+        nullif(l."attributionSnapshot"->'firstTouch'->>'utm','{}') AS "firstUtm",
+        c.name AS "cityName", e."decisionSource",e.outcome AS "ownerCommand",e."createdAt" AS "ownerAt",
+        CASE WHEN l."groupOutcome"='pending' THEN l."checkDueAt"
+          WHEN l."groupOutcome"='ready' AND ch.state->>'mode'='config' THEN NULL
+          WHEN l."groupOutcome"='ready' THEN greatest(l."deliveryDueAt",to_timestamp((ch.state->>'next')::double precision / 1000) AT TIME ZONE 'UTC')
+          WHEN l."groupOutcome" IS NULL THEN l."deliveryDueAt" END AS "nextAt",
+        coalesce(l."interestSnapshot"->>'modelName',l."interestSnapshot"->>'tariffName',
+          l."configurationSnapshot"->'tariff'->>'name') AS interest,
+        CASE WHEN l."processingStatus" IN ('ADDRESS_CLARIFICATION','NO_PROVIDERS_NOT_SENT','PROVIDER_NOT_AVAILABLE_NOT_SENT')
+            OR l."routingReasons" && ARRAY['house_failed','address_refused','coverage']::text[] THEN 'address'
+          WHEN l."processingStatus"='AWAITING_MANUAL_SEND' OR (l."phoneCheckStatus"='PASSED'
+            AND l."contractResult"->>'status'='NOT_FOUND' AND l."contractResult"->>'active'='false') THEN 'passed'
+          WHEN l."processingStatus"='ACTIVE_SUBSCRIBER_NOT_SENT' THEN 'subscriber'
+          WHEN l."processingStatus"='PHONE_INVALID_NOT_SENT' OR l."phoneCheckStatus"='REJECTED' THEN 'invalid_phone'
+          WHEN l."phoneCheckStatus"='FAILED' THEN 'phone_error'
+          WHEN l."contractResult"->>'status'='ACTIVE' THEN 'subscriber'
+          WHEN l."contractResult"->>'status' IN ('ERROR','NOT_CONFIGURED','REGIONAL_NOT_FOUND') THEN 'subscriber_error'
+          ELSE 'missing' END AS "checkResult",
         coalesce(n.status='FAILED' OR n."errorCode" IS NOT NULL,false) AS "notificationFailed",
         a.channel AS "lastChannel",a.error AS "lastAttemptError",
         greatest(l."updatedAt",a."createdAt") < ${new Date(now.getTime() - 120000)} AS stale
       FROM "Lead" l JOIN "Site" site ON site.id=l."siteId" AND site.slug='domru-site'
+      LEFT JOIN "LeadChannel" ch ON ch."siteId"=l."siteId"
+      LEFT JOIN "City" c ON c.id=l."cityId"
+      LEFT JOIN LATERAL (SELECT "decisionSource",outcome,evidence,"createdAt" FROM "LeadDecisionEvent"
+        WHERE "leadId"=l.id AND type='OWNER_DECISION' ORDER BY "createdAt" DESC,id DESC LIMIT 1) e ON true
       LEFT JOIN "LeadNotification" n ON n."leadId"=l.id
       LEFT JOIN LATERAL (SELECT channel,error,"createdAt" FROM "LeadDeliveryAttempt"
         WHERE "leadId"=l.id AND channel IN ('API','EMAIL') ORDER BY "attemptNumber" DESC,"createdAt" DESC,id DESC LIMIT 1) a ON true
       WHERE l."createdAt">=${start} AND l."createdAt"<${end}
     ), classified AS (
       SELECT *, CASE
-        WHEN ps='DELIVERED' AND "externalLeadId" IS NOT NULL AND "externalStatus" IN ('created','created_duplicate','operator_verified') THEN "externalStatus"
+        WHEN ps='DELIVERED' AND nullif(trim("externalLeadId"),'') IS NOT NULL AND "externalStatus" IN ('created','created_duplicate','operator_verified') THEN "externalStatus"
         WHEN ps='DELIVERED' THEN 'unknown_delivery'
-        WHEN "reviewResolvedAt" IS NOT NULL THEN 'manual_resolution'
+        WHEN "groupOutcome"='customer_refusal' THEN 'customer_refusal'
+        WHEN "groupOutcome"='unconfirmed' THEN 'unconfirmed'
+        WHEN "groupOutcome"='reconcile' THEN 'unknown_delivery'
+        WHEN "groupOutcome" IN ('ready','sending') THEN 'delivery_pending'
+        WHEN "groupOutcome"='review' THEN 'manual'
+        WHEN "groupOutcome"='closed' OR "reviewResolvedAt" IS NOT NULL THEN 'manual_resolution'
         WHEN ps='AWAITING_MANUAL_SEND' THEN 'awaiting_send'
         WHEN ps='DUPLICATE_SUPPRESSED' THEN CASE "duplicateReason" WHEN 'phone_24h' THEN 'duplicate_phone' WHEN 'address_24h' THEN 'duplicate_address' ELSE 'duplicate_unknown' END
         WHEN ps='PHONE_INVALID_NOT_SENT' THEN 'invalid_phone'
@@ -157,18 +205,26 @@ function journalSql(query: LeadJournalQuery, now: Date) {
       FROM inputs
     ), journal AS (
       SELECT *,CASE ${Prisma.join(groupClauses, ' ')} END AS outcome,
-        CASE WHEN "outcomeReason" LIKE 'duplicate_%' THEN 'duplicate'
+        CASE WHEN "outcomeReason" IN ('manual_resolution','manual') AND "checkResult"='address' THEN 'address'
+          WHEN "outcomeReason" IN ('manual_resolution','manual') AND "checkResult" IN ('phone_error','invalid_phone') THEN 'phone'
+          WHEN "outcomeReason" IN ('manual_resolution','manual') AND "checkResult" IN ('subscriber_error','subscriber') THEN 'subscriber'
+          WHEN "outcomeReason"='manual_resolution' AND "checkResult"='passed' THEN 'delivery'
+          WHEN "outcomeReason" LIKE 'duplicate_%' THEN 'duplicate'
           WHEN "outcomeReason" IN ('invalid_phone','phone_error') OR ps='PHONE_CHECK_RETRY' THEN 'phone'
           WHEN "outcomeReason" IN ('no_coverage','address') THEN 'address'
           WHEN "outcomeReason" IN ('subscriber','subscriber_error') THEN 'subscriber'
           WHEN "outcomeReason" IN ('created','created_duplicate','operator_verified','awaiting_send','unknown_delivery','missing_delivery','delivery_pending') THEN 'delivery'
           ELSE 'routing' END AS stage,
         CASE WHEN ps='DELIVERED' AND "outcomeReason"<>'unknown_delivery' THEN 'accepted'
-          WHEN "outcomeReason"='unknown_delivery' OR ps IN ('DELIVERY_EMAIL_OUTCOME_UNKNOWN','DELIVERY_API_OUTCOME_UNKNOWN') THEN 'unknown'
-          WHEN "outcomeReason"='delivery_pending' THEN 'queued' ELSE 'not_sent' END AS delivery
+          WHEN "outcomeReason"='delivery_pending' THEN 'queued'
+          WHEN "outcomeReason" IN ('unknown_delivery','unconfirmed') OR ps IN ('DELIVERY_EMAIL_OUTCOME_UNKNOWN','DELIVERY_API_OUTCOME_UNKNOWN') THEN 'unknown'
+          ELSE 'not_sent' END AS delivery
       FROM classified
     ), filtered AS (SELECT * FROM journal ${filters.length ? Prisma.sql`WHERE ${Prisma.join(filters, ' AND ')}` : Prisma.empty})`;
   const rows = Prisma.sql`SELECT id,"createdAt" AT TIME ZONE 'UTC' AS "createdAt",phone,address,"formName","pageUrl",source,"notificationStatus","reasonCode",ps AS "processingStatus",
+      "checkResult","groupOutcome","intakeType",placement,"repeatCount","cityName","decisionSource","ownerCommand",interest,
+      "partnerAcceptedAt" AT TIME ZONE 'UTC' AS "partnerAcceptedAt","changedFields","omittedFields",
+      "primaryId","firstPage","firstUtm","ownerAt" AT TIME ZONE 'UTC' AS "ownerAt","nextAt" AT TIME ZONE 'UTC' AS "nextAt",
       outcome,"outcomeReason",stage,delivery,"phoneCheckStatus","notificationFailed","externalLeadId","externalStatus",
       "deliveryConfirmedAt" AT TIME ZONE 'UTC' AS "deliveryConfirmedAt","reviewResolvedAt" AT TIME ZONE 'UTC' AS "reviewResolvedAt","reviewResolution"
       FROM filtered ${boundary} ORDER BY filtered."createdAt" ${order}, id ${order}`;

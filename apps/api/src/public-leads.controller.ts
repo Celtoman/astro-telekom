@@ -45,7 +45,9 @@ export class PublicLeadsController {
     if (body.website) throw new BadRequestException('Некорректный запрос');
     if (body.addressSession || body.addressProof || body.placement || body.interestTariffSlug
       || body.interestCitySlug || body.routerModelKey || process.env.LEAD_INTAKE_V2 === 'true') {
-      return createVerifiedLead(this.prisma, body, request);
+      const receipt = await createVerifiedLead(this.prisma, body, request);
+      if (process.env.LEAD_PROCESSING_V2 === 'true') await this.decisions.enqueueTracked(receipt.id);
+      return receipt;
     }
     const reason = classifyLeadReason(body.reasonCode);
     const callback = reason?.code === 'callback_consultation';
@@ -60,7 +62,7 @@ export class PublicLeadsController {
     }
     if (body.reasonCode !== undefined && !reason) throw new BadRequestException('Неизвестная причина обращения');
     const comment = body.comment?.trim() || undefined;
-    const commentAnalysis = analyzeLeadComment(comment, reason?.code);
+    const commentAnalysis = analyzeLeadComment(comment, reason?.code, 1);
     const isSales = (!reason || reason.route === 'SALES') && commentAnalysis?.outcome !== 'MANUAL_REVIEW';
     if (typeof body.phone !== 'string' || !body.phone.trim() || (!callback && (typeof body.citySlug !== 'string' || !body.citySlug.trim()))) {
       throw new BadRequestException('Телефон и город обязательны');

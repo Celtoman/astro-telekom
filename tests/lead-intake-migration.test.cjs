@@ -6,34 +6,66 @@ const { readdirSync, readFileSync } = require('node:fs');
 const { join } = require('node:path');
 const { setTimeout: delay } = require('node:timers/promises');
 
-test('0094 preserves historical leads and purge detaches newer duplicates on PostgreSQL', {
-  skip: process.env.LEAD_INTAKE_POSTGRES !== '1' && 'Set LEAD_INTAKE_POSTGRES=1 for the isolated migration test',
-  timeout: 180000,
-}, async t => {
-  const name = 'astro-intake-' + randomUUID();
-  const docker = (args, input) => execFileSync('docker', args, {
-    encoding: 'utf8', windowsHide: true, input, timeout: 90000, maxBuffer: 8 * 1024 * 1024,
-  }).trim();
-  const password = randomUUID();
-  docker(['run', '--rm', '-d', '--name', name, '--tmpfs', '/var/lib/postgresql',
-    '-e', 'POSTGRES_PASSWORD=' + password, '-e', 'POSTGRES_DB=history', '-p', '127.0.0.1::5432', 'postgres:18.7-alpine']);
-  t.after(() => docker(['rm', '-f', name]));
-  for (let attempt = 0; ; attempt++) {
-    try { docker(['exec', name, 'pg_isready', '-h', '127.0.0.1', '-U', 'postgres', '-d', 'history']); break; }
-    catch (error) { if (attempt >= 45) throw error; await delay(500); }
-  }
-  const port = docker(['port', name, '5432/tcp']).match(/^127\.0\.0\.1:(\d+)$/)?.[1];
-  assert.ok(port);
-  const sql = (db, input) => docker(['exec', '-i', name, 'psql', '-XAtq', '-v', 'ON_ERROR_STOP=1', '-U', 'postgres', '-d', db], input);
-  const root = join(__dirname, '../prisma/migrations');
-  const load = dir => readFileSync(join(root, dir, 'migration.sql'), 'utf8').replace(/^\uFEFF/, '');
-  const earlier = readdirSync(root).filter(dir => /^\d{4}_/.test(dir) && dir < '0094').sort();
-  const migration = load('0094_lead_intake_context');
-  sql('history', earlier.map(load).join('\n'));
-  sql('postgres', 'CREATE DATABASE clean TEMPLATE history;');
-  sql('clean', migration);
-  assert.equal(sql('clean', 'SELECT count(*) FROM "Lead"'), '0');
-  sql('history', `
+test(
+  '0094 and 0095 preserve historical leads and purge detaches newer duplicates on PostgreSQL',
+  {
+    skip: process.env.LEAD_INTAKE_POSTGRES !== '1' && 'Set LEAD_INTAKE_POSTGRES=1 for the isolated migration test',
+    timeout: 180000,
+  },
+  async (t) => {
+    const name = 'astro-intake-' + randomUUID();
+    const docker = (args, input) =>
+      execFileSync('docker', args, {
+        encoding: 'utf8',
+        windowsHide: true,
+        input,
+        timeout: 90000,
+        maxBuffer: 8 * 1024 * 1024,
+      }).trim();
+    const password = randomUUID();
+    docker([
+      'run',
+      '--rm',
+      '-d',
+      '--name',
+      name,
+      '--tmpfs',
+      '/var/lib/postgresql',
+      '-e',
+      'POSTGRES_PASSWORD=' + password,
+      '-e',
+      'POSTGRES_DB=history',
+      '-p',
+      '127.0.0.1::5432',
+      'postgres:18.7-alpine',
+    ]);
+    t.after(() => docker(['rm', '-f', name]));
+    for (let attempt = 0; ; attempt++) {
+      try {
+        docker(['exec', name, 'pg_isready', '-h', '127.0.0.1', '-U', 'postgres', '-d', 'history']);
+        break;
+      } catch (error) {
+        if (attempt >= 45) throw error;
+        await delay(500);
+      }
+    }
+    const port = docker(['port', name, '5432/tcp']).match(/^127\.0\.0\.1:(\d+)$/)?.[1];
+    assert.ok(port);
+    const sql = (db, input) =>
+      docker(['exec', '-i', name, 'psql', '-XAtq', '-v', 'ON_ERROR_STOP=1', '-U', 'postgres', '-d', db], input);
+    const root = join(__dirname, '../prisma/migrations');
+    const load = (dir) => readFileSync(join(root, dir, 'migration.sql'), 'utf8').replace(/^\uFEFF/, '');
+    const earlier = readdirSync(root)
+      .filter((dir) => /^\d{4}_/.test(dir) && dir < '0094')
+      .sort();
+    const migration = load('0094_lead_intake_context') + '\n' + load('0095_lead_groups_and_review');
+    sql('history', earlier.map(load).join('\n'));
+    sql('postgres', 'CREATE DATABASE clean TEMPLATE history;');
+    sql('clean', migration);
+    assert.equal(sql('clean', 'SELECT count(*) FROM "Lead"'), '0');
+    sql(
+      'history',
+      `
     INSERT INTO "Provider" (id,name,slug,"updatedAt") VALUES ('p','Fixture','fixture',now());
     INSERT INTO "Site" (id,"providerId",name,slug,"updatedAt") VALUES ('s','p','Fixture','fixture',now());
     INSERT INTO "Region" (id,"siteId",name,slug) VALUES ('r','s','Fixture','fixture');
@@ -49,58 +81,502 @@ test('0094 preserves historical leads and purge detaches newer duplicates on Pos
     UPDATE "Lead" SET "addressCheckId"='check',"externalLeadId"='verified' WHERE id='b';
     UPDATE "Lead" SET "duplicateOfId"='b' WHERE id='c';
     INSERT INTO "LeadDecisionEvent" (id,"leadId",type,outcome) VALUES ('event','b','test','accepted');
-  `);
-  const readLegacy = 'SELECT id,"processingStatus","externalLeadId","duplicateOfId",comment FROM "Lead" ORDER BY id';
-  const before = sql('history', readLegacy);
-  sql('history', migration);
-  assert.equal(sql('history', readLegacy), before);
-  const prior = process.env;
-  t.after(() => { process.env = prior; });
-  process.env = { ...prior, DATABASE_URL: `postgresql://postgres:${password}@127.0.0.1:${port}/history`,
-    PII_RETENTION_DAYS: '30', PII_RETENTION_BATCH_SIZE: '50' };
-  const { PrismaService } = require('../apps/api/dist/prisma.service.js');
-  const { PiiRetentionService } = require('../apps/api/dist/pii-retention.service.js');
-  const db = new PrismaService();
-  try {
-    const records = await db.lead.findMany({ orderBy: { id: 'asc' } });
-    assert.equal(records.length, 4);
-    assert.equal(records[0].comment.length, 1000);
-    assert.ok(records.every(row => row.intakeType == null && row.interestSnapshot == null && row.deliveryDueAt == null));
-    assert.equal(await db.leadNotification.count(), 0);
-    assert.equal(await db.leadDeliveryAttempt.count(), 0);
-    await db.lead.update({ where: { id: 'b' }, data: { interestSnapshot: { modelName: 'Fixture' } } });
-    const result = await new PiiRetentionService(db).purge(new Date('2026-12-16T08:00:00Z'));
-    assert.equal(result.deleted.leads, 2);
-    assert.equal(result.deleted.addressChecks, 1);
-    assert.equal(result.detachedDuplicates, 1);
-    assert.equal(await db.leadDecisionEvent.count(), 0);
-    assert.equal((await db.lead.findUnique({ where: { id: 'c' } })).duplicateOfId, null);
-    const { intakeCases } = require('./helpers/lead-intake-cases.cjs');
-    const { PublicLeadsController } = require('../apps/api/dist/public-leads.controller.js');
-    const { AddressChecksController } = require('../apps/api/dist/address-checks.controller.js');
-    const item = intakeCases().find(value => value.type === 'callback');
-    await db.site.update({ where: { id: 's' }, data: { status: 'PUBLISHED', slug: 'domru-site' } });
-    await db.region.update({ where: { id: 'r' }, data: { name: 'Татарстан' } });
-    await db.city.update({ where: { id: 'c' }, data: { name: 'Казань', slug: 'kazan', status: 'PUBLISHED' } });
-    process.env.TARIFNIK_TARGET_PROVIDER_ID = '8';
-    process.env.LEAD_INTAKE_V2 = 'true';
-    process.env.REBUILD_PROVIDER = 'test';
-    const addressSession = randomUUID();
-    const checks = new AddressChecksController({ check: async () => ({ status: 'AVAILABLE',
-      providerResponse: item.check.response }) }, db, { clean: async () => item.check.response.suggestion });
-    const check = await checks.check({ address: item.check.address, suggestion: item.check.response.suggestion, addressSession });
-    const controller = new PublicLeadsController(db, { enqueueTracked: assert.fail }, { create: assert.fail });
-    const body = { ...item.input, addressSession, addressProof: check.addressProof, addressCheckId: check.checkId };
-    const [one, two] = await Promise.all([controller.create(body, {}), controller.create(body, {})]);
-    assert.equal(one.id, two.id);
-    assert.equal(await db.lead.count({ where: { submissionKey: body.submissionKey } }), 1);
-    assert.equal(await db.leadDecisionEvent.count({ where: { leadId: one.id } }), 1);
-    const inserted = await db.lead.findUniqueOrThrow({ where: { id: one.id } });
-    assert.equal(inserted.intakeType, 'callback');
-    assert.equal(inserted.comment, item.input.comment);
-    assert.equal(inserted.cityId, 'c');
-    assert.equal(inserted.processingStatus, 'DECISION_PENDING');
-    assert.equal(await db.leadNotification.count(), 0);
-    assert.equal(await db.leadDeliveryAttempt.count(), 0);
-  } finally { await db.onModuleDestroy(); }
-});
+  `,
+    );
+    const readLegacy = 'SELECT id,"processingStatus","externalLeadId","duplicateOfId",comment FROM "Lead" ORDER BY id';
+    const before = sql('history', readLegacy);
+    sql('history', migration);
+    assert.equal(sql('history', readLegacy), before);
+    const prior = process.env;
+    t.after(() => {
+      process.env = prior;
+    });
+    process.env = {
+      ...prior,
+      DATABASE_URL: `postgresql://postgres:${password}@127.0.0.1:${port}/history`,
+      PII_RETENTION_DAYS: '30',
+      PII_RETENTION_BATCH_SIZE: '50',
+    };
+    const { PrismaService } = require('../apps/api/dist/prisma.service.js');
+    const { PiiRetentionService } = require('../apps/api/dist/pii-retention.service.js');
+    const db = new PrismaService();
+    try {
+      const records = await db.lead.findMany({ orderBy: { id: 'asc' } });
+      assert.equal(records.length, 4);
+      assert.equal(records[0].comment.length, 1000);
+      assert.ok(
+        records.every((row) => row.intakeType == null && row.interestSnapshot == null && row.deliveryDueAt == null),
+      );
+      assert.equal(await db.leadNotification.count(), 0);
+      assert.equal(await db.leadDeliveryAttempt.count(), 0);
+      await db.lead.update({ where: { id: 'b' }, data: { interestSnapshot: { modelName: 'Fixture' } } });
+      const result = await new PiiRetentionService(db).purge(new Date('2026-12-16T08:00:00Z'));
+      assert.equal(result.deleted.leads, 2);
+      assert.equal(result.deleted.addressChecks, 1);
+      assert.equal(result.detachedDuplicates, 1);
+      assert.equal(await db.leadDecisionEvent.count(), 0);
+      assert.equal((await db.lead.findUnique({ where: { id: 'c' } })).duplicateOfId, null);
+      const { intakeCases } = require('./helpers/lead-intake-cases.cjs');
+      const { PublicLeadsController } = require('../apps/api/dist/public-leads.controller.js');
+      const { AddressChecksController } = require('../apps/api/dist/address-checks.controller.js');
+      const item = intakeCases().find((value) => value.type === 'callback');
+      await db.site.update({ where: { id: 's' }, data: { status: 'PUBLISHED', slug: 'domru-site' } });
+      await db.region.update({ where: { id: 'r' }, data: { name: 'Татарстан' } });
+      await db.city.update({ where: { id: 'c' }, data: { name: 'Казань', slug: 'kazan', status: 'PUBLISHED' } });
+      process.env.TARIFNIK_TARGET_PROVIDER_ID = '8';
+      process.env.LEAD_INTAKE_V2 = 'true';
+      process.env.REBUILD_PROVIDER = 'test';
+      const addressSession = randomUUID();
+      const checks = new AddressChecksController(
+        { check: async () => ({ status: 'AVAILABLE', providerResponse: item.check.response }) },
+        db,
+        { clean: async () => item.check.response.suggestion },
+      );
+      const check = await checks.check({
+        address: item.check.address,
+        suggestion: item.check.response.suggestion,
+        addressSession,
+      });
+      const controller = new PublicLeadsController(db, { enqueueTracked: assert.fail }, { create: assert.fail });
+      const body = { ...item.input, addressSession, addressProof: check.addressProof, addressCheckId: check.checkId };
+      const [one, two] = await Promise.all([controller.create(body, {}), controller.create(body, {})]);
+      assert.equal(one.id, two.id);
+      assert.equal(await db.lead.count({ where: { submissionKey: body.submissionKey } }), 1);
+      assert.equal(await db.leadDecisionEvent.count({ where: { leadId: one.id } }), 1);
+      const inserted = await db.lead.findUniqueOrThrow({ where: { id: one.id } });
+      assert.equal(inserted.intakeType, 'callback');
+      assert.equal(inserted.comment, item.input.comment);
+      assert.equal(inserted.cityId, 'c');
+      assert.equal(inserted.processingStatus, 'DECISION_PENDING');
+      assert.equal(inserted.groupOutcome, 'pending');
+      assert.equal(inserted.activeVariantKey, inserted.variantKey);
+      const different = () => controller.create({ ...body, submissionKey: randomUUID(), comment: 'Нужен роутер' }, {});
+      const repeated = await Promise.all([different(), different()]);
+      assert.notEqual(repeated[0].id, repeated[1].id);
+      const group = await db.lead.findMany({
+        where: { intakeGroupId: inserted.intakeGroupId },
+        orderBy: { groupVersion: 'asc' },
+      });
+      assert.deepEqual(
+        group.map((r) => r.groupVersion),
+        [1, 2, 3],
+      );
+      assert.deepEqual(
+        group.map((r) => r.groupOutcome),
+        ['pending', 'waiting', 'duplicate'],
+      );
+      assert.equal(group[1].duplicateOfId, inserted.id);
+      assert.equal(group[2].duplicateOfId, group[1].id);
+      assert.equal(group[2].activeVariantKey, null);
+      assert.equal(group[2].reviewResolvedAt, null);
+      assert.equal(group[2].reviewResolution, null);
+      assert.equal(group[1].variantKey, group[2].variantKey);
+      assert.equal(group[1].repeatCount, 2);
+      assert.equal(group[2].processingStatus, 'DUPLICATE_SUPPRESSED');
+      const cancel = await controller.create({ ...body, submissionKey: randomUUID(), comment: 'Не звоните' }, {});
+      const refused = await db.lead.findUniqueOrThrow({ where: { id: cancel.id } });
+      assert.equal(refused.groupOutcome, 'customer_refusal');
+      assert.equal(refused.activeVariantKey, null);
+      assert.equal(refused.reviewResolvedAt, null);
+      assert.equal((await db.lead.findUniqueOrThrow({ where: { id: inserted.id } })).groupOutcome, 'pending');
+      assert.equal(await db.leadDeliveryAttempt.count(), 0);
+      const { LeadRecheckService } = require('../apps/api/dist/lead-recheck.service.js');
+      const { LeadReviewService } = require('../apps/api/dist/lead-review.service.js');
+      const { finishGroup } = require('../apps/api/dist/lead-group.service.js');
+      let clock = new Date(),
+        phones = 0,
+        contracts = 0;
+      const time = () => clock;
+      const checksV2 = new LeadRecheckService(
+        db,
+        {
+          cleanPhone: async (phone) => {
+            phones++;
+            return { kind: 'FINAL', qc: 0, normalizedPhone: phone };
+          },
+        },
+        {
+          check: async () => {
+            contracts++;
+            return { status: 'NOT_FOUND', active: false };
+          },
+        },
+        {},
+      );
+      const row = (id) => db.lead.findUniqueOrThrow({ where: { id } });
+      await Promise.all([checksV2.run(one.id, 1, time), checksV2.run(one.id, 1, time)]);
+      assert.equal(phones, 1);
+      assert.equal(contracts, 1);
+      assert.equal((await row(one.id)).groupOutcome, 'ready');
+      await checksV2.run(group[1].id, 1, time);
+      assert.equal(contracts, 1);
+      await db.$transaction((tx) =>
+        finishGroup(tx, one.id, 'delivered', clock, {
+          externalLeadId: randomUUID(),
+          deliveryConfirmedAt: clock,
+          externalStatus: 'created',
+        }),
+      );
+      assert.equal((await row(group[1].id)).groupOutcome, 'pending');
+      await checksV2.run(group[1].id, 1, time);
+      assert.equal(contracts, 2);
+      assert.equal(phones, 1);
+      const review = new LeadReviewService(db);
+      const reviewer = { id: 'owner', channel: 'ADMIN' };
+      const target = group[1].id;
+      const card = await review.card(target);
+      assert.deepEqual(card.commands, ['approve', 'finish']);
+      assert.ok(card.changed.includes('comment'));
+      const approve = { version: card.version, command: 'approve', confirmed: true, key: randomUUID() };
+      await assert.rejects(
+        review.execute(target, { ...approve, confirmed: false }, reviewer),
+        (e) => e.getStatus() === 400,
+      );
+      const results = await Promise.allSettled([
+        review.execute(target, approve, reviewer),
+        review.execute(
+          target,
+          { ...approve, key: randomUUID(), command: 'finish' },
+          { ...reviewer, channel: 'TELEGRAM' },
+        ),
+      ]);
+      assert.equal(results.filter((r) => r.status === 'fulfilled').length, 1);
+      assert.equal(results.find((r) => r.status === 'rejected').reason.getStatus(), 409);
+      if (results[0].status === 'fulfilled') {
+        assert.deepEqual(await review.execute(target, approve, reviewer), results[0].value);
+        assert.equal((await row(target)).groupOutcome, 'ready');
+      }
+      assert.equal(await db.leadDecisionEvent.count({ where: { leadId: target, type: 'OWNER_DECISION' } }), 1);
+      assert.equal(await db.leadNotification.count(), 0);
+      assert.equal(await db.leadDeliveryAttempt.count(), 0);
+      const { LeadTransferService } = require('../apps/api/dist/lead-transfer.service.js');
+      const { createServer } = require('node:http');
+      let calls = 0,
+        mode = 'unknown';
+      const external = randomUUID();
+      const server = createServer(async (req, res) => {
+        let raw = '';
+        for await (const chunk of req) raw += chunk;
+        const request = JSON.parse(raw);
+        calls++;
+        if (!request.comment || request.utm_campaign !== 'fixture') return res.writeHead(400).end();
+        res.setHeader('content-type', 'application/json');
+        if (mode === 'blocked') return res.writeHead(403).end('{}');
+        if (mode === 'success') return res.end(JSON.stringify({ result: 'created', appeal_id: randomUUID() }));
+        res.end(
+          JSON.stringify(calls !== 3 ? { result: 'created' } : { result: 'created_duplicate', appeal_id: external }),
+        );
+      });
+      await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+      t.after(() => server.close());
+      process.env.TARIFNIK_API_URL = 'http://127.0.0.1:' + server.address().port + '/appeal';
+      process.env.TARIFNIK_API_KEY = 'fixture';
+      process.env.TARIFNIK_UTM_CAMPAIGN = 'fixture';
+      const delivery = new LeadTransferService(db);
+      const fresh = async (phone, comment = 'Подключить интернет') =>
+        (await controller.create({ ...body, phone, submissionKey: randomUUID(), comment }, {})).id;
+      const another = await fresh('79990000071');
+      clock = new Date(Date.now() + 1000);
+      await checksV2.run(another, 1, time);
+      assert.equal((await row(another)).deliveryNextAttempt, 1);
+      await Promise.all([delivery.run(another, 1, time), delivery.run(another, 1, time)]);
+      assert.equal(calls, 1);
+      assert.equal((await row(another)).externalLeadId, null);
+      await delivery.run(another, 2, time);
+      assert.equal(calls, 1);
+      clock = new Date(+clock + 300000);
+      await delivery.run(another, 2, time);
+      assert.equal(calls, 2);
+      clock = new Date(+clock + 1800000);
+      await delivery.run(another, 3, time);
+      assert.equal((await row(another)).externalLeadId, external);
+      assert.equal((await row(another)).groupOutcome, 'delivered');
+      await delivery.run(another, 3, time);
+      assert.equal(calls, 3);
+      const successful = await db.leadDeliveryAttempt.findFirstOrThrow({
+        where: { leadId: another, attemptNumber: 3 },
+      });
+      const conflicting = { kind: 'accepted', id: randomUUID(), status: 'created' };
+      assert.equal((await delivery.record(another, 3, successful.idempotencyKey, conflicting, clock)).conflict, true);
+      assert.equal((await row(another)).externalLeadId, external);
+      assert.equal(await db.leadDecisionEvent.count({ where: { leadId: another, type: 'RECEIPT_CONFLICT' } }), 1);
+      const invalid = await fresh('79990000072', 'Списали деньги');
+      const activeChecks = new LeadRecheckService(
+        db,
+        { cleanPhone: async (phone) => ({ kind: 'FINAL', qc: 0, normalizedPhone: phone }) },
+        { check: async () => ({ status: 'ACTIVE', active: true }) },
+        {},
+      );
+      await activeChecks.run(invalid, 1, time);
+      assert.equal((await row(invalid)).groupOutcome, 'active_contract');
+      assert.deepEqual((await review.card(invalid)).commands, []);
+      const broken = await fresh('79990000073');
+      const errors = new LeadRecheckService(
+        db,
+        { cleanPhone: async () => ({ kind: 'TECHNICAL_ERROR', errorCode: 'FIXTURE' }) },
+        {},
+        {},
+      );
+      for (const [rev, delta] of [
+        [1, 0],
+        [2, 5],
+        [3, 30],
+      ]) {
+        clock = new Date(+clock + delta * 60000);
+        await errors.run(broken, rev, time);
+      }
+      const cardBad = await review.card(broken);
+      assert.deepEqual(cardBad.commands, ['recheck_phone', 'finish']);
+      await review.execute(
+        broken,
+        { key: randomUUID(), confirmed: true, version: cardBad.version, command: 'recheck_phone' },
+        reviewer,
+      );
+      assert.equal((await errors.run(broken, 4, time)).skipped, true);
+      const pending = (await errors.due(clock)).find((item) => item.id === broken);
+      assert.ok(pending);
+      await errors.run(broken, pending.checkRevision, time);
+      assert.equal((await row(broken)).groupOutcome, 'review');
+      const missed = await fresh('79990000074');
+      await checksV2.run(missed, 1, time);
+      const lost = new LeadTransferService(db);
+      const sendLost = async (n) => {
+        await lost.run(missed, n, time);
+        return row(missed);
+      };
+      assert.equal((await sendLost(1)).deliveryNextAttempt, 2);
+      clock = new Date(+clock + 300000);
+      assert.equal((await sendLost(2)).deliveryNextAttempt, 3);
+      clock = new Date(+clock + 1800000);
+      assert.equal((await sendLost(3)).groupOutcome, 'reconcile');
+      const unresolved = await review.card(missed);
+      assert.equal(unresolved.attempts, 3);
+      assert.deepEqual(unresolved.commands, ['confirm_delivery', 'retry_delivery', 'close_unknown']);
+      const close = { key: randomUUID(), confirmed: true, version: unresolved.version, command: 'close_unknown' };
+      await review.execute(missed, close, reviewer);
+      const lateCard = await review.card(missed);
+      assert.equal(lateCard.outcome, 'unconfirmed');
+      const awaitingReceipt = await fresh('79990000074');
+      await checksV2.run(awaitingReceipt, 1, time);
+      assert.equal((await row(awaitingReceipt)).groupOutcome, 'review');
+      const changedCard = await review.card(missed);
+      assert.notEqual(changedCard.version, lateCard.version);
+      const receipt = {
+        key: randomUUID(),
+        version: changedCard.version,
+        command: 'confirm_delivery',
+        confirmed: true,
+        externalId: external,
+      };
+      await assert.rejects(review.execute(missed, receipt, reviewer), (e) => e.getStatus() === 409);
+      await review.execute(missed, { ...receipt, externalId: randomUUID() }, reviewer);
+      assert.equal((await row(missed)).groupOutcome, 'delivered');
+      assert.equal((await row(awaitingReceipt)).groupOutcome, 'duplicate');
+      assert.deepEqual((await review.card(awaitingReceipt)).commands, []);
+      // Persisted recovery across service instances, without external services or real sleeps.
+      const queued = [];
+      for (let i = 0; i < 30; i++) {
+        const id = await fresh('799900001' + String(i).padStart(2, '0'));
+        await checksV2.run(id, 1, time);
+        queued.push(id);
+      }
+      const before = calls;
+      mode = 'success';
+      await lost.run(queued[0], 1, time);
+      assert.equal(calls, before);
+      clock = new Date(+clock + 60000);
+      let runner = lost;
+      for (const [index, id] of queued.entries()) {
+        if (index === 4) runner = new LeadTransferService(db);
+        if (index === 0) await Promise.all([runner.run(id, 1, time), new LeadTransferService(db).run(id, 1, time)]);
+        else await runner.run(id, 1, time);
+        assert.equal(calls, before + index + 1);
+        const delay = index < 5 ? 5000 : 2000;
+        assert.equal(await runner.wakeDelay(inserted.siteId, clock), delay);
+        clock = new Date(+clock + delay);
+      }
+      assert.equal(await db.lead.count({ where: { id: { in: queued }, groupOutcome: 'delivered' } }), 30);
+      const paused = await fresh('79990000210');
+      await checksV2.run(paused, 1, time);
+      mode = 'blocked';
+      await runner.run(paused, 1, time);
+      clock = new Date(+clock + 300000);
+      assert.deepEqual(await runner.due(clock), []);
+      const pausedCard = await review.card(paused);
+      assert.equal(pausedCard.channelMode, 'config');
+      assert.equal(pausedCard.nextAt, null);
+      assert.equal((await runner.run(paused, 2, time)).skipped, true);
+      process.env.TARIFNIK_API_KEY = 'fixture-replaced';
+      assert.equal((await runner.due(clock)).length, 1);
+      mode = 'success';
+      await runner.run(paused, 2, time);
+      assert.equal((await row(paused)).groupOutcome, 'delivered');
+      const interrupted = await fresh('79990000211');
+      await checksV2.run(interrupted, 1, time);
+      const token = randomUUID();
+      await db.lead.update({
+        where: { id: interrupted },
+        data: { groupOutcome: 'sending', decisionLeaseUntil: clock, checkLeaseKey: token },
+      });
+      await db.leadDeliveryAttempt.create({
+        data: {
+          leadId: interrupted,
+          attemptNumber: 1,
+          channel: 'API',
+          status: 'OUTCOME_UNKNOWN',
+          idempotencyKey: token,
+        },
+      });
+      const restarted = new LeadTransferService(db);
+      await restarted.due(clock);
+      assert.equal((await row(interrupted)).deliveryNextAttempt, 2);
+      const late = { kind: 'accepted', id: randomUUID(), status: 'created' };
+      await restarted.record(interrupted, 1, token, late, clock);
+      assert.equal((await row(interrupted)).deliveryNextAttempt, null);
+      assert.equal((await restarted.run(interrupted, 2, time)).skipped, true);
+      assert.equal((await row(interrupted)).externalLeadId, late.id);
+      // The historical SQL trigger clears the transient resolution on an unknown
+      // outcome. A manual retry may use only the approval for this check revision.
+      const manual = await fresh('79990000212', 'Списали деньги');
+      await checksV2.run(manual, 1, time);
+      const initialCard = await review.card(manual);
+      assert.ok(initialCard.commands.includes('approve'));
+      await review.execute(
+        manual,
+        { key: randomUUID(), confirmed: true, version: initialCard.version, command: 'approve' },
+        reviewer,
+      );
+      await db.lead.update({ where: { id: manual }, data: { deliveryReadyAt: clock, deliveryDueAt: clock } });
+      mode = 'unknown';
+      for (const [number, delta] of [
+        [1, 60],
+        [2, 300],
+        [3, 1800],
+      ]) {
+        clock = new Date(+clock + delta * 1000);
+        assert.equal((await runner.run(manual, number, time)).delivered, false);
+      }
+      const reconcile = await review.card(manual);
+      assert.equal(reconcile.outcome, 'reconcile');
+      await review.execute(
+        manual,
+        {
+          key: randomUUID(),
+          confirmed: true,
+          version: reconcile.version,
+          command: 'retry_delivery',
+          acknowledgeDuplicate: true,
+        },
+        reviewer,
+      );
+      clock = new Date(+clock + 16 * 60000);
+      mode = 'success';
+      await runner.run(manual, 4, time);
+      assert.equal((await row(manual)).groupOutcome, 'delivered');
+      // D03 and D07. Schedules use synthetic clocks. No provider is contacted.
+      const { defaultDomruProfileCatalog } = require('../apps/api/dist/domru-profile-catalog.js');
+      const mock = t.mock.method(defaultDomruProfileCatalog, 'resolve', () => null);
+      const lostProfiles = new LeadRecheckService(
+        db,
+        { cleanPhone: async (phone) => ({ kind: 'FINAL', qc: 0, normalizedPhone: phone }) },
+        { check: async () => ({ status: 'NOT_CONFIGURED', active: null, reason: 'PROFILE_MISSING' }) },
+        {},
+      );
+      const regional = [];
+      for (let i = 0; i < 15; i++) {
+        const id = await fresh('799900003' + String(i).padStart(2, '0'));
+        await lostProfiles.run(id, 1, time);
+        regional.push(id);
+      }
+      const issues = await lostProfiles.resumeProfiles();
+      assert.equal(issues.size, 1);
+      assert.equal([...issues.values()][0], 15);
+      assert.equal((await review.card(regional[0])).profileCount, 15);
+      mock.mock.mockImplementation(() => ({ mode: 'fixture' }));
+      await lostProfiles.resumeProfiles();
+      const scheduled = (await checksV2.due(clock)).filter((x) => regional.includes(x.id));
+      assert.equal(scheduled.length, 15);
+      const beforeContracts = contracts;
+      for (const check of scheduled) await checksV2.run(check.id, check.checkRevision, time);
+      assert.equal(contracts - beforeContracts, 15);
+      assert.equal(await db.lead.count({ where: { id: { in: regional }, groupOutcome: 'ready' } }), 15);
+      mock.mock.restore();
+      t.diagnostic('15 missing profiles -> 1 group -> 15 fresh contract checks');
+      let phoneCount = 0,
+        houseCount = 0,
+        contractCount = 0;
+      const ageService = new LeadRecheckService(
+        db,
+        {
+          cleanPhone: async (phone) => {
+            phoneCount++;
+            return { kind: 'FINAL', qc: 0, normalizedPhone: phone };
+          },
+        },
+        {
+          check: async () => {
+            contractCount++;
+            return { status: 'NOT_FOUND', active: false };
+          },
+        },
+        {
+          check: async () => {
+            houseCount++;
+            return { status: 'AVAILABLE', available: true, providerResponse: item.check.response };
+          },
+        },
+      );
+      for (const [index, minutes] of [59, 60, 1440, 1441].entries()) {
+        clock = new Date(+clock + 10000);
+        const id = await fresh('7999000040' + index);
+        await ageService.run(id, 1, time);
+        const freshPhone = phoneCount,
+          previousHouse = houseCount,
+          previousContract = contractCount;
+        const previousCalls = calls;
+        clock = new Date(+clock + minutes * 60000);
+        await runner.run(id, 1, time);
+        let rec = await row(id);
+        if (minutes < 60) {
+          assert.equal(rec.groupOutcome, 'delivered');
+          assert.equal(calls, previousCalls + 1);
+        } else {
+          assert.equal(calls, previousCalls);
+          assert.equal(rec.groupOutcome, 'pending');
+          assert.equal(rec.recheckHouse, true);
+          assert.equal(rec.bypassPhoneCache, minutes > 1440);
+          await ageService.run(id, rec.checkRevision, time);
+          rec = await row(id);
+          assert.equal(rec.groupOutcome, 'ready');
+          assert.equal(houseCount, previousHouse + 1);
+          assert.equal(contractCount, previousContract + 1);
+          assert.equal(rec.deliveryNextAttempt, 1);
+          assert.equal(phoneCount, freshPhone + Number(minutes > 1440));
+          assert.equal(rec.phoneCheckAttempt, 1);
+        }
+        t.diagnostic(
+          'wait ' +
+            minutes +
+            ' minutes: ' +
+            (phoneCount - freshPhone) +
+            ' additional phone, ' +
+            (houseCount - previousHouse) +
+            ' house, ' +
+            (contractCount - previousContract) +
+            ' contract',
+        );
+      }
+      const { readLeadJournal } = require('../apps/api/dist/lead-journal.js');
+      const { exportLeadJournal } = require('../apps/api/dist/lead-journal-export.js');
+      const date = new Date(Date.now() + 10800000).toISOString().slice(0, 10);
+      const filters = { from: date, to: date, limit: 100 };
+      const list = await readLeadJournal(db, filters);
+      assert.equal(list.items.find((item) => item.id === cancel.id).outcomeReason, 'customer_refusal');
+      assert.equal(list.items.find((item) => item.id === another).delivery, 'accepted');
+      const bytes = await exportLeadJournal(db, filters);
+      if (process.env.LEAD_QA_XLSX) require('node:fs').writeFileSync(process.env.LEAD_QA_XLSX, bytes);
+    } finally {
+      await db.onModuleDestroy();
+    }
+  },
+);

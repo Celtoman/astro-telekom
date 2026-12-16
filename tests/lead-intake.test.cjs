@@ -30,6 +30,7 @@ async function fixture(item) {
       findFirst: async ({ where }) => where.id === check.id && where.siteId === site.id && where.cityId === check.cityId ? check : null,
     },
     lead: {
+      findMany: async () => [],
       findUnique: async ({ where }) => saved.find(row => row.submissionKey === where.submissionKey) ?? null,
       create: async ({ data }) => {
         const row = { ...data, id: 'receipt', status: 'NEW', site, city: cities[0] };
@@ -74,6 +75,10 @@ for (const item of intakeCases()) {
     assert.equal(row.pageUrl, expected.pageUrl);
     assert.equal(row.placement, expected.placement);
     assert.equal(row.processingStatus, 'DECISION_PENDING');
+    assert.equal(row.groupOutcome, 'pending');
+    assert.equal(row.groupVersion, 1);
+    assert.equal(row.activeVariantKey, row.variantKey);
+    assert.match(row.variantKey, /^[0-9a-f]{64}$/);
     assert.equal(events.length, 1);
     assert.equal(JSON.stringify([row, events]).includes(input.addressProof), false);
     if (item.type === 'callback_tariff') {

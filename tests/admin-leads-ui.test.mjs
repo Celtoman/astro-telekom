@@ -169,3 +169,8 @@ test('lead workspace exposes notification status, safe technical details and man
   assert.match(source, /"retry-notification"/);
   assert.match(source, /Техническая информация/);
 });
+
+test('journal shows mobile sorting, original delivery and confirms versioned decisions', () => {
+  const source = readFileSync(join(adminRoot, 'components', 'LeadsApp.tsx'), 'utf8');
+  for(const label of ['Сначала новые','Сначала старые','Доставка исходной заявки','operator-review','Подтвердить передачу','Завершить без подтверждения','Подтвердить действие'])assert.ok(source.includes(label),label);
+});

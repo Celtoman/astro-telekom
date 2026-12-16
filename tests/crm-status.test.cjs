@@ -252,7 +252,7 @@ test('explicit comment reanalysis preserves the original reason and prior eviden
   };
   const controller = new CrmLeadsController(prisma, {}, {}, {}, {});
   const result = await controller.reanalyzeComment('lead', { user: { id: 'operator-1' } });
-  assert.equal(result.version, 1);
+  assert.equal(result.version, 2);
   assert.equal(lead.commentAnalysisOutcome, 'MANUAL_REVIEW');
   assert.equal(lead.processingStatus, 'MANUAL_CHECK');
   assert.equal(lead.reasonCode, 'new_connection');
@@ -260,6 +260,6 @@ test('explicit comment reanalysis preserves the original reason and prior eviden
   assert.equal(events[0].type, 'COMMENT_REANALYSIS');
   assert.equal(events[0].actorId, 'operator-1');
   assert.equal(events[0].evidence.before.version, null);
-  assert.equal(events[0].evidence.after.version, 1);
+  assert.equal(events[0].evidence.after.version, 2);
   await assert.rejects(controller.reanalyzeComment('lead', { user: { id: 'operator-1' } }), (error) => error.getStatus() === 400);
 });
