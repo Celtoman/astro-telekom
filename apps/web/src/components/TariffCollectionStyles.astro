@@ -26,7 +26,7 @@
     --card-hd: #176b45;
     --card-game-surface: #eef8ff;
     display: grid;
-    grid-row: span 3;
+    grid-row: span 7;
     grid-template-rows: subgrid;
     min-width: 0;
     margin-block-end: var(--card-row-gap);
@@ -48,17 +48,15 @@
   .collection-card:hover, .collection-card:focus-within { box-shadow: 0 14px 40px rgb(21 40 66 / 7%); }
   .collection-card p, .collection-card ul { margin: 0; }
   .collection-card ul { list-style: none; padding: 0; }
-  .collection-summary { display: flex; flex-direction: column; min-width: 0; }
   .collection-card-level:not(:empty) { padding-block-end: var(--card-section-gap); }
   .collection-badge { display: inline-block; border-radius: 9999px; padding: 4px 10px; background: #e0231e; color: #fff; font-size: 12px; font-weight: 600; line-height: 16px; overflow-wrap: anywhere; }
   .collection-heading h3 { margin: 0; font-size: 20px; line-height: 24px; font-weight: 600; letter-spacing: -.02em; overflow-wrap: anywhere; }
   .collection-card .collection-heading p { margin-block-start: 4px; color: var(--card-muted); font-size: 14px; line-height: 19px; overflow-wrap: anywhere; }
-  .collection-metrics { display: flex; flex-wrap: wrap; gap: 8px; container-type: inline-size; }
+  .collection-metrics { display: flex; flex-wrap: wrap; gap: 8px; height: 100%; container-type: inline-size; }
   .collection-metrics > div { display: flex; flex-direction: column; flex: 1 1 108px; min-width: 0; min-height: 60px; border-radius: 10px; background: var(--card-metric-surface); padding: 6px 8px; overflow-wrap: anywhere; }
   @container (width < 240px) {
     .collection-metrics > div { flex-basis: 106px; padding-inline: 3px; }
   }
-  .collection-metrics > div:only-child { justify-content: center; }
   .collection-metrics span, .collection-metrics small { font-size: 12px; line-height: 15px; font-weight: 500; }
   .collection-metrics span { color: var(--card-muted); text-transform: uppercase; }
   .collection-metrics small { color: var(--card-hd); }
@@ -84,7 +82,6 @@
   .collection-services { display: grid; gap: 8px; color: var(--card-muted); }
   .collection-services li { display: flex; align-items: center; gap: 6px; }
   .collection-equipment:not(:empty), .collection-price { padding-block-start: var(--card-section-gap); border-block-start: 1px solid var(--card-border); }
-  .collection-equipment:not(:empty) { margin-block-start: auto; }
   .collection-card .collection-equipment ul { display: grid; gap: 4px; margin-block-start: 5px; }
   .collection-equipment li { display: flex; align-items: center; gap: 6px; min-height: 40px; }
   .collection-equipment li > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
@@ -146,7 +143,7 @@
       --card-subheading-line: 18px;
       grid-template-columns: none;
       grid-auto-columns: calc(100% - var(--card-gap) - var(--next-card-peek));
-      align-items: start;
+      grid-template-rows: repeat(7, auto);
       grid-auto-flow: column;
       overflow-x: auto;
       overscroll-behavior-x: contain;
@@ -154,7 +151,7 @@
     }
     .collection-grid:not(:has(> .collection-card:not([hidden]) ~ .collection-card:not([hidden]))) { grid-auto-columns: 100%; }
     .tariff-collection[data-block-type=tariff_grid] .collection-grid { margin-inline-end: -16px; }
-    .collection-card { display: flex; flex-direction: column; grid-row: auto; scroll-snap-align: start; padding: 14px 12px; }
+    .collection-card { scroll-snap-align: start; padding: 14px 12px; }
     .collection-heading h3 { font-size: 18px; line-height: 22px; }
     .collection-metrics > div { min-height: 56px; }
     .collection-game { padding: 6px; }

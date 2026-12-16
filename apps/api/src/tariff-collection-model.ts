@@ -99,13 +99,11 @@ export function renderTariffCardGrid(
     const connection = tariff.connection?.replace(/ ₽$/, ' ₽ разово');
 
     return `<article class="collection-card${gaming ? ' collection-card-gaming' : ''}" data-collection-card${tariff.sku ? ` data-tariff-sku="${e(tariff.sku)}" data-base-price="${e(tariff.pricing.standardAmount ?? tariff.pricing.currentAmount)}" data-visible-price="${e(tariff.pricing.currentAmount)}"` : ''} data-service-type="${e(tariff.serviceType)}" data-speed="${e(tariff.speedMbps)}" data-gaming="${gaming}" data-cinemas="${Boolean(subscriptions)}"${index >= data.initialCount ? ' data-collection-overflow' + (!options.interactive ? ' hidden' : '') : ''}>
-      <div class="collection-summary">
-        <div class="collection-card-level">${tariff.badge ? `<span class="collection-badge">${e(tariff.badge)}</span>` : ''}</div>
-        <div class="collection-card-level collection-heading"><h3>${e(tariff.name)}</h3>${tariff.subtitle ? `<p>${e(tariff.subtitle)}</p>` : ''}</div>
-        <div class="collection-card-level">${internet || television ? `<div class="collection-metrics">${internet}${television}</div>` : ''}</div>
-        <div class="collection-card-level collection-content">${gamePanel}${subscriptions ? `<div class="collection-subscriptions"><strong>${selection ? 'Подписки в тарифе' : 'Доступные кинотеатры'}</strong><div>${subscriptions}</div>${selection}</div>` : ''}${services ? `<ul class="collection-services">${services}</ul>` : ''}</div>
-        <div class="collection-card-level collection-equipment">${installments ? `<strong>Оборудование в рассрочку</strong><ul>${installments}</ul>` : ''}</div>
-      </div>
+      <div class="collection-card-level">${tariff.badge ? `<span class="collection-badge">${e(tariff.badge)}</span>` : ''}</div>
+      <div class="collection-card-level collection-heading"><h3>${e(tariff.name)}</h3>${tariff.subtitle ? `<p>${e(tariff.subtitle)}</p>` : ''}</div>
+      <div class="collection-card-level">${internet || television ? `<div class="collection-metrics">${internet}${television}</div>` : ''}</div>
+      <div class="collection-card-level collection-content">${gamePanel}${subscriptions ? `<div class="collection-subscriptions"><strong>${selection ? 'Подписки в тарифе' : 'Доступные кинотеатры'}</strong><div>${subscriptions}</div>${selection}</div>` : ''}${services ? `<ul class="collection-services">${services}</ul>` : ''}</div>
+      <div class="collection-card-level collection-equipment">${installments ? `<strong>Оборудование в рассрочку</strong><ul>${installments}</ul>` : ''}</div>
       <div class="collection-card-level collection-price"><span>Абонентская плата</span><strong>${e(withoutPeriod(tariff.price))}</strong>${connection ? `<p>${e(connection)}</p>` : ''}</div>
       <div class="collection-actions"><button type="button" class="collection-connect" ${connect} aria-label="${e(data.connectButtonText)}: ${e(tariff.name)}">${e(data.connectButtonText)}</button><a class="collection-details" ${details} aria-label="${e(data.detailsButtonText)}: ${e(tariff.name)}">${e(data.detailsButtonText)}</a></div>
     </article>`;
