@@ -7,7 +7,7 @@ const { join } = require('node:path');
 const { setTimeout: delay } = require('node:timers/promises');
 
 test(
-  '0094–0097 preserve historical leads and purge detaches newer duplicates on PostgreSQL',
+  '0094–0099 preserve historical leads and purge detaches newer duplicates on PostgreSQL',
   {
     skip: process.env.LEAD_INTAKE_POSTGRES !== '1' && 'Set LEAD_INTAKE_POSTGRES=1 for the isolated migration test',
     timeout: 180000,
@@ -58,7 +58,7 @@ test(
     const earlier = readdirSync(root)
       .filter((dir) => /^\d{4}_/.test(dir) && dir < '0094')
       .sort();
-    const migration = load('0094_lead_intake_context') + '\n' + load('0095_lead_groups_and_review') + '\n' + load('0096_lead_number') + '\n' + load('0097_lead_retention');
+    const migration = load('0094_lead_intake_context') + '\n' + load('0095_lead_groups_and_review') + '\n' + load('0096_lead_number') + '\n' + load('0097_lead_retention') + '\n' + load('0098_integration_monitor') + '\n' + load('0099_telegram_cards');
     sql('history', earlier.map(load).join('\n'));
     sql('postgres', 'CREATE DATABASE clean TEMPLATE history;');
     sql('clean', migration);
@@ -268,12 +268,15 @@ test(
         review.execute(target, { ...approve, confirmed: false }, reviewer),
         (e) => e.getStatus() === 400,
       );
+      await db.integrationState.create({data:{key:'telegram:owner',data:{
+        generation:'fixture',mode:'verified',owner:'42',bot:'101',at:Date.now(),until:0,
+      }}});
       const results = await Promise.allSettled([
         review.execute(target, approve, reviewer),
         review.execute(
           target,
           { ...approve, key: randomUUID(), command: 'finish' },
-          { ...reviewer, channel: 'TELEGRAM' },
+          { id:'telegram:42', channel: 'TELEGRAM', generation:'fixture' },
         ),
       ]);
       assert.equal(results.filter((r) => r.status === 'fulfilled').length, 1);
@@ -648,6 +651,104 @@ test(
       assert.equal(list.items.find((item) => item.id === missed).outcomeReason, 'operator_verified');
       assert.equal(list.items.find((item) => item.id === cancel.id).outcomeReason, 'customer_refusal');
       assert.equal(list.items.find((item) => item.id === another).delivery, 'accepted');
+      const { IntegrationMonitor }=require('../apps/api/dist/integration-monitor.service.js');
+      const { TelegramService }=require('../apps/api/dist/telegram.controller.js');
+      const monitor=new IntegrationMonitor(db), bot=new TelegramService(db,review,monitor);
+      const identity={owner:'42',bot:'102'};
+      const start=await bot.handle('start',identity);
+      await assert.rejects(bot.handle('home',{...identity,generation:start.generation}),e=>e.getStatus()===403);
+      const approved=await bot.change('approve',{...identity,generation:start.generation},true);
+      const test=await bot.change('test',{...identity,generation:approved.generation},true);
+      const auth=await bot.handle('confirm',{...identity,generation:test.generation});
+      const who={...identity,generation:auth.generation};
+      await assert.rejects(bot.handle('list',{...who,owner:'17'}),e=>e.getStatus()===403);
+      const home=await bot.handle('home',who);
+      assert.equal(home.revision,0);
+      const updated=await bot.handle('settings',{...who,preference:'night',value:false,revision:0});
+      assert.equal(updated.revision,1);
+      await assert.rejects(bot.handle('settings',{...who,preference:'night',value:true,revision:0}),e=>e.getStatus()===409);
+      const dup=await bot.handle('list',{...who,query:String(inserted.number)});
+      assert.equal(dup.count,1);
+      assert.equal(dup.items[0].number,inserted.number);
+      const cardDetails=await bot.handle('card',{...who,number:inserted.number});
+      assert.equal(cardDetails.phone,inserted.phone);
+      assert.equal(cardDetails.outcome,'delivered');
+      assert.deepEqual(await bot.handle('next',who),{});
+      for(const id of ['a','b','a','c']) await monitor.record('coverage',id,false);
+      assert.equal((await monitor.snapshot(inserted.siteId)).signals.coverage.level,'critical');
+      assert.ok(await monitor.waitUntil('coverage'));
+      await monitor.record('coverage','d',true);
+      assert.equal((await monitor.snapshot(inserted.siteId)).signals.coverage.level,'ok');
+      const priorFlag=process.env.TELEGRAM_CARDS_ENABLED;
+      try {
+        process.env.TELEGRAM_CARDS_ENABLED='true';
+        assert.deepEqual(await bot.handle('next',who),{});
+        const client=await fresh('79990000063','Не звоните');
+        const next=await bot.handle('next',who);
+        assert.equal(next.number,(await row(client)).number);
+        assert.deepEqual(await bot.handle('next',who),{});
+        await bot.handle('ack',{...who,...next,version:next.version.toISOString(),messageId:123});
+        assert.deepEqual(await bot.handle('next',who),{});
+        await db.lead.update({where:{id:client},data:{comment:'Изменено'}});
+        const again=await bot.handle('next',who);
+        assert.equal(again.messageId,123);
+      } finally {
+        if(priorFlag==null)delete process.env.TELEGRAM_CARDS_ENABLED;
+        else process.env.TELEGRAM_CARDS_ENABLED=priorFlag;
+      }
+      await bot.change('block',who,true);
+      await assert.rejects(bot.handle('card',{...who,number:inserted.number}),e=>e.getStatus()===409);
+      // Exercise the same synthetic catalogue and all seven public entry points end to end.
+      const {tariff}=require('./helpers/lead-intake-cases.cjs');
+      await db.tariff.create({data:{...tariff,cityId:'c',providerId:'p',serviceType:'INTERNET',
+        identityKey:'fixture-identity',status:'PUBLISHED'}});
+      const globalPages=[
+        {id:'router-page',slug:'wifi-router',type:'EQUIPMENT_ROUTER',content:{version:'1.0.0'}},
+        {id:'tv-page',slug:'movix',type:'EQUIPMENT_TV_BOX',content:{version:'1.0.0'}},
+      ];
+      for (const page of globalPages) await db.page.create({data:{...page,siteId:'s',title:page.slug,status:'PUBLISHED'}});
+      await db.sitePublication.create({data:{siteId:'s',siteRevision:1,triggerEntity:'SITE',triggerEntityId:'s',status:'SUCCEEDED',
+        catalog:{globalPages,routes:globalPages.map(p=>({path:'/'+p.slug})),cities:[
+          {id:'c',name:'Казань',slug:'kazan',tariffs:[tariff]},
+          {id:'c2',name:'Санкт-Петербург',slug:'sankt-peterburg',tariffs:[tariff]},
+        ]}}});
+      await db.leadChannel.updateMany({where:{siteId:'s'},data:{state:{mode:'open',next:0,failures:0,probes:0,completed:0}}});
+      const numbers=new Set();
+      mode='success';
+      for(const [idx,flow] of intakeCases().entries()){
+        const addressSession=randomUUID(),beforeCalls=calls;
+        const proof=await checks.check({address:flow.check.address,suggestion:flow.check.response.suggestion,addressSession,objectType:flow.check.objectType});
+        const data={...flow.input,phone:'7999000050'+idx,addressSession,addressProof:proof.addressProof,
+          addressCheckId:proof.checkId,submissionKey:randomUUID()};
+        await assert.rejects(controller.create({...data,addressProof:'0'.repeat(64)},{}));
+        assert.equal(await db.lead.count({where:{submissionKey:data.submissionKey}}),0);
+        const first=await controller.create(data,{});
+        const replay=await controller.create(data,{});
+        assert.equal(first.id,replay.id);
+        const received=await row(first.id);
+        numbers.add(received.number);
+        assert.equal(received.intakeType,flow.type);
+        assert.equal(received.pageUrl,flow.expected.record.pageUrl);
+        assert.equal(received.placement,flow.input.placement);
+        assert.equal(received.attributionSnapshot.firstTouch.utm.utm_campaign,'ad-first');
+        assert.equal(received.formName,flow.input.formName);
+        assert.equal(received.utm.utm_campaign,'ad-last');
+        clock=new Date(Date.now()+1000);
+        await checksV2.run(first.id,1,time);
+        assert.equal((await row(first.id)).groupOutcome,'ready',flow.type);
+        await delivery.run(first.id,1,time);
+        await delivery.run(first.id,1,time);
+        assert.equal(calls-beforeCalls,1,flow.type);
+        assert.equal((await row(first.id)).groupOutcome,'delivered',flow.type);
+        assert.equal(await db.leadNotification.count({where:{leadId:first.id}}),0);
+        t.diagnostic(flow.type+' • 1 lead • 1 local POST • delivered • 0 external notifications');
+      }
+      assert.equal(numbers.size,7);
+      const finalList=await readLeadJournal(db,filters);
+      const seven=finalList.items.filter(item=>numbers.has(item.number));
+      assert.equal(seven.length,7);
+      assert.equal(seven.every(item=>item.delivery==='accepted'),true);
+      assert.equal(new Set(seven.map(item=>item.intakeType)).size,7);
       const bytes = await exportLeadJournal(db, filters);
       if (process.env.LEAD_QA_XLSX) require('node:fs').writeFileSync(process.env.LEAD_QA_XLSX, bytes);
     } finally {

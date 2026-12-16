@@ -1,5 +1,9 @@
 export const workspaceRoutes = {
-  "/integrations": { screen: "integrations", active: "integrations", title: "Яндекс Метрика · Интеграции" },
+  "/integrations": { screen: "integrations", active: "integrations", title: "Интеграции · Дом.ру" },
+  "/integrations/tarifnik": { screen: "integrations", active: "integration-tarifnik", title: "Тарифник · Интеграции" },
+  "/integrations/dadata": { screen: "integrations", active: "integration-dadata", title: "DaData · Интеграции" },
+  "/integrations/telegram": { screen: "integrations", active: "integration-telegram", title: "Telegram · Интеграции" },
+  "/integrations/metrika": { screen: "metrika", active: "integration-metrika", title: "Яндекс Метрика · Интеграции" },
   "/news/categories": { screen: "news-categories", active: "news-categories", title: "Категории новостей · Дом.ру Платформа" },
   "/pages/news": { screen: "editorial-pages", active: "pages-news", title: "Страница новостей · Дом.ру Платформа" },
   "/pages/not-found": { screen: "editorial-pages", active: "pages-not-found", title: "Страница 404 · Дом.ру Платформа" },

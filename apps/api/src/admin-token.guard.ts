@@ -5,7 +5,11 @@ import {
   SetMetadata,
   UnauthorizedException,
 } from '@nestjs/common';
+import { timingSafeEqual } from 'node:crypto';
 import { ADMIN_SESSION_COOKIE, AuthService, AuthUser } from './auth.service';
+
+const TELEGRAM_ONLY = Symbol('telegram-only');
+export const TelegramOnly = () => SetMetadata(TELEGRAM_ONLY, true);
 
 const MACHINE_ONLY = Symbol('machine-only');
 export const MachineOnly = () => SetMetadata(MACHINE_ONLY, true);
@@ -23,7 +27,15 @@ export class AdminTokenGuard implements CanActivate {
 
   constructor(private readonly auth: AuthService) {}
 
-  canActivate(context: ExecutionContext): Promise<boolean> {
+  async canActivate(context: ExecutionContext): Promise<boolean> {
+    if (Reflect.getMetadata(TELEGRAM_ONLY, context.getClass()) === true) {
+      const expected = process.env.TELEGRAM_INTERNAL_KEY;
+      const supplied = context.switchToHttp().getRequest().headers['x-telegram-key'];
+      if (!expected || expected.length < 32 || expected === process.env.ADMIN_API_TOKEN ||
+          typeof supplied !== 'string' || Buffer.byteLength(expected) !== Buffer.byteLength(supplied) ||
+          !timingSafeEqual(Buffer.from(expected), Buffer.from(supplied))) throw new UnauthorizedException();
+      return true;
+    }
     const machineOnly = Reflect.getMetadata(MACHINE_ONLY, context.getHandler()) === true
       || Reflect.getMetadata(MACHINE_ONLY, context.getClass()) === true;
     return this.authenticate(context.switchToHttp().getRequest<AdminRequest>(), machineOnly);

@@ -166,6 +166,27 @@ export class NotificationsService {
     }
   }
 
+  async notifyBotIncident(incidentId: string) {
+    const recipient = process.env.LEADS_EMAIL;
+    const token = process.env.RESEND_API_KEY;
+    const webhook = process.env.LEADS_EMAIL_WEBHOOK_URL;
+    if (!recipient || (!token && !webhook)) throw new Error('Technical mail is not configured');
+    const url = new URL('/integrations/telegram', process.env.ADMIN_URL || 'http://localhost:3001');
+    const message = {
+      subject: 'Требуется проверка уведомлений Дом.ру',
+      text: 'Telegram недоступен. Проверьте очередь и связь в админке. ' + url.href,
+    };
+    const response = await this.send(token ? 'https://api.resend.com/emails' : webhook!,
+      token ? 'resend' : 'webhook', {
+        method: 'POST',redirect:'error',
+        headers: { 'content-type': 'application/json', 'idempotency-key':'telegram-incident-'+incidentId,
+          ...(token ? {authorization:'Bearer '+token} : {}) },
+        body: JSON.stringify(token ? {...message,from:process.env.LEADS_EMAIL_FROM||'leads@example.com',to:[recipient]}
+          : {...message,to:recipient}),
+      });
+    if(!response.ok) throw new Error('Technical mail unavailable');
+  }
+
   async notifyDeliveryFallback(lead: LeadNotification) {
     const recipient = process.env.LEADS_EMAIL;
     if (!recipient) {

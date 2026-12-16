@@ -1,3 +1,5 @@
+import { Optional } from '@nestjs/common';
+import { IntegrationMonitor } from './integration-monitor.service';
 import { BadRequestException, Body, Controller, Post, Res, UnprocessableEntityException } from '@nestjs/common';
 import { addressLimit, withThrottle, type ThrottleReply } from './address-throttle';
 import { CoverageService } from './coverage.service';
@@ -16,6 +18,7 @@ export class AddressChecksController {
     private readonly coverage: CoverageService,
     private readonly prisma: PrismaService,
     private readonly dadata: DadataService,
+    @Optional() private readonly monitor?: IntegrationMonitor,
   ) {}
 
   @Post()
@@ -65,6 +68,9 @@ export class AddressChecksController {
       citySlug: city.slug,
       objectType: body.objectType ?? 'apartment',
     });
+    if(body.addressSession) await this.monitor?.record('coverage',body.addressSession,
+      ['AVAILABLE','UNAVAILABLE'].includes(result.status),result.retryAfter!==undefined,
+      result.retryAfter ? Date.now()+result.retryAfter*1000 : 0).catch(()=>{});
     if (result.retryAfter !== undefined) addressLimit(reply, result.retryAfter);
     const evidence = body.addressSession && normalizedSuggestion
       ? addressEvidence({ siteId: site.id, cityId: city.id, address: normalizedAddress, objectType: body.objectType ?? 'apartment' },

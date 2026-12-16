@@ -808,6 +808,49 @@ exports.Prisma.SessionScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.IntegrationStateScalarFieldEnum = {
+  key: 'key',
+  data: 'data',
+  revision: 'revision',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.IntegrationIncidentScalarFieldEnum = {
+  id: 'id',
+  direction: 'direction',
+  level: 'level',
+  openedAt: 'openedAt',
+  closedAt: 'closedAt'
+};
+
+exports.Prisma.IntegrationUsageScalarFieldEnum = {
+  at: 'at',
+  balance: 'balance',
+  used: 'used',
+  remaining: 'remaining'
+};
+
+exports.Prisma.IntegrationDailyScalarFieldEnum = {
+  day: 'day',
+  spent: 'spent',
+  balance: 'balance',
+  used: 'used',
+  remaining: 'remaining',
+  complete: 'complete'
+};
+
+exports.Prisma.TelegramCardScalarFieldEnum = {
+  leadId: 'leadId',
+  generation: 'generation',
+  messageId: 'messageId',
+  appliedAt: 'appliedAt',
+  attempt: 'attempt',
+  nextAt: 'nextAt',
+  lease: 'lease',
+  leaseUntil: 'leaseUntil',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -1104,7 +1147,12 @@ exports.Prisma.ModelName = {
   Redirect: 'Redirect',
   LeadStatusHistory: 'LeadStatusHistory',
   User: 'User',
-  Session: 'Session'
+  Session: 'Session',
+  IntegrationState: 'IntegrationState',
+  IntegrationIncident: 'IntegrationIncident',
+  IntegrationUsage: 'IntegrationUsage',
+  IntegrationDaily: 'IntegrationDaily',
+  TelegramCard: 'TelegramCard'
 };
 
 /**

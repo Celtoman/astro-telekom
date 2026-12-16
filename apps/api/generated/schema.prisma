@@ -1001,6 +1001,7 @@ model Lead {
   addressCheck               AddressCheck?         @relation(fields: [addressCheckId], references: [id])
   history                    LeadStatusHistory[]
   decisionEvents             LeadDecisionEvent[]
+  botMessages                TelegramCard[]
   deliveryAttempts           LeadDeliveryAttempt[]
   notification               LeadNotification?
   activityEvents             LeadActivityEvent[]
@@ -1174,4 +1175,53 @@ model Session {
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId, expiresAt])
+}
+
+model IntegrationState {
+  key       String   @id
+  data      Json
+  revision  Int      @default(1)
+  updatedAt DateTime @updatedAt
+}
+
+model IntegrationIncident {
+  id        String    @id @default(cuid())
+  direction String
+  level     String
+  openedAt  DateTime  @default(now())
+  closedAt  DateTime?
+
+  @@index([direction, closedAt])
+}
+
+model IntegrationUsage {
+  at        DateTime @id
+  balance   Float?
+  used      Int?
+  remaining Int?
+}
+
+model IntegrationDaily {
+  day       DateTime @id @db.Date
+  spent     Float?
+  balance   Float?
+  used      Int?
+  remaining Int?
+  complete  Boolean
+}
+
+model TelegramCard {
+  leadId     String
+  generation String
+  lead       Lead      @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  messageId  Int?
+  appliedAt  DateTime?
+  attempt    Int       @default(0)
+  nextAt     DateTime?
+  lease      String?
+  leaseUntil DateTime?
+  updatedAt  DateTime  @updatedAt
+
+  @@id([leadId, generation])
+  @@index([updatedAt])
 }

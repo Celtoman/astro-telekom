@@ -1,3 +1,5 @@
+import { Optional } from '@nestjs/common';
+import { IntegrationMonitor } from './integration-monitor.service';
 import { withThrottle } from './address-throttle';
 import { BadRequestException, Body, Controller, Post, Req, Res } from '@nestjs/common';
 import { DadataLocationBoost, DadataService } from './dadata.service';
@@ -22,7 +24,7 @@ interface AddressSuggestionReply {
 
 @Controller('address-suggestions')
 export class AddressSuggestionsController {
-  constructor(private readonly dadata: DadataService, private readonly prisma: PrismaService) {}
+  constructor(private readonly dadata: DadataService, private readonly prisma: PrismaService, @Optional() private readonly monitor?: IntegrationMonitor) {}
 
   @Post()
   async suggest(
@@ -59,7 +61,11 @@ export class AddressSuggestionsController {
       });
       if (location) boost = { kladrId: location.kladrId };
     }
-    const suggestions = await withThrottle(this.dadata.suggest(body.query.trim(), boost), response);
+    const suggestions = await withThrottle(this.dadata.suggest(body.query.trim(), boost), response).catch(async error=>{
+      if(body.addressSession) await this.monitor?.record('suggest',body.addressSession,false).catch(()=>{});
+      throw error;
+    });
+    if(body.addressSession) await this.monitor?.record('suggest',body.addressSession,true).catch(()=>{});
     return { suggestions };
   }
 }

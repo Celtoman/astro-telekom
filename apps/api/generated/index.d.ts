@@ -233,6 +233,31 @@ export type User = $Result.DefaultSelection<Prisma.$UserPayload>
  * 
  */
 export type Session = $Result.DefaultSelection<Prisma.$SessionPayload>
+/**
+ * Model IntegrationState
+ *
+ */
+export type IntegrationState = $Result.DefaultSelection<Prisma.$IntegrationStatePayload>
+/**
+ * Model IntegrationIncident
+ *
+ */
+export type IntegrationIncident = $Result.DefaultSelection<Prisma.$IntegrationIncidentPayload>
+/**
+ * Model IntegrationUsage
+ *
+ */
+export type IntegrationUsage = $Result.DefaultSelection<Prisma.$IntegrationUsagePayload>
+/**
+ * Model IntegrationDaily
+ *
+ */
+export type IntegrationDaily = $Result.DefaultSelection<Prisma.$IntegrationDailyPayload>
+/**
+ * Model TelegramCard
+ *
+ */
+export type TelegramCard = $Result.DefaultSelection<Prisma.$TelegramCardPayload>
 
 /**
  * Enums
@@ -1190,6 +1215,56 @@ export class PrismaClient<
     * ```
     */
   get session(): Prisma.SessionDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.integrationState`: Exposes CRUD operations for the **IntegrationState** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more IntegrationStates
+    * const integrationStates = await prisma.integrationState.findMany()
+    * ```
+    */
+  get integrationState(): Prisma.IntegrationStateDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.integrationIncident`: Exposes CRUD operations for the **IntegrationIncident** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more IntegrationIncidents
+    * const integrationIncidents = await prisma.integrationIncident.findMany()
+    * ```
+    */
+  get integrationIncident(): Prisma.IntegrationIncidentDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.integrationUsage`: Exposes CRUD operations for the **IntegrationUsage** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more IntegrationUsages
+    * const integrationUsages = await prisma.integrationUsage.findMany()
+    * ```
+    */
+  get integrationUsage(): Prisma.IntegrationUsageDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.integrationDaily`: Exposes CRUD operations for the **IntegrationDaily** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more IntegrationDailies
+    * const integrationDailies = await prisma.integrationDaily.findMany()
+    * ```
+    */
+  get integrationDaily(): Prisma.IntegrationDailyDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.telegramCard`: Exposes CRUD operations for the **TelegramCard** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more TelegramCards
+    * const telegramCards = await prisma.telegramCard.findMany()
+    * ```
+    */
+  get telegramCard(): Prisma.TelegramCardDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -1680,7 +1755,12 @@ export namespace Prisma {
     Redirect: 'Redirect',
     LeadStatusHistory: 'LeadStatusHistory',
     User: 'User',
-    Session: 'Session'
+    Session: 'Session',
+    IntegrationState: 'IntegrationState',
+    IntegrationIncident: 'IntegrationIncident',
+    IntegrationUsage: 'IntegrationUsage',
+    IntegrationDaily: 'IntegrationDaily',
+    TelegramCard: 'TelegramCard'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1696,7 +1776,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "provider" | "site" | "metrikaRevision" | "seoTemplate" | "robotsSettings" | "sitemapExclusion" | "siteRebuild" | "contentRevision" | "sitePublication" | "sitePublicationProjection" | "sitePublicationCityProjection" | "newsArticle" | "newsCategory" | "editorialSettings" | "editorialRevision" | "mediaAsset" | "editorialPublicationItem" | "sitePublicationValidation" | "auditEvent" | "region" | "city" | "page" | "pageTemplate" | "pageTemplateBlock" | "pageBlock" | "tariff" | "tariffImportRun" | "cityImportRun" | "addressCheck" | "leadChannel" | "leadArchivePeriod" | "leadArchiveMetric" | "leadRetentionState" | "leadRetentionAudit" | "lead" | "leadDecisionEvent" | "leadNotification" | "leadAccessToken" | "leadDeliveryAttempt" | "leadActivityEvent" | "redirect" | "leadStatusHistory" | "user" | "session"
+      modelProps: "provider" | "site" | "metrikaRevision" | "seoTemplate" | "robotsSettings" | "sitemapExclusion" | "siteRebuild" | "contentRevision" | "sitePublication" | "sitePublicationProjection" | "sitePublicationCityProjection" | "newsArticle" | "newsCategory" | "editorialSettings" | "editorialRevision" | "mediaAsset" | "editorialPublicationItem" | "sitePublicationValidation" | "auditEvent" | "region" | "city" | "page" | "pageTemplate" | "pageTemplateBlock" | "pageBlock" | "tariff" | "tariffImportRun" | "cityImportRun" | "addressCheck" | "leadChannel" | "leadArchivePeriod" | "leadArchiveMetric" | "leadRetentionState" | "leadRetentionAudit" | "lead" | "leadDecisionEvent" | "leadNotification" | "leadAccessToken" | "leadDeliveryAttempt" | "leadActivityEvent" | "redirect" | "leadStatusHistory" | "user" | "session" | "integrationState" | "integrationIncident" | "integrationUsage" | "integrationDaily" | "telegramCard"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -4956,6 +5036,376 @@ export namespace Prisma {
           }
         }
       }
+      IntegrationState: {
+        payload: Prisma.$IntegrationStatePayload<ExtArgs>
+        fields: Prisma.IntegrationStateFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.IntegrationStateFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationStatePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.IntegrationStateFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationStatePayload>
+          }
+          findFirst: {
+            args: Prisma.IntegrationStateFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationStatePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.IntegrationStateFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationStatePayload>
+          }
+          findMany: {
+            args: Prisma.IntegrationStateFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationStatePayload>[]
+          }
+          create: {
+            args: Prisma.IntegrationStateCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationStatePayload>
+          }
+          createMany: {
+            args: Prisma.IntegrationStateCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.IntegrationStateCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationStatePayload>[]
+          }
+          delete: {
+            args: Prisma.IntegrationStateDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationStatePayload>
+          }
+          update: {
+            args: Prisma.IntegrationStateUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationStatePayload>
+          }
+          deleteMany: {
+            args: Prisma.IntegrationStateDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.IntegrationStateUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.IntegrationStateUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationStatePayload>[]
+          }
+          upsert: {
+            args: Prisma.IntegrationStateUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationStatePayload>
+          }
+          aggregate: {
+            args: Prisma.IntegrationStateAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateIntegrationState>
+          }
+          groupBy: {
+            args: Prisma.IntegrationStateGroupByArgs<ExtArgs>
+            result: $Utils.Optional<IntegrationStateGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.IntegrationStateCountArgs<ExtArgs>
+            result: $Utils.Optional<IntegrationStateCountAggregateOutputType> | number
+          }
+        }
+      }
+      IntegrationIncident: {
+        payload: Prisma.$IntegrationIncidentPayload<ExtArgs>
+        fields: Prisma.IntegrationIncidentFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.IntegrationIncidentFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationIncidentPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.IntegrationIncidentFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationIncidentPayload>
+          }
+          findFirst: {
+            args: Prisma.IntegrationIncidentFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationIncidentPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.IntegrationIncidentFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationIncidentPayload>
+          }
+          findMany: {
+            args: Prisma.IntegrationIncidentFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationIncidentPayload>[]
+          }
+          create: {
+            args: Prisma.IntegrationIncidentCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationIncidentPayload>
+          }
+          createMany: {
+            args: Prisma.IntegrationIncidentCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.IntegrationIncidentCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationIncidentPayload>[]
+          }
+          delete: {
+            args: Prisma.IntegrationIncidentDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationIncidentPayload>
+          }
+          update: {
+            args: Prisma.IntegrationIncidentUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationIncidentPayload>
+          }
+          deleteMany: {
+            args: Prisma.IntegrationIncidentDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.IntegrationIncidentUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.IntegrationIncidentUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationIncidentPayload>[]
+          }
+          upsert: {
+            args: Prisma.IntegrationIncidentUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationIncidentPayload>
+          }
+          aggregate: {
+            args: Prisma.IntegrationIncidentAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateIntegrationIncident>
+          }
+          groupBy: {
+            args: Prisma.IntegrationIncidentGroupByArgs<ExtArgs>
+            result: $Utils.Optional<IntegrationIncidentGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.IntegrationIncidentCountArgs<ExtArgs>
+            result: $Utils.Optional<IntegrationIncidentCountAggregateOutputType> | number
+          }
+        }
+      }
+      IntegrationUsage: {
+        payload: Prisma.$IntegrationUsagePayload<ExtArgs>
+        fields: Prisma.IntegrationUsageFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.IntegrationUsageFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationUsagePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.IntegrationUsageFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationUsagePayload>
+          }
+          findFirst: {
+            args: Prisma.IntegrationUsageFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationUsagePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.IntegrationUsageFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationUsagePayload>
+          }
+          findMany: {
+            args: Prisma.IntegrationUsageFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationUsagePayload>[]
+          }
+          create: {
+            args: Prisma.IntegrationUsageCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationUsagePayload>
+          }
+          createMany: {
+            args: Prisma.IntegrationUsageCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.IntegrationUsageCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationUsagePayload>[]
+          }
+          delete: {
+            args: Prisma.IntegrationUsageDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationUsagePayload>
+          }
+          update: {
+            args: Prisma.IntegrationUsageUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationUsagePayload>
+          }
+          deleteMany: {
+            args: Prisma.IntegrationUsageDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.IntegrationUsageUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.IntegrationUsageUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationUsagePayload>[]
+          }
+          upsert: {
+            args: Prisma.IntegrationUsageUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationUsagePayload>
+          }
+          aggregate: {
+            args: Prisma.IntegrationUsageAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateIntegrationUsage>
+          }
+          groupBy: {
+            args: Prisma.IntegrationUsageGroupByArgs<ExtArgs>
+            result: $Utils.Optional<IntegrationUsageGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.IntegrationUsageCountArgs<ExtArgs>
+            result: $Utils.Optional<IntegrationUsageCountAggregateOutputType> | number
+          }
+        }
+      }
+      IntegrationDaily: {
+        payload: Prisma.$IntegrationDailyPayload<ExtArgs>
+        fields: Prisma.IntegrationDailyFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.IntegrationDailyFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationDailyPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.IntegrationDailyFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationDailyPayload>
+          }
+          findFirst: {
+            args: Prisma.IntegrationDailyFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationDailyPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.IntegrationDailyFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationDailyPayload>
+          }
+          findMany: {
+            args: Prisma.IntegrationDailyFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationDailyPayload>[]
+          }
+          create: {
+            args: Prisma.IntegrationDailyCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationDailyPayload>
+          }
+          createMany: {
+            args: Prisma.IntegrationDailyCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.IntegrationDailyCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationDailyPayload>[]
+          }
+          delete: {
+            args: Prisma.IntegrationDailyDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationDailyPayload>
+          }
+          update: {
+            args: Prisma.IntegrationDailyUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationDailyPayload>
+          }
+          deleteMany: {
+            args: Prisma.IntegrationDailyDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.IntegrationDailyUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.IntegrationDailyUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationDailyPayload>[]
+          }
+          upsert: {
+            args: Prisma.IntegrationDailyUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$IntegrationDailyPayload>
+          }
+          aggregate: {
+            args: Prisma.IntegrationDailyAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateIntegrationDaily>
+          }
+          groupBy: {
+            args: Prisma.IntegrationDailyGroupByArgs<ExtArgs>
+            result: $Utils.Optional<IntegrationDailyGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.IntegrationDailyCountArgs<ExtArgs>
+            result: $Utils.Optional<IntegrationDailyCountAggregateOutputType> | number
+          }
+        }
+      }
+      TelegramCard: {
+        payload: Prisma.$TelegramCardPayload<ExtArgs>
+        fields: Prisma.TelegramCardFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.TelegramCardFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TelegramCardPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.TelegramCardFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TelegramCardPayload>
+          }
+          findFirst: {
+            args: Prisma.TelegramCardFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TelegramCardPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.TelegramCardFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TelegramCardPayload>
+          }
+          findMany: {
+            args: Prisma.TelegramCardFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TelegramCardPayload>[]
+          }
+          create: {
+            args: Prisma.TelegramCardCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TelegramCardPayload>
+          }
+          createMany: {
+            args: Prisma.TelegramCardCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.TelegramCardCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TelegramCardPayload>[]
+          }
+          delete: {
+            args: Prisma.TelegramCardDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TelegramCardPayload>
+          }
+          update: {
+            args: Prisma.TelegramCardUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TelegramCardPayload>
+          }
+          deleteMany: {
+            args: Prisma.TelegramCardDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.TelegramCardUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.TelegramCardUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TelegramCardPayload>[]
+          }
+          upsert: {
+            args: Prisma.TelegramCardUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TelegramCardPayload>
+          }
+          aggregate: {
+            args: Prisma.TelegramCardAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateTelegramCard>
+          }
+          groupBy: {
+            args: Prisma.TelegramCardGroupByArgs<ExtArgs>
+            result: $Utils.Optional<TelegramCardGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.TelegramCardCountArgs<ExtArgs>
+            result: $Utils.Optional<TelegramCardCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -5123,6 +5573,11 @@ export namespace Prisma {
     leadStatusHistory?: LeadStatusHistoryOmit
     user?: UserOmit
     session?: SessionOmit
+    integrationState?: IntegrationStateOmit
+    integrationIncident?: IntegrationIncidentOmit
+    integrationUsage?: IntegrationUsageOmit
+    integrationDaily?: IntegrationDailyOmit
+    telegramCard?: TelegramCardOmit
   }
 
   /* Types for Logging */
@@ -5865,6 +6320,7 @@ export namespace Prisma {
   export type LeadCountOutputType = {
     history: number
     decisionEvents: number
+    botMessages: number
     deliveryAttempts: number
     activityEvents: number
     accessTokens: number
@@ -5874,6 +6330,7 @@ export namespace Prisma {
   export type LeadCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     history?: boolean | LeadCountOutputTypeCountHistoryArgs
     decisionEvents?: boolean | LeadCountOutputTypeCountDecisionEventsArgs
+    botMessages?: boolean | LeadCountOutputTypeCountBotMessagesArgs
     deliveryAttempts?: boolean | LeadCountOutputTypeCountDeliveryAttemptsArgs
     activityEvents?: boolean | LeadCountOutputTypeCountActivityEventsArgs
     accessTokens?: boolean | LeadCountOutputTypeCountAccessTokensArgs
@@ -5903,6 +6360,13 @@ export namespace Prisma {
    */
   export type LeadCountOutputTypeCountDecisionEventsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: LeadDecisionEventWhereInput
+  }
+
+  /**
+   * LeadCountOutputType without action
+   */
+  export type LeadCountOutputTypeCountBotMessagesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TelegramCardWhereInput
   }
 
   /**
@@ -48164,6 +48628,7 @@ export namespace Prisma {
     addressCheck?: boolean | Lead$addressCheckArgs<ExtArgs>
     history?: boolean | Lead$historyArgs<ExtArgs>
     decisionEvents?: boolean | Lead$decisionEventsArgs<ExtArgs>
+    botMessages?: boolean | Lead$botMessagesArgs<ExtArgs>
     deliveryAttempts?: boolean | Lead$deliveryAttemptsArgs<ExtArgs>
     notification?: boolean | Lead$notificationArgs<ExtArgs>
     activityEvents?: boolean | Lead$activityEventsArgs<ExtArgs>
@@ -48485,6 +48950,7 @@ export namespace Prisma {
     addressCheck?: boolean | Lead$addressCheckArgs<ExtArgs>
     history?: boolean | Lead$historyArgs<ExtArgs>
     decisionEvents?: boolean | Lead$decisionEventsArgs<ExtArgs>
+    botMessages?: boolean | Lead$botMessagesArgs<ExtArgs>
     deliveryAttempts?: boolean | Lead$deliveryAttemptsArgs<ExtArgs>
     notification?: boolean | Lead$notificationArgs<ExtArgs>
     activityEvents?: boolean | Lead$activityEventsArgs<ExtArgs>
@@ -48520,6 +48986,7 @@ export namespace Prisma {
       addressCheck: Prisma.$AddressCheckPayload<ExtArgs> | null
       history: Prisma.$LeadStatusHistoryPayload<ExtArgs>[]
       decisionEvents: Prisma.$LeadDecisionEventPayload<ExtArgs>[]
+      botMessages: Prisma.$TelegramCardPayload<ExtArgs>[]
       deliveryAttempts: Prisma.$LeadDeliveryAttemptPayload<ExtArgs>[]
       notification: Prisma.$LeadNotificationPayload<ExtArgs> | null
       activityEvents: Prisma.$LeadActivityEventPayload<ExtArgs>[]
@@ -49023,6 +49490,7 @@ export namespace Prisma {
     addressCheck<T extends Lead$addressCheckArgs<ExtArgs> = {}>(args?: Subset<T, Lead$addressCheckArgs<ExtArgs>>): Prisma__AddressCheckClient<$Result.GetResult<Prisma.$AddressCheckPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     history<T extends Lead$historyArgs<ExtArgs> = {}>(args?: Subset<T, Lead$historyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeadStatusHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     decisionEvents<T extends Lead$decisionEventsArgs<ExtArgs> = {}>(args?: Subset<T, Lead$decisionEventsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeadDecisionEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    botMessages<T extends Lead$botMessagesArgs<ExtArgs> = {}>(args?: Subset<T, Lead$botMessagesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TelegramCardPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     deliveryAttempts<T extends Lead$deliveryAttemptsArgs<ExtArgs> = {}>(args?: Subset<T, Lead$deliveryAttemptsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeadDeliveryAttemptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     notification<T extends Lead$notificationArgs<ExtArgs> = {}>(args?: Subset<T, Lead$notificationArgs<ExtArgs>>): Prisma__LeadNotificationClient<$Result.GetResult<Prisma.$LeadNotificationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     activityEvents<T extends Lead$activityEventsArgs<ExtArgs> = {}>(args?: Subset<T, Lead$activityEventsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LeadActivityEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -49674,6 +50142,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: LeadDecisionEventScalarFieldEnum | LeadDecisionEventScalarFieldEnum[]
+  }
+
+  /**
+   * Lead.botMessages
+   */
+  export type Lead$botMessagesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TelegramCard
+     */
+    select?: TelegramCardSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TelegramCard
+     */
+    omit?: TelegramCardOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TelegramCardInclude<ExtArgs> | null
+    where?: TelegramCardWhereInput
+    orderBy?: TelegramCardOrderByWithRelationInput | TelegramCardOrderByWithRelationInput[]
+    cursor?: TelegramCardWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: TelegramCardScalarFieldEnum | TelegramCardScalarFieldEnum[]
   }
 
   /**
@@ -60335,6 +60827,5264 @@ export namespace Prisma {
 
 
   /**
+   * Model IntegrationState
+   */
+
+  export type AggregateIntegrationState = {
+    _count: IntegrationStateCountAggregateOutputType | null
+    _avg: IntegrationStateAvgAggregateOutputType | null
+    _sum: IntegrationStateSumAggregateOutputType | null
+    _min: IntegrationStateMinAggregateOutputType | null
+    _max: IntegrationStateMaxAggregateOutputType | null
+  }
+
+  export type IntegrationStateAvgAggregateOutputType = {
+    revision: number | null
+  }
+
+  export type IntegrationStateSumAggregateOutputType = {
+    revision: number | null
+  }
+
+  export type IntegrationStateMinAggregateOutputType = {
+    key: string | null
+    revision: number | null
+    updatedAt: Date | null
+  }
+
+  export type IntegrationStateMaxAggregateOutputType = {
+    key: string | null
+    revision: number | null
+    updatedAt: Date | null
+  }
+
+  export type IntegrationStateCountAggregateOutputType = {
+    key: number
+    data: number
+    revision: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type IntegrationStateAvgAggregateInputType = {
+    revision?: true
+  }
+
+  export type IntegrationStateSumAggregateInputType = {
+    revision?: true
+  }
+
+  export type IntegrationStateMinAggregateInputType = {
+    key?: true
+    revision?: true
+    updatedAt?: true
+  }
+
+  export type IntegrationStateMaxAggregateInputType = {
+    key?: true
+    revision?: true
+    updatedAt?: true
+  }
+
+  export type IntegrationStateCountAggregateInputType = {
+    key?: true
+    data?: true
+    revision?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type IntegrationStateAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which IntegrationState to aggregate.
+     */
+    where?: IntegrationStateWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of IntegrationStates to fetch.
+     */
+    orderBy?: IntegrationStateOrderByWithRelationInput | IntegrationStateOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the start position
+     */
+    cursor?: IntegrationStateWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` IntegrationStates from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` IntegrationStates.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Count returned IntegrationStates
+    **/
+    _count?: true | IntegrationStateCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to average
+    **/
+    _avg?: IntegrationStateAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to sum
+    **/
+    _sum?: IntegrationStateSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to find the minimum value
+    **/
+    _min?: IntegrationStateMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to find the maximum value
+    **/
+    _max?: IntegrationStateMaxAggregateInputType
+  }
+
+  export type GetIntegrationStateAggregateType<T extends IntegrationStateAggregateArgs> = {
+        [P in keyof T & keyof AggregateIntegrationState]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateIntegrationState[P]>
+      : GetScalarType<T[P], AggregateIntegrationState[P]>
+  }
+
+
+
+
+  export type IntegrationStateGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: IntegrationStateWhereInput
+    orderBy?: IntegrationStateOrderByWithAggregationInput | IntegrationStateOrderByWithAggregationInput[]
+    by: IntegrationStateScalarFieldEnum[] | IntegrationStateScalarFieldEnum
+    having?: IntegrationStateScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: IntegrationStateCountAggregateInputType | true
+    _avg?: IntegrationStateAvgAggregateInputType
+    _sum?: IntegrationStateSumAggregateInputType
+    _min?: IntegrationStateMinAggregateInputType
+    _max?: IntegrationStateMaxAggregateInputType
+  }
+
+  export type IntegrationStateGroupByOutputType = {
+    key: string
+    data: JsonValue
+    revision: number
+    updatedAt: Date
+    _count: IntegrationStateCountAggregateOutputType | null
+    _avg: IntegrationStateAvgAggregateOutputType | null
+    _sum: IntegrationStateSumAggregateOutputType | null
+    _min: IntegrationStateMinAggregateOutputType | null
+    _max: IntegrationStateMaxAggregateOutputType | null
+  }
+
+  type GetIntegrationStateGroupByPayload<T extends IntegrationStateGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<IntegrationStateGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof IntegrationStateGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], IntegrationStateGroupByOutputType[P]>
+            : GetScalarType<T[P], IntegrationStateGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type IntegrationStateSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    key?: boolean
+    data?: boolean
+    revision?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["integrationState"]>
+
+  export type IntegrationStateSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    key?: boolean
+    data?: boolean
+    revision?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["integrationState"]>
+
+  export type IntegrationStateSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    key?: boolean
+    data?: boolean
+    revision?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["integrationState"]>
+
+  export type IntegrationStateSelectScalar = {
+    key?: boolean
+    data?: boolean
+    revision?: boolean
+    updatedAt?: boolean
+  }
+
+  export type IntegrationStateOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"key" | "data" | "revision" | "updatedAt", ExtArgs["result"]["integrationState"]>
+
+  export type $IntegrationStatePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "IntegrationState"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      key: string
+      data: Prisma.JsonValue
+      revision: number
+      updatedAt: Date
+    }, ExtArgs["result"]["integrationState"]>
+    composites: {}
+  }
+
+  type IntegrationStateGetPayload<S extends boolean | null | undefined | IntegrationStateDefaultArgs> = $Result.GetResult<Prisma.$IntegrationStatePayload, S>
+
+  type IntegrationStateCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<IntegrationStateFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: IntegrationStateCountAggregateInputType | true
+    }
+
+  export interface IntegrationStateDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['IntegrationState'], meta: { name: 'IntegrationState' } }
+    /**
+     * Find zero or one IntegrationState that matches the filter.
+     * @param {IntegrationStateFindUniqueArgs} args - Arguments to find a IntegrationState
+     * @example
+     * // Get one IntegrationState
+     * const integrationState = await prisma.integrationState.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends IntegrationStateFindUniqueArgs>(args: SelectSubset<T, IntegrationStateFindUniqueArgs<ExtArgs>>): Prisma__IntegrationStateClient<$Result.GetResult<Prisma.$IntegrationStatePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one IntegrationState that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {IntegrationStateFindUniqueOrThrowArgs} args - Arguments to find a IntegrationState
+     * @example
+     * // Get one IntegrationState
+     * const integrationState = await prisma.integrationState.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends IntegrationStateFindUniqueOrThrowArgs>(args: SelectSubset<T, IntegrationStateFindUniqueOrThrowArgs<ExtArgs>>): Prisma__IntegrationStateClient<$Result.GetResult<Prisma.$IntegrationStatePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first IntegrationState that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IntegrationStateFindFirstArgs} args - Arguments to find a IntegrationState
+     * @example
+     * // Get one IntegrationState
+     * const integrationState = await prisma.integrationState.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends IntegrationStateFindFirstArgs>(args?: SelectSubset<T, IntegrationStateFindFirstArgs<ExtArgs>>): Prisma__IntegrationStateClient<$Result.GetResult<Prisma.$IntegrationStatePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first IntegrationState that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IntegrationStateFindFirstOrThrowArgs} args - Arguments to find a IntegrationState
+     * @example
+     * // Get one IntegrationState
+     * const integrationState = await prisma.integrationState.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends IntegrationStateFindFirstOrThrowArgs>(args?: SelectSubset<T, IntegrationStateFindFirstOrThrowArgs<ExtArgs>>): Prisma__IntegrationStateClient<$Result.GetResult<Prisma.$IntegrationStatePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more IntegrationStates that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IntegrationStateFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all IntegrationStates
+     * const integrationStates = await prisma.integrationState.findMany()
+     *
+     * // Get first 10 IntegrationStates
+     * const integrationStates = await prisma.integrationState.findMany({ take: 10 })
+     *
+     * // Only select the `key`
+     * const integrationStateWithKeyOnly = await prisma.integrationState.findMany({ select: { key: true } })
+     *
+     */
+    findMany<T extends IntegrationStateFindManyArgs>(args?: SelectSubset<T, IntegrationStateFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$IntegrationStatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a IntegrationState.
+     * @param {IntegrationStateCreateArgs} args - Arguments to create a IntegrationState.
+     * @example
+     * // Create one IntegrationState
+     * const IntegrationState = await prisma.integrationState.create({
+     *   data: {
+     *     // ... data to create a IntegrationState
+     *   }
+     * })
+     *
+     */
+    create<T extends IntegrationStateCreateArgs>(args: SelectSubset<T, IntegrationStateCreateArgs<ExtArgs>>): Prisma__IntegrationStateClient<$Result.GetResult<Prisma.$IntegrationStatePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many IntegrationStates.
+     * @param {IntegrationStateCreateManyArgs} args - Arguments to create many IntegrationStates.
+     * @example
+     * // Create many IntegrationStates
+     * const integrationState = await prisma.integrationState.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *
+     */
+    createMany<T extends IntegrationStateCreateManyArgs>(args?: SelectSubset<T, IntegrationStateCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many IntegrationStates and returns the data saved in the database.
+     * @param {IntegrationStateCreateManyAndReturnArgs} args - Arguments to create many IntegrationStates.
+     * @example
+     * // Create many IntegrationStates
+     * const integrationState = await prisma.integrationState.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *
+     * // Create many IntegrationStates and only return the `key`
+     * const integrationStateWithKeyOnly = await prisma.integrationState.createManyAndReturn({
+     *   select: { key: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     *
+     */
+    createManyAndReturn<T extends IntegrationStateCreateManyAndReturnArgs>(args?: SelectSubset<T, IntegrationStateCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$IntegrationStatePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a IntegrationState.
+     * @param {IntegrationStateDeleteArgs} args - Arguments to delete one IntegrationState.
+     * @example
+     * // Delete one IntegrationState
+     * const IntegrationState = await prisma.integrationState.delete({
+     *   where: {
+     *     // ... filter to delete one IntegrationState
+     *   }
+     * })
+     *
+     */
+    delete<T extends IntegrationStateDeleteArgs>(args: SelectSubset<T, IntegrationStateDeleteArgs<ExtArgs>>): Prisma__IntegrationStateClient<$Result.GetResult<Prisma.$IntegrationStatePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one IntegrationState.
+     * @param {IntegrationStateUpdateArgs} args - Arguments to update one IntegrationState.
+     * @example
+     * // Update one IntegrationState
+     * const integrationState = await prisma.integrationState.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     *
+     */
+    update<T extends IntegrationStateUpdateArgs>(args: SelectSubset<T, IntegrationStateUpdateArgs<ExtArgs>>): Prisma__IntegrationStateClient<$Result.GetResult<Prisma.$IntegrationStatePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more IntegrationStates.
+     * @param {IntegrationStateDeleteManyArgs} args - Arguments to filter IntegrationStates to delete.
+     * @example
+     * // Delete a few IntegrationStates
+     * const { count } = await prisma.integrationState.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     *
+     */
+    deleteMany<T extends IntegrationStateDeleteManyArgs>(args?: SelectSubset<T, IntegrationStateDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more IntegrationStates.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IntegrationStateUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many IntegrationStates
+     * const integrationState = await prisma.integrationState.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     *
+     */
+    updateMany<T extends IntegrationStateUpdateManyArgs>(args: SelectSubset<T, IntegrationStateUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more IntegrationStates and returns the data updated in the database.
+     * @param {IntegrationStateUpdateManyAndReturnArgs} args - Arguments to update many IntegrationStates.
+     * @example
+     * // Update many IntegrationStates
+     * const integrationState = await prisma.integrationState.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *
+     * // Update zero or more IntegrationStates and only return the `key`
+     * const integrationStateWithKeyOnly = await prisma.integrationState.updateManyAndReturn({
+     *   select: { key: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     *
+     */
+    updateManyAndReturn<T extends IntegrationStateUpdateManyAndReturnArgs>(args: SelectSubset<T, IntegrationStateUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$IntegrationStatePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one IntegrationState.
+     * @param {IntegrationStateUpsertArgs} args - Arguments to update or create a IntegrationState.
+     * @example
+     * // Update or create a IntegrationState
+     * const integrationState = await prisma.integrationState.upsert({
+     *   create: {
+     *     // ... data to create a IntegrationState
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the IntegrationState we want to update
+     *   }
+     * })
+     */
+    upsert<T extends IntegrationStateUpsertArgs>(args: SelectSubset<T, IntegrationStateUpsertArgs<ExtArgs>>): Prisma__IntegrationStateClient<$Result.GetResult<Prisma.$IntegrationStatePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of IntegrationStates.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IntegrationStateCountArgs} args - Arguments to filter IntegrationStates to count.
+     * @example
+     * // Count the number of IntegrationStates
+     * const count = await prisma.integrationState.count({
+     *   where: {
+     *     // ... the filter for the IntegrationStates we want to count
+     *   }
+     * })
+    **/
+    count<T extends IntegrationStateCountArgs>(
+      args?: Subset<T, IntegrationStateCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], IntegrationStateCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a IntegrationState.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IntegrationStateAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends IntegrationStateAggregateArgs>(args: Subset<T, IntegrationStateAggregateArgs>): Prisma.PrismaPromise<GetIntegrationStateAggregateType<T>>
+
+    /**
+     * Group by IntegrationState.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IntegrationStateGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     *
+    **/
+    groupBy<
+      T extends IntegrationStateGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: IntegrationStateGroupByArgs['orderBy'] }
+        : { orderBy?: IntegrationStateGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, IntegrationStateGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetIntegrationStateGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the IntegrationState model
+   */
+  readonly fields: IntegrationStateFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for IntegrationState.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__IntegrationStateClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the IntegrationState model
+   */
+  interface IntegrationStateFieldRefs {
+    readonly key: FieldRef<"IntegrationState", 'String'>
+    readonly data: FieldRef<"IntegrationState", 'Json'>
+    readonly revision: FieldRef<"IntegrationState", 'Int'>
+    readonly updatedAt: FieldRef<"IntegrationState", 'DateTime'>
+  }
+
+
+  // Custom InputTypes
+  /**
+   * IntegrationState findUnique
+   */
+  export type IntegrationStateFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationState
+     */
+    select?: IntegrationStateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the IntegrationState
+     */
+    omit?: IntegrationStateOmit<ExtArgs> | null
+    /**
+     * Filter, which IntegrationState to fetch.
+     */
+    where: IntegrationStateWhereUniqueInput
+  }
+
+  /**
+   * IntegrationState findUniqueOrThrow
+   */
+  export type IntegrationStateFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationState
+     */
+    select?: IntegrationStateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the IntegrationState
+     */
+    omit?: IntegrationStateOmit<ExtArgs> | null
+    /**
+     * Filter, which IntegrationState to fetch.
+     */
+    where: IntegrationStateWhereUniqueInput
+  }
+
+  /**
+   * IntegrationState findFirst
+   */
+  export type IntegrationStateFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationState
+     */
+    select?: IntegrationStateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the IntegrationState
+     */
+    omit?: IntegrationStateOmit<ExtArgs> | null
+    /**
+     * Filter, which IntegrationState to fetch.
+     */
+    where?: IntegrationStateWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of IntegrationStates to fetch.
+     */
+    orderBy?: IntegrationStateOrderByWithRelationInput | IntegrationStateOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the position for searching for IntegrationStates.
+     */
+    cursor?: IntegrationStateWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` IntegrationStates from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` IntegrationStates.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     *
+     * Filter by unique combinations of IntegrationStates.
+     */
+    distinct?: IntegrationStateScalarFieldEnum | IntegrationStateScalarFieldEnum[]
+  }
+
+  /**
+   * IntegrationState findFirstOrThrow
+   */
+  export type IntegrationStateFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationState
+     */
+    select?: IntegrationStateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the IntegrationState
+     */
+    omit?: IntegrationStateOmit<ExtArgs> | null
+    /**
+     * Filter, which IntegrationState to fetch.
+     */
+    where?: IntegrationStateWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of IntegrationStates to fetch.
+     */
+    orderBy?: IntegrationStateOrderByWithRelationInput | IntegrationStateOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the position for searching for IntegrationStates.
+     */
+    cursor?: IntegrationStateWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` IntegrationStates from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` IntegrationStates.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     *
+     * Filter by unique combinations of IntegrationStates.
+     */
+    distinct?: IntegrationStateScalarFieldEnum | IntegrationStateScalarFieldEnum[]
+  }
+
+  /**
+   * IntegrationState findMany
+   */
+  export type IntegrationStateFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationState
+     */
+    select?: IntegrationStateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the IntegrationState
+     */
+    omit?: IntegrationStateOmit<ExtArgs> | null
+    /**
+     * Filter, which IntegrationStates to fetch.
+     */
+    where?: IntegrationStateWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of IntegrationStates to fetch.
+     */
+    orderBy?: IntegrationStateOrderByWithRelationInput | IntegrationStateOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the position for listing IntegrationStates.
+     */
+    cursor?: IntegrationStateWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` IntegrationStates from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` IntegrationStates.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     *
+     * Filter by unique combinations of IntegrationStates.
+     */
+    distinct?: IntegrationStateScalarFieldEnum | IntegrationStateScalarFieldEnum[]
+  }
+
+  /**
+   * IntegrationState create
+   */
+  export type IntegrationStateCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationState
+     */
+    select?: IntegrationStateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the IntegrationState
+     */
+    omit?: IntegrationStateOmit<ExtArgs> | null
+    /**
+     * The data needed to create a IntegrationState.
+     */
+    data: XOR<IntegrationStateCreateInput, IntegrationStateUncheckedCreateInput>
+  }
+
+  /**
+   * IntegrationState createMany
+   */
+  export type IntegrationStateCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many IntegrationStates.
+     */
+    data: IntegrationStateCreateManyInput | IntegrationStateCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * IntegrationState createManyAndReturn
+   */
+  export type IntegrationStateCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationState
+     */
+    select?: IntegrationStateSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the IntegrationState
+     */
+    omit?: IntegrationStateOmit<ExtArgs> | null
+    /**
+     * The data used to create many IntegrationStates.
+     */
+    data: IntegrationStateCreateManyInput | IntegrationStateCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * IntegrationState update
+   */
+  export type IntegrationStateUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationState
+     */
+    select?: IntegrationStateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the IntegrationState
+     */
+    omit?: IntegrationStateOmit<ExtArgs> | null
+    /**
+     * The data needed to update a IntegrationState.
+     */
+    data: XOR<IntegrationStateUpdateInput, IntegrationStateUncheckedUpdateInput>
+    /**
+     * Choose, which IntegrationState to update.
+     */
+    where: IntegrationStateWhereUniqueInput
+  }
+
+  /**
+   * IntegrationState updateMany
+   */
+  export type IntegrationStateUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update IntegrationStates.
+     */
+    data: XOR<IntegrationStateUpdateManyMutationInput, IntegrationStateUncheckedUpdateManyInput>
+    /**
+     * Filter which IntegrationStates to update
+     */
+    where?: IntegrationStateWhereInput
+    /**
+     * Limit how many IntegrationStates to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * IntegrationState updateManyAndReturn
+   */
+  export type IntegrationStateUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationState
+     */
+    select?: IntegrationStateSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the IntegrationState
+     */
+    omit?: IntegrationStateOmit<ExtArgs> | null
+    /**
+     * The data used to update IntegrationStates.
+     */
+    data: XOR<IntegrationStateUpdateManyMutationInput, IntegrationStateUncheckedUpdateManyInput>
+    /**
+     * Filter which IntegrationStates to update
+     */
+    where?: IntegrationStateWhereInput
+    /**
+     * Limit how many IntegrationStates to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * IntegrationState upsert
+   */
+  export type IntegrationStateUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationState
+     */
+    select?: IntegrationStateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the IntegrationState
+     */
+    omit?: IntegrationStateOmit<ExtArgs> | null
+    /**
+     * The filter to search for the IntegrationState to update in case it exists.
+     */
+    where: IntegrationStateWhereUniqueInput
+    /**
+     * In case the IntegrationState found by the `where` argument doesn't exist, create a new IntegrationState with this data.
+     */
+    create: XOR<IntegrationStateCreateInput, IntegrationStateUncheckedCreateInput>
+    /**
+     * In case the IntegrationState was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<IntegrationStateUpdateInput, IntegrationStateUncheckedUpdateInput>
+  }
+
+  /**
+   * IntegrationState delete
+   */
+  export type IntegrationStateDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationState
+     */
+    select?: IntegrationStateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the IntegrationState
+     */
+    omit?: IntegrationStateOmit<ExtArgs> | null
+    /**
+     * Filter which IntegrationState to delete.
+     */
+    where: IntegrationStateWhereUniqueInput
+  }
+
+  /**
+   * IntegrationState deleteMany
+   */
+  export type IntegrationStateDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which IntegrationStates to delete
+     */
+    where?: IntegrationStateWhereInput
+    /**
+     * Limit how many IntegrationStates to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * IntegrationState without action
+   */
+  export type IntegrationStateDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationState
+     */
+    select?: IntegrationStateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the IntegrationState
+     */
+    omit?: IntegrationStateOmit<ExtArgs> | null
+  }
+
+
+  /**
+   * Model IntegrationIncident
+   */
+
+  export type AggregateIntegrationIncident = {
+    _count: IntegrationIncidentCountAggregateOutputType | null
+    _min: IntegrationIncidentMinAggregateOutputType | null
+    _max: IntegrationIncidentMaxAggregateOutputType | null
+  }
+
+  export type IntegrationIncidentMinAggregateOutputType = {
+    id: string | null
+    direction: string | null
+    level: string | null
+    openedAt: Date | null
+    closedAt: Date | null
+  }
+
+  export type IntegrationIncidentMaxAggregateOutputType = {
+    id: string | null
+    direction: string | null
+    level: string | null
+    openedAt: Date | null
+    closedAt: Date | null
+  }
+
+  export type IntegrationIncidentCountAggregateOutputType = {
+    id: number
+    direction: number
+    level: number
+    openedAt: number
+    closedAt: number
+    _all: number
+  }
+
+
+  export type IntegrationIncidentMinAggregateInputType = {
+    id?: true
+    direction?: true
+    level?: true
+    openedAt?: true
+    closedAt?: true
+  }
+
+  export type IntegrationIncidentMaxAggregateInputType = {
+    id?: true
+    direction?: true
+    level?: true
+    openedAt?: true
+    closedAt?: true
+  }
+
+  export type IntegrationIncidentCountAggregateInputType = {
+    id?: true
+    direction?: true
+    level?: true
+    openedAt?: true
+    closedAt?: true
+    _all?: true
+  }
+
+  export type IntegrationIncidentAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which IntegrationIncident to aggregate.
+     */
+    where?: IntegrationIncidentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of IntegrationIncidents to fetch.
+     */
+    orderBy?: IntegrationIncidentOrderByWithRelationInput | IntegrationIncidentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the start position
+     */
+    cursor?: IntegrationIncidentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` IntegrationIncidents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` IntegrationIncidents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Count returned IntegrationIncidents
+    **/
+    _count?: true | IntegrationIncidentCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to find the minimum value
+    **/
+    _min?: IntegrationIncidentMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to find the maximum value
+    **/
+    _max?: IntegrationIncidentMaxAggregateInputType
+  }
+
+  export type GetIntegrationIncidentAggregateType<T extends IntegrationIncidentAggregateArgs> = {
+        [P in keyof T & keyof AggregateIntegrationIncident]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateIntegrationIncident[P]>
+      : GetScalarType<T[P], AggregateIntegrationIncident[P]>
+  }
+
+
+
+
+  export type IntegrationIncidentGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: IntegrationIncidentWhereInput
+    orderBy?: IntegrationIncidentOrderByWithAggregationInput | IntegrationIncidentOrderByWithAggregationInput[]
+    by: IntegrationIncidentScalarFieldEnum[] | IntegrationIncidentScalarFieldEnum
+    having?: IntegrationIncidentScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: IntegrationIncidentCountAggregateInputType | true
+    _min?: IntegrationIncidentMinAggregateInputType
+    _max?: IntegrationIncidentMaxAggregateInputType
+  }
+
+  export type IntegrationIncidentGroupByOutputType = {
+    id: string
+    direction: string
+    level: string
+    openedAt: Date
+    closedAt: Date | null
+    _count: IntegrationIncidentCountAggregateOutputType | null
+    _min: IntegrationIncidentMinAggregateOutputType | null
+    _max: IntegrationIncidentMaxAggregateOutputType | null
+  }
+
+  type GetIntegrationIncidentGroupByPayload<T extends IntegrationIncidentGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<IntegrationIncidentGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof IntegrationIncidentGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], IntegrationIncidentGroupByOutputType[P]>
+            : GetScalarType<T[P], IntegrationIncidentGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type IntegrationIncidentSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    direction?: boolean
+    level?: boolean
+    openedAt?: boolean
+    closedAt?: boolean
+  }, ExtArgs["result"]["integrationIncident"]>
+
+  export type IntegrationIncidentSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    direction?: boolean
+    level?: boolean
+    openedAt?: boolean
+    closedAt?: boolean
+  }, ExtArgs["result"]["integrationIncident"]>
+
+  export type IntegrationIncidentSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    direction?: boolean
+    level?: boolean
+    openedAt?: boolean
+    closedAt?: boolean
+  }, ExtArgs["result"]["integrationIncident"]>
+
+  export type IntegrationIncidentSelectScalar = {
+    id?: boolean
+    direction?: boolean
+    level?: boolean
+    openedAt?: boolean
+    closedAt?: boolean
+  }
+
+  export type IntegrationIncidentOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "direction" | "level" | "openedAt" | "closedAt", ExtArgs["result"]["integrationIncident"]>
+
+  export type $IntegrationIncidentPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "IntegrationIncident"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      direction: string
+      level: string
+      openedAt: Date
+      closedAt: Date | null
+    }, ExtArgs["result"]["integrationIncident"]>
+    composites: {}
+  }
+
+  type IntegrationIncidentGetPayload<S extends boolean | null | undefined | IntegrationIncidentDefaultArgs> = $Result.GetResult<Prisma.$IntegrationIncidentPayload, S>
+
+  type IntegrationIncidentCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<IntegrationIncidentFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: IntegrationIncidentCountAggregateInputType | true
+    }
+
+  export interface IntegrationIncidentDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['IntegrationIncident'], meta: { name: 'IntegrationIncident' } }
+    /**
+     * Find zero or one IntegrationIncident that matches the filter.
+     * @param {IntegrationIncidentFindUniqueArgs} args - Arguments to find a IntegrationIncident
+     * @example
+     * // Get one IntegrationIncident
+     * const integrationIncident = await prisma.integrationIncident.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends IntegrationIncidentFindUniqueArgs>(args: SelectSubset<T, IntegrationIncidentFindUniqueArgs<ExtArgs>>): Prisma__IntegrationIncidentClient<$Result.GetResult<Prisma.$IntegrationIncidentPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one IntegrationIncident that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {IntegrationIncidentFindUniqueOrThrowArgs} args - Arguments to find a IntegrationIncident
+     * @example
+     * // Get one IntegrationIncident
+     * const integrationIncident = await prisma.integrationIncident.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends IntegrationIncidentFindUniqueOrThrowArgs>(args: SelectSubset<T, IntegrationIncidentFindUniqueOrThrowArgs<ExtArgs>>): Prisma__IntegrationIncidentClient<$Result.GetResult<Prisma.$IntegrationIncidentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first IntegrationIncident that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IntegrationIncidentFindFirstArgs} args - Arguments to find a IntegrationIncident
+     * @example
+     * // Get one IntegrationIncident
+     * const integrationIncident = await prisma.integrationIncident.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends IntegrationIncidentFindFirstArgs>(args?: SelectSubset<T, IntegrationIncidentFindFirstArgs<ExtArgs>>): Prisma__IntegrationIncidentClient<$Result.GetResult<Prisma.$IntegrationIncidentPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first IntegrationIncident that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IntegrationIncidentFindFirstOrThrowArgs} args - Arguments to find a IntegrationIncident
+     * @example
+     * // Get one IntegrationIncident
+     * const integrationIncident = await prisma.integrationIncident.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends IntegrationIncidentFindFirstOrThrowArgs>(args?: SelectSubset<T, IntegrationIncidentFindFirstOrThrowArgs<ExtArgs>>): Prisma__IntegrationIncidentClient<$Result.GetResult<Prisma.$IntegrationIncidentPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more IntegrationIncidents that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IntegrationIncidentFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all IntegrationIncidents
+     * const integrationIncidents = await prisma.integrationIncident.findMany()
+     *
+     * // Get first 10 IntegrationIncidents
+     * const integrationIncidents = await prisma.integrationIncident.findMany({ take: 10 })
+     *
+     * // Only select the `id`
+     * const integrationIncidentWithIdOnly = await prisma.integrationIncident.findMany({ select: { id: true } })
+     *
+     */
+    findMany<T extends IntegrationIncidentFindManyArgs>(args?: SelectSubset<T, IntegrationIncidentFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$IntegrationIncidentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a IntegrationIncident.
+     * @param {IntegrationIncidentCreateArgs} args - Arguments to create a IntegrationIncident.
+     * @example
+     * // Create one IntegrationIncident
+     * const IntegrationIncident = await prisma.integrationIncident.create({
+     *   data: {
+     *     // ... data to create a IntegrationIncident
+     *   }
+     * })
+     *
+     */
+    create<T extends IntegrationIncidentCreateArgs>(args: SelectSubset<T, IntegrationIncidentCreateArgs<ExtArgs>>): Prisma__IntegrationIncidentClient<$Result.GetResult<Prisma.$IntegrationIncidentPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many IntegrationIncidents.
+     * @param {IntegrationIncidentCreateManyArgs} args - Arguments to create many IntegrationIncidents.
+     * @example
+     * // Create many IntegrationIncidents
+     * const integrationIncident = await prisma.integrationIncident.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *
+     */
+    createMany<T extends IntegrationIncidentCreateManyArgs>(args?: SelectSubset<T, IntegrationIncidentCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many IntegrationIncidents and returns the data saved in the database.
+     * @param {IntegrationIncidentCreateManyAndReturnArgs} args - Arguments to create many IntegrationIncidents.
+     * @example
+     * // Create many IntegrationIncidents
+     * const integrationIncident = await prisma.integrationIncident.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *
+     * // Create many IntegrationIncidents and only return the `id`
+     * const integrationIncidentWithIdOnly = await prisma.integrationIncident.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     *
+     */
+    createManyAndReturn<T extends IntegrationIncidentCreateManyAndReturnArgs>(args?: SelectSubset<T, IntegrationIncidentCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$IntegrationIncidentPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a IntegrationIncident.
+     * @param {IntegrationIncidentDeleteArgs} args - Arguments to delete one IntegrationIncident.
+     * @example
+     * // Delete one IntegrationIncident
+     * const IntegrationIncident = await prisma.integrationIncident.delete({
+     *   where: {
+     *     // ... filter to delete one IntegrationIncident
+     *   }
+     * })
+     *
+     */
+    delete<T extends IntegrationIncidentDeleteArgs>(args: SelectSubset<T, IntegrationIncidentDeleteArgs<ExtArgs>>): Prisma__IntegrationIncidentClient<$Result.GetResult<Prisma.$IntegrationIncidentPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one IntegrationIncident.
+     * @param {IntegrationIncidentUpdateArgs} args - Arguments to update one IntegrationIncident.
+     * @example
+     * // Update one IntegrationIncident
+     * const integrationIncident = await prisma.integrationIncident.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     *
+     */
+    update<T extends IntegrationIncidentUpdateArgs>(args: SelectSubset<T, IntegrationIncidentUpdateArgs<ExtArgs>>): Prisma__IntegrationIncidentClient<$Result.GetResult<Prisma.$IntegrationIncidentPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more IntegrationIncidents.
+     * @param {IntegrationIncidentDeleteManyArgs} args - Arguments to filter IntegrationIncidents to delete.
+     * @example
+     * // Delete a few IntegrationIncidents
+     * const { count } = await prisma.integrationIncident.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     *
+     */
+    deleteMany<T extends IntegrationIncidentDeleteManyArgs>(args?: SelectSubset<T, IntegrationIncidentDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more IntegrationIncidents.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IntegrationIncidentUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many IntegrationIncidents
+     * const integrationIncident = await prisma.integrationIncident.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     *
+     */
+    updateMany<T extends IntegrationIncidentUpdateManyArgs>(args: SelectSubset<T, IntegrationIncidentUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more IntegrationIncidents and returns the data updated in the database.
+     * @param {IntegrationIncidentUpdateManyAndReturnArgs} args - Arguments to update many IntegrationIncidents.
+     * @example
+     * // Update many IntegrationIncidents
+     * const integrationIncident = await prisma.integrationIncident.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *
+     * // Update zero or more IntegrationIncidents and only return the `id`
+     * const integrationIncidentWithIdOnly = await prisma.integrationIncident.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     *
+     */
+    updateManyAndReturn<T extends IntegrationIncidentUpdateManyAndReturnArgs>(args: SelectSubset<T, IntegrationIncidentUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$IntegrationIncidentPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one IntegrationIncident.
+     * @param {IntegrationIncidentUpsertArgs} args - Arguments to update or create a IntegrationIncident.
+     * @example
+     * // Update or create a IntegrationIncident
+     * const integrationIncident = await prisma.integrationIncident.upsert({
+     *   create: {
+     *     // ... data to create a IntegrationIncident
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the IntegrationIncident we want to update
+     *   }
+     * })
+     */
+    upsert<T extends IntegrationIncidentUpsertArgs>(args: SelectSubset<T, IntegrationIncidentUpsertArgs<ExtArgs>>): Prisma__IntegrationIncidentClient<$Result.GetResult<Prisma.$IntegrationIncidentPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of IntegrationIncidents.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IntegrationIncidentCountArgs} args - Arguments to filter IntegrationIncidents to count.
+     * @example
+     * // Count the number of IntegrationIncidents
+     * const count = await prisma.integrationIncident.count({
+     *   where: {
+     *     // ... the filter for the IntegrationIncidents we want to count
+     *   }
+     * })
+    **/
+    count<T extends IntegrationIncidentCountArgs>(
+      args?: Subset<T, IntegrationIncidentCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], IntegrationIncidentCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a IntegrationIncident.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IntegrationIncidentAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends IntegrationIncidentAggregateArgs>(args: Subset<T, IntegrationIncidentAggregateArgs>): Prisma.PrismaPromise<GetIntegrationIncidentAggregateType<T>>
+
+    /**
+     * Group by IntegrationIncident.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IntegrationIncidentGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     *
+    **/
+    groupBy<
+      T extends IntegrationIncidentGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: IntegrationIncidentGroupByArgs['orderBy'] }
+        : { orderBy?: IntegrationIncidentGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, IntegrationIncidentGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetIntegrationIncidentGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the IntegrationIncident model
+   */
+  readonly fields: IntegrationIncidentFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for IntegrationIncident.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__IntegrationIncidentClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the IntegrationIncident model
+   */
+  interface IntegrationIncidentFieldRefs {
+    readonly id: FieldRef<"IntegrationIncident", 'String'>
+    readonly direction: FieldRef<"IntegrationIncident", 'String'>
+    readonly level: FieldRef<"IntegrationIncident", 'String'>
+    readonly openedAt: FieldRef<"IntegrationIncident", 'DateTime'>
+    readonly closedAt: FieldRef<"IntegrationIncident", 'DateTime'>
+  }
+
+
+  // Custom InputTypes
+  /**
+   * IntegrationIncident findUnique
+   */
+  export type IntegrationIncidentFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationIncident
+     */
+    select?: IntegrationIncidentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the IntegrationIncident
+     */
+    omit?: IntegrationIncidentOmit<ExtArgs> | null
+    /**
+     * Filter, which IntegrationIncident to fetch.
+     */
+    where: IntegrationIncidentWhereUniqueInput
+  }
+
+  /**
+   * IntegrationIncident findUniqueOrThrow
+   */
+  export type IntegrationIncidentFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationIncident
+     */
+    select?: IntegrationIncidentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the IntegrationIncident
+     */
+    omit?: IntegrationIncidentOmit<ExtArgs> | null
+    /**
+     * Filter, which IntegrationIncident to fetch.
+     */
+    where: IntegrationIncidentWhereUniqueInput
+  }
+
+  /**
+   * IntegrationIncident findFirst
+   */
+  export type IntegrationIncidentFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationIncident
+     */
+    select?: IntegrationIncidentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the IntegrationIncident
+     */
+    omit?: IntegrationIncidentOmit<ExtArgs> | null
+    /**
+     * Filter, which IntegrationIncident to fetch.
+     */
+    where?: IntegrationIncidentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of IntegrationIncidents to fetch.
+     */
+    orderBy?: IntegrationIncidentOrderByWithRelationInput | IntegrationIncidentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the position for searching for IntegrationIncidents.
+     */
+    cursor?: IntegrationIncidentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` IntegrationIncidents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` IntegrationIncidents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     *
+     * Filter by unique combinations of IntegrationIncidents.
+     */
+    distinct?: IntegrationIncidentScalarFieldEnum | IntegrationIncidentScalarFieldEnum[]
+  }
+
+  /**
+   * IntegrationIncident findFirstOrThrow
+   */
+  export type IntegrationIncidentFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationIncident
+     */
+    select?: IntegrationIncidentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the IntegrationIncident
+     */
+    omit?: IntegrationIncidentOmit<ExtArgs> | null
+    /**
+     * Filter, which IntegrationIncident to fetch.
+     */
+    where?: IntegrationIncidentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of IntegrationIncidents to fetch.
+     */
+    orderBy?: IntegrationIncidentOrderByWithRelationInput | IntegrationIncidentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the position for searching for IntegrationIncidents.
+     */
+    cursor?: IntegrationIncidentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` IntegrationIncidents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` IntegrationIncidents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     *
+     * Filter by unique combinations of IntegrationIncidents.
+     */
+    distinct?: IntegrationIncidentScalarFieldEnum | IntegrationIncidentScalarFieldEnum[]
+  }
+
+  /**
+   * IntegrationIncident findMany
+   */
+  export type IntegrationIncidentFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationIncident
+     */
+    select?: IntegrationIncidentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the IntegrationIncident
+     */
+    omit?: IntegrationIncidentOmit<ExtArgs> | null
+    /**
+     * Filter, which IntegrationIncidents to fetch.
+     */
+    where?: IntegrationIncidentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of IntegrationIncidents to fetch.
+     */
+    orderBy?: IntegrationIncidentOrderByWithRelationInput | IntegrationIncidentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the position for listing IntegrationIncidents.
+     */
+    cursor?: IntegrationIncidentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` IntegrationIncidents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` IntegrationIncidents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     *
+     * Filter by unique combinations of IntegrationIncidents.
+     */
+    distinct?: IntegrationIncidentScalarFieldEnum | IntegrationIncidentScalarFieldEnum[]
+  }
+
+  /**
+   * IntegrationIncident create
+   */
+  export type IntegrationIncidentCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationIncident
+     */
+    select?: IntegrationIncidentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the IntegrationIncident
+     */
+    omit?: IntegrationIncidentOmit<ExtArgs> | null
+    /**
+     * The data needed to create a IntegrationIncident.
+     */
+    data: XOR<IntegrationIncidentCreateInput, IntegrationIncidentUncheckedCreateInput>
+  }
+
+  /**
+   * IntegrationIncident createMany
+   */
+  export type IntegrationIncidentCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many IntegrationIncidents.
+     */
+    data: IntegrationIncidentCreateManyInput | IntegrationIncidentCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * IntegrationIncident createManyAndReturn
+   */
+  export type IntegrationIncidentCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationIncident
+     */
+    select?: IntegrationIncidentSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the IntegrationIncident
+     */
+    omit?: IntegrationIncidentOmit<ExtArgs> | null
+    /**
+     * The data used to create many IntegrationIncidents.
+     */
+    data: IntegrationIncidentCreateManyInput | IntegrationIncidentCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * IntegrationIncident update
+   */
+  export type IntegrationIncidentUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationIncident
+     */
+    select?: IntegrationIncidentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the IntegrationIncident
+     */
+    omit?: IntegrationIncidentOmit<ExtArgs> | null
+    /**
+     * The data needed to update a IntegrationIncident.
+     */
+    data: XOR<IntegrationIncidentUpdateInput, IntegrationIncidentUncheckedUpdateInput>
+    /**
+     * Choose, which IntegrationIncident to update.
+     */
+    where: IntegrationIncidentWhereUniqueInput
+  }
+
+  /**
+   * IntegrationIncident updateMany
+   */
+  export type IntegrationIncidentUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update IntegrationIncidents.
+     */
+    data: XOR<IntegrationIncidentUpdateManyMutationInput, IntegrationIncidentUncheckedUpdateManyInput>
+    /**
+     * Filter which IntegrationIncidents to update
+     */
+    where?: IntegrationIncidentWhereInput
+    /**
+     * Limit how many IntegrationIncidents to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * IntegrationIncident updateManyAndReturn
+   */
+  export type IntegrationIncidentUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationIncident
+     */
+    select?: IntegrationIncidentSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the IntegrationIncident
+     */
+    omit?: IntegrationIncidentOmit<ExtArgs> | null
+    /**
+     * The data used to update IntegrationIncidents.
+     */
+    data: XOR<IntegrationIncidentUpdateManyMutationInput, IntegrationIncidentUncheckedUpdateManyInput>
+    /**
+     * Filter which IntegrationIncidents to update
+     */
+    where?: IntegrationIncidentWhereInput
+    /**
+     * Limit how many IntegrationIncidents to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * IntegrationIncident upsert
+   */
+  export type IntegrationIncidentUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationIncident
+     */
+    select?: IntegrationIncidentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the IntegrationIncident
+     */
+    omit?: IntegrationIncidentOmit<ExtArgs> | null
+    /**
+     * The filter to search for the IntegrationIncident to update in case it exists.
+     */
+    where: IntegrationIncidentWhereUniqueInput
+    /**
+     * In case the IntegrationIncident found by the `where` argument doesn't exist, create a new IntegrationIncident with this data.
+     */
+    create: XOR<IntegrationIncidentCreateInput, IntegrationIncidentUncheckedCreateInput>
+    /**
+     * In case the IntegrationIncident was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<IntegrationIncidentUpdateInput, IntegrationIncidentUncheckedUpdateInput>
+  }
+
+  /**
+   * IntegrationIncident delete
+   */
+  export type IntegrationIncidentDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationIncident
+     */
+    select?: IntegrationIncidentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the IntegrationIncident
+     */
+    omit?: IntegrationIncidentOmit<ExtArgs> | null
+    /**
+     * Filter which IntegrationIncident to delete.
+     */
+    where: IntegrationIncidentWhereUniqueInput
+  }
+
+  /**
+   * IntegrationIncident deleteMany
+   */
+  export type IntegrationIncidentDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which IntegrationIncidents to delete
+     */
+    where?: IntegrationIncidentWhereInput
+    /**
+     * Limit how many IntegrationIncidents to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * IntegrationIncident without action
+   */
+  export type IntegrationIncidentDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationIncident
+     */
+    select?: IntegrationIncidentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the IntegrationIncident
+     */
+    omit?: IntegrationIncidentOmit<ExtArgs> | null
+  }
+
+
+  /**
+   * Model IntegrationUsage
+   */
+
+  export type AggregateIntegrationUsage = {
+    _count: IntegrationUsageCountAggregateOutputType | null
+    _avg: IntegrationUsageAvgAggregateOutputType | null
+    _sum: IntegrationUsageSumAggregateOutputType | null
+    _min: IntegrationUsageMinAggregateOutputType | null
+    _max: IntegrationUsageMaxAggregateOutputType | null
+  }
+
+  export type IntegrationUsageAvgAggregateOutputType = {
+    balance: number | null
+    used: number | null
+    remaining: number | null
+  }
+
+  export type IntegrationUsageSumAggregateOutputType = {
+    balance: number | null
+    used: number | null
+    remaining: number | null
+  }
+
+  export type IntegrationUsageMinAggregateOutputType = {
+    at: Date | null
+    balance: number | null
+    used: number | null
+    remaining: number | null
+  }
+
+  export type IntegrationUsageMaxAggregateOutputType = {
+    at: Date | null
+    balance: number | null
+    used: number | null
+    remaining: number | null
+  }
+
+  export type IntegrationUsageCountAggregateOutputType = {
+    at: number
+    balance: number
+    used: number
+    remaining: number
+    _all: number
+  }
+
+
+  export type IntegrationUsageAvgAggregateInputType = {
+    balance?: true
+    used?: true
+    remaining?: true
+  }
+
+  export type IntegrationUsageSumAggregateInputType = {
+    balance?: true
+    used?: true
+    remaining?: true
+  }
+
+  export type IntegrationUsageMinAggregateInputType = {
+    at?: true
+    balance?: true
+    used?: true
+    remaining?: true
+  }
+
+  export type IntegrationUsageMaxAggregateInputType = {
+    at?: true
+    balance?: true
+    used?: true
+    remaining?: true
+  }
+
+  export type IntegrationUsageCountAggregateInputType = {
+    at?: true
+    balance?: true
+    used?: true
+    remaining?: true
+    _all?: true
+  }
+
+  export type IntegrationUsageAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which IntegrationUsage to aggregate.
+     */
+    where?: IntegrationUsageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of IntegrationUsages to fetch.
+     */
+    orderBy?: IntegrationUsageOrderByWithRelationInput | IntegrationUsageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the start position
+     */
+    cursor?: IntegrationUsageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` IntegrationUsages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` IntegrationUsages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Count returned IntegrationUsages
+    **/
+    _count?: true | IntegrationUsageCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to average
+    **/
+    _avg?: IntegrationUsageAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to sum
+    **/
+    _sum?: IntegrationUsageSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to find the minimum value
+    **/
+    _min?: IntegrationUsageMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to find the maximum value
+    **/
+    _max?: IntegrationUsageMaxAggregateInputType
+  }
+
+  export type GetIntegrationUsageAggregateType<T extends IntegrationUsageAggregateArgs> = {
+        [P in keyof T & keyof AggregateIntegrationUsage]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateIntegrationUsage[P]>
+      : GetScalarType<T[P], AggregateIntegrationUsage[P]>
+  }
+
+
+
+
+  export type IntegrationUsageGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: IntegrationUsageWhereInput
+    orderBy?: IntegrationUsageOrderByWithAggregationInput | IntegrationUsageOrderByWithAggregationInput[]
+    by: IntegrationUsageScalarFieldEnum[] | IntegrationUsageScalarFieldEnum
+    having?: IntegrationUsageScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: IntegrationUsageCountAggregateInputType | true
+    _avg?: IntegrationUsageAvgAggregateInputType
+    _sum?: IntegrationUsageSumAggregateInputType
+    _min?: IntegrationUsageMinAggregateInputType
+    _max?: IntegrationUsageMaxAggregateInputType
+  }
+
+  export type IntegrationUsageGroupByOutputType = {
+    at: Date
+    balance: number | null
+    used: number | null
+    remaining: number | null
+    _count: IntegrationUsageCountAggregateOutputType | null
+    _avg: IntegrationUsageAvgAggregateOutputType | null
+    _sum: IntegrationUsageSumAggregateOutputType | null
+    _min: IntegrationUsageMinAggregateOutputType | null
+    _max: IntegrationUsageMaxAggregateOutputType | null
+  }
+
+  type GetIntegrationUsageGroupByPayload<T extends IntegrationUsageGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<IntegrationUsageGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof IntegrationUsageGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], IntegrationUsageGroupByOutputType[P]>
+            : GetScalarType<T[P], IntegrationUsageGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type IntegrationUsageSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    at?: boolean
+    balance?: boolean
+    used?: boolean
+    remaining?: boolean
+  }, ExtArgs["result"]["integrationUsage"]>
+
+  export type IntegrationUsageSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    at?: boolean
+    balance?: boolean
+    used?: boolean
+    remaining?: boolean
+  }, ExtArgs["result"]["integrationUsage"]>
+
+  export type IntegrationUsageSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    at?: boolean
+    balance?: boolean
+    used?: boolean
+    remaining?: boolean
+  }, ExtArgs["result"]["integrationUsage"]>
+
+  export type IntegrationUsageSelectScalar = {
+    at?: boolean
+    balance?: boolean
+    used?: boolean
+    remaining?: boolean
+  }
+
+  export type IntegrationUsageOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"at" | "balance" | "used" | "remaining", ExtArgs["result"]["integrationUsage"]>
+
+  export type $IntegrationUsagePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "IntegrationUsage"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      at: Date
+      balance: number | null
+      used: number | null
+      remaining: number | null
+    }, ExtArgs["result"]["integrationUsage"]>
+    composites: {}
+  }
+
+  type IntegrationUsageGetPayload<S extends boolean | null | undefined | IntegrationUsageDefaultArgs> = $Result.GetResult<Prisma.$IntegrationUsagePayload, S>
+
+  type IntegrationUsageCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<IntegrationUsageFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: IntegrationUsageCountAggregateInputType | true
+    }
+
+  export interface IntegrationUsageDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['IntegrationUsage'], meta: { name: 'IntegrationUsage' } }
+    /**
+     * Find zero or one IntegrationUsage that matches the filter.
+     * @param {IntegrationUsageFindUniqueArgs} args - Arguments to find a IntegrationUsage
+     * @example
+     * // Get one IntegrationUsage
+     * const integrationUsage = await prisma.integrationUsage.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends IntegrationUsageFindUniqueArgs>(args: SelectSubset<T, IntegrationUsageFindUniqueArgs<ExtArgs>>): Prisma__IntegrationUsageClient<$Result.GetResult<Prisma.$IntegrationUsagePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one IntegrationUsage that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {IntegrationUsageFindUniqueOrThrowArgs} args - Arguments to find a IntegrationUsage
+     * @example
+     * // Get one IntegrationUsage
+     * const integrationUsage = await prisma.integrationUsage.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends IntegrationUsageFindUniqueOrThrowArgs>(args: SelectSubset<T, IntegrationUsageFindUniqueOrThrowArgs<ExtArgs>>): Prisma__IntegrationUsageClient<$Result.GetResult<Prisma.$IntegrationUsagePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first IntegrationUsage that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IntegrationUsageFindFirstArgs} args - Arguments to find a IntegrationUsage
+     * @example
+     * // Get one IntegrationUsage
+     * const integrationUsage = await prisma.integrationUsage.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends IntegrationUsageFindFirstArgs>(args?: SelectSubset<T, IntegrationUsageFindFirstArgs<ExtArgs>>): Prisma__IntegrationUsageClient<$Result.GetResult<Prisma.$IntegrationUsagePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first IntegrationUsage that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IntegrationUsageFindFirstOrThrowArgs} args - Arguments to find a IntegrationUsage
+     * @example
+     * // Get one IntegrationUsage
+     * const integrationUsage = await prisma.integrationUsage.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends IntegrationUsageFindFirstOrThrowArgs>(args?: SelectSubset<T, IntegrationUsageFindFirstOrThrowArgs<ExtArgs>>): Prisma__IntegrationUsageClient<$Result.GetResult<Prisma.$IntegrationUsagePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more IntegrationUsages that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IntegrationUsageFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all IntegrationUsages
+     * const integrationUsages = await prisma.integrationUsage.findMany()
+     *
+     * // Get first 10 IntegrationUsages
+     * const integrationUsages = await prisma.integrationUsage.findMany({ take: 10 })
+     *
+     * // Only select the `at`
+     * const integrationUsageWithAtOnly = await prisma.integrationUsage.findMany({ select: { at: true } })
+     *
+     */
+    findMany<T extends IntegrationUsageFindManyArgs>(args?: SelectSubset<T, IntegrationUsageFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$IntegrationUsagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a IntegrationUsage.
+     * @param {IntegrationUsageCreateArgs} args - Arguments to create a IntegrationUsage.
+     * @example
+     * // Create one IntegrationUsage
+     * const IntegrationUsage = await prisma.integrationUsage.create({
+     *   data: {
+     *     // ... data to create a IntegrationUsage
+     *   }
+     * })
+     *
+     */
+    create<T extends IntegrationUsageCreateArgs>(args: SelectSubset<T, IntegrationUsageCreateArgs<ExtArgs>>): Prisma__IntegrationUsageClient<$Result.GetResult<Prisma.$IntegrationUsagePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many IntegrationUsages.
+     * @param {IntegrationUsageCreateManyArgs} args - Arguments to create many IntegrationUsages.
+     * @example
+     * // Create many IntegrationUsages
+     * const integrationUsage = await prisma.integrationUsage.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *
+     */
+    createMany<T extends IntegrationUsageCreateManyArgs>(args?: SelectSubset<T, IntegrationUsageCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many IntegrationUsages and returns the data saved in the database.
+     * @param {IntegrationUsageCreateManyAndReturnArgs} args - Arguments to create many IntegrationUsages.
+     * @example
+     * // Create many IntegrationUsages
+     * const integrationUsage = await prisma.integrationUsage.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *
+     * // Create many IntegrationUsages and only return the `at`
+     * const integrationUsageWithAtOnly = await prisma.integrationUsage.createManyAndReturn({
+     *   select: { at: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     *
+     */
+    createManyAndReturn<T extends IntegrationUsageCreateManyAndReturnArgs>(args?: SelectSubset<T, IntegrationUsageCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$IntegrationUsagePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a IntegrationUsage.
+     * @param {IntegrationUsageDeleteArgs} args - Arguments to delete one IntegrationUsage.
+     * @example
+     * // Delete one IntegrationUsage
+     * const IntegrationUsage = await prisma.integrationUsage.delete({
+     *   where: {
+     *     // ... filter to delete one IntegrationUsage
+     *   }
+     * })
+     *
+     */
+    delete<T extends IntegrationUsageDeleteArgs>(args: SelectSubset<T, IntegrationUsageDeleteArgs<ExtArgs>>): Prisma__IntegrationUsageClient<$Result.GetResult<Prisma.$IntegrationUsagePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one IntegrationUsage.
+     * @param {IntegrationUsageUpdateArgs} args - Arguments to update one IntegrationUsage.
+     * @example
+     * // Update one IntegrationUsage
+     * const integrationUsage = await prisma.integrationUsage.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     *
+     */
+    update<T extends IntegrationUsageUpdateArgs>(args: SelectSubset<T, IntegrationUsageUpdateArgs<ExtArgs>>): Prisma__IntegrationUsageClient<$Result.GetResult<Prisma.$IntegrationUsagePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more IntegrationUsages.
+     * @param {IntegrationUsageDeleteManyArgs} args - Arguments to filter IntegrationUsages to delete.
+     * @example
+     * // Delete a few IntegrationUsages
+     * const { count } = await prisma.integrationUsage.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     *
+     */
+    deleteMany<T extends IntegrationUsageDeleteManyArgs>(args?: SelectSubset<T, IntegrationUsageDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more IntegrationUsages.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IntegrationUsageUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many IntegrationUsages
+     * const integrationUsage = await prisma.integrationUsage.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     *
+     */
+    updateMany<T extends IntegrationUsageUpdateManyArgs>(args: SelectSubset<T, IntegrationUsageUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more IntegrationUsages and returns the data updated in the database.
+     * @param {IntegrationUsageUpdateManyAndReturnArgs} args - Arguments to update many IntegrationUsages.
+     * @example
+     * // Update many IntegrationUsages
+     * const integrationUsage = await prisma.integrationUsage.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *
+     * // Update zero or more IntegrationUsages and only return the `at`
+     * const integrationUsageWithAtOnly = await prisma.integrationUsage.updateManyAndReturn({
+     *   select: { at: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     *
+     */
+    updateManyAndReturn<T extends IntegrationUsageUpdateManyAndReturnArgs>(args: SelectSubset<T, IntegrationUsageUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$IntegrationUsagePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one IntegrationUsage.
+     * @param {IntegrationUsageUpsertArgs} args - Arguments to update or create a IntegrationUsage.
+     * @example
+     * // Update or create a IntegrationUsage
+     * const integrationUsage = await prisma.integrationUsage.upsert({
+     *   create: {
+     *     // ... data to create a IntegrationUsage
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the IntegrationUsage we want to update
+     *   }
+     * })
+     */
+    upsert<T extends IntegrationUsageUpsertArgs>(args: SelectSubset<T, IntegrationUsageUpsertArgs<ExtArgs>>): Prisma__IntegrationUsageClient<$Result.GetResult<Prisma.$IntegrationUsagePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of IntegrationUsages.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IntegrationUsageCountArgs} args - Arguments to filter IntegrationUsages to count.
+     * @example
+     * // Count the number of IntegrationUsages
+     * const count = await prisma.integrationUsage.count({
+     *   where: {
+     *     // ... the filter for the IntegrationUsages we want to count
+     *   }
+     * })
+    **/
+    count<T extends IntegrationUsageCountArgs>(
+      args?: Subset<T, IntegrationUsageCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], IntegrationUsageCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a IntegrationUsage.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IntegrationUsageAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends IntegrationUsageAggregateArgs>(args: Subset<T, IntegrationUsageAggregateArgs>): Prisma.PrismaPromise<GetIntegrationUsageAggregateType<T>>
+
+    /**
+     * Group by IntegrationUsage.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IntegrationUsageGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     *
+    **/
+    groupBy<
+      T extends IntegrationUsageGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: IntegrationUsageGroupByArgs['orderBy'] }
+        : { orderBy?: IntegrationUsageGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, IntegrationUsageGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetIntegrationUsageGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the IntegrationUsage model
+   */
+  readonly fields: IntegrationUsageFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for IntegrationUsage.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__IntegrationUsageClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the IntegrationUsage model
+   */
+  interface IntegrationUsageFieldRefs {
+    readonly at: FieldRef<"IntegrationUsage", 'DateTime'>
+    readonly balance: FieldRef<"IntegrationUsage", 'Float'>
+    readonly used: FieldRef<"IntegrationUsage", 'Int'>
+    readonly remaining: FieldRef<"IntegrationUsage", 'Int'>
+  }
+
+
+  // Custom InputTypes
+  /**
+   * IntegrationUsage findUnique
+   */
+  export type IntegrationUsageFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationUsage
+     */
+    select?: IntegrationUsageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the IntegrationUsage
+     */
+    omit?: IntegrationUsageOmit<ExtArgs> | null
+    /**
+     * Filter, which IntegrationUsage to fetch.
+     */
+    where: IntegrationUsageWhereUniqueInput
+  }
+
+  /**
+   * IntegrationUsage findUniqueOrThrow
+   */
+  export type IntegrationUsageFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationUsage
+     */
+    select?: IntegrationUsageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the IntegrationUsage
+     */
+    omit?: IntegrationUsageOmit<ExtArgs> | null
+    /**
+     * Filter, which IntegrationUsage to fetch.
+     */
+    where: IntegrationUsageWhereUniqueInput
+  }
+
+  /**
+   * IntegrationUsage findFirst
+   */
+  export type IntegrationUsageFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationUsage
+     */
+    select?: IntegrationUsageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the IntegrationUsage
+     */
+    omit?: IntegrationUsageOmit<ExtArgs> | null
+    /**
+     * Filter, which IntegrationUsage to fetch.
+     */
+    where?: IntegrationUsageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of IntegrationUsages to fetch.
+     */
+    orderBy?: IntegrationUsageOrderByWithRelationInput | IntegrationUsageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the position for searching for IntegrationUsages.
+     */
+    cursor?: IntegrationUsageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` IntegrationUsages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` IntegrationUsages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     *
+     * Filter by unique combinations of IntegrationUsages.
+     */
+    distinct?: IntegrationUsageScalarFieldEnum | IntegrationUsageScalarFieldEnum[]
+  }
+
+  /**
+   * IntegrationUsage findFirstOrThrow
+   */
+  export type IntegrationUsageFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationUsage
+     */
+    select?: IntegrationUsageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the IntegrationUsage
+     */
+    omit?: IntegrationUsageOmit<ExtArgs> | null
+    /**
+     * Filter, which IntegrationUsage to fetch.
+     */
+    where?: IntegrationUsageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of IntegrationUsages to fetch.
+     */
+    orderBy?: IntegrationUsageOrderByWithRelationInput | IntegrationUsageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the position for searching for IntegrationUsages.
+     */
+    cursor?: IntegrationUsageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` IntegrationUsages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` IntegrationUsages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     *
+     * Filter by unique combinations of IntegrationUsages.
+     */
+    distinct?: IntegrationUsageScalarFieldEnum | IntegrationUsageScalarFieldEnum[]
+  }
+
+  /**
+   * IntegrationUsage findMany
+   */
+  export type IntegrationUsageFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationUsage
+     */
+    select?: IntegrationUsageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the IntegrationUsage
+     */
+    omit?: IntegrationUsageOmit<ExtArgs> | null
+    /**
+     * Filter, which IntegrationUsages to fetch.
+     */
+    where?: IntegrationUsageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of IntegrationUsages to fetch.
+     */
+    orderBy?: IntegrationUsageOrderByWithRelationInput | IntegrationUsageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the position for listing IntegrationUsages.
+     */
+    cursor?: IntegrationUsageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` IntegrationUsages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` IntegrationUsages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     *
+     * Filter by unique combinations of IntegrationUsages.
+     */
+    distinct?: IntegrationUsageScalarFieldEnum | IntegrationUsageScalarFieldEnum[]
+  }
+
+  /**
+   * IntegrationUsage create
+   */
+  export type IntegrationUsageCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationUsage
+     */
+    select?: IntegrationUsageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the IntegrationUsage
+     */
+    omit?: IntegrationUsageOmit<ExtArgs> | null
+    /**
+     * The data needed to create a IntegrationUsage.
+     */
+    data: XOR<IntegrationUsageCreateInput, IntegrationUsageUncheckedCreateInput>
+  }
+
+  /**
+   * IntegrationUsage createMany
+   */
+  export type IntegrationUsageCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many IntegrationUsages.
+     */
+    data: IntegrationUsageCreateManyInput | IntegrationUsageCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * IntegrationUsage createManyAndReturn
+   */
+  export type IntegrationUsageCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationUsage
+     */
+    select?: IntegrationUsageSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the IntegrationUsage
+     */
+    omit?: IntegrationUsageOmit<ExtArgs> | null
+    /**
+     * The data used to create many IntegrationUsages.
+     */
+    data: IntegrationUsageCreateManyInput | IntegrationUsageCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * IntegrationUsage update
+   */
+  export type IntegrationUsageUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationUsage
+     */
+    select?: IntegrationUsageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the IntegrationUsage
+     */
+    omit?: IntegrationUsageOmit<ExtArgs> | null
+    /**
+     * The data needed to update a IntegrationUsage.
+     */
+    data: XOR<IntegrationUsageUpdateInput, IntegrationUsageUncheckedUpdateInput>
+    /**
+     * Choose, which IntegrationUsage to update.
+     */
+    where: IntegrationUsageWhereUniqueInput
+  }
+
+  /**
+   * IntegrationUsage updateMany
+   */
+  export type IntegrationUsageUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update IntegrationUsages.
+     */
+    data: XOR<IntegrationUsageUpdateManyMutationInput, IntegrationUsageUncheckedUpdateManyInput>
+    /**
+     * Filter which IntegrationUsages to update
+     */
+    where?: IntegrationUsageWhereInput
+    /**
+     * Limit how many IntegrationUsages to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * IntegrationUsage updateManyAndReturn
+   */
+  export type IntegrationUsageUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationUsage
+     */
+    select?: IntegrationUsageSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the IntegrationUsage
+     */
+    omit?: IntegrationUsageOmit<ExtArgs> | null
+    /**
+     * The data used to update IntegrationUsages.
+     */
+    data: XOR<IntegrationUsageUpdateManyMutationInput, IntegrationUsageUncheckedUpdateManyInput>
+    /**
+     * Filter which IntegrationUsages to update
+     */
+    where?: IntegrationUsageWhereInput
+    /**
+     * Limit how many IntegrationUsages to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * IntegrationUsage upsert
+   */
+  export type IntegrationUsageUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationUsage
+     */
+    select?: IntegrationUsageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the IntegrationUsage
+     */
+    omit?: IntegrationUsageOmit<ExtArgs> | null
+    /**
+     * The filter to search for the IntegrationUsage to update in case it exists.
+     */
+    where: IntegrationUsageWhereUniqueInput
+    /**
+     * In case the IntegrationUsage found by the `where` argument doesn't exist, create a new IntegrationUsage with this data.
+     */
+    create: XOR<IntegrationUsageCreateInput, IntegrationUsageUncheckedCreateInput>
+    /**
+     * In case the IntegrationUsage was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<IntegrationUsageUpdateInput, IntegrationUsageUncheckedUpdateInput>
+  }
+
+  /**
+   * IntegrationUsage delete
+   */
+  export type IntegrationUsageDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationUsage
+     */
+    select?: IntegrationUsageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the IntegrationUsage
+     */
+    omit?: IntegrationUsageOmit<ExtArgs> | null
+    /**
+     * Filter which IntegrationUsage to delete.
+     */
+    where: IntegrationUsageWhereUniqueInput
+  }
+
+  /**
+   * IntegrationUsage deleteMany
+   */
+  export type IntegrationUsageDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which IntegrationUsages to delete
+     */
+    where?: IntegrationUsageWhereInput
+    /**
+     * Limit how many IntegrationUsages to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * IntegrationUsage without action
+   */
+  export type IntegrationUsageDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationUsage
+     */
+    select?: IntegrationUsageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the IntegrationUsage
+     */
+    omit?: IntegrationUsageOmit<ExtArgs> | null
+  }
+
+
+  /**
+   * Model IntegrationDaily
+   */
+
+  export type AggregateIntegrationDaily = {
+    _count: IntegrationDailyCountAggregateOutputType | null
+    _avg: IntegrationDailyAvgAggregateOutputType | null
+    _sum: IntegrationDailySumAggregateOutputType | null
+    _min: IntegrationDailyMinAggregateOutputType | null
+    _max: IntegrationDailyMaxAggregateOutputType | null
+  }
+
+  export type IntegrationDailyAvgAggregateOutputType = {
+    spent: number | null
+    balance: number | null
+    used: number | null
+    remaining: number | null
+  }
+
+  export type IntegrationDailySumAggregateOutputType = {
+    spent: number | null
+    balance: number | null
+    used: number | null
+    remaining: number | null
+  }
+
+  export type IntegrationDailyMinAggregateOutputType = {
+    day: Date | null
+    spent: number | null
+    balance: number | null
+    used: number | null
+    remaining: number | null
+    complete: boolean | null
+  }
+
+  export type IntegrationDailyMaxAggregateOutputType = {
+    day: Date | null
+    spent: number | null
+    balance: number | null
+    used: number | null
+    remaining: number | null
+    complete: boolean | null
+  }
+
+  export type IntegrationDailyCountAggregateOutputType = {
+    day: number
+    spent: number
+    balance: number
+    used: number
+    remaining: number
+    complete: number
+    _all: number
+  }
+
+
+  export type IntegrationDailyAvgAggregateInputType = {
+    spent?: true
+    balance?: true
+    used?: true
+    remaining?: true
+  }
+
+  export type IntegrationDailySumAggregateInputType = {
+    spent?: true
+    balance?: true
+    used?: true
+    remaining?: true
+  }
+
+  export type IntegrationDailyMinAggregateInputType = {
+    day?: true
+    spent?: true
+    balance?: true
+    used?: true
+    remaining?: true
+    complete?: true
+  }
+
+  export type IntegrationDailyMaxAggregateInputType = {
+    day?: true
+    spent?: true
+    balance?: true
+    used?: true
+    remaining?: true
+    complete?: true
+  }
+
+  export type IntegrationDailyCountAggregateInputType = {
+    day?: true
+    spent?: true
+    balance?: true
+    used?: true
+    remaining?: true
+    complete?: true
+    _all?: true
+  }
+
+  export type IntegrationDailyAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which IntegrationDaily to aggregate.
+     */
+    where?: IntegrationDailyWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of IntegrationDailies to fetch.
+     */
+    orderBy?: IntegrationDailyOrderByWithRelationInput | IntegrationDailyOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the start position
+     */
+    cursor?: IntegrationDailyWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` IntegrationDailies from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` IntegrationDailies.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Count returned IntegrationDailies
+    **/
+    _count?: true | IntegrationDailyCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to average
+    **/
+    _avg?: IntegrationDailyAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to sum
+    **/
+    _sum?: IntegrationDailySumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to find the minimum value
+    **/
+    _min?: IntegrationDailyMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to find the maximum value
+    **/
+    _max?: IntegrationDailyMaxAggregateInputType
+  }
+
+  export type GetIntegrationDailyAggregateType<T extends IntegrationDailyAggregateArgs> = {
+        [P in keyof T & keyof AggregateIntegrationDaily]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateIntegrationDaily[P]>
+      : GetScalarType<T[P], AggregateIntegrationDaily[P]>
+  }
+
+
+
+
+  export type IntegrationDailyGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: IntegrationDailyWhereInput
+    orderBy?: IntegrationDailyOrderByWithAggregationInput | IntegrationDailyOrderByWithAggregationInput[]
+    by: IntegrationDailyScalarFieldEnum[] | IntegrationDailyScalarFieldEnum
+    having?: IntegrationDailyScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: IntegrationDailyCountAggregateInputType | true
+    _avg?: IntegrationDailyAvgAggregateInputType
+    _sum?: IntegrationDailySumAggregateInputType
+    _min?: IntegrationDailyMinAggregateInputType
+    _max?: IntegrationDailyMaxAggregateInputType
+  }
+
+  export type IntegrationDailyGroupByOutputType = {
+    day: Date
+    spent: number | null
+    balance: number | null
+    used: number | null
+    remaining: number | null
+    complete: boolean
+    _count: IntegrationDailyCountAggregateOutputType | null
+    _avg: IntegrationDailyAvgAggregateOutputType | null
+    _sum: IntegrationDailySumAggregateOutputType | null
+    _min: IntegrationDailyMinAggregateOutputType | null
+    _max: IntegrationDailyMaxAggregateOutputType | null
+  }
+
+  type GetIntegrationDailyGroupByPayload<T extends IntegrationDailyGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<IntegrationDailyGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof IntegrationDailyGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], IntegrationDailyGroupByOutputType[P]>
+            : GetScalarType<T[P], IntegrationDailyGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type IntegrationDailySelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    day?: boolean
+    spent?: boolean
+    balance?: boolean
+    used?: boolean
+    remaining?: boolean
+    complete?: boolean
+  }, ExtArgs["result"]["integrationDaily"]>
+
+  export type IntegrationDailySelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    day?: boolean
+    spent?: boolean
+    balance?: boolean
+    used?: boolean
+    remaining?: boolean
+    complete?: boolean
+  }, ExtArgs["result"]["integrationDaily"]>
+
+  export type IntegrationDailySelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    day?: boolean
+    spent?: boolean
+    balance?: boolean
+    used?: boolean
+    remaining?: boolean
+    complete?: boolean
+  }, ExtArgs["result"]["integrationDaily"]>
+
+  export type IntegrationDailySelectScalar = {
+    day?: boolean
+    spent?: boolean
+    balance?: boolean
+    used?: boolean
+    remaining?: boolean
+    complete?: boolean
+  }
+
+  export type IntegrationDailyOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"day" | "spent" | "balance" | "used" | "remaining" | "complete", ExtArgs["result"]["integrationDaily"]>
+
+  export type $IntegrationDailyPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "IntegrationDaily"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      day: Date
+      spent: number | null
+      balance: number | null
+      used: number | null
+      remaining: number | null
+      complete: boolean
+    }, ExtArgs["result"]["integrationDaily"]>
+    composites: {}
+  }
+
+  type IntegrationDailyGetPayload<S extends boolean | null | undefined | IntegrationDailyDefaultArgs> = $Result.GetResult<Prisma.$IntegrationDailyPayload, S>
+
+  type IntegrationDailyCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<IntegrationDailyFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: IntegrationDailyCountAggregateInputType | true
+    }
+
+  export interface IntegrationDailyDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['IntegrationDaily'], meta: { name: 'IntegrationDaily' } }
+    /**
+     * Find zero or one IntegrationDaily that matches the filter.
+     * @param {IntegrationDailyFindUniqueArgs} args - Arguments to find a IntegrationDaily
+     * @example
+     * // Get one IntegrationDaily
+     * const integrationDaily = await prisma.integrationDaily.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends IntegrationDailyFindUniqueArgs>(args: SelectSubset<T, IntegrationDailyFindUniqueArgs<ExtArgs>>): Prisma__IntegrationDailyClient<$Result.GetResult<Prisma.$IntegrationDailyPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one IntegrationDaily that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {IntegrationDailyFindUniqueOrThrowArgs} args - Arguments to find a IntegrationDaily
+     * @example
+     * // Get one IntegrationDaily
+     * const integrationDaily = await prisma.integrationDaily.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends IntegrationDailyFindUniqueOrThrowArgs>(args: SelectSubset<T, IntegrationDailyFindUniqueOrThrowArgs<ExtArgs>>): Prisma__IntegrationDailyClient<$Result.GetResult<Prisma.$IntegrationDailyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first IntegrationDaily that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IntegrationDailyFindFirstArgs} args - Arguments to find a IntegrationDaily
+     * @example
+     * // Get one IntegrationDaily
+     * const integrationDaily = await prisma.integrationDaily.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends IntegrationDailyFindFirstArgs>(args?: SelectSubset<T, IntegrationDailyFindFirstArgs<ExtArgs>>): Prisma__IntegrationDailyClient<$Result.GetResult<Prisma.$IntegrationDailyPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first IntegrationDaily that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IntegrationDailyFindFirstOrThrowArgs} args - Arguments to find a IntegrationDaily
+     * @example
+     * // Get one IntegrationDaily
+     * const integrationDaily = await prisma.integrationDaily.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends IntegrationDailyFindFirstOrThrowArgs>(args?: SelectSubset<T, IntegrationDailyFindFirstOrThrowArgs<ExtArgs>>): Prisma__IntegrationDailyClient<$Result.GetResult<Prisma.$IntegrationDailyPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more IntegrationDailies that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IntegrationDailyFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all IntegrationDailies
+     * const integrationDailies = await prisma.integrationDaily.findMany()
+     *
+     * // Get first 10 IntegrationDailies
+     * const integrationDailies = await prisma.integrationDaily.findMany({ take: 10 })
+     *
+     * // Only select the `day`
+     * const integrationDailyWithDayOnly = await prisma.integrationDaily.findMany({ select: { day: true } })
+     *
+     */
+    findMany<T extends IntegrationDailyFindManyArgs>(args?: SelectSubset<T, IntegrationDailyFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$IntegrationDailyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a IntegrationDaily.
+     * @param {IntegrationDailyCreateArgs} args - Arguments to create a IntegrationDaily.
+     * @example
+     * // Create one IntegrationDaily
+     * const IntegrationDaily = await prisma.integrationDaily.create({
+     *   data: {
+     *     // ... data to create a IntegrationDaily
+     *   }
+     * })
+     *
+     */
+    create<T extends IntegrationDailyCreateArgs>(args: SelectSubset<T, IntegrationDailyCreateArgs<ExtArgs>>): Prisma__IntegrationDailyClient<$Result.GetResult<Prisma.$IntegrationDailyPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many IntegrationDailies.
+     * @param {IntegrationDailyCreateManyArgs} args - Arguments to create many IntegrationDailies.
+     * @example
+     * // Create many IntegrationDailies
+     * const integrationDaily = await prisma.integrationDaily.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *
+     */
+    createMany<T extends IntegrationDailyCreateManyArgs>(args?: SelectSubset<T, IntegrationDailyCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many IntegrationDailies and returns the data saved in the database.
+     * @param {IntegrationDailyCreateManyAndReturnArgs} args - Arguments to create many IntegrationDailies.
+     * @example
+     * // Create many IntegrationDailies
+     * const integrationDaily = await prisma.integrationDaily.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *
+     * // Create many IntegrationDailies and only return the `day`
+     * const integrationDailyWithDayOnly = await prisma.integrationDaily.createManyAndReturn({
+     *   select: { day: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     *
+     */
+    createManyAndReturn<T extends IntegrationDailyCreateManyAndReturnArgs>(args?: SelectSubset<T, IntegrationDailyCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$IntegrationDailyPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a IntegrationDaily.
+     * @param {IntegrationDailyDeleteArgs} args - Arguments to delete one IntegrationDaily.
+     * @example
+     * // Delete one IntegrationDaily
+     * const IntegrationDaily = await prisma.integrationDaily.delete({
+     *   where: {
+     *     // ... filter to delete one IntegrationDaily
+     *   }
+     * })
+     *
+     */
+    delete<T extends IntegrationDailyDeleteArgs>(args: SelectSubset<T, IntegrationDailyDeleteArgs<ExtArgs>>): Prisma__IntegrationDailyClient<$Result.GetResult<Prisma.$IntegrationDailyPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one IntegrationDaily.
+     * @param {IntegrationDailyUpdateArgs} args - Arguments to update one IntegrationDaily.
+     * @example
+     * // Update one IntegrationDaily
+     * const integrationDaily = await prisma.integrationDaily.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     *
+     */
+    update<T extends IntegrationDailyUpdateArgs>(args: SelectSubset<T, IntegrationDailyUpdateArgs<ExtArgs>>): Prisma__IntegrationDailyClient<$Result.GetResult<Prisma.$IntegrationDailyPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more IntegrationDailies.
+     * @param {IntegrationDailyDeleteManyArgs} args - Arguments to filter IntegrationDailies to delete.
+     * @example
+     * // Delete a few IntegrationDailies
+     * const { count } = await prisma.integrationDaily.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     *
+     */
+    deleteMany<T extends IntegrationDailyDeleteManyArgs>(args?: SelectSubset<T, IntegrationDailyDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more IntegrationDailies.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IntegrationDailyUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many IntegrationDailies
+     * const integrationDaily = await prisma.integrationDaily.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     *
+     */
+    updateMany<T extends IntegrationDailyUpdateManyArgs>(args: SelectSubset<T, IntegrationDailyUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more IntegrationDailies and returns the data updated in the database.
+     * @param {IntegrationDailyUpdateManyAndReturnArgs} args - Arguments to update many IntegrationDailies.
+     * @example
+     * // Update many IntegrationDailies
+     * const integrationDaily = await prisma.integrationDaily.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *
+     * // Update zero or more IntegrationDailies and only return the `day`
+     * const integrationDailyWithDayOnly = await prisma.integrationDaily.updateManyAndReturn({
+     *   select: { day: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     *
+     */
+    updateManyAndReturn<T extends IntegrationDailyUpdateManyAndReturnArgs>(args: SelectSubset<T, IntegrationDailyUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$IntegrationDailyPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one IntegrationDaily.
+     * @param {IntegrationDailyUpsertArgs} args - Arguments to update or create a IntegrationDaily.
+     * @example
+     * // Update or create a IntegrationDaily
+     * const integrationDaily = await prisma.integrationDaily.upsert({
+     *   create: {
+     *     // ... data to create a IntegrationDaily
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the IntegrationDaily we want to update
+     *   }
+     * })
+     */
+    upsert<T extends IntegrationDailyUpsertArgs>(args: SelectSubset<T, IntegrationDailyUpsertArgs<ExtArgs>>): Prisma__IntegrationDailyClient<$Result.GetResult<Prisma.$IntegrationDailyPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of IntegrationDailies.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IntegrationDailyCountArgs} args - Arguments to filter IntegrationDailies to count.
+     * @example
+     * // Count the number of IntegrationDailies
+     * const count = await prisma.integrationDaily.count({
+     *   where: {
+     *     // ... the filter for the IntegrationDailies we want to count
+     *   }
+     * })
+    **/
+    count<T extends IntegrationDailyCountArgs>(
+      args?: Subset<T, IntegrationDailyCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], IntegrationDailyCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a IntegrationDaily.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IntegrationDailyAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends IntegrationDailyAggregateArgs>(args: Subset<T, IntegrationDailyAggregateArgs>): Prisma.PrismaPromise<GetIntegrationDailyAggregateType<T>>
+
+    /**
+     * Group by IntegrationDaily.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {IntegrationDailyGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     *
+    **/
+    groupBy<
+      T extends IntegrationDailyGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: IntegrationDailyGroupByArgs['orderBy'] }
+        : { orderBy?: IntegrationDailyGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, IntegrationDailyGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetIntegrationDailyGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the IntegrationDaily model
+   */
+  readonly fields: IntegrationDailyFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for IntegrationDaily.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__IntegrationDailyClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the IntegrationDaily model
+   */
+  interface IntegrationDailyFieldRefs {
+    readonly day: FieldRef<"IntegrationDaily", 'DateTime'>
+    readonly spent: FieldRef<"IntegrationDaily", 'Float'>
+    readonly balance: FieldRef<"IntegrationDaily", 'Float'>
+    readonly used: FieldRef<"IntegrationDaily", 'Int'>
+    readonly remaining: FieldRef<"IntegrationDaily", 'Int'>
+    readonly complete: FieldRef<"IntegrationDaily", 'Boolean'>
+  }
+
+
+  // Custom InputTypes
+  /**
+   * IntegrationDaily findUnique
+   */
+  export type IntegrationDailyFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationDaily
+     */
+    select?: IntegrationDailySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the IntegrationDaily
+     */
+    omit?: IntegrationDailyOmit<ExtArgs> | null
+    /**
+     * Filter, which IntegrationDaily to fetch.
+     */
+    where: IntegrationDailyWhereUniqueInput
+  }
+
+  /**
+   * IntegrationDaily findUniqueOrThrow
+   */
+  export type IntegrationDailyFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationDaily
+     */
+    select?: IntegrationDailySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the IntegrationDaily
+     */
+    omit?: IntegrationDailyOmit<ExtArgs> | null
+    /**
+     * Filter, which IntegrationDaily to fetch.
+     */
+    where: IntegrationDailyWhereUniqueInput
+  }
+
+  /**
+   * IntegrationDaily findFirst
+   */
+  export type IntegrationDailyFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationDaily
+     */
+    select?: IntegrationDailySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the IntegrationDaily
+     */
+    omit?: IntegrationDailyOmit<ExtArgs> | null
+    /**
+     * Filter, which IntegrationDaily to fetch.
+     */
+    where?: IntegrationDailyWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of IntegrationDailies to fetch.
+     */
+    orderBy?: IntegrationDailyOrderByWithRelationInput | IntegrationDailyOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the position for searching for IntegrationDailies.
+     */
+    cursor?: IntegrationDailyWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` IntegrationDailies from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` IntegrationDailies.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     *
+     * Filter by unique combinations of IntegrationDailies.
+     */
+    distinct?: IntegrationDailyScalarFieldEnum | IntegrationDailyScalarFieldEnum[]
+  }
+
+  /**
+   * IntegrationDaily findFirstOrThrow
+   */
+  export type IntegrationDailyFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationDaily
+     */
+    select?: IntegrationDailySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the IntegrationDaily
+     */
+    omit?: IntegrationDailyOmit<ExtArgs> | null
+    /**
+     * Filter, which IntegrationDaily to fetch.
+     */
+    where?: IntegrationDailyWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of IntegrationDailies to fetch.
+     */
+    orderBy?: IntegrationDailyOrderByWithRelationInput | IntegrationDailyOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the position for searching for IntegrationDailies.
+     */
+    cursor?: IntegrationDailyWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` IntegrationDailies from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` IntegrationDailies.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     *
+     * Filter by unique combinations of IntegrationDailies.
+     */
+    distinct?: IntegrationDailyScalarFieldEnum | IntegrationDailyScalarFieldEnum[]
+  }
+
+  /**
+   * IntegrationDaily findMany
+   */
+  export type IntegrationDailyFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationDaily
+     */
+    select?: IntegrationDailySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the IntegrationDaily
+     */
+    omit?: IntegrationDailyOmit<ExtArgs> | null
+    /**
+     * Filter, which IntegrationDailies to fetch.
+     */
+    where?: IntegrationDailyWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of IntegrationDailies to fetch.
+     */
+    orderBy?: IntegrationDailyOrderByWithRelationInput | IntegrationDailyOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the position for listing IntegrationDailies.
+     */
+    cursor?: IntegrationDailyWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` IntegrationDailies from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` IntegrationDailies.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     *
+     * Filter by unique combinations of IntegrationDailies.
+     */
+    distinct?: IntegrationDailyScalarFieldEnum | IntegrationDailyScalarFieldEnum[]
+  }
+
+  /**
+   * IntegrationDaily create
+   */
+  export type IntegrationDailyCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationDaily
+     */
+    select?: IntegrationDailySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the IntegrationDaily
+     */
+    omit?: IntegrationDailyOmit<ExtArgs> | null
+    /**
+     * The data needed to create a IntegrationDaily.
+     */
+    data: XOR<IntegrationDailyCreateInput, IntegrationDailyUncheckedCreateInput>
+  }
+
+  /**
+   * IntegrationDaily createMany
+   */
+  export type IntegrationDailyCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many IntegrationDailies.
+     */
+    data: IntegrationDailyCreateManyInput | IntegrationDailyCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * IntegrationDaily createManyAndReturn
+   */
+  export type IntegrationDailyCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationDaily
+     */
+    select?: IntegrationDailySelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the IntegrationDaily
+     */
+    omit?: IntegrationDailyOmit<ExtArgs> | null
+    /**
+     * The data used to create many IntegrationDailies.
+     */
+    data: IntegrationDailyCreateManyInput | IntegrationDailyCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * IntegrationDaily update
+   */
+  export type IntegrationDailyUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationDaily
+     */
+    select?: IntegrationDailySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the IntegrationDaily
+     */
+    omit?: IntegrationDailyOmit<ExtArgs> | null
+    /**
+     * The data needed to update a IntegrationDaily.
+     */
+    data: XOR<IntegrationDailyUpdateInput, IntegrationDailyUncheckedUpdateInput>
+    /**
+     * Choose, which IntegrationDaily to update.
+     */
+    where: IntegrationDailyWhereUniqueInput
+  }
+
+  /**
+   * IntegrationDaily updateMany
+   */
+  export type IntegrationDailyUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update IntegrationDailies.
+     */
+    data: XOR<IntegrationDailyUpdateManyMutationInput, IntegrationDailyUncheckedUpdateManyInput>
+    /**
+     * Filter which IntegrationDailies to update
+     */
+    where?: IntegrationDailyWhereInput
+    /**
+     * Limit how many IntegrationDailies to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * IntegrationDaily updateManyAndReturn
+   */
+  export type IntegrationDailyUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationDaily
+     */
+    select?: IntegrationDailySelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the IntegrationDaily
+     */
+    omit?: IntegrationDailyOmit<ExtArgs> | null
+    /**
+     * The data used to update IntegrationDailies.
+     */
+    data: XOR<IntegrationDailyUpdateManyMutationInput, IntegrationDailyUncheckedUpdateManyInput>
+    /**
+     * Filter which IntegrationDailies to update
+     */
+    where?: IntegrationDailyWhereInput
+    /**
+     * Limit how many IntegrationDailies to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * IntegrationDaily upsert
+   */
+  export type IntegrationDailyUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationDaily
+     */
+    select?: IntegrationDailySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the IntegrationDaily
+     */
+    omit?: IntegrationDailyOmit<ExtArgs> | null
+    /**
+     * The filter to search for the IntegrationDaily to update in case it exists.
+     */
+    where: IntegrationDailyWhereUniqueInput
+    /**
+     * In case the IntegrationDaily found by the `where` argument doesn't exist, create a new IntegrationDaily with this data.
+     */
+    create: XOR<IntegrationDailyCreateInput, IntegrationDailyUncheckedCreateInput>
+    /**
+     * In case the IntegrationDaily was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<IntegrationDailyUpdateInput, IntegrationDailyUncheckedUpdateInput>
+  }
+
+  /**
+   * IntegrationDaily delete
+   */
+  export type IntegrationDailyDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationDaily
+     */
+    select?: IntegrationDailySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the IntegrationDaily
+     */
+    omit?: IntegrationDailyOmit<ExtArgs> | null
+    /**
+     * Filter which IntegrationDaily to delete.
+     */
+    where: IntegrationDailyWhereUniqueInput
+  }
+
+  /**
+   * IntegrationDaily deleteMany
+   */
+  export type IntegrationDailyDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which IntegrationDailies to delete
+     */
+    where?: IntegrationDailyWhereInput
+    /**
+     * Limit how many IntegrationDailies to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * IntegrationDaily without action
+   */
+  export type IntegrationDailyDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the IntegrationDaily
+     */
+    select?: IntegrationDailySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the IntegrationDaily
+     */
+    omit?: IntegrationDailyOmit<ExtArgs> | null
+  }
+
+
+  /**
+   * Model TelegramCard
+   */
+
+  export type AggregateTelegramCard = {
+    _count: TelegramCardCountAggregateOutputType | null
+    _avg: TelegramCardAvgAggregateOutputType | null
+    _sum: TelegramCardSumAggregateOutputType | null
+    _min: TelegramCardMinAggregateOutputType | null
+    _max: TelegramCardMaxAggregateOutputType | null
+  }
+
+  export type TelegramCardAvgAggregateOutputType = {
+    messageId: number | null
+    attempt: number | null
+  }
+
+  export type TelegramCardSumAggregateOutputType = {
+    messageId: number | null
+    attempt: number | null
+  }
+
+  export type TelegramCardMinAggregateOutputType = {
+    leadId: string | null
+    generation: string | null
+    messageId: number | null
+    appliedAt: Date | null
+    attempt: number | null
+    nextAt: Date | null
+    lease: string | null
+    leaseUntil: Date | null
+    updatedAt: Date | null
+  }
+
+  export type TelegramCardMaxAggregateOutputType = {
+    leadId: string | null
+    generation: string | null
+    messageId: number | null
+    appliedAt: Date | null
+    attempt: number | null
+    nextAt: Date | null
+    lease: string | null
+    leaseUntil: Date | null
+    updatedAt: Date | null
+  }
+
+  export type TelegramCardCountAggregateOutputType = {
+    leadId: number
+    generation: number
+    messageId: number
+    appliedAt: number
+    attempt: number
+    nextAt: number
+    lease: number
+    leaseUntil: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type TelegramCardAvgAggregateInputType = {
+    messageId?: true
+    attempt?: true
+  }
+
+  export type TelegramCardSumAggregateInputType = {
+    messageId?: true
+    attempt?: true
+  }
+
+  export type TelegramCardMinAggregateInputType = {
+    leadId?: true
+    generation?: true
+    messageId?: true
+    appliedAt?: true
+    attempt?: true
+    nextAt?: true
+    lease?: true
+    leaseUntil?: true
+    updatedAt?: true
+  }
+
+  export type TelegramCardMaxAggregateInputType = {
+    leadId?: true
+    generation?: true
+    messageId?: true
+    appliedAt?: true
+    attempt?: true
+    nextAt?: true
+    lease?: true
+    leaseUntil?: true
+    updatedAt?: true
+  }
+
+  export type TelegramCardCountAggregateInputType = {
+    leadId?: true
+    generation?: true
+    messageId?: true
+    appliedAt?: true
+    attempt?: true
+    nextAt?: true
+    lease?: true
+    leaseUntil?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type TelegramCardAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which TelegramCard to aggregate.
+     */
+    where?: TelegramCardWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of TelegramCards to fetch.
+     */
+    orderBy?: TelegramCardOrderByWithRelationInput | TelegramCardOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the start position
+     */
+    cursor?: TelegramCardWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` TelegramCards from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` TelegramCards.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Count returned TelegramCards
+    **/
+    _count?: true | TelegramCardCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to average
+    **/
+    _avg?: TelegramCardAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to sum
+    **/
+    _sum?: TelegramCardSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to find the minimum value
+    **/
+    _min?: TelegramCardMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     *
+     * Select which fields to find the maximum value
+    **/
+    _max?: TelegramCardMaxAggregateInputType
+  }
+
+  export type GetTelegramCardAggregateType<T extends TelegramCardAggregateArgs> = {
+        [P in keyof T & keyof AggregateTelegramCard]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateTelegramCard[P]>
+      : GetScalarType<T[P], AggregateTelegramCard[P]>
+  }
+
+
+
+
+  export type TelegramCardGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TelegramCardWhereInput
+    orderBy?: TelegramCardOrderByWithAggregationInput | TelegramCardOrderByWithAggregationInput[]
+    by: TelegramCardScalarFieldEnum[] | TelegramCardScalarFieldEnum
+    having?: TelegramCardScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: TelegramCardCountAggregateInputType | true
+    _avg?: TelegramCardAvgAggregateInputType
+    _sum?: TelegramCardSumAggregateInputType
+    _min?: TelegramCardMinAggregateInputType
+    _max?: TelegramCardMaxAggregateInputType
+  }
+
+  export type TelegramCardGroupByOutputType = {
+    leadId: string
+    generation: string
+    messageId: number | null
+    appliedAt: Date | null
+    attempt: number
+    nextAt: Date | null
+    lease: string | null
+    leaseUntil: Date | null
+    updatedAt: Date
+    _count: TelegramCardCountAggregateOutputType | null
+    _avg: TelegramCardAvgAggregateOutputType | null
+    _sum: TelegramCardSumAggregateOutputType | null
+    _min: TelegramCardMinAggregateOutputType | null
+    _max: TelegramCardMaxAggregateOutputType | null
+  }
+
+  type GetTelegramCardGroupByPayload<T extends TelegramCardGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<TelegramCardGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof TelegramCardGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], TelegramCardGroupByOutputType[P]>
+            : GetScalarType<T[P], TelegramCardGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type TelegramCardSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    leadId?: boolean
+    generation?: boolean
+    messageId?: boolean
+    appliedAt?: boolean
+    attempt?: boolean
+    nextAt?: boolean
+    lease?: boolean
+    leaseUntil?: boolean
+    updatedAt?: boolean
+    lead?: boolean | LeadDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["telegramCard"]>
+
+  export type TelegramCardSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    leadId?: boolean
+    generation?: boolean
+    messageId?: boolean
+    appliedAt?: boolean
+    attempt?: boolean
+    nextAt?: boolean
+    lease?: boolean
+    leaseUntil?: boolean
+    updatedAt?: boolean
+    lead?: boolean | LeadDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["telegramCard"]>
+
+  export type TelegramCardSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    leadId?: boolean
+    generation?: boolean
+    messageId?: boolean
+    appliedAt?: boolean
+    attempt?: boolean
+    nextAt?: boolean
+    lease?: boolean
+    leaseUntil?: boolean
+    updatedAt?: boolean
+    lead?: boolean | LeadDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["telegramCard"]>
+
+  export type TelegramCardSelectScalar = {
+    leadId?: boolean
+    generation?: boolean
+    messageId?: boolean
+    appliedAt?: boolean
+    attempt?: boolean
+    nextAt?: boolean
+    lease?: boolean
+    leaseUntil?: boolean
+    updatedAt?: boolean
+  }
+
+  export type TelegramCardOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"leadId" | "generation" | "messageId" | "appliedAt" | "attempt" | "nextAt" | "lease" | "leaseUntil" | "updatedAt", ExtArgs["result"]["telegramCard"]>
+  export type TelegramCardInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    lead?: boolean | LeadDefaultArgs<ExtArgs>
+  }
+  export type TelegramCardIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    lead?: boolean | LeadDefaultArgs<ExtArgs>
+  }
+  export type TelegramCardIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    lead?: boolean | LeadDefaultArgs<ExtArgs>
+  }
+
+  export type $TelegramCardPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "TelegramCard"
+    objects: {
+      lead: Prisma.$LeadPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      leadId: string
+      generation: string
+      messageId: number | null
+      appliedAt: Date | null
+      attempt: number
+      nextAt: Date | null
+      lease: string | null
+      leaseUntil: Date | null
+      updatedAt: Date
+    }, ExtArgs["result"]["telegramCard"]>
+    composites: {}
+  }
+
+  type TelegramCardGetPayload<S extends boolean | null | undefined | TelegramCardDefaultArgs> = $Result.GetResult<Prisma.$TelegramCardPayload, S>
+
+  type TelegramCardCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<TelegramCardFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: TelegramCardCountAggregateInputType | true
+    }
+
+  export interface TelegramCardDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['TelegramCard'], meta: { name: 'TelegramCard' } }
+    /**
+     * Find zero or one TelegramCard that matches the filter.
+     * @param {TelegramCardFindUniqueArgs} args - Arguments to find a TelegramCard
+     * @example
+     * // Get one TelegramCard
+     * const telegramCard = await prisma.telegramCard.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends TelegramCardFindUniqueArgs>(args: SelectSubset<T, TelegramCardFindUniqueArgs<ExtArgs>>): Prisma__TelegramCardClient<$Result.GetResult<Prisma.$TelegramCardPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one TelegramCard that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {TelegramCardFindUniqueOrThrowArgs} args - Arguments to find a TelegramCard
+     * @example
+     * // Get one TelegramCard
+     * const telegramCard = await prisma.telegramCard.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends TelegramCardFindUniqueOrThrowArgs>(args: SelectSubset<T, TelegramCardFindUniqueOrThrowArgs<ExtArgs>>): Prisma__TelegramCardClient<$Result.GetResult<Prisma.$TelegramCardPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first TelegramCard that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TelegramCardFindFirstArgs} args - Arguments to find a TelegramCard
+     * @example
+     * // Get one TelegramCard
+     * const telegramCard = await prisma.telegramCard.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends TelegramCardFindFirstArgs>(args?: SelectSubset<T, TelegramCardFindFirstArgs<ExtArgs>>): Prisma__TelegramCardClient<$Result.GetResult<Prisma.$TelegramCardPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first TelegramCard that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TelegramCardFindFirstOrThrowArgs} args - Arguments to find a TelegramCard
+     * @example
+     * // Get one TelegramCard
+     * const telegramCard = await prisma.telegramCard.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends TelegramCardFindFirstOrThrowArgs>(args?: SelectSubset<T, TelegramCardFindFirstOrThrowArgs<ExtArgs>>): Prisma__TelegramCardClient<$Result.GetResult<Prisma.$TelegramCardPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more TelegramCards that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TelegramCardFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all TelegramCards
+     * const telegramCards = await prisma.telegramCard.findMany()
+     *
+     * // Get first 10 TelegramCards
+     * const telegramCards = await prisma.telegramCard.findMany({ take: 10 })
+     *
+     * // Only select the `leadId`
+     * const telegramCardWithLeadIdOnly = await prisma.telegramCard.findMany({ select: { leadId: true } })
+     *
+     */
+    findMany<T extends TelegramCardFindManyArgs>(args?: SelectSubset<T, TelegramCardFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TelegramCardPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a TelegramCard.
+     * @param {TelegramCardCreateArgs} args - Arguments to create a TelegramCard.
+     * @example
+     * // Create one TelegramCard
+     * const TelegramCard = await prisma.telegramCard.create({
+     *   data: {
+     *     // ... data to create a TelegramCard
+     *   }
+     * })
+     *
+     */
+    create<T extends TelegramCardCreateArgs>(args: SelectSubset<T, TelegramCardCreateArgs<ExtArgs>>): Prisma__TelegramCardClient<$Result.GetResult<Prisma.$TelegramCardPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many TelegramCards.
+     * @param {TelegramCardCreateManyArgs} args - Arguments to create many TelegramCards.
+     * @example
+     * // Create many TelegramCards
+     * const telegramCard = await prisma.telegramCard.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *
+     */
+    createMany<T extends TelegramCardCreateManyArgs>(args?: SelectSubset<T, TelegramCardCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many TelegramCards and returns the data saved in the database.
+     * @param {TelegramCardCreateManyAndReturnArgs} args - Arguments to create many TelegramCards.
+     * @example
+     * // Create many TelegramCards
+     * const telegramCard = await prisma.telegramCard.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *
+     * // Create many TelegramCards and only return the `leadId`
+     * const telegramCardWithLeadIdOnly = await prisma.telegramCard.createManyAndReturn({
+     *   select: { leadId: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     *
+     */
+    createManyAndReturn<T extends TelegramCardCreateManyAndReturnArgs>(args?: SelectSubset<T, TelegramCardCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TelegramCardPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a TelegramCard.
+     * @param {TelegramCardDeleteArgs} args - Arguments to delete one TelegramCard.
+     * @example
+     * // Delete one TelegramCard
+     * const TelegramCard = await prisma.telegramCard.delete({
+     *   where: {
+     *     // ... filter to delete one TelegramCard
+     *   }
+     * })
+     *
+     */
+    delete<T extends TelegramCardDeleteArgs>(args: SelectSubset<T, TelegramCardDeleteArgs<ExtArgs>>): Prisma__TelegramCardClient<$Result.GetResult<Prisma.$TelegramCardPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one TelegramCard.
+     * @param {TelegramCardUpdateArgs} args - Arguments to update one TelegramCard.
+     * @example
+     * // Update one TelegramCard
+     * const telegramCard = await prisma.telegramCard.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     *
+     */
+    update<T extends TelegramCardUpdateArgs>(args: SelectSubset<T, TelegramCardUpdateArgs<ExtArgs>>): Prisma__TelegramCardClient<$Result.GetResult<Prisma.$TelegramCardPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more TelegramCards.
+     * @param {TelegramCardDeleteManyArgs} args - Arguments to filter TelegramCards to delete.
+     * @example
+     * // Delete a few TelegramCards
+     * const { count } = await prisma.telegramCard.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     *
+     */
+    deleteMany<T extends TelegramCardDeleteManyArgs>(args?: SelectSubset<T, TelegramCardDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more TelegramCards.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TelegramCardUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many TelegramCards
+     * const telegramCard = await prisma.telegramCard.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     *
+     */
+    updateMany<T extends TelegramCardUpdateManyArgs>(args: SelectSubset<T, TelegramCardUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more TelegramCards and returns the data updated in the database.
+     * @param {TelegramCardUpdateManyAndReturnArgs} args - Arguments to update many TelegramCards.
+     * @example
+     * // Update many TelegramCards
+     * const telegramCard = await prisma.telegramCard.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *
+     * // Update zero or more TelegramCards and only return the `leadId`
+     * const telegramCardWithLeadIdOnly = await prisma.telegramCard.updateManyAndReturn({
+     *   select: { leadId: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     *
+     */
+    updateManyAndReturn<T extends TelegramCardUpdateManyAndReturnArgs>(args: SelectSubset<T, TelegramCardUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TelegramCardPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one TelegramCard.
+     * @param {TelegramCardUpsertArgs} args - Arguments to update or create a TelegramCard.
+     * @example
+     * // Update or create a TelegramCard
+     * const telegramCard = await prisma.telegramCard.upsert({
+     *   create: {
+     *     // ... data to create a TelegramCard
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the TelegramCard we want to update
+     *   }
+     * })
+     */
+    upsert<T extends TelegramCardUpsertArgs>(args: SelectSubset<T, TelegramCardUpsertArgs<ExtArgs>>): Prisma__TelegramCardClient<$Result.GetResult<Prisma.$TelegramCardPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of TelegramCards.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TelegramCardCountArgs} args - Arguments to filter TelegramCards to count.
+     * @example
+     * // Count the number of TelegramCards
+     * const count = await prisma.telegramCard.count({
+     *   where: {
+     *     // ... the filter for the TelegramCards we want to count
+     *   }
+     * })
+    **/
+    count<T extends TelegramCardCountArgs>(
+      args?: Subset<T, TelegramCardCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], TelegramCardCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a TelegramCard.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TelegramCardAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends TelegramCardAggregateArgs>(args: Subset<T, TelegramCardAggregateArgs>): Prisma.PrismaPromise<GetTelegramCardAggregateType<T>>
+
+    /**
+     * Group by TelegramCard.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TelegramCardGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     *
+    **/
+    groupBy<
+      T extends TelegramCardGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: TelegramCardGroupByArgs['orderBy'] }
+        : { orderBy?: TelegramCardGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, TelegramCardGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetTelegramCardGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the TelegramCard model
+   */
+  readonly fields: TelegramCardFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for TelegramCard.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__TelegramCardClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    lead<T extends LeadDefaultArgs<ExtArgs> = {}>(args?: Subset<T, LeadDefaultArgs<ExtArgs>>): Prisma__LeadClient<$Result.GetResult<Prisma.$LeadPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the TelegramCard model
+   */
+  interface TelegramCardFieldRefs {
+    readonly leadId: FieldRef<"TelegramCard", 'String'>
+    readonly generation: FieldRef<"TelegramCard", 'String'>
+    readonly messageId: FieldRef<"TelegramCard", 'Int'>
+    readonly appliedAt: FieldRef<"TelegramCard", 'DateTime'>
+    readonly attempt: FieldRef<"TelegramCard", 'Int'>
+    readonly nextAt: FieldRef<"TelegramCard", 'DateTime'>
+    readonly lease: FieldRef<"TelegramCard", 'String'>
+    readonly leaseUntil: FieldRef<"TelegramCard", 'DateTime'>
+    readonly updatedAt: FieldRef<"TelegramCard", 'DateTime'>
+  }
+
+
+  // Custom InputTypes
+  /**
+   * TelegramCard findUnique
+   */
+  export type TelegramCardFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TelegramCard
+     */
+    select?: TelegramCardSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TelegramCard
+     */
+    omit?: TelegramCardOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TelegramCardInclude<ExtArgs> | null
+    /**
+     * Filter, which TelegramCard to fetch.
+     */
+    where: TelegramCardWhereUniqueInput
+  }
+
+  /**
+   * TelegramCard findUniqueOrThrow
+   */
+  export type TelegramCardFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TelegramCard
+     */
+    select?: TelegramCardSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TelegramCard
+     */
+    omit?: TelegramCardOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TelegramCardInclude<ExtArgs> | null
+    /**
+     * Filter, which TelegramCard to fetch.
+     */
+    where: TelegramCardWhereUniqueInput
+  }
+
+  /**
+   * TelegramCard findFirst
+   */
+  export type TelegramCardFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TelegramCard
+     */
+    select?: TelegramCardSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TelegramCard
+     */
+    omit?: TelegramCardOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TelegramCardInclude<ExtArgs> | null
+    /**
+     * Filter, which TelegramCard to fetch.
+     */
+    where?: TelegramCardWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of TelegramCards to fetch.
+     */
+    orderBy?: TelegramCardOrderByWithRelationInput | TelegramCardOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the position for searching for TelegramCards.
+     */
+    cursor?: TelegramCardWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` TelegramCards from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` TelegramCards.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     *
+     * Filter by unique combinations of TelegramCards.
+     */
+    distinct?: TelegramCardScalarFieldEnum | TelegramCardScalarFieldEnum[]
+  }
+
+  /**
+   * TelegramCard findFirstOrThrow
+   */
+  export type TelegramCardFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TelegramCard
+     */
+    select?: TelegramCardSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TelegramCard
+     */
+    omit?: TelegramCardOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TelegramCardInclude<ExtArgs> | null
+    /**
+     * Filter, which TelegramCard to fetch.
+     */
+    where?: TelegramCardWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of TelegramCards to fetch.
+     */
+    orderBy?: TelegramCardOrderByWithRelationInput | TelegramCardOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the position for searching for TelegramCards.
+     */
+    cursor?: TelegramCardWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` TelegramCards from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` TelegramCards.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     *
+     * Filter by unique combinations of TelegramCards.
+     */
+    distinct?: TelegramCardScalarFieldEnum | TelegramCardScalarFieldEnum[]
+  }
+
+  /**
+   * TelegramCard findMany
+   */
+  export type TelegramCardFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TelegramCard
+     */
+    select?: TelegramCardSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TelegramCard
+     */
+    omit?: TelegramCardOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TelegramCardInclude<ExtArgs> | null
+    /**
+     * Filter, which TelegramCards to fetch.
+     */
+    where?: TelegramCardWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     *
+     * Determine the order of TelegramCards to fetch.
+     */
+    orderBy?: TelegramCardOrderByWithRelationInput | TelegramCardOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     *
+     * Sets the position for listing TelegramCards.
+     */
+    cursor?: TelegramCardWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Take `±n` TelegramCards from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     *
+     * Skip the first `n` TelegramCards.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     *
+     * Filter by unique combinations of TelegramCards.
+     */
+    distinct?: TelegramCardScalarFieldEnum | TelegramCardScalarFieldEnum[]
+  }
+
+  /**
+   * TelegramCard create
+   */
+  export type TelegramCardCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TelegramCard
+     */
+    select?: TelegramCardSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TelegramCard
+     */
+    omit?: TelegramCardOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TelegramCardInclude<ExtArgs> | null
+    /**
+     * The data needed to create a TelegramCard.
+     */
+    data: XOR<TelegramCardCreateInput, TelegramCardUncheckedCreateInput>
+  }
+
+  /**
+   * TelegramCard createMany
+   */
+  export type TelegramCardCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many TelegramCards.
+     */
+    data: TelegramCardCreateManyInput | TelegramCardCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * TelegramCard createManyAndReturn
+   */
+  export type TelegramCardCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TelegramCard
+     */
+    select?: TelegramCardSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the TelegramCard
+     */
+    omit?: TelegramCardOmit<ExtArgs> | null
+    /**
+     * The data used to create many TelegramCards.
+     */
+    data: TelegramCardCreateManyInput | TelegramCardCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TelegramCardIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * TelegramCard update
+   */
+  export type TelegramCardUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TelegramCard
+     */
+    select?: TelegramCardSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TelegramCard
+     */
+    omit?: TelegramCardOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TelegramCardInclude<ExtArgs> | null
+    /**
+     * The data needed to update a TelegramCard.
+     */
+    data: XOR<TelegramCardUpdateInput, TelegramCardUncheckedUpdateInput>
+    /**
+     * Choose, which TelegramCard to update.
+     */
+    where: TelegramCardWhereUniqueInput
+  }
+
+  /**
+   * TelegramCard updateMany
+   */
+  export type TelegramCardUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update TelegramCards.
+     */
+    data: XOR<TelegramCardUpdateManyMutationInput, TelegramCardUncheckedUpdateManyInput>
+    /**
+     * Filter which TelegramCards to update
+     */
+    where?: TelegramCardWhereInput
+    /**
+     * Limit how many TelegramCards to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * TelegramCard updateManyAndReturn
+   */
+  export type TelegramCardUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TelegramCard
+     */
+    select?: TelegramCardSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the TelegramCard
+     */
+    omit?: TelegramCardOmit<ExtArgs> | null
+    /**
+     * The data used to update TelegramCards.
+     */
+    data: XOR<TelegramCardUpdateManyMutationInput, TelegramCardUncheckedUpdateManyInput>
+    /**
+     * Filter which TelegramCards to update
+     */
+    where?: TelegramCardWhereInput
+    /**
+     * Limit how many TelegramCards to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TelegramCardIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * TelegramCard upsert
+   */
+  export type TelegramCardUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TelegramCard
+     */
+    select?: TelegramCardSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TelegramCard
+     */
+    omit?: TelegramCardOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TelegramCardInclude<ExtArgs> | null
+    /**
+     * The filter to search for the TelegramCard to update in case it exists.
+     */
+    where: TelegramCardWhereUniqueInput
+    /**
+     * In case the TelegramCard found by the `where` argument doesn't exist, create a new TelegramCard with this data.
+     */
+    create: XOR<TelegramCardCreateInput, TelegramCardUncheckedCreateInput>
+    /**
+     * In case the TelegramCard was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<TelegramCardUpdateInput, TelegramCardUncheckedUpdateInput>
+  }
+
+  /**
+   * TelegramCard delete
+   */
+  export type TelegramCardDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TelegramCard
+     */
+    select?: TelegramCardSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TelegramCard
+     */
+    omit?: TelegramCardOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TelegramCardInclude<ExtArgs> | null
+    /**
+     * Filter which TelegramCard to delete.
+     */
+    where: TelegramCardWhereUniqueInput
+  }
+
+  /**
+   * TelegramCard deleteMany
+   */
+  export type TelegramCardDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which TelegramCards to delete
+     */
+    where?: TelegramCardWhereInput
+    /**
+     * Limit how many TelegramCards to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * TelegramCard without action
+   */
+  export type TelegramCardDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TelegramCard
+     */
+    select?: TelegramCardSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TelegramCard
+     */
+    omit?: TelegramCardOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TelegramCardInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -61166,6 +66916,64 @@ export namespace Prisma {
   };
 
   export type SessionScalarFieldEnum = (typeof SessionScalarFieldEnum)[keyof typeof SessionScalarFieldEnum]
+
+
+  export const IntegrationStateScalarFieldEnum: {
+    key: 'key',
+    data: 'data',
+    revision: 'revision',
+    updatedAt: 'updatedAt'
+  };
+
+  export type IntegrationStateScalarFieldEnum = (typeof IntegrationStateScalarFieldEnum)[keyof typeof IntegrationStateScalarFieldEnum]
+
+
+  export const IntegrationIncidentScalarFieldEnum: {
+    id: 'id',
+    direction: 'direction',
+    level: 'level',
+    openedAt: 'openedAt',
+    closedAt: 'closedAt'
+  };
+
+  export type IntegrationIncidentScalarFieldEnum = (typeof IntegrationIncidentScalarFieldEnum)[keyof typeof IntegrationIncidentScalarFieldEnum]
+
+
+  export const IntegrationUsageScalarFieldEnum: {
+    at: 'at',
+    balance: 'balance',
+    used: 'used',
+    remaining: 'remaining'
+  };
+
+  export type IntegrationUsageScalarFieldEnum = (typeof IntegrationUsageScalarFieldEnum)[keyof typeof IntegrationUsageScalarFieldEnum]
+
+
+  export const IntegrationDailyScalarFieldEnum: {
+    day: 'day',
+    spent: 'spent',
+    balance: 'balance',
+    used: 'used',
+    remaining: 'remaining',
+    complete: 'complete'
+  };
+
+  export type IntegrationDailyScalarFieldEnum = (typeof IntegrationDailyScalarFieldEnum)[keyof typeof IntegrationDailyScalarFieldEnum]
+
+
+  export const TelegramCardScalarFieldEnum: {
+    leadId: 'leadId',
+    generation: 'generation',
+    messageId: 'messageId',
+    appliedAt: 'appliedAt',
+    attempt: 'attempt',
+    nextAt: 'nextAt',
+    lease: 'lease',
+    leaseUntil: 'leaseUntil',
+    updatedAt: 'updatedAt'
+  };
+
+  export type TelegramCardScalarFieldEnum = (typeof TelegramCardScalarFieldEnum)[keyof typeof TelegramCardScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -64926,6 +70734,7 @@ export namespace Prisma {
     addressCheck?: XOR<AddressCheckNullableScalarRelationFilter, AddressCheckWhereInput> | null
     history?: LeadStatusHistoryListRelationFilter
     decisionEvents?: LeadDecisionEventListRelationFilter
+    botMessages?: TelegramCardListRelationFilter
     deliveryAttempts?: LeadDeliveryAttemptListRelationFilter
     notification?: XOR<LeadNotificationNullableScalarRelationFilter, LeadNotificationWhereInput> | null
     activityEvents?: LeadActivityEventListRelationFilter
@@ -65036,6 +70845,7 @@ export namespace Prisma {
     addressCheck?: AddressCheckOrderByWithRelationInput
     history?: LeadStatusHistoryOrderByRelationAggregateInput
     decisionEvents?: LeadDecisionEventOrderByRelationAggregateInput
+    botMessages?: TelegramCardOrderByRelationAggregateInput
     deliveryAttempts?: LeadDeliveryAttemptOrderByRelationAggregateInput
     notification?: LeadNotificationOrderByWithRelationInput
     activityEvents?: LeadActivityEventOrderByRelationAggregateInput
@@ -65150,6 +70960,7 @@ export namespace Prisma {
     addressCheck?: XOR<AddressCheckNullableScalarRelationFilter, AddressCheckWhereInput> | null
     history?: LeadStatusHistoryListRelationFilter
     decisionEvents?: LeadDecisionEventListRelationFilter
+    botMessages?: TelegramCardListRelationFilter
     deliveryAttempts?: LeadDeliveryAttemptListRelationFilter
     notification?: XOR<LeadNotificationNullableScalarRelationFilter, LeadNotificationWhereInput> | null
     activityEvents?: LeadActivityEventListRelationFilter
@@ -66088,6 +71899,293 @@ export namespace Prisma {
     tokenHash?: StringWithAggregatesFilter<"Session"> | string
     expiresAt?: DateTimeWithAggregatesFilter<"Session"> | Date | string
     createdAt?: DateTimeWithAggregatesFilter<"Session"> | Date | string
+  }
+
+  export type IntegrationStateWhereInput = {
+    AND?: IntegrationStateWhereInput | IntegrationStateWhereInput[]
+    OR?: IntegrationStateWhereInput[]
+    NOT?: IntegrationStateWhereInput | IntegrationStateWhereInput[]
+    key?: StringFilter<"IntegrationState"> | string
+    data?: JsonFilter<"IntegrationState">
+    revision?: IntFilter<"IntegrationState"> | number
+    updatedAt?: DateTimeFilter<"IntegrationState"> | Date | string
+  }
+
+  export type IntegrationStateOrderByWithRelationInput = {
+    key?: SortOrder
+    data?: SortOrder
+    revision?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type IntegrationStateWhereUniqueInput = Prisma.AtLeast<{
+    key?: string
+    AND?: IntegrationStateWhereInput | IntegrationStateWhereInput[]
+    OR?: IntegrationStateWhereInput[]
+    NOT?: IntegrationStateWhereInput | IntegrationStateWhereInput[]
+    data?: JsonFilter<"IntegrationState">
+    revision?: IntFilter<"IntegrationState"> | number
+    updatedAt?: DateTimeFilter<"IntegrationState"> | Date | string
+  }, "key">
+
+  export type IntegrationStateOrderByWithAggregationInput = {
+    key?: SortOrder
+    data?: SortOrder
+    revision?: SortOrder
+    updatedAt?: SortOrder
+    _count?: IntegrationStateCountOrderByAggregateInput
+    _avg?: IntegrationStateAvgOrderByAggregateInput
+    _max?: IntegrationStateMaxOrderByAggregateInput
+    _min?: IntegrationStateMinOrderByAggregateInput
+    _sum?: IntegrationStateSumOrderByAggregateInput
+  }
+
+  export type IntegrationStateScalarWhereWithAggregatesInput = {
+    AND?: IntegrationStateScalarWhereWithAggregatesInput | IntegrationStateScalarWhereWithAggregatesInput[]
+    OR?: IntegrationStateScalarWhereWithAggregatesInput[]
+    NOT?: IntegrationStateScalarWhereWithAggregatesInput | IntegrationStateScalarWhereWithAggregatesInput[]
+    key?: StringWithAggregatesFilter<"IntegrationState"> | string
+    data?: JsonWithAggregatesFilter<"IntegrationState">
+    revision?: IntWithAggregatesFilter<"IntegrationState"> | number
+    updatedAt?: DateTimeWithAggregatesFilter<"IntegrationState"> | Date | string
+  }
+
+  export type IntegrationIncidentWhereInput = {
+    AND?: IntegrationIncidentWhereInput | IntegrationIncidentWhereInput[]
+    OR?: IntegrationIncidentWhereInput[]
+    NOT?: IntegrationIncidentWhereInput | IntegrationIncidentWhereInput[]
+    id?: StringFilter<"IntegrationIncident"> | string
+    direction?: StringFilter<"IntegrationIncident"> | string
+    level?: StringFilter<"IntegrationIncident"> | string
+    openedAt?: DateTimeFilter<"IntegrationIncident"> | Date | string
+    closedAt?: DateTimeNullableFilter<"IntegrationIncident"> | Date | string | null
+  }
+
+  export type IntegrationIncidentOrderByWithRelationInput = {
+    id?: SortOrder
+    direction?: SortOrder
+    level?: SortOrder
+    openedAt?: SortOrder
+    closedAt?: SortOrderInput | SortOrder
+  }
+
+  export type IntegrationIncidentWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: IntegrationIncidentWhereInput | IntegrationIncidentWhereInput[]
+    OR?: IntegrationIncidentWhereInput[]
+    NOT?: IntegrationIncidentWhereInput | IntegrationIncidentWhereInput[]
+    direction?: StringFilter<"IntegrationIncident"> | string
+    level?: StringFilter<"IntegrationIncident"> | string
+    openedAt?: DateTimeFilter<"IntegrationIncident"> | Date | string
+    closedAt?: DateTimeNullableFilter<"IntegrationIncident"> | Date | string | null
+  }, "id">
+
+  export type IntegrationIncidentOrderByWithAggregationInput = {
+    id?: SortOrder
+    direction?: SortOrder
+    level?: SortOrder
+    openedAt?: SortOrder
+    closedAt?: SortOrderInput | SortOrder
+    _count?: IntegrationIncidentCountOrderByAggregateInput
+    _max?: IntegrationIncidentMaxOrderByAggregateInput
+    _min?: IntegrationIncidentMinOrderByAggregateInput
+  }
+
+  export type IntegrationIncidentScalarWhereWithAggregatesInput = {
+    AND?: IntegrationIncidentScalarWhereWithAggregatesInput | IntegrationIncidentScalarWhereWithAggregatesInput[]
+    OR?: IntegrationIncidentScalarWhereWithAggregatesInput[]
+    NOT?: IntegrationIncidentScalarWhereWithAggregatesInput | IntegrationIncidentScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"IntegrationIncident"> | string
+    direction?: StringWithAggregatesFilter<"IntegrationIncident"> | string
+    level?: StringWithAggregatesFilter<"IntegrationIncident"> | string
+    openedAt?: DateTimeWithAggregatesFilter<"IntegrationIncident"> | Date | string
+    closedAt?: DateTimeNullableWithAggregatesFilter<"IntegrationIncident"> | Date | string | null
+  }
+
+  export type IntegrationUsageWhereInput = {
+    AND?: IntegrationUsageWhereInput | IntegrationUsageWhereInput[]
+    OR?: IntegrationUsageWhereInput[]
+    NOT?: IntegrationUsageWhereInput | IntegrationUsageWhereInput[]
+    at?: DateTimeFilter<"IntegrationUsage"> | Date | string
+    balance?: FloatNullableFilter<"IntegrationUsage"> | number | null
+    used?: IntNullableFilter<"IntegrationUsage"> | number | null
+    remaining?: IntNullableFilter<"IntegrationUsage"> | number | null
+  }
+
+  export type IntegrationUsageOrderByWithRelationInput = {
+    at?: SortOrder
+    balance?: SortOrderInput | SortOrder
+    used?: SortOrderInput | SortOrder
+    remaining?: SortOrderInput | SortOrder
+  }
+
+  export type IntegrationUsageWhereUniqueInput = Prisma.AtLeast<{
+    at?: Date | string
+    AND?: IntegrationUsageWhereInput | IntegrationUsageWhereInput[]
+    OR?: IntegrationUsageWhereInput[]
+    NOT?: IntegrationUsageWhereInput | IntegrationUsageWhereInput[]
+    balance?: FloatNullableFilter<"IntegrationUsage"> | number | null
+    used?: IntNullableFilter<"IntegrationUsage"> | number | null
+    remaining?: IntNullableFilter<"IntegrationUsage"> | number | null
+  }, "at">
+
+  export type IntegrationUsageOrderByWithAggregationInput = {
+    at?: SortOrder
+    balance?: SortOrderInput | SortOrder
+    used?: SortOrderInput | SortOrder
+    remaining?: SortOrderInput | SortOrder
+    _count?: IntegrationUsageCountOrderByAggregateInput
+    _avg?: IntegrationUsageAvgOrderByAggregateInput
+    _max?: IntegrationUsageMaxOrderByAggregateInput
+    _min?: IntegrationUsageMinOrderByAggregateInput
+    _sum?: IntegrationUsageSumOrderByAggregateInput
+  }
+
+  export type IntegrationUsageScalarWhereWithAggregatesInput = {
+    AND?: IntegrationUsageScalarWhereWithAggregatesInput | IntegrationUsageScalarWhereWithAggregatesInput[]
+    OR?: IntegrationUsageScalarWhereWithAggregatesInput[]
+    NOT?: IntegrationUsageScalarWhereWithAggregatesInput | IntegrationUsageScalarWhereWithAggregatesInput[]
+    at?: DateTimeWithAggregatesFilter<"IntegrationUsage"> | Date | string
+    balance?: FloatNullableWithAggregatesFilter<"IntegrationUsage"> | number | null
+    used?: IntNullableWithAggregatesFilter<"IntegrationUsage"> | number | null
+    remaining?: IntNullableWithAggregatesFilter<"IntegrationUsage"> | number | null
+  }
+
+  export type IntegrationDailyWhereInput = {
+    AND?: IntegrationDailyWhereInput | IntegrationDailyWhereInput[]
+    OR?: IntegrationDailyWhereInput[]
+    NOT?: IntegrationDailyWhereInput | IntegrationDailyWhereInput[]
+    day?: DateTimeFilter<"IntegrationDaily"> | Date | string
+    spent?: FloatNullableFilter<"IntegrationDaily"> | number | null
+    balance?: FloatNullableFilter<"IntegrationDaily"> | number | null
+    used?: IntNullableFilter<"IntegrationDaily"> | number | null
+    remaining?: IntNullableFilter<"IntegrationDaily"> | number | null
+    complete?: BoolFilter<"IntegrationDaily"> | boolean
+  }
+
+  export type IntegrationDailyOrderByWithRelationInput = {
+    day?: SortOrder
+    spent?: SortOrderInput | SortOrder
+    balance?: SortOrderInput | SortOrder
+    used?: SortOrderInput | SortOrder
+    remaining?: SortOrderInput | SortOrder
+    complete?: SortOrder
+  }
+
+  export type IntegrationDailyWhereUniqueInput = Prisma.AtLeast<{
+    day?: Date | string
+    AND?: IntegrationDailyWhereInput | IntegrationDailyWhereInput[]
+    OR?: IntegrationDailyWhereInput[]
+    NOT?: IntegrationDailyWhereInput | IntegrationDailyWhereInput[]
+    spent?: FloatNullableFilter<"IntegrationDaily"> | number | null
+    balance?: FloatNullableFilter<"IntegrationDaily"> | number | null
+    used?: IntNullableFilter<"IntegrationDaily"> | number | null
+    remaining?: IntNullableFilter<"IntegrationDaily"> | number | null
+    complete?: BoolFilter<"IntegrationDaily"> | boolean
+  }, "day">
+
+  export type IntegrationDailyOrderByWithAggregationInput = {
+    day?: SortOrder
+    spent?: SortOrderInput | SortOrder
+    balance?: SortOrderInput | SortOrder
+    used?: SortOrderInput | SortOrder
+    remaining?: SortOrderInput | SortOrder
+    complete?: SortOrder
+    _count?: IntegrationDailyCountOrderByAggregateInput
+    _avg?: IntegrationDailyAvgOrderByAggregateInput
+    _max?: IntegrationDailyMaxOrderByAggregateInput
+    _min?: IntegrationDailyMinOrderByAggregateInput
+    _sum?: IntegrationDailySumOrderByAggregateInput
+  }
+
+  export type IntegrationDailyScalarWhereWithAggregatesInput = {
+    AND?: IntegrationDailyScalarWhereWithAggregatesInput | IntegrationDailyScalarWhereWithAggregatesInput[]
+    OR?: IntegrationDailyScalarWhereWithAggregatesInput[]
+    NOT?: IntegrationDailyScalarWhereWithAggregatesInput | IntegrationDailyScalarWhereWithAggregatesInput[]
+    day?: DateTimeWithAggregatesFilter<"IntegrationDaily"> | Date | string
+    spent?: FloatNullableWithAggregatesFilter<"IntegrationDaily"> | number | null
+    balance?: FloatNullableWithAggregatesFilter<"IntegrationDaily"> | number | null
+    used?: IntNullableWithAggregatesFilter<"IntegrationDaily"> | number | null
+    remaining?: IntNullableWithAggregatesFilter<"IntegrationDaily"> | number | null
+    complete?: BoolWithAggregatesFilter<"IntegrationDaily"> | boolean
+  }
+
+  export type TelegramCardWhereInput = {
+    AND?: TelegramCardWhereInput | TelegramCardWhereInput[]
+    OR?: TelegramCardWhereInput[]
+    NOT?: TelegramCardWhereInput | TelegramCardWhereInput[]
+    leadId?: StringFilter<"TelegramCard"> | string
+    generation?: StringFilter<"TelegramCard"> | string
+    messageId?: IntNullableFilter<"TelegramCard"> | number | null
+    appliedAt?: DateTimeNullableFilter<"TelegramCard"> | Date | string | null
+    attempt?: IntFilter<"TelegramCard"> | number
+    nextAt?: DateTimeNullableFilter<"TelegramCard"> | Date | string | null
+    lease?: StringNullableFilter<"TelegramCard"> | string | null
+    leaseUntil?: DateTimeNullableFilter<"TelegramCard"> | Date | string | null
+    updatedAt?: DateTimeFilter<"TelegramCard"> | Date | string
+    lead?: XOR<LeadScalarRelationFilter, LeadWhereInput>
+  }
+
+  export type TelegramCardOrderByWithRelationInput = {
+    leadId?: SortOrder
+    generation?: SortOrder
+    messageId?: SortOrderInput | SortOrder
+    appliedAt?: SortOrderInput | SortOrder
+    attempt?: SortOrder
+    nextAt?: SortOrderInput | SortOrder
+    lease?: SortOrderInput | SortOrder
+    leaseUntil?: SortOrderInput | SortOrder
+    updatedAt?: SortOrder
+    lead?: LeadOrderByWithRelationInput
+  }
+
+  export type TelegramCardWhereUniqueInput = Prisma.AtLeast<{
+    leadId_generation?: TelegramCardLeadIdGenerationCompoundUniqueInput
+    AND?: TelegramCardWhereInput | TelegramCardWhereInput[]
+    OR?: TelegramCardWhereInput[]
+    NOT?: TelegramCardWhereInput | TelegramCardWhereInput[]
+    leadId?: StringFilter<"TelegramCard"> | string
+    generation?: StringFilter<"TelegramCard"> | string
+    messageId?: IntNullableFilter<"TelegramCard"> | number | null
+    appliedAt?: DateTimeNullableFilter<"TelegramCard"> | Date | string | null
+    attempt?: IntFilter<"TelegramCard"> | number
+    nextAt?: DateTimeNullableFilter<"TelegramCard"> | Date | string | null
+    lease?: StringNullableFilter<"TelegramCard"> | string | null
+    leaseUntil?: DateTimeNullableFilter<"TelegramCard"> | Date | string | null
+    updatedAt?: DateTimeFilter<"TelegramCard"> | Date | string
+    lead?: XOR<LeadScalarRelationFilter, LeadWhereInput>
+  }, "leadId_generation">
+
+  export type TelegramCardOrderByWithAggregationInput = {
+    leadId?: SortOrder
+    generation?: SortOrder
+    messageId?: SortOrderInput | SortOrder
+    appliedAt?: SortOrderInput | SortOrder
+    attempt?: SortOrder
+    nextAt?: SortOrderInput | SortOrder
+    lease?: SortOrderInput | SortOrder
+    leaseUntil?: SortOrderInput | SortOrder
+    updatedAt?: SortOrder
+    _count?: TelegramCardCountOrderByAggregateInput
+    _avg?: TelegramCardAvgOrderByAggregateInput
+    _max?: TelegramCardMaxOrderByAggregateInput
+    _min?: TelegramCardMinOrderByAggregateInput
+    _sum?: TelegramCardSumOrderByAggregateInput
+  }
+
+  export type TelegramCardScalarWhereWithAggregatesInput = {
+    AND?: TelegramCardScalarWhereWithAggregatesInput | TelegramCardScalarWhereWithAggregatesInput[]
+    OR?: TelegramCardScalarWhereWithAggregatesInput[]
+    NOT?: TelegramCardScalarWhereWithAggregatesInput | TelegramCardScalarWhereWithAggregatesInput[]
+    leadId?: StringWithAggregatesFilter<"TelegramCard"> | string
+    generation?: StringWithAggregatesFilter<"TelegramCard"> | string
+    messageId?: IntNullableWithAggregatesFilter<"TelegramCard"> | number | null
+    appliedAt?: DateTimeNullableWithAggregatesFilter<"TelegramCard"> | Date | string | null
+    attempt?: IntWithAggregatesFilter<"TelegramCard"> | number
+    nextAt?: DateTimeNullableWithAggregatesFilter<"TelegramCard"> | Date | string | null
+    lease?: StringNullableWithAggregatesFilter<"TelegramCard"> | string | null
+    leaseUntil?: DateTimeNullableWithAggregatesFilter<"TelegramCard"> | Date | string | null
+    updatedAt?: DateTimeWithAggregatesFilter<"TelegramCard"> | Date | string
   }
 
   export type ProviderCreateInput = {
@@ -69678,6 +75776,7 @@ export namespace Prisma {
     addressCheck?: AddressCheckCreateNestedOneWithoutLeadsInput
     history?: LeadStatusHistoryCreateNestedManyWithoutLeadInput
     decisionEvents?: LeadDecisionEventCreateNestedManyWithoutLeadInput
+    botMessages?: TelegramCardCreateNestedManyWithoutLeadInput
     deliveryAttempts?: LeadDeliveryAttemptCreateNestedManyWithoutLeadInput
     notification?: LeadNotificationCreateNestedOneWithoutLeadInput
     activityEvents?: LeadActivityEventCreateNestedManyWithoutLeadInput
@@ -69783,6 +75882,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     history?: LeadStatusHistoryUncheckedCreateNestedManyWithoutLeadInput
     decisionEvents?: LeadDecisionEventUncheckedCreateNestedManyWithoutLeadInput
+    botMessages?: TelegramCardUncheckedCreateNestedManyWithoutLeadInput
     deliveryAttempts?: LeadDeliveryAttemptUncheckedCreateNestedManyWithoutLeadInput
     notification?: LeadNotificationUncheckedCreateNestedOneWithoutLeadInput
     activityEvents?: LeadActivityEventUncheckedCreateNestedManyWithoutLeadInput
@@ -69885,6 +75985,7 @@ export namespace Prisma {
     addressCheck?: AddressCheckUpdateOneWithoutLeadsNestedInput
     history?: LeadStatusHistoryUpdateManyWithoutLeadNestedInput
     decisionEvents?: LeadDecisionEventUpdateManyWithoutLeadNestedInput
+    botMessages?: TelegramCardUpdateManyWithoutLeadNestedInput
     deliveryAttempts?: LeadDeliveryAttemptUpdateManyWithoutLeadNestedInput
     notification?: LeadNotificationUpdateOneWithoutLeadNestedInput
     activityEvents?: LeadActivityEventUpdateManyWithoutLeadNestedInput
@@ -69990,6 +76091,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     history?: LeadStatusHistoryUncheckedUpdateManyWithoutLeadNestedInput
     decisionEvents?: LeadDecisionEventUncheckedUpdateManyWithoutLeadNestedInput
+    botMessages?: TelegramCardUncheckedUpdateManyWithoutLeadNestedInput
     deliveryAttempts?: LeadDeliveryAttemptUncheckedUpdateManyWithoutLeadNestedInput
     notification?: LeadNotificationUncheckedUpdateOneWithoutLeadNestedInput
     activityEvents?: LeadActivityEventUncheckedUpdateManyWithoutLeadNestedInput
@@ -71087,6 +77189,306 @@ export namespace Prisma {
     tokenHash?: StringFieldUpdateOperationsInput | string
     expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type IntegrationStateCreateInput = {
+    key: string
+    data: JsonNullValueInput | InputJsonValue
+    revision?: number
+    updatedAt?: Date | string
+  }
+
+  export type IntegrationStateUncheckedCreateInput = {
+    key: string
+    data: JsonNullValueInput | InputJsonValue
+    revision?: number
+    updatedAt?: Date | string
+  }
+
+  export type IntegrationStateUpdateInput = {
+    key?: StringFieldUpdateOperationsInput | string
+    data?: JsonNullValueInput | InputJsonValue
+    revision?: IntFieldUpdateOperationsInput | number
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type IntegrationStateUncheckedUpdateInput = {
+    key?: StringFieldUpdateOperationsInput | string
+    data?: JsonNullValueInput | InputJsonValue
+    revision?: IntFieldUpdateOperationsInput | number
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type IntegrationStateCreateManyInput = {
+    key: string
+    data: JsonNullValueInput | InputJsonValue
+    revision?: number
+    updatedAt?: Date | string
+  }
+
+  export type IntegrationStateUpdateManyMutationInput = {
+    key?: StringFieldUpdateOperationsInput | string
+    data?: JsonNullValueInput | InputJsonValue
+    revision?: IntFieldUpdateOperationsInput | number
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type IntegrationStateUncheckedUpdateManyInput = {
+    key?: StringFieldUpdateOperationsInput | string
+    data?: JsonNullValueInput | InputJsonValue
+    revision?: IntFieldUpdateOperationsInput | number
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type IntegrationIncidentCreateInput = {
+    id?: string
+    direction: string
+    level: string
+    openedAt?: Date | string
+    closedAt?: Date | string | null
+  }
+
+  export type IntegrationIncidentUncheckedCreateInput = {
+    id?: string
+    direction: string
+    level: string
+    openedAt?: Date | string
+    closedAt?: Date | string | null
+  }
+
+  export type IntegrationIncidentUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    direction?: StringFieldUpdateOperationsInput | string
+    level?: StringFieldUpdateOperationsInput | string
+    openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type IntegrationIncidentUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    direction?: StringFieldUpdateOperationsInput | string
+    level?: StringFieldUpdateOperationsInput | string
+    openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type IntegrationIncidentCreateManyInput = {
+    id?: string
+    direction: string
+    level: string
+    openedAt?: Date | string
+    closedAt?: Date | string | null
+  }
+
+  export type IntegrationIncidentUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    direction?: StringFieldUpdateOperationsInput | string
+    level?: StringFieldUpdateOperationsInput | string
+    openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type IntegrationIncidentUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    direction?: StringFieldUpdateOperationsInput | string
+    level?: StringFieldUpdateOperationsInput | string
+    openedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type IntegrationUsageCreateInput = {
+    at: Date | string
+    balance?: number | null
+    used?: number | null
+    remaining?: number | null
+  }
+
+  export type IntegrationUsageUncheckedCreateInput = {
+    at: Date | string
+    balance?: number | null
+    used?: number | null
+    remaining?: number | null
+  }
+
+  export type IntegrationUsageUpdateInput = {
+    at?: DateTimeFieldUpdateOperationsInput | Date | string
+    balance?: NullableFloatFieldUpdateOperationsInput | number | null
+    used?: NullableIntFieldUpdateOperationsInput | number | null
+    remaining?: NullableIntFieldUpdateOperationsInput | number | null
+  }
+
+  export type IntegrationUsageUncheckedUpdateInput = {
+    at?: DateTimeFieldUpdateOperationsInput | Date | string
+    balance?: NullableFloatFieldUpdateOperationsInput | number | null
+    used?: NullableIntFieldUpdateOperationsInput | number | null
+    remaining?: NullableIntFieldUpdateOperationsInput | number | null
+  }
+
+  export type IntegrationUsageCreateManyInput = {
+    at: Date | string
+    balance?: number | null
+    used?: number | null
+    remaining?: number | null
+  }
+
+  export type IntegrationUsageUpdateManyMutationInput = {
+    at?: DateTimeFieldUpdateOperationsInput | Date | string
+    balance?: NullableFloatFieldUpdateOperationsInput | number | null
+    used?: NullableIntFieldUpdateOperationsInput | number | null
+    remaining?: NullableIntFieldUpdateOperationsInput | number | null
+  }
+
+  export type IntegrationUsageUncheckedUpdateManyInput = {
+    at?: DateTimeFieldUpdateOperationsInput | Date | string
+    balance?: NullableFloatFieldUpdateOperationsInput | number | null
+    used?: NullableIntFieldUpdateOperationsInput | number | null
+    remaining?: NullableIntFieldUpdateOperationsInput | number | null
+  }
+
+  export type IntegrationDailyCreateInput = {
+    day: Date | string
+    spent?: number | null
+    balance?: number | null
+    used?: number | null
+    remaining?: number | null
+    complete: boolean
+  }
+
+  export type IntegrationDailyUncheckedCreateInput = {
+    day: Date | string
+    spent?: number | null
+    balance?: number | null
+    used?: number | null
+    remaining?: number | null
+    complete: boolean
+  }
+
+  export type IntegrationDailyUpdateInput = {
+    day?: DateTimeFieldUpdateOperationsInput | Date | string
+    spent?: NullableFloatFieldUpdateOperationsInput | number | null
+    balance?: NullableFloatFieldUpdateOperationsInput | number | null
+    used?: NullableIntFieldUpdateOperationsInput | number | null
+    remaining?: NullableIntFieldUpdateOperationsInput | number | null
+    complete?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type IntegrationDailyUncheckedUpdateInput = {
+    day?: DateTimeFieldUpdateOperationsInput | Date | string
+    spent?: NullableFloatFieldUpdateOperationsInput | number | null
+    balance?: NullableFloatFieldUpdateOperationsInput | number | null
+    used?: NullableIntFieldUpdateOperationsInput | number | null
+    remaining?: NullableIntFieldUpdateOperationsInput | number | null
+    complete?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type IntegrationDailyCreateManyInput = {
+    day: Date | string
+    spent?: number | null
+    balance?: number | null
+    used?: number | null
+    remaining?: number | null
+    complete: boolean
+  }
+
+  export type IntegrationDailyUpdateManyMutationInput = {
+    day?: DateTimeFieldUpdateOperationsInput | Date | string
+    spent?: NullableFloatFieldUpdateOperationsInput | number | null
+    balance?: NullableFloatFieldUpdateOperationsInput | number | null
+    used?: NullableIntFieldUpdateOperationsInput | number | null
+    remaining?: NullableIntFieldUpdateOperationsInput | number | null
+    complete?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type IntegrationDailyUncheckedUpdateManyInput = {
+    day?: DateTimeFieldUpdateOperationsInput | Date | string
+    spent?: NullableFloatFieldUpdateOperationsInput | number | null
+    balance?: NullableFloatFieldUpdateOperationsInput | number | null
+    used?: NullableIntFieldUpdateOperationsInput | number | null
+    remaining?: NullableIntFieldUpdateOperationsInput | number | null
+    complete?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type TelegramCardCreateInput = {
+    generation: string
+    messageId?: number | null
+    appliedAt?: Date | string | null
+    attempt?: number
+    nextAt?: Date | string | null
+    lease?: string | null
+    leaseUntil?: Date | string | null
+    updatedAt?: Date | string
+    lead: LeadCreateNestedOneWithoutBotMessagesInput
+  }
+
+  export type TelegramCardUncheckedCreateInput = {
+    leadId: string
+    generation: string
+    messageId?: number | null
+    appliedAt?: Date | string | null
+    attempt?: number
+    nextAt?: Date | string | null
+    lease?: string | null
+    leaseUntil?: Date | string | null
+    updatedAt?: Date | string
+  }
+
+  export type TelegramCardUpdateInput = {
+    generation?: StringFieldUpdateOperationsInput | string
+    messageId?: NullableIntFieldUpdateOperationsInput | number | null
+    appliedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    attempt?: IntFieldUpdateOperationsInput | number
+    nextAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lease?: NullableStringFieldUpdateOperationsInput | string | null
+    leaseUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lead?: LeadUpdateOneRequiredWithoutBotMessagesNestedInput
+  }
+
+  export type TelegramCardUncheckedUpdateInput = {
+    leadId?: StringFieldUpdateOperationsInput | string
+    generation?: StringFieldUpdateOperationsInput | string
+    messageId?: NullableIntFieldUpdateOperationsInput | number | null
+    appliedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    attempt?: IntFieldUpdateOperationsInput | number
+    nextAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lease?: NullableStringFieldUpdateOperationsInput | string | null
+    leaseUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TelegramCardCreateManyInput = {
+    leadId: string
+    generation: string
+    messageId?: number | null
+    appliedAt?: Date | string | null
+    attempt?: number
+    nextAt?: Date | string | null
+    lease?: string | null
+    leaseUntil?: Date | string | null
+    updatedAt?: Date | string
+  }
+
+  export type TelegramCardUpdateManyMutationInput = {
+    generation?: StringFieldUpdateOperationsInput | string
+    messageId?: NullableIntFieldUpdateOperationsInput | number | null
+    appliedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    attempt?: IntFieldUpdateOperationsInput | number
+    nextAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lease?: NullableStringFieldUpdateOperationsInput | string | null
+    leaseUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TelegramCardUncheckedUpdateManyInput = {
+    leadId?: StringFieldUpdateOperationsInput | string
+    generation?: StringFieldUpdateOperationsInput | string
+    messageId?: NullableIntFieldUpdateOperationsInput | number | null
+    appliedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    attempt?: IntFieldUpdateOperationsInput | number
+    nextAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lease?: NullableStringFieldUpdateOperationsInput | string | null
+    leaseUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type StringFilter<$PrismaModel = never> = {
@@ -73902,6 +80304,12 @@ export namespace Prisma {
     none?: LeadDecisionEventWhereInput
   }
 
+  export type TelegramCardListRelationFilter = {
+    every?: TelegramCardWhereInput
+    some?: TelegramCardWhereInput
+    none?: TelegramCardWhereInput
+  }
+
   export type LeadDeliveryAttemptListRelationFilter = {
     every?: LeadDeliveryAttemptWhereInput
     some?: LeadDeliveryAttemptWhereInput
@@ -73935,6 +80343,10 @@ export namespace Prisma {
   }
 
   export type LeadDecisionEventOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type TelegramCardOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -74789,6 +81201,209 @@ export namespace Prisma {
     tokenHash?: SortOrder
     expiresAt?: SortOrder
     createdAt?: SortOrder
+  }
+
+  export type IntegrationStateCountOrderByAggregateInput = {
+    key?: SortOrder
+    data?: SortOrder
+    revision?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type IntegrationStateAvgOrderByAggregateInput = {
+    revision?: SortOrder
+  }
+
+  export type IntegrationStateMaxOrderByAggregateInput = {
+    key?: SortOrder
+    revision?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type IntegrationStateMinOrderByAggregateInput = {
+    key?: SortOrder
+    revision?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type IntegrationStateSumOrderByAggregateInput = {
+    revision?: SortOrder
+  }
+
+  export type IntegrationIncidentCountOrderByAggregateInput = {
+    id?: SortOrder
+    direction?: SortOrder
+    level?: SortOrder
+    openedAt?: SortOrder
+    closedAt?: SortOrder
+  }
+
+  export type IntegrationIncidentMaxOrderByAggregateInput = {
+    id?: SortOrder
+    direction?: SortOrder
+    level?: SortOrder
+    openedAt?: SortOrder
+    closedAt?: SortOrder
+  }
+
+  export type IntegrationIncidentMinOrderByAggregateInput = {
+    id?: SortOrder
+    direction?: SortOrder
+    level?: SortOrder
+    openedAt?: SortOrder
+    closedAt?: SortOrder
+  }
+
+  export type FloatNullableFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableFilter<$PrismaModel> | number | null
+  }
+
+  export type IntegrationUsageCountOrderByAggregateInput = {
+    at?: SortOrder
+    balance?: SortOrder
+    used?: SortOrder
+    remaining?: SortOrder
+  }
+
+  export type IntegrationUsageAvgOrderByAggregateInput = {
+    balance?: SortOrder
+    used?: SortOrder
+    remaining?: SortOrder
+  }
+
+  export type IntegrationUsageMaxOrderByAggregateInput = {
+    at?: SortOrder
+    balance?: SortOrder
+    used?: SortOrder
+    remaining?: SortOrder
+  }
+
+  export type IntegrationUsageMinOrderByAggregateInput = {
+    at?: SortOrder
+    balance?: SortOrder
+    used?: SortOrder
+    remaining?: SortOrder
+  }
+
+  export type IntegrationUsageSumOrderByAggregateInput = {
+    balance?: SortOrder
+    used?: SortOrder
+    remaining?: SortOrder
+  }
+
+  export type FloatNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedFloatNullableFilter<$PrismaModel>
+    _min?: NestedFloatNullableFilter<$PrismaModel>
+    _max?: NestedFloatNullableFilter<$PrismaModel>
+  }
+
+  export type IntegrationDailyCountOrderByAggregateInput = {
+    day?: SortOrder
+    spent?: SortOrder
+    balance?: SortOrder
+    used?: SortOrder
+    remaining?: SortOrder
+    complete?: SortOrder
+  }
+
+  export type IntegrationDailyAvgOrderByAggregateInput = {
+    spent?: SortOrder
+    balance?: SortOrder
+    used?: SortOrder
+    remaining?: SortOrder
+  }
+
+  export type IntegrationDailyMaxOrderByAggregateInput = {
+    day?: SortOrder
+    spent?: SortOrder
+    balance?: SortOrder
+    used?: SortOrder
+    remaining?: SortOrder
+    complete?: SortOrder
+  }
+
+  export type IntegrationDailyMinOrderByAggregateInput = {
+    day?: SortOrder
+    spent?: SortOrder
+    balance?: SortOrder
+    used?: SortOrder
+    remaining?: SortOrder
+    complete?: SortOrder
+  }
+
+  export type IntegrationDailySumOrderByAggregateInput = {
+    spent?: SortOrder
+    balance?: SortOrder
+    used?: SortOrder
+    remaining?: SortOrder
+  }
+
+  export type TelegramCardLeadIdGenerationCompoundUniqueInput = {
+    leadId: string
+    generation: string
+  }
+
+  export type TelegramCardCountOrderByAggregateInput = {
+    leadId?: SortOrder
+    generation?: SortOrder
+    messageId?: SortOrder
+    appliedAt?: SortOrder
+    attempt?: SortOrder
+    nextAt?: SortOrder
+    lease?: SortOrder
+    leaseUntil?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type TelegramCardAvgOrderByAggregateInput = {
+    messageId?: SortOrder
+    attempt?: SortOrder
+  }
+
+  export type TelegramCardMaxOrderByAggregateInput = {
+    leadId?: SortOrder
+    generation?: SortOrder
+    messageId?: SortOrder
+    appliedAt?: SortOrder
+    attempt?: SortOrder
+    nextAt?: SortOrder
+    lease?: SortOrder
+    leaseUntil?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type TelegramCardMinOrderByAggregateInput = {
+    leadId?: SortOrder
+    generation?: SortOrder
+    messageId?: SortOrder
+    appliedAt?: SortOrder
+    attempt?: SortOrder
+    nextAt?: SortOrder
+    lease?: SortOrder
+    leaseUntil?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type TelegramCardSumOrderByAggregateInput = {
+    messageId?: SortOrder
+    attempt?: SortOrder
   }
 
   export type SiteCreateNestedManyWithoutProviderInput = {
@@ -77627,6 +84242,13 @@ export namespace Prisma {
     connect?: LeadDecisionEventWhereUniqueInput | LeadDecisionEventWhereUniqueInput[]
   }
 
+  export type TelegramCardCreateNestedManyWithoutLeadInput = {
+    create?: XOR<TelegramCardCreateWithoutLeadInput, TelegramCardUncheckedCreateWithoutLeadInput> | TelegramCardCreateWithoutLeadInput[] | TelegramCardUncheckedCreateWithoutLeadInput[]
+    connectOrCreate?: TelegramCardCreateOrConnectWithoutLeadInput | TelegramCardCreateOrConnectWithoutLeadInput[]
+    createMany?: TelegramCardCreateManyLeadInputEnvelope
+    connect?: TelegramCardWhereUniqueInput | TelegramCardWhereUniqueInput[]
+  }
+
   export type LeadDeliveryAttemptCreateNestedManyWithoutLeadInput = {
     create?: XOR<LeadDeliveryAttemptCreateWithoutLeadInput, LeadDeliveryAttemptUncheckedCreateWithoutLeadInput> | LeadDeliveryAttemptCreateWithoutLeadInput[] | LeadDeliveryAttemptUncheckedCreateWithoutLeadInput[]
     connectOrCreate?: LeadDeliveryAttemptCreateOrConnectWithoutLeadInput | LeadDeliveryAttemptCreateOrConnectWithoutLeadInput[]
@@ -77679,6 +84301,13 @@ export namespace Prisma {
     connectOrCreate?: LeadDecisionEventCreateOrConnectWithoutLeadInput | LeadDecisionEventCreateOrConnectWithoutLeadInput[]
     createMany?: LeadDecisionEventCreateManyLeadInputEnvelope
     connect?: LeadDecisionEventWhereUniqueInput | LeadDecisionEventWhereUniqueInput[]
+  }
+
+  export type TelegramCardUncheckedCreateNestedManyWithoutLeadInput = {
+    create?: XOR<TelegramCardCreateWithoutLeadInput, TelegramCardUncheckedCreateWithoutLeadInput> | TelegramCardCreateWithoutLeadInput[] | TelegramCardUncheckedCreateWithoutLeadInput[]
+    connectOrCreate?: TelegramCardCreateOrConnectWithoutLeadInput | TelegramCardCreateOrConnectWithoutLeadInput[]
+    createMany?: TelegramCardCreateManyLeadInputEnvelope
+    connect?: TelegramCardWhereUniqueInput | TelegramCardWhereUniqueInput[]
   }
 
   export type LeadDeliveryAttemptUncheckedCreateNestedManyWithoutLeadInput = {
@@ -77821,6 +84450,20 @@ export namespace Prisma {
     deleteMany?: LeadDecisionEventScalarWhereInput | LeadDecisionEventScalarWhereInput[]
   }
 
+  export type TelegramCardUpdateManyWithoutLeadNestedInput = {
+    create?: XOR<TelegramCardCreateWithoutLeadInput, TelegramCardUncheckedCreateWithoutLeadInput> | TelegramCardCreateWithoutLeadInput[] | TelegramCardUncheckedCreateWithoutLeadInput[]
+    connectOrCreate?: TelegramCardCreateOrConnectWithoutLeadInput | TelegramCardCreateOrConnectWithoutLeadInput[]
+    upsert?: TelegramCardUpsertWithWhereUniqueWithoutLeadInput | TelegramCardUpsertWithWhereUniqueWithoutLeadInput[]
+    createMany?: TelegramCardCreateManyLeadInputEnvelope
+    set?: TelegramCardWhereUniqueInput | TelegramCardWhereUniqueInput[]
+    disconnect?: TelegramCardWhereUniqueInput | TelegramCardWhereUniqueInput[]
+    delete?: TelegramCardWhereUniqueInput | TelegramCardWhereUniqueInput[]
+    connect?: TelegramCardWhereUniqueInput | TelegramCardWhereUniqueInput[]
+    update?: TelegramCardUpdateWithWhereUniqueWithoutLeadInput | TelegramCardUpdateWithWhereUniqueWithoutLeadInput[]
+    updateMany?: TelegramCardUpdateManyWithWhereWithoutLeadInput | TelegramCardUpdateManyWithWhereWithoutLeadInput[]
+    deleteMany?: TelegramCardScalarWhereInput | TelegramCardScalarWhereInput[]
+  }
+
   export type LeadDeliveryAttemptUpdateManyWithoutLeadNestedInput = {
     create?: XOR<LeadDeliveryAttemptCreateWithoutLeadInput, LeadDeliveryAttemptUncheckedCreateWithoutLeadInput> | LeadDeliveryAttemptCreateWithoutLeadInput[] | LeadDeliveryAttemptUncheckedCreateWithoutLeadInput[]
     connectOrCreate?: LeadDeliveryAttemptCreateOrConnectWithoutLeadInput | LeadDeliveryAttemptCreateOrConnectWithoutLeadInput[]
@@ -77923,6 +84566,20 @@ export namespace Prisma {
     update?: LeadDecisionEventUpdateWithWhereUniqueWithoutLeadInput | LeadDecisionEventUpdateWithWhereUniqueWithoutLeadInput[]
     updateMany?: LeadDecisionEventUpdateManyWithWhereWithoutLeadInput | LeadDecisionEventUpdateManyWithWhereWithoutLeadInput[]
     deleteMany?: LeadDecisionEventScalarWhereInput | LeadDecisionEventScalarWhereInput[]
+  }
+
+  export type TelegramCardUncheckedUpdateManyWithoutLeadNestedInput = {
+    create?: XOR<TelegramCardCreateWithoutLeadInput, TelegramCardUncheckedCreateWithoutLeadInput> | TelegramCardCreateWithoutLeadInput[] | TelegramCardUncheckedCreateWithoutLeadInput[]
+    connectOrCreate?: TelegramCardCreateOrConnectWithoutLeadInput | TelegramCardCreateOrConnectWithoutLeadInput[]
+    upsert?: TelegramCardUpsertWithWhereUniqueWithoutLeadInput | TelegramCardUpsertWithWhereUniqueWithoutLeadInput[]
+    createMany?: TelegramCardCreateManyLeadInputEnvelope
+    set?: TelegramCardWhereUniqueInput | TelegramCardWhereUniqueInput[]
+    disconnect?: TelegramCardWhereUniqueInput | TelegramCardWhereUniqueInput[]
+    delete?: TelegramCardWhereUniqueInput | TelegramCardWhereUniqueInput[]
+    connect?: TelegramCardWhereUniqueInput | TelegramCardWhereUniqueInput[]
+    update?: TelegramCardUpdateWithWhereUniqueWithoutLeadInput | TelegramCardUpdateWithWhereUniqueWithoutLeadInput[]
+    updateMany?: TelegramCardUpdateManyWithWhereWithoutLeadInput | TelegramCardUpdateManyWithWhereWithoutLeadInput[]
+    deleteMany?: TelegramCardScalarWhereInput | TelegramCardScalarWhereInput[]
   }
 
   export type LeadDeliveryAttemptUncheckedUpdateManyWithoutLeadNestedInput = {
@@ -78557,6 +85214,28 @@ export namespace Prisma {
     upsert?: UserUpsertWithoutSessionsInput
     connect?: UserWhereUniqueInput
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutSessionsInput, UserUpdateWithoutSessionsInput>, UserUncheckedUpdateWithoutSessionsInput>
+  }
+
+  export type NullableFloatFieldUpdateOperationsInput = {
+    set?: number | null
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
+  export type LeadCreateNestedOneWithoutBotMessagesInput = {
+    create?: XOR<LeadCreateWithoutBotMessagesInput, LeadUncheckedCreateWithoutBotMessagesInput>
+    connectOrCreate?: LeadCreateOrConnectWithoutBotMessagesInput
+    connect?: LeadWhereUniqueInput
+  }
+
+  export type LeadUpdateOneRequiredWithoutBotMessagesNestedInput = {
+    create?: XOR<LeadCreateWithoutBotMessagesInput, LeadUncheckedCreateWithoutBotMessagesInput>
+    connectOrCreate?: LeadCreateOrConnectWithoutBotMessagesInput
+    upsert?: LeadUpsertWithoutBotMessagesInput
+    connect?: LeadWhereUniqueInput
+    update?: XOR<XOR<LeadUpdateToOneWithWhereWithoutBotMessagesInput, LeadUpdateWithoutBotMessagesInput>, LeadUncheckedUpdateWithoutBotMessagesInput>
   }
 
   export type NestedStringFilter<$PrismaModel = never> = {
@@ -79305,6 +85984,22 @@ export namespace Prisma {
     _max?: NestedEnumLeadStatusNullableFilter<$PrismaModel>
   }
 
+  export type NestedFloatNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedFloatNullableFilter<$PrismaModel>
+    _min?: NestedFloatNullableFilter<$PrismaModel>
+    _max?: NestedFloatNullableFilter<$PrismaModel>
+  }
+
   export type SiteCreateWithoutProviderInput = {
     id?: string
     name: string
@@ -79919,6 +86614,7 @@ export namespace Prisma {
     addressCheck?: AddressCheckCreateNestedOneWithoutLeadsInput
     history?: LeadStatusHistoryCreateNestedManyWithoutLeadInput
     decisionEvents?: LeadDecisionEventCreateNestedManyWithoutLeadInput
+    botMessages?: TelegramCardCreateNestedManyWithoutLeadInput
     deliveryAttempts?: LeadDeliveryAttemptCreateNestedManyWithoutLeadInput
     notification?: LeadNotificationCreateNestedOneWithoutLeadInput
     activityEvents?: LeadActivityEventCreateNestedManyWithoutLeadInput
@@ -80023,6 +86719,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     history?: LeadStatusHistoryUncheckedCreateNestedManyWithoutLeadInput
     decisionEvents?: LeadDecisionEventUncheckedCreateNestedManyWithoutLeadInput
+    botMessages?: TelegramCardUncheckedCreateNestedManyWithoutLeadInput
     deliveryAttempts?: LeadDeliveryAttemptUncheckedCreateNestedManyWithoutLeadInput
     notification?: LeadNotificationUncheckedCreateNestedOneWithoutLeadInput
     activityEvents?: LeadActivityEventUncheckedCreateNestedManyWithoutLeadInput
@@ -86295,6 +92992,7 @@ export namespace Prisma {
     addressCheck?: AddressCheckCreateNestedOneWithoutLeadsInput
     history?: LeadStatusHistoryCreateNestedManyWithoutLeadInput
     decisionEvents?: LeadDecisionEventCreateNestedManyWithoutLeadInput
+    botMessages?: TelegramCardCreateNestedManyWithoutLeadInput
     deliveryAttempts?: LeadDeliveryAttemptCreateNestedManyWithoutLeadInput
     notification?: LeadNotificationCreateNestedOneWithoutLeadInput
     activityEvents?: LeadActivityEventCreateNestedManyWithoutLeadInput
@@ -86399,6 +93097,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     history?: LeadStatusHistoryUncheckedCreateNestedManyWithoutLeadInput
     decisionEvents?: LeadDecisionEventUncheckedCreateNestedManyWithoutLeadInput
+    botMessages?: TelegramCardUncheckedCreateNestedManyWithoutLeadInput
     deliveryAttempts?: LeadDeliveryAttemptUncheckedCreateNestedManyWithoutLeadInput
     notification?: LeadNotificationUncheckedCreateNestedOneWithoutLeadInput
     activityEvents?: LeadActivityEventUncheckedCreateNestedManyWithoutLeadInput
@@ -86976,6 +93675,7 @@ export namespace Prisma {
     addressCheck?: AddressCheckCreateNestedOneWithoutLeadsInput
     history?: LeadStatusHistoryCreateNestedManyWithoutLeadInput
     decisionEvents?: LeadDecisionEventCreateNestedManyWithoutLeadInput
+    botMessages?: TelegramCardCreateNestedManyWithoutLeadInput
     deliveryAttempts?: LeadDeliveryAttemptCreateNestedManyWithoutLeadInput
     notification?: LeadNotificationCreateNestedOneWithoutLeadInput
     activityEvents?: LeadActivityEventCreateNestedManyWithoutLeadInput
@@ -87080,6 +93780,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     history?: LeadStatusHistoryUncheckedCreateNestedManyWithoutLeadInput
     decisionEvents?: LeadDecisionEventUncheckedCreateNestedManyWithoutLeadInput
+    botMessages?: TelegramCardUncheckedCreateNestedManyWithoutLeadInput
     deliveryAttempts?: LeadDeliveryAttemptUncheckedCreateNestedManyWithoutLeadInput
     notification?: LeadNotificationUncheckedCreateNestedOneWithoutLeadInput
     activityEvents?: LeadActivityEventUncheckedCreateNestedManyWithoutLeadInput
@@ -88021,6 +94722,7 @@ export namespace Prisma {
     addressCheck?: AddressCheckCreateNestedOneWithoutLeadsInput
     history?: LeadStatusHistoryCreateNestedManyWithoutLeadInput
     decisionEvents?: LeadDecisionEventCreateNestedManyWithoutLeadInput
+    botMessages?: TelegramCardCreateNestedManyWithoutLeadInput
     deliveryAttempts?: LeadDeliveryAttemptCreateNestedManyWithoutLeadInput
     notification?: LeadNotificationCreateNestedOneWithoutLeadInput
     activityEvents?: LeadActivityEventCreateNestedManyWithoutLeadInput
@@ -88125,6 +94827,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     history?: LeadStatusHistoryUncheckedCreateNestedManyWithoutLeadInput
     decisionEvents?: LeadDecisionEventUncheckedCreateNestedManyWithoutLeadInput
+    botMessages?: TelegramCardUncheckedCreateNestedManyWithoutLeadInput
     deliveryAttempts?: LeadDeliveryAttemptUncheckedCreateNestedManyWithoutLeadInput
     notification?: LeadNotificationUncheckedCreateNestedOneWithoutLeadInput
     activityEvents?: LeadActivityEventUncheckedCreateNestedManyWithoutLeadInput
@@ -89231,6 +95934,7 @@ export namespace Prisma {
     tariff?: TariffCreateNestedOneWithoutLeadsInput
     history?: LeadStatusHistoryCreateNestedManyWithoutLeadInput
     decisionEvents?: LeadDecisionEventCreateNestedManyWithoutLeadInput
+    botMessages?: TelegramCardCreateNestedManyWithoutLeadInput
     deliveryAttempts?: LeadDeliveryAttemptCreateNestedManyWithoutLeadInput
     notification?: LeadNotificationCreateNestedOneWithoutLeadInput
     activityEvents?: LeadActivityEventCreateNestedManyWithoutLeadInput
@@ -89335,6 +96039,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     history?: LeadStatusHistoryUncheckedCreateNestedManyWithoutLeadInput
     decisionEvents?: LeadDecisionEventUncheckedCreateNestedManyWithoutLeadInput
+    botMessages?: TelegramCardUncheckedCreateNestedManyWithoutLeadInput
     deliveryAttempts?: LeadDeliveryAttemptUncheckedCreateNestedManyWithoutLeadInput
     notification?: LeadNotificationUncheckedCreateNestedOneWithoutLeadInput
     activityEvents?: LeadActivityEventUncheckedCreateNestedManyWithoutLeadInput
@@ -89886,6 +96591,38 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type TelegramCardCreateWithoutLeadInput = {
+    generation: string
+    messageId?: number | null
+    appliedAt?: Date | string | null
+    attempt?: number
+    nextAt?: Date | string | null
+    lease?: string | null
+    leaseUntil?: Date | string | null
+    updatedAt?: Date | string
+  }
+
+  export type TelegramCardUncheckedCreateWithoutLeadInput = {
+    generation: string
+    messageId?: number | null
+    appliedAt?: Date | string | null
+    attempt?: number
+    nextAt?: Date | string | null
+    lease?: string | null
+    leaseUntil?: Date | string | null
+    updatedAt?: Date | string
+  }
+
+  export type TelegramCardCreateOrConnectWithoutLeadInput = {
+    where: TelegramCardWhereUniqueInput
+    create: XOR<TelegramCardCreateWithoutLeadInput, TelegramCardUncheckedCreateWithoutLeadInput>
+  }
+
+  export type TelegramCardCreateManyLeadInputEnvelope = {
+    data: TelegramCardCreateManyLeadInput | TelegramCardCreateManyLeadInput[]
+    skipDuplicates?: boolean
+  }
+
   export type LeadDeliveryAttemptCreateWithoutLeadInput = {
     id?: string
     attemptNumber: number
@@ -90109,6 +96846,7 @@ export namespace Prisma {
     addressCheck?: AddressCheckCreateNestedOneWithoutLeadsInput
     history?: LeadStatusHistoryCreateNestedManyWithoutLeadInput
     decisionEvents?: LeadDecisionEventCreateNestedManyWithoutLeadInput
+    botMessages?: TelegramCardCreateNestedManyWithoutLeadInput
     deliveryAttempts?: LeadDeliveryAttemptCreateNestedManyWithoutLeadInput
     notification?: LeadNotificationCreateNestedOneWithoutLeadInput
     activityEvents?: LeadActivityEventCreateNestedManyWithoutLeadInput
@@ -90213,6 +96951,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     history?: LeadStatusHistoryUncheckedCreateNestedManyWithoutLeadInput
     decisionEvents?: LeadDecisionEventUncheckedCreateNestedManyWithoutLeadInput
+    botMessages?: TelegramCardUncheckedCreateNestedManyWithoutLeadInput
     deliveryAttempts?: LeadDeliveryAttemptUncheckedCreateNestedManyWithoutLeadInput
     notification?: LeadNotificationUncheckedCreateNestedOneWithoutLeadInput
     activityEvents?: LeadActivityEventUncheckedCreateNestedManyWithoutLeadInput
@@ -90320,6 +97059,7 @@ export namespace Prisma {
     addressCheck?: AddressCheckCreateNestedOneWithoutLeadsInput
     history?: LeadStatusHistoryCreateNestedManyWithoutLeadInput
     decisionEvents?: LeadDecisionEventCreateNestedManyWithoutLeadInput
+    botMessages?: TelegramCardCreateNestedManyWithoutLeadInput
     deliveryAttempts?: LeadDeliveryAttemptCreateNestedManyWithoutLeadInput
     notification?: LeadNotificationCreateNestedOneWithoutLeadInput
     activityEvents?: LeadActivityEventCreateNestedManyWithoutLeadInput
@@ -90423,6 +97163,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     history?: LeadStatusHistoryUncheckedCreateNestedManyWithoutLeadInput
     decisionEvents?: LeadDecisionEventUncheckedCreateNestedManyWithoutLeadInput
+    botMessages?: TelegramCardUncheckedCreateNestedManyWithoutLeadInput
     deliveryAttempts?: LeadDeliveryAttemptUncheckedCreateNestedManyWithoutLeadInput
     notification?: LeadNotificationUncheckedCreateNestedOneWithoutLeadInput
     activityEvents?: LeadActivityEventUncheckedCreateNestedManyWithoutLeadInput
@@ -90799,6 +97540,37 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"LeadDecisionEvent"> | Date | string
   }
 
+  export type TelegramCardUpsertWithWhereUniqueWithoutLeadInput = {
+    where: TelegramCardWhereUniqueInput
+    update: XOR<TelegramCardUpdateWithoutLeadInput, TelegramCardUncheckedUpdateWithoutLeadInput>
+    create: XOR<TelegramCardCreateWithoutLeadInput, TelegramCardUncheckedCreateWithoutLeadInput>
+  }
+
+  export type TelegramCardUpdateWithWhereUniqueWithoutLeadInput = {
+    where: TelegramCardWhereUniqueInput
+    data: XOR<TelegramCardUpdateWithoutLeadInput, TelegramCardUncheckedUpdateWithoutLeadInput>
+  }
+
+  export type TelegramCardUpdateManyWithWhereWithoutLeadInput = {
+    where: TelegramCardScalarWhereInput
+    data: XOR<TelegramCardUpdateManyMutationInput, TelegramCardUncheckedUpdateManyWithoutLeadInput>
+  }
+
+  export type TelegramCardScalarWhereInput = {
+    AND?: TelegramCardScalarWhereInput | TelegramCardScalarWhereInput[]
+    OR?: TelegramCardScalarWhereInput[]
+    NOT?: TelegramCardScalarWhereInput | TelegramCardScalarWhereInput[]
+    leadId?: StringFilter<"TelegramCard"> | string
+    generation?: StringFilter<"TelegramCard"> | string
+    messageId?: IntNullableFilter<"TelegramCard"> | number | null
+    appliedAt?: DateTimeNullableFilter<"TelegramCard"> | Date | string | null
+    attempt?: IntFilter<"TelegramCard"> | number
+    nextAt?: DateTimeNullableFilter<"TelegramCard"> | Date | string | null
+    lease?: StringNullableFilter<"TelegramCard"> | string | null
+    leaseUntil?: DateTimeNullableFilter<"TelegramCard"> | Date | string | null
+    updatedAt?: DateTimeFilter<"TelegramCard"> | Date | string
+  }
+
   export type LeadDeliveryAttemptUpsertWithWhereUniqueWithoutLeadInput = {
     where: LeadDeliveryAttemptWhereUniqueInput
     update: XOR<LeadDeliveryAttemptUpdateWithoutLeadInput, LeadDeliveryAttemptUncheckedUpdateWithoutLeadInput>
@@ -91039,6 +97811,7 @@ export namespace Prisma {
     addressCheck?: AddressCheckUpdateOneWithoutLeadsNestedInput
     history?: LeadStatusHistoryUpdateManyWithoutLeadNestedInput
     decisionEvents?: LeadDecisionEventUpdateManyWithoutLeadNestedInput
+    botMessages?: TelegramCardUpdateManyWithoutLeadNestedInput
     deliveryAttempts?: LeadDeliveryAttemptUpdateManyWithoutLeadNestedInput
     notification?: LeadNotificationUpdateOneWithoutLeadNestedInput
     activityEvents?: LeadActivityEventUpdateManyWithoutLeadNestedInput
@@ -91143,6 +97916,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     history?: LeadStatusHistoryUncheckedUpdateManyWithoutLeadNestedInput
     decisionEvents?: LeadDecisionEventUncheckedUpdateManyWithoutLeadNestedInput
+    botMessages?: TelegramCardUncheckedUpdateManyWithoutLeadNestedInput
     deliveryAttempts?: LeadDeliveryAttemptUncheckedUpdateManyWithoutLeadNestedInput
     notification?: LeadNotificationUncheckedUpdateOneWithoutLeadNestedInput
     activityEvents?: LeadActivityEventUncheckedUpdateManyWithoutLeadNestedInput
@@ -91260,6 +98034,7 @@ export namespace Prisma {
     tariff?: TariffCreateNestedOneWithoutLeadsInput
     addressCheck?: AddressCheckCreateNestedOneWithoutLeadsInput
     history?: LeadStatusHistoryCreateNestedManyWithoutLeadInput
+    botMessages?: TelegramCardCreateNestedManyWithoutLeadInput
     deliveryAttempts?: LeadDeliveryAttemptCreateNestedManyWithoutLeadInput
     notification?: LeadNotificationCreateNestedOneWithoutLeadInput
     activityEvents?: LeadActivityEventCreateNestedManyWithoutLeadInput
@@ -91364,6 +98139,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     history?: LeadStatusHistoryUncheckedCreateNestedManyWithoutLeadInput
+    botMessages?: TelegramCardUncheckedCreateNestedManyWithoutLeadInput
     deliveryAttempts?: LeadDeliveryAttemptUncheckedCreateNestedManyWithoutLeadInput
     notification?: LeadNotificationUncheckedCreateNestedOneWithoutLeadInput
     activityEvents?: LeadActivityEventUncheckedCreateNestedManyWithoutLeadInput
@@ -91481,6 +98257,7 @@ export namespace Prisma {
     tariff?: TariffUpdateOneWithoutLeadsNestedInput
     addressCheck?: AddressCheckUpdateOneWithoutLeadsNestedInput
     history?: LeadStatusHistoryUpdateManyWithoutLeadNestedInput
+    botMessages?: TelegramCardUpdateManyWithoutLeadNestedInput
     deliveryAttempts?: LeadDeliveryAttemptUpdateManyWithoutLeadNestedInput
     notification?: LeadNotificationUpdateOneWithoutLeadNestedInput
     activityEvents?: LeadActivityEventUpdateManyWithoutLeadNestedInput
@@ -91585,6 +98362,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     history?: LeadStatusHistoryUncheckedUpdateManyWithoutLeadNestedInput
+    botMessages?: TelegramCardUncheckedUpdateManyWithoutLeadNestedInput
     deliveryAttempts?: LeadDeliveryAttemptUncheckedUpdateManyWithoutLeadNestedInput
     notification?: LeadNotificationUncheckedUpdateOneWithoutLeadNestedInput
     activityEvents?: LeadActivityEventUncheckedUpdateManyWithoutLeadNestedInput
@@ -91688,6 +98466,7 @@ export namespace Prisma {
     addressCheck?: AddressCheckCreateNestedOneWithoutLeadsInput
     history?: LeadStatusHistoryCreateNestedManyWithoutLeadInput
     decisionEvents?: LeadDecisionEventCreateNestedManyWithoutLeadInput
+    botMessages?: TelegramCardCreateNestedManyWithoutLeadInput
     deliveryAttempts?: LeadDeliveryAttemptCreateNestedManyWithoutLeadInput
     activityEvents?: LeadActivityEventCreateNestedManyWithoutLeadInput
     accessTokens?: LeadAccessTokenCreateNestedManyWithoutLeadInput
@@ -91792,6 +98571,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     history?: LeadStatusHistoryUncheckedCreateNestedManyWithoutLeadInput
     decisionEvents?: LeadDecisionEventUncheckedCreateNestedManyWithoutLeadInput
+    botMessages?: TelegramCardUncheckedCreateNestedManyWithoutLeadInput
     deliveryAttempts?: LeadDeliveryAttemptUncheckedCreateNestedManyWithoutLeadInput
     activityEvents?: LeadActivityEventUncheckedCreateNestedManyWithoutLeadInput
     accessTokens?: LeadAccessTokenUncheckedCreateNestedManyWithoutLeadInput
@@ -91909,6 +98689,7 @@ export namespace Prisma {
     addressCheck?: AddressCheckUpdateOneWithoutLeadsNestedInput
     history?: LeadStatusHistoryUpdateManyWithoutLeadNestedInput
     decisionEvents?: LeadDecisionEventUpdateManyWithoutLeadNestedInput
+    botMessages?: TelegramCardUpdateManyWithoutLeadNestedInput
     deliveryAttempts?: LeadDeliveryAttemptUpdateManyWithoutLeadNestedInput
     activityEvents?: LeadActivityEventUpdateManyWithoutLeadNestedInput
     accessTokens?: LeadAccessTokenUpdateManyWithoutLeadNestedInput
@@ -92013,6 +98794,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     history?: LeadStatusHistoryUncheckedUpdateManyWithoutLeadNestedInput
     decisionEvents?: LeadDecisionEventUncheckedUpdateManyWithoutLeadNestedInput
+    botMessages?: TelegramCardUncheckedUpdateManyWithoutLeadNestedInput
     deliveryAttempts?: LeadDeliveryAttemptUncheckedUpdateManyWithoutLeadNestedInput
     activityEvents?: LeadActivityEventUncheckedUpdateManyWithoutLeadNestedInput
     accessTokens?: LeadAccessTokenUncheckedUpdateManyWithoutLeadNestedInput
@@ -92115,6 +98897,7 @@ export namespace Prisma {
     addressCheck?: AddressCheckCreateNestedOneWithoutLeadsInput
     history?: LeadStatusHistoryCreateNestedManyWithoutLeadInput
     decisionEvents?: LeadDecisionEventCreateNestedManyWithoutLeadInput
+    botMessages?: TelegramCardCreateNestedManyWithoutLeadInput
     deliveryAttempts?: LeadDeliveryAttemptCreateNestedManyWithoutLeadInput
     notification?: LeadNotificationCreateNestedOneWithoutLeadInput
     activityEvents?: LeadActivityEventCreateNestedManyWithoutLeadInput
@@ -92219,6 +99002,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     history?: LeadStatusHistoryUncheckedCreateNestedManyWithoutLeadInput
     decisionEvents?: LeadDecisionEventUncheckedCreateNestedManyWithoutLeadInput
+    botMessages?: TelegramCardUncheckedCreateNestedManyWithoutLeadInput
     deliveryAttempts?: LeadDeliveryAttemptUncheckedCreateNestedManyWithoutLeadInput
     notification?: LeadNotificationUncheckedCreateNestedOneWithoutLeadInput
     activityEvents?: LeadActivityEventUncheckedCreateNestedManyWithoutLeadInput
@@ -92336,6 +99120,7 @@ export namespace Prisma {
     addressCheck?: AddressCheckUpdateOneWithoutLeadsNestedInput
     history?: LeadStatusHistoryUpdateManyWithoutLeadNestedInput
     decisionEvents?: LeadDecisionEventUpdateManyWithoutLeadNestedInput
+    botMessages?: TelegramCardUpdateManyWithoutLeadNestedInput
     deliveryAttempts?: LeadDeliveryAttemptUpdateManyWithoutLeadNestedInput
     notification?: LeadNotificationUpdateOneWithoutLeadNestedInput
     activityEvents?: LeadActivityEventUpdateManyWithoutLeadNestedInput
@@ -92440,6 +99225,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     history?: LeadStatusHistoryUncheckedUpdateManyWithoutLeadNestedInput
     decisionEvents?: LeadDecisionEventUncheckedUpdateManyWithoutLeadNestedInput
+    botMessages?: TelegramCardUncheckedUpdateManyWithoutLeadNestedInput
     deliveryAttempts?: LeadDeliveryAttemptUncheckedUpdateManyWithoutLeadNestedInput
     notification?: LeadNotificationUncheckedUpdateOneWithoutLeadNestedInput
     activityEvents?: LeadActivityEventUncheckedUpdateManyWithoutLeadNestedInput
@@ -92542,6 +99328,7 @@ export namespace Prisma {
     addressCheck?: AddressCheckCreateNestedOneWithoutLeadsInput
     history?: LeadStatusHistoryCreateNestedManyWithoutLeadInput
     decisionEvents?: LeadDecisionEventCreateNestedManyWithoutLeadInput
+    botMessages?: TelegramCardCreateNestedManyWithoutLeadInput
     notification?: LeadNotificationCreateNestedOneWithoutLeadInput
     activityEvents?: LeadActivityEventCreateNestedManyWithoutLeadInput
     accessTokens?: LeadAccessTokenCreateNestedManyWithoutLeadInput
@@ -92646,6 +99433,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     history?: LeadStatusHistoryUncheckedCreateNestedManyWithoutLeadInput
     decisionEvents?: LeadDecisionEventUncheckedCreateNestedManyWithoutLeadInput
+    botMessages?: TelegramCardUncheckedCreateNestedManyWithoutLeadInput
     notification?: LeadNotificationUncheckedCreateNestedOneWithoutLeadInput
     activityEvents?: LeadActivityEventUncheckedCreateNestedManyWithoutLeadInput
     accessTokens?: LeadAccessTokenUncheckedCreateNestedManyWithoutLeadInput
@@ -92763,6 +99551,7 @@ export namespace Prisma {
     addressCheck?: AddressCheckUpdateOneWithoutLeadsNestedInput
     history?: LeadStatusHistoryUpdateManyWithoutLeadNestedInput
     decisionEvents?: LeadDecisionEventUpdateManyWithoutLeadNestedInput
+    botMessages?: TelegramCardUpdateManyWithoutLeadNestedInput
     notification?: LeadNotificationUpdateOneWithoutLeadNestedInput
     activityEvents?: LeadActivityEventUpdateManyWithoutLeadNestedInput
     accessTokens?: LeadAccessTokenUpdateManyWithoutLeadNestedInput
@@ -92867,6 +99656,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     history?: LeadStatusHistoryUncheckedUpdateManyWithoutLeadNestedInput
     decisionEvents?: LeadDecisionEventUncheckedUpdateManyWithoutLeadNestedInput
+    botMessages?: TelegramCardUncheckedUpdateManyWithoutLeadNestedInput
     notification?: LeadNotificationUncheckedUpdateOneWithoutLeadNestedInput
     activityEvents?: LeadActivityEventUncheckedUpdateManyWithoutLeadNestedInput
     accessTokens?: LeadAccessTokenUncheckedUpdateManyWithoutLeadNestedInput
@@ -92969,6 +99759,7 @@ export namespace Prisma {
     addressCheck?: AddressCheckCreateNestedOneWithoutLeadsInput
     history?: LeadStatusHistoryCreateNestedManyWithoutLeadInput
     decisionEvents?: LeadDecisionEventCreateNestedManyWithoutLeadInput
+    botMessages?: TelegramCardCreateNestedManyWithoutLeadInput
     deliveryAttempts?: LeadDeliveryAttemptCreateNestedManyWithoutLeadInput
     notification?: LeadNotificationCreateNestedOneWithoutLeadInput
     accessTokens?: LeadAccessTokenCreateNestedManyWithoutLeadInput
@@ -93073,6 +99864,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     history?: LeadStatusHistoryUncheckedCreateNestedManyWithoutLeadInput
     decisionEvents?: LeadDecisionEventUncheckedCreateNestedManyWithoutLeadInput
+    botMessages?: TelegramCardUncheckedCreateNestedManyWithoutLeadInput
     deliveryAttempts?: LeadDeliveryAttemptUncheckedCreateNestedManyWithoutLeadInput
     notification?: LeadNotificationUncheckedCreateNestedOneWithoutLeadInput
     accessTokens?: LeadAccessTokenUncheckedCreateNestedManyWithoutLeadInput
@@ -93190,6 +99982,7 @@ export namespace Prisma {
     addressCheck?: AddressCheckUpdateOneWithoutLeadsNestedInput
     history?: LeadStatusHistoryUpdateManyWithoutLeadNestedInput
     decisionEvents?: LeadDecisionEventUpdateManyWithoutLeadNestedInput
+    botMessages?: TelegramCardUpdateManyWithoutLeadNestedInput
     deliveryAttempts?: LeadDeliveryAttemptUpdateManyWithoutLeadNestedInput
     notification?: LeadNotificationUpdateOneWithoutLeadNestedInput
     accessTokens?: LeadAccessTokenUpdateManyWithoutLeadNestedInput
@@ -93294,6 +100087,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     history?: LeadStatusHistoryUncheckedUpdateManyWithoutLeadNestedInput
     decisionEvents?: LeadDecisionEventUncheckedUpdateManyWithoutLeadNestedInput
+    botMessages?: TelegramCardUncheckedUpdateManyWithoutLeadNestedInput
     deliveryAttempts?: LeadDeliveryAttemptUncheckedUpdateManyWithoutLeadNestedInput
     notification?: LeadNotificationUncheckedUpdateOneWithoutLeadNestedInput
     accessTokens?: LeadAccessTokenUncheckedUpdateManyWithoutLeadNestedInput
@@ -93663,6 +100457,7 @@ export namespace Prisma {
     tariff?: TariffCreateNestedOneWithoutLeadsInput
     addressCheck?: AddressCheckCreateNestedOneWithoutLeadsInput
     decisionEvents?: LeadDecisionEventCreateNestedManyWithoutLeadInput
+    botMessages?: TelegramCardCreateNestedManyWithoutLeadInput
     deliveryAttempts?: LeadDeliveryAttemptCreateNestedManyWithoutLeadInput
     notification?: LeadNotificationCreateNestedOneWithoutLeadInput
     activityEvents?: LeadActivityEventCreateNestedManyWithoutLeadInput
@@ -93767,6 +100562,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     decisionEvents?: LeadDecisionEventUncheckedCreateNestedManyWithoutLeadInput
+    botMessages?: TelegramCardUncheckedCreateNestedManyWithoutLeadInput
     deliveryAttempts?: LeadDeliveryAttemptUncheckedCreateNestedManyWithoutLeadInput
     notification?: LeadNotificationUncheckedCreateNestedOneWithoutLeadInput
     activityEvents?: LeadActivityEventUncheckedCreateNestedManyWithoutLeadInput
@@ -93884,6 +100680,7 @@ export namespace Prisma {
     tariff?: TariffUpdateOneWithoutLeadsNestedInput
     addressCheck?: AddressCheckUpdateOneWithoutLeadsNestedInput
     decisionEvents?: LeadDecisionEventUpdateManyWithoutLeadNestedInput
+    botMessages?: TelegramCardUpdateManyWithoutLeadNestedInput
     deliveryAttempts?: LeadDeliveryAttemptUpdateManyWithoutLeadNestedInput
     notification?: LeadNotificationUpdateOneWithoutLeadNestedInput
     activityEvents?: LeadActivityEventUpdateManyWithoutLeadNestedInput
@@ -93988,6 +100785,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     decisionEvents?: LeadDecisionEventUncheckedUpdateManyWithoutLeadNestedInput
+    botMessages?: TelegramCardUncheckedUpdateManyWithoutLeadNestedInput
     deliveryAttempts?: LeadDeliveryAttemptUncheckedUpdateManyWithoutLeadNestedInput
     notification?: LeadNotificationUncheckedUpdateOneWithoutLeadNestedInput
     activityEvents?: LeadActivityEventUncheckedUpdateManyWithoutLeadNestedInput
@@ -94672,6 +101470,437 @@ export namespace Prisma {
     tariffImportsUndone?: TariffImportRunUncheckedUpdateManyWithoutUndoneByNestedInput
     cityImportsApplied?: CityImportRunUncheckedUpdateManyWithoutAppliedByNestedInput
     cityImportsUndone?: CityImportRunUncheckedUpdateManyWithoutUndoneByNestedInput
+  }
+
+  export type LeadCreateWithoutBotMessagesInput = {
+    id?: string
+    number?: number
+    configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: string | null
+    intakeCategory?: string | null
+    intakeVersion?: number | null
+    placement?: string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: string | null
+    intakeGroupId?: string | null
+    groupVersion?: number | null
+    groupOutcome?: string | null
+    variantKey?: string | null
+    activeVariantKey?: string | null
+    repeatCount?: number | null
+    lastRepeatAt?: Date | string | null
+    partnerAcceptedAt?: Date | string | null
+    groupEndedAt?: Date | string | null
+    deliveryReadyAt?: Date | string | null
+    manualAttemptAt?: Date | string | null
+    addressRefusedAt?: Date | string | null
+    checkRevision?: number | null
+    checkDueAt?: Date | string | null
+    contractAttempt?: number | null
+    profileIssue?: string | null
+    routingReasons?: LeadCreateroutingReasonsInput | string[]
+    allowedCommands?: LeadCreateallowedCommandsInput | string[]
+    manualCheckStage?: string | null
+    checkLeaseKey?: string | null
+    recheckHouse?: boolean | null
+    bypassPhoneCache?: boolean | null
+    reasonCode?: string | null
+    reasonLabel?: string | null
+    reasonRoute?: string | null
+    reasonRegistryVersion?: number | null
+    comment?: string | null
+    commentAnalysisVersion?: number | null
+    commentAnalysisOutcome?: string | null
+    commentAnalysisCategory?: string | null
+    commentAnalysisEvidence?: NullableJsonNullValueInput | InputJsonValue
+    commentAnalysisExplanation?: string | null
+    phoneCheckStatus?: $Enums.LeadPhoneCheckStatus | null
+    phoneCheckQc?: number | null
+    phoneCheckNormalized?: string | null
+    phoneCheckCheckedAt?: Date | string | null
+    phoneCheckAttempt?: number | null
+    phoneCheckSource?: string | null
+    phoneCheckErrorCode?: string | null
+    phoneCheckNextAttemptAt?: Date | string | null
+    decisionLeaseUntil?: Date | string | null
+    decisionAttemptNumber?: number | null
+    name?: string | null
+    phone: string
+    submissionKey?: string | null
+    consentVersion?: string | null
+    consentAcceptedAt?: Date | string | null
+    email?: string | null
+    address?: string | null
+    objectType?: string | null
+    serviceType?: $Enums.ServiceType | null
+    source?: string | null
+    utm?: NullableJsonNullValueInput | InputJsonValue
+    referrer?: string | null
+    pageUrl?: string | null
+    formName?: string | null
+    timeOnSiteSeconds?: number | null
+    deviceType?: string | null
+    viewedPages?: NullableJsonNullValueInput | InputJsonValue
+    attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    processingStatus?: $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: Date | string | null
+    duplicateReviewBasis?: string | null
+    reviewResolvedAt?: Date | string | null
+    reviewResolution?: string | null
+    deliveryConfirmedAt?: Date | string | null
+    duplicateReason?: string | null
+    deliveryKey?: string | null
+    deliveryNextAttempt?: number | null
+    deliveryNextRetryNumber?: number | null
+    deliveryDueAt?: Date | string | null
+    deliveryRetryBasis?: string | null
+    externalLeadId?: string | null
+    externalStatus?: string | null
+    contractResult?: NullableJsonNullValueInput | InputJsonValue
+    status?: $Enums.LeadStatus
+    apiResult?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    site: SiteCreateNestedOneWithoutLeadsInput
+    city?: CityCreateNestedOneWithoutLeadsInput
+    page?: PageCreateNestedOneWithoutLeadsInput
+    tariff?: TariffCreateNestedOneWithoutLeadsInput
+    addressCheck?: AddressCheckCreateNestedOneWithoutLeadsInput
+    history?: LeadStatusHistoryCreateNestedManyWithoutLeadInput
+    decisionEvents?: LeadDecisionEventCreateNestedManyWithoutLeadInput
+    deliveryAttempts?: LeadDeliveryAttemptCreateNestedManyWithoutLeadInput
+    notification?: LeadNotificationCreateNestedOneWithoutLeadInput
+    activityEvents?: LeadActivityEventCreateNestedManyWithoutLeadInput
+    accessTokens?: LeadAccessTokenCreateNestedManyWithoutLeadInput
+    duplicateOf?: LeadCreateNestedOneWithoutDuplicatesInput
+    duplicates?: LeadCreateNestedManyWithoutDuplicateOfInput
+  }
+
+  export type LeadUncheckedCreateWithoutBotMessagesInput = {
+    id?: string
+    number?: number
+    siteId: string
+    cityId?: string | null
+    pageId?: string | null
+    tariffId?: string | null
+    configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: string | null
+    intakeCategory?: string | null
+    intakeVersion?: number | null
+    placement?: string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: string | null
+    intakeGroupId?: string | null
+    groupVersion?: number | null
+    groupOutcome?: string | null
+    variantKey?: string | null
+    activeVariantKey?: string | null
+    repeatCount?: number | null
+    lastRepeatAt?: Date | string | null
+    partnerAcceptedAt?: Date | string | null
+    groupEndedAt?: Date | string | null
+    deliveryReadyAt?: Date | string | null
+    manualAttemptAt?: Date | string | null
+    addressRefusedAt?: Date | string | null
+    checkRevision?: number | null
+    checkDueAt?: Date | string | null
+    contractAttempt?: number | null
+    profileIssue?: string | null
+    routingReasons?: LeadCreateroutingReasonsInput | string[]
+    allowedCommands?: LeadCreateallowedCommandsInput | string[]
+    manualCheckStage?: string | null
+    checkLeaseKey?: string | null
+    recheckHouse?: boolean | null
+    bypassPhoneCache?: boolean | null
+    reasonCode?: string | null
+    reasonLabel?: string | null
+    reasonRoute?: string | null
+    reasonRegistryVersion?: number | null
+    comment?: string | null
+    commentAnalysisVersion?: number | null
+    commentAnalysisOutcome?: string | null
+    commentAnalysisCategory?: string | null
+    commentAnalysisEvidence?: NullableJsonNullValueInput | InputJsonValue
+    commentAnalysisExplanation?: string | null
+    phoneCheckStatus?: $Enums.LeadPhoneCheckStatus | null
+    phoneCheckQc?: number | null
+    phoneCheckNormalized?: string | null
+    phoneCheckCheckedAt?: Date | string | null
+    phoneCheckAttempt?: number | null
+    phoneCheckSource?: string | null
+    phoneCheckErrorCode?: string | null
+    phoneCheckNextAttemptAt?: Date | string | null
+    decisionLeaseUntil?: Date | string | null
+    decisionAttemptNumber?: number | null
+    addressCheckId?: string | null
+    name?: string | null
+    phone: string
+    submissionKey?: string | null
+    consentVersion?: string | null
+    consentAcceptedAt?: Date | string | null
+    email?: string | null
+    address?: string | null
+    objectType?: string | null
+    serviceType?: $Enums.ServiceType | null
+    source?: string | null
+    utm?: NullableJsonNullValueInput | InputJsonValue
+    referrer?: string | null
+    pageUrl?: string | null
+    formName?: string | null
+    timeOnSiteSeconds?: number | null
+    deviceType?: string | null
+    viewedPages?: NullableJsonNullValueInput | InputJsonValue
+    attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    processingStatus?: $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: Date | string | null
+    duplicateReviewBasis?: string | null
+    reviewResolvedAt?: Date | string | null
+    reviewResolution?: string | null
+    deliveryConfirmedAt?: Date | string | null
+    duplicateOfId?: string | null
+    duplicateReason?: string | null
+    deliveryKey?: string | null
+    deliveryNextAttempt?: number | null
+    deliveryNextRetryNumber?: number | null
+    deliveryDueAt?: Date | string | null
+    deliveryRetryBasis?: string | null
+    externalLeadId?: string | null
+    externalStatus?: string | null
+    contractResult?: NullableJsonNullValueInput | InputJsonValue
+    status?: $Enums.LeadStatus
+    apiResult?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    history?: LeadStatusHistoryUncheckedCreateNestedManyWithoutLeadInput
+    decisionEvents?: LeadDecisionEventUncheckedCreateNestedManyWithoutLeadInput
+    deliveryAttempts?: LeadDeliveryAttemptUncheckedCreateNestedManyWithoutLeadInput
+    notification?: LeadNotificationUncheckedCreateNestedOneWithoutLeadInput
+    activityEvents?: LeadActivityEventUncheckedCreateNestedManyWithoutLeadInput
+    accessTokens?: LeadAccessTokenUncheckedCreateNestedManyWithoutLeadInput
+    duplicates?: LeadUncheckedCreateNestedManyWithoutDuplicateOfInput
+  }
+
+  export type LeadCreateOrConnectWithoutBotMessagesInput = {
+    where: LeadWhereUniqueInput
+    create: XOR<LeadCreateWithoutBotMessagesInput, LeadUncheckedCreateWithoutBotMessagesInput>
+  }
+
+  export type LeadUpsertWithoutBotMessagesInput = {
+    update: XOR<LeadUpdateWithoutBotMessagesInput, LeadUncheckedUpdateWithoutBotMessagesInput>
+    create: XOR<LeadCreateWithoutBotMessagesInput, LeadUncheckedCreateWithoutBotMessagesInput>
+    where?: LeadWhereInput
+  }
+
+  export type LeadUpdateToOneWithWhereWithoutBotMessagesInput = {
+    where?: LeadWhereInput
+    data: XOR<LeadUpdateWithoutBotMessagesInput, LeadUncheckedUpdateWithoutBotMessagesInput>
+  }
+
+  export type LeadUpdateWithoutBotMessagesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeCategory?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    placement?: NullableStringFieldUpdateOperationsInput | string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    groupVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    groupOutcome?: NullableStringFieldUpdateOperationsInput | string | null
+    variantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    activeVariantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    repeatCount?: NullableIntFieldUpdateOperationsInput | number | null
+    lastRepeatAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    partnerAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    groupEndedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryReadyAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    manualAttemptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    addressRefusedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkRevision?: NullableIntFieldUpdateOperationsInput | number | null
+    checkDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contractAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    profileIssue?: NullableStringFieldUpdateOperationsInput | string | null
+    routingReasons?: LeadUpdateroutingReasonsInput | string[]
+    allowedCommands?: LeadUpdateallowedCommandsInput | string[]
+    manualCheckStage?: NullableStringFieldUpdateOperationsInput | string | null
+    checkLeaseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    recheckHouse?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    bypassPhoneCache?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
+    reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
+    reasonRegistryVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    comment?: NullableStringFieldUpdateOperationsInput | string | null
+    commentAnalysisVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    commentAnalysisOutcome?: NullableStringFieldUpdateOperationsInput | string | null
+    commentAnalysisCategory?: NullableStringFieldUpdateOperationsInput | string | null
+    commentAnalysisEvidence?: NullableJsonNullValueInput | InputJsonValue
+    commentAnalysisExplanation?: NullableStringFieldUpdateOperationsInput | string | null
+    phoneCheckStatus?: NullableEnumLeadPhoneCheckStatusFieldUpdateOperationsInput | $Enums.LeadPhoneCheckStatus | null
+    phoneCheckQc?: NullableIntFieldUpdateOperationsInput | number | null
+    phoneCheckNormalized?: NullableStringFieldUpdateOperationsInput | string | null
+    phoneCheckCheckedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    phoneCheckAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    phoneCheckSource?: NullableStringFieldUpdateOperationsInput | string | null
+    phoneCheckErrorCode?: NullableStringFieldUpdateOperationsInput | string | null
+    phoneCheckNextAttemptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    decisionLeaseUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    decisionAttemptNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: StringFieldUpdateOperationsInput | string
+    submissionKey?: NullableStringFieldUpdateOperationsInput | string | null
+    consentVersion?: NullableStringFieldUpdateOperationsInput | string | null
+    consentAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    objectType?: NullableStringFieldUpdateOperationsInput | string | null
+    serviceType?: NullableEnumServiceTypeFieldUpdateOperationsInput | $Enums.ServiceType | null
+    source?: NullableStringFieldUpdateOperationsInput | string | null
+    utm?: NullableJsonNullValueInput | InputJsonValue
+    referrer?: NullableStringFieldUpdateOperationsInput | string | null
+    pageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    formName?: NullableStringFieldUpdateOperationsInput | string | null
+    timeOnSiteSeconds?: NullableIntFieldUpdateOperationsInput | number | null
+    deviceType?: NullableStringFieldUpdateOperationsInput | string | null
+    viewedPages?: NullableJsonNullValueInput | InputJsonValue
+    attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    processingStatus?: EnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    duplicateReviewBasis?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewResolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewResolution?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryNextAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryNextRetryNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryRetryBasis?: NullableStringFieldUpdateOperationsInput | string | null
+    externalLeadId?: NullableStringFieldUpdateOperationsInput | string | null
+    externalStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    contractResult?: NullableJsonNullValueInput | InputJsonValue
+    status?: EnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus
+    apiResult?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    site?: SiteUpdateOneRequiredWithoutLeadsNestedInput
+    city?: CityUpdateOneWithoutLeadsNestedInput
+    page?: PageUpdateOneWithoutLeadsNestedInput
+    tariff?: TariffUpdateOneWithoutLeadsNestedInput
+    addressCheck?: AddressCheckUpdateOneWithoutLeadsNestedInput
+    history?: LeadStatusHistoryUpdateManyWithoutLeadNestedInput
+    decisionEvents?: LeadDecisionEventUpdateManyWithoutLeadNestedInput
+    deliveryAttempts?: LeadDeliveryAttemptUpdateManyWithoutLeadNestedInput
+    notification?: LeadNotificationUpdateOneWithoutLeadNestedInput
+    activityEvents?: LeadActivityEventUpdateManyWithoutLeadNestedInput
+    accessTokens?: LeadAccessTokenUpdateManyWithoutLeadNestedInput
+    duplicateOf?: LeadUpdateOneWithoutDuplicatesNestedInput
+    duplicates?: LeadUpdateManyWithoutDuplicateOfNestedInput
+  }
+
+  export type LeadUncheckedUpdateWithoutBotMessagesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    number?: IntFieldUpdateOperationsInput | number
+    siteId?: StringFieldUpdateOperationsInput | string
+    cityId?: NullableStringFieldUpdateOperationsInput | string | null
+    pageId?: NullableStringFieldUpdateOperationsInput | string | null
+    tariffId?: NullableStringFieldUpdateOperationsInput | string | null
+    configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeCategory?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    placement?: NullableStringFieldUpdateOperationsInput | string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeGroupId?: NullableStringFieldUpdateOperationsInput | string | null
+    groupVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    groupOutcome?: NullableStringFieldUpdateOperationsInput | string | null
+    variantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    activeVariantKey?: NullableStringFieldUpdateOperationsInput | string | null
+    repeatCount?: NullableIntFieldUpdateOperationsInput | number | null
+    lastRepeatAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    partnerAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    groupEndedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryReadyAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    manualAttemptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    addressRefusedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkRevision?: NullableIntFieldUpdateOperationsInput | number | null
+    checkDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    contractAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    profileIssue?: NullableStringFieldUpdateOperationsInput | string | null
+    routingReasons?: LeadUpdateroutingReasonsInput | string[]
+    allowedCommands?: LeadUpdateallowedCommandsInput | string[]
+    manualCheckStage?: NullableStringFieldUpdateOperationsInput | string | null
+    checkLeaseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    recheckHouse?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    bypassPhoneCache?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
+    reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
+    reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
+    reasonRegistryVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    comment?: NullableStringFieldUpdateOperationsInput | string | null
+    commentAnalysisVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    commentAnalysisOutcome?: NullableStringFieldUpdateOperationsInput | string | null
+    commentAnalysisCategory?: NullableStringFieldUpdateOperationsInput | string | null
+    commentAnalysisEvidence?: NullableJsonNullValueInput | InputJsonValue
+    commentAnalysisExplanation?: NullableStringFieldUpdateOperationsInput | string | null
+    phoneCheckStatus?: NullableEnumLeadPhoneCheckStatusFieldUpdateOperationsInput | $Enums.LeadPhoneCheckStatus | null
+    phoneCheckQc?: NullableIntFieldUpdateOperationsInput | number | null
+    phoneCheckNormalized?: NullableStringFieldUpdateOperationsInput | string | null
+    phoneCheckCheckedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    phoneCheckAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    phoneCheckSource?: NullableStringFieldUpdateOperationsInput | string | null
+    phoneCheckErrorCode?: NullableStringFieldUpdateOperationsInput | string | null
+    phoneCheckNextAttemptAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    decisionLeaseUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    decisionAttemptNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    addressCheckId?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: StringFieldUpdateOperationsInput | string
+    submissionKey?: NullableStringFieldUpdateOperationsInput | string | null
+    consentVersion?: NullableStringFieldUpdateOperationsInput | string | null
+    consentAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    objectType?: NullableStringFieldUpdateOperationsInput | string | null
+    serviceType?: NullableEnumServiceTypeFieldUpdateOperationsInput | $Enums.ServiceType | null
+    source?: NullableStringFieldUpdateOperationsInput | string | null
+    utm?: NullableJsonNullValueInput | InputJsonValue
+    referrer?: NullableStringFieldUpdateOperationsInput | string | null
+    pageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    formName?: NullableStringFieldUpdateOperationsInput | string | null
+    timeOnSiteSeconds?: NullableIntFieldUpdateOperationsInput | number | null
+    deviceType?: NullableStringFieldUpdateOperationsInput | string | null
+    viewedPages?: NullableJsonNullValueInput | InputJsonValue
+    attributionSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    processingStatus?: EnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus
+    duplicateReviewStartedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    duplicateReviewBasis?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewResolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewResolution?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryConfirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    duplicateOfId?: NullableStringFieldUpdateOperationsInput | string | null
+    duplicateReason?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryKey?: NullableStringFieldUpdateOperationsInput | string | null
+    deliveryNextAttempt?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryNextRetryNumber?: NullableIntFieldUpdateOperationsInput | number | null
+    deliveryDueAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deliveryRetryBasis?: NullableStringFieldUpdateOperationsInput | string | null
+    externalLeadId?: NullableStringFieldUpdateOperationsInput | string | null
+    externalStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    contractResult?: NullableJsonNullValueInput | InputJsonValue
+    status?: EnumLeadStatusFieldUpdateOperationsInput | $Enums.LeadStatus
+    apiResult?: NullableJsonNullValueInput | InputJsonValue
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    history?: LeadStatusHistoryUncheckedUpdateManyWithoutLeadNestedInput
+    decisionEvents?: LeadDecisionEventUncheckedUpdateManyWithoutLeadNestedInput
+    deliveryAttempts?: LeadDeliveryAttemptUncheckedUpdateManyWithoutLeadNestedInput
+    notification?: LeadNotificationUncheckedUpdateOneWithoutLeadNestedInput
+    activityEvents?: LeadActivityEventUncheckedUpdateManyWithoutLeadNestedInput
+    accessTokens?: LeadAccessTokenUncheckedUpdateManyWithoutLeadNestedInput
+    duplicates?: LeadUncheckedUpdateManyWithoutDuplicateOfNestedInput
   }
 
   export type SiteCreateManyProviderInput = {
@@ -95617,6 +102846,7 @@ export namespace Prisma {
     addressCheck?: AddressCheckUpdateOneWithoutLeadsNestedInput
     history?: LeadStatusHistoryUpdateManyWithoutLeadNestedInput
     decisionEvents?: LeadDecisionEventUpdateManyWithoutLeadNestedInput
+    botMessages?: TelegramCardUpdateManyWithoutLeadNestedInput
     deliveryAttempts?: LeadDeliveryAttemptUpdateManyWithoutLeadNestedInput
     notification?: LeadNotificationUpdateOneWithoutLeadNestedInput
     activityEvents?: LeadActivityEventUpdateManyWithoutLeadNestedInput
@@ -95721,6 +102951,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     history?: LeadStatusHistoryUncheckedUpdateManyWithoutLeadNestedInput
     decisionEvents?: LeadDecisionEventUncheckedUpdateManyWithoutLeadNestedInput
+    botMessages?: TelegramCardUncheckedUpdateManyWithoutLeadNestedInput
     deliveryAttempts?: LeadDeliveryAttemptUncheckedUpdateManyWithoutLeadNestedInput
     notification?: LeadNotificationUncheckedUpdateOneWithoutLeadNestedInput
     activityEvents?: LeadActivityEventUncheckedUpdateManyWithoutLeadNestedInput
@@ -97463,6 +104694,7 @@ export namespace Prisma {
     addressCheck?: AddressCheckUpdateOneWithoutLeadsNestedInput
     history?: LeadStatusHistoryUpdateManyWithoutLeadNestedInput
     decisionEvents?: LeadDecisionEventUpdateManyWithoutLeadNestedInput
+    botMessages?: TelegramCardUpdateManyWithoutLeadNestedInput
     deliveryAttempts?: LeadDeliveryAttemptUpdateManyWithoutLeadNestedInput
     notification?: LeadNotificationUpdateOneWithoutLeadNestedInput
     activityEvents?: LeadActivityEventUpdateManyWithoutLeadNestedInput
@@ -97567,6 +104799,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     history?: LeadStatusHistoryUncheckedUpdateManyWithoutLeadNestedInput
     decisionEvents?: LeadDecisionEventUncheckedUpdateManyWithoutLeadNestedInput
+    botMessages?: TelegramCardUncheckedUpdateManyWithoutLeadNestedInput
     deliveryAttempts?: LeadDeliveryAttemptUncheckedUpdateManyWithoutLeadNestedInput
     notification?: LeadNotificationUncheckedUpdateOneWithoutLeadNestedInput
     activityEvents?: LeadActivityEventUncheckedUpdateManyWithoutLeadNestedInput
@@ -98019,6 +105252,7 @@ export namespace Prisma {
     addressCheck?: AddressCheckUpdateOneWithoutLeadsNestedInput
     history?: LeadStatusHistoryUpdateManyWithoutLeadNestedInput
     decisionEvents?: LeadDecisionEventUpdateManyWithoutLeadNestedInput
+    botMessages?: TelegramCardUpdateManyWithoutLeadNestedInput
     deliveryAttempts?: LeadDeliveryAttemptUpdateManyWithoutLeadNestedInput
     notification?: LeadNotificationUpdateOneWithoutLeadNestedInput
     activityEvents?: LeadActivityEventUpdateManyWithoutLeadNestedInput
@@ -98123,6 +105357,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     history?: LeadStatusHistoryUncheckedUpdateManyWithoutLeadNestedInput
     decisionEvents?: LeadDecisionEventUncheckedUpdateManyWithoutLeadNestedInput
+    botMessages?: TelegramCardUncheckedUpdateManyWithoutLeadNestedInput
     deliveryAttempts?: LeadDeliveryAttemptUncheckedUpdateManyWithoutLeadNestedInput
     notification?: LeadNotificationUncheckedUpdateOneWithoutLeadNestedInput
     activityEvents?: LeadActivityEventUncheckedUpdateManyWithoutLeadNestedInput
@@ -98566,6 +105801,7 @@ export namespace Prisma {
     addressCheck?: AddressCheckUpdateOneWithoutLeadsNestedInput
     history?: LeadStatusHistoryUpdateManyWithoutLeadNestedInput
     decisionEvents?: LeadDecisionEventUpdateManyWithoutLeadNestedInput
+    botMessages?: TelegramCardUpdateManyWithoutLeadNestedInput
     deliveryAttempts?: LeadDeliveryAttemptUpdateManyWithoutLeadNestedInput
     notification?: LeadNotificationUpdateOneWithoutLeadNestedInput
     activityEvents?: LeadActivityEventUpdateManyWithoutLeadNestedInput
@@ -98670,6 +105906,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     history?: LeadStatusHistoryUncheckedUpdateManyWithoutLeadNestedInput
     decisionEvents?: LeadDecisionEventUncheckedUpdateManyWithoutLeadNestedInput
+    botMessages?: TelegramCardUncheckedUpdateManyWithoutLeadNestedInput
     deliveryAttempts?: LeadDeliveryAttemptUncheckedUpdateManyWithoutLeadNestedInput
     notification?: LeadNotificationUncheckedUpdateOneWithoutLeadNestedInput
     activityEvents?: LeadActivityEventUncheckedUpdateManyWithoutLeadNestedInput
@@ -99064,6 +106301,7 @@ export namespace Prisma {
     tariff?: TariffUpdateOneWithoutLeadsNestedInput
     history?: LeadStatusHistoryUpdateManyWithoutLeadNestedInput
     decisionEvents?: LeadDecisionEventUpdateManyWithoutLeadNestedInput
+    botMessages?: TelegramCardUpdateManyWithoutLeadNestedInput
     deliveryAttempts?: LeadDeliveryAttemptUpdateManyWithoutLeadNestedInput
     notification?: LeadNotificationUpdateOneWithoutLeadNestedInput
     activityEvents?: LeadActivityEventUpdateManyWithoutLeadNestedInput
@@ -99168,6 +106406,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     history?: LeadStatusHistoryUncheckedUpdateManyWithoutLeadNestedInput
     decisionEvents?: LeadDecisionEventUncheckedUpdateManyWithoutLeadNestedInput
+    botMessages?: TelegramCardUncheckedUpdateManyWithoutLeadNestedInput
     deliveryAttempts?: LeadDeliveryAttemptUncheckedUpdateManyWithoutLeadNestedInput
     notification?: LeadNotificationUncheckedUpdateOneWithoutLeadNestedInput
     activityEvents?: LeadActivityEventUncheckedUpdateManyWithoutLeadNestedInput
@@ -99294,6 +106533,17 @@ export namespace Prisma {
     commandKey?: string | null
     evidence?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
+  }
+
+  export type TelegramCardCreateManyLeadInput = {
+    generation: string
+    messageId?: number | null
+    appliedAt?: Date | string | null
+    attempt?: number
+    nextAt?: Date | string | null
+    lease?: string | null
+    leaseUntil?: Date | string | null
+    updatedAt?: Date | string
   }
 
   export type LeadDeliveryAttemptCreateManyLeadInput = {
@@ -99496,6 +106746,39 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type TelegramCardUpdateWithoutLeadInput = {
+    generation?: StringFieldUpdateOperationsInput | string
+    messageId?: NullableIntFieldUpdateOperationsInput | number | null
+    appliedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    attempt?: IntFieldUpdateOperationsInput | number
+    nextAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lease?: NullableStringFieldUpdateOperationsInput | string | null
+    leaseUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TelegramCardUncheckedUpdateWithoutLeadInput = {
+    generation?: StringFieldUpdateOperationsInput | string
+    messageId?: NullableIntFieldUpdateOperationsInput | number | null
+    appliedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    attempt?: IntFieldUpdateOperationsInput | number
+    nextAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lease?: NullableStringFieldUpdateOperationsInput | string | null
+    leaseUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TelegramCardUncheckedUpdateManyWithoutLeadInput = {
+    generation?: StringFieldUpdateOperationsInput | string
+    messageId?: NullableIntFieldUpdateOperationsInput | number | null
+    appliedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    attempt?: IntFieldUpdateOperationsInput | number
+    nextAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lease?: NullableStringFieldUpdateOperationsInput | string | null
+    leaseUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type LeadDeliveryAttemptUpdateWithoutLeadInput = {
     id?: StringFieldUpdateOperationsInput | string
     attemptNumber?: IntFieldUpdateOperationsInput | number
@@ -99678,6 +106961,7 @@ export namespace Prisma {
     addressCheck?: AddressCheckUpdateOneWithoutLeadsNestedInput
     history?: LeadStatusHistoryUpdateManyWithoutLeadNestedInput
     decisionEvents?: LeadDecisionEventUpdateManyWithoutLeadNestedInput
+    botMessages?: TelegramCardUpdateManyWithoutLeadNestedInput
     deliveryAttempts?: LeadDeliveryAttemptUpdateManyWithoutLeadNestedInput
     notification?: LeadNotificationUpdateOneWithoutLeadNestedInput
     activityEvents?: LeadActivityEventUpdateManyWithoutLeadNestedInput
@@ -99781,6 +107065,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     history?: LeadStatusHistoryUncheckedUpdateManyWithoutLeadNestedInput
     decisionEvents?: LeadDecisionEventUncheckedUpdateManyWithoutLeadNestedInput
+    botMessages?: TelegramCardUncheckedUpdateManyWithoutLeadNestedInput
     deliveryAttempts?: LeadDeliveryAttemptUncheckedUpdateManyWithoutLeadNestedInput
     notification?: LeadNotificationUncheckedUpdateOneWithoutLeadNestedInput
     activityEvents?: LeadActivityEventUncheckedUpdateManyWithoutLeadNestedInput

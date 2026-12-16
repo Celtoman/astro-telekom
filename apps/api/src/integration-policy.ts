@@ -1,0 +1,79 @@
+const hour=3600000, day=24*hour, moscow=3*hour;
+export const defaults = {
+  money:[500,200,100], reserve:[14,7,3], usage:[80,90,95],
+  sound:true, night:true, nightStart:'23:00',nightEnd:'08:00',
+  nightCritical:true, nightBalance:false, first:15, repeat:60, pauseUntil:0,
+};
+export type Settings = typeof defaults;
+export function validSettings(raw:unknown): raw is Settings {
+  if(!raw || typeof raw!=='object' || Array.isArray(raw)) return false;
+  const s=raw as Settings;
+  const scale=(list:number[])=>Array.isArray(list) && list.length===3 &&
+    list.every(n=>Number.isSafeInteger(n) && n>0 && n<=1000000) && list[0]>list[1] && list[1]>list[2];
+  const clock=(time:string)=>typeof time==='string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(time);
+  return Object.keys(s).length===Object.keys(defaults).length && Object.keys(defaults).every(k=>Object.hasOwn(s,k))
+    && scale(s.money) && scale(s.reserve) && Array.isArray(s.usage) && scale([...s.usage].reverse()) && s.usage[2]<100
+    && [s.sound,s.night,s.nightCritical,s.nightBalance].every(b=>typeof b==='boolean')
+    && clock(s.nightStart) && clock(s.nightEnd) && s.nightStart!==s.nightEnd
+    && [0,5,10,15,30,45,60].includes(s.first) && [0,15,30,60,120,180,360].includes(s.repeat)
+    && Number.isSafeInteger(s.pauseUntil) && s.pauseUntil>=0 && s.pauseUntil<=8640000000000000;
+}
+export interface Signal {
+  level:string; failures:number; lastSuccess?:number; checked?:number; actual?:number;
+  sessions?:Record<string,number>; until?:number; recovery?:number; probes?:number;
+}
+export function nextProbe(checked=0,actual=0) {return Math.max(checked,actual)+hour;}
+export function connectionState(previous:Signal|null, success:boolean, real=false):Signal {
+  if(real && success) return {level:'ok',failures:0};
+  if(success) return {level:previous && ['critical','warning','restored'].includes(previous.level)?'restored':'connected',failures:0};
+  const failures=(previous?.failures??0)+1;
+  return {level:failures>=2?'critical':'warning',failures};
+}
+export function advanceMethod(old:Signal|null,key:string,ok:boolean,now:number,immediate=false):Signal {
+  if(ok) return {level:'ok',failures:0,lastSuccess:now,checked:now};
+  const sessions=Object.fromEntries(Object.entries(old?.sessions??{}).filter(([,at])=>now-at<300000));
+  sessions[key]=now;
+  const failures=Object.keys(sessions).length;
+  return {level:immediate||failures>=3||old?.level==='critical'?'critical':'warning',
+    failures,lastSuccess:old?.lastSuccess,checked:now,sessions:Object.fromEntries(Object.entries(sessions).slice(-5))};
+}
+type Sample={at:Date;balance:number|null;used:number|null;remaining:number|null};
+export function usageSummary(input:Sample[],now:number,settings:Settings) {
+  const rows=[...input].sort((a,b)=>+a.at-+b.at);
+  const recent=[...rows].reverse();
+  const money=recent.find(r=>r.balance!=null), stats=recent.find(r=>r.used!=null);
+  const balance=money?.balance??null,used=stats?.used??null,remaining=stats?.remaining??null;
+  const today=Math.floor((now+moscow)/day)*day-moscow;
+  const totals=new Map<number,{spent:number;hours:number}>();
+  for(let i=1;i<rows.length;i++){
+    const a=rows[i-1],b=rows[i],dt=+b.at-+a.at;
+    if(a.balance==null||b.balance==null||dt!==hour) continue;
+    const start=Math.floor((+a.at+moscow)/day)*day-moscow;
+    if(start>=today) continue;
+    const entry=totals.get(start)??{spent:0,hours:0};
+    entry.hours++;
+    entry.spent+=Math.max(0,a.balance-b.balance);
+    totals.set(start,entry);
+  }
+  const estimate=(length:number)=>{
+    const data=[...totals].filter(([start,v])=>start>=today-length*day && v.hours===24);
+    const spent=data.reduce((sum,[,v])=>sum+v.spent,0);
+    return {count:data.length,days:balance==null||data.length<3||!spent?null:Math.floor(balance*data.length/spent),
+      noSpend:data.length>=3&&!spent};
+  };
+  const week=estimate(7),month=estimate(30);
+  const forecasts=[week.days,month.days].filter((n):n is number=>n!==null);
+  const days=forecasts.length?Math.min(...forecasts):null;
+  const pct=used!=null && remaining!=null && used+remaining>0 ? used/(used+remaining)*100 : null;
+  const recentUsage=recent.filter(r=>r.used!=null && +r.at>=today && stats && +stats.at-+r.at<=3*hour);
+  const base=recentUsage.at(-1);
+  const speed=stats && base && +stats.at>+base.at ? (used!-base.used!)*hour/(+stats.at-+base.at) : 0;
+  const hours=speed>0 && remaining!==null?remaining/speed:null;
+  const severity=(match:(index:number)=>boolean)=>[2,1,0].find(i=>match(i))??-1;
+  const funds=severity(i=>(balance!==null && balance<=settings.money[i])||(days!==null && days<=settings.reserve[i]));
+  const quota=severity(i=>pct!==null && pct>=settings.usage[i]);
+  const risk=hours!==null && now+hours*hour<today+day ? (hours<1?2:1):-1;
+  return {balance,used,remaining,days,week,month,hours,pct,
+    balanceAt:money?.at??null,statisticsAt:stats?.at??null,spentYesterday:totals.get(today-day)??null,
+    level:balance===0 || remaining===0?'empty':['ok','warning','low','critical'][Math.max(funds,quota,risk)+1]};
+}

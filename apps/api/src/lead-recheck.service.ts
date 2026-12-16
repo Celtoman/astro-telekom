@@ -1,3 +1,5 @@
+import { Optional } from '@nestjs/common';
+import { IntegrationMonitor } from './integration-monitor.service';
 import { leadCutoff } from './lead-retention';
 import { Injectable } from '@nestjs/common';
 import { createHash, randomUUID } from 'node:crypto';
@@ -93,6 +95,7 @@ export class LeadRecheckService {
     private readonly phone: DadataService,
     private readonly contract: DomruContractService,
     private readonly coverage: CoverageService,
+    @Optional() private readonly monitor?: IntegrationMonitor,
   ) {}
 
   async due(now: Date) {
@@ -197,9 +200,19 @@ export class LeadRecheckService {
         decisionSource: 'SYSTEM',
       });
     };
+    const defer = async (direction:string) => {
+      const until = await this.monitor?.waitUntil(direction);
+      if(!until) return false;
+      await this.db.lead.updateMany({
+        where:{id,checkRevision:revision,checkLeaseKey:token,groupOutcome:'pending'},
+        data:{checkDueAt:until,checkLeaseKey:null,decisionLeaseUntil:null,processingStatus:'DECISION_PENDING'},
+      });
+      return true;
+    };
     if (snapshot) {
       facts.house = 'available';
       if (lead.recheckHouse || manual === 'house') {
+        if(await defer('coverage')) return {skipped:true};
         try {
           const result = await this.coverage.check({
             suggestion: snapshot.suggestion,
@@ -210,6 +223,8 @@ export class LeadRecheckService {
         } catch {
           facts.house = 'failed';
         }
+        await this.monitor?.record('coverage',id,facts.house!=='failed');
+        if(facts.house==='failed' && await defer('coverage')) return {skipped:true};
         patch.recheckHouse = facts.house !== 'available';
         const count = lead.routingReasons.includes('house_retry_2') ? 3 :
           lead.routingReasons.includes('house_retry_1') ? 2 : 1;
@@ -251,11 +266,16 @@ export class LeadRecheckService {
       let phone: DadataPhoneCheck;
       if (cached) phone = { kind: 'FINAL', qc: cached.phoneCheckQc!, normalizedPhone: cached.phoneCheckNormalized };
       else {
+        if(await defer('phone')) return {skipped:true};
         try {
           phone = await this.phone.cleanPhone(lead.phone);
         } catch {
           phone = { kind: 'TECHNICAL_ERROR', errorCode: 'PHONE_CHECK_FAILED' };
         }
+      }
+      if(!cached) {
+        await this.monitor?.record('phone',id,phone.kind!=='TECHNICAL_ERROR');
+        if(phone.kind==='TECHNICAL_ERROR' && await defer('phone')) return {skipped:true};
       }
       patch.phoneCheckAttempt = cached ? lead.phoneCheckAttempt : number;
       patch.phoneCheckSource = cached ? 'CACHE' : 'API';
@@ -279,6 +299,8 @@ export class LeadRecheckService {
       patch.phoneCheckNextAttemptAt = facts.nextAt ?? null;
       log(cached ? 'PHONE_CACHE' : 'PHONE_CHECK', facts.phone, cached ? undefined : number);
       if (facts.phone === 'valid') {
+        const region='profile:'+profileKey(snapshot.suggestion.data);
+        if(await defer('contract') || await defer(region)) return {skipped:true};
         let result: ContractCheckResult;
         try {
           result = await this.contract.check(lead.phone, snapshot.suggestion.data);
@@ -287,6 +309,12 @@ export class LeadRecheckService {
         }
         const count = (lead.contractAttempt ?? 0) + 1;
         facts.contract = classifyContract(result);
+        if(facts.contract!=='missing_profile') {
+          const success=facts.contract!=='failed';
+          await this.monitor?.record(region,id,success);
+          await this.monitor?.record('contract',region,success);
+          if(!success && (await defer(region)||await defer('contract'))) return {skipped:true};
+        }
         patch.contractAttempt = count;
         patch.contractResult = result as unknown as Prisma.InputJsonObject;
         patch.profileIssue = facts.contract === 'missing_profile' ? profileKey(snapshot.suggestion.data) : null;

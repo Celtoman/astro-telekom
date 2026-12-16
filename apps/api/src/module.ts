@@ -23,6 +23,9 @@ import { AdminAccountController } from './admin-account.controller';
 import { AdminMovixController } from './admin-movix.controller';
 import { AdminRouterController } from './admin-router.controller';
 import { AdminSpeedTestController } from './admin-speed-test.controller';
+import { TelegramController, TelegramAccessController, TelegramService } from './telegram.controller';
+import { IntegrationAlertsController, IntegrationMonitorController, MonitorScheduleController } from './integration-monitor.controller';
+import { IntegrationMonitor } from './integration-monitor.service';
 import { AdminMetrikaController } from './admin-metrika.controller';
 import { MetrikaSettingsService } from './metrika-settings.service';
 import { AdminSupportMediaController } from './admin-support-media.controller';
@@ -93,7 +96,8 @@ import { CodeReleaseService } from './code-release.service';
 
 @Module({
   controllers: [
-    AdminMetrikaController,
+    TelegramController, TelegramAccessController,
+    AdminMetrikaController, IntegrationAlertsController, IntegrationMonitorController, MonitorScheduleController,
     AdminSupportController,
     AdminSupportMediaController,
     AdminEditorialMediaController,
@@ -146,6 +150,6 @@ import { CodeReleaseService } from './code-release.service';
     AdminTariffTemplateController,
     AdminPageTemplatesController,
   ],
-  providers: [RobotsSettingsService, RobotsPublicationService, MetrikaSettingsService, NewsImportService, EditorialStoreService, EditorialPublicationService, EditorialMediaRegistryService, EditorialMediaService, PrismaService, HealthService, ReleaseReadinessService, PiiRetentionService, NotificationsService, LeadNotificationOutboxService, AuthService, AdminTokenGuard, CoverageService, DadataService, SiteCatalogService, SitemapService, PublicationWorkflowService, FaqCookieService, CodeReleaseService, SeoTemplateService, SiteValuesService, WorkingVariableUsagesService, CityReadinessService, RebuildQueueService, TariffImportService, TariffPurgeService, DomruContractService, LeadTransferService, LeadRecheckService, LeadReviewService, LeadDecisionService, LeadDeliveryService, CityImportService, LeadAccessService, RedirectService],
+  providers: [TelegramService, IntegrationMonitor, RobotsSettingsService, RobotsPublicationService, MetrikaSettingsService, NewsImportService, EditorialStoreService, EditorialPublicationService, EditorialMediaRegistryService, EditorialMediaService, PrismaService, HealthService, ReleaseReadinessService, PiiRetentionService, NotificationsService, LeadNotificationOutboxService, AuthService, AdminTokenGuard, CoverageService, DadataService, SiteCatalogService, SitemapService, PublicationWorkflowService, FaqCookieService, CodeReleaseService, SeoTemplateService, SiteValuesService, WorkingVariableUsagesService, CityReadinessService, RebuildQueueService, TariffImportService, TariffPurgeService, DomruContractService, LeadTransferService, LeadRecheckService, LeadReviewService, LeadDecisionService, LeadDeliveryService, CityImportService, LeadAccessService, RedirectService],
 })
 export class AppModule {}

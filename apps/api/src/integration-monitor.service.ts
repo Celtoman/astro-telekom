@@ -1,0 +1,244 @@
+import { BadRequestException, ConflictException, Injectable, NotFoundException } from '@nestjs/common';
+import { createHash, randomUUID } from 'node:crypto';
+import { connect } from 'node:tls';
+import { Prisma } from '../generated';
+import { NotificationsService } from './notifications.service';
+import { PrismaService } from './prisma.service';
+import { advanceMethod, connectionState, defaults, nextProbe, usageSummary, validSettings, type Signal } from './integration-policy';
+import { retrySeconds } from './address-throttle';
+
+type Tx = Prisma.TransactionClient;
+const hour=3600000, day=24*hour;
+const json=(value:unknown):Prisma.InputJsonObject=>JSON.parse(JSON.stringify(value));
+const lock=async(tx:Tx,key:string)=>{
+  await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${'domru-integration:'+key}))`;
+};
+const read=async(tx:Tx,key:string)=>(await tx.integrationState.findUnique({where:{key}}))?.data as unknown as Signal|null;
+const put=(tx:Tx,key:string,value:unknown)=>tx.integrationState.upsert({
+  where:{key},create:{key,data:json(value)},update:{data:json(value),revision:{increment:1}},
+});
+async function updateSignal(tx:Tx,key:string,next:Signal) {
+  const critical=['critical','empty'].includes(next.level);
+  if(critical||next.level==='warning'||next.level==='low') {
+    const current=await tx.integrationIncident.findFirst({where:{direction:key,closedAt:null}});
+    if(!current) await tx.integrationIncident.create({data:{direction:key,level:next.level}});
+    else if(current.level!==next.level) await tx.integrationIncident.update({where:{id:current.id},data:{level:next.level}});
+  } else if(next.level!=='restored'){
+    await tx.integrationIncident.updateMany({where:{direction:key,closedAt:null},data:{closedAt:new Date()}});
+  }
+  await put(tx,key,next);
+}
+export function connectionHost() {
+  try {
+    const url=new URL(process.env.TARIFNIK_ADDRESS_CHECK_API_URL||'');
+    if(url.protocol==='https:' && !url.port && (url.hostname==='tarifnik.ru'||url.hostname.endsWith('.tarifnik.ru'))) return url.hostname;
+  } catch {}
+  return null;
+}
+async function probe(host:string) {
+  return new Promise<boolean>(resolve=>{
+    const stream=connect({host,port:443,servername:host,rejectUnauthorized:true});
+    const done=(ok:boolean)=>{clearTimeout(timer);stream.destroy();resolve(ok)};
+    const timer=setTimeout(()=>done(false),8000);
+    stream.once('secureConnect',()=>done(stream.authorized));
+    stream.once('error',()=>done(false));
+  });
+}
+function capabilities(){
+  const enabled=process.env.INTEGRATION_MONITOR_ENABLED==='true';
+  return {tarifnik:enabled && !!connectionHost(),dadata:enabled && !!(process.env.DADATA_TOKEN && process.env.DADATA_SECRET)};
+}
+
+@Injectable()
+export class IntegrationMonitor {
+  constructor(private readonly db:PrismaService, private readonly mail:NotificationsService){}
+  async site(id:string) {
+    const site=await this.db.site.findFirst({where:{id,slug:'domru-site'},select:{id:true}});
+    if(!site) throw new NotFoundException('Сайт не найден');
+    return site;
+  }
+  async record(direction:string,session:string,ok:boolean,immediate=false,until=0) {
+    if(!this.db?.integrationState) return;
+    const key=createHash('sha256').update(session||randomUUID()).digest('hex').slice(0,20);
+    const now=Date.now();
+    await this.db.$transaction(async tx=>{
+      await lock(tx,direction);
+      const old=await read(tx,direction);
+      const next=advanceMethod(old,key,ok,now,immediate);
+      if(until>now) next.until=until;
+      if(!ok && (['coverage','contract','phone'].includes(direction)||direction.startsWith('profile:')) && next.level==='critical') {
+        const n=old?.probes??0;
+        next.probes=n+1;
+        next.until=Math.max(until,old?.until??0,now+[1,5,10,15][Math.min(n,3)]*60000);
+      }
+      if(ok && (old?.level==='critical' || old?.recovery)) {
+        next.recovery=(old.recovery??0)+1;
+        if(next.recovery<=30) next.until=now+(next.recovery<=5?5000:2000);
+        else next.recovery=0;
+      }
+      await updateSignal(tx,direction,next);
+      if(ok && ['coverage','contract','delivery'].includes(direction)) {
+        await lock(tx,'tarifnik');
+        const prev=await read(tx,'tarifnik');
+        await updateSignal(tx,'tarifnik',{...connectionState(prev,true,true),actual:now,lastSuccess:now,checked:prev?.checked});
+      }
+    });
+  }
+  async waitUntil(direction:string) {
+    if(!this.db?.integrationState) return null;
+    return this.db.$transaction(async tx=>{
+      await lock(tx,direction);
+      const s=await read(tx,direction);
+      if(!s) return null;
+      const now=Date.now();
+      if(s.until && s.until>now) return new Date(s.until);
+      if(s.level==='critical'||s.recovery) await put(tx,direction,{...s,until:now+60000});
+      return null;
+    });
+  }
+  async settings(siteId:string,body:{revision?:number;settings?:unknown;confirmed?:boolean}) {
+    await this.site(siteId);
+    if(!body || !validSettings(body.settings) || !Number.isSafeInteger(body.revision)) throw new BadRequestException('Проверьте значения настроек');
+    const config=body.settings;
+    return this.db.$transaction(async tx=>{
+      await lock(tx,'settings');
+      const current=await tx.integrationState.findUnique({where:{key:'settings'}});
+      if((current?.revision??0)!==body.revision) throw new ConflictException('Настройки изменились. Обновите данные.');
+      const before=current?.data as unknown as typeof defaults??defaults;
+      if(((!config.first && before.first)||(!config.sound && before.sound)) && body.confirmed!==true) {
+        throw new BadRequestException('Подтвердите отключение');
+      }
+      const result=await put(tx,'settings',config);
+      return {revision:result.revision,settings:config};
+    });
+  }
+  async snapshot(siteId:string) {
+    await this.site(siteId);
+    const now=Date.now();
+    const [records,incidents,usage,channel,groups,latest,profiles,boundary]=await Promise.all([
+      this.db.integrationState.findMany({where:{key:{in:['tarifnik','coverage','contract','delivery','phone','suggest','balance','statistics','funds','telegram','telegram-process','settings']}}}),
+      this.db.integrationIncident.findMany({orderBy:[{closedAt:{sort:'desc',nulls:'first'}},{openedAt:'desc'}],take:100}),
+      this.db.integrationUsage.findMany({where:{at:{gte:new Date(now-32*day)}},orderBy:{at:'asc'}}),
+      this.db.leadChannel.findUnique({where:{siteId}}),
+      this.db.lead.groupBy({by:['groupOutcome'],where:{siteId,intakeVersion:2,groupEndedAt:null},_count:true,_min:{createdAt:true}}),
+      this.db.lead.findFirst({where:{siteId,deliveryConfirmedAt:{not:null}},orderBy:{deliveryConfirmedAt:'desc'},select:{deliveryConfirmedAt:true}}),
+      this.db.lead.groupBy({by:['profileIssue','cityId'],where:{siteId,profileIssue:{not:null},groupEndedAt:null},_count:true}),
+      this.db.leadRetentionState.findUnique({where:{siteId}}),
+    ]);
+    const cities=await this.db.city.findMany({where:{id:{in:profiles.flatMap(p=>p.cityId?[p.cityId]:[])}},select:{id:true,name:true}});
+    const config=records.find(r=>r.key==='settings');
+    const settings=validSettings(config?.data)?config.data:defaults;
+    const signals=Object.fromEntries(records.filter(r=>r.key!=='settings').map(r=>{
+      const s=r.data as unknown as Signal;
+      return [r.key,{level:s.lastSuccess && now-s.lastSuccess>day && s.level==='ok'?'stale':s.level,
+        checked:s.checked,lastSuccess:s.lastSuccess,until:s.until,failures:s.failures}];
+    }));
+    const state=channel?.state as {mode?:string;next?:number}|null;
+    return {checkedAt:now,signals,incidents,settings,revision:config?.revision??0,usage:usageSummary(usage,now,settings),
+      capabilities:capabilities(),groups,latest:latest?.deliveryConfirmedAt,mode:state?.mode,next:state?.next,
+      processing:process.env.LEAD_PROCESSING_V2==='true',transfer:process.env.LEAD_TRANSFER_V2==='true',
+      profiles:profiles.map(p=>({city:cities.find(c=>c.id===p.cityId)?.name,count:p._count})),boundary};
+  }
+  async run(direction:'tarifnik'|'dadata',manual:boolean) {
+    if(!capabilities()[direction]) {
+      if(manual) throw new BadRequestException('Внешняя проверка не настроена');
+      return {skipped:true};
+    }
+    const now=Date.now();
+    const reserved=await this.db.$transaction(async tx=>{
+      await lock(tx,direction);
+      const state=await read(tx,direction);
+      const slot='schedule:'+direction;
+      const last=await read(tx,slot);
+      const due=manual?(last?.checked??0)+60000:nextProbe(last?.checked,state?.actual);
+      if(now<Math.max(due,last?.until??0)) return false;
+      await put(tx,slot,{checked:now,until:now+60000});
+      return true;
+    });
+    if(!reserved) {
+      if(manual) throw new ConflictException('Проверка уже выполнялась. Повторите позже.');
+      return {skipped:true};
+    }
+    if(direction==='tarifnik') {
+      const ok=await probe(connectionHost()!);
+      await this.db.$transaction(async tx=>{
+        await lock(tx,direction);
+        const old=await read(tx,direction);
+        if((old?.actual??0)>=now) return;
+        await updateSignal(tx,direction,{...old,...connectionState(old,ok),checked:now,lastSuccess:ok?now:old?.lastSuccess});
+      });
+    } else await this.usage(now);
+    return {skipped:false};
+  }
+  private async usage(now:number){
+    let until=0;
+    const fetchStats=async(path:string,key:string)=>{
+      let immediate=false;
+      try {
+        const response=await fetch('https://dadata.ru/api/v2/'+path,{
+          headers:{Authorization:'Token '+process.env.DADATA_TOKEN,'X-Secret':process.env.DADATA_SECRET!,Accept:'application/json'},
+          signal:AbortSignal.timeout(10000),redirect:'error',
+        });
+        immediate=[401,403].includes(response.status);
+        if(response.status===429) until=Math.max(until,now+(retrySeconds(response)??60)*1000);
+        if(!response.ok) throw new Error();
+        const raw=await response.json() as {balance?:number;services?:{suggestions:number};remaining?:{suggestions:number}};
+        if(key==='balance'? !Number.isFinite(raw.balance) :
+          ![raw.services?.suggestions,raw.remaining?.suggestions].every(v=>Number.isSafeInteger(v)&&v!>=0)) throw new Error();
+        await this.record(key,String(now),true);
+        return raw;
+      } catch {
+        await this.record(key,String(now),false,immediate,until);
+        return null;
+      }
+    };
+    const [money,stats]=await Promise.all([fetchStats('profile/balance','balance'),fetchStats('stat/daily','statistics')]);
+    if(until>now) await put(this.db,'schedule:dadata',{checked:now,until});
+    const at=new Date(Math.floor(now/hour)*hour);
+    const update={balance:money?.balance,used:stats?.services?.suggestions,remaining:stats?.remaining?.suggestions};
+    await this.db.integrationUsage.upsert({where:{at},create:{at,...update},update});
+    const config=await this.db.integrationState.findUnique({where:{key:'settings'}});
+    const samples=await this.db.integrationUsage.findMany({where:{at:{gte:new Date(now-32*day)}},orderBy:{at:'asc'}});
+    const summary=usageSummary(samples,now,validSettings(config?.data)?config.data:defaults);
+    if(money||stats) await this.db.$transaction(tx=>updateSignal(tx,'funds',{level:summary.level,checked:now,failures:0}));
+    const yesterday=new Date(Math.floor((now+3*hour)/day)*day-day);
+    const last=samples.filter(r=>+r.at>=+yesterday-3*hour && +r.at<+yesterday+21*hour).at(-1);
+    if(last) {
+      const complete=summary.spentYesterday?.hours===24;
+      const data={spent:complete?summary.spentYesterday!.spent:null,balance:last.balance,used:last.used,remaining:last.remaining,complete};
+      await this.db.integrationDaily.upsert({where:{day:yesterday},create:{day:yesterday,...data},update:data});
+    }
+  }
+  async heartbeat(blocked:boolean,failures:number,received:number|null){
+    const checked=Date.now();
+    const age=received?checked-received:Infinity;
+    const level=blocked||age>300000?'critical':age>120000?'warning':'ok';
+    await this.db.$transaction(async tx=>{
+      await lock(tx,'telegram-process');
+      await updateSignal(tx,'telegram-process',{level,failures,checked,lastSuccess:received??undefined});
+    });
+  }
+  async mailFallback(){
+    if(process.env.TELEGRAM_TECHNICAL_EMAIL_ENABLED!=='true') return;
+    const state=await read(this.db,'telegram-process');
+    if(state?.checked && state.checked<Date.now()-300000 && state.level!=='critical'){
+      await updateSignal(this.db,'telegram-process',{...state,level:'critical'});
+    }
+    const incident=await this.db.integrationIncident.findFirst({
+      where:{direction:{in:['telegram-process','telegram']},closedAt:null,level:'critical'},orderBy:{openedAt:'asc'},
+    });
+    if(!incident)return;
+    const key='telegram:notice';
+    const sent=await this.db.integrationState.findUnique({where:{key}});
+    if((sent?.data as {id?:string}|null)?.id===incident.id)return;
+    await this.mail.notifyBotIncident(incident.id);
+    await put(this.db,key,{id:incident.id});
+  }
+  async scheduled(){
+    await this.mailFallback();
+    const cutoff=new Date(Date.now()-365*day);
+    await Promise.all([this.db.telegramCard.deleteMany({where:{updatedAt:{lt:cutoff}}}),this.db.integrationUsage.deleteMany({where:{at:{lt:cutoff}}}),
+      this.db.integrationIncident.deleteMany({where:{closedAt:{lt:cutoff}}})]);
+    return Promise.all([this.run('tarifnik',false),this.run('dadata',false)]);
+  }
+}

@@ -39,7 +39,13 @@ export const adminNavigation = [
   { id: "leads", label: "Заявки", href: "/leads", icon: "leads" },
   { id: "redirects", label: "Редиректы", href: "/redirects", icon: "redirects" },
   { id: "variables", label: "Переменные", href: "/variables", icon: "variables" },
-  { id: "integrations", label: "Интеграции", href: "/integrations", icon: "variables" },
+  { id: "integrations", label: "Интеграции", href: "/integrations", icon: "variables", children: [
+    { id: "integrations", label: "Обзор", href: "/integrations", icon: "variables" },
+    { id: "integration-tarifnik", label: "Тарифник", href: "/integrations/tarifnik", icon: "variables" },
+    { id: "integration-dadata", label: "DaData", href: "/integrations/dadata", icon: "variables" },
+    { id: "integration-telegram", label: "Telegram", href: "/integrations/telegram", icon: "variables" },
+    { id: "integration-metrika", label: "Яндекс Метрика", href: "/integrations/metrika", icon: "variables" },
+  ] },
   {
     id: "seo",
     label: "SEO",

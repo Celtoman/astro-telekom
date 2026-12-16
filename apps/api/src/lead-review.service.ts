@@ -21,6 +21,7 @@ import { LEAD_CONSENT_VERSION } from './lead-consent';
 interface Actor {
   id: string;
   channel: 'ADMIN' | 'TELEGRAM';
+  generation?: string;
 }
 export function reviewVersion(lead: Lead, source: Lead | null, latest: number) {
   const part = (row: Lead | null) =>
@@ -87,6 +88,9 @@ async function loadCard(tx: Prisma.TransactionClient, id: string, confirmation?:
       id,
       reference: leadReference(lead.number),
       primaryReference: primary ? leadReference(primary.number) : null,
+      primaryTime: primary?.createdAt, primaryExternalId: primary?.externalLeadId,
+      primaryAccepted: primary?.partnerAcceptedAt ?? primary?.deliveryConfirmedAt,
+      previousAddress: primary?.address,
       version,
       attempts,
       profileCount,
@@ -136,6 +140,14 @@ export class LeadReviewService {
       .digest('hex');
     return this.db
       .$transaction(async (tx) => {
+        if (actor.channel==='TELEGRAM') {
+          if (!actor.generation) throw new ForbiddenException();
+          await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext('domru-bot-owner'))`;
+          const auth=await tx.integrationState.findUnique({where:{key:'telegram:owner'}});
+          const access=auth?.data as {generation?:string;mode?:string;owner?:string}|null;
+          if(access?.generation!==actor.generation || access.mode!=='verified' || actor.id!=='telegram:'+access.owner)
+            throw new ForbiddenException();
+        }
         const { lead, card, policy } = await loadCard(tx, id, body.version);
         const prior = await tx.leadDecisionEvent.findUnique({ where: { commandKey: body.key } });
         if (prior) {

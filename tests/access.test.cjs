@@ -61,3 +61,18 @@ test('every registered internal handler enforces machine credentials before any 
   }
   assert.ok(checked >= 10);
 });
+
+test('bot keys cannot access worker or admin operations and a worker credential cannot read bot cards', async t => {
+  const { TelegramController }=require('../apps/api/dist/telegram.controller.js');
+  const old=process.env;
+  process.env={...old,TELEGRAM_INTERNAL_KEY:'b'.repeat(40),ADMIN_API_TOKEN:'w'.repeat(40)};
+  t.after(()=>{process.env=old});
+  const guard=new AdminTokenGuard({getUserByToken:async()=>assert.fail('sessions are never used')});
+  const run=headers=>guard.canActivate(context({headers},TelegramController,TelegramController.prototype.run));
+  await assert.rejects(run({'x-admin-token':process.env.ADMIN_API_TOKEN}),e=>e.getStatus()===401);
+  assert.equal(await run({'x-telegram-key':process.env.TELEGRAM_INTERNAL_KEY}),true);
+  await assert.rejects(guard.authenticate({headers:{'x-telegram-key':process.env.TELEGRAM_INTERNAL_KEY}},true),e=>e.getStatus()===401);
+  await assert.rejects(guard.authenticate({headers:{'x-telegram-key':process.env.TELEGRAM_INTERNAL_KEY}},false),e=>e.getStatus()===401);
+  process.env.TELEGRAM_INTERNAL_KEY=process.env.ADMIN_API_TOKEN;
+  await assert.rejects(run({'x-telegram-key':process.env.ADMIN_API_TOKEN}),e=>e.getStatus()===401);
+});

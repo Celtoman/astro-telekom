@@ -511,8 +511,17 @@ export function LeadsApp({ apiUrl }: { apiUrl: string }) {
   const [selectedLeadId, setSelectedLeadId] = useState("")
   const [search, setSearch] = useState("")
   const [searchQuery, setSearchQuery] = useState("")
-  const [quick, setQuick] = useState({ outcome: "", reason: "", failed: false })
-  const [period, setPeriod] = useState(() => ({ from: moscowDay(6), to: moscowDay() }))
+  const [quick, setQuick] = useState(() => {
+    const params = new URLSearchParams(typeof location === "undefined" ? "" : location.search)
+    const reason = params.get("outcomeReason") || ""
+    const outcome = params.get("outcome") || ""
+    return { outcome: ["accepted","review","processing","blocked","resolved"].includes(outcome) ? outcome : "",
+      reason: Object.hasOwn(outcomeReasonLabels, reason) ? reason : "", failed: false }
+  })
+  const [period, setPeriod] = useState(() => ({
+    from: moscowDay(typeof location !== "undefined" && new URLSearchParams(location.search).get("scope") === "queue" ? 365 : 6),
+    to: moscowDay(),
+  }))
   const [dates, setDates] = useState(period)
   const [stage, setStage] = useState("")
   const [delivery, setDelivery] = useState("")

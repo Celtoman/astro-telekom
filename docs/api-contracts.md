@@ -1,5 +1,7 @@
 # API-контракты текущего прототипа
 
+**Интеграции и Telegram.** `GET /admin/integration-alerts` возвращает число инцидентов и идентификаторы критических. Под `/admin/sites/:siteId/integrations` доступны `GET overview`, `PATCH settings` с ожидаемой ревизией, `POST check/:direction` для `tarifnik` и `dadata`. У этих операций общая защита админки. `POST /internal/integration-monitor` принимает только машинную авторизацию. Управление доступом Telegram через `GET /admin/telegram` и подтверждённый `POST /admin/telegram/:action` с поколением. `POST /internal/bot/:action` защищён отдельным ключом `x-telegram-key`. После запроса и подтверждения используется пара числовых ID, поколение привязки и при изменениях версия решения. Выборка ограничена PRELAUNCH Дом.ру.
+
 `operator-review` принимает `reopen_duplicate` и `refresh_checks` только из актуального списка команд. Версия действует до 15 минут. Сервер повторно сверяет последующие передачи и возраст результатов. `finish` доступен без обновления проверок при наличии разрешения.
 
 Публичные `address-checks` и `address-suggestions` при ограничении upstream возвращают 429. Если период известен, `Retry-After` содержит число секунд. Сообщение и тело поставщика пользователю не передаются.

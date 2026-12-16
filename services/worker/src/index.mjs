@@ -106,6 +106,11 @@ const maintenanceWorker = new Worker(
   async (job) => {
     if (isRetiredPublicationJob(job)) return { retired: true };
     if (!adminToken) throw new Error('ADMIN_API_TOKEN is not configured');
+    if (job.name === 'integration-monitor') {
+      return jsonRequest(`${apiUrl}/internal/integration-monitor`, {
+        method: 'POST', headers: { 'x-admin-token': adminToken }, body: '{}',
+      });
+    }
     if (job.name === 'lead-decision-reconcile') {
       return jsonRequest(`${apiUrl}/internal/lead-decisions/reconcile`, {
         method: 'POST',
@@ -140,6 +145,11 @@ const maintenanceWorker = new Worker(
   { connection, concurrency: 1 },
 );
 
+await maintenanceQueue.upsertJobScheduler(
+  'integration-monitor-every-five-minutes',
+  { pattern: '*/5 * * * *', tz: 'UTC' },
+  { name: 'integration-monitor', data: {}, opts: { attempts: 3, backoff: { type: 'exponential', delay: 30_000 }, removeOnComplete: 100, removeOnFail: 100 } },
+);
 await maintenanceQueue.upsertJobScheduler(
   'lead-delivery-reconcile-every-minute',
   { pattern: '* * * * *', tz: 'UTC' },
