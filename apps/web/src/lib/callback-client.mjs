@@ -1,3 +1,4 @@
+import { bindHouseField } from './house-field.mjs';
 import { formEpisode, goalPlacement, trackGoal } from './metrika-events.mjs';
 import { createSubmissionKey } from './address-check-flow.mjs';
 import { submissionError } from './public-form-messages.mjs';
@@ -18,6 +19,17 @@ export function initializeCallbackDialog() {
   const defaultIntro = intro.textContent, defaultPlaceholder = question.placeholder, defaultSuccessCopy = successCopy.textContent;
   const questionGroup = form.querySelector('[data-callback-question]');
   const questionToggle = form.querySelector('[data-callback-question-toggle]');
+  const questionError = form.querySelector('[data-question-error]');
+  // HTML maxlength counts UTF-16 units and silently truncates pasted questions.
+  const validateQuestion = () => {
+    const excess = Array.from(question.value).length - 500;
+    question.setAttribute('aria-invalid', String(excess > 0));
+    if (questionError) {
+      questionError.hidden = excess <= 0;
+      if (excess > 0) questionError.textContent = `Сократите вопрос до 500 символов. Лишних символов — ${excess}.`;
+    }
+    return excess <= 0;
+  };
   let sending = false, key = null, opener = null, mode = 'new', done = false;
   let orderContext = JSON.stringify([null, '', null, dialog.dataset.citySlug]);
   const showQuestion = (expanded) => {
@@ -27,7 +39,13 @@ export function initializeCallbackDialog() {
   };
   questionToggle?.addEventListener('click', () => { showQuestion(true); question.focus(); });
   let selectedTariff = null, selectedRouter = '', selectedMovix = null, submittedSignature = null;
-  let placement = 'page';
+  let placement = 'page', routerKey, checkedCity;
+  const cityNote = form.querySelector('[data-offer-city-note]');
+  function updateCityNote() {
+    if (cityNote) cityNote.hidden = !(checkedCity && selectedTariff && selectedTariff.citySlug !== checkedCity);
+  }
+  const house = bindHouseField(form, { ...dialog.dataset, kind: 'callback',
+    onChange(result) { checkedCity = result?.citySlug; updateCityNote(); } });
   const params = () => ({ tariff_slug: selectedTariff?.slug, placement });
   const episode = formEpisode('callback', params);
   const update = () => { submit.disabled = sending; };
@@ -39,7 +57,7 @@ export function initializeCallbackDialog() {
     label.textContent = selectedMovix ? 'Отправить заявку' : selectedRouter ? 'Оставить заявку' : 'Заказать звонок';
   };
   const refreshPhone = bindContactPhone(phone, phoneError, normalized => { episode.phone(normalized); clearFailure(); });
-  question.addEventListener('input', clearFailure);
+  question.addEventListener('input', () => { clearFailure(); validateQuestion(); });
   const switchMode = (next) => {
     mode = next;
     for (const button of audience.querySelectorAll('button')) button.setAttribute('aria-pressed', String(button.dataset.callbackMode === next));
@@ -86,9 +104,11 @@ export function initializeCallbackDialog() {
       clearConsent?.();
     }
     orderContext = nextOrderContext;
+    validateQuestion();
     showQuestion(Boolean(question.value));
     refreshPhone();
     selectedRouter = router;
+    routerKey = router ? target.dataset.callbackRouterKey : undefined;
     selectedMovix = movix;
     if (movix) dialog.dataset.movixCallback = '';
     else delete dialog.dataset.movixCallback;
@@ -111,6 +131,8 @@ export function initializeCallbackDialog() {
           selectedTariff ? `Выбранный тариф: ${selectedTariff.name}. Город: ${selectedTariff.cityName}.` : '';
       }
     }
+    house?.refresh();
+    updateCityNote();
     switchMode('new');
     update();
     if (!dialog.open) {
@@ -126,12 +148,19 @@ export function initializeCallbackDialog() {
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (sending || mode !== 'new' || done) return;
+    const verified = house?.read();
+    if (house && !verified) return;
     const normalized = readLeadPhone(phone, phoneError, consent);
     if (!normalized) return;
-    sending = true; update(); phone.disabled = question.disabled = consent.disabled = true;
+    if (!validateQuestion()) {
+      showQuestion(true);
+      question.focus();
+      return;
+    }
+    sending = true; house?.lock(true); update(); phone.disabled = question.disabled = consent.disabled = true;
     for (const button of audience.querySelectorAll('button')) button.disabled = true;
     label.textContent = 'Отправляем…'; spinner.hidden = false; error.hidden = true;
-    const signature = JSON.stringify([normalized, question.value.trim(), selectedTariff?.slug, selectedTariff?.citySlug || dialog.dataset.citySlug, selectedMovix?.key]);
+    const signature = JSON.stringify([normalized, question.value, verified?.addressCheckId, placement, routerKey, selectedTariff?.slug, selectedTariff?.citySlug || dialog.dataset.citySlug, selectedMovix?.key]);
     if (submittedSignature !== signature) key = null;
     submittedSignature = signature;
     key ||= createSubmissionKey();
@@ -139,16 +168,24 @@ export function initializeCallbackDialog() {
       let session;
       try { session = sessionForLead(sessionStorage, location.href, document.referrer); } catch { session = sessionForLead(null, location.href, document.referrer); }
       const { timeOnSiteSeconds, ...sessionContext } = session;
-      const saved = await sendCallbackRequest(dialog.dataset.apiUrl, { siteSlug: dialog.dataset.siteSlug, citySlug: selectedMovix ? undefined : selectedTariff?.citySlug || dialog.dataset.citySlug || undefined, tariffSlug: selectedTariff?.slug, movixModelKey: selectedMovix?.key, phone: normalized, comment: question.value.trim() || undefined, submissionKey: key, consentVersion: form.dataset.consentVersion, consentAccepted: true, formName: selectedMovix ? 'movix-order' : 'callback-dialog', session: sessionContext, timeOnSiteSeconds, website: form.elements.website.value });
+      const saved = await sendCallbackRequest(dialog.dataset.apiUrl, {
+        siteSlug: dialog.dataset.siteSlug,
+        ...(verified ? { ...verified, placement, routerModelKey: routerKey,
+          interestCitySlug: selectedTariff?.citySlug, interestTariffSlug: selectedTariff?.slug,
+          ...(routerKey || selectedMovix ? { pageScope: 'GLOBAL', pageSlug: routerKey ? 'wifi-router' : 'movix' } : {}),
+        } : { citySlug: selectedMovix ? undefined : selectedTariff?.citySlug || dialog.dataset.citySlug || undefined, tariffSlug: selectedTariff?.slug }),
+        movixModelKey: selectedMovix?.key, phone: normalized, comment: question.value.trim() ? question.value : undefined, submissionKey: key, consentVersion: form.dataset.consentVersion, consentAccepted: true, formName: selectedMovix ? 'movix-order' : 'callback-dialog', session: sessionContext, timeOnSiteSeconds, website: form.elements.website.value });
       episode.saved(saved.id, 'callback_consultation');
       done = true; form.hidden = audience.hidden = true; dialog.querySelector('[data-callback-success]').hidden = false;
       dialog.querySelector('#callback-title').textContent = 'Заявка отправлена';
       const icon = dialog.querySelector('[data-callback-icon]'); icon.dataset.mode = 'success'; icon.querySelector('img').src = dialog.dataset.successIcon;
       dialog.querySelector('[data-callback-success] button').focus();
-    } catch (failure) { error.hidden = false; error.textContent = submissionError(failure); label.textContent = 'Попробовать ещё раз'; }
-    finally { sending = false; phone.disabled = question.disabled = consent.disabled = false; for (const button of audience.querySelectorAll('button')) button.disabled = false; spinner.hidden = true; update(); if (!done) error.focus(); }
+    } catch (failure) {
+      if (failure?.code === 'ADDRESS_RECHECK_REQUIRED' && house) { house.expire(); return; }
+      error.hidden = false; error.textContent = submissionError(failure); label.textContent = 'Попробовать ещё раз'; }
+    finally { sending = false; phone.disabled = question.disabled = consent.disabled = false; for (const button of audience.querySelectorAll('button')) button.disabled = false; spinner.hidden = true; update(); house?.lock(false); if (!done && !error.hidden) error.focus(); }
   });
-  dialog.addEventListener('close', () => { if (!dialog.open) opener?.focus(); });
+  dialog.addEventListener('close', () => { house?.close(); if (!dialog.open) opener?.focus(); });
   update();
-  if (new URL(location.href).searchParams.get('callback') === '1') { opener = document.querySelector('[data-callback-trigger]'); dialog.showModal(); episode.open(); title.focus({ preventScroll: true }); }
+  if (new URL(location.href).searchParams.get('callback') === '1') { placement = 'link'; opener = document.querySelector('[data-callback-trigger]'); dialog.showModal(); episode.open(); title.focus({ preventScroll: true }); }
 }

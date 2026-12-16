@@ -1,8 +1,10 @@
+import { routerModelNames } from '../../../api/src/router-models.ts';
+
 export const routerAssetsV1 = '/images/routers/v1';
 
 export const routerModelsV1 = [
   {
-    id: 'wave', name: 'Wave AX1500', qualifier: 'Для повседневных задач',
+    id: 'wave', name: routerModelNames.wave, qualifier: 'Для повседневных задач',
     description: 'Работа, учёба, фильмы и привычные устройства дома.',
     price: 3990, installment: 665, tariff: 500, coverage: 80, devices: 50,
     package: 'Один роутер', modules: 1, standard: 'Wi-Fi 6', speed: 1500, bands: '2,4 и 5 ГГц',
@@ -10,7 +12,7 @@ export const routerModelsV1 = [
     features: 'Не перечислены', dimensions: '170 × 150 × 45 мм', color: 'Белый / чёрный',
   },
   {
-    id: 'wave-plus', name: 'Wave Plus AX3000', qualifier: 'Для гигабитного тарифа',
+    id: 'wave-plus', name: routerModelNames['wave-plus'], qualifier: 'Для гигабитного тарифа',
     description: 'Больше подключённых устройств и запас для высокой нагрузки.',
     price: 4990, installment: 832, tariff: 1000, coverage: 100, devices: 100,
     package: 'Один роутер', modules: 1, standard: 'Wi-Fi 6', speed: 3000, bands: '2,4 и 5 ГГц',
@@ -18,7 +20,7 @@ export const routerModelsV1 = [
     features: 'OFDMA, MU-MIMO, Beamforming', dimensions: '190 × 148 × 50 мм', color: 'Белый / чёрный',
   },
   {
-    id: 'wave-mesh', name: 'Wave Mesh Plus AX3000', qualifier: 'Для больших пространств',
+    id: 'wave-mesh', name: routerModelNames['wave-mesh'], qualifier: 'Для больших пространств',
     description: 'Несколько модулей создают одну Wi-Fi-сеть в разных комнатах.',
     price: 9990, installment: 1665, tariff: 1000, coverage: 200, devices: 100,
     package: 'Mesh-система', modules: 2, standard: 'Wi-Fi 6', speed: 3000, bands: '2,4 и 5 ГГц',

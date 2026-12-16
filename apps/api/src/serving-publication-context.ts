@@ -191,6 +191,16 @@ export function globalPageType(pageSlug?: string): GlobalSourceType | null {
   return null;
 }
 
+export async function publishedAddressCities(client: PrismaService, siteSlug: string, siteId: string) {
+  const stored = await readStoredProjection<Array<Pick<FrozenCity, 'id' | 'slug' | 'name' | 'region'>>>(
+    client, siteSlug, Prisma.sql`projection."addressCities"`, raw => (raw as FrozenSources).cities);
+  if (stored) return stored.data;
+  const serving = await servingPublication(client, siteSlug);
+  if (serving) return (serving.catalog as FrozenSources).cities;
+  return client.city.findMany({ where: { siteId, status: 'PUBLISHED' },
+    select: { id: true, slug: true, name: true, region: { select: { name: true } } } });
+}
+
 function selectGlobalPage(pages: FrozenPage[] | undefined, pageSlug: string | undefined, pageType: GlobalSourceType | null) {
   return pages?.find(item => item.slug === pageSlug && item.type === pageType) ?? null;
 }

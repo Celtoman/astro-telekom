@@ -129,6 +129,7 @@ export class LeadDecisionService implements OnModuleDestroy {
     const cursor = this.recoveryCursor;
     const rows = await this.prisma.lead.findMany({
       where: {
+        intakeVersion: null,
         OR: [
           { processingStatus: 'DECISION_PENDING' },
           { processingStatus: 'PHONE_CHECK_RETRY', phoneCheckNextAttemptAt: { lte: now } },
@@ -165,6 +166,7 @@ export class LeadDecisionService implements OnModuleDestroy {
       include: { city: { select: { id: true } }, addressCheck: true },
     });
     if (!lead) return { skipped: true, reason: 'lead_not_found' };
+    if (lead.intakeVersion != null) return { skipped: true, reason: 'intake_pending_policy' };
     const now = new Date();
     const canRecoverLease = lead.processingStatus === 'DECISION_RUNNING' && Boolean(lead.decisionLeaseUntil && lead.decisionLeaseUntil < now);
     if (!['DECISION_PENDING', 'PHONE_CHECK_RETRY'].includes(lead.processingStatus) && !canRecoverLease) {

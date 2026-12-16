@@ -80,5 +80,7 @@ export function selectCity(id, placement = 'picker') {
   try { context.storage?.setItem(context.key, id); } catch { /* navigation still works */ }
   const header = document.querySelector('[data-site-header]'); if (header) header.dataset.selectedCity = id;
   trackGoal('city_selected', { city: city.slug, placement, selection: context.confirmed && context.confirmed.id !== city.id ? 'change' : 'confirm' });
-  applyCityContext(); return city;
+  applyCityContext();
+  if (typeof window.dispatchEvent === 'function' && typeof CustomEvent === 'function') window.dispatchEvent(new CustomEvent('provider-city-change'));
+  return city;
 }

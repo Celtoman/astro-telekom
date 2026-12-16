@@ -12,6 +12,7 @@ export function submissionError(failure) {
 export async function readReceipt(response) {
   const result = await response.json().catch(() => null);
   if (!response.ok) {
+    if (result?.code === 'ADDRESS_RECHECK_REQUIRED') throw Object.assign(new Error('Проверьте адрес ещё раз.'), { code: result.code });
     const message = Array.isArray(result?.message) ? result.message[0] : result?.message;
     if (message === 'Условия тарифа изменились. Повторите расчёт') throw new Error(quoteChanged);
     throw new Error(sendFailed);

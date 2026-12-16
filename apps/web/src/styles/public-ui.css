@@ -228,3 +228,28 @@ dialog :is(.flow-close,.tariff-payment-close,.gh-menu-close) img { display: none
   .public-dialog .callback-audience button { min-height: 44px; }
   .callback-form .flow-field + [data-callback-question-toggle] { margin-block: -10px; }
 }
+
+/* House selection shared by consultation and inline help. */
+.house-field { min-width: 0; display: grid; gap: 6px; }
+.house-entry { position: relative; min-width: 0; }
+.house-field .house-entry input { padding-right: 44px; text-overflow: ellipsis; }
+.house-field [hidden] { display: none !important; }
+.house-field .house-clear { position:absolute; inset: 2px 2px auto auto; background:transparent; color:#526071; font-size:24px; width:44px; height:44px; border:0; cursor:pointer; }
+.house-field .house-hint { font-size:14px; line-height:20px; color:#526071; margin:0; }
+.house-field[data-state="available"] .house-hint { color:#176b4a; }
+.house-field:is([data-state="select"],[data-state="required"],[data-state="failure"]) .house-hint { color:var(--ui-error); }
+.house-options { background:white; border:1px solid #dcecf7; border-radius:12px; overflow:auto; max-height:218px; overscroll-behavior:contain; }
+.house-entry .house-options { position:absolute; top:calc(100% + 4px); inset-inline:0; z-index:6; box-shadow:0 6px 16px #132f4d15; }
+.house-options button { display:block; width:100%; min-height:46px; text-align:left; font:inherit; font-size:15px; line-height:20px; padding:10px 12px; border:none; background:white; color:#18202a; cursor:pointer; }
+.house-options button + button { border-top:1px solid #edf2f6; }
+.house-options button:hover, .house-options button[aria-selected="true"] { background:#eef8ff; }
+.house-field .house-sheet { padding:0; margin:0 auto; border:0; }
+.house-sheet .flow-card { max-height:var(--dialog-viewport-height, 90dvh); padding:20px 16px; }
+.house-sheet .house-options { max-height:50dvh; min-height:0; }
+.house-answer { display:grid; gap:10px; padding:12px; border-radius:12px; background:#eef8ff; font-size:15px; line-height:21px; }
+.house-answer ul { margin:0; padding-left:20px; }
+.house-answer a { color:#1469a8; font-weight:600; }
+.house-field .flow-text-action { justify-self:start; }
+.house-field[data-state="checking"] .house-hint::before,.house-field[data-state="slow"] .house-hint::before { content:""; display:inline-block; width:12px; height:12px; margin-right:6px; border:2px solid #aeb9c4; border-top-color:#166ba3; border-radius:50%; animation:house-spin .8s linear infinite; }
+@keyframes house-spin { to { transform:rotate(360deg); } }
+@media (prefers-reduced-motion:reduce) { .house-field .house-hint::before { animation:none !important; } }

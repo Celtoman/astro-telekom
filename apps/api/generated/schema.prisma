@@ -818,21 +818,28 @@ model CityImportRun {
 }
 
 model AddressCheck {
-  id          String             @id @default(cuid())
-  siteId      String
-  cityId      String
-  pageId      String?
-  address     String
-  objectType  String?
-  status      AddressCheckStatus
-  providerRef String?
-  response    Json?
-  createdAt   DateTime           @default(now())
-  site        Site               @relation(fields: [siteId], references: [id])
-  city        City               @relation(fields: [cityId], references: [id])
-  page        Page?              @relation(fields: [pageId], references: [id])
-  leads       Lead[]
+  id            String             @id @default(cuid())
+  siteId        String
+  cityId        String
+  pageId        String?
+  address       String
+  objectType    String?
+  status        AddressCheckStatus
+  providerRef   String?
+  response      Json?
+  completedAt   DateTime?
+  checkKind     String?
+  sessionHash   String?
+  houseKey      String?
+  reuseHash     String?
+  sourceContext Json?
+  createdAt     DateTime           @default(now())
+  site          Site               @relation(fields: [siteId], references: [id])
+  city          City               @relation(fields: [cityId], references: [id])
+  page          Page?              @relation(fields: [pageId], references: [id])
+  leads         Lead[]
 
+  @@index([siteId, checkKind, completedAt])
   @@index([cityId, createdAt])
   @@index([createdAt])
 }
@@ -844,6 +851,12 @@ model Lead {
   pageId                     String?
   tariffId                   String?
   configurationSnapshot      Json?
+  intakeType                 String?
+  intakeCategory             String?
+  intakeVersion              Int?
+  placement                  String?
+  interestSnapshot           Json?
+  launchWindow               String?
   reasonCode                 String?
   reasonLabel                String?
   reasonRoute                String?
@@ -920,6 +933,7 @@ model Lead {
   @@index([status, createdAt])
   @@index([processingStatus, createdAt])
   @@index([siteId, phone, createdAt])
+  @@index([siteId, phone, deliveryConfirmedAt])
   @@index([siteId, reasonCode, createdAt])
   @@index([phone, phoneCheckCheckedAt])
   @@index([processingStatus, phoneCheckNextAttemptAt])
@@ -930,15 +944,20 @@ model Lead {
 }
 
 model LeadDecisionEvent {
-  id            String   @id @default(cuid())
-  leadId        String
-  type          String
-  outcome       String
-  attemptNumber Int?
-  actorId       String?
-  evidence      Json?
-  createdAt     DateTime @default(now())
-  lead          Lead     @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  id             String                @id @default(cuid())
+  leadId         String
+  type           String
+  outcome        String
+  attemptNumber  Int?
+  actorId        String?
+  ruleVersion    Int?
+  reasonCode     String?
+  fromStatus     LeadProcessingStatus?
+  toStatus       LeadProcessingStatus?
+  decisionSource String?
+  evidence       Json?
+  createdAt      DateTime              @default(now())
+  lead           Lead                  @relation(fields: [leadId], references: [id], onDelete: Cascade)
 
   @@index([leadId, createdAt])
 }

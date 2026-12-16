@@ -175,6 +175,7 @@ export class LeadDeliveryService implements OnModuleDestroy {
       },
     });
     if (!lead) return { skipped: true, reason: 'lead_not_found' };
+    if (lead.intakeVersion != null) return { skipped: true, reason: 'intake_pending_policy' };
     if (lead.processingStatus !== 'PENDING') return { skipped: true, reason: lead.processingStatus };
     const previous = lead.deliveryAttempts[0];
     const intent = {

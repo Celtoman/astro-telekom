@@ -17,6 +17,7 @@ import { globalPageType, servingEntities, servingPublication } from './serving-p
 import { movixCatalogV1 } from './movix-catalog-v1';
 import { MOVIX_PAGE_SLUG, MOVIX_PAGE_TYPE, MOVIX_PAGE_VERSION } from './movix-page-model';
 import { readMovixCallbackInterest, type MovixCallbackInterest } from './callback-interest';
+import { createVerifiedLead } from './lead-intake.service';
 
 @Controller('leads')
 export class PublicLeadsController {
@@ -42,6 +43,10 @@ export class PublicLeadsController {
   @Post()
   async create(@Body() body: CreateLeadDto, @Req() request: { ip?: string; headers?: Record<string, string | undefined>; url?: string }) {
     if (body.website) throw new BadRequestException('Некорректный запрос');
+    if (body.addressSession || body.addressProof || body.placement || body.interestTariffSlug
+      || body.interestCitySlug || body.routerModelKey || process.env.LEAD_INTAKE_V2 === 'true') {
+      return createVerifiedLead(this.prisma, body, request);
+    }
     const reason = classifyLeadReason(body.reasonCode);
     const callback = reason?.code === 'callback_consultation';
     const globalSourceType = globalPageType(body.pageSlug);
@@ -79,6 +84,7 @@ export class PublicLeadsController {
         addressCheckId: true,
         pageId: true,
         tariffId: true,
+        intakeVersion: true,
         configurationSnapshot: true,
         attributionSnapshot: true,
         reasonCode: true,
@@ -95,7 +101,7 @@ export class PublicLeadsController {
     });
     const returnExistingSubmission = (existing: Awaited<ReturnType<typeof findSubmission>>) => {
       if (!existing) return null;
-      const matches = existing.site.slug === (body.siteSlug || 'domru-site')
+      const matches = existing.intakeVersion == null && existing.site.slug === (body.siteSlug || 'domru-site')
         && (existing.city?.slug ?? null) === (body.citySlug ?? null)
         && (existing.page?.slug ?? null) === (body.pageSlug || null)
         && (Boolean(existing.page) && globalPageType(existing.page?.slug) === existing.page?.type) === (body.pageScope === 'GLOBAL')
@@ -168,7 +174,7 @@ export class PublicLeadsController {
       ? await this.prisma.addressCheck.findFirst({ where: { id: body.addressCheckId, cityId: city.id, siteId: site.id } })
       : null;
 
-    if (body.addressCheckId && !addressCheck) {
+    if (addressCheck?.checkKind === 'USER' || (body.addressCheckId && !addressCheck)) {
       throw new BadRequestException('Проверка адреса не найдена для этого города');
     }
     if (addressCheck && addressCheck.pageId && addressCheck.pageId !== page?.id) throw new BadRequestException('Проверка адреса относится к другой странице');

@@ -17,9 +17,9 @@ function action(href: string, label: string) {
   return '<a href="#' + href + '" class="home-action">' + html(label) + '</a>';
 }
 
-function routerCallbackButton(name: string, interactive: boolean) {
+function routerCallbackButton(key: string, name: string, interactive: boolean) {
   const trigger = interactive
-    ? ' data-callback-trigger data-callback-router-name="' + html(name) + '" aria-haspopup="dialog" aria-controls="site-callback"'
+    ? ' data-callback-trigger data-callback-router-key="' + html(key) + '" data-callback-router-name="' + html(name) + '" aria-haspopup="dialog" aria-controls="site-callback"'
     : ' disabled';
   return '<button type="button" class="home-action"' + trigger +
     ' aria-label="Оставить заявку на роутер ' + html(name) + '">Оставить заявку</button>';
@@ -44,7 +44,7 @@ export function renderRouterIntro(content: RouterPageContent, options: RouterRen
       facts.map(([label, value]) => '<div><dt>' + label + '</dt><dd>' + value + '</dd></div>').join('') +
       '</dl><div class="router-card-pricing"><strong>' + formatRouterPrice.format(model.price) + ' ₽</strong><p>Рассрочка от ' +
       formatRouterPrice.format(model.installment) + ' ₽/мес. × ' + routerInstallmentMonths + ' мес.</p></div>' +
-      routerCallbackButton(model.name, options.interactive !== false) + '</div></article>';
+      routerCallbackButton(model.id, model.name, options.interactive !== false) + '</div></article>';
   });
   return '<section class="home-block router-hero" aria-labelledby="router-title"><div class="router-hero-copy">' +
     '<p class="router-eyebrow">' + html(hero.eyebrow) + '</p><h1 id="router-title">' + html(hero.h1) + '</h1><p>' + html(hero.intro) + '</p>' +

@@ -67,7 +67,10 @@ export function buildLeadAttribution(
     referrer: body.referrer,
     utm: body.utm,
   });
-  const firstTouch = cleanTouch(body.session?.firstTouch, fallback);
+  // A legacy submission URL is the only known page, not evidence of acquisition.
+  const firstTouch = body.session
+    ? cleanTouch(body.session.firstTouch)
+    : { url: fallback.url?.split('?')[0] ?? null, referrer: null, utm: {} };
   const lastTouch = cleanTouch(body.session?.lastTouch, fallback);
   const rawStart = body.session?.startedAt ? Date.parse(body.session.startedAt) : NaN;
   const fallbackDuration = Math.max(0, Math.min(body.timeOnSiteSeconds ?? 0, 604_800)) * 1_000;

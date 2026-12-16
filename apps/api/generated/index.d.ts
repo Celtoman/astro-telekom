@@ -40250,6 +40250,11 @@ export namespace Prisma {
     objectType: string | null
     status: $Enums.AddressCheckStatus | null
     providerRef: string | null
+    completedAt: Date | null
+    checkKind: string | null
+    sessionHash: string | null
+    houseKey: string | null
+    reuseHash: string | null
     createdAt: Date | null
   }
 
@@ -40262,6 +40267,11 @@ export namespace Prisma {
     objectType: string | null
     status: $Enums.AddressCheckStatus | null
     providerRef: string | null
+    completedAt: Date | null
+    checkKind: string | null
+    sessionHash: string | null
+    houseKey: string | null
+    reuseHash: string | null
     createdAt: Date | null
   }
 
@@ -40275,6 +40285,12 @@ export namespace Prisma {
     status: number
     providerRef: number
     response: number
+    completedAt: number
+    checkKind: number
+    sessionHash: number
+    houseKey: number
+    reuseHash: number
+    sourceContext: number
     createdAt: number
     _all: number
   }
@@ -40289,6 +40305,11 @@ export namespace Prisma {
     objectType?: true
     status?: true
     providerRef?: true
+    completedAt?: true
+    checkKind?: true
+    sessionHash?: true
+    houseKey?: true
+    reuseHash?: true
     createdAt?: true
   }
 
@@ -40301,6 +40322,11 @@ export namespace Prisma {
     objectType?: true
     status?: true
     providerRef?: true
+    completedAt?: true
+    checkKind?: true
+    sessionHash?: true
+    houseKey?: true
+    reuseHash?: true
     createdAt?: true
   }
 
@@ -40314,6 +40340,12 @@ export namespace Prisma {
     status?: true
     providerRef?: true
     response?: true
+    completedAt?: true
+    checkKind?: true
+    sessionHash?: true
+    houseKey?: true
+    reuseHash?: true
+    sourceContext?: true
     createdAt?: true
     _all?: true
   }
@@ -40400,6 +40432,12 @@ export namespace Prisma {
     status: $Enums.AddressCheckStatus
     providerRef: string | null
     response: JsonValue | null
+    completedAt: Date | null
+    checkKind: string | null
+    sessionHash: string | null
+    houseKey: string | null
+    reuseHash: string | null
+    sourceContext: JsonValue | null
     createdAt: Date
     _count: AddressCheckCountAggregateOutputType | null
     _min: AddressCheckMinAggregateOutputType | null
@@ -40430,6 +40468,12 @@ export namespace Prisma {
     status?: boolean
     providerRef?: boolean
     response?: boolean
+    completedAt?: boolean
+    checkKind?: boolean
+    sessionHash?: boolean
+    houseKey?: boolean
+    reuseHash?: boolean
+    sourceContext?: boolean
     createdAt?: boolean
     site?: boolean | SiteDefaultArgs<ExtArgs>
     city?: boolean | CityDefaultArgs<ExtArgs>
@@ -40448,6 +40492,12 @@ export namespace Prisma {
     status?: boolean
     providerRef?: boolean
     response?: boolean
+    completedAt?: boolean
+    checkKind?: boolean
+    sessionHash?: boolean
+    houseKey?: boolean
+    reuseHash?: boolean
+    sourceContext?: boolean
     createdAt?: boolean
     site?: boolean | SiteDefaultArgs<ExtArgs>
     city?: boolean | CityDefaultArgs<ExtArgs>
@@ -40464,6 +40514,12 @@ export namespace Prisma {
     status?: boolean
     providerRef?: boolean
     response?: boolean
+    completedAt?: boolean
+    checkKind?: boolean
+    sessionHash?: boolean
+    houseKey?: boolean
+    reuseHash?: boolean
+    sourceContext?: boolean
     createdAt?: boolean
     site?: boolean | SiteDefaultArgs<ExtArgs>
     city?: boolean | CityDefaultArgs<ExtArgs>
@@ -40480,10 +40536,16 @@ export namespace Prisma {
     status?: boolean
     providerRef?: boolean
     response?: boolean
+    completedAt?: boolean
+    checkKind?: boolean
+    sessionHash?: boolean
+    houseKey?: boolean
+    reuseHash?: boolean
+    sourceContext?: boolean
     createdAt?: boolean
   }
 
-  export type AddressCheckOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "siteId" | "cityId" | "pageId" | "address" | "objectType" | "status" | "providerRef" | "response" | "createdAt", ExtArgs["result"]["addressCheck"]>
+  export type AddressCheckOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "siteId" | "cityId" | "pageId" | "address" | "objectType" | "status" | "providerRef" | "response" | "completedAt" | "checkKind" | "sessionHash" | "houseKey" | "reuseHash" | "sourceContext" | "createdAt", ExtArgs["result"]["addressCheck"]>
   export type AddressCheckInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     site?: boolean | SiteDefaultArgs<ExtArgs>
     city?: boolean | CityDefaultArgs<ExtArgs>
@@ -40520,6 +40582,12 @@ export namespace Prisma {
       status: $Enums.AddressCheckStatus
       providerRef: string | null
       response: Prisma.JsonValue | null
+      completedAt: Date | null
+      checkKind: string | null
+      sessionHash: string | null
+      houseKey: string | null
+      reuseHash: string | null
+      sourceContext: Prisma.JsonValue | null
       createdAt: Date
     }, ExtArgs["result"]["addressCheck"]>
     composites: {}
@@ -40957,6 +41025,12 @@ export namespace Prisma {
     readonly status: FieldRef<"AddressCheck", 'AddressCheckStatus'>
     readonly providerRef: FieldRef<"AddressCheck", 'String'>
     readonly response: FieldRef<"AddressCheck", 'Json'>
+    readonly completedAt: FieldRef<"AddressCheck", 'DateTime'>
+    readonly checkKind: FieldRef<"AddressCheck", 'String'>
+    readonly sessionHash: FieldRef<"AddressCheck", 'String'>
+    readonly houseKey: FieldRef<"AddressCheck", 'String'>
+    readonly reuseHash: FieldRef<"AddressCheck", 'String'>
+    readonly sourceContext: FieldRef<"AddressCheck", 'Json'>
     readonly createdAt: FieldRef<"AddressCheck", 'DateTime'>
   }
     
@@ -41433,6 +41507,7 @@ export namespace Prisma {
   }
 
   export type LeadAvgAggregateOutputType = {
+    intakeVersion: number | null
     reasonRegistryVersion: number | null
     commentAnalysisVersion: number | null
     phoneCheckQc: number | null
@@ -41444,6 +41519,7 @@ export namespace Prisma {
   }
 
   export type LeadSumAggregateOutputType = {
+    intakeVersion: number | null
     reasonRegistryVersion: number | null
     commentAnalysisVersion: number | null
     phoneCheckQc: number | null
@@ -41460,6 +41536,11 @@ export namespace Prisma {
     cityId: string | null
     pageId: string | null
     tariffId: string | null
+    intakeType: string | null
+    intakeCategory: string | null
+    intakeVersion: number | null
+    placement: string | null
+    launchWindow: string | null
     reasonCode: string | null
     reasonLabel: string | null
     reasonRoute: string | null
@@ -41521,6 +41602,11 @@ export namespace Prisma {
     cityId: string | null
     pageId: string | null
     tariffId: string | null
+    intakeType: string | null
+    intakeCategory: string | null
+    intakeVersion: number | null
+    placement: string | null
+    launchWindow: string | null
     reasonCode: string | null
     reasonLabel: string | null
     reasonRoute: string | null
@@ -41583,6 +41669,12 @@ export namespace Prisma {
     pageId: number
     tariffId: number
     configurationSnapshot: number
+    intakeType: number
+    intakeCategory: number
+    intakeVersion: number
+    placement: number
+    interestSnapshot: number
+    launchWindow: number
     reasonCode: number
     reasonLabel: number
     reasonRoute: number
@@ -41647,6 +41739,7 @@ export namespace Prisma {
 
 
   export type LeadAvgAggregateInputType = {
+    intakeVersion?: true
     reasonRegistryVersion?: true
     commentAnalysisVersion?: true
     phoneCheckQc?: true
@@ -41658,6 +41751,7 @@ export namespace Prisma {
   }
 
   export type LeadSumAggregateInputType = {
+    intakeVersion?: true
     reasonRegistryVersion?: true
     commentAnalysisVersion?: true
     phoneCheckQc?: true
@@ -41674,6 +41768,11 @@ export namespace Prisma {
     cityId?: true
     pageId?: true
     tariffId?: true
+    intakeType?: true
+    intakeCategory?: true
+    intakeVersion?: true
+    placement?: true
+    launchWindow?: true
     reasonCode?: true
     reasonLabel?: true
     reasonRoute?: true
@@ -41735,6 +41834,11 @@ export namespace Prisma {
     cityId?: true
     pageId?: true
     tariffId?: true
+    intakeType?: true
+    intakeCategory?: true
+    intakeVersion?: true
+    placement?: true
+    launchWindow?: true
     reasonCode?: true
     reasonLabel?: true
     reasonRoute?: true
@@ -41797,6 +41901,12 @@ export namespace Prisma {
     pageId?: true
     tariffId?: true
     configurationSnapshot?: true
+    intakeType?: true
+    intakeCategory?: true
+    intakeVersion?: true
+    placement?: true
+    interestSnapshot?: true
+    launchWindow?: true
     reasonCode?: true
     reasonLabel?: true
     reasonRoute?: true
@@ -41952,6 +42062,12 @@ export namespace Prisma {
     pageId: string | null
     tariffId: string | null
     configurationSnapshot: JsonValue | null
+    intakeType: string | null
+    intakeCategory: string | null
+    intakeVersion: number | null
+    placement: string | null
+    interestSnapshot: JsonValue | null
+    launchWindow: string | null
     reasonCode: string | null
     reasonLabel: string | null
     reasonRoute: string | null
@@ -42039,6 +42155,12 @@ export namespace Prisma {
     pageId?: boolean
     tariffId?: boolean
     configurationSnapshot?: boolean
+    intakeType?: boolean
+    intakeCategory?: boolean
+    intakeVersion?: boolean
+    placement?: boolean
+    interestSnapshot?: boolean
+    launchWindow?: boolean
     reasonCode?: boolean
     reasonLabel?: boolean
     reasonRoute?: boolean
@@ -42121,6 +42243,12 @@ export namespace Prisma {
     pageId?: boolean
     tariffId?: boolean
     configurationSnapshot?: boolean
+    intakeType?: boolean
+    intakeCategory?: boolean
+    intakeVersion?: boolean
+    placement?: boolean
+    interestSnapshot?: boolean
+    launchWindow?: boolean
     reasonCode?: boolean
     reasonLabel?: boolean
     reasonRoute?: boolean
@@ -42195,6 +42323,12 @@ export namespace Prisma {
     pageId?: boolean
     tariffId?: boolean
     configurationSnapshot?: boolean
+    intakeType?: boolean
+    intakeCategory?: boolean
+    intakeVersion?: boolean
+    placement?: boolean
+    interestSnapshot?: boolean
+    launchWindow?: boolean
     reasonCode?: boolean
     reasonLabel?: boolean
     reasonRoute?: boolean
@@ -42269,6 +42403,12 @@ export namespace Prisma {
     pageId?: boolean
     tariffId?: boolean
     configurationSnapshot?: boolean
+    intakeType?: boolean
+    intakeCategory?: boolean
+    intakeVersion?: boolean
+    placement?: boolean
+    interestSnapshot?: boolean
+    launchWindow?: boolean
     reasonCode?: boolean
     reasonLabel?: boolean
     reasonRoute?: boolean
@@ -42330,7 +42470,7 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type LeadOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "siteId" | "cityId" | "pageId" | "tariffId" | "configurationSnapshot" | "reasonCode" | "reasonLabel" | "reasonRoute" | "reasonRegistryVersion" | "comment" | "commentAnalysisVersion" | "commentAnalysisOutcome" | "commentAnalysisCategory" | "commentAnalysisEvidence" | "commentAnalysisExplanation" | "phoneCheckStatus" | "phoneCheckQc" | "phoneCheckNormalized" | "phoneCheckCheckedAt" | "phoneCheckAttempt" | "phoneCheckSource" | "phoneCheckErrorCode" | "phoneCheckNextAttemptAt" | "decisionLeaseUntil" | "decisionAttemptNumber" | "addressCheckId" | "name" | "phone" | "submissionKey" | "consentVersion" | "consentAcceptedAt" | "email" | "address" | "objectType" | "serviceType" | "source" | "utm" | "referrer" | "pageUrl" | "formName" | "timeOnSiteSeconds" | "deviceType" | "viewedPages" | "attributionSnapshot" | "processingStatus" | "duplicateReviewStartedAt" | "duplicateReviewBasis" | "reviewResolvedAt" | "reviewResolution" | "deliveryConfirmedAt" | "duplicateOfId" | "duplicateReason" | "deliveryKey" | "deliveryNextAttempt" | "deliveryNextRetryNumber" | "deliveryDueAt" | "deliveryRetryBasis" | "externalLeadId" | "externalStatus" | "contractResult" | "status" | "apiResult" | "createdAt" | "updatedAt", ExtArgs["result"]["lead"]>
+  export type LeadOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "siteId" | "cityId" | "pageId" | "tariffId" | "configurationSnapshot" | "intakeType" | "intakeCategory" | "intakeVersion" | "placement" | "interestSnapshot" | "launchWindow" | "reasonCode" | "reasonLabel" | "reasonRoute" | "reasonRegistryVersion" | "comment" | "commentAnalysisVersion" | "commentAnalysisOutcome" | "commentAnalysisCategory" | "commentAnalysisEvidence" | "commentAnalysisExplanation" | "phoneCheckStatus" | "phoneCheckQc" | "phoneCheckNormalized" | "phoneCheckCheckedAt" | "phoneCheckAttempt" | "phoneCheckSource" | "phoneCheckErrorCode" | "phoneCheckNextAttemptAt" | "decisionLeaseUntil" | "decisionAttemptNumber" | "addressCheckId" | "name" | "phone" | "submissionKey" | "consentVersion" | "consentAcceptedAt" | "email" | "address" | "objectType" | "serviceType" | "source" | "utm" | "referrer" | "pageUrl" | "formName" | "timeOnSiteSeconds" | "deviceType" | "viewedPages" | "attributionSnapshot" | "processingStatus" | "duplicateReviewStartedAt" | "duplicateReviewBasis" | "reviewResolvedAt" | "reviewResolution" | "deliveryConfirmedAt" | "duplicateOfId" | "duplicateReason" | "deliveryKey" | "deliveryNextAttempt" | "deliveryNextRetryNumber" | "deliveryDueAt" | "deliveryRetryBasis" | "externalLeadId" | "externalStatus" | "contractResult" | "status" | "apiResult" | "createdAt" | "updatedAt", ExtArgs["result"]["lead"]>
   export type LeadInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     site?: boolean | SiteDefaultArgs<ExtArgs>
     city?: boolean | Lead$cityArgs<ExtArgs>
@@ -42388,6 +42528,12 @@ export namespace Prisma {
       pageId: string | null
       tariffId: string | null
       configurationSnapshot: Prisma.JsonValue | null
+      intakeType: string | null
+      intakeCategory: string | null
+      intakeVersion: number | null
+      placement: string | null
+      interestSnapshot: Prisma.JsonValue | null
+      launchWindow: string | null
       reasonCode: string | null
       reasonLabel: string | null
       reasonRoute: string | null
@@ -42889,6 +43035,12 @@ export namespace Prisma {
     readonly pageId: FieldRef<"Lead", 'String'>
     readonly tariffId: FieldRef<"Lead", 'String'>
     readonly configurationSnapshot: FieldRef<"Lead", 'Json'>
+    readonly intakeType: FieldRef<"Lead", 'String'>
+    readonly intakeCategory: FieldRef<"Lead", 'String'>
+    readonly intakeVersion: FieldRef<"Lead", 'Int'>
+    readonly placement: FieldRef<"Lead", 'String'>
+    readonly interestSnapshot: FieldRef<"Lead", 'Json'>
+    readonly launchWindow: FieldRef<"Lead", 'String'>
     readonly reasonCode: FieldRef<"Lead", 'String'>
     readonly reasonLabel: FieldRef<"Lead", 'String'>
     readonly reasonRoute: FieldRef<"Lead", 'String'>
@@ -43639,10 +43791,12 @@ export namespace Prisma {
 
   export type LeadDecisionEventAvgAggregateOutputType = {
     attemptNumber: number | null
+    ruleVersion: number | null
   }
 
   export type LeadDecisionEventSumAggregateOutputType = {
     attemptNumber: number | null
+    ruleVersion: number | null
   }
 
   export type LeadDecisionEventMinAggregateOutputType = {
@@ -43652,6 +43806,11 @@ export namespace Prisma {
     outcome: string | null
     attemptNumber: number | null
     actorId: string | null
+    ruleVersion: number | null
+    reasonCode: string | null
+    fromStatus: $Enums.LeadProcessingStatus | null
+    toStatus: $Enums.LeadProcessingStatus | null
+    decisionSource: string | null
     createdAt: Date | null
   }
 
@@ -43662,6 +43821,11 @@ export namespace Prisma {
     outcome: string | null
     attemptNumber: number | null
     actorId: string | null
+    ruleVersion: number | null
+    reasonCode: string | null
+    fromStatus: $Enums.LeadProcessingStatus | null
+    toStatus: $Enums.LeadProcessingStatus | null
+    decisionSource: string | null
     createdAt: Date | null
   }
 
@@ -43672,6 +43836,11 @@ export namespace Prisma {
     outcome: number
     attemptNumber: number
     actorId: number
+    ruleVersion: number
+    reasonCode: number
+    fromStatus: number
+    toStatus: number
+    decisionSource: number
     evidence: number
     createdAt: number
     _all: number
@@ -43680,10 +43849,12 @@ export namespace Prisma {
 
   export type LeadDecisionEventAvgAggregateInputType = {
     attemptNumber?: true
+    ruleVersion?: true
   }
 
   export type LeadDecisionEventSumAggregateInputType = {
     attemptNumber?: true
+    ruleVersion?: true
   }
 
   export type LeadDecisionEventMinAggregateInputType = {
@@ -43693,6 +43864,11 @@ export namespace Prisma {
     outcome?: true
     attemptNumber?: true
     actorId?: true
+    ruleVersion?: true
+    reasonCode?: true
+    fromStatus?: true
+    toStatus?: true
+    decisionSource?: true
     createdAt?: true
   }
 
@@ -43703,6 +43879,11 @@ export namespace Prisma {
     outcome?: true
     attemptNumber?: true
     actorId?: true
+    ruleVersion?: true
+    reasonCode?: true
+    fromStatus?: true
+    toStatus?: true
+    decisionSource?: true
     createdAt?: true
   }
 
@@ -43713,6 +43894,11 @@ export namespace Prisma {
     outcome?: true
     attemptNumber?: true
     actorId?: true
+    ruleVersion?: true
+    reasonCode?: true
+    fromStatus?: true
+    toStatus?: true
+    decisionSource?: true
     evidence?: true
     createdAt?: true
     _all?: true
@@ -43811,6 +43997,11 @@ export namespace Prisma {
     outcome: string
     attemptNumber: number | null
     actorId: string | null
+    ruleVersion: number | null
+    reasonCode: string | null
+    fromStatus: $Enums.LeadProcessingStatus | null
+    toStatus: $Enums.LeadProcessingStatus | null
+    decisionSource: string | null
     evidence: JsonValue | null
     createdAt: Date
     _count: LeadDecisionEventCountAggregateOutputType | null
@@ -43841,6 +44032,11 @@ export namespace Prisma {
     outcome?: boolean
     attemptNumber?: boolean
     actorId?: boolean
+    ruleVersion?: boolean
+    reasonCode?: boolean
+    fromStatus?: boolean
+    toStatus?: boolean
+    decisionSource?: boolean
     evidence?: boolean
     createdAt?: boolean
     lead?: boolean | LeadDefaultArgs<ExtArgs>
@@ -43853,6 +44049,11 @@ export namespace Prisma {
     outcome?: boolean
     attemptNumber?: boolean
     actorId?: boolean
+    ruleVersion?: boolean
+    reasonCode?: boolean
+    fromStatus?: boolean
+    toStatus?: boolean
+    decisionSource?: boolean
     evidence?: boolean
     createdAt?: boolean
     lead?: boolean | LeadDefaultArgs<ExtArgs>
@@ -43865,6 +44066,11 @@ export namespace Prisma {
     outcome?: boolean
     attemptNumber?: boolean
     actorId?: boolean
+    ruleVersion?: boolean
+    reasonCode?: boolean
+    fromStatus?: boolean
+    toStatus?: boolean
+    decisionSource?: boolean
     evidence?: boolean
     createdAt?: boolean
     lead?: boolean | LeadDefaultArgs<ExtArgs>
@@ -43877,11 +44083,16 @@ export namespace Prisma {
     outcome?: boolean
     attemptNumber?: boolean
     actorId?: boolean
+    ruleVersion?: boolean
+    reasonCode?: boolean
+    fromStatus?: boolean
+    toStatus?: boolean
+    decisionSource?: boolean
     evidence?: boolean
     createdAt?: boolean
   }
 
-  export type LeadDecisionEventOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "leadId" | "type" | "outcome" | "attemptNumber" | "actorId" | "evidence" | "createdAt", ExtArgs["result"]["leadDecisionEvent"]>
+  export type LeadDecisionEventOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "leadId" | "type" | "outcome" | "attemptNumber" | "actorId" | "ruleVersion" | "reasonCode" | "fromStatus" | "toStatus" | "decisionSource" | "evidence" | "createdAt", ExtArgs["result"]["leadDecisionEvent"]>
   export type LeadDecisionEventInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     lead?: boolean | LeadDefaultArgs<ExtArgs>
   }
@@ -43904,6 +44115,11 @@ export namespace Prisma {
       outcome: string
       attemptNumber: number | null
       actorId: string | null
+      ruleVersion: number | null
+      reasonCode: string | null
+      fromStatus: $Enums.LeadProcessingStatus | null
+      toStatus: $Enums.LeadProcessingStatus | null
+      decisionSource: string | null
       evidence: Prisma.JsonValue | null
       createdAt: Date
     }, ExtArgs["result"]["leadDecisionEvent"]>
@@ -44336,6 +44552,11 @@ export namespace Prisma {
     readonly outcome: FieldRef<"LeadDecisionEvent", 'String'>
     readonly attemptNumber: FieldRef<"LeadDecisionEvent", 'Int'>
     readonly actorId: FieldRef<"LeadDecisionEvent", 'String'>
+    readonly ruleVersion: FieldRef<"LeadDecisionEvent", 'Int'>
+    readonly reasonCode: FieldRef<"LeadDecisionEvent", 'String'>
+    readonly fromStatus: FieldRef<"LeadDecisionEvent", 'LeadProcessingStatus'>
+    readonly toStatus: FieldRef<"LeadDecisionEvent", 'LeadProcessingStatus'>
+    readonly decisionSource: FieldRef<"LeadDecisionEvent", 'String'>
     readonly evidence: FieldRef<"LeadDecisionEvent", 'Json'>
     readonly createdAt: FieldRef<"LeadDecisionEvent", 'DateTime'>
   }
@@ -54569,6 +54790,12 @@ export namespace Prisma {
     status: 'status',
     providerRef: 'providerRef',
     response: 'response',
+    completedAt: 'completedAt',
+    checkKind: 'checkKind',
+    sessionHash: 'sessionHash',
+    houseKey: 'houseKey',
+    reuseHash: 'reuseHash',
+    sourceContext: 'sourceContext',
     createdAt: 'createdAt'
   };
 
@@ -54582,6 +54809,12 @@ export namespace Prisma {
     pageId: 'pageId',
     tariffId: 'tariffId',
     configurationSnapshot: 'configurationSnapshot',
+    intakeType: 'intakeType',
+    intakeCategory: 'intakeCategory',
+    intakeVersion: 'intakeVersion',
+    placement: 'placement',
+    interestSnapshot: 'interestSnapshot',
+    launchWindow: 'launchWindow',
     reasonCode: 'reasonCode',
     reasonLabel: 'reasonLabel',
     reasonRoute: 'reasonRoute',
@@ -54653,6 +54886,11 @@ export namespace Prisma {
     outcome: 'outcome',
     attemptNumber: 'attemptNumber',
     actorId: 'actorId',
+    ruleVersion: 'ruleVersion',
+    reasonCode: 'reasonCode',
+    fromStatus: 'fromStatus',
+    toStatus: 'toStatus',
+    decisionSource: 'decisionSource',
     evidence: 'evidence',
     createdAt: 'createdAt'
   };
@@ -58013,6 +58251,12 @@ export namespace Prisma {
     status?: EnumAddressCheckStatusFilter<"AddressCheck"> | $Enums.AddressCheckStatus
     providerRef?: StringNullableFilter<"AddressCheck"> | string | null
     response?: JsonNullableFilter<"AddressCheck">
+    completedAt?: DateTimeNullableFilter<"AddressCheck"> | Date | string | null
+    checkKind?: StringNullableFilter<"AddressCheck"> | string | null
+    sessionHash?: StringNullableFilter<"AddressCheck"> | string | null
+    houseKey?: StringNullableFilter<"AddressCheck"> | string | null
+    reuseHash?: StringNullableFilter<"AddressCheck"> | string | null
+    sourceContext?: JsonNullableFilter<"AddressCheck">
     createdAt?: DateTimeFilter<"AddressCheck"> | Date | string
     site?: XOR<SiteScalarRelationFilter, SiteWhereInput>
     city?: XOR<CityScalarRelationFilter, CityWhereInput>
@@ -58030,6 +58274,12 @@ export namespace Prisma {
     status?: SortOrder
     providerRef?: SortOrderInput | SortOrder
     response?: SortOrderInput | SortOrder
+    completedAt?: SortOrderInput | SortOrder
+    checkKind?: SortOrderInput | SortOrder
+    sessionHash?: SortOrderInput | SortOrder
+    houseKey?: SortOrderInput | SortOrder
+    reuseHash?: SortOrderInput | SortOrder
+    sourceContext?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     site?: SiteOrderByWithRelationInput
     city?: CityOrderByWithRelationInput
@@ -58050,6 +58300,12 @@ export namespace Prisma {
     status?: EnumAddressCheckStatusFilter<"AddressCheck"> | $Enums.AddressCheckStatus
     providerRef?: StringNullableFilter<"AddressCheck"> | string | null
     response?: JsonNullableFilter<"AddressCheck">
+    completedAt?: DateTimeNullableFilter<"AddressCheck"> | Date | string | null
+    checkKind?: StringNullableFilter<"AddressCheck"> | string | null
+    sessionHash?: StringNullableFilter<"AddressCheck"> | string | null
+    houseKey?: StringNullableFilter<"AddressCheck"> | string | null
+    reuseHash?: StringNullableFilter<"AddressCheck"> | string | null
+    sourceContext?: JsonNullableFilter<"AddressCheck">
     createdAt?: DateTimeFilter<"AddressCheck"> | Date | string
     site?: XOR<SiteScalarRelationFilter, SiteWhereInput>
     city?: XOR<CityScalarRelationFilter, CityWhereInput>
@@ -58067,6 +58323,12 @@ export namespace Prisma {
     status?: SortOrder
     providerRef?: SortOrderInput | SortOrder
     response?: SortOrderInput | SortOrder
+    completedAt?: SortOrderInput | SortOrder
+    checkKind?: SortOrderInput | SortOrder
+    sessionHash?: SortOrderInput | SortOrder
+    houseKey?: SortOrderInput | SortOrder
+    reuseHash?: SortOrderInput | SortOrder
+    sourceContext?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     _count?: AddressCheckCountOrderByAggregateInput
     _max?: AddressCheckMaxOrderByAggregateInput
@@ -58086,6 +58348,12 @@ export namespace Prisma {
     status?: EnumAddressCheckStatusWithAggregatesFilter<"AddressCheck"> | $Enums.AddressCheckStatus
     providerRef?: StringNullableWithAggregatesFilter<"AddressCheck"> | string | null
     response?: JsonNullableWithAggregatesFilter<"AddressCheck">
+    completedAt?: DateTimeNullableWithAggregatesFilter<"AddressCheck"> | Date | string | null
+    checkKind?: StringNullableWithAggregatesFilter<"AddressCheck"> | string | null
+    sessionHash?: StringNullableWithAggregatesFilter<"AddressCheck"> | string | null
+    houseKey?: StringNullableWithAggregatesFilter<"AddressCheck"> | string | null
+    reuseHash?: StringNullableWithAggregatesFilter<"AddressCheck"> | string | null
+    sourceContext?: JsonNullableWithAggregatesFilter<"AddressCheck">
     createdAt?: DateTimeWithAggregatesFilter<"AddressCheck"> | Date | string
   }
 
@@ -58099,6 +58367,12 @@ export namespace Prisma {
     pageId?: StringNullableFilter<"Lead"> | string | null
     tariffId?: StringNullableFilter<"Lead"> | string | null
     configurationSnapshot?: JsonNullableFilter<"Lead">
+    intakeType?: StringNullableFilter<"Lead"> | string | null
+    intakeCategory?: StringNullableFilter<"Lead"> | string | null
+    intakeVersion?: IntNullableFilter<"Lead"> | number | null
+    placement?: StringNullableFilter<"Lead"> | string | null
+    interestSnapshot?: JsonNullableFilter<"Lead">
+    launchWindow?: StringNullableFilter<"Lead"> | string | null
     reasonCode?: StringNullableFilter<"Lead"> | string | null
     reasonLabel?: StringNullableFilter<"Lead"> | string | null
     reasonRoute?: StringNullableFilter<"Lead"> | string | null
@@ -58180,6 +58454,12 @@ export namespace Prisma {
     pageId?: SortOrderInput | SortOrder
     tariffId?: SortOrderInput | SortOrder
     configurationSnapshot?: SortOrderInput | SortOrder
+    intakeType?: SortOrderInput | SortOrder
+    intakeCategory?: SortOrderInput | SortOrder
+    intakeVersion?: SortOrderInput | SortOrder
+    placement?: SortOrderInput | SortOrder
+    interestSnapshot?: SortOrderInput | SortOrder
+    launchWindow?: SortOrderInput | SortOrder
     reasonCode?: SortOrderInput | SortOrder
     reasonLabel?: SortOrderInput | SortOrder
     reasonRoute?: SortOrderInput | SortOrder
@@ -58266,6 +58546,12 @@ export namespace Prisma {
     pageId?: StringNullableFilter<"Lead"> | string | null
     tariffId?: StringNullableFilter<"Lead"> | string | null
     configurationSnapshot?: JsonNullableFilter<"Lead">
+    intakeType?: StringNullableFilter<"Lead"> | string | null
+    intakeCategory?: StringNullableFilter<"Lead"> | string | null
+    intakeVersion?: IntNullableFilter<"Lead"> | number | null
+    placement?: StringNullableFilter<"Lead"> | string | null
+    interestSnapshot?: JsonNullableFilter<"Lead">
+    launchWindow?: StringNullableFilter<"Lead"> | string | null
     reasonCode?: StringNullableFilter<"Lead"> | string | null
     reasonLabel?: StringNullableFilter<"Lead"> | string | null
     reasonRoute?: StringNullableFilter<"Lead"> | string | null
@@ -58345,6 +58631,12 @@ export namespace Prisma {
     pageId?: SortOrderInput | SortOrder
     tariffId?: SortOrderInput | SortOrder
     configurationSnapshot?: SortOrderInput | SortOrder
+    intakeType?: SortOrderInput | SortOrder
+    intakeCategory?: SortOrderInput | SortOrder
+    intakeVersion?: SortOrderInput | SortOrder
+    placement?: SortOrderInput | SortOrder
+    interestSnapshot?: SortOrderInput | SortOrder
+    launchWindow?: SortOrderInput | SortOrder
     reasonCode?: SortOrderInput | SortOrder
     reasonLabel?: SortOrderInput | SortOrder
     reasonRoute?: SortOrderInput | SortOrder
@@ -58421,6 +58713,12 @@ export namespace Prisma {
     pageId?: StringNullableWithAggregatesFilter<"Lead"> | string | null
     tariffId?: StringNullableWithAggregatesFilter<"Lead"> | string | null
     configurationSnapshot?: JsonNullableWithAggregatesFilter<"Lead">
+    intakeType?: StringNullableWithAggregatesFilter<"Lead"> | string | null
+    intakeCategory?: StringNullableWithAggregatesFilter<"Lead"> | string | null
+    intakeVersion?: IntNullableWithAggregatesFilter<"Lead"> | number | null
+    placement?: StringNullableWithAggregatesFilter<"Lead"> | string | null
+    interestSnapshot?: JsonNullableWithAggregatesFilter<"Lead">
+    launchWindow?: StringNullableWithAggregatesFilter<"Lead"> | string | null
     reasonCode?: StringNullableWithAggregatesFilter<"Lead"> | string | null
     reasonLabel?: StringNullableWithAggregatesFilter<"Lead"> | string | null
     reasonRoute?: StringNullableWithAggregatesFilter<"Lead"> | string | null
@@ -58492,6 +58790,11 @@ export namespace Prisma {
     outcome?: StringFilter<"LeadDecisionEvent"> | string
     attemptNumber?: IntNullableFilter<"LeadDecisionEvent"> | number | null
     actorId?: StringNullableFilter<"LeadDecisionEvent"> | string | null
+    ruleVersion?: IntNullableFilter<"LeadDecisionEvent"> | number | null
+    reasonCode?: StringNullableFilter<"LeadDecisionEvent"> | string | null
+    fromStatus?: EnumLeadProcessingStatusNullableFilter<"LeadDecisionEvent"> | $Enums.LeadProcessingStatus | null
+    toStatus?: EnumLeadProcessingStatusNullableFilter<"LeadDecisionEvent"> | $Enums.LeadProcessingStatus | null
+    decisionSource?: StringNullableFilter<"LeadDecisionEvent"> | string | null
     evidence?: JsonNullableFilter<"LeadDecisionEvent">
     createdAt?: DateTimeFilter<"LeadDecisionEvent"> | Date | string
     lead?: XOR<LeadScalarRelationFilter, LeadWhereInput>
@@ -58504,6 +58807,11 @@ export namespace Prisma {
     outcome?: SortOrder
     attemptNumber?: SortOrderInput | SortOrder
     actorId?: SortOrderInput | SortOrder
+    ruleVersion?: SortOrderInput | SortOrder
+    reasonCode?: SortOrderInput | SortOrder
+    fromStatus?: SortOrderInput | SortOrder
+    toStatus?: SortOrderInput | SortOrder
+    decisionSource?: SortOrderInput | SortOrder
     evidence?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     lead?: LeadOrderByWithRelationInput
@@ -58519,6 +58827,11 @@ export namespace Prisma {
     outcome?: StringFilter<"LeadDecisionEvent"> | string
     attemptNumber?: IntNullableFilter<"LeadDecisionEvent"> | number | null
     actorId?: StringNullableFilter<"LeadDecisionEvent"> | string | null
+    ruleVersion?: IntNullableFilter<"LeadDecisionEvent"> | number | null
+    reasonCode?: StringNullableFilter<"LeadDecisionEvent"> | string | null
+    fromStatus?: EnumLeadProcessingStatusNullableFilter<"LeadDecisionEvent"> | $Enums.LeadProcessingStatus | null
+    toStatus?: EnumLeadProcessingStatusNullableFilter<"LeadDecisionEvent"> | $Enums.LeadProcessingStatus | null
+    decisionSource?: StringNullableFilter<"LeadDecisionEvent"> | string | null
     evidence?: JsonNullableFilter<"LeadDecisionEvent">
     createdAt?: DateTimeFilter<"LeadDecisionEvent"> | Date | string
     lead?: XOR<LeadScalarRelationFilter, LeadWhereInput>
@@ -58531,6 +58844,11 @@ export namespace Prisma {
     outcome?: SortOrder
     attemptNumber?: SortOrderInput | SortOrder
     actorId?: SortOrderInput | SortOrder
+    ruleVersion?: SortOrderInput | SortOrder
+    reasonCode?: SortOrderInput | SortOrder
+    fromStatus?: SortOrderInput | SortOrder
+    toStatus?: SortOrderInput | SortOrder
+    decisionSource?: SortOrderInput | SortOrder
     evidence?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     _count?: LeadDecisionEventCountOrderByAggregateInput
@@ -58550,6 +58868,11 @@ export namespace Prisma {
     outcome?: StringWithAggregatesFilter<"LeadDecisionEvent"> | string
     attemptNumber?: IntNullableWithAggregatesFilter<"LeadDecisionEvent"> | number | null
     actorId?: StringNullableWithAggregatesFilter<"LeadDecisionEvent"> | string | null
+    ruleVersion?: IntNullableWithAggregatesFilter<"LeadDecisionEvent"> | number | null
+    reasonCode?: StringNullableWithAggregatesFilter<"LeadDecisionEvent"> | string | null
+    fromStatus?: EnumLeadProcessingStatusNullableWithAggregatesFilter<"LeadDecisionEvent"> | $Enums.LeadProcessingStatus | null
+    toStatus?: EnumLeadProcessingStatusNullableWithAggregatesFilter<"LeadDecisionEvent"> | $Enums.LeadProcessingStatus | null
+    decisionSource?: StringNullableWithAggregatesFilter<"LeadDecisionEvent"> | string | null
     evidence?: JsonNullableWithAggregatesFilter<"LeadDecisionEvent">
     createdAt?: DateTimeWithAggregatesFilter<"LeadDecisionEvent"> | Date | string
   }
@@ -62214,6 +62537,12 @@ export namespace Prisma {
     status: $Enums.AddressCheckStatus
     providerRef?: string | null
     response?: NullableJsonNullValueInput | InputJsonValue
+    completedAt?: Date | string | null
+    checkKind?: string | null
+    sessionHash?: string | null
+    houseKey?: string | null
+    reuseHash?: string | null
+    sourceContext?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     site: SiteCreateNestedOneWithoutChecksInput
     city: CityCreateNestedOneWithoutChecksInput
@@ -62231,6 +62560,12 @@ export namespace Prisma {
     status: $Enums.AddressCheckStatus
     providerRef?: string | null
     response?: NullableJsonNullValueInput | InputJsonValue
+    completedAt?: Date | string | null
+    checkKind?: string | null
+    sessionHash?: string | null
+    houseKey?: string | null
+    reuseHash?: string | null
+    sourceContext?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     leads?: LeadUncheckedCreateNestedManyWithoutAddressCheckInput
   }
@@ -62242,6 +62577,12 @@ export namespace Prisma {
     status?: EnumAddressCheckStatusFieldUpdateOperationsInput | $Enums.AddressCheckStatus
     providerRef?: NullableStringFieldUpdateOperationsInput | string | null
     response?: NullableJsonNullValueInput | InputJsonValue
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkKind?: NullableStringFieldUpdateOperationsInput | string | null
+    sessionHash?: NullableStringFieldUpdateOperationsInput | string | null
+    houseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    reuseHash?: NullableStringFieldUpdateOperationsInput | string | null
+    sourceContext?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     site?: SiteUpdateOneRequiredWithoutChecksNestedInput
     city?: CityUpdateOneRequiredWithoutChecksNestedInput
@@ -62259,6 +62600,12 @@ export namespace Prisma {
     status?: EnumAddressCheckStatusFieldUpdateOperationsInput | $Enums.AddressCheckStatus
     providerRef?: NullableStringFieldUpdateOperationsInput | string | null
     response?: NullableJsonNullValueInput | InputJsonValue
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkKind?: NullableStringFieldUpdateOperationsInput | string | null
+    sessionHash?: NullableStringFieldUpdateOperationsInput | string | null
+    houseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    reuseHash?: NullableStringFieldUpdateOperationsInput | string | null
+    sourceContext?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     leads?: LeadUncheckedUpdateManyWithoutAddressCheckNestedInput
   }
@@ -62273,6 +62620,12 @@ export namespace Prisma {
     status: $Enums.AddressCheckStatus
     providerRef?: string | null
     response?: NullableJsonNullValueInput | InputJsonValue
+    completedAt?: Date | string | null
+    checkKind?: string | null
+    sessionHash?: string | null
+    houseKey?: string | null
+    reuseHash?: string | null
+    sourceContext?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
   }
 
@@ -62283,6 +62636,12 @@ export namespace Prisma {
     status?: EnumAddressCheckStatusFieldUpdateOperationsInput | $Enums.AddressCheckStatus
     providerRef?: NullableStringFieldUpdateOperationsInput | string | null
     response?: NullableJsonNullValueInput | InputJsonValue
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkKind?: NullableStringFieldUpdateOperationsInput | string | null
+    sessionHash?: NullableStringFieldUpdateOperationsInput | string | null
+    houseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    reuseHash?: NullableStringFieldUpdateOperationsInput | string | null
+    sourceContext?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -62296,12 +62655,24 @@ export namespace Prisma {
     status?: EnumAddressCheckStatusFieldUpdateOperationsInput | $Enums.AddressCheckStatus
     providerRef?: NullableStringFieldUpdateOperationsInput | string | null
     response?: NullableJsonNullValueInput | InputJsonValue
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkKind?: NullableStringFieldUpdateOperationsInput | string | null
+    sessionHash?: NullableStringFieldUpdateOperationsInput | string | null
+    houseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    reuseHash?: NullableStringFieldUpdateOperationsInput | string | null
+    sourceContext?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type LeadCreateInput = {
     id?: string
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: string | null
+    intakeCategory?: string | null
+    intakeVersion?: number | null
+    placement?: string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: string | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -62381,6 +62752,12 @@ export namespace Prisma {
     pageId?: string | null
     tariffId?: string | null
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: string | null
+    intakeCategory?: string | null
+    intakeVersion?: number | null
+    placement?: string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: string | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -62452,6 +62829,12 @@ export namespace Prisma {
   export type LeadUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeCategory?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    placement?: NullableStringFieldUpdateOperationsInput | string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -62531,6 +62914,12 @@ export namespace Prisma {
     pageId?: NullableStringFieldUpdateOperationsInput | string | null
     tariffId?: NullableStringFieldUpdateOperationsInput | string | null
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeCategory?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    placement?: NullableStringFieldUpdateOperationsInput | string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -62606,6 +62995,12 @@ export namespace Prisma {
     pageId?: string | null
     tariffId?: string | null
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: string | null
+    intakeCategory?: string | null
+    intakeVersion?: number | null
+    placement?: string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: string | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -62670,6 +63065,12 @@ export namespace Prisma {
   export type LeadUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeCategory?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    placement?: NullableStringFieldUpdateOperationsInput | string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -62736,6 +63137,12 @@ export namespace Prisma {
     pageId?: NullableStringFieldUpdateOperationsInput | string | null
     tariffId?: NullableStringFieldUpdateOperationsInput | string | null
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeCategory?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    placement?: NullableStringFieldUpdateOperationsInput | string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -62803,6 +63210,11 @@ export namespace Prisma {
     outcome: string
     attemptNumber?: number | null
     actorId?: string | null
+    ruleVersion?: number | null
+    reasonCode?: string | null
+    fromStatus?: $Enums.LeadProcessingStatus | null
+    toStatus?: $Enums.LeadProcessingStatus | null
+    decisionSource?: string | null
     evidence?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     lead: LeadCreateNestedOneWithoutDecisionEventsInput
@@ -62815,6 +63227,11 @@ export namespace Prisma {
     outcome: string
     attemptNumber?: number | null
     actorId?: string | null
+    ruleVersion?: number | null
+    reasonCode?: string | null
+    fromStatus?: $Enums.LeadProcessingStatus | null
+    toStatus?: $Enums.LeadProcessingStatus | null
+    decisionSource?: string | null
     evidence?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
   }
@@ -62825,6 +63242,11 @@ export namespace Prisma {
     outcome?: StringFieldUpdateOperationsInput | string
     attemptNumber?: NullableIntFieldUpdateOperationsInput | number | null
     actorId?: NullableStringFieldUpdateOperationsInput | string | null
+    ruleVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
+    fromStatus?: NullableEnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus | null
+    toStatus?: NullableEnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus | null
+    decisionSource?: NullableStringFieldUpdateOperationsInput | string | null
     evidence?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lead?: LeadUpdateOneRequiredWithoutDecisionEventsNestedInput
@@ -62837,6 +63259,11 @@ export namespace Prisma {
     outcome?: StringFieldUpdateOperationsInput | string
     attemptNumber?: NullableIntFieldUpdateOperationsInput | number | null
     actorId?: NullableStringFieldUpdateOperationsInput | string | null
+    ruleVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
+    fromStatus?: NullableEnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus | null
+    toStatus?: NullableEnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus | null
+    decisionSource?: NullableStringFieldUpdateOperationsInput | string | null
     evidence?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -62848,6 +63275,11 @@ export namespace Prisma {
     outcome: string
     attemptNumber?: number | null
     actorId?: string | null
+    ruleVersion?: number | null
+    reasonCode?: string | null
+    fromStatus?: $Enums.LeadProcessingStatus | null
+    toStatus?: $Enums.LeadProcessingStatus | null
+    decisionSource?: string | null
     evidence?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
   }
@@ -62858,6 +63290,11 @@ export namespace Prisma {
     outcome?: StringFieldUpdateOperationsInput | string
     attemptNumber?: NullableIntFieldUpdateOperationsInput | number | null
     actorId?: NullableStringFieldUpdateOperationsInput | string | null
+    ruleVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
+    fromStatus?: NullableEnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus | null
+    toStatus?: NullableEnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus | null
+    decisionSource?: NullableStringFieldUpdateOperationsInput | string | null
     evidence?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -62869,6 +63306,11 @@ export namespace Prisma {
     outcome?: StringFieldUpdateOperationsInput | string
     attemptNumber?: NullableIntFieldUpdateOperationsInput | number | null
     actorId?: NullableStringFieldUpdateOperationsInput | string | null
+    ruleVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
+    fromStatus?: NullableEnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus | null
+    toStatus?: NullableEnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus | null
+    decisionSource?: NullableStringFieldUpdateOperationsInput | string | null
     evidence?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -66055,6 +66497,12 @@ export namespace Prisma {
     status?: SortOrder
     providerRef?: SortOrder
     response?: SortOrder
+    completedAt?: SortOrder
+    checkKind?: SortOrder
+    sessionHash?: SortOrder
+    houseKey?: SortOrder
+    reuseHash?: SortOrder
+    sourceContext?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -66067,6 +66515,11 @@ export namespace Prisma {
     objectType?: SortOrder
     status?: SortOrder
     providerRef?: SortOrder
+    completedAt?: SortOrder
+    checkKind?: SortOrder
+    sessionHash?: SortOrder
+    houseKey?: SortOrder
+    reuseHash?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -66079,6 +66532,11 @@ export namespace Prisma {
     objectType?: SortOrder
     status?: SortOrder
     providerRef?: SortOrder
+    completedAt?: SortOrder
+    checkKind?: SortOrder
+    sessionHash?: SortOrder
+    houseKey?: SortOrder
+    reuseHash?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -66197,6 +66655,12 @@ export namespace Prisma {
     pageId?: SortOrder
     tariffId?: SortOrder
     configurationSnapshot?: SortOrder
+    intakeType?: SortOrder
+    intakeCategory?: SortOrder
+    intakeVersion?: SortOrder
+    placement?: SortOrder
+    interestSnapshot?: SortOrder
+    launchWindow?: SortOrder
     reasonCode?: SortOrder
     reasonLabel?: SortOrder
     reasonRoute?: SortOrder
@@ -66259,6 +66723,7 @@ export namespace Prisma {
   }
 
   export type LeadAvgOrderByAggregateInput = {
+    intakeVersion?: SortOrder
     reasonRegistryVersion?: SortOrder
     commentAnalysisVersion?: SortOrder
     phoneCheckQc?: SortOrder
@@ -66275,6 +66740,11 @@ export namespace Prisma {
     cityId?: SortOrder
     pageId?: SortOrder
     tariffId?: SortOrder
+    intakeType?: SortOrder
+    intakeCategory?: SortOrder
+    intakeVersion?: SortOrder
+    placement?: SortOrder
+    launchWindow?: SortOrder
     reasonCode?: SortOrder
     reasonLabel?: SortOrder
     reasonRoute?: SortOrder
@@ -66336,6 +66806,11 @@ export namespace Prisma {
     cityId?: SortOrder
     pageId?: SortOrder
     tariffId?: SortOrder
+    intakeType?: SortOrder
+    intakeCategory?: SortOrder
+    intakeVersion?: SortOrder
+    placement?: SortOrder
+    launchWindow?: SortOrder
     reasonCode?: SortOrder
     reasonLabel?: SortOrder
     reasonRoute?: SortOrder
@@ -66392,6 +66867,7 @@ export namespace Prisma {
   }
 
   export type LeadSumOrderByAggregateInput = {
+    intakeVersion?: SortOrder
     reasonRegistryVersion?: SortOrder
     commentAnalysisVersion?: SortOrder
     phoneCheckQc?: SortOrder
@@ -66442,6 +66918,13 @@ export namespace Prisma {
     _max?: NestedEnumLeadStatusFilter<$PrismaModel>
   }
 
+  export type EnumLeadProcessingStatusNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.LeadProcessingStatus | EnumLeadProcessingStatusFieldRefInput<$PrismaModel> | null
+    in?: $Enums.LeadProcessingStatus[] | ListEnumLeadProcessingStatusFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.LeadProcessingStatus[] | ListEnumLeadProcessingStatusFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumLeadProcessingStatusNullableFilter<$PrismaModel> | $Enums.LeadProcessingStatus | null
+  }
+
   export type LeadScalarRelationFilter = {
     is?: LeadWhereInput
     isNot?: LeadWhereInput
@@ -66454,12 +66937,18 @@ export namespace Prisma {
     outcome?: SortOrder
     attemptNumber?: SortOrder
     actorId?: SortOrder
+    ruleVersion?: SortOrder
+    reasonCode?: SortOrder
+    fromStatus?: SortOrder
+    toStatus?: SortOrder
+    decisionSource?: SortOrder
     evidence?: SortOrder
     createdAt?: SortOrder
   }
 
   export type LeadDecisionEventAvgOrderByAggregateInput = {
     attemptNumber?: SortOrder
+    ruleVersion?: SortOrder
   }
 
   export type LeadDecisionEventMaxOrderByAggregateInput = {
@@ -66469,6 +66958,11 @@ export namespace Prisma {
     outcome?: SortOrder
     attemptNumber?: SortOrder
     actorId?: SortOrder
+    ruleVersion?: SortOrder
+    reasonCode?: SortOrder
+    fromStatus?: SortOrder
+    toStatus?: SortOrder
+    decisionSource?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -66479,11 +66973,27 @@ export namespace Prisma {
     outcome?: SortOrder
     attemptNumber?: SortOrder
     actorId?: SortOrder
+    ruleVersion?: SortOrder
+    reasonCode?: SortOrder
+    fromStatus?: SortOrder
+    toStatus?: SortOrder
+    decisionSource?: SortOrder
     createdAt?: SortOrder
   }
 
   export type LeadDecisionEventSumOrderByAggregateInput = {
     attemptNumber?: SortOrder
+    ruleVersion?: SortOrder
+  }
+
+  export type EnumLeadProcessingStatusNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.LeadProcessingStatus | EnumLeadProcessingStatusFieldRefInput<$PrismaModel> | null
+    in?: $Enums.LeadProcessingStatus[] | ListEnumLeadProcessingStatusFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.LeadProcessingStatus[] | ListEnumLeadProcessingStatusFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumLeadProcessingStatusNullableWithAggregatesFilter<$PrismaModel> | $Enums.LeadProcessingStatus | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedEnumLeadProcessingStatusNullableFilter<$PrismaModel>
+    _max?: NestedEnumLeadProcessingStatusNullableFilter<$PrismaModel>
   }
 
   export type EnumLeadNotificationStatusFilter<$PrismaModel = never> = {
@@ -70072,6 +70582,10 @@ export namespace Prisma {
     connect?: LeadWhereUniqueInput
   }
 
+  export type NullableEnumLeadProcessingStatusFieldUpdateOperationsInput = {
+    set?: $Enums.LeadProcessingStatus | null
+  }
+
   export type LeadUpdateOneRequiredWithoutDecisionEventsNestedInput = {
     create?: XOR<LeadCreateWithoutDecisionEventsInput, LeadUncheckedCreateWithoutDecisionEventsInput>
     connectOrCreate?: LeadCreateOrConnectWithoutDecisionEventsInput
@@ -71278,6 +71792,23 @@ export namespace Prisma {
     _max?: NestedEnumLeadStatusFilter<$PrismaModel>
   }
 
+  export type NestedEnumLeadProcessingStatusNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.LeadProcessingStatus | EnumLeadProcessingStatusFieldRefInput<$PrismaModel> | null
+    in?: $Enums.LeadProcessingStatus[] | ListEnumLeadProcessingStatusFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.LeadProcessingStatus[] | ListEnumLeadProcessingStatusFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumLeadProcessingStatusNullableFilter<$PrismaModel> | $Enums.LeadProcessingStatus | null
+  }
+
+  export type NestedEnumLeadProcessingStatusNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.LeadProcessingStatus | EnumLeadProcessingStatusFieldRefInput<$PrismaModel> | null
+    in?: $Enums.LeadProcessingStatus[] | ListEnumLeadProcessingStatusFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.LeadProcessingStatus[] | ListEnumLeadProcessingStatusFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumLeadProcessingStatusNullableWithAggregatesFilter<$PrismaModel> | $Enums.LeadProcessingStatus | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedEnumLeadProcessingStatusNullableFilter<$PrismaModel>
+    _max?: NestedEnumLeadProcessingStatusNullableFilter<$PrismaModel>
+  }
+
   export type NestedEnumLeadNotificationStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.LeadNotificationStatus | EnumLeadNotificationStatusFieldRefInput<$PrismaModel>
     in?: $Enums.LeadNotificationStatus[] | ListEnumLeadNotificationStatusFieldRefInput<$PrismaModel>
@@ -71868,6 +72399,12 @@ export namespace Prisma {
   export type LeadCreateWithoutSiteInput = {
     id?: string
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: string | null
+    intakeCategory?: string | null
+    intakeVersion?: number | null
+    placement?: string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: string | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -71945,6 +72482,12 @@ export namespace Prisma {
     pageId?: string | null
     tariffId?: string | null
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: string | null
+    intakeCategory?: string | null
+    intakeVersion?: number | null
+    placement?: string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: string | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -72030,6 +72573,12 @@ export namespace Prisma {
     status: $Enums.AddressCheckStatus
     providerRef?: string | null
     response?: NullableJsonNullValueInput | InputJsonValue
+    completedAt?: Date | string | null
+    checkKind?: string | null
+    sessionHash?: string | null
+    houseKey?: string | null
+    reuseHash?: string | null
+    sourceContext?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     city: CityCreateNestedOneWithoutChecksInput
     page?: PageCreateNestedOneWithoutChecksInput
@@ -72045,6 +72594,12 @@ export namespace Prisma {
     status: $Enums.AddressCheckStatus
     providerRef?: string | null
     response?: NullableJsonNullValueInput | InputJsonValue
+    completedAt?: Date | string | null
+    checkKind?: string | null
+    sessionHash?: string | null
+    houseKey?: string | null
+    reuseHash?: string | null
+    sourceContext?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     leads?: LeadUncheckedCreateNestedManyWithoutAddressCheckInput
   }
@@ -72904,6 +73459,12 @@ export namespace Prisma {
     pageId?: StringNullableFilter<"Lead"> | string | null
     tariffId?: StringNullableFilter<"Lead"> | string | null
     configurationSnapshot?: JsonNullableFilter<"Lead">
+    intakeType?: StringNullableFilter<"Lead"> | string | null
+    intakeCategory?: StringNullableFilter<"Lead"> | string | null
+    intakeVersion?: IntNullableFilter<"Lead"> | number | null
+    placement?: StringNullableFilter<"Lead"> | string | null
+    interestSnapshot?: JsonNullableFilter<"Lead">
+    launchWindow?: StringNullableFilter<"Lead"> | string | null
     reasonCode?: StringNullableFilter<"Lead"> | string | null
     reasonLabel?: StringNullableFilter<"Lead"> | string | null
     reasonRoute?: StringNullableFilter<"Lead"> | string | null
@@ -72994,6 +73555,12 @@ export namespace Prisma {
     status?: EnumAddressCheckStatusFilter<"AddressCheck"> | $Enums.AddressCheckStatus
     providerRef?: StringNullableFilter<"AddressCheck"> | string | null
     response?: JsonNullableFilter<"AddressCheck">
+    completedAt?: DateTimeNullableFilter<"AddressCheck"> | Date | string | null
+    checkKind?: StringNullableFilter<"AddressCheck"> | string | null
+    sessionHash?: StringNullableFilter<"AddressCheck"> | string | null
+    houseKey?: StringNullableFilter<"AddressCheck"> | string | null
+    reuseHash?: StringNullableFilter<"AddressCheck"> | string | null
+    sourceContext?: JsonNullableFilter<"AddressCheck">
     createdAt?: DateTimeFilter<"AddressCheck"> | Date | string
   }
 
@@ -78139,6 +78706,12 @@ export namespace Prisma {
   export type LeadCreateWithoutCityInput = {
     id?: string
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: string | null
+    intakeCategory?: string | null
+    intakeVersion?: number | null
+    placement?: string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: string | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -78216,6 +78789,12 @@ export namespace Prisma {
     pageId?: string | null
     tariffId?: string | null
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: string | null
+    intakeCategory?: string | null
+    intakeVersion?: number | null
+    placement?: string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: string | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -78301,6 +78880,12 @@ export namespace Prisma {
     status: $Enums.AddressCheckStatus
     providerRef?: string | null
     response?: NullableJsonNullValueInput | InputJsonValue
+    completedAt?: Date | string | null
+    checkKind?: string | null
+    sessionHash?: string | null
+    houseKey?: string | null
+    reuseHash?: string | null
+    sourceContext?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     site: SiteCreateNestedOneWithoutChecksInput
     page?: PageCreateNestedOneWithoutChecksInput
@@ -78316,6 +78901,12 @@ export namespace Prisma {
     status: $Enums.AddressCheckStatus
     providerRef?: string | null
     response?: NullableJsonNullValueInput | InputJsonValue
+    completedAt?: Date | string | null
+    checkKind?: string | null
+    sessionHash?: string | null
+    houseKey?: string | null
+    reuseHash?: string | null
+    sourceContext?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     leads?: LeadUncheckedCreateNestedManyWithoutAddressCheckInput
   }
@@ -78750,6 +79341,12 @@ export namespace Prisma {
   export type LeadCreateWithoutPageInput = {
     id?: string
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: string | null
+    intakeCategory?: string | null
+    intakeVersion?: number | null
+    placement?: string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: string | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -78827,6 +79424,12 @@ export namespace Prisma {
     cityId?: string | null
     tariffId?: string | null
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: string | null
+    intakeCategory?: string | null
+    intakeVersion?: number | null
+    placement?: string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: string | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -78912,6 +79515,12 @@ export namespace Prisma {
     status: $Enums.AddressCheckStatus
     providerRef?: string | null
     response?: NullableJsonNullValueInput | InputJsonValue
+    completedAt?: Date | string | null
+    checkKind?: string | null
+    sessionHash?: string | null
+    houseKey?: string | null
+    reuseHash?: string | null
+    sourceContext?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     site: SiteCreateNestedOneWithoutChecksInput
     city: CityCreateNestedOneWithoutChecksInput
@@ -78927,6 +79536,12 @@ export namespace Prisma {
     status: $Enums.AddressCheckStatus
     providerRef?: string | null
     response?: NullableJsonNullValueInput | InputJsonValue
+    completedAt?: Date | string | null
+    checkKind?: string | null
+    sessionHash?: string | null
+    houseKey?: string | null
+    reuseHash?: string | null
+    sourceContext?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     leads?: LeadUncheckedCreateNestedManyWithoutAddressCheckInput
   }
@@ -79725,6 +80340,12 @@ export namespace Prisma {
   export type LeadCreateWithoutTariffInput = {
     id?: string
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: string | null
+    intakeCategory?: string | null
+    intakeVersion?: number | null
+    placement?: string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: string | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -79802,6 +80423,12 @@ export namespace Prisma {
     cityId?: string | null
     pageId?: string | null
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: string | null
+    intakeCategory?: string | null
+    intakeVersion?: number | null
+    placement?: string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: string | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -80877,6 +81504,12 @@ export namespace Prisma {
   export type LeadCreateWithoutAddressCheckInput = {
     id?: string
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: string | null
+    intakeCategory?: string | null
+    intakeVersion?: number | null
+    placement?: string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: string | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -80955,6 +81588,12 @@ export namespace Prisma {
     pageId?: string | null
     tariffId?: string | null
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: string | null
+    intakeCategory?: string | null
+    intakeVersion?: number | null
+    placement?: string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: string | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -81460,6 +82099,12 @@ export namespace Prisma {
     status: $Enums.AddressCheckStatus
     providerRef?: string | null
     response?: NullableJsonNullValueInput | InputJsonValue
+    completedAt?: Date | string | null
+    checkKind?: string | null
+    sessionHash?: string | null
+    houseKey?: string | null
+    reuseHash?: string | null
+    sourceContext?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     site: SiteCreateNestedOneWithoutChecksInput
     city: CityCreateNestedOneWithoutChecksInput
@@ -81476,6 +82121,12 @@ export namespace Prisma {
     status: $Enums.AddressCheckStatus
     providerRef?: string | null
     response?: NullableJsonNullValueInput | InputJsonValue
+    completedAt?: Date | string | null
+    checkKind?: string | null
+    sessionHash?: string | null
+    houseKey?: string | null
+    reuseHash?: string | null
+    sourceContext?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
   }
 
@@ -81518,6 +82169,11 @@ export namespace Prisma {
     outcome: string
     attemptNumber?: number | null
     actorId?: string | null
+    ruleVersion?: number | null
+    reasonCode?: string | null
+    fromStatus?: $Enums.LeadProcessingStatus | null
+    toStatus?: $Enums.LeadProcessingStatus | null
+    decisionSource?: string | null
     evidence?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
   }
@@ -81528,6 +82184,11 @@ export namespace Prisma {
     outcome: string
     attemptNumber?: number | null
     actorId?: string | null
+    ruleVersion?: number | null
+    reasonCode?: string | null
+    fromStatus?: $Enums.LeadProcessingStatus | null
+    toStatus?: $Enums.LeadProcessingStatus | null
+    decisionSource?: string | null
     evidence?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
   }
@@ -81672,6 +82333,12 @@ export namespace Prisma {
   export type LeadCreateWithoutDuplicatesInput = {
     id?: string
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: string | null
+    intakeCategory?: string | null
+    intakeVersion?: number | null
+    placement?: string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: string | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -81750,6 +82417,12 @@ export namespace Prisma {
     pageId?: string | null
     tariffId?: string | null
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: string | null
+    intakeCategory?: string | null
+    intakeVersion?: number | null
+    placement?: string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: string | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -81825,6 +82498,12 @@ export namespace Prisma {
   export type LeadCreateWithoutDuplicateOfInput = {
     id?: string
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: string | null
+    intakeCategory?: string | null
+    intakeVersion?: number | null
+    placement?: string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: string | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -81903,6 +82582,12 @@ export namespace Prisma {
     pageId?: string | null
     tariffId?: string | null
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: string | null
+    intakeCategory?: string | null
+    intakeVersion?: number | null
+    placement?: string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: string | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -82243,6 +82928,12 @@ export namespace Prisma {
     status?: EnumAddressCheckStatusFieldUpdateOperationsInput | $Enums.AddressCheckStatus
     providerRef?: NullableStringFieldUpdateOperationsInput | string | null
     response?: NullableJsonNullValueInput | InputJsonValue
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkKind?: NullableStringFieldUpdateOperationsInput | string | null
+    sessionHash?: NullableStringFieldUpdateOperationsInput | string | null
+    houseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    reuseHash?: NullableStringFieldUpdateOperationsInput | string | null
+    sourceContext?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     site?: SiteUpdateOneRequiredWithoutChecksNestedInput
     city?: CityUpdateOneRequiredWithoutChecksNestedInput
@@ -82259,6 +82950,12 @@ export namespace Prisma {
     status?: EnumAddressCheckStatusFieldUpdateOperationsInput | $Enums.AddressCheckStatus
     providerRef?: NullableStringFieldUpdateOperationsInput | string | null
     response?: NullableJsonNullValueInput | InputJsonValue
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkKind?: NullableStringFieldUpdateOperationsInput | string | null
+    sessionHash?: NullableStringFieldUpdateOperationsInput | string | null
+    houseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    reuseHash?: NullableStringFieldUpdateOperationsInput | string | null
+    sourceContext?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -82317,6 +83014,11 @@ export namespace Prisma {
     outcome?: StringFilter<"LeadDecisionEvent"> | string
     attemptNumber?: IntNullableFilter<"LeadDecisionEvent"> | number | null
     actorId?: StringNullableFilter<"LeadDecisionEvent"> | string | null
+    ruleVersion?: IntNullableFilter<"LeadDecisionEvent"> | number | null
+    reasonCode?: StringNullableFilter<"LeadDecisionEvent"> | string | null
+    fromStatus?: EnumLeadProcessingStatusNullableFilter<"LeadDecisionEvent"> | $Enums.LeadProcessingStatus | null
+    toStatus?: EnumLeadProcessingStatusNullableFilter<"LeadDecisionEvent"> | $Enums.LeadProcessingStatus | null
+    decisionSource?: StringNullableFilter<"LeadDecisionEvent"> | string | null
     evidence?: JsonNullableFilter<"LeadDecisionEvent">
     createdAt?: DateTimeFilter<"LeadDecisionEvent"> | Date | string
   }
@@ -82469,6 +83171,12 @@ export namespace Prisma {
   export type LeadUpdateWithoutDuplicatesInput = {
     id?: StringFieldUpdateOperationsInput | string
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeCategory?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    placement?: NullableStringFieldUpdateOperationsInput | string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -82547,6 +83255,12 @@ export namespace Prisma {
     pageId?: NullableStringFieldUpdateOperationsInput | string | null
     tariffId?: NullableStringFieldUpdateOperationsInput | string | null
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeCategory?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    placement?: NullableStringFieldUpdateOperationsInput | string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -82633,6 +83347,12 @@ export namespace Prisma {
   export type LeadCreateWithoutDecisionEventsInput = {
     id?: string
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: string | null
+    intakeCategory?: string | null
+    intakeVersion?: number | null
+    placement?: string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: string | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -82711,6 +83431,12 @@ export namespace Prisma {
     pageId?: string | null
     tariffId?: string | null
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: string | null
+    intakeCategory?: string | null
+    intakeVersion?: number | null
+    placement?: string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: string | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -82797,6 +83523,12 @@ export namespace Prisma {
   export type LeadUpdateWithoutDecisionEventsInput = {
     id?: StringFieldUpdateOperationsInput | string
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeCategory?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    placement?: NullableStringFieldUpdateOperationsInput | string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -82875,6 +83607,12 @@ export namespace Prisma {
     pageId?: NullableStringFieldUpdateOperationsInput | string | null
     tariffId?: NullableStringFieldUpdateOperationsInput | string | null
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeCategory?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    placement?: NullableStringFieldUpdateOperationsInput | string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -82945,6 +83683,12 @@ export namespace Prisma {
   export type LeadCreateWithoutNotificationInput = {
     id?: string
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: string | null
+    intakeCategory?: string | null
+    intakeVersion?: number | null
+    placement?: string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: string | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -83023,6 +83767,12 @@ export namespace Prisma {
     pageId?: string | null
     tariffId?: string | null
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: string | null
+    intakeCategory?: string | null
+    intakeVersion?: number | null
+    placement?: string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: string | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -83109,6 +83859,12 @@ export namespace Prisma {
   export type LeadUpdateWithoutNotificationInput = {
     id?: StringFieldUpdateOperationsInput | string
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeCategory?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    placement?: NullableStringFieldUpdateOperationsInput | string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -83187,6 +83943,12 @@ export namespace Prisma {
     pageId?: NullableStringFieldUpdateOperationsInput | string | null
     tariffId?: NullableStringFieldUpdateOperationsInput | string | null
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeCategory?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    placement?: NullableStringFieldUpdateOperationsInput | string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -83257,6 +84019,12 @@ export namespace Prisma {
   export type LeadCreateWithoutAccessTokensInput = {
     id?: string
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: string | null
+    intakeCategory?: string | null
+    intakeVersion?: number | null
+    placement?: string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: string | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -83335,6 +84103,12 @@ export namespace Prisma {
     pageId?: string | null
     tariffId?: string | null
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: string | null
+    intakeCategory?: string | null
+    intakeVersion?: number | null
+    placement?: string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: string | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -83421,6 +84195,12 @@ export namespace Prisma {
   export type LeadUpdateWithoutAccessTokensInput = {
     id?: StringFieldUpdateOperationsInput | string
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeCategory?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    placement?: NullableStringFieldUpdateOperationsInput | string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -83499,6 +84279,12 @@ export namespace Prisma {
     pageId?: NullableStringFieldUpdateOperationsInput | string | null
     tariffId?: NullableStringFieldUpdateOperationsInput | string | null
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeCategory?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    placement?: NullableStringFieldUpdateOperationsInput | string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -83569,6 +84355,12 @@ export namespace Prisma {
   export type LeadCreateWithoutDeliveryAttemptsInput = {
     id?: string
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: string | null
+    intakeCategory?: string | null
+    intakeVersion?: number | null
+    placement?: string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: string | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -83647,6 +84439,12 @@ export namespace Prisma {
     pageId?: string | null
     tariffId?: string | null
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: string | null
+    intakeCategory?: string | null
+    intakeVersion?: number | null
+    placement?: string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: string | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -83733,6 +84531,12 @@ export namespace Prisma {
   export type LeadUpdateWithoutDeliveryAttemptsInput = {
     id?: StringFieldUpdateOperationsInput | string
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeCategory?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    placement?: NullableStringFieldUpdateOperationsInput | string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -83811,6 +84615,12 @@ export namespace Prisma {
     pageId?: NullableStringFieldUpdateOperationsInput | string | null
     tariffId?: NullableStringFieldUpdateOperationsInput | string | null
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeCategory?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    placement?: NullableStringFieldUpdateOperationsInput | string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -83881,6 +84691,12 @@ export namespace Prisma {
   export type LeadCreateWithoutActivityEventsInput = {
     id?: string
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: string | null
+    intakeCategory?: string | null
+    intakeVersion?: number | null
+    placement?: string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: string | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -83959,6 +84775,12 @@ export namespace Prisma {
     pageId?: string | null
     tariffId?: string | null
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: string | null
+    intakeCategory?: string | null
+    intakeVersion?: number | null
+    placement?: string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: string | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -84045,6 +84867,12 @@ export namespace Prisma {
   export type LeadUpdateWithoutActivityEventsInput = {
     id?: StringFieldUpdateOperationsInput | string
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeCategory?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    placement?: NullableStringFieldUpdateOperationsInput | string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -84123,6 +84951,12 @@ export namespace Prisma {
     pageId?: NullableStringFieldUpdateOperationsInput | string | null
     tariffId?: NullableStringFieldUpdateOperationsInput | string | null
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeCategory?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    placement?: NullableStringFieldUpdateOperationsInput | string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -84461,6 +85295,12 @@ export namespace Prisma {
   export type LeadCreateWithoutHistoryInput = {
     id?: string
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: string | null
+    intakeCategory?: string | null
+    intakeVersion?: number | null
+    placement?: string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: string | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -84539,6 +85379,12 @@ export namespace Prisma {
     pageId?: string | null
     tariffId?: string | null
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: string | null
+    intakeCategory?: string | null
+    intakeVersion?: number | null
+    placement?: string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: string | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -84625,6 +85471,12 @@ export namespace Prisma {
   export type LeadUpdateWithoutHistoryInput = {
     id?: StringFieldUpdateOperationsInput | string
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeCategory?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    placement?: NullableStringFieldUpdateOperationsInput | string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -84703,6 +85555,12 @@ export namespace Prisma {
     pageId?: NullableStringFieldUpdateOperationsInput | string | null
     tariffId?: NullableStringFieldUpdateOperationsInput | string | null
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeCategory?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    placement?: NullableStringFieldUpdateOperationsInput | string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -85787,6 +86645,12 @@ export namespace Prisma {
     pageId?: string | null
     tariffId?: string | null
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: string | null
+    intakeCategory?: string | null
+    intakeVersion?: number | null
+    placement?: string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: string | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -85857,6 +86721,12 @@ export namespace Prisma {
     status: $Enums.AddressCheckStatus
     providerRef?: string | null
     response?: NullableJsonNullValueInput | InputJsonValue
+    completedAt?: Date | string | null
+    checkKind?: string | null
+    sessionHash?: string | null
+    houseKey?: string | null
+    reuseHash?: string | null
+    sourceContext?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
   }
 
@@ -86266,6 +87136,12 @@ export namespace Prisma {
   export type LeadUpdateWithoutSiteInput = {
     id?: StringFieldUpdateOperationsInput | string
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeCategory?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    placement?: NullableStringFieldUpdateOperationsInput | string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -86343,6 +87219,12 @@ export namespace Prisma {
     pageId?: NullableStringFieldUpdateOperationsInput | string | null
     tariffId?: NullableStringFieldUpdateOperationsInput | string | null
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeCategory?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    placement?: NullableStringFieldUpdateOperationsInput | string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -86417,6 +87299,12 @@ export namespace Prisma {
     pageId?: NullableStringFieldUpdateOperationsInput | string | null
     tariffId?: NullableStringFieldUpdateOperationsInput | string | null
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeCategory?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    placement?: NullableStringFieldUpdateOperationsInput | string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -86485,6 +87373,12 @@ export namespace Prisma {
     status?: EnumAddressCheckStatusFieldUpdateOperationsInput | $Enums.AddressCheckStatus
     providerRef?: NullableStringFieldUpdateOperationsInput | string | null
     response?: NullableJsonNullValueInput | InputJsonValue
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkKind?: NullableStringFieldUpdateOperationsInput | string | null
+    sessionHash?: NullableStringFieldUpdateOperationsInput | string | null
+    houseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    reuseHash?: NullableStringFieldUpdateOperationsInput | string | null
+    sourceContext?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     city?: CityUpdateOneRequiredWithoutChecksNestedInput
     page?: PageUpdateOneWithoutChecksNestedInput
@@ -86500,6 +87394,12 @@ export namespace Prisma {
     status?: EnumAddressCheckStatusFieldUpdateOperationsInput | $Enums.AddressCheckStatus
     providerRef?: NullableStringFieldUpdateOperationsInput | string | null
     response?: NullableJsonNullValueInput | InputJsonValue
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkKind?: NullableStringFieldUpdateOperationsInput | string | null
+    sessionHash?: NullableStringFieldUpdateOperationsInput | string | null
+    houseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    reuseHash?: NullableStringFieldUpdateOperationsInput | string | null
+    sourceContext?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     leads?: LeadUncheckedUpdateManyWithoutAddressCheckNestedInput
   }
@@ -86513,6 +87413,12 @@ export namespace Prisma {
     status?: EnumAddressCheckStatusFieldUpdateOperationsInput | $Enums.AddressCheckStatus
     providerRef?: NullableStringFieldUpdateOperationsInput | string | null
     response?: NullableJsonNullValueInput | InputJsonValue
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkKind?: NullableStringFieldUpdateOperationsInput | string | null
+    sessionHash?: NullableStringFieldUpdateOperationsInput | string | null
+    houseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    reuseHash?: NullableStringFieldUpdateOperationsInput | string | null
+    sourceContext?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -87761,6 +88667,12 @@ export namespace Prisma {
     pageId?: string | null
     tariffId?: string | null
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: string | null
+    intakeCategory?: string | null
+    intakeVersion?: number | null
+    placement?: string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: string | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -87831,6 +88743,12 @@ export namespace Prisma {
     status: $Enums.AddressCheckStatus
     providerRef?: string | null
     response?: NullableJsonNullValueInput | InputJsonValue
+    completedAt?: Date | string | null
+    checkKind?: string | null
+    sessionHash?: string | null
+    houseKey?: string | null
+    reuseHash?: string | null
+    sourceContext?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
   }
 
@@ -87973,6 +88891,12 @@ export namespace Prisma {
   export type LeadUpdateWithoutCityInput = {
     id?: StringFieldUpdateOperationsInput | string
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeCategory?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    placement?: NullableStringFieldUpdateOperationsInput | string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -88050,6 +88974,12 @@ export namespace Prisma {
     pageId?: NullableStringFieldUpdateOperationsInput | string | null
     tariffId?: NullableStringFieldUpdateOperationsInput | string | null
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeCategory?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    placement?: NullableStringFieldUpdateOperationsInput | string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -88124,6 +89054,12 @@ export namespace Prisma {
     pageId?: NullableStringFieldUpdateOperationsInput | string | null
     tariffId?: NullableStringFieldUpdateOperationsInput | string | null
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeCategory?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    placement?: NullableStringFieldUpdateOperationsInput | string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -88192,6 +89128,12 @@ export namespace Prisma {
     status?: EnumAddressCheckStatusFieldUpdateOperationsInput | $Enums.AddressCheckStatus
     providerRef?: NullableStringFieldUpdateOperationsInput | string | null
     response?: NullableJsonNullValueInput | InputJsonValue
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkKind?: NullableStringFieldUpdateOperationsInput | string | null
+    sessionHash?: NullableStringFieldUpdateOperationsInput | string | null
+    houseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    reuseHash?: NullableStringFieldUpdateOperationsInput | string | null
+    sourceContext?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     site?: SiteUpdateOneRequiredWithoutChecksNestedInput
     page?: PageUpdateOneWithoutChecksNestedInput
@@ -88207,6 +89149,12 @@ export namespace Prisma {
     status?: EnumAddressCheckStatusFieldUpdateOperationsInput | $Enums.AddressCheckStatus
     providerRef?: NullableStringFieldUpdateOperationsInput | string | null
     response?: NullableJsonNullValueInput | InputJsonValue
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkKind?: NullableStringFieldUpdateOperationsInput | string | null
+    sessionHash?: NullableStringFieldUpdateOperationsInput | string | null
+    houseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    reuseHash?: NullableStringFieldUpdateOperationsInput | string | null
+    sourceContext?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     leads?: LeadUncheckedUpdateManyWithoutAddressCheckNestedInput
   }
@@ -88220,6 +89168,12 @@ export namespace Prisma {
     status?: EnumAddressCheckStatusFieldUpdateOperationsInput | $Enums.AddressCheckStatus
     providerRef?: NullableStringFieldUpdateOperationsInput | string | null
     response?: NullableJsonNullValueInput | InputJsonValue
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkKind?: NullableStringFieldUpdateOperationsInput | string | null
+    sessionHash?: NullableStringFieldUpdateOperationsInput | string | null
+    houseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    reuseHash?: NullableStringFieldUpdateOperationsInput | string | null
+    sourceContext?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -88284,6 +89238,12 @@ export namespace Prisma {
     cityId?: string | null
     tariffId?: string | null
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: string | null
+    intakeCategory?: string | null
+    intakeVersion?: number | null
+    placement?: string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: string | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -88354,6 +89314,12 @@ export namespace Prisma {
     status: $Enums.AddressCheckStatus
     providerRef?: string | null
     response?: NullableJsonNullValueInput | InputJsonValue
+    completedAt?: Date | string | null
+    checkKind?: string | null
+    sessionHash?: string | null
+    houseKey?: string | null
+    reuseHash?: string | null
+    sourceContext?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
   }
 
@@ -88390,6 +89356,12 @@ export namespace Prisma {
   export type LeadUpdateWithoutPageInput = {
     id?: StringFieldUpdateOperationsInput | string
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeCategory?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    placement?: NullableStringFieldUpdateOperationsInput | string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -88467,6 +89439,12 @@ export namespace Prisma {
     cityId?: NullableStringFieldUpdateOperationsInput | string | null
     tariffId?: NullableStringFieldUpdateOperationsInput | string | null
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeCategory?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    placement?: NullableStringFieldUpdateOperationsInput | string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -88541,6 +89519,12 @@ export namespace Prisma {
     cityId?: NullableStringFieldUpdateOperationsInput | string | null
     tariffId?: NullableStringFieldUpdateOperationsInput | string | null
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeCategory?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    placement?: NullableStringFieldUpdateOperationsInput | string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -88609,6 +89593,12 @@ export namespace Prisma {
     status?: EnumAddressCheckStatusFieldUpdateOperationsInput | $Enums.AddressCheckStatus
     providerRef?: NullableStringFieldUpdateOperationsInput | string | null
     response?: NullableJsonNullValueInput | InputJsonValue
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkKind?: NullableStringFieldUpdateOperationsInput | string | null
+    sessionHash?: NullableStringFieldUpdateOperationsInput | string | null
+    houseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    reuseHash?: NullableStringFieldUpdateOperationsInput | string | null
+    sourceContext?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     site?: SiteUpdateOneRequiredWithoutChecksNestedInput
     city?: CityUpdateOneRequiredWithoutChecksNestedInput
@@ -88624,6 +89614,12 @@ export namespace Prisma {
     status?: EnumAddressCheckStatusFieldUpdateOperationsInput | $Enums.AddressCheckStatus
     providerRef?: NullableStringFieldUpdateOperationsInput | string | null
     response?: NullableJsonNullValueInput | InputJsonValue
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkKind?: NullableStringFieldUpdateOperationsInput | string | null
+    sessionHash?: NullableStringFieldUpdateOperationsInput | string | null
+    houseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    reuseHash?: NullableStringFieldUpdateOperationsInput | string | null
+    sourceContext?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     leads?: LeadUncheckedUpdateManyWithoutAddressCheckNestedInput
   }
@@ -88637,6 +89633,12 @@ export namespace Prisma {
     status?: EnumAddressCheckStatusFieldUpdateOperationsInput | $Enums.AddressCheckStatus
     providerRef?: NullableStringFieldUpdateOperationsInput | string | null
     response?: NullableJsonNullValueInput | InputJsonValue
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkKind?: NullableStringFieldUpdateOperationsInput | string | null
+    sessionHash?: NullableStringFieldUpdateOperationsInput | string | null
+    houseKey?: NullableStringFieldUpdateOperationsInput | string | null
+    reuseHash?: NullableStringFieldUpdateOperationsInput | string | null
+    sourceContext?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -88740,6 +89742,12 @@ export namespace Prisma {
     cityId?: string | null
     pageId?: string | null
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: string | null
+    intakeCategory?: string | null
+    intakeVersion?: number | null
+    placement?: string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: string | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -88804,6 +89812,12 @@ export namespace Prisma {
   export type LeadUpdateWithoutTariffInput = {
     id?: StringFieldUpdateOperationsInput | string
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeCategory?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    placement?: NullableStringFieldUpdateOperationsInput | string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -88881,6 +89895,12 @@ export namespace Prisma {
     cityId?: NullableStringFieldUpdateOperationsInput | string | null
     pageId?: NullableStringFieldUpdateOperationsInput | string | null
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeCategory?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    placement?: NullableStringFieldUpdateOperationsInput | string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -88955,6 +89975,12 @@ export namespace Prisma {
     cityId?: NullableStringFieldUpdateOperationsInput | string | null
     pageId?: NullableStringFieldUpdateOperationsInput | string | null
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeCategory?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    placement?: NullableStringFieldUpdateOperationsInput | string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -89124,6 +90150,12 @@ export namespace Prisma {
     pageId?: string | null
     tariffId?: string | null
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: string | null
+    intakeCategory?: string | null
+    intakeVersion?: number | null
+    placement?: string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: string | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -89187,6 +90219,12 @@ export namespace Prisma {
   export type LeadUpdateWithoutAddressCheckInput = {
     id?: StringFieldUpdateOperationsInput | string
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeCategory?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    placement?: NullableStringFieldUpdateOperationsInput | string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -89265,6 +90303,12 @@ export namespace Prisma {
     pageId?: NullableStringFieldUpdateOperationsInput | string | null
     tariffId?: NullableStringFieldUpdateOperationsInput | string | null
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeCategory?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    placement?: NullableStringFieldUpdateOperationsInput | string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -89339,6 +90383,12 @@ export namespace Prisma {
     pageId?: NullableStringFieldUpdateOperationsInput | string | null
     tariffId?: NullableStringFieldUpdateOperationsInput | string | null
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeCategory?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    placement?: NullableStringFieldUpdateOperationsInput | string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -89414,6 +90464,11 @@ export namespace Prisma {
     outcome: string
     attemptNumber?: number | null
     actorId?: string | null
+    ruleVersion?: number | null
+    reasonCode?: string | null
+    fromStatus?: $Enums.LeadProcessingStatus | null
+    toStatus?: $Enums.LeadProcessingStatus | null
+    decisionSource?: string | null
     evidence?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
   }
@@ -89454,6 +90509,12 @@ export namespace Prisma {
     pageId?: string | null
     tariffId?: string | null
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: string | null
+    intakeCategory?: string | null
+    intakeVersion?: number | null
+    placement?: string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: string | null
     reasonCode?: string | null
     reasonLabel?: string | null
     reasonRoute?: string | null
@@ -89547,6 +90608,11 @@ export namespace Prisma {
     outcome?: StringFieldUpdateOperationsInput | string
     attemptNumber?: NullableIntFieldUpdateOperationsInput | number | null
     actorId?: NullableStringFieldUpdateOperationsInput | string | null
+    ruleVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
+    fromStatus?: NullableEnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus | null
+    toStatus?: NullableEnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus | null
+    decisionSource?: NullableStringFieldUpdateOperationsInput | string | null
     evidence?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -89557,6 +90623,11 @@ export namespace Prisma {
     outcome?: StringFieldUpdateOperationsInput | string
     attemptNumber?: NullableIntFieldUpdateOperationsInput | number | null
     actorId?: NullableStringFieldUpdateOperationsInput | string | null
+    ruleVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
+    fromStatus?: NullableEnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus | null
+    toStatus?: NullableEnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus | null
+    decisionSource?: NullableStringFieldUpdateOperationsInput | string | null
     evidence?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -89567,6 +90638,11 @@ export namespace Prisma {
     outcome?: StringFieldUpdateOperationsInput | string
     attemptNumber?: NullableIntFieldUpdateOperationsInput | number | null
     actorId?: NullableStringFieldUpdateOperationsInput | string | null
+    ruleVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
+    fromStatus?: NullableEnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus | null
+    toStatus?: NullableEnumLeadProcessingStatusFieldUpdateOperationsInput | $Enums.LeadProcessingStatus | null
+    decisionSource?: NullableStringFieldUpdateOperationsInput | string | null
     evidence?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -89661,6 +90737,12 @@ export namespace Prisma {
   export type LeadUpdateWithoutDuplicateOfInput = {
     id?: StringFieldUpdateOperationsInput | string
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeCategory?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    placement?: NullableStringFieldUpdateOperationsInput | string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -89739,6 +90821,12 @@ export namespace Prisma {
     pageId?: NullableStringFieldUpdateOperationsInput | string | null
     tariffId?: NullableStringFieldUpdateOperationsInput | string | null
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeCategory?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    placement?: NullableStringFieldUpdateOperationsInput | string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null
@@ -89813,6 +90901,12 @@ export namespace Prisma {
     pageId?: NullableStringFieldUpdateOperationsInput | string | null
     tariffId?: NullableStringFieldUpdateOperationsInput | string | null
     configurationSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    intakeType?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeCategory?: NullableStringFieldUpdateOperationsInput | string | null
+    intakeVersion?: NullableIntFieldUpdateOperationsInput | number | null
+    placement?: NullableStringFieldUpdateOperationsInput | string | null
+    interestSnapshot?: NullableJsonNullValueInput | InputJsonValue
+    launchWindow?: NullableStringFieldUpdateOperationsInput | string | null
     reasonCode?: NullableStringFieldUpdateOperationsInput | string | null
     reasonLabel?: NullableStringFieldUpdateOperationsInput | string | null
     reasonRoute?: NullableStringFieldUpdateOperationsInput | string | null

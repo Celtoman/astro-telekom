@@ -543,6 +543,12 @@ exports.Prisma.AddressCheckScalarFieldEnum = {
   status: 'status',
   providerRef: 'providerRef',
   response: 'response',
+  completedAt: 'completedAt',
+  checkKind: 'checkKind',
+  sessionHash: 'sessionHash',
+  houseKey: 'houseKey',
+  reuseHash: 'reuseHash',
+  sourceContext: 'sourceContext',
   createdAt: 'createdAt'
 };
 
@@ -553,6 +559,12 @@ exports.Prisma.LeadScalarFieldEnum = {
   pageId: 'pageId',
   tariffId: 'tariffId',
   configurationSnapshot: 'configurationSnapshot',
+  intakeType: 'intakeType',
+  intakeCategory: 'intakeCategory',
+  intakeVersion: 'intakeVersion',
+  placement: 'placement',
+  interestSnapshot: 'interestSnapshot',
+  launchWindow: 'launchWindow',
   reasonCode: 'reasonCode',
   reasonLabel: 'reasonLabel',
   reasonRoute: 'reasonRoute',
@@ -621,6 +633,11 @@ exports.Prisma.LeadDecisionEventScalarFieldEnum = {
   outcome: 'outcome',
   attemptNumber: 'attemptNumber',
   actorId: 'actorId',
+  ruleVersion: 'ruleVersion',
+  reasonCode: 'reasonCode',
+  fromStatus: 'fromStatus',
+  toStatus: 'toStatus',
+  decisionSource: 'decisionSource',
   evidence: 'evidence',
   createdAt: 'createdAt'
 };

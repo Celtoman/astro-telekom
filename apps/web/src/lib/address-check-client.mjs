@@ -1,3 +1,5 @@
+import { tabHouse } from './verified-house.mjs';
+import { cityContext } from './city-context.mjs';
 import { bindSuggestionLayout } from './address-suggestions-layout.mjs';
 import { fetchTariffQuote } from './tariff-quote-request.mjs';
 import { publicLinkRel } from './link-policy.mjs';
@@ -101,6 +103,8 @@ function initializeRoot(root) {
   let selectedSuggestion = null;
   let rejectedAddress = null;
   let verifiedCheck = null;
+  let houseSession;
+  const newIntake = form.dataset.verifiedIntake !== undefined;
   let leadContext;
   let submittedSignature;
   let opener = null;
@@ -332,7 +336,7 @@ function initializeRoot(root) {
     if (!panel) return;
     panel.hidden = false;
     if (check.outcome === 'TARGET_AVAILABLE') {
-      verifiedCheck = { id: check.checkId, address: check.address };
+      verifiedCheck = { id: check.checkId, address: check.address, citySlug: check.citySlug, addressProof: check.addressProof };
       resetLeadState(check);
       populateTariff();
       resultHeading.textContent = 'Дом.ру доступен';
@@ -723,6 +727,11 @@ function initializeRoot(root) {
       return;
     }
     invalidateLead();
+    if (newIntake) {
+      const current = cityContext();
+      houseSession = tabHouse(siteSlug, current.routeCity?.slug || current.confirmed?.slug);
+      houseSession.clear();
+    }
     const requestVersion = checkGate.next();
     const controller = new AbortController();
     checkController = controller;
@@ -747,6 +756,7 @@ function initializeRoot(root) {
           pageSlug: form.dataset.pageSlug || undefined,
           pageScope: form.dataset.pageScope || undefined,
           address: addressInput.value,
+          addressSession: houseSession?.id,
           suggestion: selectedSuggestion,
           objectType: 'apartment',
           website: form.elements.website?.value || '',
@@ -763,9 +773,19 @@ function initializeRoot(root) {
         return;
       }
       if (!response.ok) throw new Error('Не удалось выполнить проверку. Попробуйте еще раз.');
-      const check = readAddressCheckResponse(await response.json());
+      const rawCheck = await response.json();
+      const check = readAddressCheckResponse(rawCheck);
       if (!check) throw new Error('Сервис проверки вернул некорректный ответ. Попробуйте еще раз.');
       if (!canShowCheck(requestVersion)) return;
+      if (newIntake && check.outcome === 'TARGET_AVAILABLE') {
+        const receipt = houseSession.save(rawCheck);
+        if (!receipt) { renderTechnicalError(); return; }
+        if (form.dataset.tariffSlug && form.dataset.citySlug !== check.citySlug) {
+          returnToAddress('По этому адресу действуют тарифы другого города. Выберите тариф для города подключения.');
+          return;
+        }
+        check.addressProof = receipt.addressProof;
+      }
       if (check.type === 'technical_error') renderTechnicalError();
       else renderBusinessResult(check);
     } catch (error) {
@@ -877,6 +897,10 @@ function initializeRoot(root) {
       window.dispatchEvent(new CustomEvent('tariff-quote-retry', { detail: { dialogId: quoteContextId } }));
       return;
     }
+    if (newIntake && houseSession?.read()?.checkId !== verifiedCheck.id) {
+      returnToAddress('Подтвердите адрес ещё раз.');
+      return;
+    }
     const phone = readLeadPhone(phoneInput, phoneError, consentInput);
     if (!phone) return;
     const controller = new AbortController();
@@ -920,7 +944,8 @@ function initializeRoot(root) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           siteSlug,
-          citySlug: citySlug || undefined,
+          citySlug: newIntake ? check.citySlug : citySlug || undefined,
+          ...(newIntake ? { addressSession: houseSession.id, addressProof: check.addressProof, placement: 'address_result' } : {}),
           pageSlug: pageSlug || undefined,
           pageScope: pageScope || undefined,
           tariffSlug: tariffSlug || undefined,
@@ -958,6 +983,7 @@ function initializeRoot(root) {
       resultDialog.querySelector('[data-lead-success-close]')?.focus();
     } catch (error) {
       if (!isCurrent()) return;
+      if (error?.code === 'ADDRESS_RECHECK_REQUIRED') { returnToAddress('Подтвердите адрес ещё раз.'); return; }
       const stale = error?.message === quoteChanged;
       leadResult.textContent = stale ? quoteChanged : preparingQuote ? quoteFailed : submissionError(error);
       leadResult.dataset.state = 'error';

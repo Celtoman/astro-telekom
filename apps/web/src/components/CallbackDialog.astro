@@ -1,4 +1,5 @@
 ---
+import { houseField } from '../lib/house-field-markup';
 import { publicAsset } from '../data/public-asset';
 import type { CityView, SiteView } from '../data/site';
 interface Props { site: SiteView; city?: CityView; requireConfirmedCity?: boolean }
@@ -17,13 +18,20 @@ const apiUrl = import.meta.env.PUBLIC_API_URL || 'http://localhost:3000/api/v1';
       <button type="button" data-callback-mode="new" aria-pressed="true">Новое подключение</button>
       <button type="button" data-callback-mode="existing" aria-pressed="false">Я уже абонент Дом.ру</button>
     </div>
-    <form data-callback-form class="callback-form" data-consent-version="lead-form-v1-2026-09-22" novalidate>
+    <form data-callback-form data-connection-phone={site.connectionPhone} class="callback-form" data-consent-version="lead-form-v1-2026-09-22" novalidate>
       <div class="flow-body">
         <p class="callback-context" data-callback-context hidden></p>
         <p class="flow-small" data-callback-intro>Перезвоним и ответим на ваши вопросы о тарифах и подключении.</p>
+        <Fragment set:html={houseField('callback')} />
+        <p data-offer-city-note class="flow-small" hidden>В другом городе условия тарифа могут отличаться. Специалист уточнит их при звонке.</p>
         <div class="flow-field"><label for="callback-phone">Телефон *</label><input id="callback-phone" type="tel" name="phone" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required aria-describedby="callback-phone-error" /><p id="callback-phone-error" class="flow-error" data-callback-phone-error role="alert" hidden></p></div>
         <button class="flow-text-action" type="button" aria-controls="callback-question-field" data-callback-question-toggle>Добавить вопрос</button>
-        <div class="flow-field" id="callback-question-field" data-callback-question hidden><label for="callback-question">Ваш вопрос (необязательно)</label><textarea id="callback-question" name="comment" rows="2" maxlength="2000" placeholder="Например: можно ли подключить интернет и ТВ?"></textarea></div>
+        <div class="flow-field" id="callback-question-field" data-callback-question hidden>
+          <label for="callback-question">Ваш вопрос (необязательно)</label>
+          <textarea id="callback-question" name="comment" rows="2" aria-describedby="callback-question-hint callback-question-error" placeholder="Например: можно ли подключить интернет и ТВ?"></textarea>
+          <span class="flow-small" id="callback-question-hint">До 500 символов</span>
+          <p id="callback-question-error" class="flow-error" data-question-error role="alert" hidden></p>
+        </div>
         <div class="callback-bot" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off" aria-label="Ваш сайт" /></div>
         <p class="flow-error" data-callback-error role="alert" tabindex="-1" hidden></p>
       </div>

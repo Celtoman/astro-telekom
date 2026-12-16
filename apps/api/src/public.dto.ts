@@ -30,6 +30,8 @@ import {
 } from 'class-validator';
 import { Type } from 'class-transformer';
 import { LEAD_CONSENT_VERSION } from './lead-consent';
+import { MAX_LEAD_QUESTION } from './tarifnik-appeal-payload';
+import { routerModelNames, type RouterModelKey } from './router-models';
 import { LEAD_REASON_CODES } from './lead-reasons';
 
 const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -229,6 +231,10 @@ export class LoginDto {
 
 export class AddressCheckDto {
   @IsOptional()
+  @IsUUID('4')
+  addressSession?: string;
+
+  @IsOptional()
   @IsIn(['GLOBAL'])
   pageScope?: 'GLOBAL';
 
@@ -269,6 +275,10 @@ export class AddressCheckDto {
 }
 
 export class AddressSuggestionsDto {
+  @IsOptional()
+  @IsUUID('4')
+  addressSession?: string;
+
   @IsOptional()
   @IsIn(['GLOBAL'])
   pageScope?: 'GLOBAL';
@@ -334,6 +344,33 @@ export class LeadDecisionStatusDto {
 
 export class CreateLeadDto {
   @IsOptional()
+  @IsIn(Object.keys(routerModelNames))
+  routerModelKey?: RouterModelKey;
+
+  @IsOptional()
+  @Matches(slug)
+  @MaxLength(120)
+  interestCitySlug?: string;
+
+  @IsOptional()
+  @Matches(slug)
+  @MaxLength(120)
+  interestTariffSlug?: string;
+
+  @IsOptional()
+  @IsIn(['header', 'menu', 'footer', 'page', 'account', 'inline', 'support', 'comparison', 'tariff_card',
+    'sticky_panel', 'configurator', 'tariff_payments', 'contacts', 'address_result', 'callback', 'link'])
+  placement?: string;
+
+  @IsOptional()
+  @IsUUID('4')
+  addressSession?: string;
+
+  @IsOptional()
+  @Matches(/^[0-9a-f]{64}$/)
+  addressProof?: string;
+
+  @IsOptional()
   @IsIn(['GLOBAL'])
   pageScope?: 'GLOBAL';
 
@@ -350,7 +387,7 @@ export class CreateLeadDto {
 
   @IsOptional()
   @IsString()
-  @MaxLength(2000)
+  @MaxLength(MAX_LEAD_QUESTION, { message: `Сократите вопрос до ${MAX_LEAD_QUESTION} символов.` })
   comment?: string;
 
   @IsOptional()
