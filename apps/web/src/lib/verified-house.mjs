@@ -75,8 +75,8 @@ export function createHouseCheck(session, request, show) {
       show({ state, result });
     } catch (error) {
       if (controller !== active) return;
-      if (error?.status === 422) show({ state: 'select' });
-      else if (error?.status === 429) show({ state: 'limited', retryAfter: error.retryAfter });
+      if (error?.status === 422) show({ state: 'select', rejected: true });
+      else if (error?.status === 429) show({ state: 'limited', retryAfter: error.retryAfter, until: error.until });
       else show({ state: 'failure' });
     } finally {
       if (controller === active) { clearTimeout(timer); active = null; }

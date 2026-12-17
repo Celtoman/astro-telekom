@@ -129,11 +129,14 @@ test('2e keeps one embedded phone and explicit consent; legal links preserve the
   const html = renderConnectionHelp(data, { phone: '8 (800) 555-72-44', phoneHref: 'tel:+78005557244', apiUrl: '/api/v1', siteSlug: 'domru-site' });
   assert.equal((html.match(/type="tel"/g) || []).length, 1);
   assert.match(html, /data-home-callback-form/);
+  assert.match(html, /home-section-intro[^]*home-help-fields[^]*data-house-input[^]*name="phone"[^]*home-help-actions[^]*home-help-consent[^]*type="submit"[^]*home-help-contact[^]*home-help-phone/);
+  assert.doesNotMatch(html, /home-help-main|<h3>Перезвоним вам/);
   assert.match(html, /data-consent-version="lead-form-v1-2026-09-22"/);
   assert.match(html, /data-legal-document="PERSONAL_DATA_CONSENT"/);
   assert.match(html, /data-legal-document="PRIVACY"/);
   assert.doesNotMatch(html, /data-callback-trigger|data-address|type="checkbox"[^>]*checked|name="comment"|soglashenie/);
   const preview = renderConnectionHelp(data, { phone: '8 (800) 555-72-44', interactive: false });
+  assert.match(preview, /home-help-fields[^]*disabled[^]*home-help-actions[^]*home-help-contact/);
   assert.doesNotMatch(preview, /href=|data-legal-document=|data-home-callback-form/);
 });
 

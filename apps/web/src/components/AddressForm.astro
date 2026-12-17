@@ -95,10 +95,13 @@ const EntryContainer = presentation === 'dialog' ? 'dialog' : 'section';
           <input id={`website-${formId}`} name="website" tabindex="-1" autocomplete="off" />
         </div>
         {presentation === 'embedded' && <>
-          <button type="button" class="address-open" data-address-open aria-haspopup="dialog" aria-controls={panelId}>
-            <img src={publicAsset('/images/general-home/address-pin.svg')} width="20" height="20" alt="" />
-            <span>Город, улица, дом</span>
-          </button>
+          <div class="address-summary">
+            <button type="button" class="address-open" data-address-open aria-haspopup="dialog" aria-controls={panelId}>
+              <img src={publicAsset('/images/general-home/address-pin.svg')} width="20" height="20" alt="" />
+              <span>Город, улица, дом</span>
+            </button>
+            <button type="button" class="address-clear" data-summary-clear aria-label="Очистить адрес" hidden><img src={publicAsset('/images/figma/search-clear.svg')} width="16" height="16" alt="" /></button>
+          </div>
           <dialog id={panelId} class="public-dialog search-panel" data-address-panel aria-labelledby={`${panelId}-heading`}>
             <div class="flow-card" data-modal-content>
               <div class="flow-header">
@@ -302,9 +305,10 @@ const EntryContainer = presentation === 'dialog' ? 'dialog' : 'section';
     .embedded [data-submit], .result-card .button, .result-card .secondary-button { width: 100%; }
     .hero-address [data-submit] { grid-row: auto; }
   }
-  .address-open { display: none; }
+  .address-summary, .address-open { display: none; }
   .address-clear { position: absolute; top: 2px; right: 2px; display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: transparent; padding: 0; cursor: pointer; }
-  .address-form .address-field input[name=address]:has(+ .address-clear:not([hidden])) { padding-right: 46px; }
+  .address-field input[name=address] { text-overflow: ellipsis; }
+  .address-field input[name=address]:has(~ .address-clear:not([hidden])) { padding-right: 48px; }
   .address-field { min-width: 0; align-self: start; }
   .address-form [data-suggest-retry] { grid-column: 1 / -1; justify-self: start; }
   :global(.card-link:has(+ [data-address-selection]:not([hidden]))) { display: none; }
@@ -315,25 +319,23 @@ const EntryContainer = presentation === 'dialog' ? 'dialog' : 'section';
   .address-form .address-hint { overflow-wrap: anywhere; }
   .address-form .address-hint:is(:not([data-state]), [data-state="success"], [data-state="searching"]) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); padding: 0; }
   .suggest-spinner { position: absolute; top: 16px; right: 48px; width: 16px; height: 16px; border: 2px solid #dcecf7; border-top-color: #1769aa; border-radius: 50%; pointer-events: none; }
-  .address-field:has(.suggest-spinner:not([hidden])) input[name=address] { padding-right: 72px; }
+  .address-field input[name=address]:has(~ .suggest-spinner:not([hidden])) { padding-right: 72px; }
   @media (prefers-reduced-motion: no-preference) { .suggest-spinner { animation: suggest-spin .8s linear infinite; } }
   @keyframes suggest-spin { to { transform: rotate(360deg); } }
   @media (max-width: 620px) {
     .embedded[data-address-check-ready] .address-form > .address-field { display: none; }
     .embedded[data-address-check-ready] .address-form > label { cursor: pointer; }
+    .embedded[data-address-check-ready] .address-summary { display: block; position: relative; min-width: 0; }
+    .address-summary .address-clear { top: calc(50% - 22px); }
     .embedded[data-address-check-ready] .address-open {
       display: flex; width: 100%; align-items: center; gap: 10px; text-align: left; min-height: 48px; border: 1px solid #d6dde6;
       border-radius: 14px; padding: 11px 14px; background: white; font: inherit; color: #526071; font-size: 16px; line-height: 24px;
     }
     .address-open img { flex: none; }
     .address-open span { overflow-wrap: anywhere; }
-    .embedded[data-address-check-ready] .address-open[data-confirmed=true] { color: #18202a; }
+    .embedded[data-address-check-ready] .address-open[data-confirmed=true] { color: #18202a; padding-right: 48px; }
     .embedded .address-form:has(.address-open[data-confirmed=true]) > .address-hint[data-state=success] { display: none; }
     .embedded .address-form > label { grid-row: 1; }
-  }
-  .search-panel[data-editing] .flow-card {
-    height: min(660px, var(--search-height, calc(100dvh - 48px))); max-height: inherit;
-    gap: 8px; padding: 10px 16px max(8px, env(safe-area-inset-bottom));
   }
   .search-panel[data-editing] :is([data-address-editor], .address-form) {
     display: flex; flex: 1; flex-direction: column; gap: 8px; min-height: 0; overflow: hidden;
@@ -351,7 +353,6 @@ const EntryContainer = presentation === 'dialog' ? 'dialog' : 'section';
   .search-panel[data-editing] [data-submit] { display: none; }
   .search-panel[data-editing] .address-hint[data-state] { flex: none; margin: 0; }
   @media (max-height: 360px) {
-    .search-panel[data-editing] .flow-card { gap: 4px; padding-block: 4px; }
     .search-panel[data-editing] .address-hint[data-state] { overflow-y: auto; min-height: 0; flex: 0 1 auto; }
   }
   .search-panel[data-editing] .address-field:has(.address-suggestions[hidden]) { flex: none; }

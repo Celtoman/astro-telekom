@@ -5,6 +5,7 @@ import { resolvePublicApiUrl, resolvePublicSiteUrl } from './scripts/public-site
 import { materializeAccountAssets } from './scripts/account-assets.mjs';
 import { verifySupportAssets } from './scripts/support-assets.mjs';
 import { materializeOfficialSiteAssets } from './scripts/official-site-assets.mjs';
+import { formatPublicPhones } from './scripts/public-phone-copy.mjs';
 import { fileURLToPath } from 'node:url';
 
 const publicApiUrl = resolvePublicApiUrl(process.env);
@@ -21,7 +22,9 @@ export default defineConfig({
   },
   site: publicSiteUrl,
   trailingSlash: 'never',
-  integrations: [react(), { name: 'account-immutable-images', hooks: {
+  integrations: [react(), { name: 'public-phone-copy', hooks: {
+    'astro:build:done': ({ dir }) => formatPublicPhones(fileURLToPath(dir)),
+  } }, { name: 'account-immutable-images', hooks: {
     'astro:build:done': async ({ dir }) => { await materializeAccountAssets({ distDirectory: fileURLToPath(dir) }); await materializeOfficialSiteAssets({ distDirectory: fileURLToPath(dir) }); await verifySupportAssets({distDirectory:fileURLToPath(dir)}); },
   } }],
   security: {

@@ -1,4 +1,5 @@
 ---
+import { publicPhoneLabel } from '../lib/public-display';
 import CityPicker from './CityPicker.astro';
 import { publicAsset } from '../data/public-asset';
 import { loadSiteData } from '../data/site';
@@ -37,9 +38,9 @@ const navigation = [
       {navigation.map((item) => item.href ? <a href={item.href} data-city-context-anchor={item.anchor || undefined}>{item.label}</a> : <button type="button" data-city-choice-trigger data-city-choice-anchor={item.anchor} data-city-context-anchor={item.anchor || undefined} aria-haspopup="dialog">{item.label}</button>)}
     </nav>
     <div class="header-actions">
-      <a class="header-phone subscriber-phone" href={connectionHref} data-support-phone={site.supportPhone} data-support-phone-href={supportHref}>
+      <a class="header-phone subscriber-phone" href={connectionHref} data-support-phone={publicPhoneLabel(site.supportPhone)} data-support-phone-href={supportHref}>
         <img src={publicAsset('/images/figma/phone.svg')} width="22" height="22" alt="" />
-        <span class="phone-copy"><span data-phone-value>{site.connectionPhone}</span><span class="phone-caption" data-phone-caption>Подключение</span></span>
+        <span class="phone-copy"><span data-phone-value>{publicPhoneLabel(site.connectionPhone)}</span><span class="phone-caption" data-phone-caption>Подключение</span></span>
       </a>
       <button type="button" class="callback-button" data-callback-trigger aria-haspopup="dialog" aria-controls="site-callback">Заказать звонок</button>
       <button type="button" class="menu-trigger" data-menu-trigger aria-haspopup="dialog" aria-controls="site-menu" aria-label="Открыть меню"><img src={publicAsset('/images/figma/menu.svg')} width="24" height="24" alt="" /></button>
@@ -53,7 +54,7 @@ const navigation = [
   <nav class="menu-nav" aria-label="Мобильная навигация">
     {navigation.map((item) => item.href ? <a href={item.href} data-city-context-anchor={item.anchor || undefined}>{item.label}</a> : <button type="button" data-city-choice-trigger data-city-choice-anchor={item.anchor} data-city-context-anchor={item.anchor || undefined} aria-haspopup="dialog">{item.label}</button>)}
     {addressHref ? <a href={addressHref} data-address-focus data-city-context-anchor="address-check">Проверить адрес</a> : <button type="button" data-city-choice-trigger data-city-choice-anchor="address-check" data-city-context-anchor="address-check" aria-haspopup="dialog">Проверить адрес</button>}
-    <a href={supportHref}>Техподдержка: {site.supportPhone}</a>
+    <a href={supportHref}>Техподдержка: {publicPhoneLabel(site.supportPhone)}</a>
     <button type="button" class="callback-button" data-callback-trigger aria-haspopup="dialog" aria-controls="site-callback">Заказать звонок</button>
   </nav>
 </dialog>

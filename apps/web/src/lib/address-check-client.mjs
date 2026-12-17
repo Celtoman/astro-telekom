@@ -64,6 +64,7 @@ function initializeRoot(root) {
 
   const panel = entryDialog || root.querySelector('[data-address-panel]');
   const mobileOpen = form.querySelector('[data-address-open]');
+  const summaryClear = form.querySelector('[data-summary-clear]');
   const clearAddress = form.querySelector('[data-address-clear]');
   const retrySuggestions = form.querySelector('[data-suggest-retry]');
   const selection = root.querySelector('[data-address-selection]');
@@ -96,7 +97,11 @@ function initializeRoot(root) {
   let selectedSuggestion = null;
   let rejectedAddress = null;
   let verifiedCheck = null;
-  let houseSession;
+  let houseSession, savedHouseId;
+  function forgetCheckedHouse() {
+    if (savedHouseId && houseSession?.read()?.checkId === savedHouseId) houseSession.clear();
+    savedHouseId = undefined;
+  }
   const newIntake = form.dataset.verifiedIntake !== undefined;
   let leadContext;
   let submittedSignature;
@@ -173,6 +178,7 @@ function initializeRoot(root) {
     submitButton.disabled = !confirmed;
     if (clearAddress) clearAddress.hidden = !addressInput.value;
     if (mobileOpen && !editing) {
+      if (summaryClear) summaryClear.hidden = !confirmed;
       mobileOpen.dataset.confirmed = String(confirmed);
       mobileOpen.querySelector('span').textContent = confirmed ? selectedSuggestion.value : 'Город, улица, дом';
     }
@@ -375,6 +381,7 @@ function initializeRoot(root) {
     if (!editing) return;
     dismissSuggestions();
     if (!commit) selectedSuggestion = previousSelection;
+    else if (previousSelection !== selectedSuggestion) forgetCheckedHouse();
     previousSelection = null;
     editing = false;
     delete panel.dataset.editing;
@@ -585,10 +592,11 @@ function initializeRoot(root) {
   };
 
   const requestSuggestions = () => {
-    if (!addressInputStarted) {
+    if (!addressInputStarted && addressInput.value.trim()) {
       addressInputStarted = true;
       trackGoal('address_input_started', { form: entryDialog ? 'address_dialog' : 'address_inline' });
     }
+    if (!editing) forgetCheckedHouse();
     selectedSuggestion = null;
     invalidateChecks();
     setConfirmed(false);
@@ -666,6 +674,11 @@ function initializeRoot(root) {
   retrySuggestions?.addEventListener('click', () => {
     addressInput.focus({ preventScroll: true });
     requestSuggestions();
+  });
+  summaryClear?.addEventListener('click', () => {
+    addressInput.value = '';
+    requestSuggestions();
+    mobileOpen.focus();
   });
   clearAddress?.addEventListener('click', () => {
     addressInput.value = '';
@@ -788,6 +801,7 @@ function initializeRoot(root) {
       if (newIntake && check.outcome === 'TARGET_AVAILABLE') {
         const receipt = houseSession.save(rawCheck);
         if (!receipt) { renderTechnicalError(); return; }
+        savedHouseId = receipt.checkId;
         if (form.dataset.tariffSlug && form.dataset.citySlug !== check.citySlug) {
           returnToAddress('По этому адресу действуют тарифы другого города. Выберите тариф для города подключения.');
           return;

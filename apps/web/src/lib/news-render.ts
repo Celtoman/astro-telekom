@@ -1,3 +1,4 @@
+import { publicPhoneText } from './public-phone.mjs';
 import type { EditorialSource } from '../../../api/src/editorial-publication-model';
 import { newsMediaUseKey, type MediaUse, type NewsBodyNode, type NotFoundContent } from '../../../api/src/news-types.ts';
 import type { NewsView } from '../data/news';
@@ -41,11 +42,11 @@ export function renderNewsList(view: Extract<NewsView, { kind: 'list' }>, option
 }
 // Resolve only text runs. Keep the stored editor document and link destinations intact.
 function articleText(text: string, options: Options) {
-  return esc(text.replaceAll('{CONNECTION_PHONE}', () => {
+  return esc(publicPhoneText(text.replaceAll('{CONNECTION_PHONE}', () => {
     const phone = options.connectionPhone?.trim();
     if (!phone) throw new Error('В снимке новости отсутствует телефон подключения.');
     return phone;
-  }));
+  })));
 }
 
 export function renderNewsBody(editorial: EditorialSource, node: NewsBodyNode, options: Options = {}): string {

@@ -70,7 +70,7 @@ test('general preview renders the exact published news list, pagination, categor
     const document = buildWorkingPreviewDocument(catalog, path, 'body{}', assets)
     assert.equal(buildWorkingPreviewDocument(workingPreviewPage(catalog, path), path, 'body{}', assets), document)
     if (view.kind === 'article') {
-      assert.ok(document.includes('Подключение по номеру ' + catalog.site.connectionPhone + '.'))
+      assert.ok(document.includes('Подключение по номеру ' + catalog.site.connectionPhone.replace(/^\+?7(?=\s*\(?800)/, '8') + '.'))
       assert.doesNotMatch(document, /\{CONNECTION_PHONE\}/)
     }
     assert.ok(document.includes(`<main>${expectedBody}</main>`), path)

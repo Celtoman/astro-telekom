@@ -16,7 +16,7 @@ test('connection phone follows the current snapshot, preserves marks and never r
   ] }] };
   const original = structuredClone(body);
   const html = connectionPhone => renderNewsBody(editorial, body, { connectionPhone });
-  assert.equal(html('+7 (800) 555-72-44'), '<p><a href="/">на сайте</a> или по бесплатному телефону <strong>+7 (800) 555-72-44</strong><em> / +7 (800) 555-72-44.</em></p>');
+  assert.equal(html('+7 (800) 555-72-44'), '<p><a href="/">на сайте</a> или по бесплатному телефону <strong>8 (800) 555-72-44</strong><em> / 8 (800) 555-72-44.</em></p>');
   assert.ok(html('8 800 000-00-01').includes('8 800 000-00-01'));
   assert.ok(html('<b>$&</b>').includes('&lt;b&gt;$&amp;&lt;/b&gt;'));
   assert.throws(() => html('  '), /телефон подключения/i);

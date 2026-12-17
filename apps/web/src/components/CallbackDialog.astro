@@ -1,4 +1,5 @@
 ---
+import { publicPhoneLabel } from '../lib/public-display';
 import { houseField } from '../lib/house-field-markup';
 import { publicAsset } from '../data/public-asset';
 import type { CityView, SiteView } from '../data/site';
@@ -41,7 +42,7 @@ const apiUrl = import.meta.env.PUBLIC_API_URL || 'http://localhost:3000/api/v1';
         <button class="flow-button" type="submit"><span data-callback-submit-label>Заказать звонок</span><span class="flow-spinner" data-callback-spinner hidden aria-hidden="true"></span></button>
       </div>
     </form>
-    <div class="flow-body" data-callback-support hidden><p class="flow-small">По вопросам обслуживания и работы услуг обратитесь в службу поддержки Дом.ру.</p><p class="flow-small callback-support-label">Телефон техподдержки</p><a class="callback-support-phone" href={`tel:${site.supportPhone.replace(/[^+\d]/g, '')}`}>{site.supportPhone}</a></div>
+    <div class="flow-body" data-callback-support hidden><p class="flow-small">По вопросам обслуживания и работы услуг обратитесь в службу поддержки Дом.ру.</p><p class="flow-small callback-support-label">Телефон техподдержки</p><a class="callback-support-phone" href={`tel:${site.supportPhone.replace(/[^+\d]/g, '')}`}>{publicPhoneLabel(site.supportPhone)}</a></div>
     <div data-callback-success hidden><p class="flow-small" data-callback-success-copy>Спасибо за обращение! Специалист перезвонит и ответит на ваши вопросы.</p><button type="button" class="flow-button flow-button-secondary" data-modal-close>Закрыть</button></div>
     </div>
   </div>
