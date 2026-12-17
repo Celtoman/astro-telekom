@@ -38,7 +38,7 @@ function showError(input, error, message) {
   input.setAttribute('aria-invalid', String(Boolean(message)));
   if (message && error.textContent !== message) error.textContent = message;
   error.hidden = !message;
-  if (message && input.closest?.('dialog[open]')) error.scrollIntoView?.({block:'nearest'});
+  if (message && input.type !== 'checkbox' && input.closest?.('dialog[open]')) error.scrollIntoView?.({block:'nearest'});
 }
 
 export function bindContactPhone(input, error, onEdit) {
@@ -186,7 +186,8 @@ export function readLeadPhone(input, error, consent) {
   if (!consent.checked) {
     const hint = consent.form?.querySelector('[data-consent-hint]');
     if (hint) showError(consent, hint, 'Пожалуйста, подтвердите согласие.');
-    consent.focus();
+    consent.focus({ preventScroll: true });
+    consent.scrollIntoView?.({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
     return null;
   }
   return normalized;

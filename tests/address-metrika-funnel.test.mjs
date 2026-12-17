@@ -870,6 +870,9 @@ test('consent hint appears only on submit, changing phone clears old rejection',
   await v.finish(0,'TARGET_AVAILABLE');
   const {phone,lead,consent,leads}=v;
   const hint = lead.querySelector('[data-consent-hint]');
+  const actions = [];
+  consent.focus = options => actions.push(['focus', options?.preventScroll]);
+  consent.scrollIntoView = options => actions.push(['scroll', options.block]);
   const result = lead.querySelector('[data-lead-result]');
   assert.equal(hint.hidden,true);
   phone.value='9123456789';phone.dispatchEvent(new Event('input'));
@@ -877,8 +880,11 @@ test('consent hint appears only on submit, changing phone clears old rejection',
   assert.equal(leads.length,0);
   assert.equal(hint.hidden,false);
   assert.equal(hint.textContent,'Пожалуйста, подтвердите согласие.');
+  assert.equal(consent.getAttribute('aria-invalid'), 'true');
+  assert.deepEqual(actions, [['focus', true], ['scroll', 'nearest']]);
   consent.checked=true;consent.dispatchEvent(new Event('change'));
   assert.equal(hint.hidden,true);
+  assert.equal(consent.getAttribute('aria-invalid'), 'false');
   submitted(lead);await settle();
   assert.equal(result.textContent,'Не удалось отправить заявку. Пожалуйста, попробуйте ещё раз.');
   phone.value='912345678';phone.dispatchEvent(new Event('input'));

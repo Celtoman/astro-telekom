@@ -30,7 +30,8 @@ const { site, apiUrl, city, pageSlug, pageScope, tariff, quoteContextId, title, 
 <HomeAddressFormStyles />
 <style is:global>
   .address-only { position:relative; padding:32px 32px 24px; min-height:336px; border-radius:24px; background:#eaf7ff; }
-  .address-only-copy { display:flex; flex-direction:column; gap:24px; width:min(864px,calc(100% - 352px)); min-width:0; }
+  /* Reserve the illustration, its overhanging caption and a 16px gap to the form. */
+  .address-only-copy { display:flex; flex-direction:column; gap:24px; width:min(864px,calc(100% - 416px)); min-width:0; }
   .address-only-heading { display:flex; flex-direction:column; gap:12px; }
   .address-only-heading p { max-width:640px; color:#526071; }
   .address-only-art { position:absolute; right:16px; top:0; width:320px; height:256px; }
@@ -46,6 +47,6 @@ const { site, apiUrl, city, pageSlug, pageScope, tariff, quoteContextId, title, 
   .address-only-preview { display:flex; flex-direction:column; gap:8px; }
   .address-only-preview > div { display:flex; gap:16px; }
   .address-only-preview input { min-width:0; flex:1; padding:12px 16px; border:1px solid #f0f3f6; border-radius:14px; font:inherit; background:#fff; }
-  @media(min-width:621px) and (max-width:1100px) { .address-only { padding:24px; } .address-only-copy { width:100%; } .address-only-heading { width:calc(100% - 224px); min-height:160px; } .address-only-art { right:16px; width:200px; height:160px; } .address-only-art img { width:200px; height:160px; } .address-only-art figcaption { left:-12px; top:146px; } }
+  @media(min-width:621px) and (max-width:1100px) { .address-only { padding:24px; } .address-only-copy { width:100%; } .address-only-heading { width:calc(100% - 224px); min-height:178px; } .address-only-art { right:16px; width:200px; height:160px; } .address-only-art img { width:200px; height:160px; } .address-only-art figcaption { left:-12px; top:146px; } }
   @media(max-width:620px) { .address-only { padding:20px; min-height:0; } .address-only-copy { width:100%; gap:16px; } .address-only-art { display:none; } .address-only .address-form > button { width:100%; } .address-only-preview > div { flex-direction:column; } }
 </style>

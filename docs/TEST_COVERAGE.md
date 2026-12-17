@@ -1,5 +1,7 @@
 # Покрытие тестами
 
+В следующем выпуске `address-metrika-funnel.test.mjs` проверяет фокус согласия, прокрутку и сброс aria-invalid. `general-home-help.test.mjs` проверяет фокус встроенной формы без запроса и без lead_created. [Замеры #743](research/2026-12-17-domru-appeals-seo-forms.md) выполнены в браузере.
+
 Проверки 17 декабря. `tests/admin-auth-ui.test.mjs` проверяет нейтральную форму, подписи и автозаполнение. `tests/metrika-events.test.mjs` проверяет единственный init без дополнительного hit, повторную загрузку, атрибуцию и dataLayer. `tests/speed-test-build.test.mjs` проверяет резервное изображение и CSP в HTML. `tests/integration-monitor.test.cjs` различает причины предупреждений и границы порогов. `services/telegram-bot/tests/test_resilience.py` проверяет текст, напоминание и восстановление для низкого баланса.
 
 Для [#763](https://github.com/Celtoman/astro-telekom/issues/763), [#764](https://github.com/Celtoman/astro-telekom/issues/764), [#765](https://github.com/Celtoman/astro-telekom/issues/765), [#767](https://github.com/Celtoman/astro-telekom/issues/767), [#772](https://github.com/Celtoman/astro-telekom/issues/772) и [#774](https://github.com/Celtoman/astro-telekom/issues/774) добавлены следующие проверки.
