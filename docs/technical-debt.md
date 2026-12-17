@@ -1,6 +1,6 @@
 # Технический долг — индекс
 
-Индекс сверен с GitHub 7 декабря 2026 года. Доказательства, влияние и следующие действия хранятся в карточке проблемы. [Правила учёта](task-management.md).
+Индекс сверен с GitHub 17 декабря 2026 года. Доказательства, влияние и следующие действия хранятся в карточке проблемы. [Правила учёта](task-management.md).
 
 Приоритеты: P0 — блокирует безопасный запуск или ведет к недостоверным данным; P1 — нарушает ключевой путь первого релиза; P2 — существенно ограничивает эксплуатацию; P3 — улучшение качества и поддерживаемости.
 
@@ -22,7 +22,7 @@
 | TD-286 | [#768](https://github.com/Celtoman/astro-telekom/issues/768) 🟢 | P2. Проверки 24 карточек Telegram не покрывают 24 сценария админки V2 |
 | TD-287 | [#769](https://github.com/Celtoman/astro-telekom/issues/769) ✅ | P2. Поле дома учитывает техническую ошибку как завершённую проверку в Метрике |
 | TD-288 | [#770](https://github.com/Celtoman/astro-telekom/issues/770) ✅ | P2. Подсказки нового поля дома расходятся с согласованными состояниями поиска |
-| TD-289 | [#771](https://github.com/Celtoman/astro-telekom/issues/771) 🟢 | P2. На защищённом стенде H1 Казани заканчивается числом 222 |
+| TD-289 | [#771](https://github.com/Celtoman/astro-telekom/issues/771) ✅ | P2. Дубликат #747. Числа в H1 и подзаголовке берутся из общего шаблона CITY_HOME |
 | TD-290 | [#772](https://github.com/Celtoman/astro-telekom/issues/772) 🟢 | P2. В Telegram не хватает данных перед действием, истории инцидентов и состояний поиска |
 | TD-291 | [#773](https://github.com/Celtoman/astro-telekom/issues/773) ✅ | P2. Три часовые ошибки статистики DaData не накапливаются |
 | TD-292 | [#774](https://github.com/Celtoman/astro-telekom/issues/774) 🟢 | P1. После разблокировки Telegram команда /start не запускает завершившуюся отправку |
@@ -35,11 +35,31 @@
 | TD-299 | [#785](https://github.com/Celtoman/astro-telekom/issues/785) ✅ | P1. После успешной проверки адреса отстающие часы устройства вызывают ошибку в формах |
 | TD-300 | [#786](https://github.com/Celtoman/astro-telekom/issues/786) 🟢 | P2. В Windows тест Node/Caddy не дождался возобновления публикации после смены конфигурации |
 
+## Сверка с GitHub 17 декабря 2026 года
+
+| ID | Issue | Суть |
+| --- | --- | --- |
+| #748 | [#748](https://github.com/Celtoman/astro-telekom/issues/748) 🟢 | Согласовать замену трёх оставшихся ссылок на tarify-dom.ru в архивных новостях |
+| #747 | [#747](https://github.com/Celtoman/astro-telekom/issues/747) 🟢 | Убрать «222» и «2222» в общем первом экране 213 городов. Объединено с #771 |
+| #724 | [#724](https://github.com/Celtoman/astro-telekom/issues/724) 🟢 | Сопоставить адрес DaData «зона Ижора» с профилем Дом.ру «Массив Ижора» |
+| #723 | [#723](https://github.com/Celtoman/astro-telekom/issues/723) 🟢 | Админка требует подтверждение по сохранённому ключу проверки абонента |
+| #680 | [#680](https://github.com/Celtoman/astro-telekom/issues/680) 🟢 | API · убрать чтение полного каталога при запросе обратного звонка без города |
+| #675 | [#675](https://github.com/Celtoman/astro-telekom/issues/675) 🟢 | Worker · штатный healthcheck не обнаруживает остановку обработки очереди при доступном Redis |
+| #663 | [#663](https://github.com/Celtoman/astro-telekom/issues/663) ✅ | Ожидание автоматической пересборки CODE на Windows. Отдельный сбой восстановления в #786 |
+| #662 | [#662](https://github.com/Celtoman/astro-telekom/issues/662) 🟢 | Устранить случайный сбой ENOTEMPTY в Windows-тесте публикации |
+| #646 | [#646](https://github.com/Celtoman/astro-telekom/issues/646) 🟢 | Админка: выпадающие фильтры городов без доступных имён |
+| #630 | [#630](https://github.com/Celtoman/astro-telekom/issues/630) 🟢 | Admin · предпросмотр, SEO-шаблоны и Sitemap ждут расчёт полного каталога |
+| #576 | [#576](https://github.com/Celtoman/astro-telekom/issues/576) ✅ | Событие lead_created после подтверждения сохранения. Внешняя приёмка в #577 |
+| #484 | [#484](https://github.com/Celtoman/astro-telekom/issues/484) 🟢 | Корректные формы слова «месяц» в сроках оплаты оборудования |
+| #461 | [#461](https://github.com/Celtoman/astro-telekom/issues/461) 🟢 | Локальный Astro dev на Windows завершается до ready без диагностической причины |
+| #365 | [#365](https://github.com/Celtoman/astro-telekom/issues/365) 🟢 | Figma · Phone не обновляет видимый номер мобильной шапки |
+| #282 | [#282](https://github.com/Celtoman/astro-telekom/issues/282) 🟢 | Redis · на внешнем сервере vm.overcommit_memory=0 вызывает предупреждение persistence |
+
 ## Дополнения к индексу от 16 декабря 2026 года
 
 | ID | Issue | Суть |
 | --- | --- | --- |
-| TD-274 | [#756](https://github.com/Celtoman/astro-telekom/issues/756) 🟢 | P0. Сайт подтверждает заказ обратного звонка без передачи обращения в Tarifnik |
+| TD-274 | [#756](https://github.com/Celtoman/astro-telekom/issues/756) ✅ | P0. Сайт подтверждает заказ обратного звонка без передачи обращения в Tarifnik |
 | TD-275 | [#757](https://github.com/Celtoman/astro-telekom/issues/757) ✅ | P1. Исправлены подписи получателя в деталях тестовой передачи и истории попыток |
 | TD-276 | [#758](https://github.com/Celtoman/astro-telekom/issues/758) ✅ | P1. Подтверждён доступ для проверки Docker, публикации и резервной копии Дом.ру |
 
@@ -66,9 +86,9 @@
 | — | [#736](https://github.com/Celtoman/astro-telekom/issues/736) ✅ | ГигаСет Кино: список вариантов выглядит как пять включённых подписок |
 | — | [#735](https://github.com/Celtoman/astro-telekom/issues/735) ✅ | Полная выгрузка тарифов с повторяющимися описаниями превышает лимит XLSX |
 | — | [#734](https://github.com/Celtoman/astro-telekom/issues/734) ✅ | Локальная обработка различает Республику Алтай и Алтайский край |
-| — | [#715](https://github.com/Celtoman/astro-telekom/issues/715) 🟢 | Вернуть время поступления и сортировку в мобильный список заявок |
-| — | [#714](https://github.com/Celtoman/astro-telekom/issues/714) 🟢 | Показать доставку исходной заявки рядом с причиной совпадения |
-| — | [#713](https://github.com/Celtoman/astro-telekom/issues/713) 🟢 | Сохранить результат проверок в строке вручную разобранной заявки |
+| — | [#715](https://github.com/Celtoman/astro-telekom/issues/715) ✅ | Вернуть время поступления и сортировку в мобильный список заявок |
+| — | [#714](https://github.com/Celtoman/astro-telekom/issues/714) ✅ | Показать доставку исходной заявки рядом с причиной совпадения |
+| — | [#713](https://github.com/Celtoman/astro-telekom/issues/713) ✅ | Сохранить результат проверок в строке вручную разобранной заявки |
 | — | [#706](https://github.com/Celtoman/astro-telekom/issues/706) ✅ | Карточки Movix обещают включение всех перечисленных онлайн-кинотеатров |
 | — | [#705](https://github.com/Celtoman/astro-telekom/issues/705) ✅ | Карточки тарифов пропускают подтверждённые условия оборудования и включённых услуг |
 | — | [#704](https://github.com/Celtoman/astro-telekom/issues/704) ✅ | Заявки: запоздалый ответ карточки может рассинхронизировать выбранную заявку и адресата смены статуса |
@@ -119,10 +139,10 @@
 | --- | --- |
 | [#621](https://github.com/Celtoman/astro-telekom/issues/621) ✅ | Передача изображений на общей и городской главных |
 | [#622](https://github.com/Celtoman/astro-telekom/issues/622) 🟢 | Появление cookie-уведомления и работа браузера до первого экрана |
-| [#674](https://github.com/Celtoman/astro-telekom/issues/674) 🟢 | Сдвиг вопросов при первом открытии FAQ |
-| [#682](https://github.com/Celtoman/astro-telekom/issues/682) 🟢 | Крупные изображения оборудования и справочных страниц |
+| [#674](https://github.com/Celtoman/astro-telekom/issues/674) ✅ | Сдвиг вопросов при первом открытии FAQ |
+| [#682](https://github.com/Celtoman/astro-telekom/issues/682) ✅ | Крупные изображения оборудования и справочных страниц |
 | [#683](https://github.com/Celtoman/astro-telekom/issues/683) 🟢 | Сторонний скоростемер до пользовательского действия |
-| [#684](https://github.com/Celtoman/astro-telekom/issues/684) 🟢 | CSS других шаблонов на странице политики cookie |
+| [#684](https://github.com/Celtoman/astro-telekom/issues/684) ✅ | CSS других шаблонов на странице политики cookie |
 
 ## Быстродействие админки, 20 ноября 2026
 
@@ -135,7 +155,7 @@
 | #633 | [#633](https://github.com/Celtoman/astro-telekom/issues/633) 🟢 | Ревью задерживает соседние API-запросы |
 | #634 | [#634](https://github.com/Celtoman/astro-telekom/issues/634) 🟢 | Подготовка выпуска под блокировкой строки Site |
 | #638 | [#638](https://github.com/Celtoman/astro-telekom/issues/638) ✅ | Повтор вычислений переменных и SEO при полной проверке и сборке каталога |
-| #645 | [#645](https://github.com/Celtoman/astro-telekom/issues/645) 🟢 | Плановый backup БД и медиа завершился без подтверждения восстановления |
+| #645 | [#645](https://github.com/Celtoman/astro-telekom/issues/645) ✅ | Плановый backup БД и медиа завершился без подтверждения восстановления |
 
 ## Проверка SPEED_TEST, 14 ноября 2026
 
@@ -357,7 +377,7 @@
 | TD-99 | [#128](https://github.com/Celtoman/astro-telekom/issues/128) ✅ | Ссылка звонка в публичной шапке нормализуется из показанного пользователю номера |
 | TD-132 | [#215](https://github.com/Celtoman/astro-telekom/issues/215) ✅ | Ручной редактор тарифа отклоняет некорректные коды в `promoText` до сохранения |
 | TD-133 | [#216](https://github.com/Celtoman/astro-telekom/issues/216) ✅ | SEO/OG-редактор отклоняет некорректные коды в четырёх текстовых полях до сохранения |
-| TD-263 | [#647](https://github.com/Celtoman/astro-telekom/issues/647) 🟢 | При одновременной отправке с разными ключами две заявки могут пройти проверку дублей до коммита |
+| TD-263 | [#647](https://github.com/Celtoman/astro-telekom/issues/647) ✅ | При одновременной отправке с разными ключами две заявки могут пройти проверку дублей до коммита |
 | TD-264 | [#648](https://github.com/Celtoman/astro-telekom/issues/648) ✅ | Общий предпросмотр предлагает маршруты новостей, но общий рендерер оставляет документ пустым |
 | TD-265 | [#649](https://github.com/Celtoman/astro-telekom/issues/649) ✅ | Повторное чтение сессии и списка сайтов задерживает запрос настроек SEO и Sitemap при переходе |
 
