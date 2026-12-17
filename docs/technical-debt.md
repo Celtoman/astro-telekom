@@ -47,7 +47,7 @@
 | ID | Issue | Суть |
 | --- | --- | --- |
 | #748 | [#748](https://github.com/Celtoman/astro-telekom/issues/748) 🟢 | Согласовать замену трёх оставшихся ссылок на tarify-dom.ru в архивных новостях |
-| #747 | [#747](https://github.com/Celtoman/astro-telekom/issues/747) 🟢 | Убрать «222» и «2222» в общем первом экране 213 городов. Объединено с #771 |
+| #747 | [#747](https://github.com/Celtoman/astro-telekom/issues/747) ✅ | Убрать «222» и «2222» в общем первом экране 213 городов. Объединено с #771 |
 | #724 | [#724](https://github.com/Celtoman/astro-telekom/issues/724) 🟢 | Сопоставить адрес DaData «зона Ижора» с профилем Дом.ру «Массив Ижора» |
 | #723 | [#723](https://github.com/Celtoman/astro-telekom/issues/723) 🟢 | Админка требует подтверждение по сохранённому ключу проверки абонента |
 | #680 | [#680](https://github.com/Celtoman/astro-telekom/issues/680) 🟢 | API · убрать чтение полного каталога при запросе обратного звонка без города |

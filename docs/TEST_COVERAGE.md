@@ -2,7 +2,7 @@
 
 Для SEO и FAQ расширены проверки в `seo-templates.test.cjs`, `catalog-variables.test.cjs`, `city-home-v3.test.cjs`, `city-home-catalog.test.cjs`, `variable-registry.test.cjs`, `variable-context-performance.test.cjs`, `news-catalog.test.cjs` и `public-phone-copy.test.mjs`. Они различают ноль и отсутствие акции, проверяют обычные цены, настройки выбранного города, телефоны в метаданных и FAQ, название рубрики и приоритет полей отдельных статей.
 
-В следующем выпуске `address-metrika-funnel.test.mjs` проверяет фокус согласия, прокрутку и сброс aria-invalid. `general-home-help.test.mjs` проверяет фокус встроенной формы без запроса и без lead_created. [Замеры #743](research/2026-12-17-domru-appeals-seo-forms.md) выполнены в браузере.
+В выпуске 1a30ca7e `admin-preview-ui.test.mjs` и `web-build-data.test.mjs` проверяют заголовок справочника из CMS. `address-metrika-funnel.test.mjs` проверяет фокус согласия, прокрутку и сброс aria-invalid. `general-home-help.test.mjs` проверяет фокус встроенной формы без запроса и без lead_created. [Замеры #743](research/2026-12-17-domru-appeals-seo-forms.md) выполнены в браузере.
 
 Проверки 17 декабря. `tests/admin-auth-ui.test.mjs` проверяет нейтральную форму, подписи и автозаполнение. `tests/metrika-events.test.mjs` проверяет единственный init без дополнительного hit, повторную загрузку, атрибуцию и dataLayer. `tests/speed-test-build.test.mjs` проверяет резервное изображение и CSP в HTML. `tests/integration-monitor.test.cjs` различает причины предупреждений и границы порогов. `services/telegram-bot/tests/test_resilience.py` проверяет текст, напоминание и восстановление для низкого баланса.
 
