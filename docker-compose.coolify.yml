@@ -51,6 +51,9 @@ services:
       TRUST_PROXY: "true"
       REBUILD_PROVIDER: "static"
       STATIC_PUBLICATION_URL: http://web:8081
+      LEAD_INTAKE_V2: "true"
+      LEAD_PROCESSING_V2: "true"
+      LEAD_TRANSFER_V2: "true"
       SERVING_CATALOG_PROJECTIONS_ENABLED: ${SERVING_CATALOG_PROJECTIONS_ENABLED:-false}
       PUBLIC_SITE_URL: https://${PUBLIC_DOMAIN:?Set PUBLIC_DOMAIN in Coolify}
       EDITORIAL_MEDIA_ROOT: /editorial-media
@@ -76,6 +79,9 @@ services:
     environment:
       REBUILD_PROVIDER: "static"
       STATIC_PUBLICATION_URL: http://web:8081
+      LEAD_INTAKE_V2: "true"
+      LEAD_PROCESSING_V2: "true"
+      LEAD_TRANSFER_V2: "true"
     depends_on:
       api:
         condition: service_healthy

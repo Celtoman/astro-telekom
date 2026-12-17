@@ -216,6 +216,7 @@ test('Dom.ru keeps an active match and technical errors distinct on a regional p
     for (const [apiResponse, status, active] of [
       [Response.json({ contacts: [{ contact: 'masked' }] }), 'ACTIVE', true],
       [new Response('blocked', { status: 403 }), 'ERROR', null],
+      [new Response('limited', { status: 429, headers:{'retry-after':'120'} }), 'ERROR', null],
     ]) {
       let calls = 0;
       global.fetch = async (_, { headers }) => {
@@ -227,6 +228,8 @@ test('Dom.ru keeps an active match and technical errors distinct on a regional p
       assert.equal(calls, 1);
       assert.equal(result.status, status);
       assert.equal(result.active, active);
+      if (status === 'ERROR') assert.equal(result.failure, 'HTTP_' + apiResponse.status);
+      if (apiResponse.status === 429) assert.equal(result.retryAfter, 120);
       assert.ok(result.message.includes('Казань'));
     }
   });

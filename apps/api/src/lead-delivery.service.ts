@@ -1,3 +1,4 @@
+import { partnerFlow } from './lead-launch';
 import { Injectable, Logger, OnModuleDestroy } from '@nestjs/common';
 import { Queue } from 'bullmq';
 import IORedis from 'ioredis';
@@ -145,7 +146,7 @@ export class LeadDeliveryService implements OnModuleDestroy {
 
   async reconcileDue(now = new Date()) {
     const cursor = this.recoveryCursor;
-    const rows = await this.prisma.lead.findMany({
+    const rows = partnerFlow() ? [] : await this.prisma.lead.findMany({
       where: {
         intakeVersion: null, processingStatus: 'PENDING', deliveryDueAt: { lte: now }, deliveryNextAttempt: { gt: 0 },
         OR: [
@@ -210,7 +211,7 @@ export class LeadDeliveryService implements OnModuleDestroy {
       }
       return result;
     }
-    if (lead.intakeVersion != null) return { skipped: true, reason: 'intake_pending_policy' };
+    if (partnerFlow() || lead.intakeVersion != null) return { skipped: true, reason: 'intake_pending_policy' };
     if (lead.processingStatus !== 'PENDING') return { skipped: true, reason: lead.processingStatus };
     const previous = lead.deliveryAttempts[0];
     const intent = {

@@ -5,6 +5,34 @@ const { classifyAppeal, sendVerifiedAppeal } = require('../apps/api/dist/tarifni
 const { advanceChannel, maySend } = require('../apps/api/dist/lead-integration-state.js');
 const now = new Date('2026-12-16T08:00:00Z');
 
+test('V2 production requires the exact partner, the three flags and Dom.ru, with no loopback fallback', async t => {
+  const {initializeLeadFlow,transferEndpoint,leadWindow}=require('../apps/api/dist/lead-launch.js');
+  const before=process.env;
+  t.after(()=>{process.env=before});
+  const canonical='https://dealers-api.tarifnik.ru/api/v3.0/appeal/create';
+  process.env={...before,NODE_ENV:'production',TARIFNIK_API_URL:canonical,TARIFNIK_API_KEY:'fixture',
+    TARIFNIK_TARGET_PROVIDER_ID:'8',TARIFNIK_UTM_CAMPAIGN:'test',
+    LEAD_INTAKE_V2:'true',LEAD_PROCESSING_V2:'true',LEAD_TRANSFER_V2:'true'};
+  assert.equal(transferEndpoint(),canonical);
+  assert.equal(leadWindow(),'PARTNER_TEST');
+  for(const endpoint of ['http://127.0.0.1/appeal',canonical+'?target=other',canonical.replace('https:','http:'),
+    canonical.replace('tarifnik.ru','tarifnik.ru.invalid'),canonical.replace('dealers-api','name@dealers-api')]){
+    process.env.TARIFNIK_API_URL=endpoint;
+    assert.equal(transferEndpoint(),null);
+    await assert.rejects(initializeLeadFlow({}),/Incomplete V2/);
+  }
+  process.env.TARIFNIK_API_URL=canonical;
+  for(const flag of ['LEAD_INTAKE_V2','LEAD_PROCESSING_V2','LEAD_TRANSFER_V2']){
+    process.env[flag]='false';
+    assert.equal(transferEndpoint(),null);
+    await assert.rejects(initializeLeadFlow({}),/Incomplete V2/);
+    process.env[flag]='true';
+  }
+  process.env.TARIFNIK_TARGET_PROVIDER_ID='7';
+  assert.equal(transferEndpoint(),null);
+  await assert.rejects(initializeLeadFlow({}),/incorrect Dom.ru provider/);
+});
+
 test('D05: audited replies, incomplete IDs and unknown errors never grant an automatic rejection', async () => {
   const id = randomUUID();
   for (const result of ['created', 'created_duplicate']) {

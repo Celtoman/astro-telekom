@@ -45,8 +45,8 @@ export class PublicLeadsController {
     if (body.website) throw new BadRequestException('Некорректный запрос');
     if (body.addressSession || body.addressProof || body.placement || body.interestTariffSlug
       || body.interestCitySlug || body.routerModelKey || process.env.LEAD_INTAKE_V2 === 'true') {
-      const receipt = await createVerifiedLead(this.prisma, body, request);
-      if (process.env.LEAD_PROCESSING_V2 === 'true') await this.decisions.enqueueTracked(receipt.id);
+      const { enqueue, ...receipt } = await createVerifiedLead(this.prisma, body, request);
+      if (enqueue && process.env.LEAD_PROCESSING_V2 === 'true') await this.decisions.enqueueTracked(receipt.id);
       return receipt;
     }
     const reason = classifyLeadReason(body.reasonCode);

@@ -1,3 +1,4 @@
+import { leadWindow } from './lead-launch';
 import { BadRequestException, Body, ConflictException, Controller,
   ForbiddenException, Get, Header, Injectable, NotFoundException, Param, Post, UseGuards } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
@@ -20,7 +21,7 @@ type Backlog={generation:string;choice:'offline'|'pending'|'all'|'skip'|'day';ma
 type Actor={owner:string;bot:string;generation?:string};
 type Input=Actor & BrowserInput & { created?:number; blocked?:boolean;failures?:number;received?:number;restart?:string;number?:number;offset?:number;query?:string;days?:number;filter?:string;review?:LeadReviewDto;
   messageId?:number;lease?:string;version?:string;failure?:boolean;format?:boolean;preference?:string;value?:unknown;revision?:number;confirmed?:boolean };
-const scope={intakeVersion:2,site:{slug:'domru-site'},launchWindow:'PRELAUNCH'};
+const scope=()=>({intakeVersion:2,site:{slug:'domru-site'},launchWindow:leadWindow()});
 const pending={groupEndedAt:null,groupOutcome:{in:['review','reconcile']},NOT:{allowedCommands:{isEmpty:true}}};
 const today=()=>new Date(Math.floor((Date.now()+10800000)/86400000)*86400000-10800000);
 const numeric=(v:unknown)=>typeof v==='string' && /^[1-9]\d{0,15}$/.test(v);
@@ -85,7 +86,7 @@ export class TelegramService {
         if(last) await tx.integrationState.delete({where:{key}});
         return {expired:true};
       }
-      const rows=await tx.lead.findMany({where:{...scope,...pending,createdAt:{gt:leadCutoff(new Date(now))}},
+      const rows=await tx.lead.findMany({where:{...scope(),...pending,createdAt:{gt:leadCutoff(new Date(now))}},
         orderBy:[{createdAt:'asc'},{id:'asc'}],select:{number:true}});
       const live=new Set(rows.map(r=>r.number));
       const data:Pass=resume && action!=='passStart'? saved :
@@ -130,12 +131,12 @@ export class TelegramService {
         if(ended) await tx.integrationState.delete({where:{key:'telegram:pause'}});
         data.manual=ended;
         data.before=Date.now();
-        const from=new Date(Math.max(binding.at,data.floor,Date.now()-365*86400000));
+        const from=new Date(Math.max(binding.at,data.floor,+leadCutoff(new Date())));
         const [stats]=await tx.$queryRaw<{total:number;oldest:Date|null}[]>`
           SELECT count(*)::int AS total,min(l."createdAt") AS oldest FROM "Lead" l
           JOIN "Site" s ON s.id=l."siteId"
           LEFT JOIN "TelegramCard" c ON l.id=c."leadId" AND c.generation=${binding.generation}
-          WHERE s.slug='domru-site' AND l."intakeVersion"=2 AND l."launchWindow"='PRELAUNCH'
+          WHERE s.slug='domru-site' AND l."intakeVersion"=2 AND l."launchWindow"=${leadWindow()}
             AND l."createdAt">=${from} AND l."createdAt"<=${new Date(data.before)}
             AND l."groupOutcome" NOT IN ('pending','waiting','ready','sending')
             AND (c."appliedAt" IS NULL OR c."appliedAt"<l."updatedAt")`;
@@ -143,7 +144,7 @@ export class TelegramService {
         data.oldest=stats.oldest?.toISOString();
         data.choice=stats.total>100 || (ended && stats.total>0)?'pending':'all';
         await tx.telegramCard.updateMany({where:{generation:binding.generation,attempt:{gte:4},
-          lead:{groupOutcome:{in:['review','reconcile']}}},data:{attempt:0,nextAt:null}});
+          lead:{...scope(),groupOutcome:{in:['review','reconcile']}}},data:{attempt:0,nextAt:null}});
       }else{
         if(!last||last.revision!==input.revision||data.choice!=='pending') throw new ConflictException();
         if(input.filter!=='skip'&&input.filter!=='day'&&input.filter!=='all')throw new BadRequestException();
@@ -183,14 +184,14 @@ export class TelegramService {
     if(binding.mode!=='verified') throw new ForbiddenException();
     const site=await this.db.site.findUniqueOrThrow({where:{slug:'domru-site'},select:{id:true}});
     const cutoff=leadCutoff(new Date());
-    const live={...scope,createdAt:{gt:cutoff}};
+    const live={...scope(),createdAt:{gt:cutoff}};
     if(['passStart','passStatus','passContinue','passSkip','passReturn'].includes(action)) return this.reviewPass(action,input);
     if(action==='expiry'){
       const windows=[];
       for(const days of [7,3,1]) {
         const start=new Date(+today()-(366-days)*86400000);
         const groups=await this.db.lead.groupBy({by:['groupOutcome'],where:{
-          ...scope,groupEndedAt:null,createdAt:{gte:start,lt:new Date(+start+86400000)},
+          ...scope(),groupEndedAt:null,createdAt:{gte:start,lt:new Date(+start+86400000)},
         },_count:true});
         const count=groups.reduce((n,g)=>n+g._count,0);
         if(count) windows.push({days,count,groups});
@@ -245,7 +246,7 @@ export class TelegramService {
       const from=new Date(Math.max(+cutoff,+today()-(days-1)*86400000));
       const expiry=input.filter==='expiry' && [1,3,7].includes(input.days??0)
         ? new Date(+today()-(366-input.days!)*86400000) : null;
-      const where:Prisma.LeadWhereInput={...scope,createdAt:expiry?{gte:expiry,lt:new Date(+expiry+86400000)}:{gt:cutoff,gte:from},
+      const where:Prisma.LeadWhereInput={...scope(),createdAt:expiry?{gte:expiry,lt:new Date(+expiry+86400000)}:{gt:cutoff,gte:from},
         ...(expiry?{groupEndedAt:null}:{}),
         ...(queue?pending:input.filter && ['delivered','duplicate','review','reconcile','pending'].includes(input.filter)?{groupOutcome:input.filter}:{}),
         ...(!text?{}:number!==null?{number}:/^\d{10,11}$/.test(digits)?{phone:{endsWith:digits.slice(-10)}}:
@@ -332,7 +333,7 @@ export class TelegramService {
       offerCity:interest?.otherCity?interest.offerCity:undefined,connectionCity:interest?.otherCity?interest.connectionCity:undefined,
       lateReceipt:receipts.some(r=>r.type==='LATE_API_RECEIPT'),receiptConflict:conflict?.receivedId,
       notificationFailed:row.notification?.status==='FAILED'||!!row.notification?.errorCode,
-      recipient:'simulator',externalLeadId:row.externalLeadId,externalStatus:row.externalStatus,outcome:info.outcome,commands:info.commands,
+      recipient:leadWindow()==='PRELAUNCH'?'simulator':'tarifnik',externalLeadId:row.externalLeadId,externalStatus:row.externalStatus,outcome:info.outcome,commands:info.commands,
       reasons:info.reasons,version:info.version,attempts:info.attempts,nextAt:info.nextAt,primaryReference:info.primaryReference,
       previousComment:info.previousComment,changed:info.changed,omitted:info.omitted,laterReference:info.laterReference,
       previousTime:info.primaryTime,previousAddress:info.previousAddress,previousExternalId:info.primaryExternalId,
@@ -348,7 +349,7 @@ export class TelegramService {
       const config=await tx.integrationState.findUnique({where:{key:'settings'}});
       const prefs=validSettings(config?.data)?config.data:defaults;
       // A year-old technical link can expire before the lead. Never repost a purged notification.
-      const start=new Date(Math.max(binding.at,Date.now()-365*86400000));
+      const start=new Date(Math.max(binding.at,+leadCutoff(new Date())));
       const paused=await tx.integrationState.findUnique({where:{key:'telegram:pause'}});
       const pause=paused?.data as {generation?:string;until:number}|null;
       if(pause?.generation===binding.generation && pause.until<=Date.now()) return {resumed:true};
@@ -361,7 +362,7 @@ export class TelegramService {
       const [lead]=await tx.$queryRaw<{id:string;number:number;messageId:number|null;updatedAt:Date;silent:boolean}[]>`
         SELECT l.id,l.number,l."updatedAt",c."messageId",l."createdAt"<=${before} AS silent FROM "Lead" l JOIN "Site" s ON s.id=l."siteId"
         LEFT JOIN "TelegramCard" c ON l.id=c."leadId" AND c.generation=${binding.generation}
-        WHERE s.slug='domru-site' AND l."intakeVersion"=2 AND l."launchWindow"='PRELAUNCH' AND l."createdAt">=${start}
+        WHERE s.slug='domru-site' AND l."intakeVersion"=2 AND l."launchWindow"=${leadWindow()} AND l."createdAt">=${start}
           AND l."groupOutcome" NOT IN ('pending','waiting','ready','sending')
           AND (c."appliedAt" IS NULL OR c."appliedAt" < l."updatedAt")
           AND (c."leaseUntil" IS NULL OR c."leaseUntil"<=now()) AND (c."nextAt" IS NULL OR c."nextAt"<=now())

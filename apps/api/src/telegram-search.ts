@@ -1,3 +1,4 @@
+import { leadWindow } from './lead-launch';
 import { BadRequestException } from '@nestjs/common';
 import { Prisma } from '../generated';
 import { leadReference, numberFromQuery } from './lead-reference';
@@ -41,7 +42,7 @@ export async function searchTelegram(db:Pick<Prisma.TransactionClient,'$queryRaw
      (input.cityQuery!=null && (typeof input.cityQuery!=='string'||input.cityQuery.length>80)))throw new BadRequestException();
   const offset=Number.isSafeInteger(input.offset)&&input.offset!>0?Math.min(input.offset!,100000):0;
   const q=lookup(input.query??'');
-  const clauses=[Prisma.sql`s.slug='domru-site' AND l."intakeVersion"=2 AND l."launchWindow"='PRELAUNCH'
+  const clauses=[Prisma.sql`s.slug='domru-site' AND l."intakeVersion"=2 AND l."launchWindow"=${leadWindow()}
     AND l."createdAt">${leadCutoff(now)} AND l."createdAt">=${start} AND l."createdAt"<${end}`];
   if(q.number!=null)clauses.push(Prisma.sql`l.number=${q.number}`);
   if(q.phone)clauses.push(Prisma.sql`l.phone=${q.phone}`);

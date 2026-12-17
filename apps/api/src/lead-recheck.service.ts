@@ -1,3 +1,4 @@
+import { leadWindow } from './lead-launch';
 import { Optional } from '@nestjs/common';
 import { IntegrationMonitor } from './integration-monitor.service';
 import { leadCutoff } from './lead-retention';
@@ -101,7 +102,7 @@ export class LeadRecheckService {
   async due(now: Date) {
     return this.db.lead.findMany({
       where: {
-        intakeVersion: 2,
+        intakeVersion: 2, launchWindow: leadWindow(),
         groupOutcome: 'pending',
         groupEndedAt: null,
         createdAt: { gt: leadCutoff(now) },
@@ -116,7 +117,7 @@ export class LeadRecheckService {
 
   async resumeProfiles() {
     const rows = await this.db.lead.findMany({
-      where: { intakeVersion: 2, createdAt: { gt: leadCutoff(new Date()) }, groupOutcome: 'review', profileIssue: { not: null }, site: { slug: 'domru-site' } },
+      where: { intakeVersion: 2, launchWindow: leadWindow(), createdAt: { gt: leadCutoff(new Date()) }, groupOutcome: 'review', profileIssue: { not: null }, site: { slug: 'domru-site' } },
       select: { id: true, profileIssue: true, addressCheck: { select: { response: true } } },
     });
     const issues = new Map<string, number>();
@@ -156,6 +157,7 @@ export class LeadRecheckService {
       const row = await lockedLead(tx, id);
       const now = time();
       if (
+        row.launchWindow !== leadWindow() ||
         row.createdAt <= leadCutoff(now) ||
         row.groupOutcome !== 'pending' ||
         row.groupEndedAt ||
@@ -202,10 +204,16 @@ export class LeadRecheckService {
     };
     const defer = async (direction:string) => {
       const until = await this.monitor?.waitUntil(direction);
-      if(!until) return false;
-      await this.db.lead.updateMany({
-        where:{id,checkRevision:revision,checkLeaseKey:token,groupOutcome:'pending'},
-        data:{checkDueAt:until,checkLeaseKey:null,decisionLeaseUntil:null,processingStatus:'DECISION_PENDING'},
+      if (!until) return false;
+      await this.db.$transaction(async tx => {
+        const updated=await tx.lead.updateMany({
+          where:{id,checkRevision:revision,checkLeaseKey:token,groupOutcome:'pending',decisionLeaseUntil:{gt:time()}},
+          data:{...patch,checkDueAt:until,checkLeaseKey:null,decisionLeaseUntil:null,processingStatus:'DECISION_PENDING'},
+        });
+        if (updated.count) {
+          log('CHECK_DEFERRED',direction.split(':')[0]);
+          await tx.leadDecisionEvent.createMany({data:evidence});
+        }
       });
       return true;
     };
@@ -213,22 +221,25 @@ export class LeadRecheckService {
       facts.house = 'available';
       if (lead.recheckHouse || manual === 'house') {
         if(await defer('coverage')) return {skipped:true};
+        let retryAfter:number|null|undefined;
         try {
           const result = await this.coverage.check({
             suggestion: snapshot.suggestion,
             citySlug: lead.city!.slug,
             objectType: lead.objectType!,
           });
+          retryAfter=result.retryAfter;
           facts.house = assessHouse(snapshot, result, snapshot.targetProviderId);
         } catch {
           facts.house = 'failed';
         }
-        await this.monitor?.record('coverage',id,facts.house!=='failed');
-        if(facts.house==='failed' && await defer('coverage')) return {skipped:true};
+        await this.monitor?.record('coverage',id,facts.house!=='failed',retryAfter!==undefined,
+          retryAfter ? Date.now()+retryAfter*1000 : 0);
         patch.recheckHouse = facts.house !== 'available';
         const count = lead.routingReasons.includes('house_retry_2') ? 3 :
           lead.routingReasons.includes('house_retry_1') ? 2 : 1;
         log('HOUSE_RECHECK', facts.house,count);
+        if(facts.house==='failed' && await defer('coverage')) return {skipped:true};
         if (facts.house === 'failed' && !lead.addressRefusedAt && !manual) {
           facts.nextAt = checkRetry('house',count,time());
           if (facts.nextAt) facts.house = 'pending';
@@ -275,7 +286,10 @@ export class LeadRecheckService {
       }
       if(!cached) {
         await this.monitor?.record('phone',id,phone.kind!=='TECHNICAL_ERROR');
-        if(phone.kind==='TECHNICAL_ERROR' && await defer('phone')) return {skipped:true};
+        if(phone.kind==='TECHNICAL_ERROR') {
+          log('PHONE_ERROR',phone.errorCode);
+          if(await defer('phone')) return {skipped:true};
+        }
       }
       patch.phoneCheckAttempt = cached ? lead.phoneCheckAttempt : number;
       patch.phoneCheckSource = cached ? 'CACHE' : 'API';
@@ -299,7 +313,9 @@ export class LeadRecheckService {
       patch.phoneCheckNextAttemptAt = facts.nextAt ?? null;
       log(cached ? 'PHONE_CACHE' : 'PHONE_CHECK', facts.phone, cached ? undefined : number);
       if (facts.phone === 'valid') {
-        const region='profile:'+profileKey(snapshot.suggestion.data);
+        const profile=defaultDomruProfileCatalog.resolve(snapshot.suggestion.data,{regionalFallback:true});
+        const region='profile:'+(profile?.key || profileKey(snapshot.suggestion.data));
+        if(manual==='phone'||manual==='house') patch.manualCheckStage='contract';
         if(await defer('contract') || await defer(region)) return {skipped:true};
         let result: ContractCheckResult;
         try {
@@ -311,8 +327,14 @@ export class LeadRecheckService {
         facts.contract = classifyContract(result);
         if(facts.contract!=='missing_profile') {
           const success=facts.contract!=='failed';
-          await this.monitor?.record(region,id,success);
-          await this.monitor?.record('contract',region,success);
+          const failure=result.failure??result.status;
+          const until=result.retryAfter ? Date.now()+result.retryAfter*1000 : 0;
+          const immediate=['HTTP_401','HTTP_403','HTTP_429','NOT_CONFIGURED'].includes(failure);
+          if (!success) log('CONTRACT_ERROR', failure);
+          if (!['HTTP_400','HTTP_422'].includes(failure)) {
+            await this.monitor?.record(region,id,success,immediate,until);
+            await this.monitor?.record('contract',region,success,immediate,until,failure);
+          }
           if(!success && (await defer(region)||await defer('contract'))) return {skipped:true};
         }
         patch.contractAttempt = count;

@@ -1,3 +1,4 @@
+import { leadWindow } from './lead-launch';
 import { reviewPolicy } from './lead-review-policy';
 import { leadCutoff } from './lead-retention';
 import { leadReference } from './lead-reference';
@@ -61,6 +62,7 @@ async function loadCard(tx: Prisma.TransactionClient, id: string, confirmation?:
   const valid = issued > 0 && issued <= +now && +now - issued < 900000;
   const stamp = (valid ? issued : +now).toString(16).padStart(12,'0');
   const policy = await reviewPolicy(tx,lead,now,valid ? Math.max(0, 15 - (+now - issued) / 60000) : 15);
+  if (lead.launchWindow !== leadWindow()) policy.commands = [];
   const version = stamp + createHash('sha256')
     .update(JSON.stringify([stamp,reviewVersion(lead,primary,last?.groupVersion ?? 0),policy.later,policy.commands]))
     .digest('hex').slice(0,52);
@@ -78,7 +80,7 @@ async function loadCard(tx: Prisma.TransactionClient, id: string, confirmation?:
   const attempts = await tx.leadDeliveryAttempt.count({ where: { leadId: id, channel: 'API' } });
   const profileCount = lead.profileIssue
     ? await tx.lead.count({
-        where: { siteId: lead.siteId, profileIssue: lead.profileIssue, groupOutcome: 'review', groupEndedAt: null },
+        where: { siteId: lead.siteId, launchWindow:lead.launchWindow, profileIssue: lead.profileIssue, groupOutcome: 'review', groupEndedAt: null },
       })
     : 0;
   return {

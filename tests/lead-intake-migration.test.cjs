@@ -95,7 +95,7 @@ test(
       process.env = prior;
     });
     process.env = {
-      ...prior,
+      ...prior, NODE_ENV:'test',
       DATABASE_URL: `postgresql://postgres:${password}@127.0.0.1:${port}/history`,
       PII_RETENTION_DAYS: '366',
       PII_RETENTION_BATCH_SIZE: '50',
@@ -133,23 +133,47 @@ test(
       await retention.purge(new Date('2027-10-02T00:01:00Z'));
       assert.equal((await db.leadArchivePeriod.findFirst({where:{grain:'day'}})).received,2);
       assert.equal(await db.leadRetentionAudit.count({where:{reason:'REPAIRED'}}),1);
+      await db.leadArchivePeriod.updateMany({where:{grain:'year'},data:{received:998,phones:1}});
       // Exercise a partial batch on another day and an unrecoverable disagreement.
       await db.lead.createMany({data:['x','y'].map(id=>({
         id,siteId:'s',phone:'79000000018',createdAt:new Date('2026-10-03T08:30:00Z')
       }))});
       process.env.PII_RETENTION_BATCH_SIZE = '1';
       assert.equal((await retention.purge(new Date('2027-10-04T08:31:00Z'))).deleted.leads,1);
+      const repairedYear=await db.leadArchivePeriod.findFirstOrThrow({where:{grain:'year'}});
+      assert.equal(repairedYear.received,3,'year must be repaired before adding a new batch');
+      assert.equal(repairedYear.phones,0,'both phone numbers still have live occurrences');
+      assert.equal(await db.leadRetentionAudit.count({where:{reason:'REPAIRED'}}),2);
       await db.leadArchiveMetric.updateMany({where:{day:new Date('2026-10-03'),axis:'city'},data:{received:7}});
       assert.equal((await retention.purge(new Date('2027-10-05T08:31:00Z'))).deleted.leads,0);
       assert.equal((await db.leadRetentionState.findUnique({where:{siteId:'s'}})).held,1);
       assert.equal((await retention.purge(new Date('2027-10-11T08:30:00Z'))).deleted.leads,1);
       assert.equal(await db.leadRetentionAudit.count({where:{reason:'INCOMPLETE'}}),1);
+      assert.equal(await db.integrationIncident.count({where:{direction:'retention',level:'critical'}}),1);
       const badYear = await db.$queryRaw`SELECT * FROM "LeadCalendarTotals" WHERE grain='year'`;
       assert.equal(badYear[0].phones,null);
+      // Restore an independent period and release its held records before day 373.
+      await db.lead.createMany({data:['z1','z2'].map(id=>({
+        id,siteId:'s',phone:'79000000011',launchWindow:'PARTNER_TEST',createdAt:new Date('2026-10-04T08:30:00Z')
+      }))});
+      const scopeDay={window:'PARTNER_TEST',day:new Date('2026-10-04'),axis:'city'};
+      await retention.purge(new Date('2027-10-06T08:30:00Z'));
+      await db.leadArchiveMetric.updateMany({where:scopeDay,data:{received:7}});
+      assert.equal((await retention.purge(new Date('2027-10-07T08:30:00Z'))).deleted.leads,0);
+      await db.leadArchiveMetric.updateMany({where:scopeDay,data:{received:1}});
+      assert.equal((await retention.purge(new Date('2027-10-08T08:30:00Z'))).deleted.leads,1);
       process.env.PII_RETENTION_BATCH_SIZE = '50';
       assert.equal(result.detachedDuplicates, 1);
       assert.equal(await db.leadDecisionEvent.count(), 0);
       assert.equal((await db.lead.findUnique({ where: { id: 'c' } })).duplicateOfId, null);
+      await db.lead.createMany({data:['2024-01-01','2024-02-29','2024-12-31'].map((day,i)=>({
+        id:'leap-'+i,siteId:'s',phone:'79000000028',createdAt:new Date(day),launchWindow:'LIVE'
+      }))});
+      await retention.purge(new Date('2025-01-01T00:00:00Z'));
+      const [leap]=await db.$queryRaw`SELECT * FROM "LeadCalendarTotals" WHERE grain='year' AND "window"='LIVE'`;
+      assert.equal(leap.received,3);
+      assert.equal(leap.phones,1);
+      await retention.purge(new Date('2026-01-02T00:00:00Z'));
       const { intakeCases } = require('./helpers/lead-intake-cases.cjs');
       const { PublicLeadsController } = require('../apps/api/dist/public-leads.controller.js');
       const { AddressChecksController } = require('../apps/api/dist/address-checks.controller.js');
@@ -301,6 +325,7 @@ test(
         if (!request.comment || request.utm_campaign !== 'fixture') return res.writeHead(400).end();
         res.setHeader('content-type', 'application/json');
         if (mode === 'blocked') return res.writeHead(403).end('{}');
+        if (mode === 'collision') return res.end(JSON.stringify({ result:'created', appeal_id:sharedId }));
         if (mode === 'success') return res.end(JSON.stringify({ result: 'created', appeal_id: randomUUID() }));
         res.end(
           JSON.stringify(calls !== 3 ? { result: 'created' } : { result: 'created_duplicate', appeal_id: external }),
@@ -550,6 +575,50 @@ test(
       mode = 'success';
       await runner.run(manual, 4, time);
       assert.equal((await row(manual)).groupOutcome, 'delivered');
+      // #759: the automatic route must also survive the uncertain outcome.
+      mode = 'unknown';
+      const automatic = await fresh('79990000213');
+      await checksV2.run(automatic, 1, time);
+      for (const [number, delta] of [[1,1],[2,5],[3,30]]) {
+        clock = new Date(+clock + delta * 60000);
+        await runner.run(automatic, number, time);
+      }
+      const exhausted = await review.card(automatic);
+      assert.equal(exhausted.outcome,'reconcile');
+      const retry = {key:randomUUID(),confirmed:true,version:exhausted.version,command:'retry_delivery',acknowledgeDuplicate:true};
+      await review.execute(automatic,retry,reviewer);
+      await review.execute(automatic,retry,reviewer);
+      await assert.rejects(review.execute(automatic,{...retry,key:randomUUID()},reviewer),e=>e.getStatus()===409);
+      mode='success';
+      clock=new Date(+clock+16*60000);
+      const beforeReplay=calls;
+      await Promise.all([runner.run(automatic,4,time),new LeadTransferService(db).run(automatic,4,time)]);
+      assert.equal(calls,beforeReplay+1,'one automatic-origin replay');
+      assert.equal((await row(automatic)).groupOutcome,'delivered');
+      assert.ok((await runner.run(automatic,4,time)).skipped);
+      // #760: two independent phones must not claim the same partner receipt.
+      const priorConflicts=await db.integrationIncident.count({where:{direction:'receipt-conflict'}});
+      const sharedId=randomUUID();
+      mode='collision';
+      clock=new Date(+clock+10000);
+      const competing=await Promise.all(['79990000214','79990000215'].map(phone=>fresh(phone)));
+      for(const id of competing) await checksV2.run(id,1,time);
+      await db.leadChannel.update({where:{siteId:inserted.siteId},data:{state:{mode:'open',next:0,failures:0,probes:0,completed:0}}});
+      await Promise.all(competing.map(id=>new LeadTransferService(db).run(id,1,time)));
+      const pair=await Promise.all(competing.map(row));
+      assert.deepEqual(pair.map(r=>r.groupOutcome).sort(),['delivered','reconcile']);
+      const winner=pair.find(r=>r.externalLeadId===sharedId);
+      const loser=pair.find(r=>r.id!==winner.id);
+      assert.equal(loser.deliveryConfirmedAt,null);
+      assert.equal(loser.externalLeadId,null);
+      assert.equal(await db.leadDeliveryAttempt.count({where:{leadId:loser.id,status:'SUCCEEDED'}}),0);
+      const original=await db.leadDeliveryAttempt.findFirstOrThrow({where:{leadId:winner.id}});
+      const anotherId={kind:'accepted',id:randomUUID(),status:'created'};
+      for(let i=0;i<2;i++) await runner.record(winner.id,1,original.idempotencyKey,anotherId,clock);
+      assert.equal((await row(winner.id)).externalLeadId,sharedId);
+      assert.equal(await db.leadDecisionEvent.count({where:{leadId:winner.id,type:'RECEIPT_CONFLICT'}}),1);
+      assert.equal(await db.integrationIncident.count({where:{direction:'receipt-conflict'}}),priorConflicts+2);
+      mode='success';
       // D03 and D07. Schedules use synthetic clocks. No provider is contacted.
       const { defaultDomruProfileCatalog } = require('../apps/api/dist/domru-profile-catalog.js');
       const mock = t.mock.method(defaultDomruProfileCatalog, 'resolve', () => null);
@@ -689,6 +758,27 @@ test(
       assert.ok(await monitor.waitUntil('coverage'));
       await monitor.record('coverage','d',true);
       assert.equal((await monitor.snapshot(inserted.siteId)).signals.coverage.level,'ok');
+      const pausedContract=await fresh('79990000216');
+      const pausedChecks=new LeadRecheckService(db,{
+        cleanPhone:async phone=>({kind:'FINAL',qc:0,normalizedPhone:phone})
+      },{check:async()=>assert.fail('paused contract')},{},{
+        waitUntil:async d=>d==='contract'?new Date(+clock+60000):null,record:async()=>{}
+      });
+      await pausedChecks.run(pausedContract,1,time);
+      assert.equal((await row(pausedContract)).phoneCheckStatus,'PASSED');
+      assert.equal(await db.leadDecisionEvent.count({where:{leadId:pausedContract,type:'PHONE_CHECK'}}),1);
+      const limited=await fresh('79990000217');
+      await db.lead.update({where:{id:limited},data:{recheckHouse:true}});
+      const retryMonitor=new IntegrationMonitor(db);
+      await db.integrationState.deleteMany({where:{key:'coverage'}});
+      const limiter=new LeadRecheckService(db,{},{},{check:async()=>({status:'ERROR',retryAfter:900})},retryMonitor);
+      const earliest=Date.now()+900000;
+      await limiter.run(limited,1,time);
+      assert.ok(+(await row(limited)).checkDueAt>=earliest);
+      assert.ok(+(await retryMonitor.waitUntil('coverage'))>=earliest);
+      await db.integrationState.deleteMany({where:{key:'tarifnik'}});
+      await monitor.record('contract','profile1',true);
+      assert.equal((await monitor.snapshot(inserted.siteId)).signals.tarifnik,undefined);
       const priorFlag=process.env.TELEGRAM_CARDS_ENABLED;
       try {
         process.env.TELEGRAM_CARDS_ENABLED='true';
@@ -827,6 +917,68 @@ test(
       const method=await searchTelegram(db,{filters:{method:'confirmed'},facet:'reason'});
       assert.ok(method.count>=1);
       const bytes = await exportLeadJournal(db, filters);
+      // Cutover uses the database clock. Never let this test leave the process.
+      const apiUrl='https://dealers-api.tarifnik.ru/api/v3.0/appeal/create';
+      const requests=[];
+      t.mock.method(globalThis,'fetch',async(url,options)=>{
+        assert.equal(url,apiUrl);
+        assert.equal(options.redirect,'manual');
+        assert.equal(options.headers.authorization,'Bearer fixture-replaced');
+        requests.push(JSON.parse(options.body));
+        return Response.json({result:'created',appeal_id:randomUUID()});
+      });
+      Object.assign(process.env,{NODE_ENV:'production',TARIFNIK_API_URL:apiUrl,TARIFNIK_UTM_CAMPAIGN:'test',
+        LEAD_INTAKE_V2:'true',LEAD_PROCESSING_V2:'true',LEAD_TRANSFER_V2:'true'});
+      const {initializeLeadFlow}=require('../apps/api/dist/lead-launch.js');
+      process.env.TARIFNIK_API_URL='https://invalid.example/api/v3.0/appeal/create';
+      await assert.rejects(initializeLeadFlow(db));
+      process.env.TARIFNIK_API_URL=apiUrl;
+      await initializeLeadFlow(db);
+      const queue=[];
+      const currentApi=new PublicLeadsController(db,{enqueueTracked:async id=>queue.push(id)},{create:assert.fail});
+      const recheck=async()=>checks.check({address:item.check.address,suggestion:item.check.response.suggestion,addressSession});
+      const proofBefore=await recheck();
+      const sample={...body,submissionKey:randomUUID(),phone:'79990000655',addressCheckId:proofBefore.checkId,addressProof:proofBefore.addressProof};
+      const sampleId=(await currentApi.create(sample,{})).id;
+      assert.equal((await row(sampleId)).launchWindow,'PARTNER_TEST');
+      process.env.TARIFNIK_UTM_CAMPAIGN='fixture-live';
+      const [launchA,launchB]=await Promise.all([initializeLeadFlow(db),initializeLeadFlow(db)]);
+      assert.ok(launchA && +launchA===+launchB);
+      assert.equal(+(await initializeLeadFlow(db)),+launchA);
+      assert.equal((await currentApi.create(sample,{})).id,sampleId);
+      assert.deepEqual(queue,[sampleId],'replay across launch must not enqueue a stale decision');
+      assert.ok((await checksV2.run(sampleId,1,time)).skipped);
+      assert.ok(!(await checksV2.due(clock)).some(r=>r.id===sampleId));
+      assert.ok(!(await delivery.due(clock)).some(r=>r.id===sampleId));
+      await assert.rejects(currentApi.create({...sample,submissionKey:randomUUID()},{}),e=>e.getStatus()===400);
+      await assert.rejects(currentApi.create({...sample,placement:undefined,addressSession:undefined,addressProof:undefined},{}));
+      const proofAfter=await recheck();
+      const actual={...sample,submissionKey:randomUUID(),addressCheckId:proofAfter.checkId,addressProof:proofAfter.addressProof};
+      const firstLive=await currentApi.create(actual,{});
+      const liveRow=await row(firstLive.id);
+      assert.equal(liveRow.launchWindow,'LIVE');
+      assert.ok(liveRow.createdAt>=launchA);
+      assert.notEqual(liveRow.intakeGroupId,(await row(sampleId)).intakeGroupId);
+      clock=new Date(Date.now()+1000);
+      await checksV2.run(firstLive.id,1,time);
+      await delivery.run(firstLive.id,1,time);
+      assert.equal((await row(firstLive.id)).groupOutcome,'delivered');
+      assert.equal(requests.length,1);
+      assert.equal(requests[0].utm_campaign,'fixture-live');
+      assert.deepEqual((await readLeadJournal(db,filters)).items.map(l=>l.id),[firstLive.id]);
+      assert.equal((await searchTelegram(db,{query:liveRow.phone})).count,1);
+      assert.equal((await journalApi.journalDetail(firstLive.id)).recipient,'tarifnik');
+      const {unzipSync}=require('../apps/api/node_modules/fflate');
+      const sheet=Buffer.from(unzipSync(await exportLeadJournal(db,filters))['xl/worksheets/sheet1.xml']).toString();
+      assert.match(sheet,/Принял Тарифник/);
+      assert.doesNotMatch(sheet,/Принял имитатор/);
+      assert.equal((await review.card(loser.id)).commands.length,0);
+      const {LeadDeliveryService}=require('../apps/api/dist/lead-delivery.service.js');
+      process.env.REDIS_URL='';
+      assert.equal((await new LeadDeliveryService(db,{},delivery).process('c',1)).skipped,true);
+      assert.equal(requests.length,1);
+      process.env.TARIFNIK_UTM_CAMPAIGN='test';
+      await assert.rejects(initializeLeadFlow(db));
       if (process.env.LEAD_QA_XLSX) require('node:fs').writeFileSync(process.env.LEAD_QA_XLSX, bytes);
     } finally {
       await db.onModuleDestroy();

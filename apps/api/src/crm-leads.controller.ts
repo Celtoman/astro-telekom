@@ -1,3 +1,4 @@
+import { leadWindow, partnerFlow } from './lead-launch';
 import { leadReference } from './lead-reference';
 import { exportLeadJournal } from './lead-journal-export';
 import { StreamableFile, Header } from '@nestjs/common';
@@ -213,7 +214,8 @@ export class CrmLeadsController {
     const limit = pageSize(query.limit);
     const q = searchQuery(query.q);
     const cursor = decodeCursor(query.cursor);
-    const filters: Prisma.LeadWhereInput[] = [];
+    const active = partnerFlow() ? {intakeVersion:2,launchWindow:leadWindow(),site:{slug:'domru-site'}} : {};
+    const filters: Prisma.LeadWhereInput[] = partnerFlow() ? [active] : [];
     if (query.status) filters.push({ status: query.status });
     if (query.reasonCode) filters.push({ reasonCode: query.reasonCode === 'NONE' ? null : query.reasonCode });
     if (q) {
@@ -228,6 +230,7 @@ export class CrmLeadsController {
       });
     }
     const attentionWhere: Prisma.LeadWhereInput = {
+      ...active,
       OR: [
         {
           processingStatus: {
@@ -284,10 +287,10 @@ export class CrmLeadsController {
         },
       }),
       this.prisma.lead.count({ where: filterWhere }),
-      this.prisma.lead.count(),
-      this.prisma.lead.count({ where: { status: 'NEW' } }),
+      partnerFlow() ? this.prisma.lead.count({where:active}) : this.prisma.lead.count(),
+      this.prisma.lead.count({ where: { ...active, status: 'NEW' } }),
       this.prisma.lead.count({
-        where: { processingStatus: { in: ['DECISION_PENDING', 'DECISION_RUNNING', 'PHONE_CHECK_RETRY', 'PENDING'] } },
+        where: { ...active, processingStatus: { in: ['DECISION_PENDING', 'DECISION_RUNNING', 'PHONE_CHECK_RETRY', 'PENDING'] } },
       }),
       this.prisma.lead.count({ where: attentionWhere }),
     ]);
@@ -398,7 +401,7 @@ export class CrmLeadsController {
         externalStatus: source.externalStatus,
         deliveryReview: deliveryReview(source),
       },
-      actions: lead.intakeVersion===2 ? {canRecheck:false,canSend:false,canResolve:false,requiresBasis:false,restriction:null} : journalActions(lead, source),
+      actions: partnerFlow() || lead.intakeVersion===2 ? {canRecheck:false,canSend:false,canResolve:false,requiresBasis:false,restriction:null} : journalActions(lead, source),
       deliveryReview: deliveryReview(lead),
       deliveryAttempts: lead.deliveryAttempts,
       phoneCheck: {
@@ -493,7 +496,7 @@ export class CrmLeadsController {
         },
       });
       if (!lead) throw new NotFoundException('Заявка не найдена');
-      if (lead.intakeVersion != null) throw new ConflictException('Используйте актуальные действия заявки');
+      if (partnerFlow() || lead.intakeVersion != null) throw new ConflictException('Используйте актуальные действия заявки');
       this.checkReviewVersion(lead.updatedAt, body);
       if (lead.reviewResolvedAt) throw new ConflictException('Разбор уже завершён');
       const now = new Date(Math.max(Date.now(), lead.updatedAt.getTime() + 1));
@@ -565,7 +568,7 @@ export class CrmLeadsController {
     const attemptNumber = await this.prisma.$transaction(async (tx) => {
       const lead = await tx.lead.findUnique({ where: { id, site: { slug: 'domru-site' } } });
       if (!lead) throw new NotFoundException('Заявка не найдена');
-      if (lead.intakeVersion != null) throw new ConflictException('Используйте актуальные действия заявки');
+      if (partnerFlow() || lead.intakeVersion != null) throw new ConflictException('Используйте актуальные действия заявки');
       if (
         lead.processingStatus !== 'PHONE_CHECK_FAILED' ||
         lead.phoneCheckStatus !== 'FAILED' ||
@@ -617,7 +620,7 @@ export class CrmLeadsController {
     return this.prisma.$transaction(async (tx) => {
       const lead = await tx.lead.findUnique({ where: { id, site: { slug: 'domru-site' } } });
       if (!lead) throw new NotFoundException('Заявка не найдена');
-      if (lead.intakeVersion != null) throw new ConflictException('Используйте актуальные действия заявки');
+      if (partnerFlow() || lead.intakeVersion != null) throw new ConflictException('Используйте актуальные действия заявки');
       const analysis = analyzeLeadComment(lead.comment, lead.reasonCode || undefined);
       if (!analysis) throw new BadRequestException('У заявки нет комментария для анализа');
       if (lead.commentAnalysisVersion !== null && lead.commentAnalysisVersion >= analysis.version) {
@@ -669,7 +672,7 @@ export class CrmLeadsController {
         include: { deliveryAttempts: { select: reviewAttemptFields } },
       });
       if (!lead) throw new NotFoundException('Заявка не найдена');
-      if (lead.intakeVersion != null) throw new ConflictException('Используйте актуальные действия заявки');
+      if (partnerFlow() || lead.intakeVersion != null) throw new ConflictException('Используйте актуальные действия заявки');
       this.checkReviewVersion(lead.updatedAt, body);
       if (deliveryReview(lead).mode !== 'ORPHAN')
         throw new BadRequestException('Прямой повтор доступен только до первой передачи');
@@ -713,7 +716,7 @@ export class CrmLeadsController {
         include: { deliveryAttempts: { select: reviewAttemptFields } },
       });
       if (!lead) throw new NotFoundException('Заявка не найдена');
-      if (lead.intakeVersion != null) throw new ConflictException('Используйте актуальные действия заявки');
+      if (partnerFlow() || lead.intakeVersion != null) throw new ConflictException('Используйте актуальные действия заявки');
       this.checkReviewVersion(lead.updatedAt, body);
       const review = deliveryReview(lead);
       if (review.mode !== 'RECONCILE') throw new BadRequestException('Для этой заявки сверка сейчас недоступна');

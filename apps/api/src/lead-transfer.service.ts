@@ -1,5 +1,7 @@
+import { intakeBoundary, leadWindow, transferEndpoint } from './lead-launch';
 import { leadCutoff } from './lead-retention';
-import { Injectable } from '@nestjs/common';
+import { IntegrationMonitor } from './integration-monitor.service';
+import { Injectable, Optional } from '@nestjs/common';
 import { createHash, randomUUID } from 'node:crypto';
 import type { Lead, Prisma } from '../generated';
 import { PrismaService } from './prisma.service';
@@ -34,18 +36,6 @@ export function verifiedSubject(lead: Lead): AppealSubject | null {
   }
 }
 
-// Until partner acceptance only the loopback receiver is allowed on the v2 path.
-export function localTransferEndpoint() {
-  try {
-    const url = new URL(process.env.TARIFNIK_API_URL || '');
-    return ['127.0.0.1', '[::1]'].includes(url.hostname) && url.protocol === 'http:' && !url.username && !url.password
-      ? url.href
-      : null;
-  } catch {
-    return null;
-  }
-}
-
 function configRevision() {
   const key = process.env.TARIFNIK_API_KEY?.trim(),
     campaign = process.env.TARIFNIK_UTM_CAMPAIGN?.trim();
@@ -65,7 +55,7 @@ function permitted(lead: Lead) {
   const approved = lead.reviewResolvedAt && ['approve', 'approve_exception'].includes(lead.reviewResolution ?? '');
   return (
     lead.intakeVersion === 2 &&
-    lead.launchWindow === 'PRELAUNCH' &&
+    lead.launchWindow === leadWindow() &&
     lead.activeVariantKey &&
     !lead.groupEndedAt &&
     lead.consentVersion === LEAD_CONSENT_VERSION &&
@@ -77,8 +67,11 @@ function permitted(lead: Lead) {
     lead.commentAnalysisCategory !== 'customer_refusal' &&
     (approved ||
       (lead.commentAnalysisOutcome !== 'MANUAL_REVIEW' &&
-        lead.routingReasons.length === 1 &&
-        lead.routingReasons[0] === 'first')) &&
+        lead.routingReasons[0] === 'first' &&
+        (lead.routingReasons.length === 1 ||
+          (lead.deliveryRetryBasis === 'V2_MANUAL' && lead.manualAttemptAt &&
+            lead.routingReasons.slice(1).every(reason =>
+              ['unknown','offline','transient','limited','config'].includes(reason)))))) &&
     (result === 'not_found' ||
       (approved &&
         lead.reviewResolution === 'approve_exception' &&
@@ -88,12 +81,12 @@ function permitted(lead: Lead) {
 
 @Injectable()
 export class LeadTransferService {
-  constructor(private readonly db: PrismaService) {}
+  constructor(private readonly db: PrismaService, @Optional() private readonly monitor?: IntegrationMonitor) {}
 
   async due(now: Date) {
-    if (!localTransferEndpoint() || !configRevision()) return [];
+    if (!transferEndpoint() || !configRevision()) return [];
     const stale = await this.db.lead.findMany({
-      where: { groupOutcome: 'sending', intakeVersion: 2, decisionLeaseUntil: { lte: now } },
+      where: { groupOutcome: 'sending', intakeVersion: 2, launchWindow: leadWindow(), decisionLeaseUntil: { lte: now } },
       take: 100,
       select: { id: true, deliveryNextAttempt: true, checkLeaseKey: true },
     });
@@ -110,7 +103,7 @@ export class LeadTransferService {
     }
     const rows = await this.db.lead.findMany({
       where: {
-        intakeVersion: 2,
+        intakeVersion: 2, launchWindow: leadWindow(),
         groupOutcome: 'ready',
         createdAt: { gt: leadCutoff(now) },
         deliveryDueAt: { lte: now },
@@ -147,7 +140,7 @@ export class LeadTransferService {
   }
 
   async run(id: string, attempt: number, time: () => Date = () => new Date()) {
-    const endpoint = localTransferEndpoint(),
+    const endpoint = transferEndpoint(),
       key = process.env.TARIFNIK_API_KEY?.trim();
     if (!endpoint || !key || !configRevision()) return { skipped: true };
     const token = randomUUID();
@@ -164,6 +157,7 @@ export class LeadTransferService {
         !permitted(lead)
       )
         return null;
+      await intakeBoundary(tx);
       const channel = await channelLock(tx, lead.siteId);
       const state = channel.state as unknown as Channel;
       if (!maySend(state, now) || (channel.leaseUntil && channel.leaseUntil > now)) return null;
@@ -238,7 +232,10 @@ export class LeadTransferService {
     });
     if (!claim) return { skipped: true };
     const result = await sendVerifiedAppeal(endpoint, key, claim);
-    return this.record(id, attempt, token, result, time());
+    const outcome=await this.record(id, attempt, token, result, time());
+    await this.monitor?.record('delivery',id,result.kind==='accepted',result.kind==='limited'||result.kind==='config',
+      result.kind==='limited' && result.until ? +result.until : 0).catch(()=>undefined);
+    return outcome;
   }
 
   async record(id: string, attempt: number, token: string, result: VerifiedResult, now: Date) {
@@ -248,25 +245,43 @@ export class LeadTransferService {
       const saved = await tx.leadDeliveryAttempt.findUnique({ where: { leadId_attemptNumber_channel: key } });
       if (!saved || saved.idempotencyKey !== token) return { skipped: true };
       if (result.kind === 'accepted' && !validAppealId(result.id)) return { skipped: true };
-      if (saved.status === 'SUCCEEDED') {
-        if (result.kind === 'accepted' && lead.externalLeadId && lead.externalLeadId !== result.id) {
+      // Serialize API and older manual receipts on the same partner reference.
+      if (result.kind === 'accepted') {
+        const receiptId = result.id.toLowerCase();
+        await tx.$queryRaw`SELECT 1 FROM pg_advisory_xact_lock(hashtextextended(${'appeal:' + receiptId},0))`;
+        const different = lead.externalLeadId && lead.externalLeadId.toLowerCase() !== receiptId;
+        const other = await tx.lead.findFirst({
+          where: { externalLeadId: { equals: receiptId, mode: 'insensitive' }, phone: { not: lead.phone } },
+          select: { number: true },
+        });
+        if (different || other) {
           const seen = await tx.leadDecisionEvent.findFirst({
-            where: { leadId: id, type: 'RECEIPT_CONFLICT', evidence: { path: ['receivedId'], equals: result.id } },
+            where: { leadId: id, type: 'RECEIPT_CONFLICT', evidence: { path: ['receivedId'], equals: receiptId } },
           });
-          if (!seen)
-            await tx.leadDecisionEvent.create({
-              data: {
-                leadId: id,
-                type: 'RECEIPT_CONFLICT',
-                attemptNumber: attempt,
-                outcome: 'REVIEW',
-                evidence: { previousId: lead.externalLeadId, receivedId: result.id },
-              },
-            });
+          if (!seen) {
+            await tx.leadDecisionEvent.create({ data: {
+              leadId: id, type: 'RECEIPT_CONFLICT', attemptNumber: attempt, outcome: 'REVIEW',
+              evidence: { previousId: lead.externalLeadId, receivedId: receiptId, otherNumber: other?.number ?? null },
+            } });
+            await tx.integrationIncident.create({data:{direction:'receipt-conflict',level:'warning'}});
+          }
+          if (!lead.deliveryConfirmedAt && !lead.groupEndedAt && !seen) {
+            await tx.leadDeliveryAttempt.update({where:{id:saved.id},data:{
+              status:'OUTCOME_UNKNOWN',error:'RECEIPT_CONFLICT',nextAttemptAt:null,
+            }});
+            await tx.lead.update({where:{id},data:{
+              groupOutcome:'reconcile',processingStatus:'DELIVERY_API_OUTCOME_UNKNOWN',
+              allowedCommands:['confirm_delivery','close_unknown'], routingReasons:{push:'receipt_conflict'},
+              deliveryDueAt:null,deliveryNextAttempt:null,deliveryNextRetryNumber:null,deliveryRetryBasis:null,
+              decisionLeaseUntil:null,checkLeaseKey:null,
+            }});
+            await tx.leadChannel.updateMany({where:{siteId:lead.siteId,lease:token},data:{lease:null,leaseUntil:null}});
+          }
           return { conflict: true };
         }
-        return { skipped: true };
+        if (lead.externalLeadId && lead.deliveryConfirmedAt) return { skipped: true };
       }
+      if (saved.status === 'SUCCEEDED') return { skipped: true };
       const current =
         lead.groupOutcome === 'sending' && lead.checkLeaseKey === token && lead.deliveryNextAttempt === attempt;
       const accepted = result.kind === 'accepted';
@@ -329,17 +344,6 @@ export class LeadTransferService {
         },
       });
       if (accepted) {
-        if (lead.externalLeadId && lead.externalLeadId !== result.id) {
-          await tx.leadDecisionEvent.create({
-            data: {
-              leadId: id,
-              type: 'RECEIPT_CONFLICT',
-              outcome: 'REVIEW',
-              evidence: { previousId: lead.externalLeadId, receivedId: result.id },
-            },
-          });
-          return { conflict: true };
-        }
         // A late API receipt adds evidence only. Keep the original confirmation and duplicate window.
         if (lead.groupOutcome === 'delivered' && lead.externalStatus === 'operator_verified') {
           if (!lead.externalLeadId) await tx.lead.update({ where: { id }, data: { externalLeadId: result.id } });
@@ -366,6 +370,9 @@ export class LeadTransferService {
         deliveryNextRetryNumber: null,
         deliveryRetryBasis: null,
       };
+      if (result.kind === 'review' && result.code === 'PHONE_UNVERIFIED') {
+        await tx.integrationIncident.create({data:{direction:'phone-unverified',level:'warning'}});
+      }
       if (due) {
         await tx.lead.update({
           where: { id },

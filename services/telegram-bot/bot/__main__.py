@@ -157,6 +157,8 @@ class View:
         labels={"coverage":"Проверка дома","contract":"Договор","phone":"Проверка телефона",
                 "suggest":"Подсказки адреса","delivery":"Передача","tarifnik":"Соединение с Тарифником",
                 "telegram":"Доставка в Telegram","telegram-process":"Получение команд",
+                "receipt-conflict":"Конфликт ID Тарифника","phone-unverified":"Неподтверждённый отказ по телефону",
+                "retention":"Не удалось сверить итоги перед удалением заявок",
                 "balance":"Баланс DaData","statistics":"Статистика DaData","funds":"Запас средств DaData"}
         active={x["id"]:x for x in info.get("active",[])}
         night=p["night"] and quiet(p["nightStart"],p["nightEnd"],now.strftime("%H:%M"))

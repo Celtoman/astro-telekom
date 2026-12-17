@@ -1,3 +1,4 @@
+import { partnerFlow } from './lead-launch';
 import { BadRequestException, ConflictException, Injectable, Logger, NotFoundException, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
 import { Queue } from 'bullmq';
 import IORedis from 'ioredis';
@@ -49,6 +50,7 @@ export class LeadNotificationOutboxService implements OnModuleInit, OnModuleDest
   }
 
   async recoverUnfinished() {
+    if (partnerFlow()) return;
     const staleBefore = new Date(Date.now() - RUNNING_LEASE_MS);
     const unfinished = await this.prisma.leadNotification.findMany({
       where: {
@@ -141,6 +143,7 @@ export class LeadNotificationOutboxService implements OnModuleInit, OnModuleDest
   }
 
   async process(id: string, attemptNumber: number, maxAttempts: number, expectedRevision?: number) {
+    if (partnerFlow()) return { skipped: true };
     const notification = await this.prisma.leadNotification.findUnique({
       where: { id },
       include: { lead: { include: { city: true, tariff: true } } },
@@ -234,6 +237,7 @@ export class LeadNotificationOutboxService implements OnModuleInit, OnModuleDest
   }
 
   async retryForLead(leadId: string) {
+    if (partnerFlow()) throw new ConflictException('Старые уведомления отключены');
     const current = await this.prisma.leadNotification.findUnique({ where: { leadId, lead: { site: { slug: 'domru-site' } } } });
     if (!current) throw new NotFoundException('Оповещение для заявки не найдено');
     if (current.status !== 'FAILED') throw new BadRequestException('Для этого оповещения повторная отправка не требуется');

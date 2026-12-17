@@ -1,3 +1,4 @@
+import { leadWindow, partnerFlow } from './lead-launch';
 import { leadReference, numberFromQuery } from './lead-reference';
 import { BadRequestException } from '@nestjs/common';
 import { IsIn, IsOptional, Matches } from 'class-validator';
@@ -180,7 +181,8 @@ function journalSql(query: LeadJournalQuery, now: Date) {
       LEFT JOIN "LeadNotification" n ON n."leadId"=l.id
       LEFT JOIN LATERAL (SELECT channel,error,"createdAt" FROM "LeadDeliveryAttempt"
         WHERE "leadId"=l.id AND channel IN ('API','EMAIL') ORDER BY "attemptNumber" DESC,"createdAt" DESC,id DESC LIMIT 1) a ON true
-      WHERE l."createdAt">=${start} AND l."createdAt"<${end}
+      WHERE ${partnerFlow() ? Prisma.sql`l."launchWindow"=${leadWindow()} AND l."intakeVersion"=2 AND` : Prisma.empty}
+        l."createdAt">=${start} AND l."createdAt"<${end}
     ), classified AS (
       SELECT *, CASE
         WHEN ps='DELIVERED' AND "externalStatus"='operator_verified'

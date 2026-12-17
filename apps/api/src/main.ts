@@ -1,3 +1,5 @@
+import { initializeLeadFlow } from './lead-launch';
+import { PrismaService } from './prisma.service';
 import { NestFactory } from '@nestjs/core';
 import { FastifyAdapter, NestFastifyApplication } from '@nestjs/platform-fastify';
 import fastifyCookie from '@fastify/cookie';
@@ -44,6 +46,7 @@ async function bootstrap() {
     methods: ADMIN_CORS_METHODS,
     credentials: true,
   });
+  await initializeLeadFlow(app.get(PrismaService));
   await app.listen(process.env.PORT ? Number(process.env.PORT) : 3000, '0.0.0.0');
 }
 

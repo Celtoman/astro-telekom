@@ -1,10 +1,13 @@
 import { Injectable, Logger } from '@nestjs/common';
+import { retrySeconds } from './address-throttle';
 import { normalizePhone } from './lead-utils';
 import { defaultDomruProfileCatalog, type DomruAddressLocation } from './domru-profile-catalog';
 
 export interface ContractCheckResult {
   status: 'ACTIVE' | 'NOT_FOUND' | 'REGIONAL_NOT_FOUND' | 'ERROR' | 'NOT_CONFIGURED';
   active: boolean | null;
+  failure?: string;
+  retryAfter?: number | null;
   reason?: 'PROFILE_MISSING';
   response?: unknown;
   message?: string;
@@ -61,6 +64,8 @@ export class DomruContractService {
     const regionalMessage = profile.regionalFallback
       ? `Резервный профиль Дом.ру — ${profile.city}, ID ${profile.providerId}.`
       : undefined;
+    const failureMessage = ['Дом.ру не подтвердил результат проверки договора', regionalMessage]
+      .filter(Boolean).join('. ');
     try {
       const url = new URL(endpoint);
       url.searchParams.set('contact', normalizedPhone);
@@ -74,7 +79,12 @@ export class DomruContractService {
         },
         signal: AbortSignal.timeout(8000),
       });
-      if (!response.ok) throw new Error(`Dom.ru contract API responded ${response.status}`);
+      if (!response.ok) {
+        await response.body?.cancel().catch(()=>undefined);
+        return { status:'ERROR', active:null, failure:'HTTP_'+response.status,
+          ...(response.status===429 ? {retryAfter:retrySeconds(response)} : {}),
+          message:failureMessage };
+      }
       const raw = await response.text();
       if (!raw.trim() || /^\s*</u.test(raw)) throw new Error('Dom.ru contract API returned a non-JSON response');
       let payload: unknown;
@@ -98,8 +108,9 @@ export class DomruContractService {
     } catch (error) {
       const reason = error instanceof Error ? error.message : 'unknown error';
       this.logger.error(`Dom.ru contract check failed: ${reason}`);
-      const message = 'Дом.ру не подтвердил результат проверки договора';
-      return { status: 'ERROR', active: null, message: regionalMessage ? `${message}. ${regionalMessage}` : message };
+      const failure = error instanceof Error && error.name === 'TimeoutError' ? 'timeout'
+        : error instanceof TypeError ? 'network' : 'format';
+      return { status: 'ERROR', active: null, failure, message: failureMessage };
     }
   }
 }

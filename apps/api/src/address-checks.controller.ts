@@ -62,6 +62,8 @@ export class AddressChecksController {
       city = accountAddressCity(global.cities, normalizedSuggestion.data);
     }
     if (!city) throw new BadRequestException('Город недоступен');
+    const limited = await this.monitor?.coverageLimit?.();
+    if (limited) addressLimit(reply, limited);
     const result = await this.coverage.check({
       address: normalizedAddress,
       suggestion: normalizedSuggestion,

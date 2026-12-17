@@ -1,3 +1,4 @@
+import { leadWindow } from './lead-launch';
 import { BadRequestException, ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { createHash, randomUUID } from 'node:crypto';
 import { connect } from 'node:tls';
@@ -57,15 +58,16 @@ export class IntegrationMonitor {
     if(!site) throw new NotFoundException('Сайт не найден');
     return site;
   }
-  async record(direction:string,session:string,ok:boolean,immediate=false,until=0) {
+  async record(direction:string,session:string,ok:boolean,immediate=false,until=0,errorClass?:string) {
     if(!this.db?.integrationState) return;
     const key=createHash('sha256').update(session||randomUUID()).digest('hex').slice(0,20);
     const now=Date.now();
     await this.db.$transaction(async tx=>{
       await lock(tx,direction);
       const old=await read(tx,direction);
-      const next=advanceMethod(old,key,ok,now,immediate);
-      if(until>now) next.until=until;
+      const next=advanceMethod(old,key,ok,now,immediate,errorClass);
+      const limitedUntil=Math.max(until,old?.limitedUntil??0);
+      if(limitedUntil>now) next.limitedUntil=next.until=limitedUntil;
       if(!ok && direction==='telegram' && next.level==='critical') next.until=now+30000;
       if(!ok && (['coverage','contract','phone'].includes(direction)||direction.startsWith('profile:')) && next.level==='critical') {
         const n=old?.probes??0;
@@ -74,16 +76,20 @@ export class IntegrationMonitor {
       }
       if(ok && direction!=='telegram' && (old?.level==='critical' || old?.recovery)) {
         next.recovery=(old.recovery??0)+1;
-        if(next.recovery<=30) next.until=now+(next.recovery<=5?5000:2000);
+        if(next.recovery<=30) next.until=Math.max(limitedUntil,now+(next.recovery<=5?5000:2000));
         else next.recovery=0;
       }
       await updateSignal(tx,direction,next);
-      if(ok && ['coverage','contract','delivery'].includes(direction)) {
+      if(ok && ['coverage','delivery'].includes(direction)) {
         await lock(tx,'tarifnik');
         const prev=await read(tx,'tarifnik');
         await updateSignal(tx,'tarifnik',{...connectionState(prev,true,true),actual:now,lastSuccess:now,checked:prev?.checked});
       }
     });
+  }
+  async coverageLimit() {
+    const until=(await read(this.db,'coverage'))?.limitedUntil;
+    return until && until>Date.now() ? Math.ceil((until-Date.now())/1000) : null;
   }
   async waitUntil(direction:string) {
     if(!this.db?.integrationState) return null;
@@ -122,14 +128,15 @@ export class IntegrationMonitor {
   async snapshot(siteId:string) {
     await this.site(siteId);
     const now=Date.now();
+    const flow={intakeVersion:2,launchWindow:leadWindow()};
     const [records,incidents,usage,channel,groups,latest,profiles,boundary]=await Promise.all([
       this.db.integrationState.findMany({where:{key:{in:['tarifnik','coverage','contract','delivery','phone','suggest','balance','statistics','funds','telegram','telegram-process','settings']}}}),
       this.db.integrationIncident.findMany({orderBy:[{closedAt:{sort:'desc',nulls:'first'}},{openedAt:'desc'}],take:100}),
       this.db.integrationUsage.findMany({where:{at:{gte:new Date(now-32*day)}},orderBy:{at:'asc'}}),
       this.db.leadChannel.findUnique({where:{siteId}}),
-      this.db.lead.groupBy({by:['groupOutcome'],where:{siteId,intakeVersion:2,groupEndedAt:null},_count:true,_min:{createdAt:true}}),
-      this.db.lead.findFirst({where:{siteId,deliveryConfirmedAt:{not:null}},orderBy:{deliveryConfirmedAt:'desc'},select:{deliveryConfirmedAt:true}}),
-      this.db.lead.groupBy({by:['profileIssue','cityId'],where:{siteId,profileIssue:{not:null},groupEndedAt:null},_count:true}),
+      this.db.lead.groupBy({by:['groupOutcome'],where:{siteId,...flow,groupEndedAt:null},_count:true,_min:{createdAt:true}}),
+      this.db.lead.findFirst({where:{siteId,...flow,deliveryConfirmedAt:{not:null}},orderBy:{deliveryConfirmedAt:'desc'},select:{deliveryConfirmedAt:true}}),
+      this.db.lead.groupBy({by:['profileIssue','cityId'],where:{siteId,...flow,profileIssue:{not:null},groupEndedAt:null},_count:true}),
       this.db.leadRetentionState.findUnique({where:{siteId}}),
     ]);
     const cities=await this.db.city.findMany({where:{id:{in:profiles.flatMap(p=>p.cityId?[p.cityId]:[])}},select:{id:true,name:true}});

@@ -1,3 +1,4 @@
+import { intakeBoundary, leadWindow } from './lead-launch';
 import { BadRequestException } from '@nestjs/common';
 import { createHash, randomUUID } from 'node:crypto';
 import { Prisma } from '../generated';
@@ -77,7 +78,7 @@ export async function createVerifiedLead(prisma: PrismaService, b: CreateLeadDto
     if ((row.attributionSnapshot as { requestDigest?: string } | null)?.requestDigest !== signature) {
       throw new BadRequestException('Ключ отправки уже использован для другой заявки');
     }
-    return receipt(row);
+    return { ...receipt(row), enqueue:false };
   };
   const existing = await prior();
   if (existing) return existing;
@@ -150,8 +151,13 @@ export async function createVerifiedLead(prisma: PrismaService, b: CreateLeadDto
   const analysis = analyzeLeadComment(b.comment, b.reasonCode);
   try {
     return await prisma.$transaction(async tx => {
+      const launchWindow = leadWindow();
+      const boundary = await intakeBoundary(tx);
+      if (boundary && (!addressCheck.completedAt || addressCheck.completedAt < boundary)) {
+        throw new BadRequestException({code:'ADDRESS_RECHECK_REQUIRED',message:'Проверьте адрес ещё раз'});
+      }
       const group = await registerGroup(tx, {
-        siteId: site.id, cityId: city.id, city, phone, launchWindow: 'PRELAUNCH', addressCheck,
+        siteId: site.id, cityId: city.id, city, phone, launchWindow, addressCheck,
         comment: b.comment ?? null, commentAnalysisCategory: analysis?.category ?? null,
         configurationSnapshot: configuration, interestSnapshot: interest,
       });
@@ -159,7 +165,7 @@ export async function createVerifiedLead(prisma: PrismaService, b: CreateLeadDto
       const row = await tx.lead.create({ data: {
         siteId: site.id, cityId: city.id, pageId: page?.id, tariffId, configurationSnapshot: configuration,
         intakeType: type, intakeCategory: category, intakeVersion: 2, interestSnapshot: interest, placement: b.placement,
-        launchWindow: 'PRELAUNCH',
+        launchWindow,
         reasonCode: reason.code, reasonLabel: reason.label, reasonRegistryVersion: reason.version, reasonRoute: reason.route,
         submissionKey: b.submissionKey, phone, consentVersion: b.consentVersion, consentAcceptedAt: new Date(),
         comment: b.comment, commentAnalysisVersion: analysis?.version, commentAnalysisCategory: analysis?.category,
@@ -177,7 +183,7 @@ export async function createVerifiedLead(prisma: PrismaService, b: CreateLeadDto
       await tx.leadDecisionEvent.create({ data: { leadId: row.id, type: 'INTAKE', outcome: group.processingStatus,
         evidence: { groupVersion: group.groupVersion, groupOutcome: group.groupOutcome },
         toStatus: group.processingStatus, ruleVersion: 2, decisionSource: 'WEB', reasonCode: reason.code } });
-      return receipt(row);
+      return { ...receipt(row), enqueue:row.groupOutcome==='pending' };
     });
   } catch (error) {
     if (error && typeof error === 'object' && 'code' in error && error.code === 'P2002') {

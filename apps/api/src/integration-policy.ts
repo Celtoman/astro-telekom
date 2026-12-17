@@ -23,6 +23,7 @@ export function validSettings(raw:unknown): raw is Settings {
 }
 export interface Signal {
   level:string; failures:number; lastSuccess?:number; checked?:number; actual?:number;
+  errorClass?:string; limitedUntil?:number;
   sessions?:Record<string,number>; until?:number; recovery?:number; probes?:number;
 }
 export function nextProbe(checked=0,actual=0) {return Math.max(checked,actual)+hour;}
@@ -32,12 +33,13 @@ export function connectionState(previous:Signal|null, success:boolean, real=fals
   const failures=(previous?.failures??0)+1;
   return {level:failures>=2?'critical':'warning',failures};
 }
-export function advanceMethod(old:Signal|null,key:string,ok:boolean,now:number,immediate=false):Signal {
+export function advanceMethod(old:Signal|null,key:string,ok:boolean,now:number,immediate=false,errorClass?:string):Signal {
   if(ok) return {level:'ok',failures:0,lastSuccess:now,checked:now};
-  const sessions=Object.fromEntries(Object.entries(old?.sessions??{}).filter(([,at])=>now-at<300000));
+  const previous=errorClass && old?.errorClass!==errorClass ? {} : old?.sessions??{};
+  const sessions=Object.fromEntries(Object.entries(previous).filter(([,at])=>now-at<300000));
   sessions[key]=now;
   const failures=Object.keys(sessions).length;
-  return {level:immediate||failures>=3||old?.level==='critical'?'critical':'warning',
+  return {errorClass,level:immediate||failures>=3||old?.level==='critical'||old?.recovery?'critical':'warning',
     failures,lastSuccess:old?.lastSuccess,checked:now,sessions:Object.fromEntries(Object.entries(sessions).slice(-5))};
 }
 type Sample={at:Date;balance:number|null;used:number|null;remaining:number|null};

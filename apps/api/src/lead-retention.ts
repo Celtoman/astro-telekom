@@ -8,40 +8,50 @@ export const leadCutoff = (now: Date) => new Date(+now - LEAD_DAYS * dayMs);
 // Live facts are read directly by LeadCalendarTotals. Check the already sealed part
 // independently before adding another batch, including a partial Moscow day.
 export async function verifyArchivedDays(tx: Tx, now: Date) {
+  // Match independent daily dimensions. The unique count is sealed for each
+  // grain separately when the final live occurrence leaves that grain.
   await tx.$executeRaw`
-    WITH evidence AS (
-      SELECT "siteId","window",day,
-        sum(received) FILTER(WHERE axis='city') AS cities,
-        sum(accepted) FILTER(WHERE axis='city') AS successes,
-        sum(received) FILTER(WHERE axis='outcome') AS outcomes,
-        sum(accepted) FILTER(WHERE axis='outcome') AS delivered
-      FROM "LeadArchiveMetric" WHERE axis IN ('city','outcome') GROUP BY 1,2,3
-    ), repair AS (
-      UPDATE "LeadArchivePeriod" p SET received=e.cities::int, accepted=e.successes::int
-      FROM evidence e WHERE p.grain='day' AND p."siteId"=e."siteId" AND p."window"=e."window" AND p.start=e.day
-        AND e.cities=e.outcomes AND e.successes=e.delivered AND e.cities>=p.phones
-        AND (p.received<>e.cities OR p.accepted<>e.successes)
-      RETURNING p."siteId",p.start,p.received
+    CREATE TEMP TABLE dr_archive_check ON COMMIT DROP AS
+    WITH axes AS (
+      SELECT "siteId","window",day,axis,sum(received) AS n,sum(accepted) AS ok
+      FROM "LeadArchiveMetric" WHERE axis NOT IN ('coverage','unique') GROUP BY 1,2,3,4
+    ), days AS (
+      SELECT "siteId","window",day,min(n) AS n,min(ok) AS ok,
+        count(*)=12 AND min(n)=max(n) AND min(ok)=max(ok)
+          AND min(ok)>=0 AND min(n)>=min(ok) AS valid
+      FROM axes GROUP BY 1,2,3
+    ), totals AS (
+      SELECT "siteId","window",g AS grain,date_trunc(g,day::timestamp)::date AS start,
+        sum(n)::int AS n,sum(ok)::int AS ok,bool_and(valid) AS valid
+      FROM days CROSS JOIN unnest(ARRAY['day','week','month','quarter','year']) g GROUP BY 1,2,3,4
+    )
+    SELECT "siteId","window",grain,start,t.n,t.ok,u.phones,
+      coalesce(t.valid AND u.phones BETWEEN 0 AND t.n,false) AS verified,
+      t.n IS DISTINCT FROM p.received OR t.ok IS DISTINCT FROM p.accepted OR
+        u.phones IS DISTINCT FROM p.phones AS mismatch
+    FROM totals t FULL JOIN "LeadArchivePeriod" p USING ("siteId","window",grain,start)
+    FULL JOIN (SELECT "siteId","window",bucket AS grain,day AS start,received AS phones
+      FROM "LeadArchiveMetric" WHERE axis='unique') u USING ("siteId","window",grain,start)`;
+  await tx.$executeRaw`
+    WITH repair AS (
+      INSERT INTO "LeadArchivePeriod" ("siteId","window",grain,start,received,accepted,phones)
+      SELECT "siteId","window",grain,start,n,ok,phones FROM dr_archive_check WHERE verified AND mismatch
+      ON CONFLICT ("siteId","window",grain,start) DO UPDATE SET
+        received=excluded.received,accepted=excluded.accepted,phones=excluded.phones
+      RETURNING "siteId",start,received
     )
     INSERT INTO "LeadRetentionAudit" ("siteId",day,reason,affected,"createdAt")
       SELECT "siteId",start,'REPAIRED',received,${now} FROM repair`;
   await tx.$executeRaw`
     CREATE TEMP TABLE dr_held_days ON COMMIT DROP AS
-    WITH evidence AS (
-      SELECT "siteId","window",day,
-        sum(received) FILTER(WHERE axis='city') AS cities,
-        sum(accepted) FILTER(WHERE axis='city') AS successes,
-        sum(received) FILTER(WHERE axis='outcome') AS outcomes,
-        sum(accepted) FILTER(WHERE axis='outcome') AS delivered
-      FROM "LeadArchiveMetric" WHERE axis IN ('city','outcome') GROUP BY 1,2,3
-    )
-    SELECT coalesce(p."siteId",e."siteId") AS site, coalesce(p."window",e."window") AS scope,
-           coalesce(p.start,e.day) AS day
-    FROM (SELECT * FROM "LeadArchivePeriod" WHERE grain='day') p
-    FULL JOIN evidence e ON e."siteId"=p."siteId" AND e."window"=p."window" AND e.day=p.start
-    WHERE p.received IS DISTINCT FROM e.cities OR p.received IS DISTINCT FROM e.outcomes
-      OR p.accepted IS DISTINCT FROM e.successes OR p.accepted IS DISTINCT FROM e.delivered
-      OR p.phones>p.received OR p.phones<0`;
+    SELECT DISTINCT s."siteId" AS site,s."window" AS scope,s.day
+    FROM "LeadCalendarSource" s JOIN dr_archive_check c
+      ON c."siteId"=s."siteId" AND c."window"=s."window"
+      AND date_trunc(c.grain,s.day::timestamp)::date=c.start
+    WHERE NOT c.verified AND (c.grain='day' OR c.phones IS NULL OR c.phones<0 OR c.phones>c.n
+      OR NOT EXISTS (SELECT 1 FROM dr_archive_check d WHERE d."siteId"=c."siteId"
+        AND d."window"=c."window" AND d.grain='day' AND NOT d.verified
+        AND date_trunc(c.grain,d.start::timestamp)::date=c.start))`;
 }
 
 export async function retentionBatch(tx: Tx, now: Date, limit: number) {
@@ -57,6 +67,17 @@ export async function retentionBatch(tx: Tx, now: Date, limit: number) {
       AND NOT EXISTS(SELECT 1 FROM "LeadRetentionAudit" a WHERE a."siteId"=h.site AND a.day=h.day
         AND a.reason='DEFERRED' AND a."createdAt">${new Date(+now-dayMs)})
     GROUP BY h.site,h.day`;
+  await tx.$executeRaw`
+    INSERT INTO "IntegrationIncident" (id,direction,level,"openedAt")
+    SELECT gen_random_uuid()::text,'retention','critical',${now}
+    WHERE EXISTS(SELECT 1 FROM dr_held_days h JOIN "LeadCalendarSource" s
+      ON s."siteId"=h.site AND s."window"=h.scope AND s.day=h.day JOIN "Lead" l USING(id)
+      WHERE l."createdAt"<=${cutoff})
+    AND NOT EXISTS(SELECT 1 FROM "IntegrationIncident" WHERE direction='retention' AND "closedAt" IS NULL)`;
+  await tx.$executeRaw`
+    UPDATE "IntegrationIncident" SET "closedAt"=${now} WHERE direction='retention' AND "closedAt" IS NULL
+      AND NOT EXISTS(SELECT 1 FROM dr_held_days)
+      AND NOT EXISTS(SELECT 1 FROM "LeadArchivePeriod" WHERE incomplete)`;
   return tx.$queryRaw<{id:string}[]>`
     SELECT l.id FROM "Lead" l
     LEFT JOIN dr_held_days h ON h.site=l."siteId" AND h.scope=coalesce(l."launchWindow",'LEGACY')
@@ -78,13 +99,19 @@ export async function archiveBeforeDelete(tx: Tx, ids: string[], now: Date) {
       SELECT DISTINCT s."siteId",s."window",s.normalized,g AS grain,date_trunc(g,s.day::timestamp)::date AS start
       FROM "LeadCalendarSource" s CROSS JOIN unnest(ARRAY['day','week','month','quarter','year']) g
       WHERE s.id NOT IN (${Prisma.join(ids)}) AND s.normalized IN (SELECT normalized FROM source)
-    )
-    INSERT INTO "LeadArchivePeriod" AS old ("siteId","window",grain,start,received,accepted,phones,incomplete)
-    SELECT b."siteId",b."window",b.grain,b.start,count(*)::int,count(*) FILTER(WHERE b.accepted)::int,
-      count(DISTINCT b.normalized) FILTER(WHERE p.normalized IS NULL)::int,bool_or(h.site IS NOT NULL)
+    ), delta AS (
+    SELECT b."siteId",b."window",b.grain,b.start,count(*)::int AS received,count(*) FILTER(WHERE b.accepted)::int AS accepted,
+      count(DISTINCT b.normalized) FILTER(WHERE p.normalized IS NULL)::int AS phones,bool_or(h.site IS NOT NULL) AS incomplete
     FROM source b LEFT JOIN pending p USING ("siteId","window",normalized,grain,start)
     LEFT JOIN dr_held_days h ON h.site=b."siteId" AND h.scope=b."window" AND h.day=b.day
     GROUP BY 1,2,3,4
+    ), seal AS (
+      INSERT INTO "LeadArchiveMetric" AS m ("siteId","window",day,axis,bucket,received,accepted)
+      SELECT "siteId","window",start,'unique',grain,phones,0 FROM delta
+      ON CONFLICT ("siteId","window",day,axis,bucket) DO UPDATE SET received=m.received+excluded.received
+    )
+    INSERT INTO "LeadArchivePeriod" AS old ("siteId","window",grain,start,received,accepted,phones,incomplete)
+    SELECT * FROM delta
     ON CONFLICT ("siteId","window",grain,start) DO UPDATE SET
       received=old.received+excluded.received, accepted=old.accepted+excluded.accepted,
       phones=old.phones+excluded.phones, incomplete=old.incomplete OR excluded.incomplete`;

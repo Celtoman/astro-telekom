@@ -1,3 +1,4 @@
+import { partnerFlow } from './lead-launch';
 import { Injectable, Logger, OnModuleDestroy } from '@nestjs/common';
 import { Job, Queue } from 'bullmq';
 import IORedis from 'ioredis';
@@ -129,7 +130,7 @@ export class LeadDecisionService implements OnModuleDestroy {
 
   async reconcilePending(now = new Date()) {
     const cursor = this.recoveryCursor;
-    const rows = await this.prisma.lead.findMany({
+    const rows = partnerFlow() ? [] : await this.prisma.lead.findMany({
       where: {
         intakeVersion: null,
         OR: [
@@ -183,7 +184,7 @@ export class LeadDecisionService implements OnModuleDestroy {
       }
       return result;
     }
-    if (lead.intakeVersion != null) return { skipped: true, reason: 'intake_pending_policy' };
+    if (partnerFlow() || lead.intakeVersion != null) return { skipped: true, reason: 'intake_pending_policy' };
     const now = new Date();
     const canRecoverLease = lead.processingStatus === 'DECISION_RUNNING' && Boolean(lead.decisionLeaseUntil && lead.decisionLeaseUntil < now);
     if (!['DECISION_PENDING', 'PHONE_CHECK_RETRY'].includes(lead.processingStatus) && !canRecoverLease) {

@@ -25,6 +25,13 @@ test('a session contributes only once and a successful operation resets the dire
   assert.equal(s.level,'ok');
   assert.equal(advanceMethod(s,'b',false,1400010).level,'warning');
 });
+test('contract failures must match across three consecutive distinct profiles',()=>{
+  let state=null;
+  for(const [i,error] of ['HTTP_502','HTTP_503','timeout','timeout','timeout'].entries()){
+    state=advanceMethod(state,'profile'+i,false,1000000+i,false,error);
+    assert.equal(state.level,i===4?'critical':'warning');
+  }
+});
 test('usage ignores top-ups and incomplete days, preserves zero and validates all threshold levels',()=>{
   const now=Date.parse('2026-12-17T09:00:00Z');
   const sample=(days,balance)=>({at:new Date(now-days*86400000),balance,used:100,remaining:900});
