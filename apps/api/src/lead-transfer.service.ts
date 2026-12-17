@@ -234,7 +234,7 @@ export class LeadTransferService {
     const result = await sendVerifiedAppeal(endpoint, key, claim);
     const outcome=await this.record(id, attempt, token, result, time());
     await this.monitor?.record('delivery',id,result.kind==='accepted',result.kind==='limited'||result.kind==='config',
-      result.kind==='limited' && result.until ? +result.until : 0).catch(()=>undefined);
+      result.kind==='limited' && result.until ? +result.until : 0,result.kind==='config'?'config':undefined).catch(()=>undefined);
     return outcome;
   }
 

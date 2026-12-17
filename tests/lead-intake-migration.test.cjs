@@ -825,8 +825,14 @@ test(
         await delivery.run(eligible,1,time);
         const accepted=await bot.handle('next',who);
         assert.equal(accepted.number,(await row(eligible)).number);
+        await db.lead.update({where:{id:eligible},data:{configurationSnapshot:{tariff:{name:'Тариф из конфигурации'}},interestSnapshot:require('../apps/api/generated').Prisma.DbNull,
+          updatedAt:accepted.version}});
         const acceptedCard=await bot.handle('card',{...who,number:accepted.number});
         assert.equal(acceptedCard.outcome,'delivered');
+        assert.equal(acceptedCard.interest,'Тариф из конфигурации');
+        const result=await bot.handle('browse',{...who,query:acceptedCard.reference,filters:{status:'duplicate'},period:'all'});
+        assert.equal(result.count,0);
+        assert.equal(result.globalCount,1);
         await bot.handle('ack',{...who,...accepted,version:accepted.version.toISOString(),messageId:122});
         assert.deepEqual(await bot.handle('next',who),{});
         const client=await fresh('79990000063','Не звоните');
@@ -844,6 +850,74 @@ test(
         assert.equal(again.messageId,123);
         await bot.handle('ack',{...who,...again,version:again.version.toISOString(),failure:true,format:true});
         assert.equal((await db.telegramCard.findFirstOrThrow({where:{leadId:client}})).attempt,1);
+        const expire=()=>db.telegramCard.updateMany({where:{leadId:client},data:{nextAt:new Date(0)}});
+        for(let i=2;i<=4;i++){
+          await expire();
+          const item=await bot.handle('next',who);
+          const answer=await bot.handle('ack',{...who,...item,version:item.version.toISOString(),failure:true,format:true});
+          assert.equal(answer.exhausted,i===4);
+          await monitor.record('telegram','other-success',true);
+        }
+        assert.deepEqual(await bot.handle('next',who),{});
+        const incidents=await bot.handle('incidents',{...who,filter:'telegram',period:30});
+        const issue=incidents.items.find(x=>x.direction==='telegram-card'&&!x.closedAt);
+        assert.ok(issue);
+        await bot.handle('alertReceipt',{...who,incident:issue.id,filter:'telegram'});
+        const detail=await bot.handle('incidents',{...who,incident:issue.id});
+        assert.ok(detail.events.some(e=>e.event==='telegram'));
+        const {flushNotices}=require('../apps/api/dist/incident-notices.js');
+        const previous=process.env.TELEGRAM_TECHNICAL_EMAIL_ENABLED;
+        const automaticMail=monitor.dispatchMail;
+        monitor.dispatchMail=async()=>{}; // Explicitly drive both competing dispatchers below.
+        process.env.TELEGRAM_TECHNICAL_EMAIL_ENABLED='true';
+        const sent=[];
+        const mail={notifyBotIncident:async(...a)=>sent.push(a)};
+        const flush=()=>flushNotices(db,mail);
+        try{
+          await Promise.all([flush(),flush()]);
+          const own=()=>sent.filter(([key])=>key.startsWith(issue.id));
+          assert.equal(own().length,1);
+          await expire();
+          const restored=await bot.handle('next',who);
+          assert.equal(restored.messageId,123);
+          await bot.handle('ack',{...who,...restored,version:restored.version.toISOString(),messageId:123});
+          await flush();
+          assert.equal(own().length,2);
+          assert.equal(own()[1][2],true);
+        }finally{
+          monitor.dispatchMail=automaticMail;
+          if(previous===undefined)delete process.env.TELEGRAM_TECHNICAL_EMAIL_ENABLED;
+          else process.env.TELEGRAM_TECHNICAL_EMAIL_ENABLED=previous;
+        }
+        const events=[{at:Math.floor(Date.now()/1000)-70,failures:1}];
+        for(let i=0;i<2;i++)assert.equal((await bot.handle('heartbeat',{failures:1,events})).recorded,1);
+        assert.deepEqual((await bot.watch()).history,events);
+        const stoppedWatch={failures:3,events:[],blocked:true};
+        await bot.handle('heartbeat',stoppedWatch);
+        const watch=await bot.watch();
+        assert.equal(watch.blocked,true);
+        await bot.watch(true,watch.revision);
+        await assert.rejects(bot.watch(true,watch.revision),e=>e.getStatus()===409);
+        assert.ok((await bot.handle('heartbeat',stoppedWatch)).restart);
+        await bot.handle('heartbeat',{failures:0,received:Date.now()});
+        assert.equal((await bot.watch()).blocked,false);
+        assert.deepEqual((await bot.watch()).history,events);
+        const delayed=await db.lead.create({data:{id:'catchup-delayed',siteId:'s',phone:'79000000018',
+          createdAt:new Date(Date.now()-600000),intakeVersion:2,launchWindow:'PRELAUNCH',groupOutcome:'ready'}});
+        // The owner binding also predates this simulated outage.
+        await db.integrationState.update({where:{key:'telegram:owner'},data:{data:{...auth,at:Date.now()-700000}}});
+        await monitor.record('delivery',delayed.id,false,true,0,'config');
+        const quiet=await bot.handle('next',who);
+        assert.equal(quiet.number,delayed.number);
+        assert.equal(quiet.silent,true);
+        await bot.handle('ack',{...who,...quiet,version:quiet.version.toISOString(),messageId:124});
+        await monitor.record('delivery',delayed.id,true);
+        await db.lead.update({where:{id:delayed.id},data:{groupOutcome:'closed'}});
+        const update=await bot.handle('next',who);
+        assert.equal(update.messageId,124);
+        await bot.handle('ack',{...who,...update,version:update.version.toISOString(),messageId:124});
+        await db.lead.delete({where:{id:delayed.id}});
+        await db.integrationState.update({where:{key:'telegram:owner'},data:{data:auth}});
         await db.lead.createMany({data:Array.from({length:101},(_,index)=>({
           id:'catchup-'+index,siteId:'s',phone:'79000000018',createdAt:new Date(),intakeVersion:2,
           launchWindow:'PRELAUNCH',groupOutcome:'closed'

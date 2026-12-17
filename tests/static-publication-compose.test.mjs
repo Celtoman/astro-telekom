@@ -25,6 +25,7 @@ test('Coolify Compose after metadata removal pins static CMS, preserves its volu
     assert.equal(result.status, 0, result.stderr);
     const configuration = JSON.parse(result.stdout); const services = configuration.services;
     assert.equal(services.api.environment.TELEGRAM_CARDS_ENABLED, 'true');
+    assert.equal(services.api.environment.TELEGRAM_TECHNICAL_EMAIL_ENABLED,'true');
     assert.equal(services.worker.environment.TELEGRAM_CARDS_ENABLED, undefined);
     const bot = services['telegram-bot'];
     assert.deepEqual(bot.command.slice(0, 2), ['/usr/bin/env', '-i']);

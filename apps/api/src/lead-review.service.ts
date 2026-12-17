@@ -105,6 +105,7 @@ async function loadCard(tx: Prisma.TransactionClient, id: string, confirmation?:
       laterReference: policy.later.length ? leadReference(policy.later[0].number) : null,
       laterIdentical: policy.identical,
       changes: policy.changes,
+      remainingChanges: Math.max(0,policy.changeCount-policy.changes.length),
       manualAttemptAt: lead.manualAttemptAt,
       previousComment: primary?.comment,
       previousInterest: primary?.interestSnapshot,

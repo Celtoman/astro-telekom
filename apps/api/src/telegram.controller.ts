@@ -1,4 +1,6 @@
 import { activeDelivery, emailQueue, readDeliveryBoundary, telegramDeliveryKey } from './telegram-delivery';
+import { incidents } from './telegram-incidents';
+import { noticeEvent } from './incident-notices';
 import { leadWindow, partnerFlow } from './lead-launch';
 import { BadRequestException, Body, ConflictException, Controller,
   ForbiddenException, Get, Header, Injectable, NotFoundException, Param, Post, UseGuards } from '@nestjs/common';
@@ -7,7 +9,7 @@ import { AdminTokenGuard, MachineOnly, TelegramOnly } from './admin-token.guard'
 import { IntegrationMonitor } from './integration-monitor.service';
 import { defaults, validSettings } from './integration-policy';
 import { bindingTransition, deliveryDelay, type Binding } from './telegram-policy';
-import { searchTelegram,type BrowserInput } from './telegram-search';
+import { searchTelegram, range, type BrowserInput } from './telegram-search';
 import { leadReference, numberFromQuery } from './lead-reference';
 import { LeadReviewService } from './lead-review.service';
 import { commands, type LeadReviewDto } from './lead-review.dto';
@@ -16,12 +18,22 @@ import { PrismaService } from './prisma.service';
 import { Prisma } from '../generated';
 import { leadCutoff } from './lead-retention';
 
+function contextOf(r:{configurationSnapshot:Prisma.JsonValue;intakeType:string|null;placement:string|null;
+    pageUrl:string|null;deviceType:string|null;source:string|null;attributionSnapshot:Prisma.JsonValue}){
+  const cfg=r.configurationSnapshot as {components?:{title:string;methodTitle?:string}[]}|null;
+  const entry=(r.attributionSnapshot as {firstTouch?:{utm?:Record<string,string>}}|null)?.firstTouch;
+  const utm=Object.entries(entry?.utm??{}).filter(([k,v])=>k.startsWith('utm_')&&typeof v==='string'&&v).map(([k,v])=>k+'='+v).join(', ');
+  return {form:typeLabels[r.intakeType??''],placement:placementLabels[r.placement??''],source:r.source,
+    page:r.pageUrl?.split(/[?#]/)[0],device:r.deviceType,utm,
+    equipment:Array.isArray(cfg?.components)?cfg.components.map(c=>[c.title,c.methodTitle].filter(Boolean).join(' · ')).join(', '):undefined};
+}
+
 const bindingKey='telegram:owner';
 const catchupKey='telegram:catchup';
-type Backlog={generation:string;choice:'offline'|'pending'|'all'|'skip'|'day';manual?:boolean;before:number;floor:number;total:number;oldest?:string};
+type Backlog={generation:string;choice:'offline'|'pending'|'all'|'skip'|'day';ownerBlocked?:boolean;manual?:boolean;before:number;floor:number;total:number;oldest?:string};
 type Actor={owner:string;bot:string;generation?:string};
-type Input=Actor & BrowserInput & { created?:number; blocked?:boolean;failures?:number;received?:number;restart?:string;number?:number;offset?:number;query?:string;days?:number;filter?:string;review?:LeadReviewDto;
-  messageId?:number;lease?:string;version?:string;failure?:boolean;format?:boolean;preference?:string;value?:unknown;revision?:number;confirmed?:boolean };
+type Input=Actor & BrowserInput & {incident?:string; created?:number; blocked?:boolean;failures?:number;received?:number;restart?:string;number?:number;offset?:number;query?:string;days?:number;filter?:string;review?:LeadReviewDto;
+  events?:{at:number;failures:number}[];invalidToken?:boolean;defer?:number;messageId?:number;lease?:string;version?:string;failure?:boolean;format?:boolean;preference?:string;value?:unknown;revision?:number;confirmed?:boolean };
 const scope=()=>({intakeVersion:2,site:{slug:'domru-site'},launchWindow:leadWindow()});
 const pending={groupEndedAt:null,groupOutcome:{in:['review','reconcile']},NOT:{allowedCommands:{isEmpty:true}}};
 const today=()=>new Date(Math.floor((Date.now()+10800000)/86400000)*86400000-10800000);
@@ -33,13 +45,14 @@ export class TelegramService {
   async watch(restart=false,revision?:number) {
     const key='telegram:watch';
     if(restart){
+      const prev=await this.db.integrationState.findUnique({where:{key}});
       const changed=await this.db.integrationState.updateMany({where:{key,revision,data:{path:['blocked'],equals:true}},
-        data:{data:{blocked:true,restart:randomUUID()},revision:{increment:1}}});
+        data:{data:{...(prev?.data as Prisma.JsonObject),blocked:true,restart:randomUUID()},revision:{increment:1}}});
       if(!changed.count)throw new ConflictException('Состояние изменилось');
     }
     const row=await this.db.integrationState.findUnique({where:{key}});
-    const state=row?.data as {blocked?:boolean;failures?:number;checked?:number;restart?:string}|null;
-    return {revision:row?.revision,blocked:state?.blocked===true,failures:state?.failures,checked:state?.checked,restarting:!!state?.restart};
+    const state=row?.data as {history?:{at:number;failures:number}[];blocked?:boolean;failures?:number;checked?:number;restart?:string}|null;
+    return {revision:row?.revision,history:state?.history??[],blocked:state?.blocked===true,failures:state?.failures,checked:state?.checked,restarting:!!state?.restart};
   }
   async deliveryStatus() {
     const [row,mail]=await Promise.all([
@@ -154,15 +167,16 @@ export class TelegramService {
       const previous=saved?.generation===binding.generation?saved:undefined;
       const data:Backlog=previous??{generation:binding.generation,choice:'all',before:0,floor:0,total:0};
       if(action==='transportDown'){
-        if(data.choice==='offline') return {};
         data.choice='offline';
+        data.ownerBlocked=input.filter==='owner'||!!data.ownerBlocked;
       }else if(action==='connected'){
         const pause=await tx.integrationState.findUnique({where:{key:'telegram:pause'}});
         const info=pause?.data as {generation?:string;until:number}|null;
         const ended=!!info && info.generation===binding.generation && info.until<=Date.now();
         if(!ended && data.choice!=='offline') return data.choice==='pending'?{...data,revision:last?.revision}:{};
         if(ended) await tx.integrationState.delete({where:{key:'telegram:pause'}});
-        data.manual=ended;
+        data.manual=ended||data.ownerBlocked===true;
+        data.ownerBlocked=false;
         data.before=Date.now();
         const channel=await activeDelivery(tx);
         if (!channel) return {};
@@ -177,9 +191,7 @@ export class TelegramService {
             AND (c."appliedAt" IS NULL OR c."appliedAt"<l."updatedAt")`;
         data.total=stats.total;
         data.oldest=stats.oldest?.toISOString();
-        data.choice=stats.total>100 || (ended && stats.total>0)?'pending':'all';
-        await tx.telegramCard.updateMany({where:{generation:binding.generation,attempt:{gte:4},
-          lead:{...scope(),groupOutcome:{in:['review','reconcile']}}},data:{attempt:0,nextAt:null}});
+        data.choice=stats.total>100 || (data.manual && stats.total>0)?'pending':'all';
       }else{
         if(!last||last.revision!==input.revision||data.choice!=='pending') throw new ConflictException();
         if(input.filter!=='skip'&&input.filter!=='day'&&input.filter!=='all')throw new BadRequestException();
@@ -197,18 +209,28 @@ export class TelegramService {
         (input.received!=null&&(!Number.isSafeInteger(input.received)||input.received>Date.now()+60000)))
         throw new BadRequestException();
       const blocked=input.blocked===true;
+      const events=input.events??[];
+      if(!Array.isArray(events)||events.length>50||events.some(e=>!e||!Number.isSafeInteger(e.at)||e.at<1||
+        e.at>Date.now()/1000+60||![1,2,3].includes(e.failures)))throw new BadRequestException();
       const result=await this.db.$transaction(async tx=>{
         await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext('domru-watch'))`;
         const key='telegram:watch';
         const prev=await tx.integrationState.findUnique({where:{key}});
         const retry=(prev?.data as {restart?:string}|null)?.restart;
         const restart=blocked && retry ? retry : null;
-        const data={blocked,failures:input.failures!,checked:Date.now(),restart};
+        const history=(prev?.data as {history?:{at:number;failures:number}[]}|null)?.history??[];
+        for(const {at,failures} of events){
+          if(!history.some(e=>e.at===at&&e.failures===failures))history.push({at,failures});
+          const eventKey='incident:watch:'+at+':'+failures;
+          await tx.integrationState.upsert({where:{key:eventKey},create:{key:eventKey,data:{at:at*1000,failures}},update:{}});
+        }
+        const data={blocked,failures:input.failures!,checked:Date.now(),restart,history: history.slice(-15)};
         await tx.integrationState.upsert({where:{key},create:{key,data},update:{data,revision:{increment:(prev?.data as {blocked?:boolean}|null)?.blocked===blocked?0:1}}});
-        return {restart};
+        return {restart,recorded:events.length};
       });
       await this.db.integrationState.deleteMany({where:{key:'telegram:pass',data:{path:['until'],lte:Date.now()}}});
-      await this.monitor.heartbeat(blocked,input.failures!,input.received??null);
+      await this.monitor.heartbeat(blocked,input.failures!,input.received??null,input.invalidToken===true);
+      void this.monitor.dispatchMail();
       return result;
     }
     if(action==='start') return this.change('start',input);
@@ -248,6 +270,14 @@ export class TelegramService {
         status:overview.signals.tarifnik?.level,incidents:overview.incidents.filter(x=>!x.closedAt).length,
         waiting:overview.groups.filter(g=>['waiting','pending','ready'].includes(g.groupOutcome??'')).reduce((n,g)=>n+g._count,0)};
     }
+    if(action==='incidents')return incidents(this.db,input);
+    if(action==='alertReceipt'){
+      const id=input.incident;
+      if(!id||!['telegram','reminder','recovered'].includes(input.filter??'')||
+        !await this.db.integrationIncident.findUnique({where:{id}}))throw new BadRequestException();
+      await noticeEvent(this.db,id,input.filter!);
+      return {ok:true};
+    }
     if(action==='probe'){
       if(input.confirmed!==true||!['tarifnik','dadata'].includes(input.filter??'')) throw new BadRequestException();
       return this.monitor.run(input.filter as 'tarifnik'|'dadata',true);
@@ -258,7 +288,18 @@ export class TelegramService {
       const prefs=validSettings(record?.data)?record.data:defaults;
       return this.monitor.settings(site.id,{revision:input.revision,settings:{...prefs,[input.preference!]:input.value},confirmed:input.confirmed});
     }
-    if(action==='browse') return searchTelegram(this.db,input);
+    if(action==='browse'){
+      const [result,global,retention]=await Promise.all([
+        searchTelegram(this.db,input),
+        input.query && (Object.keys(input.filters??{}).length || input.period!=='all')
+          ? searchTelegram(this.db,{query:input.query,period:'all'}) : null,
+        this.db.leadRetentionState.findUnique({where:{siteId:site.id},select:{clearedBefore:true}}),
+      ]);
+      const cleared=retention?.clearedBefore;
+      const {start,end}=range(input.period,new Date());
+      return {...result,globalCount:global?.count??result.count,
+        clearedBefore:cleared && +start<+cleared ? cleared : null,fullyCleared:!!cleared && +end<=+cleared};
+    }
     if(action==='waiting'){
       const offset=Number.isSafeInteger(input.offset) && input.offset!>0 ? Math.min(input.offset!,100000) : 0;
       const where={...live,groupOutcome:{in:['waiting','pending','ready']}};
@@ -299,7 +340,8 @@ export class TelegramService {
     }
     if(action==='transportDown'){
       if(await activeDelivery(this.db)) await this.recovery(action,input,binding);
-      await this.monitor.record('telegram','connection',false,true);
+      await this.monitor.record('telegram','connection',false,true,0,
+        input.filter==='owner'?'owner':input.filter==='token'?'token':'connection');
       return {ok:true};
     }
     if(action==='next') {
@@ -309,7 +351,7 @@ export class TelegramService {
     }
     if(!Number.isSafeInteger(input.number)||input.number!<1) throw new BadRequestException();
     const row=await this.db.lead.findFirst({where:{...live,number:input.number},select:{
-      id:true,number:true,createdAt:true,updatedAt:true,phone:true,address:true,comment:true,interestSnapshot:true,reasonLabel:true,
+      id:true,number:true,createdAt:true,updatedAt:true,phone:true,address:true,comment:true,interestSnapshot:true,reasonLabel:true,configurationSnapshot:true,timeOnSiteSeconds:true,
       intakeType:true,placement:true,deviceType:true,referrer:true,source:true,pageUrl:true,viewedPages:true,attributionSnapshot:true,
       notification:{select:{status:true,errorCode:true}},
       externalLeadId:true,externalStatus:true,deliveryConfirmedAt:true,phoneCheckStatus:true,groupOutcome:true,
@@ -320,18 +362,23 @@ export class TelegramService {
     }
     if(!row) throw new NotFoundException('Заявка недоступна');
     if(action==='ack') {
+      if(input.defer!==undefined && (!Number.isSafeInteger(input.defer)||input.defer<1||input.defer>86400)) throw new BadRequestException();
       if(!input.lease||!input.version || !Number.isFinite(Date.parse(input.version)) ||
-         (!input.failure && (!Number.isSafeInteger(input.messageId)||input.messageId!<=0))) throw new BadRequestException();
+         (!input.failure && !input.defer && (!Number.isSafeInteger(input.messageId)||input.messageId!<=0))) throw new BadRequestException();
       const current=await this.db.telegramCard.findFirst({where:{leadId:row.id,generation:binding.generation,lease:input.lease}});
       if(!current) throw new ConflictException();
-      const attempt=current.attempt+1,delay=deliveryDelay(attempt);
+      const attempt=Math.min(4,current.attempt+1);
+      const delay=deliveryDelay(attempt)??300000;
       const result=await this.db.telegramCard.updateMany({where:{leadId:row.id,generation:binding.generation,lease:input.lease},
-        data:{lease:null,leaseUntil:null,...(input.failure?{attempt,nextAt:delay?new Date(Date.now()+delay):null}:
+        data:{lease:null,leaseUntil:null,...(input.defer?{nextAt:new Date(Date.now()+input.defer*1000)}:input.failure?{attempt,nextAt:new Date(Date.now()+delay)}:
           {messageId:input.messageId,appliedAt:new Date(input.version),attempt:0,nextAt:null})}});
       if(!result.count) throw new ConflictException();
-      if(!input.format || (input.failure && !delay))
-        await this.monitor.record('telegram',row.id,!input.failure,!!input.failure && !delay);
-      return {ok:true};
+      if(input.defer)return {ok:true};
+      // A stalled card is tracked independently of other, successful sends.
+      if((input.failure && attempt===4) || (!input.failure && current.attempt>=4))
+        await this.monitor.cardFailures(binding.generation);
+      if(!input.format)await this.monitor.record('telegram',row.id,!input.failure);
+      return {ok:true,exhausted:!!input.failure && current.attempt===3};
     }
     if(action==='decision') {
       const dto=input.review;
@@ -348,7 +395,7 @@ export class TelegramService {
       return {events:events.slice(0,10),more:events.length>10,reference:leadReference(row.number),createdAt:row.createdAt};
     }
     if(action!=='card') throw new BadRequestException();
-    const [info,attempts,repeats,receipts]=await Promise.all([
+    const [info,attempts,repeats,receipts,transmissions]=await Promise.all([
       this.review.card(row.id),
       this.db.leadDeliveryAttempt.findMany({where:{leadId:row.id,channel:'API'},orderBy:{attemptNumber:'asc'},
         select:{attemptNumber:true,createdAt:true,status:true}}),
@@ -356,15 +403,22 @@ export class TelegramService {
         select:{number:true,createdAt:true},orderBy:[{createdAt:'asc'},{number:'asc'}]}),
       this.db.leadDecisionEvent.findMany({where:{leadId:row.id,type:{in:['RECEIPT_CONFLICT','LATE_API_RECEIPT']}},
         select:{type:true,evidence:true},orderBy:{createdAt:'desc'}}),
+      this.db.leadDecisionEvent.findMany({where:{leadId:row.id,type:'TRANSFER'},select:{attemptNumber:true,decisionSource:true,outcome:true}}),
     ]);
     if(+info.updatedAt!==+row.updatedAt) throw new ConflictException();
+    const source=info.primaryId?await this.db.lead.findFirst({where:{...live,id:info.primaryId},
+      select:{configurationSnapshot:true,intakeType:true,placement:true,pageUrl:true,deviceType:true,source:true,attributionSnapshot:true}}):null;
+    const config=(row.configurationSnapshot as {tariff?:{name?:string}}|null);
+    const previous=(info.previousConfiguration as {tariff?:{name?:string}}|null);
     const interest=row.interestSnapshot as {modelName?:string;tariffName?:string;otherCity?:boolean;offerCity?:string;connectionCity?:string}|null;
     const conflict=receipts.find(r=>r.type==='RECEIPT_CONFLICT')?.evidence as {receivedId?:string}|undefined;
     const entry=(row.attributionSnapshot as {firstTouch?:{url?:string;utm?:unknown}}|null)?.firstTouch;
     return {number:row.number,reference:info.reference,createdAt:row.createdAt,phone:row.phone,address:row.address,
-      updatedAt:row.updatedAt,interest:interest?.modelName||interest?.tariffName||row.reasonLabel,
+      updatedAt:row.updatedAt,interest:interest?.modelName||interest?.tariffName||config?.tariff?.name||row.reasonLabel,
       comment:row.comment,form:typeLabels[row.intakeType??''],placement:placementLabels[row.placement??''],
-      device:row.deviceType,source:row.referrer||row.source,first:entry?.url,utm:entry?.utm,page:row.pageUrl,pages:row.viewedPages,
+      seconds:row.timeOnSiteSeconds,remainingChanges:info.remainingChanges,
+      context:contextOf(row),previousContext:source?contextOf(source):undefined,
+      previousTariff:previous?.tariff?.name,device:row.deviceType,source:row.referrer||row.source,first:entry?.url,utm:entry?.utm,page:row.pageUrl,pages:row.viewedPages,
       offerCity:interest?.otherCity?interest.offerCity:undefined,connectionCity:interest?.otherCity?interest.connectionCity:undefined,
       lateReceipt:receipts.some(r=>r.type==='LATE_API_RECEIPT'),receiptConflict:conflict?.receivedId,
       notificationFailed:row.notification?.status==='FAILED'||!!row.notification?.errorCode,
@@ -373,7 +427,10 @@ export class TelegramService {
       previousComment:info.previousComment,changed:info.changed,omitted:info.omitted,laterReference:info.laterReference,
       previousTime:info.primaryTime,previousAddress:info.previousAddress,previousExternalId:info.primaryExternalId,
       previousAccepted:info.primaryAccepted,sourceOutcome:info.sourceOutcome,previousInterest:info.previousInterest,
-      phoneCheck:row.phoneCheckStatus,changes:info.changes,attemptHistory:attempts,profileCount:info.profileCount,
+      phoneCheck:row.phoneCheckStatus,changes:info.changes,attemptHistory:attempts.map(attempt=>{
+        const event=transmissions.find(e=>e.attemptNumber===attempt.attemptNumber);
+        return {...attempt,manual:event?.decisionSource==='V2_MANUAL',result:event?.outcome};
+      }),profileCount:info.profileCount,
       repeats:repeats.map(x=>({reference:leadReference(x.number),createdAt:x.createdAt}))};
   }
   private async claim(binding:Binding) {
@@ -396,14 +453,23 @@ export class TelegramService {
       if(backlog?.choice==='offline')return {};
       const floor=new Date(backlog?.choice==='pending'?backlog.before:backlog?.floor??0);
       const before=new Date(backlog?.before??0);
-      const [lead]=await tx.$queryRaw<{id:string;number:number;messageId:number|null;updatedAt:Date;silent:boolean}[]>`
-        SELECT l.id,l.number,l."updatedAt",c."messageId",l."createdAt"<=${before} AS silent FROM "Lead" l JOIN "Site" s ON s.id=l."siteId"
+      const [lead]=await tx.$queryRaw<{id:string;number:number;messageId:number|null;updatedAt:Date;silent:boolean;hold:string|null}[]>`
+        SELECT l.id,l.number,l."updatedAt",c."messageId",l."createdAt"<=${before} AS silent,
+          hold.direction AS hold FROM "Lead" l JOIN "Site" s ON s.id=l."siteId"
+        LEFT JOIN LATERAL (
+          SELECT i.direction FROM "IntegrationIncident" i WHERE i."closedAt" IS NULL AND i.level='critical'
+          AND l."createdAt"<now()-interval '5 minutes'
+          AND ((i.direction IN ('delivery','tarifnik') AND l."groupOutcome"='ready')
+            OR (i.direction IN ('phone','coverage','contract') AND l."groupOutcome"='pending'
+              AND (CASE WHEN i.direction='coverage' THEN 'house' ELSE i.direction END||'_pending')=ANY(l."routingReasons")))
+          ORDER BY i."openedAt" LIMIT 1
+        ) hold ON TRUE
         LEFT JOIN "TelegramCard" c ON l.id=c."leadId" AND c.generation=${binding.generation}
         WHERE s.slug='domru-site' AND l."intakeVersion"=2 AND l."launchWindow"=${leadWindow()} AND l.number>${channel.afterNumber} AND l."createdAt">=${start}
-          AND l."groupOutcome" NOT IN ('pending','waiting','ready','sending')
+          AND (l."groupOutcome" NOT IN ('pending','waiting','ready','sending')
+            OR hold.direction IS NOT NULL)
           AND (c."appliedAt" IS NULL OR c."appliedAt" < l."updatedAt")
           AND (c."leaseUntil" IS NULL OR c."leaseUntil"<=now()) AND (c."nextAt" IS NULL OR c."nextAt"<=now())
-          AND coalesce(c.attempt,0)<4
           AND (l."createdAt">${floor} OR c."messageId" IS NOT NULL OR l."groupOutcome" IN ('review','reconcile'))
           AND (${prefs.pauseUntil}::bigint<=${Date.now()}::bigint OR l."groupOutcome" IN ('review','reconcile'))
         ORDER BY (l."groupOutcome" IN ('review','reconcile')) DESC,(l."createdAt">${before}) DESC,l."createdAt" LIMIT 1`;
@@ -411,7 +477,8 @@ export class TelegramService {
       const work={leadId:lead.id,generation:binding.generation};
       const lease=randomUUID(),leaseUntil=new Date(Date.now()+60000);
       await tx.telegramCard.upsert({where:{leadId_generation:work},create:{...work,lease,leaseUntil},update:{lease,leaseUntil}});
-      return {number:lead.number,version:lead.updatedAt,messageId:lead.messageId,lease,settings:prefs,silent:lead.silent};
+      return {number:lead.number,version:lead.updatedAt,messageId:lead.messageId,lease,settings:prefs,silent:lead.silent||!!lead.hold,
+        waitingIncident:lead.hold?({phone:'проверка телефона',contract:'проверка договора',coverage:'проверка адреса'} as Record<string,string>)[lead.hold]??'передача в Тарифник':undefined};
     });
   }
 }

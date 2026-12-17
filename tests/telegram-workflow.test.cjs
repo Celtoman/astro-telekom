@@ -1,6 +1,54 @@
 const test=require('node:test');
 const assert=require('node:assert/strict');
 const { bindingTransition, deliveryDelay }=require('../apps/api/dist/telegram-policy.js');
+test('incident thresholds, independent repeat and recovery apply only to notified incidents',()=>{
+  const {due}=require('../apps/api/dist/incident-notices.js');
+  const first={id:'i',opened:1,direction:'telegram',sequence:0};
+  assert.equal(due(first,600000),false);
+  assert.equal(due(first,600001),true);
+  assert.equal(due({...first,direction:'delivery'},3600000),false);
+  assert.equal(due({...first,direction:'delivery'},3600001),true);
+  assert.equal(due({...first,immediate:true},1),true);
+  assert.equal(due({...first,sent:1},14400000),false);
+  assert.equal(due({...first,sent:1},14400001),true);
+  assert.equal(due({...first,ended:2},3),false);
+  assert.equal(due({...first,ended:2,sent:1},3),true);
+});
+
+test('retries preserve mail identity after a provider failure and send a separate recovery',async()=>{
+  const {flushNotices}=require('../apps/api/dist/incident-notices.js');
+  const prev=process.env.TELEGRAM_TECHNICAL_EMAIL_ENABLED;
+  process.env.TELEGRAM_TECHNICAL_EMAIL_ENABLED='true';
+  let card={key:'technical:i',revision:1,data:{id:'i',opened:1,direction:'delivery',immediate:true,sequence:0}};
+  const incident={closedAt:null},sent=[];
+  const db={integrationState:{
+    findMany:async()=>card?[structuredClone(card)]:[],
+    updateMany:async({where,data})=>{
+      if(where.revision!==card.revision)return {count:0};
+      card.revision++;card.data=data.data;return {count:1};
+    },upsert:async()=>{},deleteMany:async()=>{card=null;}},
+    integrationIncident:{findUnique:async()=>incident}};
+  const mail={notifyBotIncident:async (...request)=>{sent.push(request);if(sent.length===1)throw new Error('test')}};
+  try{
+    for(const now of [1,60000,60001,14460000,14460001])await flushNotices(db,mail,now);
+    incident.closedAt=new Date(14470000);
+    await flushNotices(db,mail,14470000);
+    assert.deepEqual(sent.map(args=>args[0]),['i-0','i-0','i-1','i-2']);
+    assert.deepEqual(sent[0],sent[1]);
+    assert.equal(sent[2][3],241);
+    assert.equal(card,null);
+  }finally{if(prev===undefined)delete process.env.TELEGRAM_TECHNICAL_EMAIL_ENABLED;else process.env.TELEGRAM_TECHNICAL_EMAIL_ENABLED=prev;}
+});
+
+test('technical email failure cannot prevent scheduled provider checks',async()=>{
+  const {IntegrationMonitor}=require('../apps/api/dist/integration-monitor.service.js');
+  const store={deleteMany:async()=>({count:0})};
+  const monitor=new IntegrationMonitor({telegramCard:store,integrationState:store,integrationUsage:store,integrationIncident:store});
+  monitor.mailFallback=async()=>{throw new Error('offline')};
+  monitor.run=async service=>service;
+  assert.deepEqual(await monitor.scheduled(),['tarifnik','dadata']);
+});
+
 test('owner binding, approval, two-way proof, expiry, reset and replacement are separate',()=>{
   const actor={owner:'42',bot:'101'};
   const start=bindingTransition(null,'start',actor,1000);

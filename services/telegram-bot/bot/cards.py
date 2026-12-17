@@ -1,3 +1,4 @@
+from urllib.parse import urlsplit
 import hashlib
 import hmac
 from datetime import datetime, timedelta, timezone
@@ -56,6 +57,24 @@ def reason(row):
     return [REASONS.get(r,"Требуется проверка") for r in row.get("reasons",[]) if r not in {"first","refresh"}]
 
 
+class CardText(str):
+    """Plain content plus trusted entity spans, never parsed as user markup."""
+
+
+def page_path(value):
+    if not isinstance(value,str) or not value or value.startswith("//") or "\\" in value:
+        return None
+    try:
+        url=urlsplit(value)
+    except ValueError:
+        return None
+    if url.netloc and (url.scheme!="https" or url.netloc!="tv-internet-dom.ru"):
+        return None
+    if not url.path.startswith("/") or url.path.startswith("//") or any(c.isspace() for c in url.path):
+        return None
+    return url.path
+
+
 def card(row):
     title=TITLES.get(row.get("outcome"),"🚫 Заявка заблокирована")
     if row.get("externalStatus")=="operator_verified":
@@ -63,6 +82,12 @@ def card(row):
     if row.get("externalStatus")=="created_duplicate":
         title="✅🔁 Дубль у имитатора" if row.get("recipient")=="simulator" else "✅🔁 Дубль у Тарифника"
     lines=[title,f"{row['reference']} · {clock(row.get('createdAt'))} МСК"]
+    links={}
+    def page(label,value):
+        path=page_path(value)
+        if path and path not in links:
+            links[path]=len(lines)
+            lines.append(label+" · "+path)
     def add(label,value):
         if value:
             lines.append(label+" · "+str(value))
@@ -81,15 +106,33 @@ def card(row):
     lines.extend(["","Данные клиента",row["phone"],row["address"] or "Адрес не указан","","Подключение"])
     for key,label in [("interest","Выбор"),("form","Форма"),("placement","Размещение")]:
         add(label,row.get(key))
+    add("Состав",(row.get("context") or {}).get("equipment"))
     if row.get("offerCity") and row.get("connectionCity"):
         add("Город выбора тарифа",row["offerCity"])
         add("Город подключения",row["connectionCity"])
         lines.append("Условия в городе подключения могут отличаться.")
     if row.get("comment"):
+        question_index=len(lines)+2
         lines.extend(["","Вопрос клиента",row["comment"]])
     lines.extend(["","Источник"])
-    for key,label in [("source","Переход"),("first","Вход"),("page","Страница заявки"),("device","Устройство")]:
-        add(label,row.get(key))
+    source=row.get("source")
+    if source and "://" in source:
+        try:
+            source=urlsplit(source).hostname
+        except ValueError:
+            source=None
+    add("Переход",source)
+    add("Устройство",row.get("device"))
+    page("Вход",row.get("first"))
+    page("Страница заявки",row.get("page"))
+    for value in row.get("pages") or []:
+        page("Просмотр",value)
+    add("Страниц",len(links))
+    add("На сайте, с",row.get("seconds"))
+    if row.get("waitingIncident"):
+        lines.append("Задержка · "+row["waitingIncident"]+". Дождитесь восстановления.")
+    if row.get("phoneCheck"):
+        add("Телефон",{"PASSED":"проверен","FAILED":"ошибка","REJECTED":"не подтверждён"}.get(row["phoneCheck"],"нет результата"))
     if row.get("utm"):
         lines.extend(["","UTM первого перехода"])
         for k,v in row["utm"].items():
@@ -109,10 +152,18 @@ def card(row):
             lines.append(clock(recent["createdAt"])+" · "+(ACTIONS.get(outcome) or TITLES.get(outcome)
                 or REASONS.get(outcome) or {"not_found":"Договор не найден","valid":"Телефон проверен",
                 "available":"Подключение доступно","same":"Данные совпадают"}.get(outcome,"Проверка обновлена")))
+        if row.get("remainingChanges"):
+            lines.append(f"Ещё изменений в истории · {row['remainingChanges']}")
     add("Более поздняя передача",row.get("laterReference"))
     add("Попытки передачи",row.get("attempts"))
-    for attempt in row.get("attemptHistory",[]):
+    attempts=row.get("attemptHistory",[])
+    if attempts and all("manual" in attempt for attempt in attempts):
+        manual=sum(1 for attempt in attempts if attempt["manual"])
+        lines.append(f"Автоматических · {len(attempts)-manual}   Ручных · {manual}")
+    for attempt in attempts:
         status={"SUCCEEDED":"Принято","FAILED":"Ошибка","SKIPPED":"Пропущено","OUTCOME_UNKNOWN":"Результат неизвестен"}.get(attempt["status"],"Проверьте результат")
+        status={"limited":"Превышен лимит","invalid":"Ошибка данных","config":"Проверьте настройки",
+                "unknown":"Нет подтверждения","offline":"Нет связи"}.get(attempt.get("result"),status)
         lines.append(f"№{attempt['attemptNumber']} · {clock(attempt['createdAt'])} · {status}")
     for entry in row.get("history",[]):
         lines.append(entry)
@@ -121,7 +172,14 @@ def card(row):
         lines.append("Сверьте телефон, дом и время в кабинете. При повторе возможен дубль.")
     if title.startswith("🚫"):
         lines.append("В Тарифник не передана. Ваше решение не требуется.")
-    pages=row.get("pages",[])
-    if pages:
-        lines.extend(["","Просмотренные страницы",*pages])
-    return "\n".join(lines)
+    text=CardText("\n".join(lines))
+    text.reference=row["reference"]
+    text.spans=[]
+    for path,index in links.items():
+        end=len("\n".join(lines[:index+1]))
+        text.spans.append((end-len(path),end,"https://tv-internet-dom.ru"+path))
+    if row.get("comment"):
+        first=question_index
+        end=len("\n".join(lines[:first+1]))
+        text.spans.append((end-len(row["comment"]),end,None))
+    return text

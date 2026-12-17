@@ -10,11 +10,13 @@ from uuid import uuid4
 from aiogram import Dispatcher, Router
 from aiogram.types import CallbackQuery, Message
 from .access import allowed, config
+from . import incidents
 from .api import Internal, Refused, Unavailable
 from .cards import ACTIONS, MSK, TITLES, action_key, card, clock, decode, quiet, reason
 from .filters import AXES, LABELS, PERIODS, caption, dates
 from .keyboard import HOME, MENU, QUEUE, bottom, buttons
-from .transport import telegram, present, loop
+from .transport import telegram, present, loop, sleep_alive
+from aiogram.exceptions import TelegramAPIError, TelegramRetryAfter, TelegramUnauthorizedError
 
 
 MANUAL_PAUSE=253402214400000
@@ -34,10 +36,52 @@ class View:
         self.bot,self.cfg,self.api=bot,cfg,api
         self.session=secrets.token_hex(16)
         self.binding=None
+        self.api_down=False
+        self.last_api=None
+        self.last_poll=None
         self.reset()
+
+    def rotate(self):
+        self.session=secrets.token_hex(16)
+        self.steps={}
+        self.search_until=0
+        self.checked_connection=False
+
+    def received(self,now):
+        if self.last_poll is not None and now-self.last_poll>120:
+            self.rotate()
+        self.last_poll=now
+
+    async def restore_api(self):
+        info=await self.api_call("home")
+        await self.show(f"Связь с сервером восстановлена. В очереди решений · {info['count']}. Проверьте результат последнего действия.",
+                        [[("Очередь","queue")],HOME])
+        self.api_down=False
+
+    async def unavailable(self):
+        self.api_down=True
+        self.rotate()
+        await self.show("Нет связи с сервером. Состояние приёма и передачи неизвестно. Последняя связь · "+
+                        clock(self.last_api)+" МСК. Проверьте результат последнего действия перед повтором.",
+                        [[("Проверить соединение","home")]])
+
+    async def stale(self,route,mid):
+        # A stale callback may navigate to current data only. Never replay a mutation.
+        number=self.targets.get(route)
+        try:
+            if number:
+                data=await self.api_call("card",number=number)
+                await self.show("Заявка изменилась или подтверждение устарело. Решение не повторялось.",[HOME])
+                return await present(self.bot,self.cfg.owner,card(data),self.actions(data),mid)
+            await self.show("Команда устарела. Выберите действие заново.",[HOME],mid)
+        except Unavailable:
+            await self.unavailable()
+        except Refused:
+            await self.show("Данные недоступны. Обновите журнал.",[[("Журнал","list")],HOME],mid)
 
     def reset(self):
         self.steps={}
+        self.targets={}
         self.query=""
         self.search_until=0
         self.days=366
@@ -52,12 +96,15 @@ class View:
         self.expiry_day=None
         self.checked_connection=False
         self.incidents={}
+        self.incident_return="incidents"
+        self.before_search=None
         self.cadence=None
 
     def bind(self,state):
         if self.binding!=state["generation"]:
             self.reset()
             self.binding=state["generation"]
+            self.incidents=incidents.restore(self.binding)
 
     def key(self,action,n=0):
         return action_key(self.cfg.key,action,n,self.session+self.binding)
@@ -66,10 +113,17 @@ class View:
         n=secrets.randbelow(10**9)
         self.steps={k:v for k,v in self.steps.items() if v[0]>time.monotonic()}
         self.steps[n]=(time.monotonic()+900,action,value)
-        return self.key(action,n)
+        key=self.key(action,n)
+        if action in ("ask","apply"):
+            self.targets[key]=value[0]
+            if len(self.targets)>500:
+                self.targets.pop(next(iter(self.targets)))
+        return key
 
     async def api_call(self,action,**kw):
-        return await self.api.call(action,generation=self.binding,**kw)
+        result=await self.api.call(action,generation=self.binding,**kw)
+        self.last_api=time.time()*1000
+        return result
 
     async def show(self,text,rows,mid=None,silent=True):
         return await present(self.bot,self.cfg.owner,text,buttons(rows),mid,silent)
@@ -154,38 +208,7 @@ class View:
         self.checked_connection=True
 
     async def alerts(self,info,p,paused,now):
-        labels={"coverage":"Проверка дома","contract":"Договор","phone":"Проверка телефона",
-                "suggest":"Подсказки адреса","delivery":"Передача","tarifnik":"Соединение с Тарифником",
-                "telegram":"Доставка в Telegram","telegram-process":"Получение команд",
-                "receipt-conflict":"Конфликт ID Тарифника","phone-unverified":"Неподтверждённый отказ по телефону",
-                "retention":"Не удалось сверить итоги перед удалением заявок",
-                "balance":"Баланс DaData","statistics":"Статистика DaData","funds":"Запас средств DaData"}
-        active={x["id"]:x for x in info.get("active",[])}
-        night=p["night"] and quiet(p["nightStart"],p["nightEnd"],now.strftime("%H:%M"))
-        for key,item in active.items():
-            previous=self.incidents.get(key,{})
-            if previous.get("level")==item["level"]:
-                continue
-            critical=item["level"] in ("critical","empty")
-            if paused and not critical:
-                continue
-            direction=item["direction"]
-            title=labels.get(direction,"Интеграция")
-            body=("🔴 Сбой" if critical else "🟡 Предупреждение")+" · "+title+"\nС "+clock(item["openedAt"])+" МСК"
-            if direction=="tarifnik":
-                body+="\nПроверка соединения сама по себе не останавливает передачу."
-            audible=p["sound"] and p["sounds"]["technical"] and (not night or
-                    (p["nightCritical"] if critical else p["nightBalance"] and direction in ("balance","funds")))
-            mid=await self.show(body,[[("Интеграция","integration")],HOME],previous.get("mid"),silent=not audible)
-            self.incidents[key]={**item,"mid":mid}
-        # Only a recorded end of this incident is evidence of recovery.
-        for key in list(self.incidents):
-            if key not in info.get("resolved",[]) or paused:
-                continue
-            previous=self.incidents[key]
-            await self.show("Восстановлено · "+labels.get(previous["direction"],"Интеграция"),
-                            [[("Интеграция","integration")],HOME],previous["mid"])
-            del self.incidents[key]
+        await incidents.notify(self,info,p,paused,now)
 
     async def remind(self):
         if self.next_read>time.time():
@@ -246,6 +269,8 @@ class View:
         self.search_until=0
         action,_,raw=route.partition(":")
         n=int(raw) if raw.isdigit() else 0
+        if action in ("incidents","incident"):
+            return await incidents.history(self,action,raw,mid)
         if action=="resume":
             return await self.review_pass("passContinue",mid)
         if action in {"ask","apply","test","setting","delay","disable","skip","backpass","begin","catchup","probe","checkprobe"}:
@@ -307,14 +332,22 @@ class View:
             data=await self.api_call("card",number=number)
             if command not in data["commands"]:
                 return await self.detail(number,mid)
-            lines=[ACTIONS[command]+"?",data["reference"]+" · "+clock(data["createdAt"])+" МСК",data["phone"],data["address"],data.get("interest")]
+            version=data.get("version",version)
+            value=(number,version,command,*progress)
+            lines=[ACTIONS[command]+"?",card(data)]
+            if data.get("changed"):
+                names={"houseKey":"дом","tariff":"тариф","equipment":"оборудование","services":"услуги","comment":"вопрос"}
+                lines.append("Изменения · "+", ".join(names.get(v,v) for v in data["changed"]))
+            if data.get("primaryReference"):
+                lines.append("Исходная заявка · "+TITLES.get(data.get("sourceOutcome"),"Нет подтверждения"))
             if len(version)==64:
                 lines.append("Подтверждение до "+clock(int(version[:12],16)+900000)+" МСК")
             lines.append({"retry_delivery":"Возможен дубль. Подтверждая, вы разрешаете ещё одну передачу.",
                           "confirm_delivery":"Сверьте телефон, дом и время в кабинете. Повторы прекратятся.",
                           "reopen_duplicate":"Можно открыть один раз. После проверок потребуется отдельное решение.",
                           "approve_exception":"Исключение по профилю действует только для этой заявки.",
-                          "finish":"Заявка будет закрыта без передачи."}.get(command))
+                          "close_unknown":"Передача останется неподтверждённой. Повторы и напоминания прекратятся.",
+                          "finish":"Закроется только эта заявка. Проверки и передача прекратятся."}.get(command))
             return await self.show("\n".join(x for x in lines if x),[[("Подтверждаю",self.step("apply",value)),("Отмена","resume" if in_pass else f"card:{number}")]],mid)
         if action.startswith("c") and action[1:].isdigit():
             parsed=decode(self.cfg.key,route,self.binding)
@@ -365,13 +398,21 @@ class View:
                 lines.append("Ранее · "+clock(row["previousTime"])+" · "+TITLES.get(row.get("sourceOutcome"),"Завершена"))
                 lines.append("Адрес · "+(row.get("previousAddress") or "н/д"))
                 prior=row.get("previousInterest") or {}
-                lines.append("Выбор · "+(prior.get("modelName") or prior.get("tariffName") or "без тарифа"))
+                lines.append("Выбор · "+(prior.get("modelName") or prior.get("tariffName") or row.get("previousTariff") or "без тарифа"))
                 if row.get("previousExternalId"):
                     lines.append("Внешний номер · "+row["previousExternalId"])
                 lines.append("Сейчас · "+(row.get("address") or "н/д")+" · "+(row.get("interest") or "без тарифа"))
             for k,label in [("changed","Изменено"),("omitted","Больше не указано")]:
                 if row.get(k):
                     lines.append(label+" · "+", ".join(columns.get(v,v) for v in row[k]))
+            for name,key in [("Ранее","previousContext"),("Сейчас","context")]:
+                ctx=row.get(key) or {}
+                values=[]
+                for field,label in [("form","Форма"),("placement","Размещение"),("device","Устройство"),("source","Источник"),("page","Страница"),("equipment","Состав"),("utm","UTM")]:
+                    if ctx.get(field):
+                        values.append(label+" · "+str(ctx[field]))
+                if values:
+                    lines.extend(["",name,*values])
             lines.extend(["Ранее · "+(row.get("previousComment") or "без вопроса"),"Сейчас · "+(row.get("comment") or "без вопроса")])
             buttons_back=[[("К заявке",f"card:{n}")],HOME]
             if "reopen_duplicate" in row.get("commands",[]):
@@ -381,12 +422,22 @@ class View:
                 buttons_back.insert(0,[("Открыть "+ref,"card:"+ref.split("-")[-1])])
             return await self.show("\n".join(lines),buttons_back,mid)
         if action in ("search","date","findcity"):
+            if action=="search" and not self.before_search:
+                self.before_search=(self.period,dict(self.filters),self.query,self.return_to if self.return_to.startswith("list") else "list")
             self.search_until=time.time()+900
             self.search_field=action
             prompt={"search":"Введите телефон, номер DR, ID Тарифника или адрес.",
                     "date":"Введите дату или интервал, например 01.12–12.12.2026.",
                     "findcity":"Введите часть названия города."}
             return await self.show(prompt[action]+" Жду 15 минут.",[[("Отмена","list")]],mid)
+        if action=="returnlist" and self.before_search:
+            self.period,self.filters,self.query,target=self.before_search
+            self.before_search=None
+            return await self.screen(target,mid)
+        if action=="global":
+            self.filters={}
+            self.period="all"
+            action="list"
         if action=="clear":
             self.query,self.filter,self.city_query="","",""
             self.period="all"
@@ -473,7 +524,7 @@ class View:
                 info=await self.api_call("list",offset=n,days=self.days,filter="expiry")
             else:
                 info=await self.api_call("browse",offset=n,period=self.period,filters=self.filters,query=self.query)
-            if action=="list" and self.query and info["count"]==1 and mid is None:
+            if action=="list" and self.query and info["count"]==1 and mid is None and not self.filters and self.period=="all":
                 return await self.detail(info["items"][0]["number"])
             rows=[]
             day=None
@@ -497,7 +548,12 @@ class View:
                 rows.append([("Поиск","search"),("Фильтры","filters")])
                 label+="\n"+("До удаления · "+str(self.days)+" дн." if self.filter=="expiry" else caption(self.period))
                 if self.query:
+                    if self.before_search:
+                        rows.append([("К прежней выборке","returnlist")])
                     label+="\nПоиск · "+self.query
+                    label+=f"\nВо всём журнале · {info.get('globalCount',info['count'])}   С условиями · {info['count']}"
+                    if self.filters or self.period!="all":
+                        rows.append([("Искать во всём журнале","global")])
                 for field,value in self.filters.items():
                     label+="\n"+AXES[field]+" · "+LABELS.get(value,value)
                 if self.filters or self.query or self.period!="all" or self.filter:
@@ -509,8 +565,13 @@ class View:
                     rows.insert(0,[("Продолжить","resume"),("Начать заново",self.step("begin",None))])
                 elif info["count"]:
                     rows.insert(0,[("Разобрать по порядку",self.step("begin",None))])
+            if info.get("clearedBefore"):
+                label+="\nДанные до "+clock(info["clearedBefore"])+" МСК удалены по сроку хранения."
             if not info["count"]:
-                label+="\nНет подходящих заявок."
+                label+="\nПериод очищен." if info.get("fullyCleared") else "\nСовпадений нет."
+                if self.query:
+                    rows.append([("Новый поиск","search"),("Журнал","clear")])
+                rows.extend([[(AXES[k],"axis:"+k)] for k in self.filters])
             return await self.show(label,rows+[HOME],mid)
         if action=="sounds":
             info=await self.api_call("home")
@@ -590,10 +651,13 @@ class View:
                 lines.append("⏸️ Автоматическая обработка или передача выключена")
             nav=[(icons.get(signals.get(key,{}).get("level"),"⚪")+" "+title,"direction:"+key) for key,title in directions.items()]
             rows=[nav[i:i+2] for i in range(0,len(nav),2)]
-            return await self.show("\n".join(lines),rows+[[("Очередь обработки","waiting")],[("Требуют решения","queue"),("Обновить","integration")],HOME],mid)
+            return await self.show("\n".join(lines),rows+[[("История сбоев","incidents")],[("Очередь обработки","waiting")],[("Требуют решения","queue"),("Обновить","integration")],HOME],mid)
         return await self.show("Помощь\n/queue — решения и сверка\n/leads — все заявки\n/search — поиск по DR, телефону и адресу\n"
-            "/integration — состояние сервисов\n/settings — звук и напоминания\n/cancel — отмена\n"
-            "При неизвестном результате сначала сверьте заявку в кабинете. Повтор возможен только после подтверждения.",[HOME],mid)
+            "/integration — состояние сервисов и история сбоев\n/settings — звук и напоминания\n/cancel — отмена\n"
+            "Ожидание означает, что проверка продолжается. Если требуется решение, откройте карточку. "
+            "Для дубля выберите «Сравнить» и сверьте изменения. Перед повтором проверьте заявку в кабинете Тарифника. "
+            "Если ответ не пришёл, сначала обновите журнал.",
+            [[("Очередь","queue"),("Поиск","search")],[("Сбои","incidents"),("Уведомления","settings")],HOME],mid)
 
 
 def handlers(view):
@@ -614,6 +678,10 @@ def handlers(view):
             if state["mode"]!="verified":
                 return await event.answer("Доступ закрыт. Проверьте запрос в разделе «Интеграции → Telegram» в админке.")
             if is_start:
+                marker=Path(os.environ.get("BOT_STATE_DIR","/state"))/"owner-blocked"
+                if marker.exists():
+                    view.rotate()
+                    marker.unlink(missing_ok=True)
                 await event.answer("Дом.ру",reply_markup=bottom())
             route={"/queue":"queue",QUEUE:"queue",MENU:"home","/start":"home","/menu":"home","/help":"help",
                    "/leads":"list","/search":"search","/settings":"settings","/integration":"integration","/cancel":"home"}.get(command)
@@ -654,8 +722,9 @@ def handlers(view):
                     route="axis:city"
                 else:
                     view.query=text[:200]
-                    view.period="all"
-                    view.filters={}
+                    if view.search_until<=time.time():
+                        view.period="all"
+                        view.filters={}
                     view.filter=""
                     route="list"
             elif route:
@@ -665,35 +734,49 @@ def handlers(view):
                 view.filters={}
                 view.period="all"
                 view.city_query=""
+            if view.api_down:
+                view.rotate()
+                await view.restore_api()
             await view.screen(route or "help")
         except Refused:
             await event.answer("Доступ закрыт. Используйте /start.")
         except Unavailable:
-            await event.answer("Нет связи с сервером. Состояние приёма и передачи неизвестно.")
+            await view.unavailable()
 
     @router.callback_query()
     async def callback(event:CallbackQuery):
         if not allowed(event,owner):
             return
+        state=None
         await event.answer()
         try:
             state=await view.api.call("status")
             view.bind(state)
             if state["mode"]!="verified" and not (state["mode"]=="testing" and (event.data or "").startswith("test:")):
                 raise Refused()
+            if view.api_down and state["mode"]=="verified":
+                await view.restore_api()
             await view.screen(event.data or "home",event.message.message_id)
         except Refused:
+            if view.binding and state and state.get("mode")=="verified":
+                return await view.stale(event.data or "",event.message.message_id)
             await event.message.answer("Команда устарела или доступ закрыт. Обновите меню через /start.")
         except Unavailable:
-            await event.message.answer("Нет связи с сервером. Проверьте результат перед повтором.")
+            await view.unavailable()
 
     return router
 
 
 async def run():
-    cfg=config()
-    bot=telegram(cfg)
     state_dir=Path(os.environ.get("BOT_STATE_DIR","/state"))
+    while True:
+        try:
+            cfg=config()
+            bot=telegram(cfg)
+            break
+        except (ValueError,OSError):
+            (state_dir/"invalid-token").touch()
+            await sleep_alive(state_dir/"heartbeat",60)
     outgoing=asyncio.Lock()
     view_next=[0.0]
     @bot.session.middleware()
@@ -702,14 +785,36 @@ async def run():
             async with outgoing:
                 await asyncio.sleep(max(0,view_next[0]-time.monotonic()))
                 view_next[0]=time.monotonic()+1
-        result=await make_request(bot,method)
+        try:
+            result=await make_request(bot,method)
+        except TelegramUnauthorizedError:
+            (state_dir/"invalid-token").touch()
+            raise
+        except TelegramRetryAfter as exc:
+            view_next[0]=max(view_next[0],time.monotonic()+exc.retry_after)
+            raise
         if method.__api_method__=="getUpdates":
+            view.received(time.monotonic())
+            (state_dir/"invalid-token").unlink(missing_ok=True)
             (state_dir/"received").touch()
         return result
     async with bot:
-        me=await bot.get_me()
-        if (await bot.get_webhook_info()).url:
-            raise RuntimeError("Webhook active")
+        # A failed proxy, webhook or token is not a local process crash.
+        while True:
+            try:
+                me=await bot.me()
+                if not (await bot.get_webhook_info()).url:
+                    break
+                wait=60
+            except TelegramRetryAfter as exc:
+                wait=exc.retry_after
+            except TelegramUnauthorizedError:
+                (state_dir/"invalid-token").touch()
+                wait=300
+            except (TelegramAPIError,OSError,TimeoutError):
+                wait=30
+            await sleep_alive(state_dir/"heartbeat",wait)
+        (state_dir/"invalid-token").unlink(missing_ok=True)
         api=Internal(cfg,me.id)
         view=View(bot,cfg,api)
         dp=Dispatcher()

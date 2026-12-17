@@ -3,7 +3,7 @@ import { requestJson } from "../lib/admin-api.mjs"
 import { Button } from "./ui/button"
 
 type Delivery={configured:boolean;enabledAt:number|null;mail:{waiting:number;retries:number;running:number}}
-type Watch={revision:number;blocked:boolean;restarting:boolean;failures?:number;checked?:number}
+type Watch={history?:{at:number;failures:number}[];revision:number;blocked:boolean;restarting:boolean;failures?:number;checked?:number}
 type Binding={mode:string;generation:string;owner:string;bot:string;at:number;until:number}
 const modes:Record<string,string>={pending:"Ожидает одобрения",approved:"Ожидает проверки",testing:"Тестирование",verified:"Связь подтверждена",blocked:"Доступ запрещён",reset:"Ожидает привязки"}
 const labels:Record<string,string>={enable:"Включить отправку новых заявок",approve:"Одобрить запрос",test:"Отправить тест без данных клиента",reset:"Сбросить привязку",block:"Запретить доступ",unblock:"Снять запрет"}
@@ -40,8 +40,15 @@ export function TelegramAccess({apiUrl,onChange}:{apiUrl:string;onChange:()=>voi
     } catch {await load();setError("Не удалось подтвердить действие. Проверьте текущее состояние.")}
     finally {setBusy(false)}
   }
+  const history=watch?.history?.length?<details>
+    <summary>Последняя остановка · {new Date(watch.history[watch.history.length-1].at*1000).toLocaleString("ru-RU",{timeZone:"Europe/Moscow"})} МСК</summary>
+    <ul>{watch.history.slice().reverse().map(e=><li key={e.at+"-"+e.failures}>
+      {new Date(e.at*1000).toLocaleString("ru-RU",{timeZone:"Europe/Moscow"})} МСК · сбоев за 15 минут · {e.failures}
+    </li>)}</ul>
+  </details>:null
   if(watch?.blocked)return <div className="space-y-2" role="status">
     <strong>Автоматический запуск остановлен</strong>
+    {history}
     <p>Три сбоя за 15 минут. Проверьте настройки и прокси перед перезапуском.</p>
     {watch.restarting?<p>Ожидаем ответа наблюдателя</p>:restart===undefined?
       <Button onClick={()=>setRestart(watch.revision)}>Разрешить запуск</Button>:
@@ -61,6 +68,7 @@ export function TelegramAccess({apiUrl,onChange}:{apiUrl:string;onChange:()=>voi
     ...(auth.mode==="pending"&&!expired?["approve"]:[]),
     ...(["approved","testing"].includes(auth.mode)?["test"]:[]),"reset","block"]
   return <div className="grid gap-3">
+    {history}
     <strong>{expired?"Срок подтверждения истёк":modes[auth.mode]}</strong>
     <p>Владелец · {auth.owner} · Бот · {auth.bot}</p>
     <p>{new Date(auth.at).toLocaleString("ru-RU",{timeZone:"Europe/Moscow"})} МСК</p>

@@ -5,13 +5,14 @@ import subprocess
 import sys
 import time
 from pathlib import Path
+from .health import healthy
 
 
 def retry_allowed(times, now):
     return len([t for t in times if now-t<900])<3
 
 
-async def report(state,attempts,blocked):
+async def report(state,attempts,blocked,events):
     from .access import config
     from .api import Internal
     cfg=config()
@@ -19,17 +20,22 @@ async def report(state,attempts,blocked):
     try:
         path=state/"received"
         last=int(path.stat().st_mtime*1000) if path.exists() else None
-        return await client.call("heartbeat",blocked=blocked,failures=len(attempts),received=last)
+        return await client.call("heartbeat",blocked=blocked,failures=len(attempts),received=last,events=events,invalidToken=(state/'invalid-token').exists())
     finally:
         await client.client.close()
 
 
 def sync(state,attempts,blocked):
     try:
-        result=asyncio.run(report(state,attempts,blocked))
+        pending=state/"events.jsonl"
+        lines=pending.read_text().splitlines() if pending.exists() else []
+        events=[json.loads(line) for line in lines[:50]]
+        result=asyncio.run(report(state,attempts,blocked,events))
         (state/"api-ok").touch()
-        if (state/"events.jsonl").exists():
-            (state/"events.jsonl").write_text("")
+        if events and result.get("recorded")==len(events):
+            temporary=pending.with_suffix(".tmp")
+            temporary.write_text("".join(line+"\n" for line in lines[50:]))
+            temporary.replace(pending)
         return result.get("restart")
     except Exception:
         return None
@@ -56,13 +62,17 @@ def supervise():
             (state/name).unlink(missing_ok=True)
         pulse.touch()
         last_report=0
-        started=time.time()
+        healthy_since=None
         worker=subprocess.Popen([sys.executable,"-m","bot"],pass_fds=(lock.fileno(),))
         try:
             while worker.poll() is None:
                 now=time.time()
                 if now-last_report>30:
-                    if attempts and now-started>=1800:
+                    if healthy(state,now):
+                        healthy_since=healthy_since or now
+                    else:
+                        healthy_since=None
+                    if attempts and healthy_since and now-healthy_since>=1800:
                         attempts=[]
                         file.write_text("[]")
                     sync(state,attempts,False)

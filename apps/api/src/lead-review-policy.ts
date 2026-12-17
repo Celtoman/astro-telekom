@@ -59,5 +59,5 @@ export async function reviewPolicy(tx: Prisma.TransactionClient, lead: Row, now:
     else if (refresh.length && commands.some(c=>approvals.includes(c))) commands = ['refresh_checks','finish'];
   }
   return {commands,refresh,later,identical,reopened,
-    changes:events.slice(0,3).map(({type,outcome,createdAt})=>({type,outcome,createdAt}))};
+    changeCount:events.length,changes:events.slice(0,3).map(({type,outcome,createdAt})=>({type,outcome,createdAt}))};
 }

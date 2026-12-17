@@ -1,5 +1,5 @@
 import asyncio
-import secrets
+from .parts import group, split_message
 from pathlib import Path
 from datetime import datetime
 from aiogram import Bot
@@ -16,33 +16,37 @@ def telegram(cfg):
 
 
 async def present(bot, owner, text, markup, message_id=None, silent=True):
-    # Plain text deliberately leaves imported questions and URLs uninterpreted.
-    parts=[]
-    current=""
-    for line in text.splitlines(keepends=True):
-        while line:
-            free=2000-len(current)
-            current+=line[:free]
-            line=line[free:]
-            if len(current)==2000:
-                parts.append(current)
-                current=""
-    if current.strip():
-        parts.append(current)
-    opts=dict(chat_id=owner,reply_markup=markup,disable_web_page_preview=True)
-    if message_id:
+    parts=list(split_message(text))
+    ids=group(owner,message_id)
+    for i,(piece,entities) in enumerate(parts):
+        opts=dict(chat_id=owner,reply_markup=markup if i==len(parts)-1 else None,
+                  text=piece,disable_web_page_preview=True)
+        if entities:
+            opts["entities"]=entities
+        for plain in (False,True):
+            try:
+                if i<len(ids):
+                    await bot.edit_message_text(message_id=ids[i],**opts)
+                else:
+                    sent=await bot.send_message(disable_notification=silent or i>0,**opts)
+                    ids.append(sent.message_id)
+                    if len(ids)>1:
+                        group(owner,ids[0],ids)
+                break
+            except TelegramBadRequest as exc:
+                if "message is not modified" in str(exc):
+                    break
+                if plain or not opts.pop("entities",None):
+                    raise
+    for extra in ids[len(parts):]:
         try:
-            await bot.edit_message_text(text=parts[0],message_id=message_id,**opts)
+            await bot.edit_message_text(chat_id=owner,message_id=extra,text="См. обновлённую карточку выше.",reply_markup=None)
         except TelegramBadRequest as exc:
-            if "message is not modified" not in str(exc):
+            if "not found" not in str(exc) and "not modified" not in str(exc):
                 raise
-    else:
-        sent=await bot.send_message(text=parts[0],disable_notification=silent,**opts)
-        message_id=sent.message_id
-    for part in parts[1:]:
-        await asyncio.sleep(1)
-        await bot.send_message(owner,part,disable_notification=True,disable_web_page_preview=True)
-    return message_id
+    if len(ids)>1:
+        group(owner,ids[0],ids[:len(parts)])
+    return ids[0]
 
 
 async def deliver(bot,cfg,api,view,state):
@@ -60,33 +64,60 @@ async def deliver(bot,cfg,api,view,state):
     if row.get("externalStatus")=="created_duplicate":
         category="duplicate"
     audible=prefs.get("sounds",{}).get(category,category not in ("duplicate","blocked"))
+    if item.get("waitingIncident"):
+        row["commands"]=[]
+        row["waitingIncident"]=item["waitingIncident"]
     try:
-        msg=await present(bot,cfg.owner,card(row),view.actions(row),item.get("messageId"),
-                          bool(item.get("silent")) or night or not prefs["sound"] or not audible)
-    except TelegramBadRequest as exc:
-        if "message to edit not found" in str(exc) and row["outcome"] in ("review","reconcile"):
+        try:
+            msg=await present(bot,cfg.owner,card(row),view.actions(row),item.get("messageId"),
+                              bool(item.get("silent")) or night or not prefs["sound"] or not audible)
+        except TelegramBadRequest as exc:
+            if "message to edit not found" not in str(exc):
+                raise
+            if row["outcome"] not in ("review","reconcile"):
+                await api.call("ack",generation=generation,messageId=item["messageId"],**ack)
+                return
             msg=await present(bot,cfg.owner,card(row),view.actions(row))
-        else:
-            await api.call("ack",generation=generation,failure=True,format=True,**ack)
-            return
+    except TelegramBadRequest:
+        result=await api.call("ack",generation=generation,failure=True,format=True,**ack)
+        if result.get("exhausted"):
+            await bot.send_message(chat_id=cfg.owner,text="Карточку не удалось показать. Проверьте журнал заявок в админке.")
+        return
+    except TelegramRetryAfter as exc:
+        await api.call("ack",generation=generation,defer=max(1,int(exc.retry_after)),**ack)
+        raise
     except (TelegramNetworkError, TelegramServerError):
         await api.call("ack",generation=generation,failure=True,**ack)
         raise
     await api.call("ack",generation=generation,messageId=msg,**ack)
 
 
+async def sleep_alive(heartbeat,seconds):
+    for _ in range(max(1,int(seconds))):
+        heartbeat.touch()
+        await asyncio.sleep(1)
+
+
 async def loop(bot,cfg,api,view,heartbeat:Path):
     tested=None
     failures=0
     offline=False
+    blocked=heartbeat.parent/"owner-blocked"
     wait=2
     while True:
         heartbeat.touch()
         try:
+            if blocked.exists():
+                if view.binding is None or blocked.read_text()==view.binding:
+                    state=await api.call("status")
+                    view.bind(state)
+                    if blocked.exists() and blocked.read_text()==view.binding:
+                        await sleep_alive(heartbeat,5)
+                        continue
+                blocked.unlink(missing_ok=True)
             if offline:
                 await bot.get_me()
-                view.reset()
-                view.session=secrets.token_hex(16)
+                view.rotate()
                 offline=False
                 failures=0
             state=await api.call("status")
@@ -97,24 +128,37 @@ async def loop(bot,cfg,api,view,heartbeat:Path):
             elif state["mode"]=="verified":
                 if not view.checked_connection:
                     await view.recovery()
+                if view.api_down and view.last_api:
+                    await view.restore_api()
                 await deliver(bot,cfg,api,view,state)
                 await view.remind()
             failures=0
             wait=2
-        except (Refused,Unavailable):
+        except Unavailable:
+            if not view.api_down:
+                view.rotate()
+            view.api_down=True
+            wait=10
+        except Refused:
             wait=10
         except TelegramRetryAfter as exc:
             wait=max(1,exc.retry_after)
-        except (TelegramUnauthorizedError, TelegramForbiddenError):
+        except (TelegramUnauthorizedError, TelegramForbiddenError) as exc:
+            forbidden=isinstance(exc,TelegramForbiddenError)
+            if forbidden:
+                blocked.write_text(view.binding or "")
+            else:
+                offline=True
+            view.checked_connection=False
             try:
-                await api.call("transportDown",generation=view.binding)
+                await api.call("transportDown",generation=view.binding,filter="owner" if forbidden else "token")
             except (Refused,Unavailable):
                 pass
-            return
+            wait=5 if forbidden else 300
         except (TelegramNetworkError, TelegramServerError):
             failures+=1
             if offline:
-                wait=[30,60,120,300][min(failures-2,3)]
+                wait=[30,60,120,300][min(max(failures-2,0),3)]
                 for _ in range(wait):
                     heartbeat.touch()
                     await asyncio.sleep(1)
@@ -135,6 +179,4 @@ async def loop(bot,cfg,api,view,heartbeat:Path):
                         pass
         except Exception:
             wait=10
-        for _ in range(wait):
-            heartbeat.touch()
-            await asyncio.sleep(1)
+        await sleep_alive(heartbeat,wait)

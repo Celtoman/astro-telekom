@@ -1,3 +1,4 @@
+import { flushNotices, syncNotice, noticeEvent } from './incident-notices';
 import { activeDelivery, readDeliveryBoundary, telegramDeliveryKey } from './telegram-delivery';
 import { transferSummary } from './lead-journal';
 import { leadReference } from './lead-reference';
@@ -25,8 +26,12 @@ async function updateSignal(tx:Tx,key:string,next:Signal) {
   const critical=['critical','empty'].includes(next.level);
   if(critical||next.level==='warning'||next.level==='low') {
     const current=await tx.integrationIncident.findFirst({where:{direction:key,closedAt:null}});
-    if(!current) await tx.integrationIncident.create({data:{direction:key,level:next.level}});
-    else if(current.level!==next.level) await tx.integrationIncident.update({where:{id:current.id},data:{level:next.level}});
+    const incident=current??await tx.integrationIncident.create({data:{direction:key,level:next.level}});
+    if(current && current.level!==next.level){
+      await tx.integrationIncident.update({where:{id:current.id},data:{level:next.level}});
+      await noticeEvent(tx,current.id,next.level);
+    }
+    if(critical)await syncNotice(tx,incident,next.errorClass);
   } else if(next.level==='restored'){
     await tx.integrationIncident.updateMany({where:{direction:key,closedAt:null},data:{level:'warning'}});
   } else {
@@ -74,7 +79,10 @@ export class IntegrationMonitor {
       const next=poll?advanceStatistics(old,ok,now,immediate):advanceMethod(old,key,ok,now,immediate,errorClass);
       const limitedUntil=Math.max(until,old?.limitedUntil??0);
       if(limitedUntil>now) next.limitedUntil=next.until=limitedUntil;
-      if(!ok && direction==='telegram' && next.level==='critical') next.until=now+30000;
+      if(!ok && direction==='telegram' && next.level==='critical'){
+        next.until=now+30000;
+        if(!next.errorClass)next.errorClass='partial';
+      }
       if(!ok && (['coverage','contract','phone'].includes(direction)||direction.startsWith('profile:')) && next.level==='critical') {
         const n=old?.probes??0;
         next.probes=n+1;
@@ -86,12 +94,21 @@ export class IntegrationMonitor {
         else next.recovery=0;
       }
       await updateSignal(tx,direction,next);
+      if(!ok&&['delivery','telegram','phone','contract','coverage'].includes(direction)){
+        const incident=await tx.integrationIncident.findFirst({where:{direction,closedAt:null}});
+        const lead=await tx.lead.findUnique({where:{id:session},select:{number:true}});
+        if(incident && lead){
+          const key='incident:'+incident.id+':lead:'+lead.number;
+          await tx.integrationState.upsert({where:{key},create:{key,data:{at:now,number:lead.number,event:'affected'}},update:{}});
+        }
+      }
       if(ok && ['coverage','delivery'].includes(direction)) {
         await lock(tx,'tarifnik');
         const prev=await read(tx,'tarifnik');
         await updateSignal(tx,'tarifnik',{...connectionState(prev,true,true),actual:now,lastSuccess:now,checked:prev?.checked});
       }
     });
+    if(!ok && (immediate||direction==="telegram"))void this.dispatchMail();
   }
   async coverageLimit() {
     const until=(await read(this.db,'coverage'))?.limitedUntil;
@@ -253,7 +270,7 @@ export class IntegrationMonitor {
       await this.db.integrationDaily.upsert({where:{day:yesterday},create:{day:yesterday,...data},update:data});
     }
   }
-  async heartbeat(blocked:boolean,failures:number,received:number|null){
+  async heartbeat(blocked:boolean,failures:number,received:number|null,invalidToken=false){
     const checked=Date.now();
     await this.db.$transaction(async tx=>{
       await lock(tx,'telegram-process');
@@ -261,31 +278,38 @@ export class IntegrationMonitor {
       const lastSuccess=received??old?.lastSuccess;
       const since=lastSuccess??old?.until??checked;
       const age=checked-since;
-      const level=blocked||age>300000?'critical':age>120000?'warning':lastSuccess?'ok':'starting';
-      await updateSignal(tx,'telegram-process',{level,failures,checked,lastSuccess,until:lastSuccess?undefined:since});
+      const level=blocked||invalidToken||age>300000?'critical':age>120000?'warning':lastSuccess?'ok':'starting';
+      await updateSignal(tx,'telegram-process',{level,failures,checked,lastSuccess,until:lastSuccess?undefined:since,errorClass:blocked?'stopped':invalidToken?'token':undefined});
     });
+  }
+  async cardFailures(generation:string){
+    await this.db.$transaction(async tx=>{
+      await lock(tx,'telegram-card');
+      const failures=await tx.telegramCard.count({where:{generation,attempt:{gte:4}}});
+      await updateSignal(tx,'telegram-card',{level:failures?'critical':'ok',failures,checked:Date.now(),errorClass:'exhausted'});
+    });
+    if(this.mail)void this.dispatchMail();
+  }
+  async dispatchMail(){
+    await flushNotices(this.db,this.mail).catch(()=>undefined);
   }
   async mailFallback(){
-    if(process.env.TELEGRAM_TECHNICAL_EMAIL_ENABLED!=='true') return;
-    const state=await read(this.db,'telegram-process');
-    if(state?.checked && state.checked<Date.now()-300000 && state.level!=='critical'){
-      await updateSignal(this.db,'telegram-process',{...state,level:'critical'});
-    }
-    const incident=await this.db.integrationIncident.findFirst({
-      where:{direction:{in:['telegram-process','telegram']},closedAt:null,level:'critical'},orderBy:{openedAt:'asc'},
+    await this.db.$transaction(async tx=>{
+      await lock(tx,'telegram-process');
+      const state=await read(tx,'telegram-process');
+      if(state?.checked && state.checked<Date.now()-300000 && state.level!=='critical')
+        await updateSignal(tx,'telegram-process',{...state,level:'critical'});
     });
-    if(!incident)return;
-    const key='telegram:notice';
-    const sent=await this.db.integrationState.findUnique({where:{key}});
-    if((sent?.data as {id?:string}|null)?.id===incident.id)return;
-    await this.mail.notifyBotIncident(incident.id);
-    await put(this.db,key,{id:incident.id});
+    await this.dispatchMail();
   }
   async scheduled(){
-    await this.mailFallback();
+    const notices=this.mailFallback().catch(()=>undefined);
+    const results=await Promise.all([this.run('tarifnik',false),this.run('dadata',false)]);
+    await notices;
     const cutoff=new Date(Date.now()-365*day);
     await Promise.all([this.db.telegramCard.deleteMany({where:{updatedAt:{lt:cutoff}}}),this.db.integrationUsage.deleteMany({where:{at:{lt:cutoff}}}),
       this.db.integrationIncident.deleteMany({where:{closedAt:{lt:cutoff}}})]);
-    return Promise.all([this.run('tarifnik',false),this.run('dadata',false)]);
+    await this.db.integrationState.deleteMany({where:{key:{startsWith:'incident:'},updatedAt:{lt:cutoff}}});
+    return results;
   }
 }

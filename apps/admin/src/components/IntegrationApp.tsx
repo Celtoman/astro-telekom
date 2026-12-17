@@ -38,10 +38,10 @@ const tabKeys:Record<string,string>={"Обзор":"overview","Очередь":"q
 const eventLabels:Record<string,string>={RECEIPT_CONFLICT:"Расхождение подтверждений",LATE_API_RECEIPT:"Позднее подтверждение",DELIVERY_RECONCILIATION:"Сверка передачи",QUEUE_AGE:"Повторная проверка"}
 const eventTitle=(e:Overview["events"][number])=>eventLabels[e.type]||(e.type==="CHANNEL"?(e.outcome==="PAUSED"?"Передача приостановлена":"Передача возобновлена"):e.outcome==="accepted"?"Заявка принята":"Передача не подтверждена")
 const journal=(reference:string)=>"/leads?scope=queue&reference="+encodeURIComponent(reference)
-const names:Record<string,string>={tarifnik:"Тарифник",dadata:"DaData",telegram:"Telegram","receipt-conflict":"Расхождение подтверждений","phone-unverified":"Номер требует проверки","telegram-process":"Процесс и приём команд",metrika:"Яндекс Метрика",
+const names:Record<string,string>={tarifnik:"Тарифник",dadata:"DaData",telegram:"Telegram","receipt-conflict":"Расхождение подтверждений","phone-unverified":"Номер требует проверки","telegram-card":"Доставка отдельных карточек","telegram-process":"Процесс и приём команд",metrika:"Яндекс Метрика",
   suggest:"Подсказки адреса",phone:"Проверка телефона",balance:"Баланс",statistics:"Статистика",funds:"Остаток и лимиты",
   coverage:"Покрытие",contract:"Договор",delivery:"Передача заявок"}
-const methods:Record<string,string[]>={tarifnik:["tarifnik","coverage","contract","delivery"],dadata:["suggest","phone","statistics","balance","funds"],telegram:["telegram-process","telegram"]}
+const methods:Record<string,string[]>={tarifnik:["tarifnik","coverage","contract","delivery"],dadata:["suggest","phone","statistics","balance","funds"],telegram:["telegram-process","telegram","telegram-card"]}
 const labels:Record<string,string>={ok:"Работает",critical:"Недоступно",warning:"Требует внимания",empty:"Лимит исчерпан",
   low:"Низкий запас",restored:"Соединение восстановлено. Ждём реального обращения",connected:"Соединение установлено",
   stale:"Нет свежих данных",paused:"Приостановлено",config:"Проверьте настройки",recovering:"Восстанавливается",open:"Передача разрешена"}

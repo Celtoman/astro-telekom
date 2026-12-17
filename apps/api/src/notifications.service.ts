@@ -166,15 +166,23 @@ export class NotificationsService {
     }
   }
 
-  async notifyBotIncident(incidentId: string) {
+  async notifyBotIncident(incidentId: string,direction='telegram',restored=false,minutes=0,reason?:string) {
     const recipient = process.env.LEADS_EMAIL;
     const token = process.env.RESEND_API_KEY;
     const webhook = process.env.LEADS_EMAIL_WEBHOOK_URL;
     if (!recipient || (!token && !webhook)) throw new Error('Technical mail is not configured');
-    const url = new URL('/integrations/telegram', process.env.ADMIN_URL || 'http://localhost:3001');
+    const telegram=direction.startsWith('telegram');
+    const service=telegram?'Telegram':'Тарифник';
+    const url=new URL('/integrations/'+(telegram?'telegram':'tarifnik'),process.env.ADMIN_URL||'http://localhost:3001');
+    const labels:Record<string,string>={'telegram-card':'Очередь карточек','telegram-process':'Получение команд',
+      telegram:'Отправка уведомлений',delivery:'Передача заявок',coverage:'Проверка адреса',tarifnik:'Связь с Тарифником'};
+    const reasons:Record<string,string>={token:'Проверьте токен.',config:'Проверьте ключ и кампанию.',
+      stopped:'Исчерпан лимит перезапусков.',owner:'После разблокировки отправьте /start.',
+      exhausted:'Исчерпаны попытки доставки карточки.',partial:'Несколько сообщений не доставлены.'};
     const message = {
-      subject: 'Требуется проверка уведомлений Дом.ру',
-      text: 'Telegram недоступен. Проверьте очередь и связь в админке. ' + url.href,
+      subject: service+' · '+(restored?'Работа восстановлена':'Требуется проверка')+' · Дом.ру',
+      text: [labels[direction]||service,restored?'Работа восстановлена.':'Сбой.',
+        'Длительность, мин · '+minutes,restored?'':reasons[reason??''],url.href].filter(Boolean).join('\n'),
     };
     const response = await this.send(token ? 'https://api.resend.com/emails' : webhook!,
       token ? 'resend' : 'webhook', {
