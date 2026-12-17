@@ -39,6 +39,8 @@
 | TD-303 | [#789](https://github.com/Celtoman/astro-telekom/issues/789) 🟢 | P2. В карточках Telegram закреплён прежний домен |
 | TD-304 | [#790](https://github.com/Celtoman/astro-telekom/issues/790) 🟢 | P2. Разграничить настройки интеграций по ролям перед ротацией |
 | TD-305 | [#791](https://github.com/Celtoman/astro-telekom/issues/791) 🟢 | P2. Незаметный фокус при отсутствии согласия |
+| TD-306 | [#792](https://github.com/Celtoman/astro-telekom/issues/792) 🟢 | P2. Каталог подстановок теряет показатели города и графики |
+| TD-307 | [#793](https://github.com/Celtoman/astro-telekom/issues/793) 🟢 | P2. Телефоны 8-800 сохраняют +7 в описании и Open Graph при подстановке |
 
 ## Сверка с GitHub 17 декабря 2026 года
 
