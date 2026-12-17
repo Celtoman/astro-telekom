@@ -78,3 +78,32 @@ test('Fastify bounds public JSON and authenticates large administrative bodies b
     await app.close();
   }
 });
+
+test('bot HTTP uses its own key before parsing and again at the actual controller', async t => {
+  const { TelegramController, TelegramService } = require('../apps/api/dist/telegram.controller.js');
+  const old = process.env;
+  process.env = { ...old, TELEGRAM_INTERNAL_KEY: 't'.repeat(40), ADMIN_API_TOKEN: 'a'.repeat(40) };
+  t.after(() => { process.env = old; });
+  class Fixture {}
+  Module({
+    controllers: [TelegramController],
+    providers: [AdminTokenGuard, { provide: AuthService, useValue: {} },
+      { provide: TelegramService, useValue: { handle: action => ({ action }) } }],
+  })(Fixture);
+  const adapter = new FastifyAdapter({ bodyLimit: PUBLIC_BODY_LIMIT });
+  const app = await NestFactory.create(Fixture, adapter, { logger: false });
+  try {
+    configureRequestBodyLimits(adapter, app.get(AdminTokenGuard));
+    app.setGlobalPrefix('api/v1');
+    await app.init();
+    await app.listen(0, '127.0.0.1');
+    const url = (await app.getUrl()) + '/api/v1/internal/bot/heartbeat';
+    const send = (headers, body) => fetch(url, { method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body });
+    for (const h of [{}, { 'x-admin-token': process.env.ADMIN_API_TOKEN }, { 'x-telegram-key': 'wrong' }]) {
+      assert.equal((await send(h, 'invalid')).status, 401);
+    }
+    const ok = await send({ 'x-telegram-key': process.env.TELEGRAM_INTERNAL_KEY }, '{}');
+    assert.equal(ok.status, 201);
+    assert.deepEqual(await ok.json(), { action: 'heartbeat' });
+  } finally { await app.close(); }
+});

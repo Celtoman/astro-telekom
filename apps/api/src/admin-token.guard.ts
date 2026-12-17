@@ -15,7 +15,7 @@ const MACHINE_ONLY = Symbol('machine-only');
 export const MachineOnly = () => SetMetadata(MACHINE_ONLY, true);
 
 interface AdminRequest {
-  headers: { authorization?: string; 'x-admin-token'?: string | string[] };
+  headers: { authorization?: string; 'x-admin-token'?: string | string[]; 'x-telegram-key'?: string | string[] };
   cookies?: Record<string, string | undefined>;
   user?: AuthUser;
 }
@@ -29,16 +29,20 @@ export class AdminTokenGuard implements CanActivate {
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
     if (Reflect.getMetadata(TELEGRAM_ONLY, context.getClass()) === true) {
-      const expected = process.env.TELEGRAM_INTERNAL_KEY;
-      const supplied = context.switchToHttp().getRequest().headers['x-telegram-key'];
-      if (!expected || expected.length < 32 || expected === process.env.ADMIN_API_TOKEN ||
-          typeof supplied !== 'string' || Buffer.byteLength(expected) !== Buffer.byteLength(supplied) ||
-          !timingSafeEqual(Buffer.from(expected), Buffer.from(supplied))) throw new UnauthorizedException();
-      return true;
+      return this.authenticateTelegram(context.switchToHttp().getRequest<AdminRequest>());
     }
     const machineOnly = Reflect.getMetadata(MACHINE_ONLY, context.getHandler()) === true
       || Reflect.getMetadata(MACHINE_ONLY, context.getClass()) === true;
     return this.authenticate(context.switchToHttp().getRequest<AdminRequest>(), machineOnly);
+  }
+
+  authenticateTelegram(request: AdminRequest) {
+    const expected = process.env.TELEGRAM_INTERNAL_KEY;
+    const supplied = request.headers['x-telegram-key'];
+    if (!expected || expected.length < 32 || expected === process.env.ADMIN_API_TOKEN ||
+        typeof supplied !== 'string' || Buffer.byteLength(expected) !== Buffer.byteLength(supplied) ||
+        !timingSafeEqual(Buffer.from(expected), Buffer.from(supplied))) throw new UnauthorizedException();
+    return true;
   }
 
   async authenticate(request: AdminRequest, machineOnly: boolean): Promise<boolean> {

@@ -7,6 +7,18 @@ on:
     branches: [master]
 
 jobs:
+  telegram:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - run: docker build -t domru-bot:ci services/telegram-bot
+      - run: docker run --rm --network none domru-bot:ci python -m pip check
+      - run: |
+          docker run --rm --network none -v "$PWD/services/telegram-bot/tests:/app/tests:ro" domru-bot:ci \
+            python -c "import unittest,sys; s=unittest.defaultTestLoader.discover('tests'); sys.exit(not (s.countTestCases() and unittest.TextTestRunner(verbosity=2).run(s).wasSuccessful()))"
+
   check:
     runs-on: ubuntu-latest
     steps:

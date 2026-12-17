@@ -10,6 +10,8 @@ coverage
 .local-media
 **/.local-media
 *.log
+**/__pycache__
+**/.venv
 .env
 .env.*
 !.env.example

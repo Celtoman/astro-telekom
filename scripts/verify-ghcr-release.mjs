@@ -7,13 +7,16 @@ import { dirname, join, resolve } from 'node:path';
 const repository = 'Celtoman/astro-telekom';
 const workflow = '.github/workflows/ghcr-release.yml';
 const predicateType = 'https://github.com/Celtoman/astro-telekom/attestation/ghcr-image/v1';
-const imageRoles = { migrate: 'migration', api: 'api', worker: 'worker', web: 'web', admin: 'admin' };
+const legacyRoles = { migrate: 'migration', api: 'api', worker: 'worker', web: 'web', admin: 'admin' };
 const apiServices = ['bootstrap-seed', 'serving-projection-warmer'];
 const shaPattern = /^[a-f0-9]{40}$/;
 const digestPattern = /^[a-f0-9]{64}$/;
 
 export function verifyGhcrRelease({ manifest, compose, directory }, execute = execFileSync) {
   const { source, images, composeSha256, imageBuildRun } = manifest;
+  // Absence of the format field is reserved for signed five-image rollbacks.
+  assert.ok(manifest.format === undefined || manifest.format === 2, 'Unsupported release format');
+  const imageRoles = manifest.format === 2 ? { ...legacyRoles, 'telegram-bot': 'bot' } : legacyRoles;
   const runId = String(imageBuildRun ?? '');
   const normalizedCompose = compose.replace(/\r\n/g, '\n');
   assert.match(source, shaPattern, 'release.json must contain the full built source SHA');

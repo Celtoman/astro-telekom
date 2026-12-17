@@ -50,7 +50,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        role: [migration, api, worker, web, admin]
+        role: [migration, api, worker, web, admin, bot]
     env:
       IMAGE_ROLE: ${{ matrix.role }}
       SOURCE_SHA: ${{ needs.verify-source.outputs.sha }}
@@ -66,11 +66,13 @@ jobs:
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
           test "$(git rev-parse HEAD^{tree})" = "$SOURCE_TREE"
+          context=.
           target=()
           args=()
           case "$IMAGE_ROLE" in
             migration) dockerfile=apps/api/Dockerfile; target=(--target migration) ;;
             api) dockerfile=apps/api/Dockerfile; target=(--target runtime) ;;
+            bot) context=services/telegram-bot; dockerfile=services/telegram-bot/Dockerfile ;;
             worker) dockerfile=services/worker/Dockerfile ;;
             web) dockerfile=apps/web/Dockerfile; target=(--target publication-runtime) ;;
             admin) dockerfile=apps/admin/Dockerfile; args=(--build-arg PUBLIC_API_URL=https://admin.tv-internet-dom.ru/api/v1 --build-arg PUBLIC_PROVIDER_ID= --build-arg PUBLIC_SITE_ID=) ;;
@@ -82,7 +84,7 @@ jobs:
             --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" \
             --label "org.opencontainers.image.revision=$SOURCE_SHA" \
             --tag "astro-telekom-release:$IMAGE_ROLE" \
-            --output "type=docker,dest=$RUNNER_TEMP/image.tar" .
+            --output "type=docker,dest=$RUNNER_TEMP/image.tar" "$context"
       - name: Encrypt the image archive for the publishing environment
         shell: bash
         env:
@@ -115,7 +117,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        role: [migration, api, worker, web, admin]
+        role: [migration, api, worker, web, admin, bot]
     env:
       IMAGE_ROLE: ${{ matrix.role }}
       SOURCE_SHA: ${{ needs.verify-source.outputs.sha }}
@@ -186,7 +188,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        role: [migration, api, worker, web, admin]
+        role: [migration, api, worker, web, admin, bot]
     env:
       IMAGE_ROLE: ${{ matrix.role }}
       SOURCE_SHA: ${{ needs.verify-source.outputs.sha }}

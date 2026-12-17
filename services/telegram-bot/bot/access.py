@@ -1,5 +1,7 @@
 from dataclasses import dataclass
+import json
 from os import environ
+from pathlib import Path
 from urllib.parse import urlsplit
 
 
@@ -13,11 +15,14 @@ class Config:
 
 
 def config():
-    owner = environ.get("TELEGRAM_OWNER_ID", "")
-    token = environ.get("TELEGRAM_BOT_TOKEN", "").strip()
-    key = environ.get("TELEGRAM_INTERNAL_KEY", "")
+    private = environ
+    if environ.get("BOT_CONFIG_FILE"):
+        private = json.loads(Path(environ["BOT_CONFIG_FILE"]).read_text(encoding="utf-8"))
+    owner = private.get("TELEGRAM_OWNER_ID", "")
+    token = private.get("TELEGRAM_BOT_TOKEN", "").strip()
+    key = private.get("TELEGRAM_INTERNAL_KEY", "")
     api = environ.get("BOT_API_URL", "http://api:3000/api/v1").rstrip("/")
-    proxy = environ.get("TELEGRAM_PROXY_URL", "")
+    proxy = private.get("TELEGRAM_PROXY_URL", "")
     try:
         parts = urlsplit(proxy)
         safe = (parts.scheme in ("socks5", "http") and parts.hostname and parts.port

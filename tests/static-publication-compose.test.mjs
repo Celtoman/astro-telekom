@@ -14,7 +14,7 @@ test('Coolify Compose after metadata removal pins static CMS, preserves its volu
     // Docker. Standard Compose rejects this provider-specific metadata.
     const payload = join(root, 'compose.yml');
     await writeFile(payload, source.replace(/^    exclude_from_hc: true\r?\n/gm, '')
-      .replace(/context: \./g, `context: ${JSON.stringify(resolve('.').replaceAll('\\', '/'))}`));
+      .replace(/context: (\.\S*)/g, (_, dir) => `context: ${JSON.stringify(resolve(dir).replaceAll('\\', '/'))}`));
     const env = { ...process.env };
     for (const match of source.matchAll(/\$\{([A-Z_]+):\?/g)) env[match[1]] = 'fixture';
     Object.assign(env, { ENV_FILE: path, PUBLIC_DOMAIN: 'public.example.test', ADMIN_DOMAIN: 'admin.example.test', RUN_BOOTSTRAP_SEED: 'false',
@@ -24,6 +24,19 @@ test('Coolify Compose after metadata removal pins static CMS, preserves its volu
     const result = spawnSync('docker', ['compose', '--env-file', path, '-f', payload, 'config', '--format', 'json'], { env, encoding: 'utf8', windowsHide: true });
     assert.equal(result.status, 0, result.stderr);
     const configuration = JSON.parse(result.stdout); const services = configuration.services;
+    const bot = services['telegram-bot'];
+    assert.deepEqual(bot.command.slice(0, 2), ['/usr/bin/env', '-i']);
+    assert.ok(bot.command.includes('BOT_CONFIG_FILE=/run/telegram/bot.json'));
+    assert.equal(bot.environment?.ADMIN_API_TOKEN, undefined);
+    assert.equal(bot.ports, undefined);
+    assert.equal(bot.depends_on.api.condition, 'service_healthy');
+    assert.equal(bot.volumes.find(v => v.target === '/state').source, 'telegram_state');
+    assert.deepEqual(bot.healthcheck.test.slice(-3), ['python', '-m', 'bot.health']);
+    for (const name of ['api', 'telegram-bot']) {
+      const mount = services[name].volumes.find(v => v.target === '/run/telegram');
+      assert.ok(mount.read_only);
+      assert.ok(mount.source.endsWith('/telegram/' + (name === 'api' ? 'api' : 'bot')));
+    }
     for (const name of ['api', 'worker']) {
       assert.equal(services[name].environment.REBUILD_PROVIDER, 'static');
       assert.equal(services[name].environment.STATIC_PUBLICATION_URL, 'http://web:8081');

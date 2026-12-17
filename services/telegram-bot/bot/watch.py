@@ -27,6 +27,7 @@ async def report(state,attempts,blocked):
 def sync(state,attempts,blocked):
     try:
         result=asyncio.run(report(state,attempts,blocked))
+        (state/"api-ok").touch()
         if (state/"events.jsonl").exists():
             (state/"events.jsonl").write_text("")
         return result.get("restart")
@@ -37,6 +38,10 @@ def sync(state,attempts,blocked):
 def supervise():
     state=Path(os.environ.get("BOT_STATE_DIR","/state"))
     state.mkdir(parents=True,exist_ok=True)
+    # Keep one consumer during container replacement, even if the old process is draining.
+    import fcntl
+    lock=(state/"polling.lock").open("a")
+    fcntl.flock(lock,fcntl.LOCK_EX)
     file=state/"restarts.json"
     pulse=state/"heartbeat"
     while True:
@@ -47,10 +52,12 @@ def supervise():
                 continue
             attempts=[]
             file.write_text("[]")
+        for name in ("received","api-ok"):
+            (state/name).unlink(missing_ok=True)
         pulse.touch()
         last_report=0
         started=time.time()
-        worker=subprocess.Popen([sys.executable,"-m","bot"])
+        worker=subprocess.Popen([sys.executable,"-m","bot"],pass_fds=(lock.fileno(),))
         try:
             while worker.poll() is None:
                 now=time.time()

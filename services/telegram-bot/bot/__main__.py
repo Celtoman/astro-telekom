@@ -599,10 +599,11 @@ class View:
 def handlers(view):
     router=Router()
     owner=view.cfg.owner
+    started=int(time.time())
 
     @router.message()
     async def message(event:Message):
-        if not allowed(event,owner):
+        if not allowed(event,owner) or event.date.timestamp()<started:
             return
         try:
             text=(event.text or "").strip()
@@ -707,6 +708,8 @@ async def run():
         return result
     async with bot:
         me=await bot.get_me()
+        if (await bot.get_webhook_info()).url:
+            raise RuntimeError("Webhook active")
         api=Internal(cfg,me.id)
         view=View(bot,cfg,api)
         dp=Dispatcher()

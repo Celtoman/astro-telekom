@@ -12,15 +12,16 @@ const workflow = '.github/workflows/ghcr-release.yml';
 const predicateType = 'https://github.com/Celtoman/astro-telekom/attestation/ghcr-image/v1';
 const roles = { migrate: 'migration', api: 'api', worker: 'worker', web: 'web', admin: 'admin' };
 
-function release() {
-  const images = Object.fromEntries(Object.entries(roles).map(([service, role], index) =>
+function release(format) {
+  const rolesForRelease = format === 2 ? { ...roles, 'telegram-bot': 'bot' } : roles;
+  const images = Object.fromEntries(Object.entries(rolesForRelease).map(([service, role], index) =>
     [service, `ghcr.io/celtoman/astro-telekom-release-${role}@sha256:${String(index).repeat(64)}`]));
   images['bootstrap-seed'] = images.api;
   images['serving-projection-warmer'] = images.api;
   images.postgres = `postgres@sha256:${'d'.repeat(64)}`;
   images.redis = `redis@sha256:${'e'.repeat(64)}`;
   const compose = `services:\r\n  migrate:\r\n    exclude_from_hc: true\r\n`;
-  const manifest = { source, images, imageBuildRun: runId,
+  const manifest = { format, source, images, imageBuildRun: runId,
     composeSha256: createHash('sha256').update(compose.replace(/\r\n/g, '\n').trim()).digest('hex') };
   const config = {
     'x-astro-release': { 'source-commit': source },
@@ -65,6 +66,17 @@ test('verifies every promoted digest against the built source and the separate s
   const { execute, checked } = verifier(fixture);
   verifyGhcrRelease(fixture, execute);
   assert.deepEqual(checked, Object.values(roles));
+});
+
+test('format 2 requires the bot digest and a matching attestation alongside all original services', () => {
+  const next = release(2);
+  const { execute, checked } = verifier(next);
+  verifyGhcrRelease(next, execute);
+  assert.deepEqual(checked, [...Object.values(roles), 'bot']);
+  assert.throws(() => verifyGhcrRelease(next, verifier(next, (rows, role) => role === 'bot' ? [] : rows).execute), /bot has no verified/);
+  const old = release();
+  old.manifest.format = 2;
+  assert.throws(() => verifyGhcrRelease(old, verifier(old).execute), /Unexpected release services/);
 });
 
 test('rejects mismatched Compose image references and unexpected run metadata', () => {

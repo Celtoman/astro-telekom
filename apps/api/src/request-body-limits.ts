@@ -13,12 +13,14 @@ export function configureRequestBodyLimits(adapter: FastifyAdapter, guard: Admin
     if (!methods.some(method => WRITE_METHODS.has(method))) return;
 
     if (/^\/api\/v1\/(admin|crm|internal)(\/|$)/.test(route.url)) {
-      route.bodyLimit = PROTECTED_BODY_LIMIT;
+      const bot = route.url.startsWith('/api/v1/internal/bot/');
+      route.bodyLimit = bot ? PUBLIC_BODY_LIMIT : PROTECTED_BODY_LIMIT;
       const machineOnly = route.url.startsWith('/api/v1/internal/');
       const previous = route.preParsing;
       route.preParsing = [
         async (request, _reply, payload) => {
-          await guard.authenticate(request, machineOnly);
+          if (bot) guard.authenticateTelegram(request);
+          else await guard.authenticate(request, machineOnly);
           return payload;
         },
         ...(Array.isArray(previous) ? previous : previous ? [previous] : []),

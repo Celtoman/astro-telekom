@@ -29,6 +29,7 @@
 | TD-293 | [#775](https://github.com/Celtoman/astro-telekom/issues/775) 🟢 | P2. Панель адреса обратного звонка на телефоне прыгает при изменении числа подсказок |
 | TD-294 | [#780](https://github.com/Celtoman/astro-telekom/issues/780) 🟢 | P2. Список переменных SEO не показывает доступные параметры тарифов города |
 | TD-295 | [#781](https://github.com/Celtoman/astro-telekom/issues/781) ✅ | P2. Встроенный блок помощи сохранил компоновку из двух карточек |
+| TD-296 | [#782](https://github.com/Celtoman/astro-telekom/issues/782) ✅ | P1. Внутренний API отклоняет Telegram-бота с правильным ключом до обработки команды |
 
 ## Дополнения к индексу от 16 декабря 2026 года
 

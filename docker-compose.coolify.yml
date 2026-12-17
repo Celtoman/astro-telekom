@@ -59,6 +59,8 @@ services:
       EDITORIAL_MEDIA_ROOT: /editorial-media
     volumes:
       - editorial_media:/editorial-media
+      - /etc/astro-telekom/telegram/api:/run/telegram:ro
+    command: ["node", "--env-file=/run/telegram/api.env", "apps/api/dist/main.js"]
     depends_on:
       migrate:
         condition: service_completed_successfully
@@ -93,6 +95,25 @@ services:
       timeout: 5s
       retries: 3
       start_period: 20s
+
+  telegram-bot:
+    build:
+      context: ./services/telegram-bot
+    restart: unless-stopped
+    # Coolify can inject the project env_file even for services that omit it.
+    command: ["/usr/bin/env", "-i", "PATH=/usr/local/bin:/usr/bin:/bin", "PYTHONDONTWRITEBYTECODE=1", "PYTHONUNBUFFERED=1", "BOT_CONFIG_FILE=/run/telegram/bot.json", "BOT_API_URL=http://api:3000/api/v1", "python", "-m", "bot.watch"]
+    volumes:
+      - telegram_state:/state
+      - /etc/astro-telekom/telegram/bot:/run/telegram:ro
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "/usr/bin/env", "-i", "PATH=/usr/local/bin:/usr/bin:/bin", "PYTHONDONTWRITEBYTECODE=1", "python", "-m", "bot.health"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
 
   serving-projection-warmer:
     exclude_from_hc: true
@@ -212,6 +233,7 @@ services:
       - "coolify.traefik.middlewares=admin-security-headers,test-basic-auth"
 
 volumes:
+  telegram_state:
   editorial_media:
   postgres_data:
   redis_data:
