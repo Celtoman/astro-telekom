@@ -16,6 +16,7 @@ import type { Settings } from "../../../api/src/integration-policy"
 
 type Signal={level:string;checked?:number;lastSuccess?:number;until?:number;failures?:number}
 type Overview={
+  telegramDelivery?:{binding:string;enabled:boolean}
   settings:Settings;revision:number;checkedAt:number;capabilities:{tarifnik:boolean;dadata:boolean}
   signals:Record<string,Signal>;mode?:string;next?:number;processing:boolean;transfer:boolean
   latest?:string;alerts:IncidentGroup[]
@@ -47,6 +48,17 @@ const labels:Record<string,string>={ok:"Работает",critical:"Недост
 const time=(v?:string|number|null)=>v?new Date(v).toLocaleString("ru-RU",{timeZone:"Europe/Moscow",dateStyle:"short",timeStyle:"short"}):"Нет данных"
 const fmt=(n:number|null,unit="")=>n==null?"н/д":n.toLocaleString("ru-RU",{maximumFractionDigits:2})+unit
 const endpoint=(id:string)=>"/admin/sites/"+encodeURIComponent(id)+"/integrations/"
+const bindingText=(data:Overview)=>{
+  const mode=data.telegramDelivery?.binding
+  if(!mode)return "Нет данных о привязке"
+  if(mode==="verified")return "Чат подтверждён"
+  if(mode==="blocked")return "Доступ запрещён"
+  return mode==="none"||mode==="reset"?"Чат не привязан":"Ожидает подтверждения"
+}
+const deliveryText=(data:Overview)=>!data.telegramDelivery?"Нет данных об отправке"
+  :!data.telegramDelivery.enabled?"Автоматическая отправка выключена"
+  :data.telegramDelivery.binding!=="verified"?"Отправка приостановлена до подтверждения чата"
+  :data.settings.pauseUntil>data.checkedAt?"Уведомления на паузе":"Автоматическая отправка включена"
 const level=(data:Overview,key:string)=>{
   const items=[...(methods[key]?.map(m=>data.signals[m]?.level)||[]),...data.alerts.filter(i=>serviceFor(i.directions[0])===key).map(i=>i.level)]
   return ["critical","empty","config","low","warning","restored","paused"].find(x=>items?.includes(x))
@@ -200,8 +212,8 @@ export function IntegrationApp({apiUrl}:{apiUrl:string}) {
       {!part&&<div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{["tarifnik","dadata","telegram","metrika"].map((key,i)=>
         <a key={key} href={"/integrations/"+key} className="min-w-0 rounded-xl border bg-card p-4 shadow-sm hover:border-primary focus-visible:ring-2">
           <div className="mb-3 flex items-center justify-between"><h2 className="text-lg font-semibold">{names[key]}</h2><ArrowRight className="size-4"/></div>
-          {key!=="metrika"&&<SignalLabel status={level(data,key)} empty={key==="telegram"?"Не настроен":"Нет данных"}/>}
-          <p className="mt-2 text-sm text-muted-foreground">{["Последняя передача · "+time(data.latest),"Баланс · "+fmt(u.balance," ₽"),"Доставка уведомлений и доступ владельца","Счётчик, цели и публикация настроек"][i]}</p>
+          {key!=="metrika"&&<SignalLabel status={level(data,key)} empty={key==="telegram"?bindingText(data):"Нет данных"}/>}
+          <p className="mt-2 text-sm text-muted-foreground">{["Последняя передача · "+time(data.latest),"Баланс · "+fmt(u.balance," ₽"),deliveryText(data),"Счётчик, цели и публикация настроек"][i]}</p>
         </a>)}</div>}
       {part==="tarifnik"&&<>
         <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
@@ -245,10 +257,14 @@ export function IntegrationApp({apiUrl}:{apiUrl:string}) {
           {part==="tarifnik"&&!!data.tasks.length&&panel("Требуют внимания",data.tasks.map(row=>
             <a key={row.reference} href={journal(row.reference)} className="flex flex-wrap justify-between gap-2 hover:underline">
               <strong>{row.reference} · {row.groupOutcome==="reconcile"?"Сверить передачу":"Принять решение"}</strong>{time(row.createdAt)}</a>))}
+          {part==="telegram"&&panel("Личный чат",<>
+            <p className="font-medium">{bindingText(data)}</p><p>{deliveryText(data)}</p>
+            <a className="underline" href={tabUrl("Доступ")}>Управление доступом и отправкой</a>
+          </>)}
           {panel("Состояние сервисов",methods[part].map(key=><div key={key} className="flex flex-wrap items-center justify-between gap-2 border-b pb-3 last:border-0">
-        <div><p className="font-medium">{key==="tarifnik"?"Соединение":names[key]}</p>
-          <p className="text-muted-foreground">Последний успех · {time(data.signals[key]?.lastSuccess)}</p></div>
-        <SignalLabel status={key==="suggest"&&u.remaining===0?"empty":data.signals[key]?.level} empty={key==="telegram"?"Не настроен":"Нет данных"}/></div>))}
+        <div><p className="font-medium">{key==="tarifnik"?"Соединение":key==="telegram"?"Доставка карточек":names[key]}</p>
+          {(key!=="telegram"||data.signals[key]?.lastSuccess)&&<p className="text-muted-foreground">Последний успех · {time(data.signals[key]?.lastSuccess)}</p>}</div>
+        <SignalLabel status={key==="suggest"&&u.remaining===0?"empty":data.signals[key]?.level} empty={key==="telegram"?"Пока нет данных о доставке":"Нет данных"}/></div>))}
           {part==="tarifnik"&&<p className="text-sm">{!data.transfer?"Передача отключена":labels[data.mode||""]||"Нет данных о состоянии канала"}</p>}
         </div>
         {part==="tarifnik"&&panel("Последние события",<>
@@ -270,7 +286,7 @@ export function IntegrationApp({apiUrl}:{apiUrl:string}) {
             <Input type="number" disabled={locked(key)} min={1} value={v||""} onChange={e=>edit({[key]:prefs[key].map((n,k)=>j===k?Number(e.target.value):n)})}/></label>)}</fieldset>)}
         {buttons}</>)}
       {part==="telegram"&&tab==="Доступ"&&panel("Владелец",<>
-        <TelegramAccess apiUrl={apiUrl}/>
+        <TelegramAccess apiUrl={apiUrl} onChange={()=>void load()}/>
         <p>Только личный чат владельца. Доступ проверяется по числовому Telegram ID.</p>
         <p>После отзыва доступа новые данные не выдаются. Уже отправленные сообщения сохраняются в чате.</p></>)}
       {part==="telegram"&&tab==="Настройки"&&panel("Пауза уведомлений",<>

@@ -29,7 +29,7 @@ export function addressEvidence(context: BoundAddress, suggestion: DadataSuggest
       completedAt, checkKind: 'USER', sessionHash, houseKey: key,
       reuseHash: addressProof && digest('proof-v1', sessionHash, key, context.address, addressProof),
     },
-    receipt: addressProof ? { addressProof, expiresAt: new Date(completedAt.getTime() + lifetime).toISOString() } : {},
+    receipt: addressProof ? { addressProof, checkedAt: completedAt.toISOString(), expiresAt: new Date(completedAt.getTime() + lifetime).toISOString() } : {},
   };
 }
 

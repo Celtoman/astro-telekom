@@ -1,4 +1,5 @@
-import { leadWindow } from './lead-launch';
+import { activeDelivery, emailQueue, readDeliveryBoundary, telegramDeliveryKey } from './telegram-delivery';
+import { leadWindow, partnerFlow } from './lead-launch';
 import { BadRequestException, Body, ConflictException, Controller,
   ForbiddenException, Get, Header, Injectable, NotFoundException, Param, Post, UseGuards } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
@@ -39,6 +40,38 @@ export class TelegramService {
     const row=await this.db.integrationState.findUnique({where:{key}});
     const state=row?.data as {blocked?:boolean;failures?:number;checked?:number;restart?:string}|null;
     return {revision:row?.revision,blocked:state?.blocked===true,failures:state?.failures,checked:state?.checked,restarting:!!state?.restart};
+  }
+  async deliveryStatus() {
+    const [row,mail]=await Promise.all([
+      this.db.integrationState.findUnique({where:{key:telegramDeliveryKey}}), emailQueue(this.db),
+    ]);
+    const boundary=readDeliveryBoundary(row?.data);
+    return {configured:process.env.TELEGRAM_CARDS_ENABLED==='true',enabledAt:boundary?.enabledAt??null,mail};
+  }
+
+  async enableDelivery(generation?:string) {
+    if (!generation || process.env.TELEGRAM_CARDS_ENABLED!=='true' || (process.env.NODE_ENV==='production' && !partnerFlow())) throw new ConflictException('Доставка недоступна');
+    return this.db.$transaction(async tx=>{
+      await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext('domru-bot-owner'))`;
+      const owner=await tx.integrationState.findUnique({where:{key:bindingKey}});
+      const binding=owner?.data as unknown as Binding|null;
+      if (binding?.mode!=='verified' || binding.generation!==generation) throw new ConflictException('Подтвердите личный чат');
+      const current=await tx.integrationState.findUnique({where:{key:telegramDeliveryKey}});
+      if (current) {
+        const boundary=readDeliveryBoundary(current.data);
+        if (!boundary) throw new ConflictException('Нужно проверить настройки доставки');
+        return {enabledAt:boundary.enabledAt};
+      }
+      // V2 intake holds the shared counterpart until its lead number has committed.
+      await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext('domru:leads:live'))`;
+      const mail=await emailQueue(tx);
+      if (mail.waiting || mail.retries || mail.running) throw new ConflictException('Проверьте очередь писем перед включением');
+      const last=await tx.lead.findFirst({orderBy:{number:'desc'},select:{number:true}});
+      const enabledAt=Date.now();
+      await tx.integrationState.create({data:{key:telegramDeliveryKey,
+        data:{enabledAt,afterNumber:last?.number??0,mail}}});
+      return {enabledAt};
+    });
   }
   async binding() {
     const row=await this.db.integrationState.findUnique({where:{key:bindingKey}});
@@ -131,13 +164,15 @@ export class TelegramService {
         if(ended) await tx.integrationState.delete({where:{key:'telegram:pause'}});
         data.manual=ended;
         data.before=Date.now();
+        const channel=await activeDelivery(tx);
+        if (!channel) return {};
         const from=new Date(Math.max(binding.at,data.floor,+leadCutoff(new Date())));
         const [stats]=await tx.$queryRaw<{total:number;oldest:Date|null}[]>`
           SELECT count(*)::int AS total,min(l."createdAt") AS oldest FROM "Lead" l
           JOIN "Site" s ON s.id=l."siteId"
           LEFT JOIN "TelegramCard" c ON l.id=c."leadId" AND c.generation=${binding.generation}
           WHERE s.slug='domru-site' AND l."intakeVersion"=2 AND l."launchWindow"=${leadWindow()}
-            AND l."createdAt">=${from} AND l."createdAt"<=${new Date(data.before)}
+            AND l.number>${channel.afterNumber} AND l."createdAt">=${from} AND l."createdAt"<=${new Date(data.before)}
             AND l."groupOutcome" NOT IN ('pending','waiting','ready','sending')
             AND (c."appliedAt" IS NULL OR c."appliedAt"<l."updatedAt")`;
         data.total=stats.total;
@@ -196,7 +231,7 @@ export class TelegramService {
         const count=groups.reduce((n,g)=>n+g._count,0);
         if(count) windows.push({days,count,groups});
       }
-      return {windows,enabled:process.env.TELEGRAM_CARDS_ENABLED==='true'};
+      return {windows,enabled:!!(await activeDelivery(this.db))};
     }
     if(action==='home') {
       const [count,first,overview,reasons]=await Promise.all([
@@ -205,7 +240,7 @@ export class TelegramService {
         this.monitor.snapshot(site.id),
         this.db.lead.groupBy({by:['groupOutcome'],where:{...live,...pending},_count:true}),
       ]);
-      return {count,oldest:first?.createdAt,reasons,settings:overview.settings,revision:overview.revision,enabled:process.env.TELEGRAM_CARDS_ENABLED==='true',
+      return {count,oldest:first?.createdAt,reasons,settings:overview.settings,revision:overview.revision,enabled:overview.telegramDelivery.enabled,
         resolved:overview.incidents.filter(x=>!!x.closedAt).map(x=>x.id),
         active:overview.incidents.filter(x=>!x.closedAt).map(({id,direction,level,openedAt})=>({id,direction,level,openedAt})),
         signals:overview.signals,checkedAt:overview.checkedAt,latest:overview.latest,transfer:overview.transfer,
@@ -259,11 +294,11 @@ export class TelegramService {
       return {count,offset,items:rows.map(r=>({number:r.number,reference:leadReference(r.number),createdAt:r.createdAt,outcome:r.groupOutcome,reasons:r.routingReasons}))};
     }
     if(action==='connected'||action==='catchup'){
-      if(process.env.TELEGRAM_CARDS_ENABLED!=='true') return {};
+      if(!await activeDelivery(this.db)) return {};
       return this.recovery(action,input,binding);
     }
     if(action==='transportDown'){
-      if(process.env.TELEGRAM_CARDS_ENABLED==='true') await this.recovery(action,input,binding);
+      if(await activeDelivery(this.db)) await this.recovery(action,input,binding);
       await this.monitor.record('telegram','connection',false,true);
       return {ok:true};
     }
@@ -346,6 +381,8 @@ export class TelegramService {
       await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext('domru-bot-owner'))`;
       const row=await tx.integrationState.findUnique({where:{key:bindingKey}});
       if((row?.data as unknown as Binding)?.generation!==binding.generation) throw new ForbiddenException();
+      const channel=await activeDelivery(tx);
+      if (!channel) return {};
       const config=await tx.integrationState.findUnique({where:{key:'settings'}});
       const prefs=validSettings(config?.data)?config.data:defaults;
       // A year-old technical link can expire before the lead. Never repost a purged notification.
@@ -362,7 +399,7 @@ export class TelegramService {
       const [lead]=await tx.$queryRaw<{id:string;number:number;messageId:number|null;updatedAt:Date;silent:boolean}[]>`
         SELECT l.id,l.number,l."updatedAt",c."messageId",l."createdAt"<=${before} AS silent FROM "Lead" l JOIN "Site" s ON s.id=l."siteId"
         LEFT JOIN "TelegramCard" c ON l.id=c."leadId" AND c.generation=${binding.generation}
-        WHERE s.slug='domru-site' AND l."intakeVersion"=2 AND l."launchWindow"=${leadWindow()} AND l."createdAt">=${start}
+        WHERE s.slug='domru-site' AND l."intakeVersion"=2 AND l."launchWindow"=${leadWindow()} AND l.number>${channel.afterNumber} AND l."createdAt">=${start}
           AND l."groupOutcome" NOT IN ('pending','waiting','ready','sending')
           AND (c."appliedAt" IS NULL OR c."appliedAt" < l."updatedAt")
           AND (c."leaseUntil" IS NULL OR c."leaseUntil"<=now()) AND (c."nextAt" IS NULL OR c."nextAt"<=now())
@@ -397,8 +434,9 @@ export class TelegramAccessController {
   constructor(private readonly service:TelegramService){}
   @Get()
   @Header('Cache-Control','private, no-store')
-  async status(){ return {binding:await this.service.binding(),watch:await this.service.watch()}; }
+  async status(){ return {binding:await this.service.binding(),watch:await this.service.watch(),delivery:await this.service.deliveryStatus()}; }
   @Post(':action') async change(@Param('action') action:string,@Body() body:{generation?:string;confirmed?:boolean;revision?:number}){
+    if(action==='enable' && body?.confirmed===true) return this.service.enableDelivery(body.generation);
     if(action==='restart' && body?.confirmed===true && Number.isSafeInteger(body.revision)) return this.service.watch(true,body.revision);
     if(!['block','unblock','reset','approve','test'].includes(action)||body?.confirmed!==true) throw new BadRequestException();
     return this.service.change(action,{owner:'',bot:'',generation:body.generation},true);

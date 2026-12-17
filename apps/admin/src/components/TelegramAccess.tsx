@@ -2,11 +2,13 @@ import { useEffect, useRef, useState } from "react"
 import { requestJson } from "../lib/admin-api.mjs"
 import { Button } from "./ui/button"
 
+type Delivery={configured:boolean;enabledAt:number|null;mail:{waiting:number;retries:number;running:number}}
 type Watch={revision:number;blocked:boolean;restarting:boolean;failures?:number;checked?:number}
 type Binding={mode:string;generation:string;owner:string;bot:string;at:number;until:number}
 const modes:Record<string,string>={pending:"Ожидает одобрения",approved:"Ожидает проверки",testing:"Тестирование",verified:"Связь подтверждена",blocked:"Доступ запрещён",reset:"Ожидает привязки"}
-const labels:Record<string,string>={approve:"Одобрить запрос",test:"Отправить тест без данных клиента",reset:"Сбросить привязку",block:"Запретить доступ",unblock:"Снять запрет"}
-export function TelegramAccess({apiUrl}:{apiUrl:string}){
+const labels:Record<string,string>={enable:"Включить отправку новых заявок",approve:"Одобрить запрос",test:"Отправить тест без данных клиента",reset:"Сбросить привязку",block:"Запретить доступ",unblock:"Снять запрет"}
+export function TelegramAccess({apiUrl,onChange}:{apiUrl:string;onChange:()=>void}){
+  const [delivery,setDelivery]=useState<Delivery>()
   const [watch,setWatch]=useState<Watch>()
   const [restart,setRestart]=useState<number>()
   const [auth,setAuth]=useState<Binding|null>()
@@ -17,23 +19,24 @@ export function TelegramAccess({apiUrl}:{apiUrl:string}){
   async function load(){
     const seq=++latest.current
     try {
-      const result=await requestJson<{binding:Binding|null;watch:Watch}>(apiUrl,"/admin/telegram")
+      const result=await requestJson<{binding:Binding|null;watch:Watch;delivery:Delivery}>(apiUrl,"/admin/telegram")
       if(seq!==latest.current)return
-      setWatch(result.watch);setAuth(result.binding);setError("")
+      setDelivery(result.delivery);setWatch(result.watch);setAuth(result.binding);setError("")
       choose(old=>old?.generation===result.binding?.generation?old:null)
     } catch { if(seq===latest.current){setWatch(undefined);setAuth(undefined);choose(null);setError("Нет связи с сервером.")} }
   }
   useEffect(()=>{
     const refresh=()=>{if(!document.hidden)void load()}
-    refresh();const timer=setInterval(refresh,30000);window.addEventListener("focus",refresh)
-    return ()=>{++latest.current;clearInterval(timer);window.removeEventListener("focus",refresh)}
+    void load();document.addEventListener("visibilitychange",refresh)
+    const timer=setInterval(refresh,30000);window.addEventListener("focus",refresh)
+    return ()=>{++latest.current;clearInterval(timer);document.removeEventListener("visibilitychange",refresh);window.removeEventListener("focus",refresh)}
   },[apiUrl])
   async function apply(){
     if(!choice||busy)return
     setBusy(true);++latest.current
     try {
       await requestJson(apiUrl,"/admin/telegram/"+choice.action,{method:"POST",body:{confirmed:true,generation:choice.generation}})
-      choose(null);await load()
+      choose(null);await load();onChange()
     } catch {await load();setError("Не удалось подтвердить действие. Проверьте текущее состояние.")}
     finally {setBusy(false)}
   }
@@ -51,17 +54,28 @@ export function TelegramAccess({apiUrl}:{apiUrl:string}){
     {error&&<p role="alert">{error}</p>}</div>
   if(!auth)return <p role="status">{error||(auth===null?"Подключение не настроено. Отправьте /start в личном чате с ботом.":"Запрашиваем состояние…")}</p>
   const expired=!!auth.until&&auth.until<=Date.now()
+  const mail=delivery?.mail
+  const canEnable=auth.mode==="verified"&&delivery?.configured&&!delivery.enabledAt&&mail&&!mail.waiting&&!mail.retries&&!mail.running
   const actions=auth.mode==="blocked"?["unblock"]:[
+    ...(canEnable?["enable"]:[]),
     ...(auth.mode==="pending"&&!expired?["approve"]:[]),
     ...(["approved","testing"].includes(auth.mode)?["test"]:[]),"reset","block"]
   return <div className="grid gap-3">
     <strong>{expired?"Срок подтверждения истёк":modes[auth.mode]}</strong>
     <p>Владелец · {auth.owner} · Бот · {auth.bot}</p>
     <p>{new Date(auth.at).toLocaleString("ru-RU",{timeZone:"Europe/Moscow"})} МСК</p>
+    {auth.mode==="verified"&&delivery&&mail&&<div className="space-y-1 rounded-lg border p-3">
+      <strong>{delivery.enabledAt&&delivery.configured?"Автоматическая отправка включена":"Автоматическая отправка выключена"}</strong>
+      {delivery.enabledAt?<p>Дата включения · {new Date(delivery.enabledAt).toLocaleString("ru-RU",{timeZone:"Europe/Moscow"})} МСК</p>:<>
+        <p>Письма в очереди · {mail.waiting} · На повторе · {mail.retries} · Уже отправляются · {mail.running}</p>
+        <p>В личный чат поступят только новые заявки после автоматической проверки. Архив останется в журнале.</p>
+        {!canEnable&&<p>{delivery.configured?"Перед включением проверьте очередь писем.":"Отправка недоступна на сервере."}</p>}
+      </>}
+    </div>}
     {error&&<p role="alert">{error}</p>}
     {choice?<div className="flex flex-wrap items-center gap-2">
       <span>{labels[choice.action]}?</span>
-      <Button disabled={busy} onClick={()=>void apply()}>Подтвердить</Button>
+      <Button disabled={busy||(choice.action==="enable"&&!canEnable)} onClick={()=>void apply()}>Подтвердить</Button>
       <Button variant="outline" disabled={busy} onClick={()=>choose(null)}>Назад</Button>
     </div>:<div className="flex flex-wrap gap-2">{actions.map(action=><Button variant="outline" key={action}
       onClick={()=>choose({action,generation:auth.generation})}>{labels[action]}</Button>)}</div>}

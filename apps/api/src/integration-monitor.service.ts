@@ -1,3 +1,4 @@
+import { activeDelivery, readDeliveryBoundary, telegramDeliveryKey } from './telegram-delivery';
 import { transferSummary } from './lead-journal';
 import { leadReference } from './lead-reference';
 import { leadWindow } from './lead-launch';
@@ -122,7 +123,7 @@ export class IntegrationMonitor {
       if(((!config.first && before.first)||(!config.sound && before.sound)||config.pauseUntil!==before.pauseUntil) && body.confirmed!==true) {
         throw new BadRequestException('Подтвердите отключение');
       }
-      if(config.pauseUntil!==before.pauseUntil && process.env.TELEGRAM_CARDS_ENABLED==='true'){
+      if(config.pauseUntil!==before.pauseUntil && await activeDelivery(tx)){
         await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext('domru-bot-owner'))`;
         const binding=await tx.integrationState.findUnique({where:{key:'telegram:owner'}});
         const owner=binding?.data as {mode?:string;generation?:string}|null;
@@ -145,7 +146,7 @@ export class IntegrationMonitor {
     const now=Date.now();
     const flow={intakeVersion:2,launchWindow:leadWindow()};
     const [records,incidents,usage,channel,groups,transfers,latest,profiles,boundary,events,tasks]=await Promise.all([
-      this.db.integrationState.findMany({where:{key:{in:['tarifnik','coverage','contract','delivery','phone','suggest','balance','statistics','funds','telegram','telegram-process','settings']}}}),
+      this.db.integrationState.findMany({where:{key:{in:['tarifnik','coverage','contract','delivery','phone','suggest','balance','statistics','funds','telegram','telegram-process','settings','telegram:owner',telegramDeliveryKey]}}}),
       this.db.integrationIncident.findMany({orderBy:[{closedAt:{sort:'desc',nulls:'first'}},{openedAt:'desc'}],take:100}),
       this.db.integrationUsage.findMany({where:{at:{gte:new Date(now-32*day)}},orderBy:{at:'asc'}}),
       this.db.leadChannel.findUnique({where:{siteId}}),
@@ -165,13 +166,16 @@ export class IntegrationMonitor {
     const cities=await this.db.city.findMany({where:{id:{in:profiles.flatMap(p=>p.cityId?[p.cityId]:[])}},select:{id:true,name:true}});
     const config=records.find(r=>r.key==='settings');
     const settings=validSettings(config?.data)?config.data:defaults;
-    const signals=Object.fromEntries(records.filter(r=>r.key!=='settings').map(r=>{
+    const owner=records.find(r=>r.key==='telegram:owner')?.data as {mode?:string}|undefined;
+    const channelStart=readDeliveryBoundary(records.find(r=>r.key===telegramDeliveryKey)?.data);
+    const telegramDelivery={binding:owner?.mode??'none',enabled:!!channelStart && process.env.TELEGRAM_CARDS_ENABLED==='true'};
+    const signals=Object.fromEntries(records.filter(r=>r.key!=='settings' && !r.key.startsWith('telegram:')).map(r=>{
       const s=r.data as unknown as Signal;
       return [r.key,{level:s.lastSuccess && now-s.lastSuccess>day && s.level==='ok'?'stale':s.level,
         checked:s.checked,lastSuccess:s.lastSuccess,until:s.until,failures:s.failures}];
     }));
     const state=channel?.state as {mode?:string;next?:number}|null;
-    return {checkedAt:now,signals,incidents,settings,revision:config?.revision??0,usage:usageSummary(usage,now,settings),
+    return {checkedAt:now,telegramDelivery,signals,incidents,settings,revision:config?.revision??0,usage:usageSummary(usage,now,settings),
       alerts:groupIncidents(incidents,Object.fromEntries(records.map(s=>[s.key,(s.data as unknown as Signal).errorClass]))),
       events:events.map(({lead,...event})=>({...event,reference:leadReference(lead.number)})),
       tasks:tasks.map(({number,...task})=>({...task,reference:leadReference(number)})),

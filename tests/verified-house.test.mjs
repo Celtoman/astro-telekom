@@ -35,6 +35,24 @@ test('one tab stores only verified house evidence until expiry or a city change'
   assert.equal(offline.read().checkId,'A');
 });
 
+test('new receipts use server duration once, regardless of client clock skew', async () => {
+  for (const skew of [121000, -7200000]) {
+    const now=Date.now(), storage=memory(), session=createHouseSession(storage,'site','city');
+    const remote=now+skew, checkedAt=new Date(remote).toISOString();
+    const raw={...receipt(remote),checkedAt};
+    assert.ok(session.save(raw,now-3000));
+    const resumed=createHouseSession(storage,'site','city');
+    assert.equal(resumed.read(now+3596999)?.checkId,'A');
+    assert.equal(resumed.read(now+3597000),null);
+    const states=[];
+    await createHouseCheck(session,async()=>raw,v=>states.push(v.state)).choose({data:{house:'1'}});
+    assert.equal(states.at(-1),'available');
+    for (const invalid of [{checkedAt:'bad'},{expiresAt:checkedAt},{...receipt(remote+1)}]) {
+      assert.equal(session.save({...raw,...invalid}),null);
+    }
+  }
+});
+
 test('street never triggers coverage, selection B wins even when A resolves last', async () => {
   const pending=[], states=[];
   const session=createHouseSession(memory(),'site','city');

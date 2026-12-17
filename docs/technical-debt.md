@@ -31,7 +31,9 @@
 | TD-295 | [#781](https://github.com/Celtoman/astro-telekom/issues/781) ✅ | P2. Встроенный блок помощи сохранил компоновку из двух карточек |
 | TD-296 | [#782](https://github.com/Celtoman/astro-telekom/issues/782) ✅ | P1. Внутренний API отклоняет Telegram-бота с правильным ключом до обработки команды |
 | TD-297 | [#783](https://github.com/Celtoman/astro-telekom/issues/783) 🟢 | P2. Прерывание соединения при чтении после смены конфигурации Caddy в CI |
-| TD-298 | [#784](https://github.com/Celtoman/astro-telekom/issues/784) 🟢 | P2. Подпись «Не настроен» при подтверждённой привязке до первой отправки карточки |
+| TD-298 | [#784](https://github.com/Celtoman/astro-telekom/issues/784) ✅ | P2. Подпись «Не настроен» при подтверждённой привязке до первой отправки карточки |
+| TD-299 | [#785](https://github.com/Celtoman/astro-telekom/issues/785) ✅ | P1. После успешной проверки адреса отстающие часы устройства вызывают ошибку в формах |
+| TD-300 | [#786](https://github.com/Celtoman/astro-telekom/issues/786) 🟢 | P2. В Windows тест Node/Caddy не дождался возобновления публикации после смены конфигурации |
 
 ## Дополнения к индексу от 16 декабря 2026 года
 

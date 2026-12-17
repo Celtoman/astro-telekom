@@ -759,6 +759,7 @@ function initializeRoot(root) {
     try {
       addressInputStarted = false;
       trackGoal('address_check_started', { ...trackingParams(), form: entryDialog ? 'address_dialog' : 'address_inline' });
+      const requestedAt = Date.now();
       const response = await fetch(`${apiUrl}/address-checks`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -799,7 +800,7 @@ function initializeRoot(root) {
       if (!check) throw new Error('Сервис проверки вернул некорректный ответ. Попробуйте еще раз.');
       if (!canShowCheck(requestVersion)) return;
       if (newIntake && check.outcome === 'TARGET_AVAILABLE') {
-        const receipt = houseSession.save(rawCheck);
+        const receipt = houseSession.save(rawCheck, requestedAt);
         if (!receipt) { renderTechnicalError(); return; }
         savedHouseId = receipt.checkId;
         if (form.dataset.tariffSlug && form.dataset.citySlug !== check.citySlug) {

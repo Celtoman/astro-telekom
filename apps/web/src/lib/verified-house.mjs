@@ -30,9 +30,18 @@ export function createHouseSession(storage, site, city) {
       if (current.result && !result) write(null);
       return result;
     },
-    save(value) {
+    save(value, requestedAt = Date.now()) {
       if (readStored()?.id !== id) return null;
-      const result = confirmed(value, Date.now());
+      const now = Date.now();
+      // Project the server's validity interval onto this device only once.
+      // Starting at request time conservatively includes all network latency.
+      if (value?.checkedAt !== undefined) {
+        const duration = Date.parse(value.expiresAt) - Date.parse(value.checkedAt);
+        value = Number.isFinite(duration) && duration > 0 && duration <= 3600000 &&
+          Number.isFinite(requestedAt) && requestedAt <= now && requestedAt + duration > now
+          ? { ...value, expiresAt: new Date(requestedAt + duration).toISOString() } : null;
+      }
+      const result = confirmed(value, now);
       write(result);
       return result;
     },
@@ -63,11 +72,12 @@ export function createHouseCheck(session, request, show) {
       if (active === controller) show({ state: 'slow' });
     }, 5000);
     try {
+      const requestedAt = Date.now();
       const raw = await request(suggestion, controller.signal);
       if (controller !== active) return;
       const result = readAddressCheckResponse(raw);
       if (result?.outcome === 'TARGET_AVAILABLE') {
-        const receipt = session.save(raw);
+        const receipt = session.save(raw, requestedAt);
         if (receipt) return show({ state: 'available', result: receipt });
       }
       const state = result?.outcome === 'NO_PROVIDERS' ? 'empty'

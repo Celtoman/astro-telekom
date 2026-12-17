@@ -34,6 +34,7 @@ test('A03: the house decides the city while the origin remains separate and the 
   assert.equal(saved[0].sourceContext.citySlug, 'sankt-peterburg');
   assert.equal(saved[0].checkKind, 'USER');
   assert.match(result.addressProof, /^[a-f0-9]{64}$/);
+  assert.equal(result.checkedAt, saved[0].completedAt.toISOString());
   assert.equal(Date.parse(result.expiresAt) - saved[0].completedAt.getTime(), 3600000);
   assert.ok(!JSON.stringify(saved).includes(session));
   assert.ok(!JSON.stringify(saved).includes(result.addressProof));
