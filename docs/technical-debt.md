@@ -34,6 +34,7 @@
 | TD-298 | [#784](https://github.com/Celtoman/astro-telekom/issues/784) ✅ | P2. Подпись «Не настроен» при подтверждённой привязке до первой отправки карточки |
 | TD-299 | [#785](https://github.com/Celtoman/astro-telekom/issues/785) ✅ | P1. После успешной проверки адреса отстающие часы устройства вызывают ошибку в формах |
 | TD-300 | [#786](https://github.com/Celtoman/astro-telekom/issues/786) 🟢 | P2. В Windows тест Node/Caddy не дождался возобновления публикации после смены конфигурации |
+| TD-301 | [#787](https://github.com/Celtoman/astro-telekom/issues/787) 🟢 | P3. Первое переключение Telegram при непустой очереди обычных писем расходится с С75 |
 
 ## Сверка с GitHub 17 декабря 2026 года
 
@@ -105,7 +106,7 @@
 | — | [#686](https://github.com/Celtoman/astro-telekom/issues/686) ✅ | В коротком окне формы звонка и адресной заявки скрывают телефон в фокусе |
 | — | [#685](https://github.com/Celtoman/astro-telekom/issues/685) ✅ | Форма звонка прокручивается при достаточной высоте экрана |
 | TD-271 | [#672](https://github.com/Celtoman/astro-telekom/issues/672) ✅ | Заявки FLOW 2: API записывает отметку о согласии без явного подтверждения |
-| TD-270 | [#671](https://github.com/Celtoman/astro-telekom/issues/671) 🟢 | Контракт тарифной страницы расходится с решениями по ONT и общим текстам |
+| TD-270 | [#671](https://github.com/Celtoman/astro-telekom/issues/671) ✅ | Контракт тарифной страницы расходится с решениями по ONT и общим текстам |
 | TD-269 | [#670](https://github.com/Celtoman/astro-telekom/issues/670) ✅ | Подготовка полного тарифного XLSX с обязательным полем tvbox_available |
 
 ## География проверки абонента, 10 декабря 2026
@@ -133,7 +134,7 @@
 
 ## Загрузка публичной витрины, 9 декабря 2026
 
-[Измерения всех шаблонов](research/2026-12-09-public-performance-audit.md) · [Предлагаемый порядок исправлений](plans/2026-12-09-public-performance.md).
+[Измерения всех шаблонов](research/2026-12-09-public-performance-audit.md) · [Предлагаемый порядок исправлений](archive/plans/2026-12-09-public-performance.md).
 
 | Issue | Суть |
 | --- | --- |

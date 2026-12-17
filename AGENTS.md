@@ -68,8 +68,8 @@ pnpm test:build                           # пересобрать apps/api, з�
 
 - После проверок по затронутой области создай Conventional Commit только из относящихся к задаче изменений. Для push требуется явное разрешение. Объём локальных проверок перед push в `master` определяется правилами раздела «Тестирование и проверки».
 - Push в `Celtoman/astro-telekom` запускает CI. Для внешнего деплоя требуется поручение владельца и зелёный CI точного SHA кода. `pnpm release` и тег `v*` оформляют версию и GitHub Release.
-- Для деплоя GitHub Actions собирает пять приватных образов GHCR из одного SHA кода. Закрепи их по digest в `Celtoman/astro-telekom-release`. Обнови SHA Compose в существующем приложении `astro-telekom` и запусти deployment через Coolify MCP. В Coolify `commit` и `SOURCE_COMMIT` обозначают SHA Compose. SHA кода сверяй по `release.json`, `APP_SOURCE_COMMIT` и OCI-меткам образов.
-- Считай внешний выпуск завершённым после `finished`, `running:healthy`, сверки образов, четырёх томов, обслуживаемого CMS-снимка и внешнего HTTP. Порядок сборки, настройки, проверки и отката приведён в [runbook GHCR](docs/runbooks/ghcr-release.md). Автоматическое продвижение из `master` пока отсутствует.
+- Для деплоя GitHub Actions собирает из одного SHA кода шесть образов GHCR. Пять пакетов приватные, образ бота публичный по решению владельца. Закрепи их по digest в `Celtoman/astro-telekom-release`. Обнови SHA Compose в существующем приложении `astro-telekom` и запусти deployment через Coolify MCP. В Coolify `commit` и `SOURCE_COMMIT` обозначают SHA Compose. SHA кода сверяй по `release.json`, `APP_SOURCE_COMMIT` и OCI-меткам образов.
+- Считай внешний выпуск завершённым после `finished`, `running:healthy`, сверки образов, пяти томов, обслуживаемого CMS-снимка и внешнего HTTP. Порядок сборки, настройки, проверки и отката приведён в [runbook GHCR](docs/runbooks/ghcr-release.md). Автоматическое продвижение из `master` пока отсутствует.
 
 ## Известные особенности этого проекта
 
