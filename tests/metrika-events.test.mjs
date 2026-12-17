@@ -23,7 +23,7 @@ test('only the published configuration can override historical counter settings'
   assert.equal(metrikaBootstrap(null, page), undefined);
 });
 
-test('bootstrap loads once, queues bounded calls and uses a sanitized hit URL', () => {
+test('bootstrap loads once, queues bounded calls and initializes one page view with sanitized attribution', () => {
   const scripts = [], timers = [];
   const doc = { createElement: () => ({}), head: { appendChild: script => scripts.push(script) }, referrer: 'https://other.invalid/private?phone=123' };
   const ctx = { window: {}, document: doc, location: { origin: 'https://test.invalid' }, URL, setTimeout: fn => timers.push(fn) };
@@ -33,13 +33,34 @@ test('bootstrap loads once, queues bounded calls and uses a sanitized hit URL', 
   assert.equal(scripts.length, 1);
   assert.equal(scripts[0].async, true);
   assert.equal(ctx.window.ym.a[0][2].webvisor, false);
-  assert.equal(ctx.window.ym.a[1][2], 'https://test.invalid/kazan');
-  assert.equal(ctx.window.ym.a[1][3].referer, 'https://other.invalid');
+  const opts = ctx.window.ym.a[0][2];
+  assert.equal(ctx.window.ym.a.length, 1);
+  assert.equal(ctx.window.ym.a[0][1], 'init');
+  assert.equal(opts.url, 'https://test.invalid/kazan');
+  assert.equal(opts.referrer, 'https://other.invalid/');
+  assert.equal(opts.ecommerce, 'dataLayer');
+  assert.equal(opts.clickmap && opts.accurateTrackBounce && opts.trackLinks, true);
+  assert.equal(opts.defer, undefined);
+  assert.ok(Array.isArray(ctx.window.dataLayer));
   for (let i = 0; i < 100; ++i) ctx.window.ym(123, 'reachGoal', 'lead_created');
   assert.equal(ctx.window.ym.a.length, 65);
   scripts[0].onerror();
   assert.equal(ctx.window.__siteMetrika.failed, true);
   assert.equal(ctx.window.ym.a.length, 0);
+});
+
+test('Metrika reuses the loaded tag, keeps the data layer and strips private URL fields', () => {
+  const calls = [], layer = [{ ready:true }];
+  const window = { dataLayer: layer, ym: (...args) => calls.push(args) };
+  const document = { scripts: [{src:'https://mc.yandex.ru/metrika/tag.js'}],
+    referrer:'https://example.test/other?email=private#address' };
+  const location = { origin:'https://test.invalid', href:'https://test.invalid/kazan?utm_source=ads&phone=secret&yclid=123#private' };
+  runInNewContext(metrikaBootstrap({counterId:123,events:[]},page), { window, document, location, URL });
+  assert.equal(window.dataLayer,layer);
+  assert.equal(calls.length,1);
+  assert.equal(calls[0][2].url,'https://test.invalid/kazan?utm_source=ads&yclid=123');
+  assert.equal(calls[0][2].referrer,'https://example.test/');
+  assert.doesNotMatch(JSON.stringify(calls),/private|secret|address/);
 });
 
 function useCounter(t, counterId = 123) {

@@ -1,5 +1,7 @@
 # Покрытие тестами
 
+Проверки 17 декабря. `tests/admin-auth-ui.test.mjs` проверяет нейтральную форму, подписи и автозаполнение. `tests/metrika-events.test.mjs` проверяет единственный init без дополнительного hit, повторную загрузку, атрибуцию и dataLayer. `tests/speed-test-build.test.mjs` проверяет резервное изображение и CSP в HTML. `tests/integration-monitor.test.cjs` различает причины предупреждений и границы порогов. `services/telegram-bot/tests/test_resilience.py` проверяет текст, напоминание и восстановление для низкого баланса.
+
 Для [#763](https://github.com/Celtoman/astro-telekom/issues/763), [#764](https://github.com/Celtoman/astro-telekom/issues/764), [#765](https://github.com/Celtoman/astro-telekom/issues/765), [#767](https://github.com/Celtoman/astro-telekom/issues/767), [#772](https://github.com/Celtoman/astro-telekom/issues/772) и [#774](https://github.com/Celtoman/astro-telekom/issues/774) добавлены следующие проверки.
 
 - `services/telegram-bot/tests/test_resilience.py` проверяет недействительную сессию, ошибки токена, блокировку и возобновление через /start, журнал наблюдателя, историю инцидентов и расписание, отсутствие связи с API, пороги поиска и очистки, подтверждение с полным вопросом, очищенные ссылки и редактирование частей длинной карточки. Обращения к Telegram подменены.

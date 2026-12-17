@@ -12,7 +12,7 @@ import { Button } from "./ui/button"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "./ui/table"
 import { Input } from "./ui/input"
 import { useUnsavedChanges } from "./useUnsavedChanges"
-import type { Settings } from "../../../api/src/integration-policy"
+import type { Settings, FundsNotice } from "../../../api/src/integration-policy"
 
 type Signal={level:string;checked?:number;lastSuccess?:number;until?:number;failures?:number}
 type Overview={
@@ -25,7 +25,7 @@ type Overview={
   events:{reference:string;type:string;outcome:string;createdAt:string}[]
   incidents:{id:string;direction:string;level:string;openedAt:string;closedAt?:string}[]
   profiles:{city?:string;count:number}[]
-  usage:{balance:number|null;used:number|null;remaining:number|null;days:number|null;hours:number|null;
+  usage:{notice?:FundsNotice|null;balance:number|null;used:number|null;remaining:number|null;days:number|null;hours:number|null;
     week:{count:number;days:number|null};month:{count:number;days:number|null;noSpend:boolean};
     level:string;balanceAt:string|null;statisticsAt:string|null}
 }
@@ -64,11 +64,11 @@ const level=(data:Overview,key:string)=>{
   return ["critical","empty","config","low","warning","restored","paused"].find(x=>items?.includes(x))
     || (items.includes("stale")?"stale":data.signals[key]?.level) || (items.length&&items.every(x=>x==="ok")?"ok":"")
 }
-function SignalLabel({status,empty="Нет данных"}:{status?:string;empty?:string}) {
+function SignalLabel({status,empty="Нет данных",text}:{status?:string;empty?:string;text?:string}) {
   const fine=status==="ok", issue=status && ["critical","config","warning","low","empty","paused","restored"].includes(status)
   const Icon=fine?CheckCircle2:issue?CircleAlert:CircleDashed
   return <span className={"inline-flex items-center gap-1.5 text-sm "+(fine?"text-success":issue?["critical","empty"].includes(status!)?"text-destructive":"text-warning":"text-muted-foreground")}>
-    <Icon className="size-4 shrink-0" aria-hidden />{labels[status||""]||empty}
+    <Icon className="size-4 shrink-0" aria-hidden />{text||labels[status||""]||empty}
   </span>
 }
 const titleFor=(m:string)=>m.startsWith("profile:")?"Региональный профиль":names[m]||"Сервис"
@@ -185,9 +185,16 @@ export function IntegrationApp({apiUrl}:{apiUrl:string}) {
     }catch(e){setNotice(e instanceof Error?e.message:"Не удалось выполнить действие")}
     finally{cancel();await load();setBusy(false)}
   }
+  const u=data.usage
+  // A real method failure takes priority over a simultaneous reserve warning.
+  const fundsTitle=u.notice?.title || "Проверьте остаток DaData"
+  const fundsLevel=data.signals.funds?.level
+  const warnFunds=["critical","empty","low","warning"].includes(fundsLevel||"")
+  const dadataSummary=warnFunds && level(data,"dadata")===fundsLevel
+    && !methods.dadata.some(m=>m!=="funds" && ["critical","config"].includes(data.signals[m]?.level))
+    ? fundsTitle : undefined
   const incidents=data.incidents.filter(x=>serviceFor(x.direction)===part)
   const openCount=data.alerts.filter(x=>serviceFor(x.directions[0])===part).length
-  const u=data.usage
   const monitor=part==="dadata"||part==="tarifnik"?part:null
   const panel=(name:string,children:React.ReactNode)=><Card><CardHeader><CardTitle>{name}</CardTitle></CardHeader><CardContent className="grid gap-4 text-sm">{children}</CardContent></Card>
   const summary=(rows:string[][])=><dl className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">{rows.map(([k,v])=><div key={k} className="min-w-0 rounded-xl border bg-card p-4"><dt className="text-sm text-muted-foreground">{k}</dt><dd className="mt-1 text-xl font-semibold tabular-nums">{v}</dd></div>)}</dl>
@@ -212,7 +219,7 @@ export function IntegrationApp({apiUrl}:{apiUrl:string}) {
       {!part&&<div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{["tarifnik","dadata","telegram","metrika"].map((key,i)=>
         <a key={key} href={"/integrations/"+key} className="min-w-0 rounded-xl border bg-card p-4 shadow-sm hover:border-primary focus-visible:ring-2">
           <div className="mb-3 flex items-center justify-between"><h2 className="text-lg font-semibold">{names[key]}</h2><ArrowRight className="size-4"/></div>
-          {key!=="metrika"&&<SignalLabel status={level(data,key)} empty={key==="telegram"?bindingText(data):"Нет данных"}/>}
+          {key!=="metrika"&&<SignalLabel text={key==="dadata"?dadataSummary:undefined} status={level(data,key)} empty={key==="telegram"?bindingText(data):"Нет данных"}/>}
           <p className="mt-2 text-sm text-muted-foreground">{["Последняя передача · "+time(data.latest),"Баланс · "+fmt(u.balance," ₽"),deliveryText(data),"Счётчик, цели и публикация настроек"][i]}</p>
         </a>)}</div>}
       {part==="tarifnik"&&<>
@@ -245,6 +252,7 @@ export function IntegrationApp({apiUrl}:{apiUrl:string}) {
       {part==="dadata"&&["Обзор","Расходы"].includes(tab)&&<>
         {summary([["Баланс",fmt(u.balance," ₽")],["Запас",u.month.noSpend?"Нет расхода":fmt(u.days," дн.")],[(u.statisticsAt&&Math.floor((Date.parse(u.statisticsAt)+10800000)/86400000)===Math.floor((data.checkedAt+10800000)/86400000))?"Подсказок сегодня":"Подсказок на момент замера",fmt(u.used)],["Осталось подсказок",fmt(u.remaining)]])}
         {panel("Расходы и прогноз",<>
+          {warnFunds && u.notice && <p className="font-medium">{fundsTitle} · {u.notice.detail}</p>}
           <p>Баланс · {time(u.balanceAt)}. Статистика · {time(u.statisticsAt)}</p>
           {(data.signals.statistics?.level==="stale"||!!data.signals.statistics?.failures||!u.statisticsAt||data.checkedAt-Date.parse(u.statisticsAt)>7200000)&&<p>Нет свежей статистики подсказок. Приём заявок продолжается.</p>}
           {(!u.balanceAt||!!data.signals.balance?.failures||data.checkedAt-Date.parse(u.balanceAt)>7200000)&&<p>Свежего баланса нет. Показатели не влияют на приём заявок.</p>}
@@ -263,8 +271,8 @@ export function IntegrationApp({apiUrl}:{apiUrl:string}) {
           </>)}
           {panel("Состояние сервисов",methods[part].map(key=><div key={key} className="flex flex-wrap items-center justify-between gap-2 border-b pb-3 last:border-0">
         <div><p className="font-medium">{key==="tarifnik"?"Соединение":key==="telegram"?"Доставка карточек":names[key]}</p>
-          {(key!=="telegram"||data.signals[key]?.lastSuccess)&&<p className="text-muted-foreground">Последний успех · {time(data.signals[key]?.lastSuccess)}</p>}</div>
-        <SignalLabel status={key==="suggest"&&u.remaining===0?"empty":data.signals[key]?.level} empty={key==="telegram"?"Пока нет данных о доставке":"Нет данных"}/></div>))}
+          {key==="funds"?<p className="text-muted-foreground">{warnFunds && u.notice?u.notice.detail:"Проверено · "+time(data.signals.funds?.checked)}</p>:(key!=="telegram"||data.signals[key]?.lastSuccess)&&<p className="text-muted-foreground">Последний успех · {time(data.signals[key]?.lastSuccess)}</p>}</div>
+        <SignalLabel text={key==="funds"&&warnFunds?fundsTitle:undefined} status={key==="suggest"&&u.remaining===0?"empty":data.signals[key]?.level} empty={key==="telegram"?"Пока нет данных о доставке":"Нет данных"}/></div>))}
           {part==="tarifnik"&&<p className="text-sm">{!data.transfer?"Передача отключена":labels[data.mode||""]||"Нет данных о состоянии канала"}</p>}
         </div>
         {part==="tarifnik"&&panel("Последние события",<>
@@ -277,7 +285,7 @@ export function IntegrationApp({apiUrl}:{apiUrl:string}) {
       {tab==="Инциденты"&&panel("История инцидентов",incidents.length?incidents.map(x=>
         <div className="flex flex-wrap justify-between gap-2 border-b pb-3" key={x.id}><div>
           <p className="font-medium">{titleFor(x.direction)}</p><p>{time(x.openedAt)} — {x.closedAt?time(x.closedAt):"сейчас"}</p></div>
-          <SignalLabel status={x.closedAt?"ok":x.level}/></div>):"Инцидентов не зарегистрировано.")}
+          <SignalLabel text={!x.closedAt&&x.direction==="funds"?fundsTitle:undefined} status={x.closedAt?"ok":x.level}/></div>):"Инцидентов не зарегистрировано.")}
       {part==="dadata"&&tab==="Настройки"&&panel("Пороги предупреждений",<>
         <p>Укажите значения для трёх уровней от предупреждения до критического.</p>
         {(["money","reserve","usage"] as const).map((key,i)=><fieldset key={key} className="grid grid-cols-3 gap-3">

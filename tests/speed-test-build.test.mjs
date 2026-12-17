@@ -30,6 +30,9 @@ test('SPEED_TEST real Astro fixtures preserve optional routing, final CSP isolat
       const page = await readFile(join(next.dist, path), 'utf8');
       assert.equal((page.match(/__siteMetrika=settings/g) ?? []).length, 1, path);
       assert.match(page, /"counterId":12345678/);
+      assert.match(page, /<noscript>[\s\S]*?mc\.yandex\.ru\/watch\/12345678[\s\S]*?<\/noscript>/);
+      assert.equal(page.split('mc.yandex.ru/metrika/tag.js').length, 2);
+      assert.ok(policy(page).get('img-src').includes('https://mc.yandex.ru'));
     }
     const html = await readFile(join(next.dist, 'proverit-skorost-interneta/index.html'), 'utf8');
     const csp = policy(html);

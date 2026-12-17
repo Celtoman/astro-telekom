@@ -1,9 +1,6 @@
 import { useEffect, useState, type SubmitEvent } from "react"
-import { CircleAlert, LockKeyhole } from "lucide-react"
-import { Alert, AlertDescription, AlertTitle } from "./ui/alert"
 import { Button } from "./ui/button"
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "./ui/card"
-import { Field, FieldError, FieldGroup, FieldLabel } from "./ui/field"
+import { Field, FieldLabel } from "./ui/field"
 import { Input } from "./ui/input"
 
 type LoginState = "checking" | "ready" | "submitting"
@@ -24,6 +21,7 @@ export function AdminLogin({ apiUrl }: { apiUrl: string }) {
 
   async function submit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
+    if (state !== "ready") return
     setError("")
     setState("submitting")
     const form = new FormData(event.currentTarget)
@@ -34,61 +32,30 @@ export function AdminLogin({ apiUrl }: { apiUrl: string }) {
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ email: form.get("email"), password: form.get("password") }),
       })
-      if (!response.ok) {
-        const payload = await response.json().catch(() => null) as { message?: string } | null
-        throw new Error(payload?.message || "Не удалось войти")
-      }
+      if (!response.ok) throw new Error()
       window.location.replace("/")
-    } catch (caught: unknown) {
-      setError(caught instanceof Error ? caught.message : "Не удалось войти")
+    } catch {
+      setError("Не удалось войти. Проверьте логин и пароль.")
       setState("ready")
     }
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-muted/40 px-4 py-10">
-      <div className="flex w-full max-w-md flex-col gap-5">
-        <header className="flex items-center gap-3 px-1">
-          <span className="flex size-9 items-center justify-center rounded-lg bg-primary font-heading text-lg font-semibold text-primary-foreground">д</span>
-          <div>
-            <p className="font-heading font-semibold">Дом.ру · Платформа</p>
-            <p className="text-sm text-muted-foreground">Административный контур</p>
-          </div>
-        </header>
-        <Card>
-          <CardHeader>
-            <div className="mb-2 flex size-9 items-center justify-center rounded-lg border bg-muted text-muted-foreground"><LockKeyhole /></div>
-            <CardTitle>Вход администратора</CardTitle>
-            <CardDescription>Используйте учетную запись, созданную при настройке платформы.</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <form className="flex flex-col gap-5" onSubmit={submit}>
-              <FieldGroup>
-                <Field data-invalid={Boolean(error)} data-disabled={state !== "ready"}>
-                  <FieldLabel htmlFor="email">Email</FieldLabel>
-                  <Input id="email" name="email" type="email" autoComplete="username" required aria-invalid={Boolean(error)} disabled={state !== "ready"} />
-                </Field>
-                <Field data-invalid={Boolean(error)} data-disabled={state !== "ready"}>
-                  <FieldLabel htmlFor="password">Пароль</FieldLabel>
-                  <Input id="password" name="password" type="password" autoComplete="current-password" required aria-invalid={Boolean(error)} disabled={state !== "ready"} />
-                  {error ? <FieldError>{error}</FieldError> : null}
-                </Field>
-              </FieldGroup>
-              <Button type="submit" size="lg" disabled={state !== "ready"}>
-                {state === "submitting" ? "Выполняется вход…" : state === "checking" ? "Проверка сессии…" : "Войти"}
-              </Button>
-            </form>
-          </CardContent>
-          <CardFooter className="text-xs text-muted-foreground">Сессия хранится в защищенной HttpOnly cookie и действует до 12 часов.</CardFooter>
-        </Card>
-        {error ? (
-          <Alert variant="destructive">
-            <CircleAlert />
-            <AlertTitle>Вход не выполнен</AlertTitle>
-            <AlertDescription>Проверьте email и пароль и повторите попытку.</AlertDescription>
-          </Alert>
-        ) : null}
-      </div>
+    <main className="flex min-h-dvh items-center justify-center bg-background px-6 py-10">
+      <form className="grid w-full max-w-xs gap-5" onSubmit={submit} aria-busy={state !== "ready"}>
+        <Field>
+          <FieldLabel htmlFor="email">Логин</FieldLabel>
+          <Input id="email" name="email" type="email" autoComplete="username" autoCapitalize="none"
+            spellCheck={false} required disabled={state !== "ready"} />
+        </Field>
+        <Field>
+          <FieldLabel htmlFor="password">Пароль</FieldLabel>
+          <Input id="password" name="password" type="password" autoComplete="current-password"
+            required disabled={state !== "ready"} />
+        </Field>
+        {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
+        <Button type="submit" size="lg" className="w-full" disabled={state !== "ready"}>Войти</Button>
+      </form>
     </main>
   )
 }

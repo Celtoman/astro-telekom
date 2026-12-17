@@ -647,6 +647,9 @@ class View:
             lines=["Интеграция",stamp,"Ожидают обработки · "+str(info["waiting"]),
                    "Требуют решения · "+str(info["count"]),"Открытые инциденты · "+str(info["incidents"]),
                    "Последняя передача · "+clock(info.get("latest"))]
+            for active in info.get("active",[]):
+                if active["direction"]=="funds" and active.get("notice"):
+                    lines.append(active["notice"]["title"]+" · "+active["notice"]["detail"])
             if not info.get("processing") or not info.get("transfer"):
                 lines.append("⏸️ Автоматическая обработка или передача выключена")
             nav=[(icons.get(signals.get(key,{}).get("level"),"⚪")+" "+title,"direction:"+key) for key,title in directions.items()]

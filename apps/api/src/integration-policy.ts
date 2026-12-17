@@ -21,7 +21,9 @@ export function validSettings(raw:unknown): raw is Settings {
     && [0,5,10,15,30,45,60].includes(s.first) && [0,15,30,60,120,180,360].includes(s.repeat)
     && Number.isSafeInteger(s.pauseUntil) && s.pauseUntil>=0 && s.pauseUntil<=8640000000000000;
 }
+export type FundsNotice = { reason: string; title: string; detail: string };
 export interface Signal {
+  notice?:FundsNotice|null;
   level:string; failures:number; lastSuccess?:number; checked?:number; actual?:number;
   errorClass?:string; limitedUntil?:number;
   sessions?:Record<string,number>; until?:number; recovery?:number; probes?:number;
@@ -75,12 +77,30 @@ export function usageSummary(input:Sample[],now:number,settings:Settings) {
   const speed=stats && base && +stats.at>+base.at ? (used!-base.used!)*hour/(+stats.at-+base.at) : 0;
   const hours=speed>0 && remaining!==null?remaining/speed:null;
   const severity=(match:(index:number)=>boolean)=>[2,1,0].find(i=>match(i))??-1;
-  const funds=severity(i=>(balance!==null && balance<=settings.money[i])||(days!==null && days<=settings.reserve[i]));
+  const cash=severity(i=>balance!==null && balance<=settings.money[i]);
+  const reserve=severity(i=>days!==null && days<=settings.reserve[i]);
   const quota=severity(i=>pct!==null && pct>=settings.usage[i]);
   const risk=hours!==null && now+hours*hour<today+day ? (hours<1?2:1):-1;
-  return {balance,used,remaining,days,week,month,hours,pct,
+  const highest=Math.max(cash,reserve,quota,risk);
+  const number=(n:number,digits=0)=>n.toLocaleString('ru-RU',{minimumFractionDigits:digits,maximumFractionDigits:digits});
+  const reasons:FundsNotice[]=[];
+  if(balance!==null && balance<=0) reasons.push({reason:'money',title:'Баланс DaData исчерпан',detail:number(balance,2)+' ₽'});
+  if(remaining===0) reasons.push({reason:'quota',title:'Лимит подсказок DaData исчерпан',detail:'Осталось 0 подсказок'});
+  const empty=reasons.length>0;
+  if(!empty && highest>=0){
+    if(cash===highest && balance!==null) reasons.push({reason:'money',title:'Низкий баланс DaData',
+      detail:number(balance,2)+' ₽ · порог '+number(settings.money[cash])+' ₽'});
+    if(reserve===highest && days!==null) reasons.push({reason:'reserve',title:'Малый запас средств DaData',
+      detail:'По прогнозу '+number(days)+' дн. · порог '+number(settings.reserve[reserve])+' дн.'});
+    if(quota===highest && pct!==null) reasons.push({reason:'quota',title:'Мало подсказок DaData',
+      detail:'Использовано '+number(pct,1)+' % · порог '+number(settings.usage[quota])+' %'});
+    if(risk===highest && hours!==null) reasons.push({reason:'speed',title:'Подсказки DaData могут закончиться до полуночи',
+      detail:'По прогнозу осталось '+number(Math.ceil(hours*60))+' мин · '+(risk===2?'менее часа':'до конца дня')});
+  }
+  const notice=reasons.length ? { ...reasons[0], detail:reasons.map((r,i)=>i?r.title+' · '+r.detail:r.detail).join('. ') } : null;
+  return {balance,used,remaining,days,week,month,hours,pct,notice,
     balanceAt:money?.at??null,statisticsAt:stats?.at??null,spentYesterday:totals.get(today-day)??null,
-    level:balance===0 || remaining===0?'empty':['ok','warning','low','critical'][Math.max(funds,quota,risk)+1]};
+    level:empty?'empty':['ok','warning','low','critical'][highest+1]};
 }
 
 // Statistics polls are sequential measurements, not lead sessions in a five-minute window.

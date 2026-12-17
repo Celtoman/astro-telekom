@@ -11,7 +11,7 @@ LABELS={"coverage":"Проверка дома","contract":"Договор","phon
         "telegram":"Доставка в Telegram","telegram-process":"Получение команд",
         "telegram-card":"Отдельные карточки","receipt-conflict":"Конфликт ID Тарифника",
         "phone-unverified":"Неподтверждённый отказ по телефону","retention":"Сверка итогов перед удалением",
-        "balance":"Баланс DaData","statistics":"Статистика DaData","funds":"Запас средств DaData"}
+        "balance":"Баланс DaData","statistics":"Статистика DaData","funds":"Остаток и лимиты DaData"}
 SYSTEMS={"all":"Все","telegram":"Telegram","tarifnik":"Тарифник","dadata":"DaData","domru":"Дом.ру"}
 EVENTS={"telegram":"Оповещение в Telegram","reminder":"Напоминание","recovered":"Восстановление в Telegram",
         "mail":"Техническое письмо","mail-recovery":"Письмо о восстановлении","affected":"Ошибка обработки",
@@ -60,12 +60,18 @@ async def notify(view,info,p,paused,now):
         current=slot(elapsed) if critical else 0
         changed=previous.get("level")!=item["level"]
         remind=not changed and current>previous.get("slot",0)
-        if not (changed or remind or previous.get("waiting")!=waiting or previous.get('elapsed')!=elapsed):
+        notice=item.get("notice") or {}
+        funds=item["direction"]=="funds"
+        if not (changed or remind or previous.get("notice")!=item.get("notice") or previous.get("waiting")!=waiting or previous.get('elapsed')!=elapsed):
             continue
         direction=item["direction"]
         title=LABELS.get(direction,"Интеграция")
         body=("🔴 Сбой" if critical else "🟡 Предупреждение")+" · "+title+"\nС "+clock(item["openedAt"])+" МСК"
         body+=f"\nПрошло, мин · {elapsed}   В ожидании · {waiting}"
+        if funds:
+            title=notice.get("title",title)
+            detail=notice.get("detail","Проверьте баланс и суточный лимит.")
+            body=("🔴 " if critical else "🟡 ")+title+"\n"+detail+"\nС "+clock(item["openedAt"])+" МСК"
         if direction=="tarifnik":
             body+="\nПроверка соединения сама по себе не останавливает передачу."
         audible=p["sound"] and p["sounds"]["technical"] and (not night or
@@ -78,7 +84,8 @@ async def notify(view,info,p,paused,now):
                 raise
             mid=await view.show(body,buttons,silent=not audible or not (changed or remind))
         if mid==previous.get("mid") and (remind or (changed and previous and critical)):
-            await view.show(f"{title} · сбой продолжается {elapsed} мин. В ожидании · {waiting}",buttons,silent=not audible)
+            reminder=f"{title} · {detail}" if funds else f"{title} · сбой продолжается {elapsed} мин. В ожидании · {waiting}"
+            await view.show(reminder,buttons,silent=not audible)
         view.incidents[key]={**item,"mid":mid,"slot":current,"waiting":waiting,"elapsed":elapsed}
         if changed or remind:
             await remember(view,key,"reminder" if remind else "telegram")
@@ -88,6 +95,8 @@ async def notify(view,info,p,paused,now):
         previous=view.incidents[key]
         title=LABELS.get(previous["direction"],"Интеграция")
         text=f"Восстановлено · {title}\nДлительность, мин · {minutes(previous,now)}   В ожидании · {waiting}"
+        if previous["direction"]=="funds":
+            text="Остаток и лимиты DaData в норме."
         nav=[[("Интеграция","integration")],HOME]
         if previous.get("level") in ("critical","empty"):
             await view.show(text,nav,silent=night or not (p["sound"] and p["sounds"].get("recovery")))
@@ -111,10 +120,18 @@ async def history(view,action,raw,mid):
               "До "+clock(item["closedAt"]) if item.get("closedAt") else "Ещё не устранено",
               f"Длительность, мин · {minutes(item,datetime.now(MSK))}",
               f"Связанных заявок в журнале · {data['affected']}"]
+        if item["direction"]=="funds":
+            text[1]="Предупреждение о запасе"
+            if not item.get("closedAt"):
+                info=await view.api_call("home")
+                notice=next((x.get("notice") for x in info.get("active",[]) if x["id"]==key),None)
+                if notice:
+                    text[:2]=[notice["title"],notice["detail"]]
         rows=[]
         for e in data["events"]:
             ref=e.get("reference")
-            text.append(clock(e["at"])+" · "+EVENTS.get(e["event"],"Изменение")+(" · "+ref if ref else ""))
+            label="Критический порог" if item["direction"]=="funds" and e["event"]=="critical" else EVENTS.get(e["event"],"Изменение")
+            text.append(clock(e["at"])+" · "+label+(" · "+ref if ref else ""))
             if ref:
                 rows.append([(ref,"card:"+ref[3:])])
         if offset:

@@ -2,6 +2,31 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { connectionState, nextProbe, usageSummary, validSettings, defaults, advanceMethod } = require('../apps/api/dist/integration-policy.js');
 
+test('DaData reserve warnings distinguish money, daily allowance, forecast and missing readings',()=>{
+  const now=Date.parse('2026-12-17T09:00:00Z');
+  const row=(balance,used,remaining,h=0)=>({at:new Date(now-h*3600000),balance,used,remaining});
+  const summary=(...rows)=>usageSummary(rows,now,defaults);
+  const low=summary(row(96.2,3146,6895));
+  assert.equal(low.level,'critical');
+  assert.equal(low.notice.title,'Низкий баланс DaData');
+  assert.match(low.notice.detail,/96,20 ₽.*100 ₽/);
+  assert.equal(summary(row(100,0,500)).level,'critical');
+  assert.equal(summary(row(101,0,500)).level,'low');
+  assert.equal(summary(row(0,0,500)).notice.title,'Баланс DaData исчерпан');
+  assert.equal(summary(row(900,95,5)).notice.title,'Мало подсказок DaData');
+  assert.match(summary(row(900,95,5)).notice.detail,/95.*%/);
+  assert.equal(summary(row(900,100,0)).notice.title,'Лимит подсказок DaData исчерпан');
+  assert.equal(summary(row(900,60,40),row(900,5,95,1)).notice.reason,'speed');
+  assert.equal(summary().notice,null);
+  assert.equal(summary(row(900,2,98)).notice,null);
+  assert.equal(summary(row(null,2,98)).notice,null);
+  assert.equal(summary(row(100,null,null)).notice.reason,'money');
+  // Three complete Moscow days plus the current half-day.
+  const history=Array.from({length:85},(_,h)=>row(600+h*10,1,100,h));
+  assert.equal(summary(...history.slice(0,73)).notice,null);
+  assert.equal(summary(...history).notice.reason,'reserve');
+});
+
 test('one connection per hour, real success suppresses probes and only a real operation confirms API', () => {
   const hour=3600000, now=10*hour;
   assert.equal(nextProbe(now-hour+1,0),now+1);

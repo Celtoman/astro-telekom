@@ -1,5 +1,7 @@
 # Платформа партнёрских сайтов провайдеров
 
+Вход в админку содержит только логин, пароль и кнопку. [Метрика](docs/plans/2026-12-08-metrika-launch.md) использует опубликованный номер счётчика. Предупреждения [DaData](docs/api-contracts.md) различают баланс, прогноз, квоту и доступность API.
+
 [Что осталось до запуска](docs/plans/2026-12-17-domru-remediation-production.md) · [Навигация по планам](docs/plans/README.md) · [GitHub #776](https://github.com/Celtoman/astro-telekom/issues/776)
 
 **17 декабря.** [Формы](docs/research/2026-12-17-domru-package-2.md) и [передача в Тарифник](docs/research/2026-12-17-domru-package-1.md) работают в кампании test на защищённом домене. [Журнал и XLSX](docs/research/2026-12-17-domru-issue-review.md) сверены. [Telegram](services/telegram-bot/README.md) принимает команды, отправляет новые карточки и поддерживает ручные решения. [Проверены шесть исправлений и включена техническая почта](docs/research/2026-12-17-domru-telegram-six.md). Для реального трафика предстоит отдельный переход.

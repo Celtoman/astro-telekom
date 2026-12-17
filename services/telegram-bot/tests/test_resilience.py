@@ -134,6 +134,22 @@ class Reliability(unittest.IsolatedAsyncioTestCase):
         self.assertNotIn("abc",self.v.incidents)
         self.assertEqual([v.kwargs["filter"] for v in self.api.call.await_args_list],["telegram","recovered"])
 
+    async def test_funds_are_not_a_service_outage(self):
+        from bot.cards import MSK,datetime,timedelta
+        self.v.show=AsyncMock(return_value=4)
+        now=datetime.now(MSK)
+        notice=dict(reason="money",title="Низкий баланс DaData",detail="96,20 ₽ · порог 100 ₽")
+        item=dict(id="money",direction="funds",level="critical",openedAt=now.isoformat(),notice=notice)
+        p=dict(night=False,sound=True,sounds={"technical":True})
+        for i in [0,30]:
+            await self.v.alerts(dict(active=[item]),p,False,now+timedelta(minutes=i))
+        for call in self.v.show.await_args_list:
+            self.assertIn("96,20 ₽",call.args[0])
+            self.assertIn("100 ₽",call.args[0])
+            self.assertNotIn("сбой",call.args[0].lower())
+        await self.v.alerts(dict(resolved=["money"]),p,False,now+timedelta(minutes=31))
+        self.assertIn("норме",self.v.show.await_args.args[0])
+
     async def test_watch_does_not_drop_unacknowledged_timestamps(self):
         from bot.watch import sync
         from concurrent.futures import ThreadPoolExecutor

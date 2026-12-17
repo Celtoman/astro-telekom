@@ -3,7 +3,9 @@ import { requestJson } from "../lib/admin-api.mjs"
 import { Button } from "./ui/button"
 import { Badge } from "./ui/badge"
 
-export type IncidentGroup={id:string;directions:string[];level:string;openedAt:string}
+import type { FundsNotice } from "../../../api/src/integration-policy"
+
+export type IncidentGroup={notice?:FundsNotice|null;id:string;directions:string[];level:string;openedAt:string}
 const labels:Record<string,string>={
   tarifnik:"Соединение с Тарифником",delivery:"Передача заявок",coverage:"Проверка покрытия",contract:"Проверка договора",
   statistics:"Статистика DaData",balance:"Баланс DaData",funds:"Остаток и лимиты DaData",phone:"Проверка телефона",suggest:"Подсказки адреса",
@@ -28,7 +30,8 @@ export function AlertRows({items,now}:{items:IncidentGroup[];now:number}){
     return <li key={item.id} className="flex flex-wrap items-center gap-x-3 gap-y-1">
       <Badge variant={critical(item)?"destructive":"warning"}>{critical(item)?"Критично":"Внимание"}</Badge>
       <a className="font-medium underline underline-offset-4" href={service==="leads"?"/leads":"/integrations/"+service+"?tab=incidents"}>
-        {item.directions.map(k=>labels[k]||"Региональный профиль").join(" и ")}</a>
+        {item.notice?.title||item.directions.map(k=>labels[k]||"Региональный профиль").join(" и ")}</a>
+      {item.notice && <span>{item.notice.detail}</span>}
       <span>С {new Date(item.openedAt).toLocaleString("ru-RU",{timeZone:"Europe/Moscow",dateStyle:"short",timeStyle:"short"})} МСК · {elapsed(item.openedAt,now)}</span>
     </li>
   })}</ul>
@@ -57,7 +60,7 @@ export function IntegrationAlerts({apiUrl}:{apiUrl:string}){
     return ()=>{current=false;clearInterval(timer);window.removeEventListener("focus",refresh);document.removeEventListener("visibilitychange",refresh)}
   },[apiUrl])
   const urgent=items.filter(critical)
-  const signature=urgent.map(i=>[i.id,i.level,...i.directions].join("/")).sort().join(",")
+  const signature=urgent.map(i=>[i.id,i.level,i.notice?.reason,...i.directions].join("/")).sort().join(",")
   const folded=dismissed===signature
   if(!items.length&&!failed)return null
   return <div role="status" className="grid gap-2 border-b bg-muted/40 px-4 py-2 text-sm sm:px-6">

@@ -16,6 +16,19 @@ test('admin routes use React authentication roots instead of the legacy prompt U
   assert.match(login, /<AdminLogin[^>]+client:load/);
 });
 
+test('login contains only neutral controls and never displays the server message', () => {
+  const page = readFileSync(join(root, 'pages', 'login.astro'), 'utf8');
+  const login = readFileSync(join(root, 'components', 'AdminLogin.tsx'), 'utf8');
+  assert.match(page, /<title>Вход<\/title>/);
+  assert.doesNotMatch(page + login, /Дом\.ру|Платформа|Административный|HttpOnly|LockKeyhole|payload\?\.message/);
+  assert.equal(login.match(/<Input /g)?.length, 2);
+  assert.match(login, /htmlFor="email">Логин/);
+  assert.match(login, /autoComplete="username"/);
+  assert.match(login, /autoComplete="current-password"/);
+  assert.match(login, /type="submit".*>Войти</);
+  assert.match(login, /role="alert"/);
+});
+
 test('browser authentication uses credentialed cookie requests and never reads a raw token', () => {
   const authPaths = [
     join(root, 'components', 'AdminApp.tsx'),

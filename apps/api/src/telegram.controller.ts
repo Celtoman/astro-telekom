@@ -264,7 +264,9 @@ export class TelegramService {
       ]);
       return {count,oldest:first?.createdAt,reasons,settings:overview.settings,revision:overview.revision,enabled:overview.telegramDelivery.enabled,
         resolved:overview.incidents.filter(x=>!!x.closedAt).map(x=>x.id),
-        active:overview.incidents.filter(x=>!x.closedAt).map(({id,direction,level,openedAt})=>({id,direction,level,openedAt})),
+        active:overview.incidents.filter(x=>!x.closedAt).map(({id,direction,level,openedAt})=>({
+          id,direction,level,openedAt,...(direction==='funds'?{notice:overview.usage.notice}:{}),
+        })),
         signals:overview.signals,checkedAt:overview.checkedAt,latest:overview.latest,transfer:overview.transfer,
         processing:overview.processing,capabilities:overview.capabilities,
         status:overview.signals.tarifnik?.level,incidents:overview.incidents.filter(x=>!x.closedAt).length,

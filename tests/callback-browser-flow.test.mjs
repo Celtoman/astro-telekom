@@ -190,7 +190,8 @@ test('tariff and router callbacks keep the submission on error and restore the g
     const navigate=path=>{
       globalThis.location={href:origin+path,origin};
       globalThis.window={ym(_id,method,value,params){
-        if(method==='hit')steps.push(new URL(value).pathname);
+        assert.notEqual(method,'hit','init already tracks the page view');
+        if(method==='init')steps.push(new URL(value.url).pathname);
         if(method==='reachGoal'){steps.push(value);goals.push({name:value,params});}
       }};
       runInNewContext(metrikaBootstrap({counterId:653,events},{pageType:path===cityPath?'CITY_HOME':'CITY_TARIFF_DETAIL',path}),{

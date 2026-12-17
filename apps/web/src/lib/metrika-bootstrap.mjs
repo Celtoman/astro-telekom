@@ -16,12 +16,26 @@ export function metrikaBootstrap(config, page) {
     function pending(){if(pending.a.length<65 && Date.now()-start<30000)pending.a.push(arguments)}
     pending.a=[];pending.l=start;
     w.ym=w.ym||pending;
-    w.ym(settings.counterId,'init',{clickmap:true,trackLinks:false,accurateTrackBounce:true,webvisor:false,defer:true});
-    var pageUrl=location.origin+settings.path;
-    var referer='';
-    try{if(d.referrer)referer=new URL(d.referrer).origin}catch{}
-    w.ym(settings.counterId,'hit',pageUrl,{referer:referer});
-    var s=d.createElement('script');s.async=true;s.src='https://mc.yandex.ru/metrika/tag.js';
+    w.dataLayer=w.dataLayer||[];
+    var pageUrl=new URL(settings.path,location.origin);
+    var referrer='';
+    try{
+      var current=new URL(location.href);
+      for(var key of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','yclid']){
+        var value=current.searchParams.get(key);
+        if(value && /^[a-z0-9а-яё_. -]{1,128}$/i.test(value) && !/(?:^|[^0-9])[78][0-9]{10}(?:$|[^0-9])/.test(value)){
+          pageUrl.searchParams.set(key,value);
+        }
+      }
+    }catch{}
+    try{
+      var source=new URL(d.referrer);
+      if(source.protocol==='https:'||source.protocol==='http:')referrer=source.origin+'/';
+    }catch{}
+    w.ym(settings.counterId,'init',{clickmap:true,ecommerce:"dataLayer",referrer:referrer,url:pageUrl.href,accurateTrackBounce:true,trackLinks:true,webvisor:false});
+    var src='https://mc.yandex.ru/metrika/tag.js';
+    for(var j=0;d.scripts && j<d.scripts.length;j++)if(d.scripts[j].src===src)return;
+    var s=d.createElement('script');s.async=true;s.src=src;
     s.onerror=function(){pending.a.length=0;settings.failed=true};
     setTimeout(function(){if(w.ym===pending)pending.a.length=0},30000);
     d.head.appendChild(s);

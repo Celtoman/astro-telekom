@@ -126,6 +126,16 @@ export class IntegrationMonitor {
       return null;
     });
   }
+  private async updateFunds(tx:Tx,now:number,refresh=true) {
+    await lock(tx,'funds');
+    const config=await tx.integrationState.findUnique({where:{key:'settings'}});
+    const samples=await tx.integrationUsage.findMany({where:{at:{gte:new Date(now-32*day)}},orderBy:{at:'asc'}});
+    const summary=usageSummary(samples,now,validSettings(config?.data)?config.data:defaults);
+    if(refresh && (summary.balanceAt||summary.statisticsAt)) await updateSignal(tx,'funds',{
+      level:summary.level,checked:now,notice:summary.notice,failures:0,
+    });
+    return {samples,summary};
+  }
   async settings(siteId:string,body:{revision?:number;settings?:unknown;patch?:unknown;confirmed?:boolean}) {
     await this.site(siteId);
     if(!body || (body.patch===undefined?!validSettings(body.settings):body.settings!==undefined) || !Number.isSafeInteger(body.revision)) throw new BadRequestException('Проверьте значения настроек');
@@ -147,15 +157,29 @@ export class IntegrationMonitor {
         if(owner?.mode==='verified' && owner.generation) await put(tx,'telegram:pause',{generation:owner.generation,until:config.pauseUntil});
       }
       const result=await put(tx,'settings',config);
+      if((['money','reserve','usage'] as const).some(key=>config[key].some((n,i)=>n!==before[key][i])))
+        await this.updateFunds(tx,Date.now());
       return {revision:result.revision,settings:config};
     });
   }
   async alerts() {
     const [active,states]=await Promise.all([
       this.db.integrationIncident.findMany({where:{closedAt:null},orderBy:[{openedAt:'desc'},{id:'asc'}]}),
-      this.db.integrationState.findMany({where:{key:{in:['statistics','balance','suggest','phone']}}}),
+      this.db.integrationState.findMany({where:{key:{in:['statistics','balance','suggest','phone','funds']}}}),
     ]);
-    const items=groupIncidents(active,Object.fromEntries(states.map(s=>[s.key,(s.data as unknown as Signal).errorClass])));
+    const state=states.find(s=>s.key==='funds')?.data as unknown as Signal|undefined;
+    let notice=state?.notice;
+    if(notice===undefined && active.some(i=>i.direction==='funds')){
+      // Older observations predate the stored explanation. Only read until the next regular poll.
+      const now=Date.now();
+      const [samples,config]=await Promise.all([
+        this.db.integrationUsage.findMany({where:{at:{gte:new Date(now-32*day)}}}),
+        this.db.integrationState.findUnique({where:{key:'settings'}}),
+      ]);
+      notice=usageSummary(samples,now,validSettings(config?.data)?config.data:defaults).notice;
+    }
+    const items=groupIncidents(active,Object.fromEntries(states.map(s=>[s.key,(s.data as unknown as Signal).errorClass])))
+      .map(item=>item.directions.includes('funds')?{...item,notice}:item);
     return {items,count:items.length,critical:items.filter(i=>['critical','empty'].includes(i.level)).map(i=>i.id)};
   }
   async snapshot(siteId:string) {
@@ -192,8 +216,10 @@ export class IntegrationMonitor {
         checked:s.checked,lastSuccess:s.lastSuccess,until:s.until,failures:s.failures}];
     }));
     const state=channel?.state as {mode?:string;next?:number}|null;
-    return {checkedAt:now,telegramDelivery,signals,incidents,settings,revision:config?.revision??0,usage:usageSummary(usage,now,settings),
-      alerts:groupIncidents(incidents,Object.fromEntries(records.map(s=>[s.key,(s.data as unknown as Signal).errorClass]))),
+    const summary=usageSummary(usage,now,settings);
+    return {checkedAt:now,telegramDelivery,signals,incidents,settings,revision:config?.revision??0,usage:summary,
+      alerts:groupIncidents(incidents,Object.fromEntries(records.map(s=>[s.key,(s.data as unknown as Signal).errorClass])))
+        .map(item=>item.directions.includes('funds')?{...item,notice:summary.notice}:item),
       events:events.map(({lead,...event})=>({...event,reference:leadReference(lead.number)})),
       tasks:tasks.map(({number,...task})=>({...task,reference:leadReference(number)})),
       capabilities:capabilities(),groups,transfers,latest:latest?.deliveryConfirmedAt,mode:state?.mode,next:state?.next,
@@ -258,10 +284,7 @@ export class IntegrationMonitor {
     const at=new Date(Math.floor(now/hour)*hour);
     const update={balance:money?.balance,used:stats?.services?.suggestions,remaining:stats?.remaining?.suggestions};
     await this.db.integrationUsage.upsert({where:{at},create:{at,...update},update});
-    const config=await this.db.integrationState.findUnique({where:{key:'settings'}});
-    const samples=await this.db.integrationUsage.findMany({where:{at:{gte:new Date(now-32*day)}},orderBy:{at:'asc'}});
-    const summary=usageSummary(samples,now,validSettings(config?.data)?config.data:defaults);
-    if(money||stats) await this.db.$transaction(tx=>updateSignal(tx,'funds',{level:summary.level,checked:now,failures:0}));
+    const {samples,summary}=await this.db.$transaction(tx=>this.updateFunds(tx,now,!!(money||stats)));
     const yesterday=new Date(Math.floor((now+3*hour)/day)*day-day);
     const last=samples.filter(r=>+r.at>=+yesterday-3*hour && +r.at<+yesterday+21*hour).at(-1);
     if(last) {

@@ -116,6 +116,7 @@ if (metrikaBootstrap) Astro.csp.insertScriptHash(scriptHash(metrikaBootstrap));
   <body data-page-kind={currentRoute?.kind === 'GLOBAL_PAGE' ? currentRoute.id : currentRoute?.kind ?? 'NOT_FOUND'}
     data-city-name={city?.name} data-region-name={city?.region.name}
     data-connection-phone={site.connectionPhone} data-support-phone={site.supportPhone} class:list={["general-home-page", { "city-home-page": currentRoute?.kind === "CITY_HOME" && cityComposition === "3.0.0" }]}>
+    {metrikaConfig && <noscript><div hidden><img src={`https://mc.yandex.ru/watch/${metrikaConfig.counterId}`} width="1" height="1" alt="" /></div></noscript>}
     <GeneralHomeHeader {site} {city} cities={catalog.cities} routes={catalog.routes} {localSections} {addressPageSlug} {supportPageSlug} {citySwitchPath} {menuSupportContact} />
     <main>
       <slot />
