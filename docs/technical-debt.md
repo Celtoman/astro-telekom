@@ -12,7 +12,7 @@
 | --- | --- | --- |
 | TD-274 | [#756](https://github.com/Celtoman/astro-telekom/issues/756) 🟢 | P0. Сайт подтверждает заказ обратного звонка без передачи обращения в Tarifnik |
 | TD-275 | [#757](https://github.com/Celtoman/astro-telekom/issues/757) ✅ | P1. Исправлены подписи получателя в деталях тестовой передачи и истории попыток |
-| TD-276 | [#758](https://github.com/Celtoman/astro-telekom/issues/758) 🟢 | P1. Подтвердить доступ к серверным проверкам перед выпуском Дом.ру |
+| TD-276 | [#758](https://github.com/Celtoman/astro-telekom/issues/758) ✅ | P1. Подтверждён доступ для проверки Docker, публикации и резервной копии Дом.ру |
 
 ## Дополнения к индексу от 15 декабря 2026 года
 
