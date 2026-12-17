@@ -35,7 +35,7 @@
 | TD-299 | [#785](https://github.com/Celtoman/astro-telekom/issues/785) ✅ | P1. После успешной проверки адреса отстающие часы устройства вызывают ошибку в формах |
 | TD-300 | [#786](https://github.com/Celtoman/astro-telekom/issues/786) 🟢 | P2. В Windows тест Node/Caddy не дождался возобновления публикации после смены конфигурации |
 | TD-301 | [#787](https://github.com/Celtoman/astro-telekom/issues/787) 🟢 | P3. Первое переключение Telegram при непустой очереди обычных писем расходится с С75 |
-| TD-302 | [#788](https://github.com/Celtoman/astro-telekom/issues/788) 🟢 | P2. Низкий баланс DaData выглядит как отказ сервиса |
+| TD-302 | [#788](https://github.com/Celtoman/astro-telekom/issues/788) ✅ | P2. Низкий баланс DaData выглядит как отказ сервиса |
 | TD-303 | [#789](https://github.com/Celtoman/astro-telekom/issues/789) 🟢 | P2. В карточках Telegram закреплён прежний домен |
 | TD-304 | [#790](https://github.com/Celtoman/astro-telekom/issues/790) 🟢 | P2. Разграничить настройки интеграций по ролям перед ротацией |
 
