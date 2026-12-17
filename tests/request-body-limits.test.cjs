@@ -102,6 +102,10 @@ test('bot HTTP uses its own key before parsing and again at the actual controlle
     for (const h of [{}, { 'x-admin-token': process.env.ADMIN_API_TOKEN }, { 'x-telegram-key': 'wrong' }]) {
       assert.equal((await send(h, 'invalid')).status, 401);
     }
+    for (const header of ['x-forwarded-for', 'x-site-publication-token']) {
+      const viaProxy = await send({ 'x-telegram-key': process.env.TELEGRAM_INTERNAL_KEY, [header]: 'fixture' }, '{}');
+      assert.equal(viaProxy.status, 404);
+    }
     const ok = await send({ 'x-telegram-key': process.env.TELEGRAM_INTERNAL_KEY }, '{}');
     assert.equal(ok.status, 201);
     assert.deepEqual(await ok.json(), { action: 'heartbeat' });

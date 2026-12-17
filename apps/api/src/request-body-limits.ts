@@ -1,3 +1,4 @@
+import { NotFoundException } from '@nestjs/common';
 import type { FastifyAdapter } from '@nestjs/platform-fastify';
 import type { AdminTokenGuard } from './admin-token.guard';
 
@@ -19,8 +20,12 @@ export function configureRequestBodyLimits(adapter: FastifyAdapter, guard: Admin
       const previous = route.preParsing;
       route.preParsing = [
         async (request, _reply, payload) => {
-          if (bot) guard.authenticateTelegram(request);
-          else await guard.authenticate(request, machineOnly);
+          if (bot) {
+            // Previous Caddy configurations can resume while the serving snapshot is rebuilt.
+            if (request.headers['x-forwarded-for'] !== undefined ||
+                request.headers['x-site-publication-token'] !== undefined) throw new NotFoundException();
+            guard.authenticateTelegram(request);
+          } else await guard.authenticate(request, machineOnly);
           return payload;
         },
         ...(Array.isArray(previous) ? previous : previous ? [previous] : []),

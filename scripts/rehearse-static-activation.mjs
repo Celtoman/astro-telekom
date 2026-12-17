@@ -64,6 +64,9 @@ async function visible(letter, revision = letter === 'a' ? 1 : 2) {
   assert.match(page, new RegExp(`<h1>${letter}</h1>`));
   assert.equal(catalog.publicationId, `publication-${revision}`);
   assert.equal(catalog.trusted, true);
+  const privateRoute = await publicFetch('/api/v1/internal/bot/status', { method: 'POST', body: '{}' });
+  assert.equal(privateRoute.status, 404);
+  await privateRoute.text();
   assert.equal(redirect.status, 301);
   assert.equal(redirect.headers.get('location'), `/city?campaign=preserved`);
   for (const name of ['favicon.ico', 'favicon-96x96.png', 'apple-touch-icon.png']) {

@@ -33,7 +33,7 @@ export function createServingConfig(artifact, options) {
   } : { protocol: '1', state: 'EMPTY' };
   const proxy = () => ({
     handler: 'reverse_proxy', upstreams: [{ dial: apiUpstream }],
-    headers: { request: { set: {
+    headers: { request: { delete: ['X-Telegram-Key'], set: {
       'X-Site-Publication-Id': [artifact?.publicationId || ''],
       'X-Site-Publication-Token': [publicationToken],
       'X-Forwarded-For': ['{http.request.client_ip}'],
@@ -46,6 +46,7 @@ export function createServingConfig(artifact, options) {
     'Content-Security-Policy': [framePolicy], ...(testMode ? { 'X-Robots-Tag': ['noindex, nofollow'] } : {}),
   };
   const routes = artifact ? [
+    { match: [{ path: ['/api/v1/internal/bot/*'] }], handle: [{ handler: 'static_response', status_code: 404 }], terminal: true },
     { match: [{ path: ['/api/*'] }], handle: [proxy()], terminal: true },
     // Rewrite to a constant path so only this single file can leave the private directory.
     ...(robotsOrigin ? [{ match: [{ path_regexp: { pattern: '^/robots[.]txt$' } }], handle: [
