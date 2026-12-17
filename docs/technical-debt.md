@@ -26,6 +26,7 @@
 | TD-290 | [#772](https://github.com/Celtoman/astro-telekom/issues/772) 🟢 | P2. В Telegram не хватает данных перед действием, истории инцидентов и состояний поиска |
 | TD-291 | [#773](https://github.com/Celtoman/astro-telekom/issues/773) 🟢 | P2. Три часовые ошибки статистики DaData не накапливаются |
 | TD-292 | [#774](https://github.com/Celtoman/astro-telekom/issues/774) 🟢 | P1. После разблокировки Telegram команда /start не запускает завершившуюся отправку |
+| TD-293 | [#775](https://github.com/Celtoman/astro-telekom/issues/775) 🟢 | P2. Панель адреса обратного звонка на телефоне прыгает при изменении числа подсказок |
 
 ## Дополнения к индексу от 16 декабря 2026 года
 
