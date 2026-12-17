@@ -12,3 +12,11 @@ test('CMS text, accessible labels and templates use 8 while dialing, schema and 
     + '<template>Помощь 8-800-250-77-77, +7 900 000 00 00, 178005557244, +780055572440</template>' + script + mask);
   assert.equal(phoneCopy(result), result);
 });
+
+test('formats only human-readable meta values, preserving URLs', () => {
+  const url = '<meta property="og:url" content="https://example.org/+78005557244">';
+  for (const attr of ['name="description"', 'property="og:title"', 'property="og:description"', 'name="twitter:description"']) {
+    const tag = '<meta ' + attr + ' content="Звоните +7 (800) 555-72-44">';
+    assert.equal(phoneCopy(tag + url), tag.replace('+7', '8') + url);
+  }
+});

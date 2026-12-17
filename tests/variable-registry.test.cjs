@@ -54,20 +54,20 @@ test('registry has unique fixed codes, explicit types and one authoritative sour
   assert.ok(codes.every((code) => /^[A-Z0-9_]+$/.test(code)));
   assert.deepEqual(codes, [
     'CONNECTION_PHONE', 'SUPPORT_PHONE', 'CORPORATE_PHONE', 'PROVIDER_NAME', 'CITY_NAME', 'CITY_NAME_GENITIVE',
-    'CITY_NAME_PREPOSITIONAL', 'CITY_NAME_WITH_PREPOSITION', 'TARIFF_NAME', 'TARIFF_SPEED', 'TARIFF_PRICE', 'TARIFF_CHANNELS', 'YEAR',
+    'CITY_NAME_PREPOSITIONAL', 'CITY_NAME_WITH_PREPOSITION', 'TARIFF_NAME', 'TARIFF_SPEED', 'TARIFF_PRICE', 'TARIFF_PROMO_PRICE', 'TARIFF_CHANNELS', 'YEAR',
     'CONNECTION_HOURS', 'SUPPORT_HOURS', 'ONLINE_APPLICATIONS_HOURS', 'CALLBACK_WITHIN_MINUTES',
-    'CITY_MIN_PRICE', 'CITY_MAX_SPEED', 'CITY_MAX_CHANNELS',
+    'CITY_MIN_PRICE', 'CITY_MIN_PROMO_PRICE', 'CITY_MAX_SPEED', 'CITY_MAX_CHANNELS',
   ]);
   assert.ok(definitions.every((item) => ['text', 'number', 'phone', 'date'].includes(item.type) && typeof item.source === 'string' && item.source.length));
-  assert.equal(definitions.find((item) => item.code === 'TARIFF_PRICE').source, 'Tariff.effectivePrice');
+  assert.equal(definitions.find((item) => item.code === 'TARIFF_PRICE').source, 'Tariff.standardPrice');
 });
 
 test('resolver uses typed site, provider, city, tariff and publication-time values without units', () => {
   const { resolveVariableText } = variables();
-  const input = '{CONNECTION_PHONE} · {SUPPORT_PHONE} · {PROVIDER_NAME} · {CITY_NAME}/{CITY_NAME_GENITIVE}/{CITY_NAME_PREPOSITIONAL} · {TARIFF_NAME} {TARIFF_SPEED} {TARIFF_PRICE} {TARIFF_CHANNELS} · {YEAR}';
+  const input = '{CONNECTION_PHONE} · {SUPPORT_PHONE} · {PROVIDER_NAME} · {CITY_NAME}/{CITY_NAME_GENITIVE}/{CITY_NAME_PREPOSITIONAL} · {TARIFF_NAME} {TARIFF_SPEED} {TARIFF_PRICE} {TARIFF_PROMO_PRICE} {TARIFF_CHANNELS} · {YEAR}';
   const result = resolveVariableText(input, context(), { path: 'tariff.seo.title', field: 'TEXT' });
   assert.deepEqual(result, {
-    text: '+7 (800) 555-72-44 · +7 (800) 250-77-77 · Дом.ру · Казань/Казани/Казани · Гига 500 500 599,5 150 · 2026',
+    text: '+7 (800) 555-72-44 · +7 (800) 250-77-77 · Дом.ру · Казань/Казани/Казани · Гига 500 500 799 599,5 150 · 2026',
     warnings: [],
   });
 });
@@ -130,11 +130,11 @@ test('blank source values emit EMPTY warnings instead of invisible whitespace', 
 test('resolver reads only the provided snapshot and never mutates context or template', () => {
   const { resolveVariableText } = variables();
   const source = context();
-  const input = 'Цена {TARIFF_PRICE} в {CITY_NAME}';
+  const input = 'Цена {TARIFF_PROMO_PRICE} в {CITY_NAME}';
   const first = resolveVariableText(input, source, { path: 'seo.title', field: 'TEXT' });
   source.tariff.promoPrice = '699';
   const second = resolveVariableText(input, source, { path: 'seo.title', field: 'TEXT' });
   assert.equal(first.text, 'Цена 599,5 в Казань');
   assert.equal(second.text, 'Цена 699 в Казань');
-  assert.equal(input, 'Цена {TARIFF_PRICE} в {CITY_NAME}');
+  assert.equal(input, 'Цена {TARIFF_PROMO_PRICE} в {CITY_NAME}');
 });

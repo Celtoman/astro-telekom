@@ -67,8 +67,12 @@ export function newsSeoForRoute(editorial:EditorialSource,route:NewsRoute) {
   const article=route.kind==='NEWS_ARTICLE'?editorial.articles.find(a=>a.slug===route.newsSlug):null;
   const category=route.kind==='NEWS_CATEGORY'?editorial.categories.find(c=>c.slug===route.categorySlug):null;
   const owner=article??category??settings;
-  const title=String(owner.seo?.title||article?.title||category?.name||settings.title)+(route.page&&route.page>1?` — Страница ${route.page}`:'');
-  const description=String(owner.seo?.description||article?.summary||category?.description||settings.intro||newsSettingsDefaults().intro);
+  const listTitle = category ? `Новости Дом.ру — рубрика «${category.name}»` : 'Новости Дом.ру — тарифы, услуги и оборудование';
+  const listDescription = category
+    ? `Читайте последние новости Дом.ру в рубрике «${category.name}» и узнайте, что меняется для абонентов.`
+    : 'Читайте последние новости Дом.ру об изменениях тарифов и цен на домашний интернет и телевидение, новых услугах, телеканалах и оборудовании.';
+  const title=String(owner.seo?.title||(article ? article.title : listTitle)||settings.title)+(route.page&&route.page>1?` — Страница ${route.page}`:'');
+  const description=String(owner.seo?.description||(article ? article.summary : listDescription)||settings.intro||newsSettingsDefaults().intro);
   const use=owner.social?.image??article?.cover??settings.social?.image;
   const variants=use?editorial.media?.[newsMediaUseKey(use,'social')]:null,image=variants?.at(-1);
   return {title,description,indexState:'INDEX' as const,ogTitle:String(owner.social?.title||title),ogDescription:String(owner.social?.description||description),ogImage:image?.src??'/images/home-connection-equipment.webp',...(image?{ogImageWidth:image.width,ogImageHeight:image.height,ogImageAlt:use.alt}:{}),type:article?'article':'website'};

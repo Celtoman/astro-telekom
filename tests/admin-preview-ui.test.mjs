@@ -63,7 +63,7 @@ test('preview route selector covers every working Release 1 route with useful la
 test('CITIES preview uses BLK-0035, its working catalog and inert controls without rewriting CMS copy', () => {
   const source = structuredClone(catalog);
   source.routes.push({ kind: 'GLOBAL_PAGE', path: '/goroda-obsluzhivaniya', pageType: 'CITIES' });
-  source.globalPages.push({ type: 'CITIES', slug: 'goroda-obsluzhivaniya', content: { text: 'Старое пояснение CMS' } });
+  source.globalPages.push({ type: 'CITIES', slug: 'goroda-obsluzhivaniya', title: 'В каких городах работает Дом.ру?', content: { text: 'Старое пояснение CMS' } });
   source.cities[0].region = { slug: 'tatarstan', name: 'Татарстан' };
   source.cities.push({ ...structuredClone(source.cities[0]), slug: 'draft-city', name: 'Скрытый город', status: 'DRAFT' });
   const original = structuredClone(source);
@@ -71,6 +71,7 @@ test('CITIES preview uses BLK-0035, its working catalog and inert controls witho
     '/images/cities-directory/search.svg': '/preview-search.svg', '/images/cities-directory/clear.svg': '/preview-clear.svg',
   });
   assert.match(result, /data-directory-block="BLK-0035"/);
+  assert.match(result, /<h1 id="cities-directory-title">В каких городах работает Дом.ру\?<\/h1>/);
   assert.match(result, /В каталоге 1 город · 1 регион/);
   assert.match(result, /src="\/preview-search.svg" width="24" height="24"/);
   assert.match(result, /Город не найден/);
@@ -108,7 +109,8 @@ test('preview uses saved grid title and the full public tariff model for raw cat
   const city = buildPreviewDocument(source, '/kazan');
   const detail = buildPreviewDocument(source, '/kazan/giga-300');
   assert.match(city, /<h2>Предложения для моего города<\/h2>/);
-  assert.match(city, /900 ₽\/мес\./);
+  assert.match(city, /от 1 200 ₽\/мес\./);
+  assert.match(city, /<strong>900 ₽\/мес<\/strong>/);
   for (const value of ['Для всей семьи', 'Описание состава', 'Иви', 'Варианты для подключения', 'Соберите свой тариф', 'О тарифе и подключении']) assert.ok(detail.includes(value), value);
   assert.match(detail, /<del[^>]*>1 200 ₽\/мес\.<\/del>/);
   assert.doesNotMatch(detail, /<script|<form|\shref=|\son\w+=/i);

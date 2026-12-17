@@ -272,6 +272,21 @@ export class SeoTemplateService {
         resolveVariableText(value, { now: new Date() }, { path: `SeoTemplate.${field}`, field: 'TEXT' });
       }
     }
+    // Do not hold a write transaction open while rendering the entire catalog.
+    // Recheck the revision and the transition itself in the transaction below.
+    let noindexPreview: { revision: number; count: number } | undefined;
+    if (input.indexState === 'NOINDEX') {
+      const current = await this.prisma.seoTemplate.findUnique({
+        where: { siteId_kind: { siteId, kind: kind as SeoTemplateKind } }, select: { indexState: true },
+      });
+      if (current?.indexState === 'INDEX') {
+        const preview = await this.publications.getWorkingPreview(siteId, 'SEO');
+        noindexPreview = {
+          revision: preview.workingRevision,
+          count: (preview.catalog.routes as Array<{ id: string }>).filter(route => route.id === kind).length,
+        };
+      }
+    }
     return this.prisma.$transaction(async (transaction: Prisma.TransactionClient) => {
       const site = await transaction.site.findUnique({ where: { id: siteId }, select: { id: true, workingRevision: true, publishedRevision: true } });
       if (!site) throw new NotFoundException('Сайт не найден');
@@ -279,9 +294,8 @@ export class SeoTemplateService {
       const current = await transaction.seoTemplate.findUnique({ where: { siteId_kind: { siteId, kind: kind as SeoTemplateKind } } });
       if (!current) throw new NotFoundException('SEO-шаблон не найден');
       if (current.indexState !== 'NOINDEX' && input.indexState === 'NOINDEX') {
-        const preview = await this.publications.getWorkingPreview(siteId);
-        if (preview.workingRevision !== site.workingRevision) throw new ConflictException('Рабочая ревизия изменилась; обновите SEO-шаблон');
-        const affectedCount = (preview.catalog.routes as Array<{ id: string }>).filter((route) => route.id === kind).length;
+        if (noindexPreview?.revision !== site.workingRevision) throw new ConflictException('Рабочая ревизия изменилась; обновите SEO-шаблон');
+        const affectedCount = noindexPreview.count;
         if (!affectedCount || input.confirmNoindexCount !== affectedCount) {
           throw new BadRequestException(`Изменение переведет ${affectedCount} URL в noindex; требуется отдельное подтверждение точного количества`);
         }

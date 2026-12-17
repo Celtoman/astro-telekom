@@ -35,7 +35,7 @@ test('catalog resolves only editorial fields with city and tariff context, prese
   assert.equal(result.globalPages[0].content.text, 'Звоните +7 (800) 555-72-44');
   assert.deepEqual(result.globalPages[0].seo, {});
   assert.equal(result.cities[0].pages[0].blocks[0].data.title, 'Тарифы в Казани');
-  assert.equal(result.cities[0].tariffs[0].promoText, 'От 599,5 ₽');
+  assert.equal(result.cities[0].tariffs[0].promoText, 'От 799 ₽');
   assert.deepEqual(result.cities[0].pages[0].seo, {});
   assert.deepEqual(result.cities[0].tariffs[0].seo, {});
   assert.deepEqual(result.variableWarnings, []);
@@ -134,4 +134,20 @@ test('shared text templates keep error precedence and the failing field path', (
   assert.throws(() => resolve(input, sources(), templates), {
     message: `Недопустимое значение переменной {TARIFF_SPEED} в ${path}`,
   });
+});
+
+test('FAQ derives phone labels and tel links together, preserving the editable source', () => {
+  const run = { type: 'text', text: '{CONNECTION_PHONE}', marks: [{type: 'link', attrs: {href: 'tel:+78000000000'}}] };
+  const page = { type: 'FAQ', id: 'faq', content: { items: [{answer:{ type:'doc', content:[{type:'paragraph', content:[run]}] }}] } };
+  const resolve = resolver();
+  for (const phone of ['78005557244', '78002507777']) {
+    const context = sources();
+    context.site.connectionPhone = phone;
+    const result = resolve({globalPages:[page],cities:[]}, context);
+    const value = result.globalPages[0].content.items[0].answer.content[0].content[0];
+    assert.equal(value.text.replace(/\D/g,''), '8' + phone.slice(1));
+    assert.equal(value.marks[0].attrs.href, 'tel:+' + phone);
+    assert.equal(result.variableUsages[0].code, 'CONNECTION_PHONE');
+    assert.equal(run.text, '{CONNECTION_PHONE}');
+  }
 });

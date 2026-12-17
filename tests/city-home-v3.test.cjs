@@ -127,5 +127,8 @@ test('the CMS insertion picker exposes CITY variables in nested CITY titles and 
 test('city facts use the canonical tariff price model including a zero-price promotion', () => {
   const { cityTariffFacts } = load('city-tariff-facts');
   const raw = { slug: 'promo', name: 'Акция', availability: 'ACTIVE', serviceType: 'INTERNET', standardPrice: '799', promoPrice: '0', speed: 500, attributes: {} };
-  assert.deepEqual(cityTariffFacts([raw]), { minPrice: 0, maxSpeed: 500, maxChannels: null });
+  assert.deepEqual(cityTariffFacts([raw]), { minPrice: 799, minPromoPrice: 0, maxSpeed: 500, maxChannels: null });
+  const plain = { ...raw, standardPrice: '699', promoPrice: null };
+  assert.deepEqual(cityTariffFacts([plain, { ...raw, status: 'DRAFT' }]), { minPrice: 699, minPromoPrice: null, maxSpeed: 500, maxChannels: null });
+  assert.deepEqual(cityTariffFacts([plain, raw, { ...raw, availability: 'INACTIVE', standardPrice: '1' }]), { minPrice: 699, minPromoPrice: 0, maxSpeed: 500, maxChannels: null });
 });

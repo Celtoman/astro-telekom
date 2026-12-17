@@ -29,6 +29,7 @@ export async function publishedVariableContext(
         SELECT jsonb_agg(jsonb_build_object(
           'id', city -> 'id', 'name', city -> 'name', 'slug', city -> 'slug',
           'nameGenitive', city -> 'nameGenitive', 'namePrepositional', city -> 'namePrepositional',
+          'tariffFacts', city -> 'tariffFacts',
           'tariffs', CASE WHEN city ->> 'id' = ${cityId ?? null} THEN COALESCE((
             SELECT jsonb_agg(jsonb_build_object(
               'id', tariff -> 'id', 'name', tariff -> 'name', 'slug', tariff -> 'slug',

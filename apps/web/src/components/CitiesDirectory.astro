@@ -3,11 +3,11 @@ import type { CityView } from '../data/site';
 import { publicAsset } from '../data/public-asset';
 import { renderCitiesDirectory } from '../lib/cities-directory-render';
 
-interface Props { cities: CityView[] }
-const { cities } = Astro.props as Props;
+interface Props { cities: CityView[]; title?: string }
+const { cities, title } = Astro.props as Props;
 ---
 
-<Fragment set:html={renderCitiesDirectory({ cities, asset: publicAsset })} />
+<Fragment set:html={renderCitiesDirectory({ cities, title, asset: publicAsset })} />
 
 <script>
   import { initializeCitiesDirectories } from '../lib/cities-directory.mjs';

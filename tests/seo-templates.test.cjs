@@ -377,7 +377,7 @@ test('transition to noindex requires confirmation of exact affected route count'
     seoTemplate: { findUnique: async () => current, update: async ({ data }) => ({ ...current, ...data }) },
   };
   const service = new SeoTemplateService(
-    { $transaction: async (callback) => callback(transaction) },
+    { seoTemplate: transaction.seoTemplate, $transaction: async (callback) => callback(transaction) },
     {
       getWorkingPreview: async () => ({ workingRevision: 4, catalog: { routes: [
         { id: 'CITY_HOME', path: '/kazan' }, { id: 'CITY_HOME', path: '/moskva' }, { id: 'HOME', path: '/' },
@@ -612,4 +612,18 @@ test('SEO can still serve the compatibility page if the report exceeds the retai
   assert.equal(result.routes.length, 50);
   assert.equal(result.reviewId, undefined);
   assert.equal(state.renders, 1);
+});
+
+test('SEO resolves city and tariff prices independently and formats toll-free numbers', () => {
+  const data = input();
+  data.cities[0].tariffFacts = { minPrice: 499, minPromoPrice: 0, maxSpeed: 700 };
+  data.cities[0].tariffs[0].promoPrice = '0';
+  data.templates.find(row => row.kind === 'CITY_HOME').descriptionTemplate = '{CITY_MIN_PRICE}/{CITY_MIN_PROMO_PRICE}/{CITY_MAX_SPEED} {CONNECTION_PHONE}';
+  data.templates.find(row => row.kind === 'CITY_TARIFF_DETAIL').titleTemplate = '{TARIFF_PRICE}/{TARIFF_PROMO_PRICE}';
+  const { resolveSeoTemplates } = seoModule();
+  const result = resolveSeoTemplates(data);
+  assert.equal(result.byPath['/kazan'].description, '499/0/700 8 (800) 555-72-44');
+  assert.equal(result.byPath['/kazan/giga'].title, '599/0');
+  data.cities[0].tariffs[0].promoPrice = null;
+  assert.throws(() => resolveSeoTemplates(data), /TARIFF_PROMO_PRICE/);
 });

@@ -158,8 +158,8 @@ function renderTariff(catalog, route) {
     <section class="section soft-section" data-tariff-block="faq"><div class="container faq-layout"><div><span class="section-kicker">Вопросы и ответы</span><h2>О тарифе и подключении</h2></div><div class="faq-list">${faq.map(([question, answer]) => `<details><summary>${html(question)}</summary><p>${html(answer)}</p></details>`).join('')}</div></div></section></article>`)
 }
 function monthWord(count) { const last = count % 10; return count % 100 >= 11 && count % 100 <= 14 ? 'месяцев' : last === 1 ? 'месяц' : last >= 2 && last <= 4 ? 'месяца' : 'месяцев' }
-function renderCities(catalog) {
-  return wrap('cities', renderCitiesDirectory({ cities: list(catalog.cities), interactive: false, asset: path => asset(catalog, path) }))
+function renderCities(catalog, title) {
+  return wrap('cities', renderCitiesDirectory({ title, cities: list(catalog.cities), interactive: false, asset: path => asset(catalog, path) }))
 }
 function renderGlobal(catalog, route) {
   const page = pageByType(catalog, route.pageType)
@@ -178,7 +178,7 @@ function renderGlobal(catalog, route) {
   if (route.pageType === 'SPEED_TEST') { const options = { interactive: false, asset: path => asset(catalog, path) }; return wrap('speedtest', `<div class="speed-test-page">${renderSpeedTestIntro(page.content, options)}${renderAddressOnlyPreview(options.asset, { matchRuntime: true })}${renderSpeedTestBody(page.content, catalog.site, options)}</div>`) }
   if (route.pageType === 'OFFICIAL_SITE') { const options={interactive:false,asset:path=>asset(catalog,path)}; return wrap('officialsite', `<div class="official-page">${renderOfficialSiteIntro(page.content,options)}${renderAddressOnlyPreview(options.asset,{matchRuntime:true})}${renderOfficialSiteBody(page.content,options)}</div>`) }
   if (route.pageType === 'ACCOUNT') { const options = { interactive: false, asset: path => asset(catalog, path) }; return wrap('account', `<div class="account-page">${renderAccountIntro(page.content, catalog.site, options)}${renderAddressOnlyPreview(options.asset)}${renderAccountBody(page.content, catalog.site, options)}</div>`) }
-  if (route.pageType === 'CITIES') return renderCities(catalog)
+  if (route.pageType === 'CITIES') return renderCities(catalog, page.title)
   const coverage = route.pageType === 'COVERAGE', cities = list(catalog.cities)
   const cookiePolicySlug = list(catalog.globalPages).find(page => page.type === 'COOKIE_POLICY')?.slug
   const sections = legalSections(route.pageType, text(catalog.site?.domain, 'tv-internet-dom.ru'), cookiePolicySlug)

@@ -11,9 +11,9 @@ type VariableScope = 'SITE' | 'CITY' | 'TARIFF';
 type VariableCode =
   | 'CONNECTION_PHONE' | 'SUPPORT_PHONE' | 'CORPORATE_PHONE' | 'PROVIDER_NAME'
   | 'CITY_NAME' | 'CITY_NAME_GENITIVE' | 'CITY_NAME_PREPOSITIONAL' | 'CITY_NAME_WITH_PREPOSITION'
-  | 'TARIFF_NAME' | 'TARIFF_SPEED' | 'TARIFF_PRICE' | 'TARIFF_CHANNELS' | 'YEAR'
+  | 'TARIFF_NAME' | 'TARIFF_SPEED' | 'TARIFF_PRICE' | 'TARIFF_PROMO_PRICE' | 'TARIFF_CHANNELS' | 'YEAR'
   | 'CONNECTION_HOURS' | 'SUPPORT_HOURS' | 'ONLINE_APPLICATIONS_HOURS' | 'CALLBACK_WITHIN_MINUTES'
-  | 'CITY_MIN_PRICE' | 'CITY_MAX_SPEED' | 'CITY_MAX_CHANNELS';
+  | 'CITY_MIN_PRICE' | 'CITY_MIN_PROMO_PRICE' | 'CITY_MAX_SPEED' | 'CITY_MAX_CHANNELS';
 
 export interface VariableDefinition {
   code: VariableCode;
@@ -60,16 +60,18 @@ const DEFINITIONS: readonly VariableDefinition[] = [
   { code: 'CITY_NAME_WITH_PREPOSITION', type: 'text', source: 'City.namePrepositional', scope: 'CITY', name: 'Город с предлогом', description: 'Город в предложном падеже с «в» или «во». Дописывать предлог перед переменной не нужно.', example: 'во Всеволожске', status: 'ACTIVE', allowedContexts: CITY_CONTEXTS, allowedFields: [...PAGE_FIELDS, ...TARIFF_FIELDS, ...SEO_TEMPLATE_FIELDS] },
   { code: 'TARIFF_NAME', type: 'text', source: 'Tariff.name', scope: 'TARIFF', name: 'Название тарифа', description: 'Название выбранного тарифа.', example: 'Гига 500', status: 'ACTIVE', allowedContexts: TARIFF_CONTEXTS, allowedFields: [...TARIFF_FIELDS, ...SEO_TEMPLATE_FIELDS] },
   { code: 'TARIFF_SPEED', type: 'number', source: 'Tariff.speed', scope: 'TARIFF', name: 'Скорость тарифа', description: 'Скорость без единицы измерения.', example: '500', status: 'ACTIVE', allowedContexts: TARIFF_CONTEXTS, allowedFields: [...TARIFF_FIELDS, ...SEO_TEMPLATE_FIELDS] },
-  { code: 'TARIFF_PRICE', type: 'number', source: 'Tariff.effectivePrice', scope: 'TARIFF', name: 'Цена тарифа', description: 'Промо-цена при наличии, иначе стандартная цена; без валюты.', example: '599', status: 'ACTIVE', allowedContexts: TARIFF_CONTEXTS, allowedFields: [...TARIFF_FIELDS, ...SEO_TEMPLATE_FIELDS] },
+  { code: 'TARIFF_PRICE', type: 'number', source: 'Tariff.standardPrice', scope: 'TARIFF', name: 'Цена тарифа', description: 'Обычная абонентская плата без скидок и валюты.', example: '599', status: 'ACTIVE', allowedContexts: TARIFF_CONTEXTS, allowedFields: [...TARIFF_FIELDS, ...SEO_TEMPLATE_FIELDS] },
+  { code: 'TARIFF_PROMO_PRICE', type: 'number', source: 'Tariff.promoPrice', scope: 'TARIFF', name: 'Акционная цена тарифа', description: 'Цена по акции, включая 0. Без акции значение отсутствует.', example: '0', status: 'ACTIVE', allowedContexts: TARIFF_CONTEXTS, allowedFields: [...TARIFF_FIELDS, ...SEO_TEMPLATE_FIELDS] },
   { code: 'TARIFF_CHANNELS', type: 'number', source: 'Tariff.attributes.tv_channels_total', scope: 'TARIFF', name: 'Телеканалы', description: 'Общее число каналов без единицы измерения.', example: '150', status: 'ACTIVE', allowedContexts: TARIFF_CONTEXTS, allowedFields: [...TARIFF_FIELDS, ...SEO_TEMPLATE_FIELDS] },
   { code: 'YEAR', type: 'date', source: 'Catalog.resolvedAt', scope: 'SITE', name: 'Год публикации', description: 'Год формирования снимка каталога.', example: '2026', status: 'ACTIVE', allowedContexts: SITE_CONTEXTS, allowedFields: [...PAGE_FIELDS, ...TARIFF_FIELDS, ...SEO_TEMPLATE_FIELDS] },
   { code: 'CONNECTION_HOURS', type: 'text', source: 'Site.publicDisplay.connectionHours', scope: 'SITE', name: 'Приём звонков', description: 'Единый график входящей линии подключения.', example: 'Ежедневно с 8:00 до 22:00', status: 'ACTIVE', allowedContexts: SITE_CONTEXTS, allowedFields: PAGE_FIELDS },
   { code: 'SUPPORT_HOURS', type: 'text', source: 'Site.publicDisplay.supportHours', scope: 'SITE', name: 'График поддержки', description: 'Единый график поддержки абонентов.', example: 'Круглосуточно', status: 'ACTIVE', allowedContexts: SITE_CONTEXTS, allowedFields: PAGE_FIELDS },
   { code: 'ONLINE_APPLICATIONS_HOURS', type: 'text', source: 'Site.publicDisplay.onlineApplicationsHours', scope: 'SITE', name: 'Приём онлайн-заявок', description: 'График приёма заявок через сайт.', example: 'Круглосуточно', status: 'ACTIVE', allowedContexts: SITE_CONTEXTS, allowedFields: PAGE_FIELDS },
   { code: 'CALLBACK_WITHIN_MINUTES', type: 'number', source: 'Site.publicDisplay.callbackWithinMinutes', scope: 'SITE', name: 'Срок обратного звонка', description: 'Срок в минутах, без единицы измерения.', example: '15', status: 'ACTIVE', allowedContexts: SITE_CONTEXTS, allowedFields: PAGE_FIELDS },
-  { code: 'CITY_MIN_PRICE', type: 'number', source: 'City.tariffFacts.minPrice', scope: 'CITY', name: 'Минимальная цена города', description: 'Минимальная действующая цена опубликованных тарифов города, без валюты.', example: '599', status: 'ACTIVE', allowedContexts: CITY_CONTEXTS, allowedFields: PAGE_FIELDS },
-  { code: 'CITY_MAX_SPEED', type: 'number', source: 'City.tariffFacts.maxSpeed', scope: 'CITY', name: 'Максимальная скорость города', description: 'Максимальная известная скорость опубликованных тарифов, без единицы измерения.', example: '1000', status: 'ACTIVE', allowedContexts: CITY_CONTEXTS, allowedFields: PAGE_FIELDS },
-  { code: 'CITY_MAX_CHANNELS', type: 'number', source: 'City.tariffFacts.maxChannels', scope: 'CITY', name: 'Максимум каналов города', description: 'Максимальное известное число каналов опубликованных пакетов с ТВ.', example: '150', status: 'ACTIVE', allowedContexts: CITY_CONTEXTS, allowedFields: PAGE_FIELDS },
+  { code: 'CITY_MIN_PRICE', type: 'number', source: 'City.tariffFacts.minPrice', scope: 'CITY', name: 'Минимальная цена города', description: 'Минимальная обычная цена всех доступных тарифов города без скидок и валюты.', example: '599', status: 'ACTIVE', allowedContexts: CITY_CONTEXTS, allowedFields: [...PAGE_FIELDS, ...SEO_TEMPLATE_FIELDS] },
+  { code: 'CITY_MIN_PROMO_PRICE', type: 'number', source: 'City.tariffFacts.minPromoPrice', scope: 'CITY', name: 'Минимальная акционная цена города', description: 'Минимум по всем доступным акциям, включая 0. Без акций значение отсутствует.', example: '0', status: 'ACTIVE', allowedContexts: CITY_CONTEXTS, allowedFields: [...PAGE_FIELDS, ...SEO_TEMPLATE_FIELDS] },
+  { code: 'CITY_MAX_SPEED', type: 'number', source: 'City.tariffFacts.maxSpeed', scope: 'CITY', name: 'Максимальная скорость города', description: 'Максимальная известная скорость опубликованных тарифов, без единицы измерения.', example: '1000', status: 'ACTIVE', allowedContexts: CITY_CONTEXTS, allowedFields: [...PAGE_FIELDS, ...SEO_TEMPLATE_FIELDS] },
+  { code: 'CITY_MAX_CHANNELS', type: 'number', source: 'City.tariffFacts.maxChannels', scope: 'CITY', name: 'Максимум каналов города', description: 'Максимальное известное число каналов опубликованных пакетов с ТВ.', example: '150', status: 'ACTIVE', allowedContexts: CITY_CONTEXTS, allowedFields: [...PAGE_FIELDS, ...SEO_TEMPLATE_FIELDS] },
 ];
 
 const BY_CODE = new Map<string, VariableDefinition>(DEFINITIONS.map((definition) => [definition.code, definition]));
@@ -82,7 +84,7 @@ export function getVariableScope(code: string): VariableScope | undefined {
 export interface VariableContext {
   site?: { connectionPhone?: string | null; supportPhone?: string | null; corporatePhone?: string | null; connectionHours?: string | null; supportHours?: string | null; onlineApplicationsHours?: string | null; callbackWithinMinutes?: number | null };
   provider?: { name?: string | null };
-  city?: { name?: string | null; nameGenitive?: string | null; namePrepositional?: string | null; tariffFacts?: { minPrice?: number | null; maxSpeed?: number | null; maxChannels?: number | null } };
+  city?: { name?: string | null; nameGenitive?: string | null; namePrepositional?: string | null; tariffFacts?: { minPrice?: number | null; minPromoPrice?: number | null; maxSpeed?: number | null; maxChannels?: number | null } };
   tariff?: {
     name?: string | null;
     speed?: unknown;
@@ -134,11 +136,13 @@ function sourceValue(code: VariableCode, context: VariableContext): unknown {
       return (/^[вф][бвгджзйклмнпрстфхцчшщ]/iu.test(city) ? 'во ' : 'в ') + city;
     }
     case 'CITY_MIN_PRICE': return context.city?.tariffFacts?.minPrice;
+    case 'CITY_MIN_PROMO_PRICE': return context.city?.tariffFacts?.minPromoPrice;
     case 'CITY_MAX_SPEED': return context.city?.tariffFacts?.maxSpeed;
     case 'CITY_MAX_CHANNELS': return context.city?.tariffFacts?.maxChannels;
     case 'TARIFF_NAME': return context.tariff?.name;
     case 'TARIFF_SPEED': return context.tariff?.speed;
-    case 'TARIFF_PRICE': return context.tariff?.promoPrice ?? context.tariff?.standardPrice;
+    case 'TARIFF_PRICE': return context.tariff?.standardPrice;
+    case 'TARIFF_PROMO_PRICE': return context.tariff?.promoPrice;
     case 'TARIFF_CHANNELS': {
       const attributes = context.tariff?.attributes;
       return attributes && typeof attributes === 'object' && !Array.isArray(attributes)

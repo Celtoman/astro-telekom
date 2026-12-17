@@ -77,7 +77,7 @@ function resolveField(template: string, context: VariableContext, path: string, 
     const warning = result.warnings[0];
     throw new BadRequestException(`SEO-переменная {${warning.code}} не имеет значения или недоступна в контексте: ${path}`);
   }
-  const text = result.text.trim();
+  const text = result.text.trim().replace(/(?<![\d+])\+7(?= \(800\) \d{3}-\d{2}-\d{2}(?!\d))/gu, '8');
   if (!text || /[{}]/.test(text)) throw new BadRequestException(`SEO содержит пустое значение или неразрешенный плейсхолдер: ${path}`);
   return text;
 }

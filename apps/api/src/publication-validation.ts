@@ -310,7 +310,7 @@ export function validatePublicationSource(
       const seo = resolveSeoTemplates({
         routes: [route],
         templates: source.seoTemplates.filter((candidate) => candidate.kind === route.id),
-        cities: city ? [city] : [],
+        cities: city ? [{ ...city, tariffFacts: factsForCity(city) }] : [],
         site: { connectionPhone: site.connectionPhone, supportPhone: site.supportPhone },
         provider: { name: provider.name },
         now,

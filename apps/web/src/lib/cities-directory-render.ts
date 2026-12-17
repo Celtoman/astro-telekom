@@ -5,12 +5,13 @@ import { selectDirectoryRegions, directoryCount } from './cities-directory.mjs';
 
 interface CitiesDirectoryOptions {
   cities: Pick<CityView, 'slug' | 'name' | 'region'>[];
+  title?: string;
   interactive?: boolean;
   asset?: (path: string) => string;
 }
 
 /** BLK-0035 is shared by the static public page and script-free CMS preview. */
-export function renderCitiesDirectory({ cities, interactive = true, asset = path => path }: CitiesDirectoryOptions): string {
+export function renderCitiesDirectory({ cities, title, interactive = true, asset = path => path }: CitiesDirectoryOptions): string {
   const groups = selectDirectoryRegions(cities);
   const icon = (name: string, size: number) => `<img src="${homeHtml(asset(`/images/cities-directory/${name}.svg`))}" width="${size}" height="${size}" alt="">`;
   const status = `В каталоге ${directoryCount(cities.length, 'city')} · ${directoryCount(groups.length, 'region')}`;
@@ -20,7 +21,7 @@ export function renderCitiesDirectory({ cities, interactive = true, asset = path
   };
   return `<article class="cities-directory" data-cities-directory data-directory-block="BLK-0035" aria-labelledby="cities-directory-title">
     <div class="cities-directory-heading">
-      <h1 id="cities-directory-title"><span class="cities-directory-full-copy">Города подключения Дом.ру</span><span class="cities-directory-compact-copy">Города обслуживания</span></h1>
+      <h1 id="cities-directory-title">${title ? homeHtml(title) : '<span class="cities-directory-full-copy">Города подключения Дом.ру</span><span class="cities-directory-compact-copy">Города обслуживания</span>'}</h1>
       <p class="cities-directory-intro"><span class="cities-directory-full-copy">Выберите город, чтобы посмотреть тарифы и проверить подключение по адресу.</span><span class="cities-directory-compact-copy">Найдите город, посмотрите тарифы и проверьте адрес.</span></p>
       <div class="cities-directory-search">
         ${icon('search', 24)}

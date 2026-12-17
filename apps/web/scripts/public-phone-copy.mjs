@@ -6,7 +6,7 @@ import { publicPhoneText } from '../src/lib/public-phone.mjs';
 // CMS copy can contain literal numbers in any block. Patch only text nodes and
 // accessible labels, without reserializing HTML, CSP-hashed scripts or URLs.
 export function phoneCopy(html) {
-  if (!html.includes('800') || !/(?:>|(?:aria-label|alt|title)=["'])[^<>]*7[ (\s−–‑-]*800/u.test(html)) return html;
+  if (!html.includes('800') || !/(?:>|(?:aria-label|alt|title|content)=["'])[^<>]*7[ (\s−–‑-]*800/u.test(html)) return html;
   const edits = [];
   function replace(location) {
     if (!location) return;
@@ -19,6 +19,10 @@ export function phoneCopy(html) {
     if (['script','style','textarea'].includes(node.tagName)) return;
     const loc = node.sourceCodeLocation;
     if (node.nodeName === '#text') replace(loc);
+    if (node.tagName === 'meta' && node.attrs.some(({name,value}) =>
+      (name === 'name' || name === 'property') && ['description','og:title','og:description','twitter:title','twitter:description'].includes(value))) {
+      replace(loc?.attrs?.content);
+    }
     for (const attr of ['aria-label','alt','title']) replace(loc?.attrs?.[attr]);
     for (const child of node.childNodes ?? []) visit(child);
     if (node.content) visit(node.content);

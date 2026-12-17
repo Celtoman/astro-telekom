@@ -63,14 +63,14 @@ test('catalog projects all CITY fields and shared values without mutating author
   const result = new SiteCatalogService({}).renderSource(source, new Date('2026-10-28T00:00:00Z'));
   assert.deepEqual(source, before);
   assert.equal(result.site.publicDisplay.callbackWithinMinutes, 20);
-  assert.deepEqual(result.cities[0].tariffFacts, { minPrice: 599, maxSpeed: 500, maxChannels: null });
+  assert.deepEqual(result.cities[0].tariffFacts, { minPrice: 799, minPromoPrice: 599, maxSpeed: 500, maxChannels: null });
   const blocks = result.cities[0].pages[0].blocks;
   assert.equal(blocks.length, 10);
   assert.equal(blocks.find(b => b.blockType === 'city.contacts').data.title, 'Контакты Дом.ру в Казани');
   const faq = blocks.find(b => b.blockType === 'city.faq').data.items;
   assert.equal(faq.length, 5, 'the TV question is hidden when no TV channels are known');
   assert.ok(faq.some(item => item.answer.includes('20 минут')));
-  assert.ok(faq.some(item => item.answer.includes('599 ₽')));
+  assert.ok(faq.some(item => item.answer.includes('799 ₽')));
   assert.ok(faq.some(item => item.answer.includes('500 Мбит/с')));
   assert.ok(result.variableUsages.some(item => item.code === 'CITY_MAX_CHANNELS'), 'hidden source retains variable usage evidence');
 });

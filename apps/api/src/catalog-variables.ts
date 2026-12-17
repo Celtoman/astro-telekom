@@ -110,10 +110,27 @@ export function resolveCatalogVariables<T extends JsonObject>(catalog: T, source
     };
     return supportRestoreImages(value,visit(supportSchemaValue(value),SUPPORT_PAGE_SCHEMA,path,''));
   };
+  const resolveFaq = (page: JsonObject, path: string, context: VariableContext) => {
+    const content = structuredClone(page.content);
+    const owner: UsageOwner = { entityType: 'PAGE', entityId: String(page.id), pageType: page.type, editorHref: '/templates/faq' };
+    const visit = (node: JsonObject, key: string) => {
+      if (node.type === 'text' && ['{CONNECTION_PHONE}', '{SUPPORT_PHONE}'].includes(node.text)) {
+        const phone = resolveField(node.text, key + '.text', context, owner) as string;
+        if (!phone) throw new Error('В FAQ не задан телефон для ' + node.text);
+        node.text = phone.replace(/^\+7 \(800\)/, '8 (800)');
+        node.marks = [...(node.marks ?? []).filter((mark: JsonObject) => mark.type !== 'link'),
+          { type: 'link', attrs: { href: 'tel:+' + phone.replace(/\D/g, '') } }];
+      }
+      node.content?.forEach((child: JsonObject, index: number) => visit(child, key + '.content[' + index + ']'));
+    };
+    content?.items?.forEach((item: JsonObject, index: number) => visit(item.answer, path + '.content.items[' + index + '].answer'));
+    return content;
+  };
   const resolvePage = (page: JsonObject, path: string, context: VariableContext, cityId?: string): JsonObject => ({
     ...page,
     title: resolveField(page.title, `${path}.title`, context, { entityType: 'PAGE', entityId: String(page.id), pageType: page.type, cityId, editorHref: null }),
-    content: page.type === 'CITY_SUPPORT' ? resolveSupportContent(page.content, `${path}.content`, context, { entityType: 'PAGE_TEMPLATE', entityId: String(page.supportTemplateId), pageType: page.type, cityId, editorHref: '/templates/support' }) : page.type === 'EQUIPMENT_TV_BOX' ? resolveStructured(page.content, MOVIX_PAGE_SCHEMA, `${path}.content`, context, { entityType: 'PAGE', entityId: String(page.id), pageType: page.type, editorHref: '/templates/movix' }) : page.type === 'EQUIPMENT_ROUTER' ? resolveStructured(page.content, ROUTER_PAGE_SCHEMA, `${path}.content`, context, { entityType: 'PAGE', entityId: String(page.id), pageType: page.type, editorHref: '/templates/routers' }) : page.type === 'SPEED_TEST' ? resolveStructured(page.content, SPEED_TEST_PAGE_SCHEMA, `${path}.content`, context, { entityType: 'PAGE', entityId: String(page.id), pageType: page.type, editorHref: '/templates/speed-test' }) : page.type === 'OFFICIAL_SITE' ? resolveStructured(page.content, OFFICIAL_SITE_PAGE_SCHEMA, `${path}.content`, context, { entityType: 'PAGE', entityId: String(page.id), pageType: page.type, editorHref: '/templates/official-site' }) : page.type === 'ACCOUNT' ? resolveStructured(page.content, ACCOUNT_PAGE_SCHEMA, `${path}.content`, context, { entityType: 'PAGE', entityId: String(page.id), pageType: page.type, editorHref: '/templates/account' }) : resolveNamedFields(page.content, ['text'], `${path}.content`, context, { entityType: 'PAGE', entityId: String(page.id), pageType: page.type, cityId, editorHref: null }),
+    content: page.type === 'FAQ' ? resolveFaq(page, path, context)
+      : page.type === 'CITY_SUPPORT' ? resolveSupportContent(page.content, `${path}.content`, context, { entityType: 'PAGE_TEMPLATE', entityId: String(page.supportTemplateId), pageType: page.type, cityId, editorHref: '/templates/support' }) : page.type === 'EQUIPMENT_TV_BOX' ? resolveStructured(page.content, MOVIX_PAGE_SCHEMA, `${path}.content`, context, { entityType: 'PAGE', entityId: String(page.id), pageType: page.type, editorHref: '/templates/movix' }) : page.type === 'EQUIPMENT_ROUTER' ? resolveStructured(page.content, ROUTER_PAGE_SCHEMA, `${path}.content`, context, { entityType: 'PAGE', entityId: String(page.id), pageType: page.type, editorHref: '/templates/routers' }) : page.type === 'SPEED_TEST' ? resolveStructured(page.content, SPEED_TEST_PAGE_SCHEMA, `${path}.content`, context, { entityType: 'PAGE', entityId: String(page.id), pageType: page.type, editorHref: '/templates/speed-test' }) : page.type === 'OFFICIAL_SITE' ? resolveStructured(page.content, OFFICIAL_SITE_PAGE_SCHEMA, `${path}.content`, context, { entityType: 'PAGE', entityId: String(page.id), pageType: page.type, editorHref: '/templates/official-site' }) : page.type === 'ACCOUNT' ? resolveStructured(page.content, ACCOUNT_PAGE_SCHEMA, `${path}.content`, context, { entityType: 'PAGE', entityId: String(page.id), pageType: page.type, editorHref: '/templates/account' }) : resolveNamedFields(page.content, ['text'], `${path}.content`, context, { entityType: 'PAGE', entityId: String(page.id), pageType: page.type, cityId, editorHref: null }),
     seo: {},
     blocks: Array.isArray(page.blocks) ? page.blocks.map((block: JsonObject, index: number) => {
       const blockPath = `${path}.blocks[${index}]`;

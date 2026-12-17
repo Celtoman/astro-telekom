@@ -1,6 +1,8 @@
 import { acknowledgedEditorialAliases,confirmedEditorialTransfers } from './editorial-redirects';
 import { ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { publishedVariableContext, publishedVariableUsages, type PublishedVariableUsagePage } from './published-variable-context';
+import { cityTariffFacts } from './city-tariff-facts';
+import { readSitePublicDisplay } from './site-public-display';
 import { readCorporatePhone } from './site-contact-settings';
 import { createHash } from 'node:crypto';
 import { selectFrozenCity, servingCityProjection, servingPublication } from './serving-publication-context';
@@ -417,11 +419,12 @@ export class PublicationWorkflowService {
         where: { siteId, status: 'PUBLISHED' }, orderBy: { name: 'asc' },
         select: { id: true, name: true, slug: true, nameGenitive: true, namePrepositional: true,
           tariffs: { where: { status: 'PUBLISHED', availability: 'ACTIVE', ...(cityId ? { cityId } : { id: { in: [] } }) }, orderBy: { createdAt: 'asc' },
-            select: { id: true, name: true, slug: true, speed: true, standardPrice: true, promoPrice: true, attributes: true } },
+            select: { id: true, name: true, slug: true, speed: true, standardPrice: true, promoPrice: true, attributes: true, availability: true, serviceType: true } },
         },
       });
       return { siteId, workingRevision: site.workingRevision, publishedRevision: site.publishedRevision,
-        catalog: this.jsonSnapshot({ site: { ...site, settings: undefined, corporatePhone: readCorporatePhone(site.settings) }, cities,
+        catalog: this.jsonSnapshot({ site: { ...site, settings: undefined, corporatePhone: readCorporatePhone(site.settings), publicDisplay: readSitePublicDisplay(site.settings) },
+          cities: cities.map(city => city.id === cityId ? { ...city, tariffFacts: cityTariffFacts(city.tariffs) } : city),
           variableSources: { providerName: site.provider.name, resolvedAt: new Date().toISOString() },
         }) as JsonObject };
     }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable });

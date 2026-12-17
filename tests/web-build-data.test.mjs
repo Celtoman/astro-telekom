@@ -47,7 +47,7 @@ const apiFixture = {
   site: { name: 'Дом.ру', slug: 'domru-site', domain: 'partner.example.test', connectionPhone: '+7 (800) 555-35-35', supportPhone: '+7 (800) 250-77-77' },
   globalPages: [
     globalPage('COVERAGE', 'karta-pokrytiya-provaydera', 'Карта покрытия', 'Выберите город и проверьте адрес на его странице.'),
-    globalPage('CITIES', 'goroda-obsluzhivaniya', 'Города обслуживания', 'Дом.ру доступен в опубликованных городах.'),
+    globalPage('CITIES', 'goroda-obsluzhivaniya', 'В каких городах России работает Дом.ру?', 'Дом.ру доступен в опубликованных городах.'),
     globalPage('PRIVACY', 'politika-konfidencialnosti', 'Политика конфиденциальности', 'Утвержденный текст политики.'),
     globalPage('PERSONAL_DATA_CONSENT', 'soglasie-na-obrabotku-personalnyh-dannyh', 'Согласие на обработку персональных данных', 'Утвержденный текст согласия.'),
     globalPage('COOKIE_POLICY', 'politika-obrabotki-faylov-kuki', 'Политика обработки файлов cookie', 'Утвержденный текст cookie.'),
@@ -352,7 +352,7 @@ test('web build emits city and tariff detail inventory for every published city'
   assert.equal((coverage.match(/data-address-check-root data-presentation="dialog"/g) || []).length, 1);
   assert.doesNotMatch(coverage, /href="#address-check"/);
   assert.equal([...cities.matchAll(/<h1\b/g)].length, 1);
-  assert.match(cities, /<h1[^>]*>[\s\S]*?Города подключения Дом\.ру[\s\S]*?<\/h1>/);
+  assert.match(cities, /<h1[^>]*>В каких городах России работает Дом\.ру\?<\/h1>/);
   assert.match(cities, /Казань/);
   assert.match(cities, /Альметьевск/);
   assert.match(cities, /type="search"/);

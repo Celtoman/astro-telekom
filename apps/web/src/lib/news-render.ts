@@ -36,7 +36,7 @@ export function renderNewsPagination(view: Extract<NewsView, { kind: 'list' }>) 
   return `<nav class="news-pagination" aria-label="Страницы новостей">${row(view.widePagination, false)}${row(view.narrowPagination, true)}</nav>`;
 }
 export function renderNewsList(view: Extract<NewsView, { kind: 'list' }>, options: Options = {}) {
-  const { editorial: e, category } = view, title = category?.name ?? e.settings.title;
+  const { editorial: e, category } = view, title = category ? `Рубрика «${category.name}»` : e.settings.title;
   const crumbs = [{ title: 'Главная', href: '/' }, { title: 'Новости', ...(category ? { href: '/news' } : {}) }, ...(category ? [{ title: category.name, mobileHidden: true }] : [])];
   return `<section class="news-page news-list" data-news-page="list">${renderBreadcrumbs(crumbs)}<header class="news-list-intro"><h1>${esc(title)}</h1>${(category?.description ?? e.settings.intro) ? `<p>${esc(category?.description ?? e.settings.intro)}</p>` : ''}</header><nav class="news-topics" aria-label="Категории новостей"><a href="/news"${!category ? ' aria-current="page"' : ''}>${esc(e.settings.allNewsLabel)}</a>${view.categories.map(c => `<a href="/news/category/${esc(c.slug)}"${category?.id === c.id ? ' aria-current="page"' : ''}>${esc(c.name)}</a>`).join('')}</nav>${view.articles.length ? renderNewsGrid(e, view.articles, options) : `<p class="news-empty">${esc(e.settings.emptyMessage)}</p>`}${renderNewsPagination(view)}</section>`;
 }

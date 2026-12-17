@@ -27,7 +27,7 @@
 | TD-291 | [#773](https://github.com/Celtoman/astro-telekom/issues/773) ✅ | P2. Три часовые ошибки статистики DaData не накапливаются |
 | TD-292 | [#774](https://github.com/Celtoman/astro-telekom/issues/774) ✅ | P1. После разблокировки Telegram команда /start не запускает завершившуюся отправку |
 | TD-293 | [#775](https://github.com/Celtoman/astro-telekom/issues/775) ✅ | P2. Панель адреса обратного звонка на телефоне прыгает при изменении числа подсказок |
-| TD-294 | [#780](https://github.com/Celtoman/astro-telekom/issues/780) 🟢 | P2. Список переменных SEO не показывает доступные параметры тарифов города |
+| TD-294 | [#780](https://github.com/Celtoman/astro-telekom/issues/780) ✅ | P2. Список переменных SEO не показывает доступные параметры тарифов города |
 | TD-295 | [#781](https://github.com/Celtoman/astro-telekom/issues/781) ✅ | P2. Встроенный блок помощи сохранил компоновку из двух карточек |
 | TD-296 | [#782](https://github.com/Celtoman/astro-telekom/issues/782) ✅ | P1. Внутренний API отклоняет Telegram-бота с правильным ключом до обработки команды |
 | TD-297 | [#783](https://github.com/Celtoman/astro-telekom/issues/783) 🟢 | P2. Прерывание соединения при чтении после смены конфигурации Caddy в CI |
@@ -38,9 +38,9 @@
 | TD-302 | [#788](https://github.com/Celtoman/astro-telekom/issues/788) ✅ | P2. Низкий баланс DaData выглядит как отказ сервиса |
 | TD-303 | [#789](https://github.com/Celtoman/astro-telekom/issues/789) 🟢 | P2. В карточках Telegram закреплён прежний домен |
 | TD-304 | [#790](https://github.com/Celtoman/astro-telekom/issues/790) 🟢 | P2. Разграничить настройки интеграций по ролям перед ротацией |
-| TD-305 | [#791](https://github.com/Celtoman/astro-telekom/issues/791) 🟢 | P2. Незаметный фокус при отсутствии согласия |
-| TD-306 | [#792](https://github.com/Celtoman/astro-telekom/issues/792) 🟢 | P2. Каталог подстановок теряет показатели города и графики |
-| TD-307 | [#793](https://github.com/Celtoman/astro-telekom/issues/793) 🟢 | P2. Телефоны 8-800 сохраняют +7 в описании и Open Graph при подстановке |
+| TD-305 | [#791](https://github.com/Celtoman/astro-telekom/issues/791) ✅ | P2. Незаметный фокус при отсутствии согласия |
+| TD-306 | [#792](https://github.com/Celtoman/astro-telekom/issues/792) ✅ | P2. Каталог подстановок теряет показатели города и графики |
+| TD-307 | [#793](https://github.com/Celtoman/astro-telekom/issues/793) ✅ | P2. Телефоны 8-800 сохраняют +7 в описании и Open Graph при подстановке |
 
 ## Сверка с GitHub 17 декабря 2026 года
 
@@ -85,7 +85,7 @@
 | TD-272 | [#750](https://github.com/Celtoman/astro-telekom/issues/750) ✅ | После увеличения лимита Тарифника проверены шесть домов в Красном Селе, Пушкине и Сестрорецке и три контрольных адреса |
 | — | [#746](https://github.com/Celtoman/astro-telekom/issues/746) ✅ | Пять ошибок содержимого мешают пересборке главной и трёх новостей |
 | — | [#745](https://github.com/Celtoman/astro-telekom/issues/745) ✅ | Шесть добавленных городов остаются в черновиках без тарифов |
-| — | [#743](https://github.com/Celtoman/astro-telekom/issues/743) 🟢 | В личном кабинете подпись у иллюстрации частично закрывает кнопку проверки адреса при 1280 px |
+| — | [#743](https://github.com/Celtoman/astro-telekom/issues/743) ✅ | В личном кабинете подпись у иллюстрации частично закрывает кнопку проверки адреса при 1280 px |
 | — | [#741](https://github.com/Celtoman/astro-telekom/issues/741) ✅ | На общей главной описания трёх преимуществ Movix теряют контраст |
 | — | [#740](https://github.com/Celtoman/astro-telekom/issues/740) ✅ | Поле проверки адреса перекрывает текст иконкой на информационных страницах |
 | — | [#739](https://github.com/Celtoman/astro-telekom/issues/739) 🟢 | Сократить SEO-заголовки страниц тарифов «ГигаСет Кино» |

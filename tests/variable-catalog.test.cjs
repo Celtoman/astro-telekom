@@ -43,7 +43,7 @@ test('usage navigation opens only editable Hero fields, keeps site context and p
 test('registry exposes immutable operator metadata for every implemented code', () => {
   const { listVariableDefinitions } = api('variable-registry');
   const definitions = listVariableDefinitions();
-  assert.equal(definitions.length, 20);
+  assert.equal(definitions.length, 22);
   for (const definition of definitions) {
     assert.match(definition.name, /\S/);
     assert.match(definition.description, /\S/);
@@ -83,12 +83,12 @@ test('catalog view compares selected city and tariff working/published values an
   const view = buildVariableCatalogView({ siteId: 'site-1', workingRevision: 8, publishedRevision: 7, working, published, cityId: 'city-1', tariffId: 'tariff-1' });
   assert.equal(view.cities[0].id, 'city-1');
   assert.equal(view.tariffs[0].id, 'tariff-1');
-  assert.equal(view.items.length, 20);
+  assert.equal(view.items.length, 22);
   const phone = view.items.find((item) => item.code === 'CONNECTION_PHONE');
   assert.deepEqual([phone.working.value, phone.published.value, phone.changed], ['+7 (800) 555-72-44', '+7 (800) 555-35-35', true]);
   assert.equal(phone.workingUsages.length, 1);
   assert.equal(phone.publishedUsages.length, 1);
-  const price = view.items.find((item) => item.code === 'TARIFF_PRICE');
+  const price = view.items.find((item) => item.code === 'TARIFF_PROMO_PRICE');
   assert.deepEqual([price.working.value, price.published.value, price.changed], ['599', '499', true]);
   assert.equal(view.publishedUsageAvailable, true);
 });
@@ -142,7 +142,7 @@ test('admin catalog endpoint is authenticated, read-only and reads working and s
   }, { list: async (siteId, revision) => { calls.push(['usages', siteId, revision]); return [templateUsage]; } });
   const response = await controller.list('site-1', 'city-1', 'tariff-1');
   assert.deepEqual(calls, [['working', 'site-1'], ['usages', 'site-1', 8], ['published', 'domru-site']]);
-  assert.equal(response.items.find((item) => item.code === 'TARIFF_PRICE').working.value, '599');
+  assert.equal(response.items.find((item) => item.code === 'TARIFF_PRICE').working.value, '799');
   assert.deepEqual(response.items.find((item) => item.code === 'CONNECTION_PHONE').workingUsages, [templateUsage]);
   assert.equal(response.items.find((item) => item.code === 'CONNECTION_PHONE').publishedUsages.length, 1);
   assert.equal(Reflect.getMetadata('path', AdminVariableCatalogController), 'admin/sites/:siteId/variable-catalog');
@@ -156,7 +156,7 @@ test('admin exposes a lightweight guarded variable definition list without build
   const { AdminVariableCatalogController } = api('admin-variable-catalog.controller');
   const controller = new AdminVariableCatalogController({ getVariableContext: () => assert.fail('preview must not run') }, { list: () => assert.fail('usage scan must not run') });
   const definitions = controller.definitions();
-  assert.equal(definitions.length, 20);
+  assert.equal(definitions.length, 22);
   assert.ok(definitions.find((item) => item.code === 'CITY_NAME').allowedFields.includes('SeoTemplate.titleTemplate'));
   assert.equal(Reflect.getMetadata('path', AdminVariableCatalogController.prototype.definitions), 'definitions');
   assert.ok(Reflect.getMetadata('__guards__', AdminVariableCatalogController)?.length);
@@ -260,7 +260,7 @@ test('compact context preserves city and tariff values without asking for usage 
   assert.equal(result.publishedUsageAvailable, true);
   assert.equal(result.publishedTemplateUsageAvailable, false);
   const tariff = result.items.find(item => item.code === 'TARIFF_PRICE');
-  assert.deepEqual(tariff.working, { status: 'VALUE', value: '599' });
+  assert.deepEqual(tariff.working, { status: 'VALUE', value: '799' });
   assert.equal(Object.hasOwn(tariff, 'workingUsages'), false);
   assert.equal(Object.hasOwn(tariff, 'publishedUsages'), false);
 });

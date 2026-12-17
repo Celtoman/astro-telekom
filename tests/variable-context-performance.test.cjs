@@ -6,7 +6,7 @@ const { Prisma } = require('../apps/api/generated');
 
 test('variable context preserves typed values, published-only selection and revision without rendering pages', async () => {
   const site = { id: 's', slug: 'site', status: 'PUBLISHED', provider: { name: 'Дом.ру' }, connectionPhone: '78005557244', supportPhone: null, settings: { contactPhones: { corporatePhone: '78002228634' }, privateNamespace: 'not-for-catalog' }, workingRevision: 8, publishedRevision: 7 };
-  const cities = [{ id: 'c', name: 'Казань', slug: 'kazan', nameGenitive: 'Казани', namePrepositional: 'Казани', tariffs: [{ id: 't', name: 'Гига', slug: 'giga', speed: 500, standardPrice: new Prisma.Decimal('799'), promoPrice: new Prisma.Decimal('0'), attributes: { tv_channels_total: 150 } }] }];
+  const cities = [{ id: 'c', name: 'Казань', slug: 'kazan', nameGenitive: 'Казани', namePrepositional: 'Казани', tariffs: [{ id: 't', name: 'Гига', slug: 'giga', speed: 500, availability: 'ACTIVE', serviceType: 'INTERNET_TV', standardPrice: new Prisma.Decimal('799'), promoPrice: new Prisma.Decimal('0'), attributes: { tv_channels_total: 150 } }] }];
   let isolation;
   const service = new PublicationWorkflowService({
     $transaction: async (callback, options) => {
@@ -26,7 +26,9 @@ test('variable context preserves typed values, published-only selection and revi
   assert.equal(isolation, 'Serializable'); assert.equal(context.workingRevision, 8); assert.equal(context.publishedRevision, 7);
   const view = buildVariableCatalogView({ ...context, working: { ...context.catalog, variableUsages: [] }, published: null, cityId: 'c', tariffId: 't' });
   const values = Object.fromEntries(view.items.map(item => [item.code, item.working]));
-  assert.deepEqual(values.TARIFF_PRICE, { status: 'VALUE', value: '0' });
+  for (const code of ['CITY_MIN_PRICE','TARIFF_PRICE']) assert.deepEqual(values[code], { status: 'VALUE', value: '799' });
+  for (const code of ['CITY_MIN_PROMO_PRICE','TARIFF_PROMO_PRICE']) assert.deepEqual(values[code], { status: 'VALUE', value: '0' });
+  assert.equal(values.CONNECTION_HOURS.status, 'VALUE');
   assert.deepEqual(values.CITY_NAME_PREPOSITIONAL, { status: 'VALUE', value: 'Казани' });
   assert.deepEqual(values.TARIFF_CHANNELS, { status: 'VALUE', value: '150' });
   assert.deepEqual(values.PROVIDER_NAME, { status: 'VALUE', value: 'Дом.ру' });

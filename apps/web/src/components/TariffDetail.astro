@@ -59,7 +59,8 @@ const variables = {
   PROVIDER_NAME: variableSources?.providerName || 'Дом.ру',
   CITY_NAME: city.name, CITY_NAME_PREPOSITIONAL: city.nameIn, CITY_NAME_GENITIVE: city.nameOf || city.name,
   TARIFF_NAME: tariff.name, TARIFF_SPEED: tariff.speedMbps, TARIFF_CHANNELS: tariff.tvChannelsTotal,
-  TARIFF_PRICE: tariff.priceAmount === null ? null : number.format(tariff.priceAmount),
+  TARIFF_PRICE: tariff.priceAmount === null ? null : number.format(tariff.pricing.standardAmount ?? tariff.priceAmount),
+  TARIFF_PROMO_PRICE: tariff.pricing.hasPromo && tariff.priceAmount !== null ? number.format(tariff.priceAmount) : null,
   CONNECTION_PHONE: site.connectionPhone, SUPPORT_PHONE: site.supportPhone, PRICE_MONTH_YEAR: priceDate,
 } satisfies TariffDetailVariables;
 const faq = resolveTariffDetailFaq(content.faq, variables);
