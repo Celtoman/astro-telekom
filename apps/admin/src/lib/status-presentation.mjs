@@ -152,9 +152,21 @@ const registry = {
   },
 }
 
-export function statusPresentation(kind, value) {
+const simulatorLabels = {
+  leadProcessingStatus: {
+    DELIVERED: entry("Принял имитатор", "Получение подтверждено имитатором.", "success"),
+    DELIVERY_API_OUTCOME_UNKNOWN: entry("Результат неизвестен", "Имитатор мог принять заявку, но ответ не получен.", "warning"),
+  },
+  deliveryChannel: { API: entry("Передача имитатору", "Запрос отправляется локальному имитатору.", "info") },
+  externalLeadStatus: {
+    created: entry("Создана у имитатора", "Имитатор вернул номер новой заявки.", "success"),
+    created_duplicate: entry("Повторная у имитатора", "Имитатор распознал повторную заявку.", "warning"),
+  },
+}
+
+export function statusPresentation(kind, value, recipient) {
   const code = typeof value === "string" ? value : value == null ? "" : String(value)
-  const known = registry[kind]?.[code]
+  const known = (recipient === "simulator" && simulatorLabels[kind]?.[code]) || registry[kind]?.[code]
   if (known) return known
   return {
     label: "Неизвестный статус",

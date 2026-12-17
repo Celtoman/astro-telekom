@@ -66,12 +66,13 @@ export class IntegrationMonitor {
       const old=await read(tx,direction);
       const next=advanceMethod(old,key,ok,now,immediate);
       if(until>now) next.until=until;
+      if(!ok && direction==='telegram' && next.level==='critical') next.until=now+30000;
       if(!ok && (['coverage','contract','phone'].includes(direction)||direction.startsWith('profile:')) && next.level==='critical') {
         const n=old?.probes??0;
         next.probes=n+1;
         next.until=Math.max(until,old?.until??0,now+[1,5,10,15][Math.min(n,3)]*60000);
       }
-      if(ok && (old?.level==='critical' || old?.recovery)) {
+      if(ok && direction!=='telegram' && (old?.level==='critical' || old?.recovery)) {
         next.recovery=(old.recovery??0)+1;
         if(next.recovery<=30) next.until=now+(next.recovery<=5?5000:2000);
         else next.recovery=0;
@@ -105,8 +106,14 @@ export class IntegrationMonitor {
       const current=await tx.integrationState.findUnique({where:{key:'settings'}});
       if((current?.revision??0)!==body.revision) throw new ConflictException('Настройки изменились. Обновите данные.');
       const before=current?.data as unknown as typeof defaults??defaults;
-      if(((!config.first && before.first)||(!config.sound && before.sound)) && body.confirmed!==true) {
+      if(((!config.first && before.first)||(!config.sound && before.sound)||config.pauseUntil!==before.pauseUntil) && body.confirmed!==true) {
         throw new BadRequestException('Подтвердите отключение');
+      }
+      if(config.pauseUntil!==before.pauseUntil && process.env.TELEGRAM_CARDS_ENABLED==='true'){
+        await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext('domru-bot-owner'))`;
+        const binding=await tx.integrationState.findUnique({where:{key:'telegram:owner'}});
+        const owner=binding?.data as {mode?:string;generation?:string}|null;
+        if(owner?.mode==='verified' && owner.generation) await put(tx,'telegram:pause',{generation:owner.generation,until:config.pauseUntil});
       }
       const result=await put(tx,'settings',config);
       return {revision:result.revision,settings:config};
@@ -211,11 +218,14 @@ export class IntegrationMonitor {
   }
   async heartbeat(blocked:boolean,failures:number,received:number|null){
     const checked=Date.now();
-    const age=received?checked-received:Infinity;
-    const level=blocked||age>300000?'critical':age>120000?'warning':'ok';
     await this.db.$transaction(async tx=>{
       await lock(tx,'telegram-process');
-      await updateSignal(tx,'telegram-process',{level,failures,checked,lastSuccess:received??undefined});
+      const old=await read(tx,'telegram-process');
+      const lastSuccess=received??old?.lastSuccess;
+      const since=lastSuccess??old?.until??checked;
+      const age=checked-since;
+      const level=blocked||age>300000?'critical':age>120000?'warning':lastSuccess?'ok':'starting';
+      await updateSignal(tx,'telegram-process',{level,failures,checked,lastSuccess,until:lastSuccess?undefined:since});
     });
   }
   async mailFallback(){

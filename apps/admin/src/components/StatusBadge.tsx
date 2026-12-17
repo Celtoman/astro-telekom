@@ -4,11 +4,12 @@ import { Badge } from "./ui/badge"
 interface StatusBadgeProps {
   kind: StatusKind
   value: unknown
+  recipient?: "simulator" | "tarifnik"
   showDescription?: boolean
 }
 
-export function StatusBadge({ kind, value, showDescription = false }: StatusBadgeProps) {
-  const presentation = statusPresentation(kind, value)
+export function StatusBadge({ kind, value, recipient, showDescription = false }: StatusBadgeProps) {
+  const presentation = statusPresentation(kind, value, recipient)
 
   return <span className="inline-flex max-w-full flex-col items-start gap-1">
     <Badge variant={presentation.tone} title={presentation.description} aria-label={`${presentation.label}. ${presentation.description}`}>

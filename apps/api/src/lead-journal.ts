@@ -58,6 +58,7 @@ export function journalPeriod(from?: string, to?: string) {
 }
 
 type JournalRow = {
+  recipient: 'simulator' | 'tarifnik';
   number: number;
   primaryNumber: number | null;
   checkResult:string;
@@ -143,7 +144,7 @@ function journalSql(query: LeadJournalQuery, now: Date) {
 
   const scope = Prisma.sql`
     WITH inputs AS (
-      SELECT l.id,l."number",original."number" AS "primaryNumber",l."createdAt",l."updatedAt",l.phone,l.address,l."formName",l."pageUrl",l.source,n.status AS "notificationStatus",l.status,l."reasonCode",l."duplicateReason",
+      SELECT l.id,l."number",CASE WHEN l."intakeVersion"=2 AND l."launchWindow"='PRELAUNCH' THEN 'simulator' ELSE 'tarifnik' END AS recipient,original."number" AS "primaryNumber",l."createdAt",l."updatedAt",l.phone,l.address,l."formName",l."pageUrl",l.source,n.status AS "notificationStatus",l.status,l."reasonCode",l."duplicateReason",
         l."processingStatus" AS ps,l."phoneCheckStatus",l."deliveryNextAttempt",l."externalStatus",l."externalLeadId",
         l."deliveryConfirmedAt",l."reviewResolution",l."reviewResolvedAt",
         l."partnerAcceptedAt",e.evidence->>'changed' AS "changedFields",e.evidence->>'omitted' AS "omittedFields",
@@ -230,7 +231,7 @@ function journalSql(query: LeadJournalQuery, now: Date) {
           ELSE 'not_sent' END AS delivery
       FROM classified
     ), filtered AS (SELECT * FROM journal ${filters.length ? Prisma.sql`WHERE ${Prisma.join(filters, ' AND ')}` : Prisma.empty})`;
-  const rows = Prisma.sql`SELECT id,"number","primaryNumber","createdAt" AT TIME ZONE 'UTC' AS "createdAt",phone,address,"formName","pageUrl",source,"notificationStatus","reasonCode",ps AS "processingStatus",
+  const rows = Prisma.sql`SELECT id,recipient,"number","primaryNumber","createdAt" AT TIME ZONE 'UTC' AS "createdAt",phone,address,"formName","pageUrl",source,"notificationStatus","reasonCode",ps AS "processingStatus",
       "checkResult","groupOutcome","intakeType",placement,"repeatCount","cityName","decisionSource","ownerCommand",interest,
       "partnerAcceptedAt" AT TIME ZONE 'UTC' AS "partnerAcceptedAt","changedFields","omittedFields",
       "primaryId","firstPage","firstUtm","ownerAt" AT TIME ZONE 'UTC' AS "ownerAt","nextAt" AT TIME ZONE 'UTC' AS "nextAt",

@@ -34,3 +34,14 @@ test('technical notice carries no applicant fields or login links',async t=>{
   };
   await sender.notifyBotIncident('id');
 });
+
+test('search resolves ordinary numbers, phone formats and the independent external id',()=>{
+  const { lookup,range }=require('../apps/api/dist/telegram-search.js');
+  const now=new Date('2026-12-31T21:15:00Z');
+  for(const s of ['DR-0159','DR0159','№159','#159','0159','159']) assert.deepEqual(lookup(s),{number:159});
+  for(const s of ['+7 (900) 000-00-01','89000000001','9000000001']) assert.deepEqual(lookup(s),{phone:'79000000001'});
+  assert.deepEqual(lookup('00000000-0000-4000-8000-000000000022'),{external:'00000000-0000-4000-8000-000000000022'});
+  assert.equal(range('month',now).start.toISOString(),'2026-12-31T21:00:00.000Z');
+  assert.equal(range('last',now).start.toISOString(),'2026-11-30T21:00:00.000Z');
+  assert.throws(()=>range(['2026-02-31','2026-03-01'],now));
+});

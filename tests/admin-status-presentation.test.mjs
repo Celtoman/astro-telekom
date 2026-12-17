@@ -98,3 +98,15 @@ test('admin ordinary interface does not render raw enum codes or English service
   assert.match(statusBadge, /<details/u);
   assert.match(statusBadge, /presentation\.code/u);
 });
+
+test('PRELAUNCH receipt text and tooltips name the simulator without changing actual API labels', () => {
+  for (const [kind,value] of [['leadProcessingStatus','DELIVERED'],['deliveryChannel','API'],
+    ['externalLeadStatus','created'],['externalLeadStatus','created_duplicate']]) {
+    const simulated=statusPresentation(kind,value,'simulator');
+    const real=statusPresentation(kind,value,'tarifnik');
+    assert.match(simulated.label+' '+simulated.description,/имитатор/i);
+    assert.doesNotMatch(JSON.stringify(simulated),/Tarifnik|Тарифник/i);
+    assert.match(real.label+' '+real.description,/Tarifnik|Тарифник/i);
+    assert.deepEqual(real,statusPresentation(kind,value));
+  }
+});

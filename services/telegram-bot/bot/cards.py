@@ -20,7 +20,9 @@ REASONS = {"unknown":"Результат передачи неизвестен",
            "no_coverage":"Нет покрытия","house_failed":"Не удалось проверить дом",
            "customer_refusal":"Отмена обращения","regional_not_found":"Проверка по резервному профилю",
            "follow_up":"Повторный вопрос","unconfirmed":"Предыдущая передача не подтверждена",
-           "closed":"Предыдущая заявка закрыта","address_refused":"Тарифник отклонил адрес"}
+           "phone_pending":"Проверяем телефон","house_pending":"Проверяем дом","contract_pending":"Проверяем договор",
+           "primary_pending":"Дождитесь результата первой заявки","pre_connect_failure":"Не удалось установить соединение",
+           "phone_rejected":"Получатель отклонил телефон","closed":"Предыдущая заявка закрыта","address_refused":"Получатель отклонил адрес"}
 def clock(value):
     if not value:
         return "н/д"
@@ -59,16 +61,30 @@ def card(row):
     if row.get("externalStatus")=="operator_verified":
         title="✅👤 Приём подтверждён вручную"
     if row.get("externalStatus")=="created_duplicate":
-        title="✅🔁 Дубль у Тарифника"
+        title="✅🔁 Дубль у имитатора" if row.get("recipient")=="simulator" else "✅🔁 Дубль у Тарифника"
     lines=[title,f"{row['reference']} · {clock(row.get('createdAt'))} МСК"]
     def add(label,value):
         if value:
             lines.append(label+" · "+str(value))
-    add("Номер Тарифника",row.get("externalLeadId"))
+    if row.get("outcome")=="delivered":
+        add("Получатель", "Имитатор" if row.get("recipient")=="simulator" else "Тарифник")
+    add("Внешний номер",row.get("externalLeadId"))
+    if row.get("receiptConflict"):
+        add("Сверьте два номера. Второй номер",row["receiptConflict"])
+    elif row.get("externalStatus")=="created_duplicate" and row.get("externalLeadId"):
+        lines.append("Повторная передача не требуется.")
+    if row.get("lateReceipt"):
+        lines.append("Поздний ответ получен. Решение сохранено.")
+    if row.get("notificationFailed"):
+        lines.append("Сбой оповещения")
     lines.extend(reason(row))
     lines.extend(["","Данные клиента",row["phone"],row["address"] or "Адрес не указан","","Подключение"])
     for key,label in [("interest","Выбор"),("form","Форма"),("placement","Размещение")]:
         add(label,row.get(key))
+    if row.get("offerCity") and row.get("connectionCity"):
+        add("Город выбора тарифа",row["offerCity"])
+        add("Город подключения",row["connectionCity"])
+        lines.append("Условия в городе подключения могут отличаться.")
     if row.get("comment"):
         lines.extend(["","Вопрос клиента",row["comment"]])
     lines.extend(["","Источник"])
@@ -80,6 +96,19 @@ def card(row):
             add(k,v)
     lines.extend(["","История"])
     add("Исходная заявка",row.get("primaryReference"))
+    if row.get("repeats"):
+        lines.append("Обращений · "+str(len(row["repeats"])+1))
+        lines.append(row["reference"]+" · "+clock(row["createdAt"]))
+        for copy in row["repeats"]:
+            lines.append(copy["reference"]+" · "+clock(copy["createdAt"]))
+    if row.get("profileCount",0)>1:
+        add("Ожидают профиль",row["profileCount"])
+    if row.get("commands"):
+        for recent in row.get("changes",[])[:3]:
+            outcome=recent["outcome"]
+            lines.append(clock(recent["createdAt"])+" · "+(ACTIONS.get(outcome) or TITLES.get(outcome)
+                or REASONS.get(outcome) or {"not_found":"Договор не найден","valid":"Телефон проверен",
+                "available":"Подключение доступно","same":"Данные совпадают"}.get(outcome,"Проверка обновлена")))
     add("Более поздняя передача",row.get("laterReference"))
     add("Попытки передачи",row.get("attempts"))
     for attempt in row.get("attemptHistory",[]):

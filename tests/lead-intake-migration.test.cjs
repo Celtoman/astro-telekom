@@ -666,13 +666,23 @@ test(
       assert.equal(home.revision,0);
       const updated=await bot.handle('settings',{...who,preference:'night',value:false,revision:0});
       assert.equal(updated.revision,1);
+      const pause=Date.now()+3600000;
+      await assert.rejects(bot.handle('settings',{...who,preference:'pauseUntil',value:pause,revision:1}));
+      const pausedPrefs=await bot.handle('settings',{...who,preference:'pauseUntil',value:pause,revision:1,confirmed:true});
+      assert.equal(pausedPrefs.settings.pauseUntil,pause);
+      await bot.handle('settings',{...who,preference:'pauseUntil',value:0,revision:pausedPrefs.revision,confirmed:true});
       await assert.rejects(bot.handle('settings',{...who,preference:'night',value:true,revision:0}),e=>e.getStatus()===409);
       const dup=await bot.handle('list',{...who,query:String(inserted.number)});
       assert.equal(dup.count,1);
       assert.equal(dup.items[0].number,inserted.number);
+      const backlogPage=await bot.handle('waiting',who);
+      assert.equal(backlogPage.items.length,5);
+      assert.ok(backlogPage.items.every((r,i,a)=>!i||r.createdAt>=a[i-1].createdAt));
+      assert.ok(backlogPage.items.every(r=>['none','address','full'].includes(r.checks)));
       const cardDetails=await bot.handle('card',{...who,number:inserted.number});
       assert.equal(cardDetails.phone,inserted.phone);
       assert.equal(cardDetails.outcome,'delivered');
+      assert.equal(cardDetails.recipient,'simulator');
       assert.deepEqual(await bot.handle('next',who),{});
       for(const id of ['a','b','a','c']) await monitor.record('coverage',id,false);
       assert.equal((await monitor.snapshot(inserted.siteId)).signals.coverage.level,'critical');
@@ -692,11 +702,56 @@ test(
         await db.lead.update({where:{id:client},data:{comment:'Изменено'}});
         const again=await bot.handle('next',who);
         assert.equal(again.messageId,123);
+        await bot.handle('ack',{...who,...again,version:again.version.toISOString(),failure:true,format:true});
+        assert.equal((await db.telegramCard.findFirstOrThrow({where:{leadId:client}})).attempt,1);
+        await db.lead.createMany({data:Array.from({length:101},(_,index)=>({
+          id:'catchup-'+index,siteId:'s',phone:'79000000018',createdAt:new Date(),intakeVersion:2,
+          launchWindow:'PRELAUNCH',groupOutcome:'closed'
+        }))});
+        await bot.handle('transportDown',who);
+        assert.equal((await monitor.snapshot(inserted.siteId)).signals.telegram.level,'critical');
+        assert.deepEqual(await bot.handle('next',who),{});
+        const backlog=await bot.handle('connected',who);
+        assert.equal(backlog.choice,'pending');
+        assert.ok(backlog.total>=101);
+        assert.equal((await bot.handle('connected',who)).revision,backlog.revision);
+        await assert.rejects(bot.handle('catchup',{...who,revision:backlog.revision+1,filter:'skip'}),e=>e.getStatus()===409);
+        const decision=await bot.handle('catchup',{...who,revision:backlog.revision,filter:'skip'});
+        assert.equal(decision.choice,'skip');
+        await assert.rejects(bot.handle('catchup',{...who,revision:backlog.revision,filter:'all'}),e=>e.getStatus()===409);
+        await monitor.record('telegram',client,true);
+        assert.equal((await bot.handle('next',who)).number,undefined);
+        await db.lead.update({where:{id:'catchup-42'},data:{groupOutcome:'review',allowedCommands:['finish']}});
+        assert.equal((await bot.handle('next',who)).number,(await row('catchup-42')).number);
+        await db.lead.deleteMany({where:{id:{startsWith:'catchup-'}}});
+        const prefs=(await bot.handle('home',who)).revision;
+        const p=await bot.handle('settings',{...who,preference:'pauseUntil',value:Date.now()+10000,revision:prefs,confirmed:true});
+        await bot.handle('settings',{...who,preference:'pauseUntil',value:0,revision:p.revision,confirmed:true});
+        assert.equal((await bot.handle('next',who)).resumed,true);
+        assert.equal((await bot.handle('connected',who)).manual,true);
+        await assert.rejects(bot.handle('probe',{...who,filter:'contract',confirmed:true}),e=>e.getStatus()===400);
       } finally {
         if(priorFlag==null)delete process.env.TELEGRAM_CARDS_ENABLED;
         else process.env.TELEGRAM_CARDS_ENABLED=priorFlag;
       }
+      // A review pass freezes membership, while completed items always leave the active set.
+      const current=await db.lead.findUniqueOrThrow({where:{id:inserted.id},
+        select:{groupEndedAt:true,groupOutcome:true,allowedCommands:true}});
+      const task={groupEndedAt:null,groupOutcome:'review',allowedCommands:['finish']};
+      await db.lead.update({where:{id:inserted.id},data:task});
+      const run=await bot.handle('passStart',who);
+      assert.ok(run.remaining>0);
+      const skip=await bot.handle('passSkip',{...who,number:run.next,revision:run.revision});
+      assert.equal(skip.skipped,1);
+      await assert.rejects(bot.handle('passSkip',{...who,number:run.next,revision:run.revision}),e=>e.getStatus()===409);
+      const resumed=await bot.handle('passContinue',who);
+      assert.equal(resumed.skipped,1);
+      assert.equal(resumed.remaining,run.remaining-1);
+      assert.equal((await bot.handle('passReturn',{...who,revision:resumed.revision})).next,run.next);
+      await db.lead.update({where:{id:inserted.id},data:current});
+      assert.equal((await bot.handle('passContinue',who)).completed,1);
       await bot.change('block',who,true);
+      assert.equal(await db.integrationState.count({where:{key:'telegram:pass'}}),0);
       await assert.rejects(bot.handle('card',{...who,number:inserted.number}),e=>e.getStatus()===409);
       // Exercise the same synthetic catalogue and all seven public entry points end to end.
       const {tariff}=require('./helpers/lead-intake-cases.cjs');
@@ -747,8 +802,30 @@ test(
       const finalList=await readLeadJournal(db,filters);
       const seven=finalList.items.filter(item=>numbers.has(item.number));
       assert.equal(seven.length,7);
+      assert.ok(seven.every(item=>item.recipient==='simulator'));
       assert.equal(seven.every(item=>item.delivery==='accepted'),true);
       assert.equal(new Set(seven.map(item=>item.intakeType)).size,7);
+      const {CrmLeadsController}=require('../apps/api/dist/crm-leads.controller.js');
+      const journalApi=new CrmLeadsController(db,null,null,null,null,review);
+      const {placementLabels}=require('../apps/api/dist/lead-journal-labels.js');
+      for(const item of seven){
+        const detail=await journalApi.journalDetail(item.id);
+        assert.equal(detail.recipient,'simulator');
+        assert.equal(detail.reference,item.reference);
+        assert.ok(placementLabels[detail.placement],item.intakeType);
+        assert.equal(detail.delivery,'accepted');
+      }
+      const {searchTelegram}=require('../apps/api/dist/telegram-search.js');
+      const catalogue=await searchTelegram(db,{filters:{status:'delivered',city:'Казань'},facet:'type'});
+      assert.equal(catalogue.options.length,7);
+      const onlyRouter=await searchTelegram(db,{filters:{type:'router',method:'automatic'}});
+      assert.equal(onlyRouter.count,1);
+      const byId=await searchTelegram(db,{query:onlyRouter.items[0].reference});
+      assert.equal(byId.count,1);
+      const findByPhone=await searchTelegram(db,{query:'8 (999) 000-05-05'});
+      assert.equal(findByPhone.items[0].reference,byId.items[0].reference);
+      const method=await searchTelegram(db,{filters:{method:'confirmed'},facet:'reason'});
+      assert.ok(method.count>=1);
       const bytes = await exportLeadJournal(db, filters);
       if (process.env.LEAD_QA_XLSX) require('node:fs').writeFileSync(process.env.LEAD_QA_XLSX, bytes);
     } finally {

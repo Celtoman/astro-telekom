@@ -16,6 +16,6 @@ export interface StatusPresentation {
   code: string | null
 }
 
-export function statusPresentation(kind: StatusKind, value: unknown): StatusPresentation
+export function statusPresentation(kind: StatusKind, value: unknown, recipient?: "simulator" | "tarifnik"): StatusPresentation
 export function sourcePresentation(value: unknown): StatusPresentation
 export function statusOptions(kind: StatusKind, values: readonly string[]): Array<StatusPresentation & { value: string }>

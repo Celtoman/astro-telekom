@@ -369,6 +369,7 @@ export class CrmLeadsController {
     return {
       id: lead.id,
       reference: leadReference(lead.number),
+      recipient: lead.intakeVersion===2 && lead.launchWindow==='PRELAUNCH' ? 'simulator' : 'tarifnik',
       phone: lead.phone,
       address: lead.address,
       createdAt: lead.createdAt,
@@ -387,6 +388,7 @@ export class CrmLeadsController {
         deliveryConfirmedAt:source.deliveryConfirmedAt,
         id: source.id,
         reference: leadReference(source.number),
+        recipient: source.intakeVersion===2 && source.launchWindow==='PRELAUNCH' ? 'simulator' : 'tarifnik',
         phone: source.phone,
         address: source.address,
         createdAt: source.createdAt,

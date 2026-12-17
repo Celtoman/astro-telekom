@@ -1,6 +1,7 @@
 const hour=3600000, day=24*hour, moscow=3*hour;
 export const defaults = {
   money:[500,200,100], reserve:[14,7,3], usage:[80,90,95],
+  sounds:{accepted:true,decision:true,blocked:false,duplicate:false,reminder:true,technical:true,recovery:true,report:true},
   sound:true, night:true, nightStart:'23:00',nightEnd:'08:00',
   nightCritical:true, nightBalance:false, first:15, repeat:60, pauseUntil:0,
 };
@@ -14,6 +15,8 @@ export function validSettings(raw:unknown): raw is Settings {
   return Object.keys(s).length===Object.keys(defaults).length && Object.keys(defaults).every(k=>Object.hasOwn(s,k))
     && scale(s.money) && scale(s.reserve) && Array.isArray(s.usage) && scale([...s.usage].reverse()) && s.usage[2]<100
     && [s.sound,s.night,s.nightCritical,s.nightBalance].every(b=>typeof b==='boolean')
+    && !!s.sounds && typeof s.sounds==='object' && Object.keys(s.sounds).length===8
+    && Object.keys(defaults.sounds).every(k=>typeof s.sounds[k as keyof typeof s.sounds]==='boolean')
     && clock(s.nightStart) && clock(s.nightEnd) && s.nightStart!==s.nightEnd
     && [0,5,10,15,30,45,60].includes(s.first) && [0,15,30,60,120,180,360].includes(s.repeat)
     && Number.isSafeInteger(s.pauseUntil) && s.pauseUntil>=0 && s.pauseUntil<=8640000000000000;

@@ -1,7 +1,7 @@
 import { leadReference } from './lead-reference';
 import { strToU8, zipSync } from 'fflate';
 import { LeadJournalQuery, visitExportRows } from './lead-journal';
-import { checkLabels, typeLabels, decisionLabels, deliveryLabels, outcomeLabels, outcomeReasonLabels, stageLabels } from './lead-journal-labels';
+import { checkLabels, placementLabels, typeLabels, decisionLabels, deliveryLabels, outcomeLabels, outcomeReasonLabels, stageLabels } from './lead-journal-labels';
 import { classifyLeadReason } from './lead-reasons';
 import { PrismaService } from './prisma.service';
 
@@ -87,7 +87,7 @@ export async function exportLeadJournal(db: PrismaService, filters: LeadJournalQ
               checkLabels[l.checkResult] || 'Нет данных',
               stageLabels[l.stage],
               l.outcomeReason==='manual_resolution' ? checkLabels[l.checkResult] : outcomeReasonLabels[l.outcomeReason],
-              l.outcome==='resolved' && l.delivery==='not_sent' ? 'Без передачи' : deliveryLabels[l.delivery],
+              l.outcome==='resolved' && l.delivery==='not_sent' ? 'Без передачи' : l.delivery==='accepted' ? (l.recipient==='simulator'?'Принял имитатор':'Принял Тарифник') : deliveryLabels[l.delivery],
               outcomeReasonLabels[l.externalStatus || ''] || '',
               l.externalLeadId,
               asDate(l.deliveryConfirmedAt),
@@ -104,7 +104,7 @@ export async function exportLeadJournal(db: PrismaService, filters: LeadJournalQ
                   )[l.notificationStatus || ''] || 'Нет данных',
               l.reviewResolution ? decisionLabels[l.reviewResolution] || l.reviewResolution : null,
               asDate(l.ownerAt || l.reviewResolvedAt),
-              typeLabels[l.intakeType || ''] || null,l.placement,l.interest,l.cityName,l.decisionSource,
+              typeLabels[l.intakeType || ''] || null,placementLabels[l.placement||'']||l.placement,l.interest,l.cityName,l.decisionSource,
               decisionLabels[l.ownerCommand||'']||null,l.primaryNumber ? leadReference(l.primaryNumber) : null,l.repeatCount,asDate(l.nextAt),l.firstPage,l.firstUtm,asDate(l.partnerAcceptedAt),fields(l.changedFields),fields(l.omittedFields),
             ],
             dataRows.length + 1,

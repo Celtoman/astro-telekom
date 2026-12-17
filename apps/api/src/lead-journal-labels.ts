@@ -1,13 +1,13 @@
 export const outcomeLabels: Record<string, string> = {
-  accepted: 'Принял Tarifnik',
+  accepted: 'Приняты',
   blocked: 'Заблокировано',
   review: 'Требуют проверки',
   processing: 'Ожидают автоматики',
   resolved: 'Разобрано без передачи',
 };
 export const outcomeReasonLabels: Record<string, string> = {
-  created: 'Новая у партнёра',
-  created_duplicate: 'Повторная у партнёра',
+  created: 'Новая у получателя',
+  created_duplicate: 'Повторная у получателя',
   operator_verified: 'Подтверждена сверкой',
   duplicate_phone: 'Повтор по телефону',
   duplicate_address: 'Повтор по адресу',
@@ -58,4 +58,12 @@ export const decisionLabels:Record<string,string>={
   approve:'Разрешить передачу',approve_exception:'Разрешить исключение по профилю',finish:'Завершить без передачи',
   recheck_house:'Перепроверить дом',recheck_phone:'Перепроверить телефон',recheck_contract:'Перепроверить договор',
   confirm_delivery:'Подтвердить передачу',retry_delivery:'Повторить отправку',close_unknown:'Завершить без подтверждения',
+};
+
+export const placementLabels: Record<string,string> = {
+  inline:'На странице', page:'На странице', modal:'В окне', header:'Шапка сайта', menu:'Меню',
+  footer:'Подвал сайта', account:'Личный кабинет', support:'Поддержка', comparison:'Сравнение',
+  tariff_card:'Карточка тарифа', sticky_panel:'Закреплённая панель', configurator:'Конфигуратор',
+  tariff_payments:'Условия оплаты', contacts:'Контакты', address_result:'Результат проверки адреса',
+  callback:'Обратный звонок', link:'По ссылке',
 };

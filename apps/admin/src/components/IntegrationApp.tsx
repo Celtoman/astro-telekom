@@ -95,7 +95,7 @@ export function IntegrationApp({apiUrl}:{apiUrl:string}) {
   }
   async function act(save=false){
     if(busy||!data)return
-    if(save&&!confirm&&((!prefs.first&&state.settings.first)||(!prefs.sound&&state.settings.sound))){
+    if(save&&!confirm&&((!prefs.first&&state.settings.first)||(!prefs.sound&&state.settings.sound)||prefs.pauseUntil!==state.settings.pauseUntil)){
       setConfirm(true);return
     }
     setBusy(true);setNotice("")
@@ -116,9 +116,9 @@ export function IntegrationApp({apiUrl}:{apiUrl:string}) {
   const panel=(name:string,children:React.ReactNode)=><Card><CardHeader><CardTitle>{name}</CardTitle></CardHeader><CardContent className="grid gap-4 text-sm">{children}</CardContent></Card>
   const summary=(rows:string[][])=><dl className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">{rows.map(([k,v])=><div key={k} className="min-w-0 rounded-xl border bg-card p-4"><dt className="text-sm text-muted-foreground">{k}</dt><dd className="mt-1 text-xl font-semibold tabular-nums">{v}</dd></div>)}</dl>
   const buttons=<div className="flex flex-wrap items-center gap-2">
-    {confirm&&<span role="alert">Подтвердите отключение уведомлений или напоминаний.</span>}
+    {confirm&&<span role="alert">Подтвердите изменение режима уведомлений.</span>}
     {draft&&revision!==data.revision&&<span role="alert">Настройки уже изменились. Отмените правки, чтобы увидеть новую версию.</span>}
-    <Button disabled={!draft||busy||revision!==data.revision} onClick={()=>void act(true)}>{confirm?"Подтвердить отключение":"Сохранить"}</Button>
+    <Button disabled={!draft||busy||revision!==data.revision} onClick={()=>void act(true)}>{confirm?"Подтвердить изменение":"Сохранить"}</Button>
     <Button variant="outline" disabled={busy||!draft} onClick={()=>{setDraft(null);setConfirm(false)}}>Отменить</Button>
   </div>
   return <AdminShell user={user} apiUrl={apiUrl} active="integrations">
@@ -183,10 +183,11 @@ export function IntegrationApp({apiUrl}:{apiUrl:string}) {
         <p>Только личный чат владельца. Доступ проверяется по числовому Telegram ID.</p>
         <p>После отзыва доступа новые данные не выдаются. Уже отправленные сообщения сохраняются в чате.</p></>)}
       {part==="telegram"&&tab==="Настройки"&&panel("Пауза уведомлений",<>
-        <p>{prefs.pauseUntil>Date.now()?"До "+time(prefs.pauseUntil)+" МСК":"Уведомления не приостановлены"}</p>
+        <p>{prefs.pauseUntil===253402214400000?"До ручного возобновления":prefs.pauseUntil>Date.now()?"До "+time(prefs.pauseUntil)+" МСК":"Уведомления не приостановлены"}</p>
         <p>Во время паузы остаются обязательные решения и критические предупреждения.</p>
         <div className="flex flex-wrap gap-2">{[1,3,6,12,24,72,168].map(h=><Button variant="outline" key={h}
           onClick={()=>edit({pauseUntil:Date.now()+h*3600000})}>{h<24?h+" ч":h/24+" дн."}</Button>)}
+          <Button variant="outline" onClick={()=>edit({pauseUntil:253402214400000})}>До возобновления</Button>
           <Button variant="outline" onClick={()=>edit({pauseUntil:0})}>Возобновить</Button></div>
         <label>До даты и времени по Москве<Input type="datetime-local" onChange={event=>{
           const when=Date.parse(event.target.value+":00+03:00")
@@ -197,6 +198,13 @@ export function IntegrationApp({apiUrl}:{apiUrl:string}) {
         {(["sound","night","nightCritical","nightBalance"] as const).map((key,i)=><label key={key} className="flex min-h-10 items-center gap-2">
           <input type="checkbox" checked={prefs[key]} onChange={e=>edit({[key]:e.target.checked})}/>
           {["Звук уведомлений","Ночной режим по Москве","Критические сбои ночью","Критический остаток DaData ночью"][i]}</label>)}
+        <fieldset className="grid gap-1">
+          <legend className="mb-1 font-medium">Звук по категориям</legend>
+          {(["accepted","decision","blocked","duplicate","reminder","technical","recovery"] as const).map((key,i)=>
+            <label key={key} className="flex min-h-10 items-center gap-2"><input type="checkbox" checked={prefs.sounds?.[key]??false}
+              disabled={!prefs.sound} onChange={e=>edit({sounds:{...prefs.sounds,[key]:e.target.checked}})}/>
+              {["Успешные передачи","Обязательные решения","Блокировки","Дубли","Напоминания","Технические проблемы","Восстановление"][i]}</label>)}
+        </fieldset>
         <div className="grid gap-3 sm:grid-cols-2">{(["nightStart","nightEnd"] as const).map((key,i)=>
           <label key={key}>{i?"До":"С"}<Input type="time" value={prefs[key]} onChange={e=>edit({[key]:e.target.value})}/></label>)}
           {(["first","repeat"] as const).map((key,i)=><label key={key} className="grid gap-1">{i?"Повтор":"Первое напоминание"}
