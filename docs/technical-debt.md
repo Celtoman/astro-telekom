@@ -6,6 +6,27 @@
 
 **Источник статусов — GitHub Issues.** 🟢 — открыта, ✅ — закрыта. Причина отмены указана для записей, где это влияет на понимание результата.
 
+## Дополнения к индексу от 17 декабря 2026 года
+
+| ID | Issue | Суть |
+| --- | --- | --- |
+| TD-277 | [#759](https://github.com/Celtoman/astro-telekom/issues/759) 🟢 | P1. После неопределённой автоматической передачи подтверждённый повтор остаётся без отправки |
+| TD-278 | [#760](https://github.com/Celtoman/astro-telekom/issues/760) 🟢 | P1. Две заявки с разными телефонами получают успех по одному внешнему ID |
+| TD-279 | [#761](https://github.com/Celtoman/astro-telekom/issues/761) 🟢 | P1. При очистке заявок не проверяется целостность итогов за год |
+| TD-280 | [#762](https://github.com/Celtoman/astro-telekom/issues/762) 🟢 | P1. Паузы проверок теряют результаты и срок повтора, смешиваются ошибки профилей |
+| TD-281 | [#763](https://github.com/Celtoman/astro-telekom/issues/763) 🟢 | P1. Telegram пропускает отдельные обязательные карточки после ошибок доставки |
+| TD-282 | [#764](https://github.com/Celtoman/astro-telekom/issues/764) 🟢 | P1. После восстановления приёма Telegram сохраняется прежняя сессия команд |
+| TD-283 | [#765](https://github.com/Celtoman/astro-telekom/issues/765) 🟢 | P1. У технических уведомлений нет согласованных повторов и полного почтового резерва |
+| TD-284 | [#766](https://github.com/Celtoman/astro-telekom/issues/766) 🟢 | P2. Сводка и вкладки интеграций расходятся с утверждённым макетом |
+| TD-285 | [#767](https://github.com/Celtoman/astro-telekom/issues/767) 🟢 | P2. В карточке Telegram теряются выбранный тариф и часть контекста решения |
+| TD-286 | [#768](https://github.com/Celtoman/astro-telekom/issues/768) 🟢 | P2. Проверки 24 карточек Telegram не покрывают 24 сценария админки V2 |
+| TD-287 | [#769](https://github.com/Celtoman/astro-telekom/issues/769) 🟢 | P2. Поле дома учитывает техническую ошибку как завершённую проверку в Метрике |
+| TD-288 | [#770](https://github.com/Celtoman/astro-telekom/issues/770) 🟢 | P2. Подсказки нового поля дома расходятся с согласованными состояниями поиска |
+| TD-289 | [#771](https://github.com/Celtoman/astro-telekom/issues/771) 🟢 | P2. На защищённом стенде H1 Казани заканчивается числом 222 |
+| TD-290 | [#772](https://github.com/Celtoman/astro-telekom/issues/772) 🟢 | P2. В Telegram не хватает данных перед действием, истории инцидентов и состояний поиска |
+| TD-291 | [#773](https://github.com/Celtoman/astro-telekom/issues/773) 🟢 | P2. Три часовые ошибки статистики DaData не накапливаются |
+| TD-292 | [#774](https://github.com/Celtoman/astro-telekom/issues/774) 🟢 | P1. После разблокировки Telegram команда /start не запускает завершившуюся отправку |
+
 ## Дополнения к индексу от 16 декабря 2026 года
 
 | ID | Issue | Суть |
