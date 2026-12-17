@@ -89,7 +89,7 @@ if (import.meta.main) {
     const manifest = JSON.parse(readFileSync(path, 'utf8'));
     const compose = readFileSync(join(directory, 'docker-compose.coolify.yml'), 'utf8');
     verifyGhcrRelease({ manifest, compose, directory });
-    console.log(`Verified attestations for all five release images from ${manifest.source}`);
+    console.log(`Verified attestations for all ${manifest.format === 2 ? 6 : 5} release images from ${manifest.source}`);
   } catch (error) {
     console.error(error.message);
     process.exitCode = 1;
