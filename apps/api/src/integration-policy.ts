@@ -82,3 +82,46 @@ export function usageSummary(input:Sample[],now:number,settings:Settings) {
     balanceAt:money?.at??null,statisticsAt:stats?.at??null,spentYesterday:totals.get(today-day)??null,
     level:balance===0 || remaining===0?'empty':['ok','warning','low','critical'][Math.max(funds,quota,risk)+1]};
 }
+
+// Statistics polls are sequential measurements, not lead sessions in a five-minute window.
+export function advanceStatistics(old:Signal|null,ok:boolean,now:number,denied=false):Signal {
+  if(ok) return {level:'ok',failures:0,lastSuccess:now,checked:now};
+  const failures=(old?.failures??0)+1;
+  return {failures,checked:now,lastSuccess:old?.lastSuccess,
+    level:denied?'critical':failures>=3?'warning':'stale',
+    errorClass:denied?'dadata-access':undefined};
+}
+
+type Incident={id:string;direction:string;level:string;openedAt:Date;closedAt:Date|null};
+export function groupIncidents(rows:Incident[],causes:Record<string,string|undefined>){
+  const groups=new Map<string,{id:string;directions:string[];level:string;openedAt:Date}>();
+  for(const row of rows){
+    if(row.closedAt)continue;
+    const shared=['statistics','balance','suggest','phone'].includes(row.direction)
+      && causes[row.direction]==='dadata-access';
+    const key=shared?'access':row.id;
+    const current=groups.get(key);
+    if(!current) groups.set(key,{id:row.id,directions:[row.direction],level:row.level,openedAt:row.openedAt});
+    else {
+      current.directions.push(row.direction);
+      current.id=[current.id,row.id].sort().join('.');
+      if(current.openedAt>row.openedAt) current.openedAt=row.openedAt;
+      if(['critical','empty'].includes(row.level))current.level=row.level;
+    }
+  }
+  return [...groups.values()];
+}
+
+export function applyPreference(current:Settings,patch:unknown):Settings|null{
+  if(!patch||typeof patch!=='object'||Array.isArray(patch))return null;
+  const keys=Object.keys(patch);
+  if(keys.length!==1 && keys.sort().join(',')!=='nightEnd,nightStart')return null;
+  if(!keys.every(key=>Object.hasOwn(defaults,key)))return null;
+  const next={...current,...patch};
+  if('sounds' in patch){
+    const sounds=patch.sounds;
+    if(!sounds||typeof sounds!=='object'||Array.isArray(sounds)||Object.keys(sounds).length!==1)return null;
+    next.sounds={...current.sounds,...sounds};
+  }
+  return validSettings(next)?next:null;
+}

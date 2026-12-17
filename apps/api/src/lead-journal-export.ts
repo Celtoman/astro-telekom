@@ -1,7 +1,7 @@
 import { leadReference } from './lead-reference';
 import { strToU8, zipSync } from 'fflate';
 import { LeadJournalQuery, visitExportRows } from './lead-journal';
-import { checkLabels, placementLabels, typeLabels, decisionLabels, deliveryLabels, outcomeLabels, outcomeReasonLabels, stageLabels } from './lead-journal-labels';
+import { transferLabels, checkLabels, placementLabels, typeLabels, decisionLabels, deliveryLabels, outcomeLabels, outcomeReasonLabels, stageLabels } from './lead-journal-labels';
 import { classifyLeadReason } from './lead-reasons';
 import { PrismaService } from './prisma.service';
 
@@ -117,6 +117,7 @@ export async function exportLeadJournal(db: PrismaService, filters: LeadJournalQ
     ['Параметр', 'Значение'],
     ['Период (МСК)', summary.from + ' — ' + summary.to],
     ['Сформирован, МСК', now],
+    ...(filters.transfer ? [['Выборка Тарифника',transferLabels[filters.transfer]]] : []),
     ['Группа', outcomeLabels[filters.outcome || ''] || 'Все'],
     ['Причина', outcomeReasonLabels[filters.outcomeReason || ''] || 'Все'],
     ['Поиск', filters.q || ''],

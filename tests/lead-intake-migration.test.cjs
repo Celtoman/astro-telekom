@@ -753,6 +753,21 @@ test(
       assert.equal(cardDetails.outcome,'delivered');
       assert.equal(cardDetails.recipient,'simulator');
       assert.deepEqual(await bot.handle('next',who),{});
+      const view=await monitor.snapshot(inserted.siteId);
+      assert.ok(view.events.length>0&&view.events.length<=5);
+      for(const transfer of ['sent','wait','retry','reconcile']){
+        const selected=await readLeadJournal(db,{...filters,from:transfer==='sent'?date:'2020-01-01',transfer});
+        assert.equal(view.transfers[transfer],selected.pageInfo.total,transfer);
+      }
+      const updatedPrefs=await monitor.settings(inserted.siteId,{revision:0,patch:{repeat:120}});
+      assert.equal(updatedPrefs.settings.night,false);
+      await assert.rejects(monitor.settings(inserted.siteId,{revision:0,patch:{sound:false},confirmed:true}),e=>e.getStatus()===409);
+      for(let i=1;i<=3;i++){
+        await monitor.record('statistics',String(i),false);
+        assert.equal(await db.integrationIncident.count({where:{direction:'statistics',closedAt:null}}),i===3?1:0);
+      }
+      await monitor.record('statistics','4',true);
+      assert.equal(await db.integrationIncident.count({where:{direction:'statistics',closedAt:null}}),0);
       for(const id of ['a','b','a','c']) await monitor.record('coverage',id,false);
       assert.equal((await monitor.snapshot(inserted.siteId)).signals.coverage.level,'critical');
       assert.ok(await monitor.waitUntil('coverage'));

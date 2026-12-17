@@ -1,3 +1,4 @@
+import { transferLabels } from './lead-journal-labels';
 import { leadWindow, partnerFlow } from './lead-launch';
 import { leadReference, numberFromQuery } from './lead-reference';
 import { BadRequestException } from '@nestjs/common';
@@ -33,6 +34,7 @@ const reasons = {
 export class LeadJournalQuery extends CursorPageQueryDto {
   @IsOptional() @Matches(/^\d{4}-\d{2}-\d{2}$/) from?: string;
   @IsOptional() @Matches(/^\d{4}-\d{2}-\d{2}$/) to?: string;
+  @IsOptional() @IsIn(Object.keys(transferLabels)) transfer?: keyof typeof transferLabels;
   @IsOptional() @IsIn(Object.keys(reasons)) outcome?: string;
   @IsOptional() @IsIn(Object.values(reasons).flat()) outcomeReason?: string;
   @IsOptional() @IsIn(['phone', 'address', 'subscriber', 'duplicate', 'delivery', 'routing']) stage?: string;
@@ -101,6 +103,35 @@ type JournalRow = {
 };
 type Bucket = { outcome: string; reason: string; count: number; failed: number };
 type JournalResult = { buckets: Bucket[]; items: JournalRow[]; total: number };
+// Same predicate for the overview, paginated journal and its export. A late
+// receipt belongs to the day of confirmation, regardless of lead creation.
+function transferPredicate(key:keyof typeof transferLabels,start:Date,end:Date) {
+  const active=Prisma.sql`l."intakeVersion"=2 AND l."launchWindow"=${leadWindow()}`;
+  if(key==='sent')return Prisma.sql`${active} AND l."deliveryConfirmedAt">=${start} AND l."deliveryConfirmedAt"<${end}`;
+  const queue=key==='reconcile'?Prisma.sql`l."groupOutcome"='reconcile'`:
+    Prisma.sql`l."groupOutcome"='ready' AND (coalesce(l."deliveryNextAttempt",1)>1)=${key==='retry'}`;
+  return Prisma.sql`${active} AND l."groupEndedAt" IS NULL AND ${queue}
+    AND l."createdAt">=${start} AND l."createdAt"<${end}`;
+}
+
+export async function transferSummary(db:Pick<Prisma.TransactionClient,'$queryRaw'>,siteId:string,now:number) {
+  const day=86400000;
+  const start=new Date(Math.floor((now+10800000)/day)*day-10800000);
+  const end=new Date(+start+day);
+  const since=new Date(+start-365*day);
+  const waiting=transferPredicate('wait',since,end), retry=transferPredicate('retry',since,end);
+  const reconcile=transferPredicate('reconcile',since,end);
+  const [row]=await db.$queryRaw<{sent:number;wait:number;retry:number;reconcile:number;waitingAt:Date|null;reconcileAt:Date|null}[]>`
+    SELECT count(*) FILTER(WHERE ${transferPredicate('sent',start,end)})::int AS sent,
+      count(*) FILTER(WHERE ${waiting})::int AS wait,
+      count(*) FILTER(WHERE ${retry})::int AS retry,
+      count(*) FILTER(WHERE ${reconcile})::int AS reconcile,
+      min(coalesce(l."deliveryReadyAt",l."createdAt")) FILTER(WHERE (${waiting}) OR (${retry})) AS "waitingAt",
+      min(l."updatedAt") FILTER(WHERE ${reconcile}) AS "reconcileAt"
+    FROM "Lead" l WHERE l."siteId"=${siteId} AND (l."deliveryConfirmedAt">=${start} OR l."groupOutcome" IN ('ready','reconcile'))`;
+  return row;
+}
+
 function journalSql(query: LeadJournalQuery, now: Date) {
   const { start, end } = journalPeriod(query.from, query.to);
   const limit = pageSize(query.limit),
@@ -181,8 +212,9 @@ function journalSql(query: LeadJournalQuery, now: Date) {
       LEFT JOIN "LeadNotification" n ON n."leadId"=l.id
       LEFT JOIN LATERAL (SELECT channel,error,"createdAt" FROM "LeadDeliveryAttempt"
         WHERE "leadId"=l.id AND channel IN ('API','EMAIL') ORDER BY "attemptNumber" DESC,"createdAt" DESC,id DESC LIMIT 1) a ON true
-      WHERE ${partnerFlow() ? Prisma.sql`l."launchWindow"=${leadWindow()} AND l."intakeVersion"=2 AND` : Prisma.empty}
-        l."createdAt">=${start} AND l."createdAt"<${end}
+      WHERE ${query.transfer ? transferPredicate(query.transfer,start,end) : Prisma.sql`
+        ${partnerFlow() ? Prisma.sql`l."launchWindow"=${leadWindow()} AND l."intakeVersion"=2 AND` : Prisma.empty}
+        l."createdAt">=${start} AND l."createdAt"<${end}`}
     ), classified AS (
       SELECT *, CASE
         WHEN ps='DELIVERED' AND "externalStatus"='operator_verified'

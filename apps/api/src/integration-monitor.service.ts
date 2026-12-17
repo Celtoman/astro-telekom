@@ -1,3 +1,5 @@
+import { transferSummary } from './lead-journal';
+import { leadReference } from './lead-reference';
 import { leadWindow } from './lead-launch';
 import { BadRequestException, ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { createHash, randomUUID } from 'node:crypto';
@@ -5,7 +7,7 @@ import { connect } from 'node:tls';
 import { Prisma } from '../generated';
 import { NotificationsService } from './notifications.service';
 import { PrismaService } from './prisma.service';
-import { advanceMethod, connectionState, defaults, nextProbe, usageSummary, validSettings, type Signal } from './integration-policy';
+import { advanceStatistics, applyPreference, groupIncidents, advanceMethod, connectionState, defaults, nextProbe, usageSummary, validSettings, type Signal } from './integration-policy';
 import { retrySeconds } from './address-throttle';
 
 type Tx = Prisma.TransactionClient;
@@ -24,7 +26,9 @@ async function updateSignal(tx:Tx,key:string,next:Signal) {
     const current=await tx.integrationIncident.findFirst({where:{direction:key,closedAt:null}});
     if(!current) await tx.integrationIncident.create({data:{direction:key,level:next.level}});
     else if(current.level!==next.level) await tx.integrationIncident.update({where:{id:current.id},data:{level:next.level}});
-  } else if(next.level!=='restored'){
+  } else if(next.level==='restored'){
+    await tx.integrationIncident.updateMany({where:{direction:key,closedAt:null},data:{level:'warning'}});
+  } else {
     await tx.integrationIncident.updateMany({where:{direction:key,closedAt:null},data:{closedAt:new Date()}});
   }
   await put(tx,key,next);
@@ -65,7 +69,8 @@ export class IntegrationMonitor {
     await this.db.$transaction(async tx=>{
       await lock(tx,direction);
       const old=await read(tx,direction);
-      const next=advanceMethod(old,key,ok,now,immediate,errorClass);
+      const poll=direction==='statistics'||direction==='balance';
+      const next=poll?advanceStatistics(old,ok,now,immediate):advanceMethod(old,key,ok,now,immediate,errorClass);
       const limitedUntil=Math.max(until,old?.limitedUntil??0);
       if(limitedUntil>now) next.limitedUntil=next.until=limitedUntil;
       if(!ok && direction==='telegram' && next.level==='critical') next.until=now+30000;
@@ -74,7 +79,7 @@ export class IntegrationMonitor {
         next.probes=n+1;
         next.until=Math.max(until,old?.until??0,now+[1,5,10,15][Math.min(n,3)]*60000);
       }
-      if(ok && direction!=='telegram' && (old?.level==='critical' || old?.recovery)) {
+      if(ok && !poll && direction!=='telegram' && (old?.level==='critical' || old?.recovery)) {
         next.recovery=(old.recovery??0)+1;
         if(next.recovery<=30) next.until=Math.max(limitedUntil,now+(next.recovery<=5?5000:2000));
         else next.recovery=0;
@@ -103,15 +108,17 @@ export class IntegrationMonitor {
       return null;
     });
   }
-  async settings(siteId:string,body:{revision?:number;settings?:unknown;confirmed?:boolean}) {
+  async settings(siteId:string,body:{revision?:number;settings?:unknown;patch?:unknown;confirmed?:boolean}) {
     await this.site(siteId);
-    if(!body || !validSettings(body.settings) || !Number.isSafeInteger(body.revision)) throw new BadRequestException('Проверьте значения настроек');
-    const config=body.settings;
+    if(!body || (body.patch===undefined?!validSettings(body.settings):body.settings!==undefined) || !Number.isSafeInteger(body.revision)) throw new BadRequestException('Проверьте значения настроек');
     return this.db.$transaction(async tx=>{
       await lock(tx,'settings');
       const current=await tx.integrationState.findUnique({where:{key:'settings'}});
-      if((current?.revision??0)!==body.revision) throw new ConflictException('Настройки изменились. Обновите данные.');
-      const before=current?.data as unknown as typeof defaults??defaults;
+      const before=validSettings(current?.data)?current.data:defaults;
+      const config=body.patch===undefined?body.settings:applyPreference(before,body.patch);
+      if(!validSettings(config))throw new BadRequestException('Проверьте значения настроек');
+      const critical=body.patch===undefined||Object.keys(body.patch??{}).some(k=>['first','sound','pauseUntil'].includes(k));
+      if(critical&&(current?.revision??0)!==body.revision) throw new ConflictException('Настройки изменились. Обновите данные.');
       if(((!config.first && before.first)||(!config.sound && before.sound)||config.pauseUntil!==before.pauseUntil) && body.confirmed!==true) {
         throw new BadRequestException('Подтвердите отключение');
       }
@@ -125,19 +132,35 @@ export class IntegrationMonitor {
       return {revision:result.revision,settings:config};
     });
   }
+  async alerts() {
+    const [active,states]=await Promise.all([
+      this.db.integrationIncident.findMany({where:{closedAt:null},orderBy:[{openedAt:'desc'},{id:'asc'}]}),
+      this.db.integrationState.findMany({where:{key:{in:['statistics','balance','suggest','phone']}}}),
+    ]);
+    const items=groupIncidents(active,Object.fromEntries(states.map(s=>[s.key,(s.data as unknown as Signal).errorClass])));
+    return {items,count:items.length,critical:items.filter(i=>['critical','empty'].includes(i.level)).map(i=>i.id)};
+  }
   async snapshot(siteId:string) {
     await this.site(siteId);
     const now=Date.now();
     const flow={intakeVersion:2,launchWindow:leadWindow()};
-    const [records,incidents,usage,channel,groups,latest,profiles,boundary]=await Promise.all([
+    const [records,incidents,usage,channel,groups,transfers,latest,profiles,boundary,events,tasks]=await Promise.all([
       this.db.integrationState.findMany({where:{key:{in:['tarifnik','coverage','contract','delivery','phone','suggest','balance','statistics','funds','telegram','telegram-process','settings']}}}),
       this.db.integrationIncident.findMany({orderBy:[{closedAt:{sort:'desc',nulls:'first'}},{openedAt:'desc'}],take:100}),
       this.db.integrationUsage.findMany({where:{at:{gte:new Date(now-32*day)}},orderBy:{at:'asc'}}),
       this.db.leadChannel.findUnique({where:{siteId}}),
       this.db.lead.groupBy({by:['groupOutcome'],where:{siteId,...flow,groupEndedAt:null},_count:true,_min:{createdAt:true}}),
+      transferSummary(this.db,siteId,now),
       this.db.lead.findFirst({where:{siteId,...flow,deliveryConfirmedAt:{not:null}},orderBy:{deliveryConfirmedAt:'desc'},select:{deliveryConfirmedAt:true}}),
       this.db.lead.groupBy({by:['profileIssue','cityId'],where:{siteId,...flow,profileIssue:{not:null},groupEndedAt:null},_count:true}),
       this.db.leadRetentionState.findUnique({where:{siteId}}),
+      this.db.leadDecisionEvent.findMany({
+        where:{lead:{siteId,...flow},type:{in:['RECEIPT_CONFLICT','CHANNEL','TRANSFER','LATE_API_RECEIPT','DELIVERY_RECONCILIATION','QUEUE_AGE']}},
+        select:{lead:{select:{number:true}},type:true,outcome:true,createdAt:true},
+        orderBy:[{createdAt:'desc'},{id:'desc'}],take:5,
+      }),
+      this.db.lead.findMany({where:{siteId,...flow,groupEndedAt:null,groupOutcome:{in:['review','reconcile']}},
+        select:{number:true,groupOutcome:true,createdAt:true},orderBy:[{createdAt:'asc'},{id:'asc'}],take:4}),
     ]);
     const cities=await this.db.city.findMany({where:{id:{in:profiles.flatMap(p=>p.cityId?[p.cityId]:[])}},select:{id:true,name:true}});
     const config=records.find(r=>r.key==='settings');
@@ -149,7 +172,10 @@ export class IntegrationMonitor {
     }));
     const state=channel?.state as {mode?:string;next?:number}|null;
     return {checkedAt:now,signals,incidents,settings,revision:config?.revision??0,usage:usageSummary(usage,now,settings),
-      capabilities:capabilities(),groups,latest:latest?.deliveryConfirmedAt,mode:state?.mode,next:state?.next,
+      alerts:groupIncidents(incidents,Object.fromEntries(records.map(s=>[s.key,(s.data as unknown as Signal).errorClass]))),
+      events:events.map(({lead,...event})=>({...event,reference:leadReference(lead.number)})),
+      tasks:tasks.map(({number,...task})=>({...task,reference:leadReference(number)})),
+      capabilities:capabilities(),groups,transfers,latest:latest?.deliveryConfirmedAt,mode:state?.mode,next:state?.next,
       processing:process.env.LEAD_PROCESSING_V2==='true',transfer:process.env.LEAD_TRANSFER_V2==='true',
       profiles:profiles.map(p=>({city:cities.find(c=>c.id===p.cityId)?.name,count:p._count})),boundary};
   }

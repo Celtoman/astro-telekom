@@ -175,3 +175,18 @@ test('journal shows mobile sorting, original delivery and confirms versioned dec
   const source = readFileSync(join(adminRoot, 'components', 'LeadsApp.tsx'), 'utf8');
   for(const label of ['Сначала новые','Сначала старые','Доставка исходной заявки','operator-review','Подтвердить передачу','Завершить без подтверждения','Подтвердить действие'])assert.ok(source.includes(label),label);
 });
+
+test('integration overview, queue and journal share URL-backed transfer filters and never display internal return keys',()=>{
+  const read=name=>readFileSync(join(adminRoot,'components',name+'.tsx'),'utf8');
+  const app=read('IntegrationApp'),journal=read('LeadsApp'),alerts=read('IntegrationAlerts');
+  assert.match(app,/tabKeys\[t\]===search.get\("tab"\)/);
+  assert.match(app,/target.set\("queue",key\)/);
+  for(const key of ['wait','retry','reconcile'])assert.ok(app.includes('"'+key+'"'));
+  assert.ok(app.includes('transferLabels[key]'));
+  assert.ok(journal.includes('query.set("transfer", transfer)'));
+  assert.ok(journal.includes('sourceReturn.reference'));
+  assert.ok(journal.includes('listError ? null : leadPage.items.length'));
+  assert.ok(alerts.includes('setFailed(true)'));
+  assert.doesNotMatch(alerts,/catch[^}]*setItems/);
+  assert.doesNotMatch(app,/settings:prefs/);
+});

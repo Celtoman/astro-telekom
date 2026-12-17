@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import { Ban, CheckCircle2, CircleAlert, Download, Inbox, RefreshCw, Search, SlidersHorizontal, TriangleAlert, X } from "lucide-react"
 import { Dialog, Heading, Modal, ModalOverlay } from "react-aria-components"
-import { placementLabels, outcomeLabels, outcomeReasonLabels, stageLabels, deliveryLabels, decisionLabels, typeLabels, checkLabels } from "../../../api/src/lead-journal-labels"
+import { transferLabels, placementLabels, outcomeLabels, outcomeReasonLabels, stageLabels, deliveryLabels, decisionLabels, typeLabels, checkLabels } from "../../../api/src/lead-journal-labels"
 import { AdminApiError, requestJson, requestSession } from "../lib/admin-api.mjs"
 import { statusPresentation, type StatusKind } from "../lib/status-presentation.mjs"
 import { AdminShell } from "./AdminShell"
@@ -87,6 +87,7 @@ interface LeadSummary {
   duplicateReason?: string
 }
 interface LeadDetail extends LeadSummary {
+  related?:{id:string;reference:string}[]
   operatorReview?:OperatorCard|null
   intakeType?:string
   placement?:string
@@ -134,6 +135,7 @@ const reviewLabels: Record<ReviewOutcome, string> = {
 interface LeadPage {
   items: {recipient:LeadSummary["recipient"];reference:string;checkResult:string;reviewResolvedAt:string|null;nextAt:string|null;groupOutcome:string|null;id:string; phone:string;address:string|null;createdAt:string;processingStatus:string;outcome:string;outcomeReason:string;delivery:string;notificationFailed:boolean;externalLeadId:string|null;reviewResolution:string|null}[]
   pageInfo: { limit: number; total: number; hasNextPage: boolean; nextCursor: string | null }
+  retention?:{clearedBefore:string;verifiedAt:string;held:number}|null
   periodSummary:{received:number; counts:Record<string,number>; byReason:Record<string,number>;notificationFailed:number}
 }
 
@@ -509,8 +511,14 @@ export function LeadsApp({ apiUrl }: { apiUrl: string }) {
   const [state, setState] = useState<ScreenState>({ status: "loading" })
   const [detail, setDetail] = useState<DetailState>({ status: "idle" })
   const [selectedLeadId, setSelectedLeadId] = useState("")
-  const [search, setSearch] = useState("")
-  const [searchQuery, setSearchQuery] = useState("")
+  const initialParams = new URLSearchParams(typeof location === "undefined" ? "" : location.search)
+  const initialRef = initialParams.get("reference") || ""
+  const [search, setSearch] = useState(/^DR-\d{4,10}$/.test(initialRef) ? initialRef : "")
+  const [searchQuery, setSearchQuery] = useState(search)
+  const [transfer, setTransfer] = useState(() => {
+    const key = initialParams.get("transfer") || ""
+    return Object.hasOwn(transferLabels,key) ? key as keyof typeof transferLabels : "" as const
+  })
   const [quick, setQuick] = useState(() => {
     const params = new URLSearchParams(typeof location === "undefined" ? "" : location.search)
     const reason = params.get("outcomeReason") || ""
@@ -519,7 +527,7 @@ export function LeadsApp({ apiUrl }: { apiUrl: string }) {
       reason: Object.hasOwn(outcomeReasonLabels, reason) ? reason : "", failed: false }
   })
   const [period, setPeriod] = useState(() => ({
-    from: moscowDay(typeof location !== "undefined" && new URLSearchParams(location.search).get("scope") === "queue" ? 365 : 6),
+    from: moscowDay(transfer==="sent"?0:transfer||initialParams.get("scope")==="queue"?365:6),
     to: moscowDay(),
   }))
   const [dates, setDates] = useState(period)
@@ -529,7 +537,7 @@ export function LeadsApp({ apiUrl }: { apiUrl: string }) {
   const [summaryOpen, setSummaryOpen] = useState(true)
   const [sort, setSort] = useState("desc")
   const [tab, setTab] = useState("Обработка")
-  const [sourceReturn, setSourceReturn] = useState("")
+  const [sourceReturn, setSourceReturn] = useState<{id:string;reference:string}|null>(null)
   const [exporting, setExporting] = useState(false)
   const [basis, setBasis] = useState("")
   const [intent, setIntent] = useState("")
@@ -583,6 +591,7 @@ export function LeadsApp({ apiUrl }: { apiUrl: string }) {
   }, [search])
 
   function resetFilters() {
+    setTransfer("")
     setSearch("")
     setSearchQuery("")
     setQuick({ outcome: "", reason: "", failed: false })
@@ -595,6 +604,7 @@ export function LeadsApp({ apiUrl }: { apiUrl: string }) {
 
   const currentCursor = cursorStack[cursorStack.length - 1]
   const query = new URLSearchParams({ ...period, sort })
+  if (transfer) query.set("transfer", transfer)
   if (searchQuery) query.set("q", searchQuery)
   if (stage) query.set("stage", stage)
   if (delivery) query.set("delivery", delivery)
@@ -630,6 +640,9 @@ export function LeadsApp({ apiUrl }: { apiUrl: string }) {
     }
   }, [apiUrl, currentCursor, handleError, listRevision, pageSize, filterString])
 
+  // A new read issues a fresh 15-minute command token. Compare the facts
+  // separately so an unchanged confirmation survives a background refresh.
+  const reviewFacts=(card?:OperatorCard|null)=>JSON.stringify(card,(key,value)=>key==="version"?undefined:value)
   // Keep the result of an asynchronous check visible while its card is open.
   const processingLead = detail.status === "ready" &&
     (["DECISION_PENDING", "DECISION_RUNNING", "PHONE_CHECK_RETRY", "PENDING"].includes(detail.lead.processingStatus) ||
@@ -643,16 +656,27 @@ export function LeadsApp({ apiUrl }: { apiUrl: string }) {
     const current = () => !cancelled && detailVersion.current === version
     async function refresh(id: string) {
       try {
-        if (!dirty.current && document.visibilityState === "visible") {
+        if (document.visibilityState === "visible" && (!dirty.current || processingLead?.operatorReview)) {
           const updated = await requestJson<LeadDetail>(apiUrl, "/crm/leads/" + encodeURIComponent(id) + "/journal")
-          if (current() && !dirty.current && (updated.updatedAt !== processingLead?.updatedAt || JSON.stringify(updated.operatorReview)!==JSON.stringify(processingLead?.operatorReview))) {
+          if (current() && (updated.updatedAt !== processingLead?.updatedAt || reviewFacts(updated.operatorReview)!==reviewFacts(processingLead?.operatorReview) || JSON.stringify(updated.related)!==JSON.stringify(processingLead?.related) || (!dirty.current && processingLead?.operatorReview && Date.now()-parseInt(processingLead.operatorReview.version.slice(0,12),16)>840000))) {
+            if(dirty.current){
+              dirty.current=false
+              setIntent("")
+              setBasis("")
+              setActionError("Заявка изменилась. Проверьте актуальные данные перед решением.")
+            }
             setDetail({ status: "ready", lead: updated })
             setListRevision((v) => v + 1)
             return
           }
         }
       } catch (error) {
-        if (current() && error instanceof AdminApiError && error.status === 401) handleError(error, "Требуется вход")
+        if(current()){
+          dirty.current=false
+          const message=handleError(error,"Не удалось обновить заявку")
+          if(message)setDetail({status:"error",message})
+          return
+        }
       }
       if (current()) timer = window.setTimeout(() => void refresh(id), 5000)
     }
@@ -665,6 +689,7 @@ export function LeadsApp({ apiUrl }: { apiUrl: string }) {
     setCursorStack([""])
   }
   function selectPeriod(from: string, to: string) {
+    if(transfer==="sent")setTransfer("")
     setPeriod({ from, to })
     setDates({ from, to })
     setCursorStack([""])
@@ -695,7 +720,7 @@ export function LeadsApp({ apiUrl }: { apiUrl: string }) {
     detailVersion.current++
     dirty.current = false
     setSelectedLeadId("")
-    setSourceReturn("")
+    setSourceReturn(null)
     setDetail({ status: "idle" })
     requestAnimationFrame(() =>
       (opener.current?.isConnected ? opener.current : journalHeading.current)?.focus({ preventScroll: true }),
@@ -838,6 +863,11 @@ export function LeadsApp({ apiUrl }: { apiUrl: string }) {
             </Button>
           </div>
         </header>
+        {leadPage.retention&&Date.parse(period.from+"T00:00:00+03:00")<Date.parse(leadPage.retention.clearedBefore)&&
+          <Alert><AlertTitle>Часть периода за пределами срока хранения</AlertTitle><AlertDescription>
+            В журнале доступны только сохранённые заявки. Граница очистки · {dateFormatter.format(new Date(leadPage.retention.clearedBefore))} МСК.
+            {leadPage.retention.held>0&&" Отложено для сверки итогов · "+leadPage.retention.held+". Решения по ним недоступны."}
+          </AlertDescription></Alert>}
         {actionError && !selectedLeadId && (
           <Alert variant="destructive">
             <AlertDescription>{actionError}</AlertDescription>
@@ -908,7 +938,7 @@ export function LeadsApp({ apiUrl }: { apiUrl: string }) {
           </div>
           <p className="text-sm text-muted-foreground">
             {period.from.split("-").reverse().join(".")} — {period.to.split("-").reverse().join(".")} · по дате
-            поступления, МСК
+            {transfer==="sent"?"подтверждения передачи":"поступления"}, МСК
           </p>
           <div id="journal-summary" className={summaryOpen ? "space-y-3" : "hidden space-y-3 sm:block"}>
           <div className="grid grid-cols-2 gap-2 md:grid-cols-4 lg:gap-3">
@@ -1022,6 +1052,7 @@ export function LeadsApp({ apiUrl }: { apiUrl: string }) {
               </div>
               <span className="text-xs text-muted-foreground sm:ml-auto" aria-live="polite">Найдено: {leadPage.pageInfo.total}</span>
             </div>
+            {transfer&&<Button size="sm" className="mx-3 my-2" variant="secondary" onClick={()=>{setTransfer("");setCursorStack([""])}}>{transferLabels[transfer]} ×</Button>}
             {(quick.outcome || quick.failed) && (
               <Button size="sm" className="mx-3 my-2" variant="secondary" onClick={() => activate()}>
                 {quick.failed ? "Сбой оповещения" : outcomeReasonLabels[quick.reason] || outcomeLabels[quick.outcome]} ×
@@ -1036,7 +1067,7 @@ export function LeadsApp({ apiUrl }: { apiUrl: string }) {
               {sort==="desc"?"Сначала новые":"Сначала старые"} ↕
             </Button>
             <div aria-busy={listBusy}>
-              {leadPage.items.length ? (
+              {listError ? null : leadPage.items.length ? (
                 <Table className="w-full table-fixed text-sm [&_td]:px-2 [&_td]:py-3 [&_th]:px-2 sm:[&_td]:px-4 sm:[&_th]:px-4">
                   <TableHeader className="bg-muted/55">
                     <TableRow>
@@ -1066,6 +1097,7 @@ export function LeadsApp({ apiUrl }: { apiUrl: string }) {
                         <TableCell>
                           <button
                             className="min-h-8 max-w-full text-left text-[12px] leading-4 font-semibold whitespace-normal text-primary tabular-nums underline-offset-2 hover:underline sm:text-sm"
+                            disabled={listBusy}
                             onClick={(e) => {
                               opener.current = e.currentTarget
                               void loadDetail(item.id)
@@ -1190,12 +1222,12 @@ export function LeadsApp({ apiUrl }: { apiUrl: string }) {
                       disabled={!!busy}
                       onClick={() => {
                         if (canLeave()) {
-                          void loadDetail(sourceReturn)
-                          setSourceReturn("")
+                          void loadDetail(sourceReturn.id)
+                          setSourceReturn(null)
                         }
                       }}
                     >
-                      ← К дублю № {sourceReturn}
+                      ← Вернуться к {sourceReturn.reference}
                     </Button>
                   )}
                   {lead && tab === "Обработка" && (
@@ -1208,6 +1240,16 @@ export function LeadsApp({ apiUrl }: { apiUrl: string }) {
                             : presentationText("leadProcessingStatus", lead.processingStatus)}
                       </h2>
                       {lead.delivery && <p className="text-sm">Доставка этой заявки · {deliveryLabels[lead.delivery]}</p>}
+                      {!!lead.deliveryAttempts.length&&<div className="space-y-2">
+                        <p className="text-sm font-medium">Последние попытки передачи</p>
+                        <ol className="space-y-2">{lead.deliveryAttempts.slice(0,3).map(item=><DeliveryAttemptRow key={item.id} item={item} recipient={lead.recipient}/>)}</ol>
+                        {lead.deliveryAttempts.length>3&&<Button variant="link" onClick={()=>{if(canLeave()){dirty.current=false;setTab("История")}}}>Все попытки</Button>}
+                      </div>}
+                      {!!lead.related?.length&&<div className="flex flex-wrap items-center gap-1 text-sm">Связанные обращения
+                        {lead.related.map(row=><Button key={row.id} variant="link" size="sm" disabled={!!busy} onClick={()=>{
+                          if(canLeave()){setSourceReturn(sourceReturn??{id:lead.id,reference:lead.reference});void loadDetail(row.id)}
+                        }}>{row.reference}</Button>)}
+                      </div>}
                       {lead.reviewResolvedAt && (
                         <p>
                           {decisionLabels[lead.reviewResolution??""]||lead.reviewResolution} · {dateFormatter.format(new Date(lead.reviewResolvedAt))}
@@ -1236,14 +1278,14 @@ export function LeadsApp({ apiUrl }: { apiUrl: string }) {
                             </p>
                           <p className="[overflow-wrap:anywhere]">Доставка исходной заявки · {deliveryLabels[lead.sourceLead.delivery??""]||"Нет подтверждения"}
                             {lead.sourceLead.delivery==="accepted" && lead.sourceLead.deliveryConfirmedAt && " · "+dateFormatter.format(new Date(lead.sourceLead.deliveryConfirmedAt))}
-                            {lead.sourceLead.delivery==="accepted" && lead.sourceLead.externalLeadId && "· № " + lead.sourceLead.externalLeadId}
+                            {lead.sourceLead.delivery==="accepted" && lead.sourceLead.externalLeadId && " · № " + lead.sourceLead.externalLeadId}
                           </p>
                           <Button
                             variant="link"
                             disabled={!!busy}
                             onClick={() => {
                               if (canLeave()) {
-                                setSourceReturn(lead.id)
+                                setSourceReturn(sourceReturn??{id:lead.id,reference:lead.reference})
                                 void loadDetail(lead.sourceLead!.id)
                               }
                             }}

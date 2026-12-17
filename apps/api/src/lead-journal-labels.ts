@@ -1,3 +1,6 @@
+export const transferLabels = {
+  sent: 'Передано сегодня', wait: 'Ожидают отправки', retry: 'Ожидают повтора', reconcile: 'На сверке',
+};
 export const outcomeLabels: Record<string, string> = {
   accepted: 'Приняты',
   blocked: 'Заблокировано',

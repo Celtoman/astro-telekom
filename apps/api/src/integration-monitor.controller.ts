@@ -1,6 +1,5 @@
 import { BadRequestException, Body, Controller, Get, Header, Param, Patch, Post, UseGuards } from '@nestjs/common';
 import { AdminTokenGuard, MachineOnly } from './admin-token.guard';
-import { PrismaService } from './prisma.service';
 import { IntegrationMonitor } from './integration-monitor.service';
 
 @Controller('admin/sites/:siteId/integrations')
@@ -33,12 +32,8 @@ export class MonitorScheduleController {
 @Controller('admin/integration-alerts')
 @UseGuards(AdminTokenGuard)
 export class IntegrationAlertsController {
-  constructor(private readonly db:PrismaService){}
+  constructor(private readonly monitor:IntegrationMonitor){}
   @Get()
   @Header('Cache-Control','private, no-store')
-  async alerts(){
-    const items=await this.db.integrationIncident.findMany({where:{closedAt:null},orderBy:{openedAt:'desc'},
-      select:{id:true,level:true}});
-    return {count:items.length,critical:items.filter(i=>['critical','empty'].includes(i.level)).map(i=>i.id)};
-  }
+  alerts(){return this.monitor.alerts()}
 }

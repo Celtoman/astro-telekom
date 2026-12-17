@@ -1,3 +1,4 @@
+import { leadCutoff } from './lead-retention';
 import { leadWindow, partnerFlow } from './lead-launch';
 import { leadReference } from './lead-reference';
 import { exportLeadJournal } from './lead-journal-export';
@@ -201,6 +202,7 @@ export class CrmLeadsController {
       [
         query.from,
         query.to,
+        query.transfer,
         query.outcome,
         query.outcomeReason,
         query.stage,
@@ -209,7 +211,13 @@ export class CrmLeadsController {
         query.sort,
       ].some((v) => v !== undefined)
     ) {
-      return readLeadJournal(this.prisma, query);
+      const [page,retention]=await Promise.all([
+        readLeadJournal(this.prisma,query),
+        this.prisma.$queryRaw<{clearedBefore:Date;verifiedAt:Date;held:number}[]>`
+          SELECT r."clearedBefore",r."verifiedAt",r.held FROM "LeadRetentionState" r
+          JOIN "Site" s ON s.id=r."siteId" WHERE s.slug='domru-site'`,
+      ]);
+      return {...page,retention:retention[0]??null};
     }
     const limit = pageSize(query.limit);
     const q = searchQuery(query.q);
@@ -367,6 +375,10 @@ export class CrmLeadsController {
     });
     if (!lead) throw new NotFoundException('Заявка не найдена');
     const source = lead.duplicateOf?.siteId === lead.siteId ? lead.duplicateOf : null;
+    const related=lead.intakeGroupId&&lead.intakeVersion===2?await this.prisma.lead.findMany({
+      where:{siteId:lead.siteId,intakeGroupId:lead.intakeGroupId,launchWindow:lead.launchWindow,id:{not:id},createdAt:{gt:leadCutoff(new Date())}},
+      orderBy:{number:'desc'},select:{id:true,number:true},
+    }):[];
     const operatorReview=lead.intakeVersion===2 && lead.intakeGroupId ? await this.reviews.card(id):null;
     if(operatorReview && +operatorReview.updatedAt!==+lead.updatedAt) throw new ConflictException('Данные изменились. Обновите заявку.');
     return {
@@ -385,6 +397,7 @@ export class CrmLeadsController {
       reviewResolvedAt: lead.reviewResolvedAt,
       duplicateReason: lead.duplicateReason,
       delivery:journalDelivery(lead),
+      related:related.map(r=>({id:r.id,reference:leadReference(r.number)})),
       operatorReview, intakeType:lead.intakeType,placement:lead.placement,interestSnapshot:lead.interestSnapshot,
       sourceLead: source && {
         delivery:journalDelivery(source),

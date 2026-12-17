@@ -1,3 +1,4 @@
+import { IntegrationAlerts } from "./IntegrationAlerts"
 import { useContext, useEffect, useState, type ReactNode } from "react"
 import { AdminWorkspaceContext } from "./AdminWorkspaceContext"
 import { CloudUpload, LogOut, Menu, PanelLeftClose, PanelLeftOpen, X } from "lucide-react"
@@ -45,27 +46,6 @@ export function AdminShellLayout({ apiUrl, user, active, children, initialSites 
 }) {
   const journal = active === "leads"
   const activeGroup = activeNavigationGroup(adminNavigation, active)
-  const [problems,setProblems]=useState({count:0,critical:[] as string[]})
-  const [dismissed,dismiss]=useState("")
-  useEffect(()=>{
-    if(!user)return
-    let current=true,sequence=0
-    const refresh=async()=>{
-      if(document.hidden)return
-      const version=++sequence
-      try {
-        const next=await requestJson<typeof problems>(apiUrl,"/admin/integration-alerts")
-        if(current&&version===sequence&&Array.isArray(next.critical))setProblems(next)
-      } catch {
-        if(current&&version===sequence)setProblems({count:0,critical:[]})
-      }
-    }
-    void refresh()
-    const timer=setInterval(refresh,30000)
-    window.addEventListener("focus",refresh)
-    document.addEventListener("visibilitychange",refresh)
-    return ()=>{current=false;clearInterval(timer);window.removeEventListener("focus",refresh);document.removeEventListener("visibilitychange",refresh)}
-  },[apiUrl,user?.id])
   const [sidebarExpanded, setSidebarExpanded] = useState(true)
   const [expandedGroups, setExpandedGroups] = useState<Set<string>>(() => new Set(activeGroup ? [activeGroup] : []))
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -177,13 +157,7 @@ export function AdminShellLayout({ apiUrl, user, active, children, initialSites 
             </div>}
             <Button variant="outline" onClick={() => void logout()}><LogOut data-icon="inline-start" /><span className="hidden sm:inline">Выйти</span><span className="sr-only sm:hidden">Выйти</span></Button>
           </header>
-          {problems.count>0 && <div className="flex flex-wrap items-center justify-between gap-2 border-b bg-amber-50 px-4 py-2 text-sm text-amber-950" role="status">
-            <a href="/integrations" className="font-medium underline">Интеграции · требуют внимания {problems.count}</a>
-            {problems.critical.length>0 && (dismissed===problems.critical.join() ?
-              <Button variant="ghost" onClick={()=>dismiss("")}>Развернуть</Button> :
-              <><span>Критических инцидентов · {problems.critical.length}. Проверьте очередь заявок.</span>
-                <Button variant="ghost" onClick={()=>dismiss(problems.critical.join())}>Свернуть</Button></>)}
-          </div>}
+          {user&&<IntegrationAlerts key={user.id} apiUrl={apiUrl}/>}
           <main id="admin-content" tabIndex={-1}>{children}</main>
         </div>
       </div>

@@ -47,3 +47,33 @@ test('usage ignores top-ups and incomplete days, preserves zero and validates al
     assert.equal(validSettings({...defaults,...change}),false);
   }
 });
+
+const {advanceStatistics, groupIncidents, applyPreference}=require('../apps/api/dist/integration-policy.js');
+test('hourly polls have a separate streak, fail immediately on access denial and reset on success',()=>{
+  let state=null;
+  for(let i=1;i<=3;i++){
+    state=advanceStatistics(state,false,i*3600000);
+    assert.deepEqual([state.failures,state.level],[i,i<3?'stale':'warning']);
+  }
+  state=advanceStatistics(state,true,14400000);
+  assert.equal(state.failures,0);
+  assert.equal(advanceStatistics(state,false,18000000).level,'stale');
+  assert.equal(advanceStatistics(state,false,18000000,true).level,'critical');
+});
+test('combine only confirmed common causes, including partial recovery',()=>{
+  const rows=['statistics','balance','telegram'].map((direction,i)=>({direction,level:'critical',id:String(i),openedAt:new Date(i),closedAt:null}));
+  assert.equal(groupIncidents(rows,{}).length,3);
+  const proof={statistics:'dadata-access',balance:'dadata-access',telegram:'dadata-access'};
+  const alerts=groupIncidents(rows,proof);
+  assert.equal(alerts.length,2);
+  assert.equal(alerts[0].directions.length,2);
+  assert.equal(groupIncidents(rows.slice(1),proof)[0].directions.length,1);
+});
+test('saving a preference preserves unrelated changes and rejects mixed patches',()=>{
+  const current={...defaults,night:false};
+  assert.deepEqual(applyPreference(current,{first:30}),{...current,first:30});
+  assert.equal(applyPreference(current,{night:true,first:30}),null);
+  assert.equal(applyPreference(current,{sounds:{blocked:true,duplicate:true}}),null);
+  assert.equal(applyPreference(current,{sounds:{blocked:true}}).sounds.report,true);
+  assert.equal(applyPreference(current,{nightStart:'21:00',nightEnd:'09:00'}).nightStart,'21:00');
+});
