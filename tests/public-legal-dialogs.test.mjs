@@ -40,7 +40,10 @@ test('inline legal document preserves its form and focus while nested FLOW docum
   const form = { phone: '+7 (999) 123-45-67', consent: true }; link.inlineForm = form;
   assert.equal(click(link).defaultPrevented, true);
   const dialog = document.body.children[0]; assert.equal(dialog.id, 'site-inline-legal'); assert.equal(dialog.open, true);
-  assert.equal(document.activeElement.tagName, 'H2'); assert.equal(dialog.children.length, 1);
+  assert.equal(document.activeElement.tagName, 'DIV');
+  assert.equal(document.activeElement.id, dialog.getAttribute('aria-labelledby'));
+  assert.equal(document.activeElement.tabIndex, -1);
+  assert.equal(dialog.children.length, 1);
   const back = dialog.children[0].children.at(-1); back.parentDialog = dialog;
   click(back); assert.equal(dialog.open, false); assert.equal(document.body.children.length, 0); assert.equal(document.activeElement, link);
   assert.deepEqual(form, { phone: '+7 (999) 123-45-67', consent: true });

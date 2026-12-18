@@ -1,5 +1,7 @@
 # Покрытие тестами
 
+Для [#802](https://github.com/Celtoman/astro-telekom/issues/802) проверки `web-build-data.test.mjs` и `movix-page.test.mjs` разбирают готовый HTML через `helpers/dialog-headings.mjs`. Они проверяют отсутствие H1–H6 в окнах и шаблонах документов, связь окон с подписями и наличие названий у меню, выбора города и моделей Movix. В основном наборе маршрутов первым заголовком должен быть H1. В `public-legal-dialogs.test.mjs` проверяются подпись динамического диалога, фокус и возврат к форме.
+
 Для запуска на tarify-dom.ru тест `browser-security.test.mjs` проверяет генерацию рабочего Compose, защиту админки и адрес её API. В `robots-publication.test.mjs` проверен переход со старой конфигурации прокси без смены снимка и правил индексации. В `publication-runtime.test.mjs` реальный Caddy и изолированная имитация API проверяют пять разрешённых операций витрины и отказ для прочих путей и методов. В репетициях переключения публикации служебный каталог читается по внутреннему адресу. Публичный расчёт тарифа проверяет, что клиентские заголовки не подменяют активный снимок.
 
 Для SEO и FAQ расширены проверки в `seo-templates.test.cjs`, `catalog-variables.test.cjs`, `city-home-v3.test.cjs`, `city-home-catalog.test.cjs`, `variable-registry.test.cjs`, `variable-context-performance.test.cjs`, `news-catalog.test.cjs` и `public-phone-copy.test.mjs`. Они различают ноль и отсутствие акции, проверяют обычные цены, настройки выбранного города, телефоны в метаданных и FAQ, название рубрики и приоритет полей отдельных статей.

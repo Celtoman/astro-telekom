@@ -11,7 +11,7 @@ const apiUrl = import.meta.env.PUBLIC_API_URL || 'http://localhost:3000/api/v1';
   <div class="flow-card callback-card" data-modal-content>
     <div class="flow-header">
       <span class="flow-icon callback-icon" data-callback-icon><img src={publicAsset('/images/figma/phone-incoming.svg')} width="24" height="24" alt="" /></span>
-      <h2 id="callback-title" tabindex="-1" autofocus>Заказать звонок</h2>
+      <div class="dialog-title" id="callback-title" tabindex="-1" autofocus>Заказать звонок</div>
       <button class="flow-close" type="button" data-modal-close aria-label="Закрыть"><img src={publicAsset('/images/figma/close.svg')} width="24" height="24" alt="" /></button>
     </div>
     <div class="flow-scroll">

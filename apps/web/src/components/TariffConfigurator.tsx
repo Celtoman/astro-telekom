@@ -81,7 +81,7 @@ export default function TariffConfigurator(props: Props) {
   const [fixed, setFixed] = useState(false);
   const panel = useRef<HTMLDivElement>(null);
   const paymentDialog = useRef<HTMLDialogElement>(null);
-  const paymentHeading = useRef<HTMLHeadingElement>(null);
+  const paymentHeading = useRef<HTMLDivElement>(null);
   const paymentOpener = useRef<HTMLButtonElement>(null);
   const generation = useRef(0);
   const changedOption = useRef<string | null>(null);
@@ -247,7 +247,7 @@ export default function TariffConfigurator(props: Props) {
     </div>
     <dialog id="tariff-payments" className="tariff-payments-dialog" data-tariff-payments ref={paymentDialog} aria-labelledby="tariff-payments-title" onClose={restorePaymentFocus}>
       <div className="tariff-payments-header">
-        <h2 id="tariff-payments-title" ref={paymentHeading} tabIndex={-1}>{texts.paymentsTitle}</h2>
+        <div className="dialog-title" id="tariff-payments-title" ref={paymentHeading} tabIndex={-1}>{texts.paymentsTitle}</div>
         <button type="button" className="tariff-payment-close" aria-label="Закрыть состав платежей" onClick={() => paymentDialog.current?.close()}>
           {props.closeIcon}
         </button>

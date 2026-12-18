@@ -139,7 +139,7 @@ function renderMobileMenu(site: ShellSite, display: SitePublicDisplay, options: 
   const row = (label: string) => `<span>${label}</span>${icon('mobile-chevron-right', options, 16)}`;
   const address = anchor(`<span class="gh-menu-card-copy"><strong>Проверить подключение</strong><span>Покажем, есть ли Дом.ру по вашему адресу.</span></span>${icon('mobile-chevron-right', options, 18)}`, 'address-check', options, 'gh-menu-card');
   return `<dialog id="site-menu" class="gh-menu" data-header-menu aria-labelledby="site-menu-title">
-    <h2 class="gh-sr-only" id="site-menu-title">Меню</h2>
+    <div class="gh-sr-only" id="site-menu-title">Меню</div>
     <div class="gh-menu-mobile-header">
       <div class="gh-utility">${cityButton(options, 'gh-city-trigger')}</div>
       <div class="gh-main-row">

@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
+import { checkDialogHeadings } from './helpers/dialog-headings.mjs';
 import { test } from 'node:test';
 import { buildSpeedTestFixture } from '../scripts/rehearse-speed-test-web.mjs';
 import { buildPreviewDocument } from '../apps/admin/src/lib/preview-document.mjs';
@@ -69,6 +70,8 @@ test('Movix published Astro HTML and CMS preview share the approved models, comp
     assert.equal((result.match(/<tr role="row" data-movix-compare-row/g) ?? []).length, 19);
   }
   const keys = ['movix', 'movix-go', 'movix-pro'];
+  const dialogs = checkDialogHeadings(html);
+  for (const key of keys) assert.ok(dialogs.has(`movix-detail-${key}-title`));
   assert.deepEqual([...html.matchAll(/data-movix-details="([^\"]+)"/g)].map(match => match[1]), keys);
   assert.deepEqual([...html.matchAll(/data-callback-movix-key="([^\"]+)"/g)].map(match => match[1]), [...keys, ...keys]);
   assert.equal((html.match(/data-page-scope="GLOBAL"/g) ?? []).length, 1);

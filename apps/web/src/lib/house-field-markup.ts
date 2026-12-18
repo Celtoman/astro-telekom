@@ -26,7 +26,7 @@ export function houseField(id: 'callback' | 'help') {
     </div>
     <dialog class="public-dialog search-panel house-sheet" aria-labelledby="${name}-heading" data-house-sheet>
       <div class="flow-card">
-        <div class="flow-header"><h2 id="${name}-heading">Адрес подключения</h2>
+        <div class="flow-header"><div class="dialog-title" id="${name}-heading">Адрес подключения</div>
           <button type="button" class="flow-close" data-house-dismiss aria-label="Закрыть поиск адреса"></button></div>
         <div class="house-entry">
           <input aria-label="Поиск адреса" type="text" placeholder="Город, улица, дом" autocomplete="off" data-house-search

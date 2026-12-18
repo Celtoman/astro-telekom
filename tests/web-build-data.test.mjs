@@ -7,6 +7,7 @@ import { readFile, readdir } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildPreviewDocument } from '../apps/admin/src/lib/preview-document.mjs';
+import { checkDialogHeadings } from './helpers/dialog-headings.mjs';
 
 const repositoryRoot = fileURLToPath(new URL('..', import.meta.url));
 const webDist = join(repositoryRoot, 'apps', 'web', 'dist');
@@ -207,6 +208,9 @@ test('web build emits city and tariff detail inventory for every published city'
     .map((match) => match[2].replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim());
   for (const route of apiFixture.routes) {
     const built = await readBuilt(route.path === '/' ? 'index.html' : `${route.path.slice(1)}/index.html`);
+    const dialogs = checkDialogHeadings(built);
+    assert.ok(dialogs.has('city-picker-title') && dialogs.has('site-menu-title'), route.path);
+    assert.equal(built.match(/<h[1-6]\b/i)?.[0], '<h1', route.path);
     const visibleMain = built.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1];
     assert.ok(visibleMain, route.path);
     if (route.kind === 'CITY_TARIFF_DETAIL') {

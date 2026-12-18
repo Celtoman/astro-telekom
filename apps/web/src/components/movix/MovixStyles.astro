@@ -8,8 +8,8 @@
   .movix-page img { display: block; max-width: 100%; }
   .movix-page h1 { font-size: 48px; font-weight: 800; line-height: 50px; letter-spacing: -2.4px; white-space: pre-line; }
   .movix-page h2 { font-size: 32px; line-height: 38px; letter-spacing: -1.1px; }
-  .movix-page h3 { font-size: 24px; line-height: 29px; letter-spacing: -.5px; }
-  .movix-page h4 { font-size: 20px; line-height: 25px; letter-spacing: -.2px; }
+  .movix-page h3, .movix-specs-title { font-size: 24px; line-height: 29px; letter-spacing: -.5px; }
+  .movix-kit-title { font-size: 20px; line-height: 25px; letter-spacing: -.2px; }
   .movix-page h2 + p { margin-top: 12px; color: var(--movix-text); line-height: 24px; }
   .movix-page [id^="movix-"] { scroll-margin-top: 24px; }
   .movix-hero { display: grid; grid-template-columns: minmax(0, 612fr) minmax(0, 700fr); align-items: center; gap: 48px; }
@@ -124,12 +124,13 @@
   .movix-detail::backdrop { background: #17253445; }
   body:has(.movix-detail[open]) { overflow: hidden; }
   .movix-detail header, .movix-detail footer { display: flex; align-items: center; gap: 16px; justify-content: space-between; flex-shrink: 0; }
-  .movix-detail header p { color: var(--movix-text); margin-top: 4px; }
+  .movix-detail header p { line-height: 24px; color: var(--movix-text); margin-top: 4px; }
   .movix-detail footer { border-top: 1px solid var(--movix-border); padding-top: 12px; }
   .movix-detail footer button { flex: 1; }
   .movix-detail-body { min-height: 0; overflow: auto; overscroll-behavior: contain; display: grid; gap: 24px; grid-template-columns: minmax(0, 280px) minmax(0, 1fr); border-top: 1px solid var(--movix-border); padding-block: 12px; }
   .movix-detail-body p { font-size: 14px; line-height: 1.4; margin-top: 8px; }
-  .movix-detail-body h4 { margin-top: 12px; }
+  .movix-specs-title, .movix-kit-title { font-weight: 700; overflow-wrap: anywhere; }
+  .movix-kit-title { margin-top: 12px; }
   .movix-detail-gallery figure > img { width: 100%; height: auto; aspect-ratio: 11 / 7; object-fit: contain; background: var(--movix-blue); border-radius: 12px; }
   .movix-detail-gallery figcaption { color: var(--movix-text); font-size: 14px; margin-block: 8px; }
   .movix-thumbnails { display: flex; gap: 6px; }
@@ -177,7 +178,7 @@
   }
   @media (max-width: 620px) {
     .movix-page h2 { font-size: 24px; line-height: 29px; letter-spacing: -.8px; }
-    .movix-page h3 { font-size: 20px; line-height: 25px; letter-spacing: -.2px; }
+    .movix-page h3, .movix-specs-title { font-size: 20px; line-height: 25px; letter-spacing: -.2px; }
     .movix-hero { gap: 20px; }
     .movix-hero h1 { font-size: 28px; line-height: 31px; letter-spacing: -1.1px; white-space: pre-line; }
     .movix-hero-copy { gap: 16px; }

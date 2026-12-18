@@ -77,7 +77,7 @@ export function initializePublicDialogs() {
     for (const [node] of children) node.hidden = true;
     const panel = document.createElement('div'); panel.className = 'flow-card flow-legal-panel';
     const header = document.createElement('div'); header.className = 'flow-header';
-    const title = document.createElement('h2'); title.id = `${dialog.id}-legal-title`; title.textContent = target.dataset.legalDocument === 'PRIVACY' ? 'Политика конфиденциальности' : 'Согласие на обработку данных'; title.tabIndex = -1;
+    const title = document.createElement('div'); title.className = 'dialog-title'; title.id = `${dialog.id}-legal-title`; title.textContent = target.dataset.legalDocument === 'PRIVACY' ? 'Политика конфиденциальности' : 'Согласие на обработку данных'; title.tabIndex = -1;
     const close = document.createElement('button'); close.type = 'button'; close.className = 'flow-close'; close.setAttribute('data-modal-close', ''); close.setAttribute('aria-label', 'Закрыть');
     const icon = document.createElement('img'); icon.src = dialog.querySelector('.flow-close img')?.src || document.querySelector('.flow-close img')?.src || ''; icon.width = icon.height = 24; icon.alt = ''; close.append(icon);
     header.append(title, close); panel.append(header, template.content.cloneNode(true));

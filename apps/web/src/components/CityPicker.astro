@@ -14,7 +14,7 @@ const ordered = [...cities].sort((a,b) => a.name.localeCompare(b.name,'ru'));
   <div class="city-picker-card" data-modal-content>
     <div class="city-picker-header">
       <div class="flow-header">
-        <h2 id="city-picker-title">Выберите город</h2>
+        <div class="dialog-title" id="city-picker-title">Выберите город</div>
         <span class="city-picker-current" data-picker-current hidden={!current}><img src={publicAsset('/images/figma/city-pin.svg')} width="20" height="20" alt="" /><span data-current-city-label>{current?.name}</span></span>
         <button type="button" class="flow-close" data-modal-close aria-label="Закрыть выбор города"><img src={publicAsset('/images/figma/close.svg')} width="24" height="24" alt="" /></button>
       </div>
@@ -22,11 +22,11 @@ const ordered = [...cities].sort((a,b) => a.name.localeCompare(b.name,'ru'));
     </div>
     <div class="city-picker-scroll">
       <div class="city-quick-groups" data-city-quick>
-        {regional.length > 0 && <section><h3>Города региона: {current?.region.name}</h3><div class="city-chips">{regional.map(item => <a href={publicHtmlPath(item.slug)} data-city-choice-link data-city-id={item.id || item.slug} data-city-slug={item.slug} data-city-home-href={publicHtmlPath(item.slug)} data-city-name={item.name}><span class="city-chip-label" data-label={item.name}><span>{item.name}</span></span></a>)}</div></section>}
-        {popular.length > 0 && <section><h3>Популярные города</h3><div class="city-chips">{popular.map(item => <a href={publicHtmlPath(item.slug)} data-city-choice-link data-city-id={item.id || item.slug} data-city-slug={item.slug} data-city-home-href={publicHtmlPath(item.slug)} data-city-name={item.name} aria-current={item.slug === current?.slug ? 'location' : undefined}><span class="city-chip-label" data-label={item.name}><span>{item.name}</span></span></a>)}</div></section>}
+        {regional.length > 0 && <section aria-labelledby="city-regional-title"><div class="city-group-title" id="city-regional-title">Города региона: {current?.region.name}</div><div class="city-chips">{regional.map(item => <a href={publicHtmlPath(item.slug)} data-city-choice-link data-city-id={item.id || item.slug} data-city-slug={item.slug} data-city-home-href={publicHtmlPath(item.slug)} data-city-name={item.name}><span class="city-chip-label" data-label={item.name}><span>{item.name}</span></span></a>)}</div></section>}
+        {popular.length > 0 && <section aria-labelledby="city-popular-title"><div class="city-group-title" id="city-popular-title">Популярные города</div><div class="city-chips">{popular.map(item => <a href={publicHtmlPath(item.slug)} data-city-choice-link data-city-id={item.id || item.slug} data-city-slug={item.slug} data-city-home-href={publicHtmlPath(item.slug)} data-city-name={item.name} aria-current={item.slug === current?.slug ? 'location' : undefined}><span class="city-chip-label" data-label={item.name}><span>{item.name}</span></span></a>)}</div></section>}
       </div>
-      <section data-city-all><h3 data-city-list-title>Все города</h3><ul class="city-options" id="picker-city-results" role="listbox" aria-label="Города">{ordered.map(item => <li data-city-option role="presentation"><a class="city-result" role="option" href={publicHtmlPath(item.slug)} data-city-choice-link data-city-id={item.id || item.slug} data-city-slug={item.slug} data-city-home-href={publicHtmlPath(item.slug)} data-city-name={item.name} data-city-region={item.region.name} aria-current={item.slug === current?.slug ? 'location' : undefined}><span class="city-result-copy"><span data-city-name-text>{item.name}</span></span></a></li>)}</ul></section>
-      <section class="city-no-results" data-city-empty hidden><h3>Город не найден</h3><button type="button" class="flow-text-action" data-city-reset>Показать все города</button></section>
+      <section data-city-all><div class="city-group-title" data-city-list-title>Все города</div><ul class="city-options" id="picker-city-results" role="listbox" aria-label="Города">{ordered.map(item => <li data-city-option role="presentation"><a class="city-result" role="option" href={publicHtmlPath(item.slug)} data-city-choice-link data-city-id={item.id || item.slug} data-city-slug={item.slug} data-city-home-href={publicHtmlPath(item.slug)} data-city-name={item.name} data-city-region={item.region.name} aria-current={item.slug === current?.slug ? 'location' : undefined}><span class="city-result-copy"><span data-city-name-text>{item.name}</span></span></a></li>)}</ul></section>
+      <section class="city-no-results" data-city-empty hidden><div class="city-group-title">Город не найден</div><button type="button" class="flow-text-action" data-city-reset>Показать все города</button></section>
       <p class="city-result-status" data-city-result-status role="status" aria-live="polite"></p>
       {cities.length === 0 && <p>Опубликованных городов пока нет.</p>}
     </div>
@@ -50,7 +50,7 @@ const ordered = [...cities].sort((a,b) => a.name.localeCompare(b.name,'ru'));
   .city-search-field input::-webkit-search-cancel-button { display: none; }
   .city-clear { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; flex-shrink: 0; border: 0; background: none; cursor: pointer; }
   .city-picker-scroll { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 24px 24px; }
-  .city-picker h3 { margin: 0 0 8px; font-size: 16px; line-height: 24px; font-weight: 600; }
+  .city-picker .city-group-title { margin: 0 0 8px; font-size: 16px; line-height: 24px; font-weight: 600; }
   .city-quick-groups, .city-quick-groups section { margin-bottom: 24px; }
   .city-chips { display: flex; flex-wrap: wrap; gap: 8px 6px; }
   .city-chips a::before { content: ''; position: absolute; inset: -5px -1px; }

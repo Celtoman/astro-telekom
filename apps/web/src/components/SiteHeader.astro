@@ -50,7 +50,7 @@ const navigation = [
 <CityPicker {cities} current={activeCity} />
 <dialog id="site-menu" class="header-dialog menu-dialog" data-header-menu aria-labelledby="site-menu-title">
   <button type="button" class="dialog-close" data-header-dialog-close aria-label="Закрыть меню"></button>
-  <h2 id="site-menu-title">Меню</h2>
+  <div class="dialog-title" id="site-menu-title">Меню</div>
   <nav class="menu-nav" aria-label="Мобильная навигация">
     {navigation.map((item) => item.href ? <a href={item.href} data-city-context-anchor={item.anchor || undefined}>{item.label}</a> : <button type="button" data-city-choice-trigger data-city-choice-anchor={item.anchor} data-city-context-anchor={item.anchor || undefined} aria-haspopup="dialog">{item.label}</button>)}
     {addressHref ? <a href={addressHref} data-address-focus data-city-context-anchor="address-check">Проверить адрес</a> : <button type="button" data-city-choice-trigger data-city-choice-anchor="address-check" data-city-context-anchor="address-check" aria-haspopup="dialog">Проверить адрес</button>}
@@ -87,7 +87,7 @@ const navigation = [
   .menu-trigger { display: none; align-items: center; justify-content: center; width: 44px; height: 44px; flex-shrink: 0; padding: 0; border: 0; border-radius: 50%; background: #f0f3f6; }
   .header-dialog { position: relative; width: min(620px, calc(100% - 32px)); max-height: 85dvh; padding: 32px; border: 0; border-radius: 26px; background: #fff; color: #18202a; }
   .header-dialog::backdrop { background: rgb(15 23 42 / 62%); }
-  .header-dialog h2 { margin: 0 44px 16px 0; font-size: 28px; line-height: 32px; }
+  .header-dialog .dialog-title { font-weight: 700; letter-spacing: -.03em; margin: 0 44px 16px 0; font-size: 28px; line-height: 32px; }
   .header-dialog p { color: #526071; font-size: 14px; line-height: 20px; }
   .header-dialog label { display: block; margin: 16px 0 8px; font-size: 14px; font-weight: 600; }
   .header-dialog input { width: 100%; min-height: 48px; padding: 12px 16px; border: 1px solid #dcecf7; border-radius: 14px; font: inherit; }

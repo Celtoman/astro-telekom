@@ -74,7 +74,7 @@ const EntryContainer = presentation === 'dialog' ? 'dialog' : 'section';
     aria-labelledby={presentation === 'dialog' ? `${formId}-title` : undefined}
   >
     <div class:list={{ 'flow-card': presentation === 'dialog' }} data-modal-content>
-      {presentation === 'dialog' && <div class="flow-header"><span class="flow-icon"><img src={publicAsset('/images/figma/status-address.svg')} width="24" height="24" alt="" /></span><h2 id={`${formId}-title`}>Проверить адрес</h2><button type="button" class="flow-close" data-entry-close aria-label="Закрыть проверку адреса"><img src={publicAsset('/images/figma/close.svg')} width="24" height="24" alt="" /></button></div>}
+      {presentation === 'dialog' && <div class="flow-header"><span class="flow-icon"><img src={publicAsset('/images/figma/status-address.svg')} width="24" height="24" alt="" /></span><div class="dialog-title" id={`${formId}-title`}>Проверить адрес</div><button type="button" class="flow-close" data-entry-close aria-label="Закрыть проверку адреса"><img src={publicAsset('/images/figma/close.svg')} width="24" height="24" alt="" /></button></div>}
       <form
         class="address-form"
         id={formId}
@@ -105,7 +105,7 @@ const EntryContainer = presentation === 'dialog' ? 'dialog' : 'section';
           <dialog id={panelId} class="public-dialog search-panel" data-address-panel aria-labelledby={`${panelId}-heading`}>
             <div class="flow-card" data-modal-content>
               <div class="flow-header">
-                <h2 id={`${panelId}-heading`}>Адрес подключения</h2>
+                <div class="dialog-title" id={`${panelId}-heading`}>Адрес подключения</div>
                 <button type="button" class="flow-close" data-modal-close aria-label="Закрыть выбор адреса"><img src={publicAsset('/images/figma/close.svg')} width="24" height="24" alt="" /></button>
               </div>
               <div data-address-editor></div>
@@ -157,7 +157,7 @@ const EntryContainer = presentation === 'dialog' ? 'dialog' : 'section';
   </div>}
   <dialog id={resultDialogId} class="result-dialog public-dialog" data-address-result-dialog aria-labelledby={resultHeadingId}>
     <div class="flow-card result-card" data-modal-content>
-      <div class="flow-header"><span class="flow-icon flow-icon-success" data-result-icon data-icon-available={publicAsset('/images/figma/status-available.svg')} data-icon-alternatives={publicAsset('/images/figma/status-alternatives.svg')} data-icon-no-providers={publicAsset('/images/figma/map-pin.svg')} data-icon-unavailable={publicAsset('/images/figma/status-unavailable.svg')} data-icon-success={publicAsset('/images/figma/status-success.svg')}><img src={publicAsset('/images/figma/status-available.svg')} width="24" height="24" alt="" /></span><h2 id={resultHeadingId} data-result-heading tabindex="-1">Результат проверки</h2><button type="button" class="flow-close" data-result-close aria-label="Закрыть результат проверки"><img src={publicAsset('/images/figma/close.svg')} width="24" height="24" alt="" /></button></div>
+      <div class="flow-header"><span class="flow-icon flow-icon-success" data-result-icon data-icon-available={publicAsset('/images/figma/status-available.svg')} data-icon-alternatives={publicAsset('/images/figma/status-alternatives.svg')} data-icon-no-providers={publicAsset('/images/figma/map-pin.svg')} data-icon-unavailable={publicAsset('/images/figma/status-unavailable.svg')} data-icon-success={publicAsset('/images/figma/status-success.svg')}><img src={publicAsset('/images/figma/status-available.svg')} width="24" height="24" alt="" /></span><div class="dialog-title" id={resultHeadingId} data-result-heading tabindex="-1">Результат проверки</div><button type="button" class="flow-close" data-result-close aria-label="Закрыть результат проверки"><img src={publicAsset('/images/figma/close.svg')} width="24" height="24" alt="" /></button></div>
 
       <section class="flow-scroll" data-business-outcome="TARGET_AVAILABLE" hidden>
         <div class="lead-content" data-lead-content>

@@ -5,7 +5,7 @@
 .public-dialog [hidden] { display: none !important; }
 .flow-card { display: flex; flex-direction: column; gap: 16px; padding: 24px; max-height: min(calc(100dvh - 48px), var(--dialog-viewport-height, 100dvh)); min-height: 0; }
 .flow-header { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
-.flow-header h2 { flex: 1; min-width: 0; margin: 0; font-size: 24px; line-height: 29px; letter-spacing: -.5px; font-weight: 700; }
+.flow-header .dialog-title { flex: 1; min-width: 0; margin: 0; font-size: 24px; line-height: 29px; letter-spacing: -.5px; font-weight: 700; }
 .flow-icon { display: flex; align-items: center; justify-content: center; width: var(--flow-tile); height: var(--flow-tile); border-radius: 10px; background: var(--ui-subtle); flex-shrink: 0; }
 .flow-icon img { display: block; }
 .flow-icon-success { background: #e8f7ef; }
@@ -40,10 +40,10 @@
 .flow-text-action { display: flex; align-items: center; min-height: 44px; padding: 0; border: 0; border-radius: 10px; background: none; font: inherit; font-size: 14px; line-height: 20px; text-decoration: none; cursor: pointer; text-align: left; }
 .flow-spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid rgb(255 255 255 / 45%); border-top-color: #fff; border-radius: 50%; animation: flow-spin .8s linear infinite; }
 .flow-documents { overflow-y: auto; min-height: 0; overscroll-behavior: contain; white-space: pre-line; }
-.flow-documents > section:first-child h3 { margin-top: 0; }
+.flow-documents > section:first-child .document-section-title { margin-top: 0; }
 .flow-legal-panel { height: min(720px, var(--dialog-viewport-height, 100dvh)); }
 .flow-legal-panel > [data-legal-back] { flex-shrink: 0; }
-.flow-documents h3 { font-size: 18px; line-height: 24px; margin: 20px 0 12px; }
+.flow-documents .document-section-title { font-weight: 700; font-size: 18px; line-height: 24px; margin: 20px 0 12px; }
 .flow-documents p + p { margin-top: 12px; }
 body:has(dialog.public-dialog[open]) { overflow: hidden; }
 .public-dialog :is(a,button,input[type=checkbox],summary):focus-visible { outline: revert; outline-offset: -2px; }
@@ -86,7 +86,9 @@ body:has(dialog.public-dialog[open]) { overflow: hidden; }
   --flow-switch-size: 14px;
   --flow-switch-line: 20px;
 }
-.public-dialog .flow-header h2, .movix-page .movix-detail header h2, .tariff-detail .tariff-payments-header h2 {
+.public-dialog .flow-header .dialog-title, .movix-page .movix-detail header .dialog-title, .tariff-detail .tariff-payments-header .dialog-title {
+  margin: 0;
+  font-weight: 700;
   font-size: var(--flow-title-size);
   line-height: var(--flow-title-line);
   letter-spacing: -.02em;
