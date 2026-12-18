@@ -1,6 +1,6 @@
 # CITY_HOME — локальная проверка перед внешним выпуском
 
-28 октября 2026. Задача [#401](https://github.com/Celtoman/astro-telekom/issues/401); [контракт](../plans/2026-10-28-city-home-contract.md), [план](../plans/2026-10-28-city-home-implementation.md). Эти результаты не подтверждают внешний выпуск.
+28 октября 2026. Задача [#401](https://github.com/Celtoman/astro-telekom/issues/401); [контракт](../plans/2026-10-28-city-home-contract.md), [план](../archive/plans/2026-10-28-city-home-implementation.md). Эти результаты не подтверждают внешний выпуск.
 
 Полный `pnpm check` завершился успешно: типизация API/web/admin/worker, Prisma validate, сборки, SEO gate и все тесты без падений/пропусков/отмен. Единственный точный baseline — в [TEST_COVERAGE.md](../TEST_COVERAGE.md). После обновления документов отдельно прошли ci-runtime/documentation-consistency и git diff --check. Независимый review не оставил существенных замечаний в проверенной области.
 

@@ -1,6 +1,6 @@
 # SPEED_TEST: план переноса в код
 
-14 ноября 2026 года код `8a3ccfbd` и контент выпущены в защищённом тестовом контуре. Сеть финальной проверки вернула TLS connection reset при загрузке OpenSpeedTest. Владелец подтвердил нормальную работу виджета и закрыл #605 в тот же день. 7 декабря владелец подтвердил работу виджета на опубликованной странице и принял результат. Отдельный протокол повторного замера с четырьмя показателями не приложен. [Приёмка #601](https://github.com/Celtoman/astro-telekom/issues/601#issuecomment-7480220527) · [Доказательства выпуска](../research/2026-11-14-speedtest-code-and-test.md) · [Решение по #605](https://github.com/Celtoman/astro-telekom/issues/605#issuecomment-6881263760).
+14 ноября 2026 года код `8a3ccfbd` и контент выпущены в защищённом тестовом контуре. Сеть финальной проверки вернула TLS connection reset при загрузке OpenSpeedTest. Владелец подтвердил нормальную работу виджета и закрыл #605 в тот же день. 7 декабря владелец подтвердил работу виджета на опубликованной странице и принял результат. Отдельный протокол повторного замера с четырьмя показателями не приложен. [Приёмка #601](https://github.com/Celtoman/astro-telekom/issues/601#issuecomment-7480220527) · [Доказательства выпуска](../../research/2026-11-14-speedtest-code-and-test.md) · [Решение по #605](https://github.com/Celtoman/astro-telekom/issues/605#issuecomment-6881263760).
 
 План исполнения: [#601](https://github.com/Celtoman/astro-telekom/issues/601).
 
@@ -19,8 +19,8 @@
 ## Источники
 
 - [Актуальные Screens: Desktop1440](https://www.figma.com/design/BdxNHlBVZWejREtOEIWDkI?node-id=1238-867), [Tablet834](https://www.figma.com/design/BdxNHlBVZWejREtOEIWDkI?node-id=1238-879), [Mobile390](https://www.figma.com/design/BdxNHlBVZWejREtOEIWDkI?node-id=1238-891), [Mobile320](https://www.figma.com/design/BdxNHlBVZWejREtOEIWDkI?node-id=1238-903).
-- [Полный контент](../content/speedtest-page-content.md), [последний выпуск библиотеки](../research/2026-11-14-speedtest-copy-update.md).
-- [Образец реализации OFFICIAL_SITE](2026-11-12-official-site-implementation-plan.md), [структура сайта](../site-structure.md), [паспорта блоков](../block-passports.md).
+- [Полный контент](../../content/speedtest-page-content.md), [последний выпуск библиотеки](../../research/2026-11-14-speedtest-copy-update.md).
+- [Образец реализации OFFICIAL_SITE](2026-11-12-official-site-implementation-plan.md), [структура сайта](../../site-structure.md), [паспорта блоков](../../block-passports.md).
 - [Официальная встройка](https://openspeedtest.com/selfhosted-speedtest#Embed-SpeedTest).
 
 Четыре Screens определяют оформление справочных блоков. Согласованные исключения — реальный измеритель вместо градиентного стартового экрана и общая действующая оболочка вместо локального копирования её макетных значений.
@@ -52,3 +52,5 @@
 - Итог содержит full-page Desktop/Mobile, протокол четырёх ширин, проверки действий, deployment/exact SHA/serving snapshot и явные границы непроверенного.
 
 Пользовательские исследования и соответствие всех браузеров/AT не заявляются по результатам одних скриншотов. README и профильные документы обновляются вместе с реализацией; этот план не подтверждает наличие функции в коде.
+
+> Архив этапа. [План запуска](../../launch-plan.md) · [Указатель архива](README.md).

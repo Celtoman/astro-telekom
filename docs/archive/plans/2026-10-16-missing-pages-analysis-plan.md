@@ -1,6 +1,6 @@
 # Недостающие страницы — срез на 7 ноября 2026 года
 
-Этот срез сохраняет результаты сверки от 7 ноября. Для текущего состава Release 1 используйте [реестр URL от 5 декабря](../site-structure.md#состав-release-1), для фактической реализации — [текущее состояние](../current-state.md), для статуса задачи — [#348](https://github.com/Celtoman/astro-telekom/issues/348).
+Этот срез сохраняет результаты сверки от 7 ноября. Для текущего состава Release 1 используйте [реестр URL от 5 декабря](../../site-structure.md#состав-release-1), для фактической реализации — [текущее состояние](../../current-state.md), для статуса задачи — [#348](https://github.com/Celtoman/astro-telekom/issues/348).
 
 Основа — согласованный состав и URL от 12 октября, позднейший контракт CITY_HOME от 28 октября и отдельные внедрения ADDRESS, ACCOUNT, новостей/404. Под «завершением» ниже понимается этот согласованный публичный состав. Будущие функции всей платформы не добавляются автоматически.
 
@@ -12,16 +12,16 @@
 - HTTP городских суффиксов проверен на Казани; отсутствие SUPPORT во всех городах дополнительно подтверждает owning route policy. Новый обход всех 3805 tariff detail не выполнялся.
 - Повторные GET около 15:15 МСК подтвердили доступность HOME/CITY/ACCOUNT и шести опубликованных новостей. В промежуточной попытке около 15:14 эти страницы временно дали 503; это не засчитано как отсутствие страниц и не приписано конкретному deployment без отдельной диагностики.
 
-Доказательства: [HTTP и XML-срез](../research/evidence/2026-11-07-page-scope-348/inventory.json), [реальные зависимости ссылок](../research/evidence/2026-11-07-page-scope-348/link-dependencies.json).
+Доказательства: [HTTP и XML-срез](../../research/evidence/2026-11-07-page-scope-348/inventory.json), [реальные зависимости ссылок](../../research/evidence/2026-11-07-page-scope-348/link-dependencies.json).
 
 ## Уже выполнено — повторно не планировать
 
 | Тип | Фактическое состояние | Основание |
 | --- | --- | --- |
-| HOME и CITY_HOME | Работают `/` и `/{location}`, общая оболочка, каталог, фильтры и сравнение | [Контракт CITY_HOME](2026-10-28-city-home-contract.md), [#401](https://github.com/Celtoman/astro-telekom/issues/401); свежий HTTP HOME/CITY200 |
-| Страницы конкретных тарифов | Существуют `/{location}/{tariffSlug}`; цены, комплектация и условные секции реализованы. Это не отсутствующие страницы | [#495](https://github.com/Celtoman/astro-telekom/issues/495), [приёмка действующего шаблона](../research/2026-11-04-tariff-contract-release.md); XML содержит 3805 URL. Новый полный визуальный перенос отдельно ниже |
-| ADDRESS | Городской шаблон, CMS и preview внедрены | [#479](https://github.com/Celtoman/astro-telekom/issues/479), [контракт](2026-11-04-address-check-implementation-contract.md); Казань 200, XML содержит 207 ADDRESS |
-| ACCOUNT | `/lichnyy-kabinet-dom-ru` работает; информационная страница и минимальная CMS внедрены | [Test-приёмка](../research/2026-11-05-account-test-release.md), свежий HTTP 200 |
+| HOME и CITY_HOME | Работают `/` и `/{location}`, общая оболочка, каталог, фильтры и сравнение | [Контракт CITY_HOME](../../plans/2026-10-28-city-home-contract.md), [#401](https://github.com/Celtoman/astro-telekom/issues/401); свежий HTTP HOME/CITY200 |
+| Страницы конкретных тарифов | Существуют `/{location}/{tariffSlug}`; цены, комплектация и условные секции реализованы. Это не отсутствующие страницы | [#495](https://github.com/Celtoman/astro-telekom/issues/495), [приёмка действующего шаблона](../../research/2026-11-04-tariff-contract-release.md); XML содержит 3805 URL. Новый полный визуальный перенос отдельно ниже |
+| ADDRESS | Городской шаблон, CMS и preview внедрены | [#479](https://github.com/Celtoman/astro-telekom/issues/479), [контракт](../../plans/2026-11-04-address-check-implementation-contract.md); Казань 200, XML содержит 207 ADDRESS |
+| ACCOUNT | `/lichnyy-kabinet-dom-ru` работает; информационная страница и минимальная CMS внедрены | [Test-приёмка](../../research/2026-11-05-account-test-release.md), свежий HTTP 200 |
 | Новости | Список, статья, категории и пагинация реализованы отдельным scope | [#534](https://github.com/Celtoman/astro-telekom/issues/534), [#558](https://github.com/Celtoman/astro-telekom/issues/558); список/категория 200 и опубликованные статьи доступны. Приёмка/контент не закрываются этой сверкой |
 | Города обслуживания | Действующий справочник работает на legacy URL | [#452](https://github.com/Celtoman/astro-telekom/issues/452); `/goroda-obsluzhivaniya` 200. Переход URL — отдельный остаток |
 | Покрытие | Есть legacy страница со списком городов и адресной формой | `/karta-pokrytiya-provaydera` 200; географической карты в текущем renderer нет |
@@ -67,7 +67,7 @@ ADDRESS и ACCOUNT исключены из старого остатка «10 о
 1. **Три городские категории.** Повторный выбор А/Б не требуется: контракт CITY_HOME 28 октября и `cityServicePath` используют один каталог с query-фильтрами. Отдельные городские посадочные не входят в согласованный текущий состав; цифровое ТВ/оборудование временно скрыты в навигации.
 2. **Общая оболочка.** Шапка и футер уже применяются ко всем существующим публичным типам. Перенос «сначала с HOME на остальные страницы» не является новым этапом.
 3. **Организация Figma.** Действующая структура UI Library/блоков/Screens принята в [#532](https://github.com/Celtoman/astro-telekom/issues/532). Остаток исторического сравнения в #349/#350 не означает, что современная библиотека отсутствует, и не создаёт повторного этапа миграции всех страниц.
-4. **Q1–Q20.** Owning [контракт от 4 ноября](2026-11-04-address-check-implementation-contract.md) относится только к CITY_ADDRESS_CHECK. Приписывание этих Q1–Q20 поддержке/COVERAGE/CONTACTS/HTML sitemap в исторической матрице `docs/site-structure.md` не доказывает отдельного утверждения их реализации или включения в Release1. Этот аудит не меняет продуктовую границу релиза.
+4. **Q1–Q20.** Owning [контракт от 4 ноября](../../plans/2026-11-04-address-check-implementation-contract.md) относится только к CITY_ADDRESS_CHECK. Приписывание этих Q1–Q20 поддержке/COVERAGE/CONTACTS/HTML sitemap в исторической матрице `docs/site-structure.md` не доказывает отдельного утверждения их реализации или включения в Release1. Этот аудит не меняет продуктовую границу релиза.
 
 ## Что дополнительно остаётся для полного согласованного сайта
 
@@ -88,8 +88,10 @@ ADDRESS и ACCOUNT исключены из старого остатка «10 о
 
 ## Источники и ограничения
 
-- [Owning route policy](../../apps/api/src/public-route-policy.ts), [news projection](../../apps/api/src/news-projection.ts), [GlobalPage](../../apps/web/src/components/GlobalPage.astro), [city context](../../apps/web/src/lib/city-context.mjs), [ACCOUNT renderer](../../apps/web/src/lib/account-page-render.ts), [tariff detail](../../apps/web/src/components/TariffDetail.astro).
-- [CITY_HOME contract](2026-10-28-city-home-contract.md), [ADDRESS contract](2026-11-04-address-check-implementation-contract.md), [ACCOUNT release](../research/2026-11-05-account-test-release.md), [tariff release](../research/2026-11-04-tariff-contract-release.md), [news release](../research/2026-11-07-news-fix-test-release.md).
+- [Owning route policy](../../../apps/api/src/public-route-policy.ts), [news projection](../../../apps/api/src/news-projection.ts), [GlobalPage](../../../apps/web/src/components/GlobalPage.astro), [city context](../../../apps/web/src/lib/city-context.mjs), [ACCOUNT renderer](../../../apps/web/src/lib/account-page-render.ts), [tariff detail](../../../apps/web/src/components/TariffDetail.astro).
+- [CITY_HOME contract](../../plans/2026-10-28-city-home-contract.md), [ADDRESS contract](../../plans/2026-11-04-address-check-implementation-contract.md), [ACCOUNT release](../../research/2026-11-05-account-test-release.md), [tariff release](../../research/2026-11-04-tariff-contract-release.md), [news release](../../research/2026-11-07-news-fix-test-release.md).
 - Приёмка восьми типов Screens от 6 ноября и самостоятельных страниц сверена по локальным документам и GitHub #532/#479/#485/#401/#495/#462. Новый live-аудит всех Figma-файлов не выполнялся; «не найдена приёмка» не означает, что нигде не существует чернового макета.
 - Исходное предложение 16 октября сохранено в историческом разделе тела #348. Оно не является текущим перечнем невыполненных работ.
 - В этом этапе не выполнялись новые tests/build/deploy, изменение URL/данных/Figma или публикация материалов. Обновлены только учёт и документация; проверяются diff/ссылки и соответствие исходникам/HTTP.
+
+> Архив этапа. [План запуска](../../launch-plan.md) · [Указатель архива](README.md).

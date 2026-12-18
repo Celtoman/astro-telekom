@@ -22,7 +22,7 @@
 | Переменные | `/variables` и `GET/PATCH /admin/sites/:siteId/values` реализуют два типизированных телефонных значения Site. Универсальный registry/parser/catalog V1–V3 не реализован. |
 | Deployment blocker | #202 закрыта. Forward-only `0039` развернута на exact SHA `96df68594f9955edd7bc7090db03046acae7ea27`; live Site уже имел совместимую publication ревизии 5, поэтому migration ожидаемо выполнила no-op без нового audit event. |
 
-Все последующие таблицы остаются историческим объяснением разрыва на 21 сентября. Актуальный порядок исполнения фиксирует [план](../plans/2026-09-21-target-platform-implementation-plan.md), а механический open/closed статус — GitHub Issues.
+Все последующие таблицы остаются историческим объяснением разрыва на 21 сентября. Актуальный порядок исполнения фиксирует [план](../archive/plans/2026-09-21-target-platform-implementation-plan.md), а механический open/closed статус — GitHub Issues.
 
 ## Как читать статусы
 
@@ -198,7 +198,7 @@
 5. **После стабилизации источников построить CMS, переменные и SEO-шаблоны.** Иначе редактор будет закреплять переходные JSON-поля.
 6. **Финальные паспорта блоков делать вместе с финальным дизайном.**
 
-Подробная последовательность, файлы и проверки находятся в [implementation plan](../plans/2026-09-21-target-platform-implementation-plan.md).
+Подробная последовательность, файлы и проверки находятся в [implementation plan](../archive/plans/2026-09-21-target-platform-implementation-plan.md).
 
 ## 14. Актуализация исполнения после решения владельца от 2026-09-21
 
@@ -213,4 +213,4 @@
 - #144 оставлена открытой P3, отложена владельцем и не является зависимостью технической реализации формы.
 - Для #156 подтвержден short-circuit: причина и комментарий классифицируются до DaData Phone; телефонная проверка вызывается только для применимой ветки.
 
-Актуальный порядок и полный atomic backlog находятся в [implementation plan](../plans/2026-09-21-target-platform-implementation-plan.md); GitHub Issues остаются единственным механическим источником статуса.
+Актуальный порядок и полный atomic backlog находятся в [implementation plan](../archive/plans/2026-09-21-target-platform-implementation-plan.md); GitHub Issues остаются единственным механическим источником статуса.

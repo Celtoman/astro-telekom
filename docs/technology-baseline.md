@@ -82,10 +82,10 @@ API создает `lead-decisions`, `lead-deliveries` и `site-rebuilds` при
 | --- | --- |
 | Astro SSR, route caching, CDN adapter | Не используются. |
 | React UI layer | Интерактивные admin-редакторы и каталоги используют React-roots: в том числе CMS, новости, переменные, тарифы, города, заявки и redirects. Public web остаётся Astro pages с точечной клиентской интерактивностью. |
-| Schema.org | Общие Product/FAQ/Organization-графы не реализованы. Базовый `WebPage` и новостные `CollectionPage`, `ItemList`, `BreadcrumbList`, `Article`/`NewsArticle` реализованы; это не подтверждает завершение всей целевой спецификации. |
+| Schema.org | [Общий граф](../apps/web/src/lib/site-schema.ts) описывает организации, страницы и продукты, включая тарифы. [FAQPage](../apps/web/src/lib/faq-render.ts) формируется для страницы FAQ. В новостях используются CollectionPage, ItemList, BreadcrumbList, Article и NewsArticle. [Внешняя проверка](plans/2026-12-13-domru-schema.md) проводится отдельно. |
 | Queue для import | Worker слушает `tariff-imports`, но API не публикует jobs: validate/apply выполняются напрямую. |
-| Monitoring, tracing, error tracker | Не подключены. |
-| CI/CD | `.github/workflows/ci.yml` запускает `pnpm check` на push и pull request в `master`; JavaScript actions используют Node 24 majors (`actions/checkout@v7`, `actions/setup-node@v7`, `pnpm/action-setup@v6`). Отдельный workflow собирает готовые образы точного SHA и публикует в приватном GHCR. Coolify запускается вручную на закреплённом SHA Compose. `.github/workflows/release.yml` создаёт GitHub Release после push тега `v*`. [Инструкция выпуска](runbooks/ghcr-release.md), [CODE/CMS](publication.md). |
+| Мониторинг и трассировка | Внутренние проверки интеграций и предупреждения описаны в [контрактах API](api-contracts.md). Внешний мониторинг доступности, распределённая трассировка и отдельный сборщик ошибок остаются самостоятельными задачами. |
+| CI/CD | `.github/workflows/ci.yml` запускает `pnpm check` на push и pull request в `master`. Отдельное задание `telegram` собирает и тестирует бота. JavaScript actions используют Node 24 majors (`actions/checkout@v7`, `actions/setup-node@v7`, `pnpm/action-setup@v6`). Отдельный workflow собирает готовые образы точного SHA и публикует в GHCR шесть образов. Пять пакетов приватные, образ Telegram-бота публичный. Coolify запускается вручную на закреплённом SHA Compose. `.github/workflows/release.yml` создаёт GitHub Release после push тега `v*`. [Инструкция выпуска](runbooks/ghcr-release.md), [CODE/CMS](publication.md). |
 
 Переходить на другие major-версии или включать экспериментальные возможности Astro/Nest/Prisma можно только с отдельной проверкой compatibility, migration plan и rollback.
 

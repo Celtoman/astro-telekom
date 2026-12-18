@@ -1,6 +1,6 @@
 # SPEED_TEST: перенос из Screens в код
 
-14 ноября2026. [Задача #601](https://github.com/Celtoman/astro-telekom/issues/601), [согласованный план](../plans/2026-11-14-speedtest-implementation-plan.md). Статус: TEST_RELEASED / WIDGET_QA_BLOCKED. Код и контент выпущены в защищённый test-контур. Live-замер остаётся непринятым: внешний iframe получил TLS connection reset в сети проверки, [#605](https://github.com/Celtoman/astro-telekom/issues/605).
+14 ноября2026. [Задача #601](https://github.com/Celtoman/astro-telekom/issues/601), [согласованный план](../archive/plans/2026-11-14-speedtest-implementation-plan.md). Статус: TEST_RELEASED / WIDGET_QA_BLOCKED. Код и контент выпущены в защищённый test-контур. Live-замер остаётся непринятым: внешний iframe получил TLS connection reset в сети проверки, [#605](https://github.com/Celtoman/astro-telekom/issues/605).
 
 ## Источник и границы
 

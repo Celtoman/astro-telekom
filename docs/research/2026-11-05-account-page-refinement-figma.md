@@ -33,7 +33,7 @@
 
 Общий язык — действующие токены розовой поверхности, тёмный текст, радиус18 с smoothing60%, Heading/Card20/25 и Body/Medium16/24. Цвет сопровождается словом «Важно»; знак декоративный. После выбора один способ маркировки можно распространить на все предупреждения, сохранив их контент и подходящую ширину. До выбора применена только прямо порученная розовая заливка регистрации; готовая страница не переведена произвольно на один из трёх кандидатов.
 
-Поиск подходящего callout и Lightbulb в выбранной UI Library пуст; дополнительный просмотр каталога также не нашёл лампочку. Использован оригинальный [Phosphor Duotone lightbulb](https://raw.githubusercontent.com/phosphor-icons/core/2b75f3ad12b420c9504ef05df8d2564a28f8500e/assets/duotone/lightbulb-duotone.svg), MIT, тот же pinned SHA, что в [стандарте иконок](../iconography.md). Локальный REVIEW master137:442, без изменения общего каталога.
+Поиск подходящего callout и Lightbulb в выбранной UI Library пуст; дополнительный просмотр каталога также не нашёл лампочку. Использован оригинальный [Phosphor Duotone lightbulb](https://raw.githubusercontent.com/phosphor-icons/core/2b75f3ad12b420c9504ef05df8d2564a28f8500e/assets/duotone/lightbulb-duotone.svg), MIT, тот же pinned SHA, что в стандарте иконок (локальный файл `docs/iconography.md`). Локальный REVIEW master137:442, без изменения общего каталога.
 
 ## Происхождение мокапа
 

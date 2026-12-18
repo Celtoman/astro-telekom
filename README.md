@@ -2,7 +2,7 @@
 
 Вход в админку содержит только логин, пароль и кнопку. [Метрика](docs/plans/2026-12-08-metrika-launch.md) использует опубликованный номер счётчика. Предупреждения [DaData](docs/api-contracts.md) различают баланс, прогноз, квоту и доступность API.
 
-[Что осталось до запуска](docs/plans/2026-12-17-domru-remediation-production.md) · [Навигация по планам](docs/plans/README.md) · [GitHub #776](https://github.com/Celtoman/astro-telekom/issues/776)
+[Что осталось до запуска](docs/launch-plan.md) · [Навигация по планам](docs/plans/README.md) · [GitHub #776](https://github.com/Celtoman/astro-telekom/issues/776)
 
 **17 декабря.** [Формы](docs/research/2026-12-17-domru-package-2.md) и [передача в Тарифник](docs/research/2026-12-17-domru-package-1.md) работают в кампании test на защищённом домене. [Журнал и XLSX](docs/research/2026-12-17-domru-issue-review.md) сверены. [Telegram](services/telegram-bot/README.md) принимает команды, отправляет новые карточки и поддерживает ручные решения. [Проверены шесть исправлений и включена техническая почта](docs/research/2026-12-17-domru-telegram-six.md). Для реального трафика предстоит отдельный переход.
 
@@ -10,7 +10,7 @@
 
 Статус — **прототип с защищённым внешним test-контуром**. Решение о готовности к реальному трафику принимает владелец. Проверенная реализация и ограничения описаны в [current-state.md](docs/current-state.md); доказательства конкретных выпусков — в [индексе исследований](docs/research/README.md).
 
-[План подготовки витрины](docs/archive/plans/2026-12-13-domru-prelaunch-implementation.md) описывает проверки ссылок, заголовков и JSON-LD при сборке, изменения шаблона поддержки и навигации. Параметры сайта и организаций для разметки находятся в `/settings`, заголовки тарифов — в шаблонах SEO.
+[Выпуск 18 декабря](docs/research/2026-12-17-domru-appeals-seo-forms.md) охватывает шаблоны SEO, H1, FAQ и формы. Параметры сайта и организаций для разметки находятся в `/settings`, заголовки тарифов — в шаблонах SEO. [История этапов](docs/archive/plans/README.md).
 
 Администратор работает с заявками в разделе `/leads`. Сводка за период, причины блокировки, разбор дублей и выгрузка XLSX описаны в [правилах журнала](docs/archive/plans/2026-12-09-admin-leads-transfer.md).
 
@@ -109,7 +109,7 @@ pnpm dev:worker
 | Границы релиза и порядок работы | [План релизов](docs/release-plan.md) |
 | Где ведутся задачи и их статусы | [Task management](docs/task-management.md), [GitHub Issues](https://github.com/Celtoman/astro-telekom/issues) |
 | Целевой продукт, решения и URL | [Продуктовый контракт](docs/product-contract.md), [решения](docs/decisions.md), [структура сайта](docs/site-structure.md) |
-| Состав страниц и предыстория | [Реестр URL Release 1](docs/site-structure.md#состав-release-1), [срез от 7 ноября](docs/plans/2026-10-16-missing-pages-analysis-plan.md) |
+| Состав страниц и предыстория | [Реестр URL Release 1](docs/site-structure.md#состав-release-1), [срез от 7 ноября](docs/archive/plans/2026-10-16-missing-pages-analysis-plan.md) |
 | Модули, HTTP и данные | [Архитектура](docs/architecture.md), [API](docs/api-contracts.md), [модель данных](docs/data-model.md) |
 | Окружение и эксплуатация | [Выпуск через GHCR](docs/runbooks/ghcr-release.md), [настройка и процедура Coolify MCP](docs/deployment.md), [публикация](docs/publication.md), [worker](docs/worker.md) |
 | Дизайн и Figma | [Admin](docs/admin-design-system.md), [public web](docs/web-design-system.md), [регламент Figma](docs/figma-design-rules.md), [паспорта](docs/block-passports.md) |

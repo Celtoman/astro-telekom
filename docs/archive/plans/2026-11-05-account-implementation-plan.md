@@ -1,10 +1,10 @@
 # Личный кабинет: минимальная CMS и план переноса в код
 
-5 ноября 2026. [Подготовка #510](https://github.com/Celtoman/astro-telekom/issues/510). Основной комплект: **[паспорта всех17 размещений](2026-11-05-account-block-passports.md)** → этот план → [итоговый Figma-эталон](../research/2026-11-05-account-cleanup-screens.md).
+5 ноября 2026. [Подготовка #510](https://github.com/Celtoman/astro-telekom/issues/510). Основной комплект: **[паспорта всех17 размещений](../../plans/2026-11-05-account-block-passports.md)** → этот план → [итоговый Figma-эталон](../../research/2026-11-05-account-cleanup-screens.md).
 
-**Согласованный этап завершён; [#511](https://github.com/Celtoman/astro-telekom/issues/511) закрыта.** Код, exact-SHA CI/deployment и отдельно разрешённая CMS-активация ACCOUNT в защищённом test-контуре подтверждены [протоколом 5 ноября](../research/2026-11-05-account-test-release.md). Последующая [проверка мобильной прокрутки](../research/2026-11-05-account-mobile-scroll.md) имеет собственные ограничения. Это не допуск реального трафика и не приёмка всех целевых страниц/браузеров/AT.
+**Согласованный этап завершён; [#511](https://github.com/Celtoman/astro-telekom/issues/511) закрыта.** Код, exact-SHA CI/deployment и отдельно разрешённая CMS-активация ACCOUNT в защищённом test-контуре подтверждены [протоколом 5 ноября](../../research/2026-11-05-account-test-release.md). Последующая [проверка мобильной прокрутки](../../research/2026-11-05-account-mobile-scroll.md) имеет собственные ограничения. Это не допуск реального трафика и не приёмка всех целевых страниц/браузеров/AT.
 
-Ниже сохранены исходный контракт, проектные варианты и матрица приёмки от 5 ноября. Формулировки «нет», «предлагается», «будущий этап» в исходной декомпозиции относятся к baseline до реализации; текущий API описан в [api-contracts.md](../api-contracts.md). План не назначает новую работу по страницам.
+Ниже сохранены исходный контракт, проектные варианты и матрица приёмки от 5 ноября. Формулировки «нет», «предлагается», «будущий этап» в исходной декомпозиции относятся к baseline до реализации; текущий API описан в [api-contracts.md](../../api-contracts.md). План не назначает новую работу по страницам.
 
 ## 1. Что согласовано после прожарки
 
@@ -29,15 +29,15 @@
 
 | Область | Живой источник | Значение для плана |
 | --- | --- | --- |
-| Page/enum | [Prisma](../../prisma/schema.prisma), `PageType`, `SeoTemplateKind`, `Page` | Добавить тип и SEO-kind; использовать одну Page.content |
-| Паспорта | [block-passports.ts](../../apps/api/src/block-passports.ts) | PROGRAMMATIC/CODE допустимы; добавить документированные входные поля без13 контентных редакторов |
-| Page save | [admin-pages.controller.ts](../../apps/api/src/admin-pages.controller.ts) | SEO намеренно отдельно; ACCOUNT нужен строгий валидатор и защита конкурирующих сохранений |
-| Guarded save | [admin-page-templates.controller.ts](../../apps/api/src/admin-page-templates.controller.ts) | Переиспользовать паттерн expectedWorkingRevision/409 и ContentRevision |
-| Каталог/публикация | [site-catalog.service.ts](../../apps/api/src/site-catalog.service.ts), [publication-workflow.service.ts](../../apps/api/src/publication-workflow.service.ts) | Page.content уже доступна, working и serving snapshot различаются; публикация общая |
-| Маршруты | [public-route-policy.ts](../../apps/api/src/public-route-policy.ts), [site.ts](../../apps/web/src/data/site.ts), [publication-validation.ts](../../apps/api/src/publication-validation.ts) | Сейчас5 обязательных общих страниц; нужны согласованные изменения API/web/preflight/SEO/sitemap |
-| Renderer/preview | [GlobalPage.astro](../../apps/web/src/components/GlobalPage.astro), [preview-document.mjs](../../apps/admin/src/lib/preview-document.mjs), [PreviewApp.tsx](../../apps/admin/src/components/PreviewApp.tsx) | Одна композиция для сайта и preview, разные разрешения действий |
-| Адрес | [AddressForm.astro](../../apps/web/src/components/AddressForm.astro), [address-check-client.mjs](../../apps/web/src/lib/address-check-client.mjs), [address-checks.controller.ts](../../apps/api/src/address-checks.controller.ts) | Сейчас обязательны CityView/citySlug и городской pageSlug; общей ACCOUNT такой контракт не подходит |
-| FAQ/картинки | [general-home-model.ts](../../apps/api/src/general-home-model.ts), [general-home-render.ts](../../apps/web/src/lib/general-home-render.ts), [GeneralHomeApp.tsx](../../apps/admin/src/components/GeneralHomeApp.tsx) | Есть FAQ-паттерн и URL-контролы assets; встроенного upload/storage в проверенных API/admin/packages нет |
+| Page/enum | [Prisma](../../../prisma/schema.prisma), `PageType`, `SeoTemplateKind`, `Page` | Добавить тип и SEO-kind; использовать одну Page.content |
+| Паспорта | [block-passports.ts](../../../apps/api/src/block-passports.ts) | PROGRAMMATIC/CODE допустимы; добавить документированные входные поля без13 контентных редакторов |
+| Page save | [admin-pages.controller.ts](../../../apps/api/src/admin-pages.controller.ts) | SEO намеренно отдельно; ACCOUNT нужен строгий валидатор и защита конкурирующих сохранений |
+| Guarded save | [admin-page-templates.controller.ts](../../../apps/api/src/admin-page-templates.controller.ts) | Переиспользовать паттерн expectedWorkingRevision/409 и ContentRevision |
+| Каталог/публикация | [site-catalog.service.ts](../../../apps/api/src/site-catalog.service.ts), [publication-workflow.service.ts](../../../apps/api/src/publication-workflow.service.ts) | Page.content уже доступна, working и serving snapshot различаются; публикация общая |
+| Маршруты | [public-route-policy.ts](../../../apps/api/src/public-route-policy.ts), [site.ts](../../../apps/web/src/data/site.ts), [publication-validation.ts](../../../apps/api/src/publication-validation.ts) | Сейчас5 обязательных общих страниц; нужны согласованные изменения API/web/preflight/SEO/sitemap |
+| Renderer/preview | [GlobalPage.astro](../../../apps/web/src/components/GlobalPage.astro), [preview-document.mjs](../../../apps/admin/src/lib/preview-document.mjs), [PreviewApp.tsx](../../../apps/admin/src/components/PreviewApp.tsx) | Одна композиция для сайта и preview, разные разрешения действий |
+| Адрес | [AddressForm.astro](../../../apps/web/src/components/AddressForm.astro), [address-check-client.mjs](../../../apps/web/src/lib/address-check-client.mjs), [address-checks.controller.ts](../../../apps/api/src/address-checks.controller.ts) | Сейчас обязательны CityView/citySlug и городской pageSlug; общей ACCOUNT такой контракт не подходит |
+| FAQ/картинки | [general-home-model.ts](../../../apps/api/src/general-home-model.ts), [general-home-render.ts](../../../apps/web/src/lib/general-home-render.ts), [GeneralHomeApp.tsx](../../../apps/admin/src/components/GeneralHomeApp.tsx) | Есть FAQ-паттерн и URL-контролы assets; встроенного upload/storage в проверенных API/admin/packages нет |
 
 Выбранный минимальный вариант: **одна site-scoped Page с `cityId=null`, типизированным content и одной формой**, SEO отдельно. Не создавать PageTemplate ACCOUNT или13 PageBlock/PageTemplateBlock ради визуальных блоков. `PageTemplateKind` поэтому не требуется расширять автоматически. Дополнительная PageTemplate-архитектура не даёт здесь нужной редакторской возможности и увеличивает объём.
 
@@ -235,7 +235,7 @@ HTTPS-источник должен быть стабильным, версио�
 
 ## 7. Матрица приёмки реализации
 
-Эта матрица задаёт критерии исходного плана. Выполненные проверки и непроверенные среды перечислены в [протоколе test-выпуска](../research/2026-11-05-account-test-release.md) и [мобильном протоколе](../research/2026-11-05-account-mobile-scroll.md); наличие кода не означает PASS всех строк. Отчёт должен хранить commit/snapshot/revision, среду/браузер/размер, fixture, шаги, ожидаемое/фактическое, артефакт и PASS/FAIL/BLOCKED/NA.
+Эта матрица задаёт критерии исходного плана. Выполненные проверки и непроверенные среды перечислены в [протоколе test-выпуска](../../research/2026-11-05-account-test-release.md) и [мобильном протоколе](../../research/2026-11-05-account-mobile-scroll.md); наличие кода не означает PASS всех строк. Отчёт должен хранить commit/snapshot/revision, среду/браузер/размер, fixture, шаги, ожидаемое/фактическое, артефакт и PASS/FAIL/BLOCKED/NA.
 
 | Проверка | Минимальное доказательство |
 | --- | --- |
@@ -284,4 +284,6 @@ HTTPS-источник должен быть стабильным, версио�
 
 При подготовке проверены: четыре живых Screens по17 секций, канонические семейства четырёх сквозных блоков,13 собственных семейств/52variantIDs по итоговому ledger,14 слотов и исходные размеры изображений,11 уникальных legacy anchors и локальные ссылки обоих документов. Отдельное чтение проверило факты CMS/API и источники контента; исправлены SRC-диапазоны и описание системного canonical. Это проверка документации, не runtime-приёмка из раздела7. Сессия read-only Figma: `a0b0d4e9-d221-4f1b-bcea-320daad91d90`.
 
-Владелец принял план и разрешил реализацию этапов 1–5; затем отдельно разрешил test-deployment и показанный CMS diff. Эти действия завершены в [протоколе выпуска](../research/2026-11-05-account-test-release.md). Объём не расширяется до недостающих страниц или публичного запуска. APPROVED паспорт и READY редактор сами по себе не доказывают внешний ACTIVE; для ACCOUNT факт test-активации подтверждён отдельно.
+Владелец принял план и разрешил реализацию этапов 1–5; затем отдельно разрешил test-deployment и показанный CMS diff. Эти действия завершены в [протоколе выпуска](../../research/2026-11-05-account-test-release.md). Объём не расширяется до недостающих страниц или публичного запуска. APPROVED паспорт и READY редактор сами по себе не доказывают внешний ACTIVE; для ACCOUNT факт test-активации подтверждён отдельно.
+
+> Архив этапа. [План запуска](../../launch-plan.md) · [Указатель архива](README.md).

@@ -9,7 +9,7 @@
 - [Обзор двух вариантов и адаптивных размеров](https://www.figma.com/design/PiSCXYR88uqqcS6tKVfd8T?node-id=1592-565).
 - [Block/B17 Movix Promo](https://www.figma.com/design/PiSCXYR88uqqcS6tKVfd8T?node-id=1592-564), страница B17 — Movix Promo, ID1591:2.
 - [Загруженное изображение владельца](https://www.figma.com/design/PiSCXYR88uqqcS6tKVfd8T?node-id=1591-3).
-- [Бриф с полным текстом](../plans/2026-10-14-movix-promo-block-brief.md).
+- [Бриф с полным текстом](../archive/plans/2026-10-14-movix-promo-block-brief.md).
 
 Источник — изображение и текст из прямого поручения владельца. Тёмная поверхность сохраняется внутри белой страницы. Geist и типографика взяты из библиотеки; Button/Primary/Medium, Icon/Tile, TV/Search переиспользованы как связанные instances. Тёмные оттенки и три цветовые подложки — локальные значения выбранного визуального направления; новых глобальных стилей/токенов нет. Белые страницы используют существующий color/bg/surface (#FFFFFF): color/bg/page сейчас разрешается в neutral/50, поэтому его не использовали как белую основу. Общие переменные не исправлялись.
 

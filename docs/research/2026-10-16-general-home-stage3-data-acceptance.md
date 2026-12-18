@@ -1,6 +1,6 @@
 # Общая HOME — подготовка рабочих данных, этап 3
 
-Дата: 16 октября 2026 года. Учёт: [#344](https://github.com/Celtoman/astro-telekom/issues/344), исправление аудита [#345](https://github.com/Celtoman/astro-telekom/issues/345). Основание: [утверждённый план](../plans/2026-10-16-general-home-implementation-plan.md) и последующее автономное поручение владельца.
+Дата: 16 октября 2026 года. Учёт: [#344](https://github.com/Celtoman/astro-telekom/issues/344), исправление аудита [#345](https://github.com/Celtoman/astro-telekom/issues/345). Основание: [утверждённый план](../archive/plans/2026-10-16-general-home-implementation-plan.md) и последующее автономное поручение владельца.
 
 ## Изменения
 

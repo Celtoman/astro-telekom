@@ -1,6 +1,6 @@
 # Общая HOME — редактор админки, этап 4
 
-Дата: 16 октября 2026 года. Учёт: [#344](https://github.com/Celtoman/astro-telekom/issues/344). Основание — [утверждённые паспорта](../plans/2026-10-16-general-home-passports-actions-draft.md), [план](../plans/2026-10-16-general-home-implementation-plan.md) и автономное поручение владельца.
+Дата: 16 октября 2026 года. Учёт: [#344](https://github.com/Celtoman/astro-telekom/issues/344). Основание — [утверждённые паспорта](../plans/2026-10-16-general-home-passports-actions-draft.md), [план](../archive/plans/2026-10-16-general-home-implementation-plan.md) и автономное поручение владельца.
 
 ## Результат
 

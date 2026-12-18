@@ -1,6 +1,6 @@
 # Общая HOME — локальная приёмка этапа 1
 
-Дата: 16 октября 2026 года. Учёт: [#344](https://github.com/Celtoman/astro-telekom/issues/344). Основание: владелец согласовал [план](../plans/2026-10-16-general-home-implementation-plan.md) и поручил выполнить только этап 1 по [утверждённым паспортам](../plans/2026-10-16-general-home-passports-actions-draft.md).
+Дата: 16 октября 2026 года. Учёт: [#344](https://github.com/Celtoman/astro-telekom/issues/344). Основание: владелец согласовал [план](../archive/plans/2026-10-16-general-home-implementation-plan.md) и поручил выполнить только этап 1 по [утверждённым паспортам](../plans/2026-10-16-general-home-passports-actions-draft.md).
 
 ## Результат и границы
 

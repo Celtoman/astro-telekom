@@ -2,11 +2,11 @@
 
 Дата: 17 ноября 2026. Задача: [#623](https://github.com/Celtoman/astro-telekom/issues/623). Основание: поручение владельца перенести утверждённую FAQ-страницу и готовое cookie-уведомление, провести прожарку и согласовать план до реализации.
 
-Статус: план утверждён владельцем. 19 ноября проверены источники в новом аккаунте Figma. Реализация и проверка ведутся в #623. Для test-выпуска применяется [регламент GHCR](../runbooks/ghcr-release.md). До выпуска нужно проверить состояние тестового контура по [#625](https://github.com/Celtoman/astro-telekom/issues/625).
+Статус: план утверждён владельцем. 19 ноября проверены источники в новом аккаунте Figma. Реализация и проверка ведутся в #623. Для test-выпуска применяется [регламент GHCR](../../runbooks/ghcr-release.md). До выпуска нужно проверить состояние тестового контура по [#625](https://github.com/Celtoman/astro-telekom/issues/625).
 
 ## 1. Источники и установленное состояние
 
-- [Утверждённый FAQ и проверка переноса](../research/2026-11-17-faq-screens-acceptance.md): [Desktop1440](https://www.figma.com/design/vAWAdaE3baOztWqCO46Msg?node-id=1292-452), [Tablet768](https://www.figma.com/design/vAWAdaE3baOztWqCO46Msg?node-id=1292-457), [Mobile390](https://www.figma.com/design/vAWAdaE3baOztWqCO46Msg?node-id=1292-462), [Mobile320](https://www.figma.com/design/vAWAdaE3baOztWqCO46Msg?node-id=1292-467). Оригинал FAQ и зависимости остаются в UI Library.
+- [Утверждённый FAQ и проверка переноса](../../research/2026-11-17-faq-screens-acceptance.md): [Desktop1440](https://www.figma.com/design/vAWAdaE3baOztWqCO46Msg?node-id=1292-452), [Tablet768](https://www.figma.com/design/vAWAdaE3baOztWqCO46Msg?node-id=1292-457), [Mobile390](https://www.figma.com/design/vAWAdaE3baOztWqCO46Msg?node-id=1292-462), [Mobile320](https://www.figma.com/design/vAWAdaE3baOztWqCO46Msg?node-id=1292-467). Оригинал FAQ и зависимости остаются в UI Library.
 - [OVL-0008](https://www.figma.com/design/AZQBtC5Pew2bjyvUFHIHEs?node-id=2755-49), [история приёмки #579](https://github.com/Celtoman/astro-telekom/issues/579): информационный оверлей, основной текст, две ссылки и кнопка «Понятно». Иконка на Desktop/Tablet, без неё на Mobile. Статические размещения в Screens приняты на1440/834/390/320.
 - URL `/faq` утверждён. Prisma PageType.FAQ существует, но глобальный route inventory, публичный renderer и специализированный редактор ещё не реализованы. Общий плоский FAQ-renderer не поддерживает группы и форматированные ответы.
 - Имеются общая оболочка, городские контакты без офиса, callback/city flows, ограниченные редакторы, общий preview и редакционный механизм выборочной публикации. Их нужно расширить, а не создавать отдельную платформу.
@@ -14,7 +14,7 @@
 - Старый `/faq` содержит13 вопросов, макет15 демонстрационных пар. Владелец разрешил первоначальное демонстрационное наполнение; окончательные факты внесёт самостоятельно. Перенос не объявляется проверкой актуальности прежних цен, цифр и контактов.
 - Текущие оригинал cookie и сборки FAQ в новом аккаунте указаны в [Screens](https://www.figma.com/design/vAWAdaE3baOztWqCO46Msg?node-id=1291-3) и [UI Library](https://www.figma.com/design/AZQBtC5Pew2bjyvUFHIHEs?node-id=2755-49). Для вёрстки использовать актуальные design context и изображения затронутых состояний.
 
-Обязательные документы: [Figma](../figma-design-rules.md), [публичный дизайн](../web-design-system.md), [admin](../admin-design-system.md), [структура сайта](../site-structure.md), [публикация](../publication.md), [Coolify](../deployment.md#работа-агента-с-coolify-через-mcp), [тесты](../TEST_COVERAGE.md).
+Обязательные документы: [Figma](../../figma-design-rules.md), [публичный дизайн](../../web-design-system.md), [admin](../../admin-design-system.md), [структура сайта](../../site-structure.md), [публикация](../../publication.md), [Coolify](../../deployment.md#работа-агента-с-coolify-через-mcp), [тесты](../../TEST_COVERAGE.md).
 
 ## 2. Зафиксированные ответы прожарки
 
@@ -102,3 +102,5 @@
 ## 8. Граница окончательного подтверждения
 
 После подтверждения этого плана агент выполняет перечисленные этапы, включая commits/push, штатный test deploy и выбранную публикацию FAQ/cookie без повторных запросов на те же действия. Публикация посторонних данных, смена аналитической политики, редизайн, починка Figma-прототипа, добавление поиска, новые формы, скрытые вопросы/группы, неполные сохраняемые записи и механизм согласия cookie сюда не входят.
+
+> Архив этапа. [План запуска](../../launch-plan.md) · [Указатель архива](README.md).

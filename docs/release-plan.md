@@ -1,12 +1,12 @@
 # План релизов и порядок работы
 
-Состав Release 1 актуализирован 5 декабря 2026 года. Реализация описана в [current-state.md](current-state.md), целевой продукт — в [product-contract.md](product-contract.md), статусы задач — в [GitHub Issues](https://github.com/Celtoman/astro-telekom/issues).
+Состав Release 1 зафиксирован 5 декабря 2026 года. Очерёдность запуска уточнена 18 декабря. Реализация описана в [current-state.md](current-state.md), целевой продукт — в [product-contract.md](product-contract.md), статусы задач — в [GitHub Issues](https://github.com/Celtoman/astro-telekom/issues).
 
 ## Действующий порядок работы
 
-Для запуска Дом.ру используем [единый план и остаток работ](plans/2026-12-17-domru-remediation-production.md) и [задачу #776](https://github.com/Celtoman/astro-telekom/issues/776). В [каталоге планов](plans/README.md) отделены действующие правила, архивные этапы и протоколы.
+Для запуска Дом.ру используем [единый план и остаток работ](launch-plan.md) и [задачу #776](https://github.com/Celtoman/astro-telekom/issues/776). В [каталоге планов](plans/README.md) отделены действующие правила, архивные этапы и протоколы.
 
-[Семь типов обращений](research/2026-12-17-domru-package-1.md) приняты API Тарифника в кампании test. [Журнал и XLSX](research/2026-12-17-domru-issue-review.md) сверены. [Бот и техническая почта](research/2026-12-17-domru-telegram-six.md) включены. Следующий переход требует рабочей кампании и однократной границы LIVE. До этого публичный доступ закрыт. Владелец отдельно принимает решение о трафике.
+[Протоколы выпуска](research/README.md) отделяют проверку API в кампании test от приёмки реальных обращений. До отдельного решения владельца сохраняются ограничения витрины. Переход на LIVE описан в [плане запуска](launch-plan.md).
 
 Технический выпуск кода во внешний контур выполняется через GHCR. Правила для коммита, push, exact-SHA CI, образов, Coolify и отката описаны в [runbook выпуска](runbooks/ghcr-release.md). `pnpm release` оформляет версию проекта. Публикация контента из CMS и допуск трафика требуют отдельных решений владельца.
 
@@ -18,7 +18,7 @@
 | Публичные страницы | [Состав Release 1](site-structure.md#состав-release-1) и [#348](https://github.com/Celtoman/astro-telekom/issues/348) | Реестр URL и подтверждение владельца, что все страницы текущего релиза опубликованы |
 | Редакционный контур | [#534](https://github.com/Celtoman/astro-telekom/issues/534), [#564](https://github.com/Celtoman/astro-telekom/issues/564), [#562](https://github.com/Celtoman/astro-telekom/issues/562) | Датированные доказательства интеграции, выпуска и замеров. Ограничения остаются в [текущем состоянии](current-state.md) |
 | CMS и переменные | [#167](https://github.com/Celtoman/astro-telekom/issues/167), [#166](https://github.com/Celtoman/astro-telekom/issues/166), [#190](https://github.com/Celtoman/astro-telekom/issues/190) | Типизированные шаблоны и паспорта приняты. Дальнейшая работа с переменными и SEO/OG ведётся отдельно |
-| Обновление стека и образов | [#603](https://github.com/Celtoman/astro-telekom/issues/603) и [#602](https://github.com/Celtoman/astro-telekom/issues/602) | Обновление принято. 7 декабря Coolify проверил семь образов закреплённого выпуска и снял предупреждение об обновлении. Остаток аудита транзитивных зависимостей учитывается в [#570](https://github.com/Celtoman/astro-telekom/issues/570). |
+| Обновление стека и образов | [#603](https://github.com/Celtoman/astro-telekom/issues/603) и [#602](https://github.com/Celtoman/astro-telekom/issues/602) | Обновление принято. 7 декабря Coolify проверил семь образов тогдашнего выпуска и снял предупреждение об обновлении. Сейчас [выпуск GHCR](runbooks/ghcr-release.md) включает шесть образов приложений. Остаток аудита транзитивных зависимостей учитывается в [#570](https://github.com/Celtoman/astro-telekom/issues/570). |
 | Технические ограничения и идеи | [Индекс долга](technical-debt.md), [product findings](product-findings.md), GitHub Issues | Приоритет и граница конкретной работы обсуждаются отдельно. Все открытые улучшения не становятся автоматически условиями ближайшего запуска |
 
 Изменение текущих страниц, маршрутов, CMS, кода, публикация реальных материалов и deployment не следуют из этой таблицы. Release 1 milestone отражает только явно включённые в него записи; только владелец определяет допуск реального трафика.
@@ -80,5 +80,5 @@ Q1–Q20 от 4 ноября относятся к [CITY_ADDRESS_CHECK](plans/20
 ## Исторические планы и доказательства
 
 - [Стабилизационный план 7 сентября](archive/plans/2026-09-07-platform-stabilization-and-mvp.md) — историческое обоснование зависимостей.
-- [План целевой платформы 21 сентября](plans/2026-09-21-target-platform-implementation-plan.md) — прежняя декомпозиция и контекст; его старые числовые срезы и очередь не заменяют актуальные issues или поручение владельца.
+- [План целевой платформы 21 сентября](archive/plans/2026-09-21-target-platform-implementation-plan.md) — прежняя декомпозиция и контекст; его старые числовые срезы и очередь не заменяют актуальные issues или поручение владельца.
 - [Исследования и приёмки](research/README.md) — датированные CI/deployment/HTTP/SQL/Figma результаты и непроверенные границы.

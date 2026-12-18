@@ -1,6 +1,6 @@
 # Полная общая HOME: локальная интеграция этапов 5–7
 
-Дата: 16 октября 2026 года. Учёт: [#344](https://github.com/Celtoman/astro-telekom/issues/344). Основание — [утверждённые паспорта и действия](../plans/2026-10-16-general-home-passports-actions-draft.md) и [план](../plans/2026-10-16-general-home-implementation-plan.md). Этот документ подтверждает локальную реализацию и проверки; внешний deployment и CMS-публикация требуют отдельных доказательств.
+Дата: 16 октября 2026 года. Учёт: [#344](https://github.com/Celtoman/astro-telekom/issues/344). Основание — [утверждённые паспорта и действия](../plans/2026-10-16-general-home-passports-actions-draft.md) и [план](../archive/plans/2026-10-16-general-home-implementation-plan.md). Этот документ подтверждает локальную реализацию и проверки; внешний deployment и CMS-публикация требуют отдельных доказательств.
 
 ## Реализация
 

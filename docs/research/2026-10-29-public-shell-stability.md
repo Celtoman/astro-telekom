@@ -1,6 +1,6 @@
 # Стабильность публичных страниц — 29 октября 2026
 
-Разрешённая задача [#414](https://github.com/Celtoman/astro-telekom/issues/414), sub-issues #410–#413 и #415. CMS/тексты/Figma/library сохраняются. [План](../plans/2026-10-29-public-shell-stability.md).
+Разрешённая задача [#414](https://github.com/Celtoman/astro-telekom/issues/414), sub-issues #410–#413 и #415. CMS/тексты/Figma/library сохраняются. [План](../archive/plans/2026-10-29-public-shell-stability.md).
 
 ## Причины и решение
 

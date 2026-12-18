@@ -1,6 +1,6 @@
 # Локальная сверка CITY_HOME со Screens
 
-28 октября 2026. Область разрешена владельцем: только вёрстка и её выпуск; CMS, Figma и библиотека не изменяются. [План](../plans/2026-10-28-city-screens-layout-fix.md), [задача #409](https://github.com/Celtoman/astro-telekom/issues/409).
+28 октября 2026. Область разрешена владельцем: только вёрстка и её выпуск; CMS, Figma и библиотека не изменяются. [План](../archive/plans/2026-10-28-city-screens-layout-fix.md), [задача #409](https://github.com/Celtoman/astro-telekom/issues/409).
 
 ## Источник и предел сравнения
 

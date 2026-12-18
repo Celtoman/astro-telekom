@@ -1,11 +1,12 @@
 # Исследования проекта
 
-## Дом.ру, 17 декабря 2026 года
+## Дом.ру, 17–18 декабря 2026 года
 
-[Текущий план и остаток работ](../plans/2026-12-17-domru-remediation-production.md) · [Навигация по планам](../plans/README.md). Протоколы ниже фиксируют состояние конкретной версии.
+[Текущий план и остаток работ](../launch-plan.md) · [Навигация по планам](../plans/README.md). Протоколы ниже фиксируют состояние конкретной версии.
 
 | Область | Проверки |
 | --- | --- |
+| Выпуск 18 декабря | [Формы, SEO, FAQ и ответы Тарифника](2026-12-17-domru-appeals-seo-forms.md) · [Метрика, вход и DaData](2026-12-17-domru-metrika-login.md) |
 | Заявки | [Тарифник и правила обработки](2026-12-17-domru-package-1.md) · [Журнал, фильтры и XLSX](2026-12-17-domru-issue-review.md) |
 | Telegram | [Привязка](2026-12-17-domru-telegram-deploy.md) → [включение доставки](2026-12-17-domru-telegram-auto.md) → [последний выпуск и аварийные сценарии](2026-12-17-domru-telegram-six.md) |
 | Сайт и админка | [Формы и Метрика](2026-12-17-domru-package-2.md) · [24 сценария V2](2026-12-17-domru-package-3.md) · [защищённый выпуск](2026-12-17-domru-protected-deploy.md) |
@@ -51,7 +52,7 @@
 
 - [2026-11-07 — #564/#565: CSP, manifest и пакет DRAFT+CHANGED; test-выпуск и сохранность правок](2026-11-07-csp-manifest-and-changed-batch.md)
 
-- [2026-11-07 — #348: актуальный остаток страниц, уже внедрённое и переходы URL](../plans/2026-10-16-missing-pages-analysis-plan.md)
+- [2026-11-07 — #348: актуальный остаток страниц, уже внедрённое и переходы URL](../archive/plans/2026-10-16-missing-pages-analysis-plan.md)
 
 - [2026-11-07 — Закрытие #352, объединение TEMP #493→#455 и внешняя проверка #435](2026-11-07-issues-352-493-435-reconciliation.md)
 
@@ -168,7 +169,7 @@
 - [Исходный MVP, 7 сентября](../archive/plans/2026-09-07-platform-stabilization-and-mvp.md).
 - [Завершённый и заменённый route transition, 14 сентября](../archive/plans/2026-09-14-release-1-site-structure-transition.md).
 
-Действующий [план целевой платформы](../plans/2026-09-21-target-platform-implementation-plan.md) содержит незавершённые CMS/variables задачи и остаётся вне архива.
+Действующий [план целевой платформы](../archive/plans/2026-09-21-target-platform-implementation-plan.md) содержит незавершённые CMS/variables задачи и остаётся вне архива.
 
 - [Навигация админки и rate-limit request targets, 6 октября](2026-10-06-admin-navigation-and-rate-limits.md)
 

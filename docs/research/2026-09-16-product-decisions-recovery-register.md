@@ -437,5 +437,5 @@
 2. `docs/decisions.md` заменен каноническим индексом без отмененных переходных моделей.
 3. `docs/current-state.md` сохранен как документ фактической реализации и явно отделен от целевого контракта.
 4. Подготовлен новый [implementation-gap audit](2026-09-21-target-product-implementation-gap-audit.md) на ревизии `96416f4`.
-5. Подготовлен [implementation plan](../plans/2026-09-21-target-platform-implementation-plan.md) с зависимостями, файлами, тестами и последовательностью миграций.
+5. Подготовлен [implementation plan](../archive/plans/2026-09-21-target-platform-implementation-plan.md) с зависимостями, файлами, тестами и последовательностью миграций.
 6. На 21 сентября следующим действием была синхронизация GitHub Issues по Task 1 плана; позднейшее состояние задач зафиксировано в [сверке на 24 сентября](2026-09-24-decision-implementation-reconciliation.md). Код платформы и отдельный генератор XLSX в рамках самой канонизации не изменялись.

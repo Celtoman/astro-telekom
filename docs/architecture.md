@@ -149,7 +149,7 @@ CMS-поток городской HOME: `PageTemplate(CITY_HOME)` принадл
 - Универсальный undo остальных массовых операций и аналитический контур; для двух XLSX-импортов реализован guarded undo, а для ручного удаления — архив и восстановление в новую рабочую ревизию.
 - Сертифицированный production-контур с реальным трафиком: внешний защищенный test deployment и sandbox/test-контракты уже подтверждены, но успешный test deployment сам по себе не означает допуск реального трафика. Только владелец определяет готовность к реальному трафику. Владелец подтвердил завершение дополнительной сверки в #144. Задача имела приоритет P3 вне milestone Release 1.
 
-Детальный статус находится в [current-state.md](current-state.md). Стабилизационный план прототипа сохранен в [плане от 7 сентября](archive/plans/2026-09-07-platform-stabilization-and-mvp.md), целевая модель — в [product-contract.md](product-contract.md), а переход к ней — в [плане от 21 сентября](plans/2026-09-21-target-platform-implementation-plan.md).
+Детальный статус находится в [current-state.md](current-state.md). Стабилизационный план прототипа сохранен в [плане от 7 сентября](archive/plans/2026-09-07-platform-stabilization-and-mvp.md), целевая модель — в [product-contract.md](product-contract.md), а переход к ней — в [плане от 21 сентября](archive/plans/2026-09-21-target-platform-implementation-plan.md).
 
 ## Общая оболочка админки
 

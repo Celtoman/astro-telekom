@@ -118,6 +118,6 @@ ADDRESS-поля: заголовок и упорядоченные пары во
 
 ## Основание процесса и найденные расхождения
 
-[Продуктовый контракт](../product-contract.md), [паспорта](../block-passports.md), [Figma-регламент](../figma-design-rules.md), [публикация](../publication.md), [работа с Coolify](../deployment.md#работа-агента-с-coolify-через-mcp), [пример полного внедрения CITY_HOME](2026-10-28-city-home-implementation.md).
+[Продуктовый контракт](../product-contract.md), [паспорта](../block-passports.md), [Figma-регламент](../figma-design-rules.md), [публикация](../publication.md), [работа с Coolify](../deployment.md#работа-агента-с-coolify-через-mcp), [пример полного внедрения CITY_HOME](../archive/plans/2026-10-28-city-home-implementation.md).
 
 При чтении обнаружено старое противоречивое описание Header.callback в read-only паспорте — [#478](https://github.com/Celtoman/astro-telekom/issues/478). После разрешения реализации описания Header должны соответствовать самостоятельному FLOW1 и новым ADDRESS-назначениям; это не повод менять действующую бизнес-логику или автоматически повышать статус Header.

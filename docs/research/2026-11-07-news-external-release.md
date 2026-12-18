@@ -1,6 +1,6 @@
 # Новости и404: внешний технический выпуск7 ноября 2026
 
-Статус: EXTERNAL TECHNICAL CHECKED; приёмка владельца остаётся открытой в [#534](https://github.com/Celtoman/astro-telekom/issues/534). Работа выполнена по [принятому плану](../plans/2026-11-06-news-and-404-integration.md). Защищённый test-контур сохраняет Basic Auth и общий noindex; готовность к реальному трафику определяет владелец.
+Статус: EXTERNAL TECHNICAL CHECKED; приёмка владельца остаётся открытой в [#534](https://github.com/Celtoman/astro-telekom/issues/534). Работа выполнена по [принятому плану](../archive/plans/2026-11-06-news-and-404-integration.md). Защищённый test-контур сохраняет Basic Auth и общий noindex; готовность к реальному трафику определяет владелец.
 
 ## Код и точный выпуск
 

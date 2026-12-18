@@ -1,6 +1,6 @@
 # OFFICIAL_SITE: перенос Screens в код
 
-13 ноября2026. Задача [#589](https://github.com/Celtoman/astro-telekom/issues/589), [принятый план](../plans/2026-11-12-official-site-implementation-plan.md). Страница перенесена из Screens и активирована в [защищённом test-контуре](https://tv-internet-dom.ru/official-site-domru). Exact-SHA CI, code deployment, CODE и CMS-публикация успешны; опубликованная страница проверена во встроенном браузере на1440/834/390/320. Ограничения внешней проверки админки и реальных устройств перечислены ниже.
+13 ноября2026. Задача [#589](https://github.com/Celtoman/astro-telekom/issues/589), [принятый план](../archive/plans/2026-11-12-official-site-implementation-plan.md). Страница перенесена из Screens и активирована в [защищённом test-контуре](https://tv-internet-dom.ru/official-site-domru). Exact-SHA CI, code deployment, CODE и CMS-публикация успешны; опубликованная страница проверена во встроенном браузере на1440/834/390/320. Ограничения внешней проверки админки и реальных устройств перечислены ниже.
 
 ## Источник и границы
 

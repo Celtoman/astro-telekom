@@ -27,3 +27,5 @@
 node --test tests/publication-retention.test.mjs tests/publication-controller.test.mjs tests/publication-runtime.test.mjs tests/static-publication-activation.test.mjs
 pnpm check
 Linux rehearsal проверяет baseline, archive/restore, historical receipt, GC crash/retry и serving/assets.
+
+> Архив этапа. [План запуска](../../launch-plan.md) · [Указатель архива](README.md).
