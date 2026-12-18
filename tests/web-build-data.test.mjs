@@ -266,13 +266,13 @@ test('web build emits city and tariff detail inventory for every published city'
   assert.doesNotMatch(root, /data-block-type="tariff_grid"/);
   assert.doesNotMatch(root, /href="\/moskva(?:#|\")/);
   assert.match(root, /data-city-choice-trigger/);
-  assert.match(root, /<h1[^>]*>Подключение домашнего интернета и телевидения Дом\.ру<\/h1>/);
+  assert.match(root, /<h1[^>]*>Подключение домашнего интернета и\u00a0телевидения Дом\.ру<\/h1>/);
   assert.match(root, /href="\/goroda-obsluzhivaniya"/);
   assert.match(root, /href="\/kazan"/);
   assert.match(root, /href="\/almetyevsk"/);
   assert.doesNotMatch(root, /href="\/(?:kazan|almetyevsk)\/"/);
 
-  assert.match(kazan, /<h1[^>]*>Домашний интернет и телевидение в Казани<\/h1>/);
+  assert.match(kazan, /<h1[^>]*>Домашний интернет и\u00a0телевидение в\u00a0Казани<\/h1>/);
   assert.match(kazan, /data-city-first-screen/);
   assert.match(kazan, /data-home-hero="city"/);
   assert.match(kazan, /id="tariffs"/);
@@ -304,7 +304,7 @@ test('web build emits city and tariff detail inventory for every published city'
   assert.match(kazan, /data-support-phone="8-800-250-77-77"/);
   assert.match(kazan, /data-support-phone-href="tel:\+78002507777"/);
   assert.match(almetyevsk, /<link rel="canonical" href="https:\/\/partner\.example\.test\/almetyevsk">/);
-  assert.match(almetyevsk, /<h1[^>]*>Домашний интернет и телевидение в Альметьевске<\/h1>/);
+  assert.match(almetyevsk, /<h1[^>]*>Домашний интернет и\u00a0телевидение в\u00a0Альметьевске<\/h1>/);
   assert.match(almetyevsk, /data-address-check-root data-presentation="embedded"/);
   assert.match(almetyevsk, /data-city-first-screen/);
   assert.doesNotMatch(almetyevsk, /data-block-type="service_grid"/);
@@ -352,7 +352,7 @@ test('web build emits city and tariff detail inventory for every published city'
   assert.equal((coverage.match(/data-address-check-root data-presentation="dialog"/g) || []).length, 1);
   assert.doesNotMatch(coverage, /href="#address-check"/);
   assert.equal([...cities.matchAll(/<h1\b/g)].length, 1);
-  assert.match(cities, /<h1[^>]*>В каких городах России работает Дом\.ру\?<\/h1>/);
+  assert.match(cities, /<h1[^>]*>В\u00a0каких городах России работает Дом\.ру\?<\/h1>/);
   assert.match(cities, /Казань/);
   assert.match(cities, /Альметьевск/);
   assert.match(cities, /type="search"/);

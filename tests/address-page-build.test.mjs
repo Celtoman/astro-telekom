@@ -46,7 +46,7 @@ test('immutable ADDRESS snapshot builds every city, SEO, FLOW2, shared cards and
     const detail = await readFile(join(directory, 'kazan', lesta.slug, 'index.html'), 'utf8');
     assert.equal((detail.match(/<h1\b/g) || []).length, 1);
     assert.ok(detail.includes(`<title>Тариф Дом.ру ${lesta.name} в Казани — цена и подключение</title>`));
-    assert.ok(detail.includes(`<h1>Тариф ${lesta.name} от Дом.ру в Казани</h1>`));
+    assert.ok(detail.includes(`<h1>Тариф ${lesta.name} от\u00a0Дом.ру в\u00a0Казани</h1>`));
     assert.ok(detail.includes(`<li aria-current="page">${lesta.name}</li>`));
     assert.match(detail, /data-game-code="lesta"/);
     assert.match(detail, /Условия подключения для Казани\./);

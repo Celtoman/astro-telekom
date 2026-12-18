@@ -2,6 +2,7 @@ import { parse } from 'parse5';
 import { readFile, readdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { publicPhoneText } from '../src/lib/public-phone.mjs';
+import { headingCopy } from './heading-copy.mjs';
 
 // CMS copy can contain literal numbers in any block. Patch only text nodes and
 // accessible labels, without reserializing HTML, CSP-hashed scripts or URLs.
@@ -40,7 +41,7 @@ export async function formatPublicPhones(dir) {
     if (entry.isDirectory()) await formatPublicPhones(path);
     else if (entry.isFile() && entry.name.endsWith('.html')) {
       const html = await readFile(path, 'utf8');
-      const formatted = phoneCopy(html);
+      const formatted = headingCopy(phoneCopy(html));
       if (formatted !== html) await writeFile(path, formatted);
     }
   }
