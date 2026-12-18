@@ -13,8 +13,11 @@ test('Coolify Compose after metadata removal pins static CMS, preserves its volu
     // Coolify consumes exclude_from_hc before passing the Compose payload to
     // Docker. Standard Compose rejects this provider-specific metadata.
     const payload = join(root, 'compose.yml');
-    const injected = source.replace(/^  (postgres|redis|telegram-bot|admin):\r?$/gm, '$&\n    env_file: ${ENV_FILE:-.env}');
-    await writeFile(payload, injected.replace(/^    exclude_from_hc: true\r?\n/gm, '')
+    const injected = source.replace(/^  (postgres|redis|telegram-bot|admin):(?=\r?$)/gm, '$&\n    env_file: ${ENV_FILE:-.env}');
+    // The application parser in Coolify 4.7.12 fills literal empty strings
+    // from its database before Compose applies environment interpolation.
+    const resolved = injected.replace(/^( +)([A-Z_]+): (?:''|"")(?=\r?$)/gm, '$1$2: fixture-$2');
+    await writeFile(payload, resolved.replace(/^    exclude_from_hc: true\r?\n/gm, '')
       .replace(/context: (\.\S*)/g, (_, dir) => `context: ${JSON.stringify(resolve(dir).replaceAll('\\', '/'))}`));
     // Simulate Coolify attaching the shared env_file even to isolated services.
     const restricted = ['DADATA_TOKEN','DADATA_SECRET','TARIFNIK_API_KEY','RESEND_API_KEY','SUBSCRIBER_COOKIE_SECRET','LEADS_EMAIL_WEBHOOK_URL'];
