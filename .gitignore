@@ -12,3 +12,4 @@ coverage/
 __pycache__/
 .venv/
 /private/tariff-import/
+/.local-materials/
