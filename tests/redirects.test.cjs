@@ -13,7 +13,7 @@ function loadRedirectModules() {
   };
 }
 
-function fixture({ redirects = [], current = null, publishedCities, publishedGlobalPages } = {}) {
+function fixture({ redirects = [], current = null, publishedCities, publishedGlobalPages, supportTemplate = false } = {}) {
   const created = [];
   const updated = [];
   const revisions = [];
@@ -21,6 +21,12 @@ function fixture({ redirects = [], current = null, publishedCities, publishedGlo
   const hitUpdates = [];
   const prisma = {
     site: { findUnique: async () => ({ id: 'site-1', slug: 'domru-site', status: 'PUBLISHED' }) },
+    pageTemplate: {
+      findUnique: async ({ where }) => {
+        assert.deepEqual(where.siteId_kind, { siteId: 'site-1', kind: 'CITY_SUPPORT' });
+        return supportTemplate ? { id: 'support' } : null;
+      },
+    },
     city: {
       findUnique: async () => ({ id: 'city-1', siteId: 'site-1' }),
       findMany: async () => publishedCities ?? [{
@@ -134,6 +140,29 @@ test('published redirect accepts a published tariff detail in Release 1', async 
   const result = await new RedirectService(f.prisma, f.publications).create({ siteId: 'site-1', sourcePath: '/old-tariff', targetPath: '/kazan/giga-500', status: 'PUBLISHED' });
 
   assert.equal(result.targetPath, '/kazan/giga-500');
+});
+
+test('city support is a valid target and a protected source only with its published page and template', async () => {
+  const { RedirectService } = loadRedirectModules();
+  const targetPath = '/moscow/tehpodderzhka';
+  const rule = { siteId: 'site-1', sourcePath: '/tekhpodderzhka-dom-ru', targetPath, status: 'PUBLISHED' };
+  function service(supportTemplate, status) {
+    const f = fixture({ supportTemplate });
+    f.prisma.city.findMany = async ({ select }) => {
+      const { where } = select.pages;
+      const page = { type: 'CITY_SUPPORT', slug: 'tehpodderzhka' };
+      const included = where.status === status && (where.OR ?? [where]).some(filter =>
+        filter.type === page.type && (!filter.slug || filter.slug === page.slug));
+      return [{ slug: 'moscow', pages: included ? [page] : [], tariffs: [] }];
+    };
+    return new RedirectService(f.prisma, f.publications);
+  }
+  const live = service(true, 'PUBLISHED');
+  assert.equal((await live.create(rule)).targetPath, targetPath);
+  await assert.rejects(live.create({ ...rule, sourcePath: targetPath, targetPath: '/moscow' }), /занят опубликованным/);
+  await assert.rejects(live.create({ ...rule, targetPath: '/unknown/tehpodderzhka' }), /не является опубликованным/);
+  await assert.rejects(service(false, 'PUBLISHED').create(rule), /не является опубликованным/);
+  await assert.rejects(service(true, 'DRAFT').create(rule), /страница поддержки/);
 });
 
 test('published redirect rejects an occupied source and a redirect chain', async () => {

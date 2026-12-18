@@ -167,12 +167,18 @@ export class RedirectService {
   }
 
   private async assertPublishedPolicy(transaction: Transaction, siteId: string, sourcePath: string, targetPath: string,siteSlug:string, currentId?: string) {
-    const [cities, globalPages, redirects] = await Promise.all([
+    const [cities, globalPages, redirects, supportTemplate] = await Promise.all([
       transaction.city.findMany({
         where: { siteId, status: PublishStatus.PUBLISHED },
         select: {
           slug: true,
-          pages: { where: { type: 'ADDRESS_CHECK', slug: ADDRESS_PAGE_SLUG, status: PublishStatus.PUBLISHED }, select: { type: true, slug: true } },
+          pages: {
+            where: {
+              status: PublishStatus.PUBLISHED,
+              OR: [{ type: 'ADDRESS_CHECK', slug: ADDRESS_PAGE_SLUG }, { type: 'CITY_SUPPORT' }],
+            },
+            select: { type: true, slug: true },
+          },
           tariffs: { where: { status: PublishStatus.PUBLISHED, availability: 'ACTIVE' }, select: { slug: true } },
         },
       }),
@@ -184,10 +190,17 @@ export class RedirectService {
         where: { siteId, status: PublishStatus.PUBLISHED, ...(currentId ? { id: { not: currentId } } : {}) },
         select: { id: true, sourcePath: true, targetPath: true },
       }),
+      transaction.pageTemplate.findUnique({
+        where: { siteId_kind: { siteId, kind: 'CITY_SUPPORT' } },
+        select: { id: true },
+      }),
     ]);
     let publishedPaths: Set<string>;
     try {
-      publishedPaths = releaseOnePaths(cities, globalPages, { addressCheck: cities.some(city => city.pages?.some(page => page.slug === ADDRESS_PAGE_SLUG)) });
+      publishedPaths = releaseOnePaths(cities, globalPages, {
+        addressCheck: cities.some(city => city.pages.some(page => page.type === 'ADDRESS_CHECK')),
+        support: Boolean(supportTemplate),
+      });
     } catch (error) {
       throw new ConflictException(`Release 1 route inventory не готов: ${(error as Error).message}`);
     }
