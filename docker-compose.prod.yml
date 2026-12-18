@@ -1,3 +1,13 @@
+# Coolify may attach the shared env_file to every role, including images
+# without an explicit env_file. Override private values after that merge.
+x-no-api-secrets: &no-api-secrets
+  DADATA_TOKEN: ""
+  DADATA_SECRET: ""
+  TARIFNIK_API_KEY: ""
+  RESEND_API_KEY: ""
+  LEADS_EMAIL_WEBHOOK_URL: ""
+  SUBSCRIBER_COOKIE_SECRET: ""
+
 services:
   postgres:
     image: postgres:18.7-alpine
@@ -32,6 +42,14 @@ services:
       target: migration
     restart: "no"
     env_file: ${ENV_FILE:-.env}
+    environment:
+      <<: *no-api-secrets
+      POSTGRES_PASSWORD: ""
+      TEST_BASIC_AUTH_USERS: ""
+      ADMIN_PASSWORD: ""
+      REDIS_URL: ""
+      ADMIN_API_TOKEN: ""
+      COOLIFY_API_TOKEN: ""
     depends_on:
       postgres:
         condition: service_healthy
@@ -62,6 +80,12 @@ services:
       dockerfile: services/worker/Dockerfile
     restart: unless-stopped
     env_file: ${ENV_FILE:-.env}
+    environment:
+      <<: *no-api-secrets
+      POSTGRES_PASSWORD: ""
+      TEST_BASIC_AUTH_USERS: ""
+      ADMIN_PASSWORD: ""
+      DATABASE_URL: ""
     depends_on:
       api:
         condition: service_healthy

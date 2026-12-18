@@ -8,6 +8,23 @@ from bot.watch import retry_allowed
 
 
 class TestBot(unittest.TestCase):
+    def test_site_links_follow_configured_origin_only(self):
+        aliases="tv-internet-dom.ru,tarify-dom.ru"
+        row=dict(number=1,phone="x",address="Дом",reference="DR-0001",commands=[],
+                 first="/a?utm=1#s",page="https://tv-internet-dom.ru/b#old",
+                 pages=["https://tarify-dom.ru/c?q=1","/b","//other.test/x",
+                        "http://tarify-dom.ru/x","https://tarify-dom.ru@other.test/x",
+                        "https://other.test/x","https:///x","javascript:/x","/\\evil","/a\nb"])
+        for host in aliases.split(","):
+            origin="https://"+host
+            with patch.dict(os.environ,PUBLIC_SITE_URL=origin+"/",BOT_SITE_ALIASES=aliases):
+                result=card(row)
+                self.assertEqual([s[2] for s in result.spans],[origin+p for p in ("/a","/b","/c")])
+                self.assertNotIn("utm=",result)
+        for bad in ("","http://example.test","https://example.test/path","https://x@y.test"):
+            with patch.dict(os.environ,PUBLIC_SITE_URL=bad):
+                self.assertFalse(card(row).spans)
+
     def test_proxy_and_owner(self):
         env = dict(TELEGRAM_OWNER_ID="42", TELEGRAM_BOT_TOKEN="42:secret",
                    TELEGRAM_INTERNAL_KEY="a"*42, BOT_API_URL="http://api:3000/api/v1")

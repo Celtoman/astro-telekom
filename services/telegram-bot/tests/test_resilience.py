@@ -163,7 +163,7 @@ class Reliability(unittest.IsolatedAsyncioTestCase):
                     self.assertEqual(path.read_text()=="",empty)
 
     async def test_link_and_part_updates(self):
-        with tempfile.TemporaryDirectory() as folder, patch.dict("os.environ",BOT_STATE_DIR=folder), patch("asyncio.sleep",new_callable=AsyncMock):
+        with tempfile.TemporaryDirectory() as folder, patch.dict("os.environ",BOT_STATE_DIR=folder,PUBLIC_SITE_URL="https://tarify-dom.ru",BOT_SITE_ALIASES="tv-internet-dom.ru"), patch("asyncio.sleep",new_callable=AsyncMock):
             self.bot.send_message.side_effect=[SimpleNamespace(message_id=i) for i in range(20,40)]
             row=dict(number=1,phone="x",address="Дом",reference="DR-0001",commands=["finish"],
                      page="https://tv-internet-dom.ru/kazan?a=1#b",pages=["/kazan","//bad.example/a"],
@@ -177,7 +177,7 @@ class Reliability(unittest.IsolatedAsyncioTestCase):
             self.assertTrue(all("DR-0001" in x.kwargs["text"] for x in sent))
             self.assertTrue(all(not x.kwargs["reply_markup"] for x in sent[:-1]))
             self.assertEqual(sent[-1].kwargs["reply_markup"],"keys")
-            self.assertEqual([e.url for x in sent for e in x.kwargs.get("entities") or [] if e.url],["https://tv-internet-dom.ru/kazan"])
+            self.assertEqual([e.url for x in sent for e in x.kwargs.get("entities") or [] if e.url],["https://tarify-dom.ru/kazan"])
             await present(self.bot,42,text,"new",19+len(sent))
             self.assertEqual(self.bot.send_message.await_count,len(sent))
             self.assertEqual(self.bot.edit_message_text.await_count,len(sent))

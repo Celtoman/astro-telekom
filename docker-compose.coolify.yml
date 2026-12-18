@@ -1,8 +1,28 @@
+# Coolify may attach the shared env_file to every role, including images
+# without an explicit env_file. Override private values after that merge.
+x-no-api-secrets: &no-api-secrets
+  DADATA_TOKEN: ""
+  DADATA_SECRET: ""
+  TARIFNIK_API_KEY: ""
+  RESEND_API_KEY: ""
+  LEADS_EMAIL_WEBHOOK_URL: ""
+  SUBSCRIBER_COOKIE_SECRET: ""
+
+x-isolated: &isolated
+  <<: *no-api-secrets
+  ADMIN_PASSWORD: ""
+  ADMIN_API_TOKEN: ""
+  DATABASE_URL: ""
+  REDIS_URL: ""
+  COOLIFY_API_TOKEN: ""
+  TEST_BASIC_AUTH_USERS: ""
+
 services:
   postgres:
     image: postgres:18.7-alpine
     restart: unless-stopped
     environment:
+      <<: *isolated
       POSTGRES_DB: ${POSTGRES_DB:?Set POSTGRES_DB in Coolify}
       POSTGRES_USER: ${POSTGRES_USER:?Set POSTGRES_USER in Coolify}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in Coolify}
@@ -17,6 +37,9 @@ services:
   redis:
     image: redis:8.10.3-alpine
     restart: unless-stopped
+    environment:
+      <<: *isolated
+      POSTGRES_PASSWORD: ""
     volumes:
       - redis_data:/data
     healthcheck:
@@ -34,6 +57,14 @@ services:
       target: migration
     restart: "no"
     env_file: ${ENV_FILE:-.env}
+    environment:
+      <<: *no-api-secrets
+      POSTGRES_PASSWORD: ""
+      TEST_BASIC_AUTH_USERS: ""
+      ADMIN_PASSWORD: ""
+      REDIS_URL: ""
+      ADMIN_API_TOKEN: ""
+      COOLIFY_API_TOKEN: ""
     depends_on:
       postgres:
         condition: service_healthy
@@ -48,6 +79,9 @@ services:
     restart: unless-stopped
     env_file: ${ENV_FILE:-.env}
     environment:
+      ADMIN_PASSWORD: ""
+      POSTGRES_PASSWORD: ""
+      TEST_BASIC_AUTH_USERS: ""
       TRUST_PROXY: "true"
       REBUILD_PROVIDER: "static"
       STATIC_PUBLICATION_URL: http://web:8081
@@ -81,6 +115,11 @@ services:
     restart: unless-stopped
     env_file: ${ENV_FILE:-.env}
     environment:
+      <<: *no-api-secrets
+      POSTGRES_PASSWORD: ""
+      TEST_BASIC_AUTH_USERS: ""
+      ADMIN_PASSWORD: ""
+      DATABASE_URL: ""
       REBUILD_PROVIDER: "static"
       STATIC_PUBLICATION_URL: http://web:8081
       LEAD_INTAKE_V2: "true"
@@ -102,8 +141,11 @@ services:
     build:
       context: ./services/telegram-bot
     restart: unless-stopped
+    environment:
+      <<: *isolated
+      POSTGRES_PASSWORD: ""
     # Coolify can inject the project env_file even for services that omit it.
-    command: ["/usr/bin/env", "-i", "PATH=/usr/local/bin:/usr/bin:/bin", "PYTHONDONTWRITEBYTECODE=1", "PYTHONUNBUFFERED=1", "BOT_CONFIG_FILE=/run/telegram/bot.json", "BOT_API_URL=http://api:3000/api/v1", "python", "-m", "bot.watch"]
+    command: ["/usr/bin/env", "-i", "PATH=/usr/local/bin:/usr/bin:/bin", "PYTHONDONTWRITEBYTECODE=1", "PYTHONUNBUFFERED=1", "PUBLIC_SITE_URL=https://${PUBLIC_DOMAIN:?Set PUBLIC_DOMAIN in Coolify}", "BOT_SITE_ALIASES=tv-internet-dom.ru,tarify-dom.ru", "BOT_CONFIG_FILE=/run/telegram/bot.json", "BOT_API_URL=http://api:3000/api/v1", "python", "-m", "bot.watch"]
     volumes:
       - telegram_state:/state
       - /etc/astro-telekom/telegram/bot:/run/telegram:ro
@@ -127,6 +169,12 @@ services:
     mem_limit: 512m
     env_file: ${ENV_FILE:-.env}
     environment:
+      <<: *no-api-secrets
+      POSTGRES_PASSWORD: ""
+      TEST_BASIC_AUTH_USERS: ""
+      ADMIN_PASSWORD: ""
+      REDIS_URL: ""
+      COOLIFY_API_TOKEN: ""
       REBUILD_PROVIDER: "static"
       STATIC_PUBLICATION_URL: http://web:8081
       SERVING_CATALOG_PROJECTION_WARMER_ENABLED: ${SERVING_CATALOG_PROJECTION_WARMER_ENABLED:-false}
@@ -142,6 +190,12 @@ services:
     restart: "no"
     env_file: ${ENV_FILE:-.env}
     environment:
+      <<: *no-api-secrets
+      POSTGRES_PASSWORD: ""
+      TEST_BASIC_AUTH_USERS: ""
+      REDIS_URL: ""
+      ADMIN_API_TOKEN: ""
+      COOLIFY_API_TOKEN: ""
       RUN_BOOTSTRAP_SEED: ${RUN_BOOTSTRAP_SEED:?Set true for the first deploy and false afterwards}
     depends_on:
       api:
@@ -164,6 +218,12 @@ services:
     restart: unless-stopped
     env_file: ${ENV_FILE:-.env}
     environment:
+      <<: *no-api-secrets
+      POSTGRES_PASSWORD: ""
+      TEST_BASIC_AUTH_USERS: ""
+      ADMIN_PASSWORD: ""
+      DATABASE_URL: ""
+      REDIS_URL: ""
       API_UPSTREAM: api:3000
       ADMIN_API_TOKEN: ${ADMIN_API_TOKEN:?Set ADMIN_API_TOKEN in Coolify}
       SITE_DATA_API_URL: http://api:3000/api/v1
@@ -211,6 +271,8 @@ services:
         PUBLIC_SITE_ID: ${PUBLIC_SITE_ID:-}
     restart: unless-stopped
     environment:
+      <<: *isolated
+      POSTGRES_PASSWORD: ""
       API_UPSTREAM: api:3000
     expose:
       - "80"

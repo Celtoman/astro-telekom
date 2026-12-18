@@ -13,8 +13,12 @@ test('Coolify Compose after metadata removal pins static CMS, preserves its volu
     // Coolify consumes exclude_from_hc before passing the Compose payload to
     // Docker. Standard Compose rejects this provider-specific metadata.
     const payload = join(root, 'compose.yml');
-    await writeFile(payload, source.replace(/^    exclude_from_hc: true\r?\n/gm, '')
+    const injected = source.replace(/^  (postgres|redis|telegram-bot|admin):\r?$/gm, '$&\n    env_file: ${ENV_FILE:-.env}');
+    await writeFile(payload, injected.replace(/^    exclude_from_hc: true\r?\n/gm, '')
       .replace(/context: (\.\S*)/g, (_, dir) => `context: ${JSON.stringify(resolve(dir).replaceAll('\\', '/'))}`));
+    // Simulate Coolify attaching the shared env_file even to isolated services.
+    const restricted = ['DADATA_TOKEN','DADATA_SECRET','TARIFNIK_API_KEY','RESEND_API_KEY','SUBSCRIBER_COOKIE_SECRET','LEADS_EMAIL_WEBHOOK_URL'];
+    await writeFile(path, restricted.map(key => key + '=fixture-' + key + '\n').join(''), { flag: 'a' });
     const env = { ...process.env };
     for (const match of source.matchAll(/\$\{([A-Z_]+):\?/g)) env[match[1]] = 'fixture';
     Object.assign(env, { ENV_FILE: path, PUBLIC_DOMAIN: 'public.example.test', ADMIN_DOMAIN: 'admin.example.test', RUN_BOOTSTRAP_SEED: 'false',
@@ -30,7 +34,19 @@ test('Coolify Compose after metadata removal pins static CMS, preserves its volu
     const bot = services['telegram-bot'];
     assert.deepEqual(bot.command.slice(0, 2), ['/usr/bin/env', '-i']);
     assert.ok(bot.command.includes('BOT_CONFIG_FILE=/run/telegram/bot.json'));
-    assert.equal(bot.environment?.ADMIN_API_TOKEN, undefined);
+    assert.equal(bot.environment.ADMIN_API_TOKEN, '');
+    assert.ok(bot.command.includes('PUBLIC_SITE_URL=https://public.example.test'));
+    assert.ok(bot.command.includes('BOT_SITE_ALIASES=tv-internet-dom.ru,tarify-dom.ru'));
+    for (const [role, service] of Object.entries(services)) {
+      for (const key of restricted) {
+        assert.equal(service.environment[key], role === 'api' ? 'fixture-' + key : '', role + ' ' + key);
+      }
+      if (!['api','migrate','bootstrap-seed','serving-projection-warmer'].includes(role)) {
+        assert.equal(service.environment.DATABASE_URL, '', role);
+      }
+      if (role !== 'postgres') assert.equal(service.environment.POSTGRES_PASSWORD, '', role);
+      if (role !== 'bootstrap-seed') assert.equal(service.environment.ADMIN_PASSWORD, '', role);
+    }
     assert.equal(bot.ports, undefined);
     assert.equal(bot.depends_on.api.condition, 'service_healthy');
     assert.equal(bot.volumes.find(v => v.target === '/state').source, 'telegram_state');

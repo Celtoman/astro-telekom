@@ -1,4 +1,6 @@
 from urllib.parse import urlsplit
+from os import environ
+import re
 import hashlib
 import hmac
 from datetime import datetime, timedelta, timezone
@@ -61,15 +63,27 @@ class CardText(str):
     """Plain content plus trusted entity spans, never parsed as user markup."""
 
 
-def page_path(value):
-    if not isinstance(value,str) or not value or value.startswith("//") or "\\" in value:
+def site_origin():
+    # Only deployment settings may choose the destination of a Telegram link.
+    origin=environ.get("PUBLIC_SITE_URL","").removesuffix("/")
+    if not re.fullmatch(r"https://(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}",origin):
+        return None
+    return origin
+
+
+def page_path(value,origin):
+    if not origin or not isinstance(value,str) or not value or value.startswith("//") or "\\" in value:
+        return None
+    if any(ord(c)<32 or ord(c)==127 for c in value) or value[0].isspace():
         return None
     try:
         url=urlsplit(value)
     except ValueError:
         return None
-    if url.netloc and (url.scheme!="https" or url.netloc!="tv-internet-dom.ru"):
-        return None
+    if url.scheme or url.netloc:
+        hosts={urlsplit(origin).netloc,*environ.get("BOT_SITE_ALIASES","").split(",")}
+        if url.scheme!="https" or not url.netloc or url.netloc.lower() not in hosts:
+            return None
     if not url.path.startswith("/") or url.path.startswith("//") or any(c.isspace() for c in url.path):
         return None
     return url.path
@@ -82,9 +96,10 @@ def card(row):
     if row.get("externalStatus")=="created_duplicate":
         title="✅🔁 Дубль у имитатора" if row.get("recipient")=="simulator" else "✅🔁 Дубль у Тарифника"
     lines=[title,f"{row['reference']} · {clock(row.get('createdAt'))} МСК"]
+    origin=site_origin()
     links={}
     def page(label,value):
-        path=page_path(value)
+        path=page_path(value,origin)
         if path and path not in links:
             links[path]=len(lines)
             lines.append(label+" · "+path)
@@ -177,7 +192,7 @@ def card(row):
     text.spans=[]
     for path,index in links.items():
         end=len("\n".join(lines[:index+1]))
-        text.spans.append((end-len(path),end,"https://tv-internet-dom.ru"+path))
+        text.spans.append((end-len(path),end,origin+path))
     if row.get("comment"):
         first=question_index
         end=len("\n".join(lines[:first+1]))
