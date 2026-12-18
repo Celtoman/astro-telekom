@@ -30,6 +30,29 @@ async function artifact(root, name, revision, rendererId) {
   } });
 }
 
+test('pre-launch autosave restricts the old proxy without changing active publication or robots policy', async t => {
+  const { initialServing } = await import('../apps/web/scripts/publication/runtime.mjs');
+  const root = await mkdtemp(join(tmpdir(), 'api-upgrade-'));
+  t.after(() => rm(root, { force: true, recursive: true }));
+  const a = await artifact(root, 'a', 1, 'a');
+  const config = createServingConfig(a, options);
+  const routes = config.apps.http.servers.public.routes[0].handle.find(h => h.handler === 'subroute').routes;
+  const proxy = routes[0].handle[0];
+  const expected = structuredClone(config);
+  proxy.headers.request.delete = ['X-Telegram-Key'];
+  routes.splice(0, 2, { match: [{ path: ['/api/*'] }], handle: [proxy], terminal: true });
+  const dir = join(root, 'state', 'caddy');
+  await mkdir(dir, { recursive: true });
+  await writeFile(join(dir, 'autosave.json'), JSON.stringify(config));
+  const input = { root, environment: {}, options: { ...options, testMode: false, apiUpstream: 'new:3000' } };
+  const init = await initialServing(input);
+  assert.equal(init.resume, false);
+  const upgraded = JSON.parse(await readFile(init.path, 'utf8'));
+  assert.deepEqual(upgraded, JSON.parse(JSON.stringify(expected)));
+  await writeFile(join(dir, 'autosave.json'), JSON.stringify(upgraded));
+  assert.deepEqual(await initialServing(input), { resume: true });
+});
+
 test('robots: exact private operation, verified Caddy fallback and independent activation survive CMS, CODE and restart', { timeout: 180000 }, async t => {
   const root = await mkdtemp(join(tmpdir(), 'robots-publication-'));
   const name = 'robots-pub-' + randomUUID();

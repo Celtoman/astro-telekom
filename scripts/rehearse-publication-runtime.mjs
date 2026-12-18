@@ -76,7 +76,7 @@ syncBuiltinESMExports();
   snapshots.set(candidate.publicationId, candidate);
   api = createServer((request, response) => {
     const send = (status, value) => { response.writeHead(status, { 'content-type': 'application/json' }); response.end(JSON.stringify(value)); };
-    if (request.url === '/api/v1/serving-probe') { send(200, { backend: 'original', publicationId: request.headers['x-site-publication-id'], tokenDigest: sha(request.headers['x-site-publication-token']) }); return; }
+    if (request.url === '/api/v1/address-suggestions') { send(200, { backend: 'original', publicationId: request.headers['x-site-publication-id'], tokenDigest: sha(request.headers['x-site-publication-token']) }); return; }
     if (request.url === '/api/v1/applications/application-1') { providerReads++; send(200, { uuid: 'application-1', status: 'running:healthy' }); return; }
     if (request.url === '/api/v1/deployments/applications/application-1?take=10') { providerReads++; send(200, { deployments: [{ deployment_uuid: deploymentId, status: deploymentStatus, commit }] }); return; }
     const match = request.url.match(/^\/api\/v1\/internal\/site-publications\/domru-site\/snapshots\/(publication-[ab])$/);
@@ -196,7 +196,7 @@ syncBuiltinESMExports();
   assert.notEqual(contextRenderer.rendererId, renderer.rendererId, 'Changed serving options were invisible to CODE identity');
   assert.equal(await fetch(`${publicUrl}/kazan`).then(response => response.text()), html);
   assert.equal((await fetch(`${publicUrl}/kazan`)).headers.get('x-robots-tag'), 'noindex, nofollow');
-  const probe = () => fetch(`${publicUrl}/api/v1/serving-probe`).then(response => response.json());
+  const probe = () => fetch(`${publicUrl}/api/v1/address-suggestions`, { method: 'POST' }).then(response => response.json());
   const proxyDigest = value => sha(createHmac('sha256', value).update('serving-publication:v1').digest('hex'));
   assert.deepEqual(await probe(), { backend: 'original', publicationId: 'publication-b', tokenDigest: proxyDigest(token) });
   const pendingJob = { ...job, rebuildId: 'cms-after-context', rebuildRevision: 2 };
@@ -213,6 +213,20 @@ syncBuiltinESMExports();
   assert.equal(contextRelease.publicationId, 'publication-b'); assert.equal(contextRelease.siteRevision, 8);
   assert.equal(contextRelease.catalogDigest, candidate.catalogDigest); assert.equal(contextRelease.rendererId, contextRenderer.rendererId);
   assert.deepEqual(await probe(), { backend: 'updated', publicationId: 'publication-b', tokenDigest: proxyDigest(rotatedToken) });
+  // The replacement fixture returns 200 for every request that reaches it.
+  for (const suffix of ['address-suggestions', 'address-checks', 'leads', 'leads/example/decision-status',
+    'public/sites/domru-site/cities/kazan/tariffs/home-100/quote']) {
+    const url = `${publicUrl}/api/v1/${suffix}`;
+    assert.equal((await fetch(url, { method: 'POST' })).status, 200, suffix);
+    assert.equal((await fetch(url)).status, 404, suffix);
+  }
+  for (const suffix of ['internal/bot/heartbeat', 'internal/site-publications/domru-site/catalog',
+    'admin/sites', 'auth/login', 'crm/leads', 'health/ready', 'lead-access/id/consume',
+    'public/sites/domru-site/cities', 'leads/example/decision-status/extra']) {
+    for (const method of ['GET', 'POST']) {
+      assert.equal((await fetch(`${publicUrl}/api/v1/${suffix}`, { method })).status, 404, suffix);
+    }
+  }
   assert.equal((await fetch(`${publicUrl}/kazan`)).headers.get('x-robots-tag'), null);
   assert.equal((await fetch(`${publicUrl}${oldAsset}`)).status, 200);
   assert.equal((await fetch(`${publicUrl}/old.js`)).status, 200);

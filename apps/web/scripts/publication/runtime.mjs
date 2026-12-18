@@ -4,7 +4,7 @@ import { mkdir, readFile, writeFile, readdir, lstat } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { readArtifact } from './artifact-store.mjs';
-import { createServingConfig, activePublication, servingOptionsDigest } from './serving-config.mjs';
+import { createServingConfig, activePublication, restrictSavedApi, servingOptionsDigest } from './serving-config.mjs';
 import { CaddyActivation } from './caddy-activation.mjs';
 import { StaticArtifactBuilder } from './static-builder.mjs';
 import { PublicationController, createPublicationServer } from './publication-controller.mjs';
@@ -35,10 +35,16 @@ export async function initialServing({ root, environment, options }) {
   const autosave = join(root, 'state', 'caddy', 'autosave.json');
   const saved = await readFile(autosave, 'utf8').catch(missing);
   if (saved !== null) {
-    const active = activePublication(JSON.parse(saved));
+    const config = JSON.parse(saved);
+    const active = activePublication(config);
     if (active) {
       const artifact = await readArtifact(root, active.artifactId);
       if (['publicationId', 'siteId', 'siteSlug', 'siteRevision', 'releaseSequence', 'basePublicationId', 'rendererId', 'catalogDigest', 'manifestDigest'].some(key => artifact[key] !== active[key])) throw new Error('Saved serving state does not match its sealed artifact');
+    }
+    if (active && restrictSavedApi(config)) {
+      const path = join(root, 'state', 'restricted-serving.json');
+      await writeFile(path, JSON.stringify(config), { mode: 0o600 });
+      return { resume: false, path };
     }
     return { resume: true };
   }

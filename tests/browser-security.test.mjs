@@ -95,6 +95,24 @@ function serviceSection(compose, name, nextName) {
   return compose.slice(start, end);
 }
 
+test('live release removes only storefront restrictions while keeping admin protected', async () => {
+  const { liveCompose } = await import('../scripts/live-compose.mjs');
+  const template = (await readFile(join(repositoryRoot, 'docker-compose.coolify.yml'), 'utf8')).replaceAll('\r\n', '\n');
+  const live = liveCompose(template);
+  const web = serviceSection(live, 'web', 'admin');
+  assert.match(web, /PUBLIC_TEST_MODE: "false"/);
+  assert.match(web, /coolify\.traefik\.middlewares=public-security-headers"/);
+  assert.doesNotMatch(web, /test-basic-auth|X-Robots-Tag/);
+  assert.equal(live.slice(live.indexOf('\n  admin:')), template.slice(template.indexOf('\n  admin:')));
+  assert.equal(live.slice(0, live.indexOf('\n  web:')), template.slice(0, template.indexOf('\n  web:')));
+  assert.throws(() => liveCompose(live), /public protection/);
+  assert.throws(() => liveCompose(template.replace('admin-security-headers,test-basic-auth', 'admin-security-headers')), /admin protection/);
+  const admin = await readFile(join(repositoryRoot, 'deploy/static.Caddyfile'), 'utf8');
+  assert.match(admin, /handle \/api\/v1\/internal\/\*\s*\{\s*respond 404/);
+  const workflow = await readFile(join(repositoryRoot, '.github/workflows/ghcr-release.yml'), 'utf8');
+  assert.ok(workflow.includes('PUBLIC_API_URL=https://admin.tarify-dom.ru/api/v1 '));
+});
+
 test('Coolify and direct Caddy edges apply browser security headers before authentication', async () => {
   const [compose, directEdge, publicCaddy, coolifyPublicCaddy, adminCaddy] = await Promise.all([
     readFile(join(repositoryRoot, 'docker-compose.coolify.yml'), 'utf8'),

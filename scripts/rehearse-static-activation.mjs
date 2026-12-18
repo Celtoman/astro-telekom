@@ -58,7 +58,7 @@ async function artifact(letter, revision, renderer = 'f'.repeat(64), publication
 async function visible(letter, revision = letter === 'a' ? 1 : 2) {
   const [page, catalog, redirect] = await Promise.all([
     publicFetch('/').then((response) => response.text()),
-    publicFetch('/api/v1/catalog', { headers: { 'x-site-publication-id': 'spoofed', 'x-site-publication-token': 'spoofed' } }).then((response) => response.json()),
+    publicFetch('/api/v1/address-suggestions', { method: 'POST', headers: { 'x-site-publication-id': 'spoofed', 'x-site-publication-token': 'spoofed' } }).then((response) => response.json()),
     publicFetch('/old-city?campaign=preserved', { redirect: 'manual' }),
   ]);
   assert.match(page, new RegExp(`<h1>${letter}</h1>`));

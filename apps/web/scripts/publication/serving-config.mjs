@@ -21,6 +21,29 @@ export function servingOptionsDigest(options) {
   return createHash('sha256').update(JSON.stringify(normalizeServingOptions(options))).digest('hex');
 }
 
+// Only browser calls from the storefront. Catalogue builds and redirect rewrites
+// have their own internal path to the API.
+function storefrontApi(proxy) {
+  const pattern = '^/api/v1/(address-suggestions|address-checks|leads|leads/[a-zA-Z0-9_-]+/decision-status|public/sites/[a-z0-9-]+/cities/[a-z0-9-]+/tariffs/[a-z0-9-]+/quote)$';
+  proxy.headers.request.delete = [...new Set([...(proxy.headers.request.delete ?? []), 'X-Telegram-Key', 'X-Admin-Token', 'Authorization'])];
+  return [
+    { match: [{ method: ['POST'], path_regexp: { pattern } }], handle: [proxy], terminal: true },
+    { match: [{ path: ['/api', '/api/*'] }], handle: [{ handler: 'static_response', status_code: 404 }], terminal: true },
+  ];
+}
+
+// Upgrade just the former catch-all on a pre-launch autosave. Preserve the
+// active artifact, its upstream, publication credentials and indexing policy.
+export function restrictSavedApi(config) {
+  const handles = config.apps.http.servers.public.routes[0].handle;
+  const routes = handles.find(item => item.handler === 'subroute').routes;
+  const index = routes.findIndex(route => route.match?.some(m => m.path?.includes('/api/*'))
+    && route.handle?.[0]?.handler === 'reverse_proxy');
+  if (index < 0) return false;
+  routes.splice(index, 1, ...storefrontApi(routes[index].handle[0]));
+  return true;
+}
+
 export function createServingConfig(artifact, options) {
   const { apiUpstream, publicationToken, adminListen, httpListen, testMode, legacyAssetsArtifactId, robotsOrigin } = normalizeServingOptions(options);
   const root = artifact ? `/publication/releases/${requireArtifactId(artifact.artifactId)}` : null;
@@ -46,8 +69,7 @@ export function createServingConfig(artifact, options) {
     'Content-Security-Policy': [framePolicy], ...(testMode ? { 'X-Robots-Tag': ['noindex, nofollow'] } : {}),
   };
   const routes = artifact ? [
-    { match: [{ path: ['/api/v1/internal/bot/*'] }], handle: [{ handler: 'static_response', status_code: 404 }], terminal: true },
-    { match: [{ path: ['/api/*'] }], handle: [proxy()], terminal: true },
+    ...storefrontApi(proxy()),
     // Rewrite to a constant path so only this single file can leave the private directory.
     ...(robotsOrigin ? [{ match: [{ path_regexp: { pattern: '^/robots[.]txt$' } }], handle: [
       { handler: 'rewrite', uri: '/robots.txt' },

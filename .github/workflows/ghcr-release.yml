@@ -75,7 +75,7 @@ jobs:
             bot) context=services/telegram-bot; dockerfile=services/telegram-bot/Dockerfile ;;
             worker) dockerfile=services/worker/Dockerfile ;;
             web) dockerfile=apps/web/Dockerfile; target=(--target publication-runtime) ;;
-            admin) dockerfile=apps/admin/Dockerfile; args=(--build-arg PUBLIC_API_URL=https://admin.tv-internet-dom.ru/api/v1 --build-arg PUBLIC_PROVIDER_ID= --build-arg PUBLIC_SITE_ID=) ;;
+            admin) dockerfile=apps/admin/Dockerfile; args=(--build-arg PUBLIC_API_URL=https://admin.tarify-dom.ru/api/v1 --build-arg PUBLIC_PROVIDER_ID= --build-arg PUBLIC_SITE_ID=) ;;
             *) exit 1 ;;
           esac
           docker buildx create --driver docker-container --use

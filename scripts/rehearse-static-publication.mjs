@@ -163,14 +163,21 @@ try {
   assert.equal(await db.sitePublicationProjection.count(), 0);
   const sealA = await warmServingCatalogProjection(db, baseline.id);
   assert.equal(sealA.catalogDigest, artifactA.catalogDigest);
-  assert.deepEqual(await jsonRequest(`${publicUrl}/api/v1${cityPath}`), coldCity);
+  const catalogPath = `/public/sites/${source.site.slug}/cities`;
+  const served = (path, publicationId) => jsonRequest(apiUrl + path, { headers: {
+    'x-site-publication-id': publicationId, 'x-site-publication-token': options.publicationToken,
+  } });
+  assert.deepEqual(await served(cityPath, baseline.id), coldCity);
+  for (const path of [cityPath, catalogPath]) {
+    assert.equal((await fetch(publicUrl + '/api/v1' + path)).status, 404);
+  }
   const initialHtml = await fetch(`${publicUrl}/kazan`).then(response => response.text());
   const oldAsset = initialHtml.match(/(?:src|href)="(\/__publication_assets\/[^" ]+\.(?:js|css))"/)?.[1]; assert.ok(oldAsset);
   const patch = await jsonRequest(`${apiUrl}/admin/sites/${source.site.id}/seo-templates/CITY_HOME`, { method: 'PATCH',
     body: JSON.stringify({ expectedWorkingRevision: 0, titleTemplate: 'Новый Title города {CITY_NAME}', descriptionTemplate: 'Сохранённое описание города', indexState: 'INDEX' }) });
   assert.ok(patch);
   assert.equal(await fetch(`${publicUrl}/kazan`).then(response => response.text()), initialHtml, 'Saving changed served HTML');
-  const oldCatalog = await jsonRequest(`${publicUrl}/api/v1/public/sites/${source.site.slug}/cities`);
+  const oldCatalog = await served(catalogPath, baseline.id);
   assert.equal(oldCatalog.seoByPath['/kazan'].title, baseline.catalog.seoByPath['/kazan'].title);
   // Force the second SQL write to fail after rebuild success was written inside the transaction.
   // Sequence increments survive rollback and prove the trigger actually ran;
@@ -206,12 +213,12 @@ try {
   assert.equal(staleProgress.saved, false, 'Regressive progress overwrote the current phase');
   const active = await manager.current(); assert.equal(active.active.publicationId, pending.publication.id);
   const nextHtml = await fetch(`${publicUrl}/kazan`).then(response => response.text()); assert.match(nextHtml, /<title>Новый Title города/);
-  const activeCatalog = await jsonRequest(`${publicUrl}/api/v1/public/sites/${source.site.slug}/cities`, { headers: { 'x-site-publication-id': 'spoofed', 'x-site-publication-token': 'spoofed' } });
+  const activeCatalog = await served(catalogPath, active.active.publicationId);
   assert.match(activeCatalog.seoByPath['/kazan'].title, /^Новый Title города/); assert.equal((await fetch(`${publicUrl}${oldAsset}`)).status, 200);
   const sealB = await warmServingCatalogProjection(db, pending.publication.id);
   assert.equal(sealB.catalogDigest, active.active.catalogDigest);
   const directCity = await jsonRequest(`${apiUrl}${cityPath}`);
-  assert.deepEqual(await jsonRequest(`${publicUrl}/api/v1${cityPath}`), directCity);
+  assert.deepEqual(await served(cityPath, active.active.publicationId), directCity);
   await db.sitePublicationCityProjection.delete({ where: { publicationId_citySlug: { publicationId: pending.publication.id, citySlug: savedCity.slug } } });
   assert.deepEqual(await jsonRequest(`${apiUrl}${cityPath}`), directCity, 'Incomplete projection must fall back to the same served catalog');
   assert.equal((await warmServingCatalogProjection(db, pending.publication.id)).catalogDigest, sealB.catalogDigest);
@@ -228,7 +235,9 @@ try {
     suggestion: { value: 'Казань, улица 1, дом 1', unrestricted_value: 'Казань, улица 1, дом 1', data: { house: '1' } } }) });
   const storedCheck = await db.addressCheck.findUnique({ where: { id: address.checkId } });
   assert.equal(storedCheck.siteId, source.site.id); assert.equal(storedCheck.cityId, savedCity.id);
-  const quote = await jsonRequest(`${publicUrl}/api/v1/public/sites/${source.site.slug}/cities/kazan/tariffs/${savedTariff.slug}/quote`, { method: 'POST', body: '{}' });
+  const quote = await jsonRequest(`${publicUrl}/api/v1/public/sites/${source.site.slug}/cities/kazan/tariffs/${savedTariff.slug}/quote`, {
+    method: 'POST', body: '{}', headers: { 'x-site-publication-id': 'spoofed', 'x-site-publication-token': 'spoofed' },
+  });
   assert.equal(quote.totals.monthly, 700);
   const directQuote = await jsonRequest(`${apiUrl}${cityPath}/tariffs/${savedTariff.slug}/quote`, { method: 'POST', body: '{}' });
   assert.deepEqual(directQuote, quote);
