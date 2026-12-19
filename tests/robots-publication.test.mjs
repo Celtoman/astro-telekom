@@ -113,7 +113,8 @@ test('robots: exact private operation, verified Caddy fallback and independent a
   assert.equal((await call(Buffer.from([0xff]))).status, 400);
   assert.equal((await call(initial.replace('Allow: /', 'Disallow: /'))).status, 422);
   assert.equal((await call(initial, { 'x-operation-id': '../bad' })).status, 400);
-  const file = '# ' + 'Карта '.repeat(4000) + '\n' + initial;
+  const sample = await readFile(new URL('./fixtures/robots-domru-original.txt', import.meta.url), 'utf8');
+  const file = '# ' + 'Карта '.repeat(4000) + '\n' + sample.replaceAll('\r\n', '\n').replace('https://tarify-dom.ru/sitemap.xml', origin + '/sitemap.xml');
   assert.equal((await call(file, { 'x-expected-digest': digest('stale') })).status, 409);
   assert.equal(await read('/robots.txt'), initial);
   const operation = { 'x-operation-id': randomUUID() };

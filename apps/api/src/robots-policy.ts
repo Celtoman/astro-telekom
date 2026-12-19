@@ -3,6 +3,9 @@ export const ROBOTS_LIMIT = 500_000;
 export type RobotsIssue = { line: number; code: string; message: string; path?: string };
 type Rule = { line: number; allow: boolean; path: string };
 type Group = { name: string; line: number; rules: Rule[] };
+const simpleAgent = /^[A-Za-z0-9_-]+$/;
+// Legacy names may include spaces and HTTP token punctuation. Keep '*' and '#' for robots.txt syntax.
+const legacyAgent = /^(?=.*[A-Za-z0-9])[A-Za-z0-9!$%&'+.^_\x60|~ -]+$/;
 
 export function defaultRobotsRules() {
   return 'User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /admin/';
@@ -11,12 +14,14 @@ export function defaultRobotsRules() {
 function checkGroup(group: Group, errors: RobotsIssue[], warnings: RobotsIssue[]) {
   const { name, line, rules } = group;
   const key = name.toLowerCase();
+  // Some crawlers interpret only the initial token of a legacy name.
+  const firstToken = /^[a-z0-9_-]+/.exec(key)?.[0] ?? key;
   const ban = rules.find(r => !r.allow && ['/', '/*', '/*$', '*', '*$'].includes(r.path));
   const allows = rules.filter(r => r.allow && r.path);
   const denied = new Set(rules.filter(r => !r.allow).map(r => r.path));
   const exception = allows.some(r => r.path.startsWith('/') && !denied.has(r.path) && r.path !== '/');
   // Keep the existing stricter build invariant for the wildcard group.
-  if (ban && (key === '*' || (!exception && ['googlebot','yandex','yandexbot'].includes(key)))) {
+  if (ban && (key === '*' || (!exception && ['googlebot','yandex','yandexbot'].includes(firstToken)))) {
     errors.push({ line: ban.line, code: 'FULL_BLOCK', message: key === '*'
       ? 'Группа User-agent: * закрывает весь сайт от индексации. Уточните путь.'
       : 'Для ' + name + ' закрыт весь сайт. Уточните путь.' });
@@ -46,7 +51,7 @@ export function prepareRobots(input: string, origin: string) {
   const current = new Set<Group>();
   const lines = input.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n').split('\n');
   const maps: number[] = [];
-  let started = false, paths = 0, associations = 0;
+  let started = false, paths = 0, associations = 0, legacyAgentLine: number | undefined;
   for (const [i, raw] of lines.entries()) {
     const line = i + 1;
     const value = raw.split('#', 1)[0].trim();
@@ -57,11 +62,15 @@ export function prepareRobots(input: string, origin: string) {
     const arg = value.slice(colon + 1).trim();
     if (key === 'sitemap') {
       maps.push(i);
-      if (arg !== sitemap || maps.length > 1) fail(line,'SITEMAP','Уберите лишнюю строку Sitemap. Карта сайта добавляется автоматически.');
+      if ((arg !== sitemap && arg !== `[${sitemap}](${sitemap})`) || maps.length > 1)
+        fail(line,'SITEMAP','Уберите лишнюю строку Sitemap. Карта сайта добавляется автоматически.');
     } else if (key === 'user-agent') {
       if (started) current.clear();
       started = false;
-      if (!arg || !/^(?:\*|[A-Za-z0-9_-]+)$/.test(arg)) { fail(line, 'AGENT','Укажите имя робота или символ *.'); continue; }
+      if (arg !== '*' && !simpleAgent.test(arg)) {
+        if (!legacyAgent.test(arg)) { fail(line, 'AGENT', 'Укажите имя робота или символ *.'); continue; }
+        legacyAgentLine ??= line;
+      }
       const id = arg.toLowerCase();
       const group = groups.get(id) ?? { name: arg, line, rules: [] };
       groups.set(id, group);
@@ -81,6 +90,8 @@ export function prepareRobots(input: string, origin: string) {
     }
   }
   if (!paths && !errors.length) fail(1, 'EMPTY', 'Добавьте группу User-agent и хотя бы одно правило обхода.');
+  if (legacyAgentLine !== undefined) warnings.push({ line: legacyAgentLine, code: 'LEGACY_AGENT',
+    message: 'Имена с пробелами и знаками сохранены. Проверьте, как их распознают нужные роботы.' });
   for (const group of groups.values()) checkGroup(group, errors, warnings);
   if (paths && !groups.has('*')) checkGroup({name:'*',line:1,rules:[]}, errors, warnings);
   const sitemapRemoved = maps.length === 1 && !errors.some(e => e.code === 'SITEMAP');

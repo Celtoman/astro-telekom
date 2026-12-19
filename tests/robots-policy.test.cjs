@@ -1,10 +1,46 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const { readFileSync } = require('node:fs');
+const { join } = require('node:path');
 const {prepareRobots, validateRobotsFile, defaultRobotsRules} = require('../apps/api/dist/robots-policy.js');
 const origin = 'https://partner.example.test';
 const base = 'User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /admin/';
 const map = 'Sitemap: ' + origin + '/sitemap.xml';
 const check = text => prepareRobots(text, origin);
+
+test('complete Dom.ru file preserves every crawler, prohibition and Clean-param on paste', () => {
+  const liveOrigin = 'https://tarify-dom.ru';
+  const sitemap = liveOrigin + '/sitemap.xml';
+  const file = readFileSync(join(__dirname, 'fixtures', 'robots-domru-original.txt'), 'utf8').replaceAll('\r\n', '\n');
+  const rules = file.slice(0, -(`\nSitemap: ${sitemap}\n`).length);
+  assert.equal((rules.match(/^User-agent: (?!\*$).+$/gm) ?? []).length, 127);
+  assert.equal((rules.match(/^Disallow: \/$/gm) ?? []).length, 127);
+  assert.equal((rules.match(/^Clean-param: .+$/gm) ?? []).length, 5);
+  for (const paste of [file, file.replace(sitemap, `[${sitemap}](${sitemap})`).replaceAll('\n', '\r\n')]) {
+    const result = prepareRobots(paste, liveOrigin);
+    assert.deepEqual([...new Set(result.errors.map(issue => issue.code))], []);
+    assert.ok(result.sitemapRemoved);
+    assert.ok(result.text === rules, 'The saved rules must match the complete input');
+    assert.ok(result.file === file, 'The published bytes must preserve all original directives');
+  }
+  assert.deepEqual(validateRobotsFile(file, liveOrigin).errors, []);
+});
+
+test('legacy names preserve independent groups and protect the main crawlers', () => {
+  const result = check(base + "\nUser-agent: Sogou web spider\nDisallow: /\nUser-agent: Xenu's\nDisallow: /");
+  assert.deepEqual(result.errors, []);
+  assert.deepEqual(result.warnings.map(issue => [issue.line, issue.code]), [[5, 'LEGACY_AGENT']]);
+  for (const agent of ['* legacy', 'Some*Bot', 'Go\u0007Zilla', '偽ロボット']) {
+    assert.ok(check(base + '\nUser-agent: ' + agent + '\nDisallow: /').errors.some(issue => issue.code === 'AGENT'), agent);
+  }
+  for (const agent of ['Googlebot Mobile', 'Googlebot!', 'Yandex Web Bot', 'YandexBot.']) {
+    assert.ok(check(base + '\nUser-agent: ' + agent + '\nDisallow: /').errors.some(issue => issue.code === 'FULL_BLOCK'), agent);
+  }
+  const sitemap = origin + '/sitemap.xml';
+  for (const link of [`[${sitemap}](https://other.example/sitemap.xml)`, `[Карта](${sitemap})`]) {
+    assert.ok(check(base + '\nSitemap: ' + link).errors.some(issue => issue.code === 'SITEMAP'));
+  }
+});
 test('default, paste and byte validation', () => {
   const file = base + '\n' + map + '\n';
   assert.equal(check(defaultRobotsRules()).file, file);

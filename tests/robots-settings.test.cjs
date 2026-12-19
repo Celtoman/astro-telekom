@@ -1,6 +1,8 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const {randomUUID,createHash} = require('node:crypto');
+const { readFileSync } = require('node:fs');
+const { join } = require('node:path');
 const {RobotsSettingsService} = require('../apps/api/dist/robots-settings.service.js');
 const {prepareRobots,defaultRobotsRules} = require('../apps/api/dist/robots-policy.js');
 const origin = 'https://partner.example.test';
@@ -59,6 +61,21 @@ test('first read, preview and invalid drafts never change the live file',async()
   await assert.rejects(f.save(good),{status:409});
   await assert.rejects(f.save('я'.repeat(260000),1),{status:413});
   assert.equal(f.web.writes,0);
+});
+
+test('complete pasted robots file can be saved and published with an advisory warning', async () => {
+  const f = fixture();
+  const sitemap = origin + '/sitemap.xml';
+  const originalSitemap = 'https://tarify-dom.ru/sitemap.xml';
+  const file = readFileSync(join(__dirname, 'fixtures', 'robots-domru-original.txt'), 'utf8')
+    .replaceAll('\r\n', '\n').replace(originalSitemap, sitemap);
+  const draft = await f.save(file.replace(sitemap, `[${sitemap}](${sitemap})`));
+  assert.deepEqual(draft.preview.errors, []);
+  assert.equal(draft.preview.warnings[0]?.code, 'LEGACY_AGENT');
+  assert.equal(f.web.writes, 0);
+  const published = await f.publish(draft);
+  assert.ok(published.published.file === file, 'Publishing must preserve all original directives');
+  assert.equal(f.web.writes, 1);
 });
 test('CAS and digests reject stale clients, repeated confirmation is idempotent',async()=>{
   const f=fixture();
